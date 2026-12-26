@@ -1,0 +1,68 @@
+name: iOS build
+
+# Linux can't build iOS, so this checks the native iOS side on macOS whenever its inputs change.
+on:
+  pull_request:
+    paths:
+      - 'ios/**'
+      - 'pubspec.yaml'
+      - 'pubspec.lock'
+      - '.github/actions/setup-flutter/**'
+      - '.github/workflows/ios-build.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'ios/**'
+      - 'pubspec.yaml'
+      - 'pubspec.lock'
+      - '.github/actions/setup-flutter/**'
+      - '.github/workflows/ios-build.yml'
+
+concurrency:
+  group: ios-build-${{ github.ref }}
+  cancel-in-progress: true
+
+# The build runs code from the PR branch, so its token gets read access only.
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: ./.github/actions/setup-flutter
+
+      - name: Install dependencies (lockfile must be up to date)
+        run: flutter pub get --enforce-lockfile
+
+      - name: Build the iOS app (runs pod install)
+        run: flutter build ios --debug --no-codesign
+
+      # pod install and Flutter's migrations rewrite committed iOS files when they're stale.
+      - name: Check that the build left committed iOS files unchanged
+        id: ios-tree
+        run: |
+          if [[ -z "$(git status --porcelain -- ios)" ]]; then
+            exit 0
+          fi
+          echo "::error::The build changed files under ios/. Download the ios-regenerated artifact and commit it:"
+          git status --short -- ios
+          git diff -- ios
+          git ls-files --modified --others --exclude-standard -- ios | while read -r file; do
+            if [[ -f "$file" ]]; then
+              mkdir -p "regenerated/$(dirname "$file")"
+              cp "$file" "regenerated/$file"
+            fi
+          done
+          exit 1
+
+      - name: Upload the regenerated iOS files
+        if: failure() && steps.ios-tree.outcome == 'failure'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-regenerated
+          path: regenerated/
+          if-no-files-found: ignore
