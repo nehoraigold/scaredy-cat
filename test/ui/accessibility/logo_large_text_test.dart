@@ -37,7 +37,7 @@ void _expectHeaderFits(WidgetTester tester, double width) {
 }
 
 void main() {
-  testWidgets('#159 E-1: at 2x text the header name fits beside the mark', (
+  testWidgets('#159, #169 E-1: at 2x text the name fits beside the mark', (
     tester,
   ) async {
     await pumpComponent(tester, const AppHeader(), textScale: 2);

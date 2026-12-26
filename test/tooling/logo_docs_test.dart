@@ -16,7 +16,6 @@ void main() {
     expect(design, isNot(contains('no logo yet')));
     for (final term in [
       '## Logo',
-      '_fur_chin',
       'ScaredyCatLogo',
       'logoMark',
       'logoHero',
@@ -25,6 +24,18 @@ void main() {
     ]) {
       expect(design, contains(term));
     }
+  });
+
+  test('#169 AC-9: DESIGN.md bundles the no-fur logo on background only', () {
+    final design = File('docs/DESIGN.md').readAsStringSync();
+    final logo = design.substring(
+      design.indexOf('## Logo'),
+      design.indexOf('## Tokens'),
+    );
+
+    expect(logo, contains('no-fur'));
+    expect(logo, contains('`background`'));
+    expect(design, isNot(contains('_fur_chin')));
   });
 
   test('#159 AC-20: ARCHITECTURE.md has the lasting rule', () {

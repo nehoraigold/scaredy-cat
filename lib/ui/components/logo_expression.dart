@@ -1,11 +1,11 @@
 /// The cat expressions the app shows, and the only home of the logo asset
-/// names. Every one is the fur-with-chin version, which works on any
-/// background (why: #159).
+/// names. Every one is the no-fur version, because every screen is dark; its
+/// face is see-through, so it only sits on the background (why: #169).
 enum LogoExpression {
   normal,
   peeking,
   frustrated,
   confused;
 
-  String get assetPath => 'assets/logo/scaredycat_${name}_fur_chin.svg';
+  String get assetPath => 'assets/logo/scaredycat_$name.svg';
 }

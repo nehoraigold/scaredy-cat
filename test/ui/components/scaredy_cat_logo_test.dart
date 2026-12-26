@@ -13,20 +13,21 @@ import 'component_harness.dart';
 const _logo = ScaredyCatLogo(LogoExpression.normal, size: AppSizes.logoHero);
 
 void main() {
-  test('#159 AC-8: four expressions, each a bundled fur-chin asset', () async {
+  test('#159 AC-8, #169 AC-4: four expressions, each a no-fur asset', () async {
     expect(LogoExpression.values, hasLength(4));
     for (final expression in LogoExpression.values) {
       expect(
         expression.assetPath,
-        'assets/logo/scaredycat_${expression.name}_fur_chin.svg',
+        'assets/logo/scaredycat_${expression.name}.svg',
       );
+      expect(expression.assetPath, isNot(contains('_fur_chin')));
       final svg = await rootBundle.loadString(expression.assetPath);
       expect(svg, contains('<svg'));
     }
   });
 
-  test('#159 AC-15: the logo sizes are 40 and 120', () {
-    expect(AppSizes.logoMark, 40);
+  test('#169 AC-1: the logo sizes are 56 and 120', () {
+    expect(AppSizes.logoMark, 56);
     expect(AppSizes.logoHero, 120);
   });
 
