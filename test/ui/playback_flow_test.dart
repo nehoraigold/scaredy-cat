@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/scare_countdown_hero.dart';
+import 'package:scaredy_cat/ui/screens/ready_screen.dart';
 
 import '../fakes/scare_at.dart';
 import 'app_harness.dart';
@@ -61,7 +62,9 @@ void main() {
     expect(find.text('0:00:06'), findsOneWidget);
   });
 
-  testWidgets('AC-37: another movie starts fresh after Back', (tester) async {
+  testWidgets('AC-37: another movie starts fresh after Back and a confirm', (
+    tester,
+  ) async {
     final app = await _openMovie(tester, _movieA.title);
     await _watch(tester);
     app.clock.tickAt(seconds(7));
@@ -73,7 +76,10 @@ void main() {
 
     expect(find.text(_watchMovie), findsOneWidget);
     expect(find.text('0:00:07'), findsNothing);
-    await _watch(tester);
+    await openSwitchSheet(tester);
+    await chooseOnSwitchSheet(tester);
+    await tester.tap(find.text(ReadyScreen.startLabel));
+    await tester.pumpAndSettle();
     expect(find.text(_start), findsOneWidget);
   });
 }

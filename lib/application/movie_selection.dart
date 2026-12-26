@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart';
 
 import 'package:scaredy_cat/domain/movie.dart';
 
-/// The movie the viewer last opened; playback follows it.
+/// The movie the viewer chose to watch; playback follows it.
 class MovieSelection extends ChangeNotifier implements ValueListenable<Movie?> {
   Movie? _value;
 

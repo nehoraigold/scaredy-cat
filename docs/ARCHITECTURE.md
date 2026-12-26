@@ -95,7 +95,9 @@ State holders in `application/` are `ChangeNotifier`s exposed with `provider`, a
 
 Widgets in lib/ui/components/ take data and callbacks through their constructors and never read providers; only screens watch state holders (why: #51).
 
-The now-playing bar appears only through NowPlayingSlot, the one widget outside screens/ that watches state holders, which AppShell shows above the navigation bar; the playing movie's screen never shows it (why: #70).
+The now-playing bar appears only through NowPlayingSlot, the one widget outside screens/ that watches state holders, which AppShell shows above the navigation bar and another movie's Movie screen shows at its bottom; the playing movie's screen never shows it (why: #70, #164).
+
+Opening a movie's screen never changes playback: only Watch Movie selects a movie (ReadyRoute.open), it asks first through SwitchMovieSheet while another movie plays or is paused, and a Movie screen's layout comes only from SessionOwnership (why: #164).
 
 Headings shown in upper case use CapsHeading, and other upper-case text uses CapsText, the one place that upper-cases visible text and keeps the written text as the semantics label (why: #115).
 
