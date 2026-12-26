@@ -9,6 +9,7 @@ import 'package:scaredy_cat/ui/theme/app_theme.dart';
 
 import '../fakes/sample_movies.dart';
 import '../ui/app_harness.dart';
+import '../ui/watch_movie.dart';
 
 final _quiet = SampleMovies.quietFilm.title;
 final _haunting = SampleMovies.haunting.title;
@@ -16,9 +17,11 @@ final _haunting = SampleMovies.haunting.title;
 PlaybackController _controller(WidgetTester tester) =>
     tester.element(find.byType(MaterialApp)).read<PlaybackController>();
 
+/// Opens the Ready screen too, because only Watch Movie selects a movie.
 Future<void> _mountAndOpen(WidgetTester tester, AppHarness app) async {
   await app.pump(tester);
   await app.openMovie(tester, _quiet);
+  await openReadyScreen(tester);
 }
 
 void main() {

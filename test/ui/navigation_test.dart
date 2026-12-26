@@ -12,7 +12,7 @@ NavigatorState _navigator(WidgetTester tester) =>
 
 void main() {
   group('AC-10: select a movie, start the timer and go back', () {
-    testWidgets('AC-10: tapping a movie tile selects that movie', (
+    testWidgets('EC-11: a movie tile opens it, and Watch Movie selects it', (
       tester,
     ) async {
       final selection = MovieSelection();
@@ -24,9 +24,11 @@ void main() {
 
       await tester.tap(find.text(testMovie.title));
       await tester.pumpAndSettle();
-
-      expect(selection.value, same(testMovie));
       expect(find.byType(MovieScreen), findsOneWidget);
+      expect(selection.value, isNull);
+
+      await openReadyScreen(tester);
+      expect(selection.value, same(testMovie));
     });
 
     testWidgets('AC-10: Back keeps the selection and the running timer', (
@@ -69,7 +71,7 @@ void main() {
     _navigator(tester).pop();
     await tester.pumpAndSettle();
 
-    expect(selection.value, same(testMovie));
+    expect(selection.value, isNull);
     expect(_navigator(tester).canPop(), isFalse);
   });
 }

@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:scaredy_cat/application/background_warning_check.dart';
 import 'package:scaredy_cat/application/haptic_check_controller.dart';
+import 'package:scaredy_cat/application/movie_selection.dart';
 import 'package:scaredy_cat/domain/background_warning_permission.dart';
 import 'package:scaredy_cat/domain/haptic_device.dart';
 import 'package:scaredy_cat/domain/movie.dart';
@@ -30,11 +31,13 @@ class ReadyRoute extends MaterialPageRoute<void> {
         ),
       );
 
-  /// Pushes the Ready screen for [movie], unless this context's route is no
-  /// longer on top.
+  /// Selects [movie] for playback and pushes its Ready screen, unless this
+  /// context's route is no longer on top. Selecting a different movie ends
+  /// the current session, so callers ask first while another movie plays.
   static void open(BuildContext context, Movie movie) {
     // A second tap in the same frame would otherwise push a second route.
     if (ModalRoute.isCurrentOf(context) != true) return;
+    context.read<MovieSelection>().select(movie);
     Navigator.of(context).push(ReadyRoute._(movie));
   }
 

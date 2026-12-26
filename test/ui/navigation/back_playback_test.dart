@@ -60,7 +60,7 @@ void main() {
     expect(_playback(tester).isPlaying, isTrue);
   });
 
-  testWidgets('AC-9: opening a different movie resets playback', (
+  testWidgets('AC-9: opening a different movie keeps playback running', (
     tester,
   ) async {
     final app = await _watchMovieA(tester);
@@ -69,8 +69,8 @@ void main() {
     await app.openMovie(tester, _movieB.title);
 
     expect(find.text('Watch Movie'), findsOneWidget);
-    expect(_playback(tester).isPlaying, isFalse);
-    expect(_playback(tester).elapsed, Duration.zero);
+    expect(_playback(tester).isPlaying, isTrue);
+    expect(_playback(tester).elapsed, seconds(3));
   });
 
   testWidgets('E-7: Back with a search typed shows the list', (tester) async {

@@ -105,8 +105,8 @@ class PlaybackController extends ChangeNotifier {
     notifyListeners();
   }
 
-  // Null means no movie has been opened yet. Going Back leaves the selection
-  // as it was, so a viewer browsing the list mid-movie still gets warned.
+  // Null means no movie has been watched yet. A new selection comes only from
+  // Watch Movie, which has already asked before replacing a running session.
   void _onSelectionChanged() {
     final movie = _selection.value;
     if (movie == null || identical(movie, _movie)) return;
