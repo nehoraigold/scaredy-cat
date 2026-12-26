@@ -14,7 +14,7 @@ The app is used **in a dark movie theater, mid-movie, often while scared**. That
 
 ## Logo
 
-The artwork lives in `docs/design/logo/`: six expressions, each in three versions. The app bundles only the **fur with chin outline** version (`_fur_chin`), because it works on any background, so no screen can show a version on a background it doesn't support.
+The artwork lives in `docs/design/logo/`: six expressions, each in three versions. The app bundles only the **no-fur** version (`scaredycat_<expression>.svg`), because every screen is dark. Its face is see-through, so it only sits on `background` (near-black), never on a card, a light fill or a gradient.
 - **Expressions in the app:** normal (the Movies header and About), peeking (Movies loading), confused (Movies empty: no search match or an empty list), frustrated (Movies error and offline). Peeking right and exasperated stay unused. Movie, Ready and the timer show no logo, so the timer stays glanceable.
 - **`ScaredyCatLogo`** is the only component that draws it, from a `LogoExpression` and an `AppSizes` size: `logoMark` beside the name, `logoHero` in status views and About. The sizes never scale with text.
 - **Always decorative:** hidden from screen readers, because the text beside it says everything. An error is never shown by the cat alone.
