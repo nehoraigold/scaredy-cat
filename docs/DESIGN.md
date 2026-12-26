@@ -56,6 +56,7 @@ Severity and state are never color alone: they always come with a label or an ic
 | Movies | Search and pick a movie | loading, error/offline, empty search, list |
 | Movie | Scare summary, scare list and Watch | idle, playing, paused, finished |
 | Ready | Start the timer when the movie itself begins, and test vibration first | not tested, vibration sent, not felt, unavailable; background warnings not asked, on, off |
+| Settings | Adjust how the app behaves; each change saves at once | empty, sections, save error |
 | About | App info | — |
 
 **Layouts (target):** every screen has `screenEdge` on each side and `stackGap` between blocks, with `AppHeader` or a back row on top.
@@ -75,6 +76,15 @@ Severity and state are never color alone: they always come with a label or an ic
 - **Loading, error, empty:** centered, the state's cat at `logoHero` (peeking, frustrated or confused) with `stackGap` below, one line of `title`, one line of `textMuted`, and for errors a "Try again" `PrimaryActionButton`. Loading has no spinner: the peeking cat and "Loading movies..." replace it. The text alone carries the meaning.
 
 **About layout:** the normal cat at `logoHero`, left-aligned, `stackGap`, then the `headline` heading, `body` text, `screenEdge` sides, `xl` top and bottom, `stackGap` between them, safe-area aware.
+
+**Settings layout:** the middle bottom-nav tab (`settings_outlined`, filled `settings` when selected). The same chrome as About (no cat): `screenEdge` sides, `xl` top and bottom, safe-area aware, scrolling as a whole, a `headline` heading "Settings" (a header for screen readers), then `stackGap`, then one `SettingsSectionView` per section with `stackGap` between them. There is no Save button: a change saves at once and survives a restart.
+- **Empty** (no sections yet): the heading, then a centered `StatusView` with no cat and no action: "Nothing to adjust yet" / "Settings will appear here as they are added."
+- **Loading:** none. A row shows its default until the stored value is read. A failed read keeps the default, with no error.
+- **Save error:** a failed save puts the row back and shows a `StatusCard` above the sections (`error_outline_rounded`, "Couldn't save that setting. Try again.", `error` styling), which fades out on the next successful change (instant with reduce-motion). No snackbar or dialog.
+- `SettingsSectionView`: a `SectionHeading`, an `sm` gap, then its rows with `sm` gaps.
+- `SettingsRow`: the shell of every setting: `surfaceContainer` fill, `outline` border, `card` radius (like `MovieCard`), at least `settingsRowHeight` high and growing with large text, `md` side padding, the title in `title`, optional one-line help text in muted body, and the control on the trailing side. The whole row is the tap target and screen readers hear it as one node: title, help text, then the control's state. Later control kinds reuse this shell.
+- `SettingsSwitchRow`: a `SettingsRow` with a `Switch` (`accent` when on). A tap on the row or the switch flips it once. An off switch draws its thumb and track border in `textMuted` (`AppSwitchTheme`), because `outline` is too faint on a card.
+- Setting titles and help text stay spoiler-free.
 
 ## Accessibility
 

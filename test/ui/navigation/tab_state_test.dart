@@ -125,7 +125,7 @@ void main() {
     await searchMovies(tester, 'haunt');
 
     await tapTab(tester, 'About');
-    expect(selectedTab(tester), 1);
+    expect(selectedTab(tester), 2);
     expect(find.byType(AboutScreen), findsOneWidget);
 
     await tapTab(tester, 'Movies');

@@ -1,0 +1,21 @@
+import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
+import 'package:shared_preferences_platform_interface/types.dart';
+
+/// A platform store whose bool reads and writes throw [error], as a failing
+/// native store or browser storage would.
+final class ThrowingSharedPreferences extends InMemorySharedPreferencesAsync {
+  ThrowingSharedPreferences(this.error) : super.empty();
+
+  final Object error;
+
+  @override
+  Future<bool?> getBool(String key, SharedPreferencesOptions options) =>
+      Future.error(error);
+
+  @override
+  Future<bool> setBool(
+    String key,
+    bool value,
+    SharedPreferencesOptions options,
+  ) => Future.error(error);
+}

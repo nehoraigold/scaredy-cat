@@ -30,6 +30,7 @@ final class LayerRule {
 const _pluginPackages = [
   'package:flutter_local_notifications/',
   'package:timezone/',
+  'package:shared_preferences/',
 ];
 
 /// The dependency rule `ui → application → domain ← data`, with only the

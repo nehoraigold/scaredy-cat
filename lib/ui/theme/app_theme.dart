@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/theme/app_color_scheme.dart';
 import 'package:scaredy_cat/ui/theme/app_navigation_bar_theme.dart';
+import 'package:scaredy_cat/ui/theme/app_switch_theme.dart';
 import 'package:scaredy_cat/ui/theme/app_typography.dart';
 
 /// The app's [ThemeData], in one place so the app and golden tests share it.
@@ -13,6 +14,7 @@ abstract final class AppTheme {
       AppColorScheme.dark,
       AppTypography.textTheme,
     ),
+    switchTheme: AppSwitchTheme.of(AppColorScheme.dark),
     filledButtonTheme: const FilledButtonThemeData(style: _silent),
     elevatedButtonTheme: const ElevatedButtonThemeData(style: _silent),
     outlinedButtonTheme: const OutlinedButtonThemeData(style: _silent),

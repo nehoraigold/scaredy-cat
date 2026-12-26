@@ -33,7 +33,7 @@ void main() {
     await _tapTab(tester, 'About');
     expect(find.byType(AboutScreen), findsOneWidget);
     expect(find.byType(MoviesScreen), findsNothing);
-    expect(_selectedIndex(tester), 1);
+    expect(_selectedIndex(tester), 2);
 
     await _tapTab(tester, 'Movies');
     expect(find.byType(MoviesScreen), findsOneWidget);

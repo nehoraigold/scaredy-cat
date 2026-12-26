@@ -6,6 +6,7 @@ import 'package:scaredy_cat/application/background_warnings.dart';
 import 'package:scaredy_cat/application/movie_list_controller.dart';
 import 'package:scaredy_cat/application/movie_selection.dart';
 import 'package:scaredy_cat/application/playback_controller.dart';
+import 'package:scaredy_cat/application/settings_save_status.dart';
 import 'package:scaredy_cat/domain/app_visibility.dart';
 import 'package:scaredy_cat/domain/background_warning_permission.dart';
 import 'package:scaredy_cat/domain/background_warning_scheduler.dart';
@@ -57,6 +58,7 @@ class ScaredyCatApp extends StatelessWidget {
           value: backgroundWarningPermission,
         ),
         ChangeNotifierProvider(create: (_) => MovieSelection()),
+        ChangeNotifierProvider(create: (_) => SettingsSaveStatus()),
         ChangeNotifierProvider(
           create: (context) => PlaybackController(
             selection: context.read<MovieSelection>(),

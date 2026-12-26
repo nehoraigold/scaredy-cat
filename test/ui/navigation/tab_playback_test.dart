@@ -98,6 +98,9 @@ void main() {
     await tester.tap(find.text('About'));
     await tester.pump();
     await _tick(tester, app, seconds(60));
+    // Until Back's transition ends the shell is shifted left, which puts the
+    // first of three tabs off screen.
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Movies'));
     await tester.pumpAndSettle();
     await app.openMovie(tester, _movie.title);

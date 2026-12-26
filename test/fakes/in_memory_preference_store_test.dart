@@ -1,0 +1,43 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:scaredy_cat/domain/preference_store.dart';
+import 'package:scaredy_cat/domain/preference_store_failure.dart';
+
+import 'in_memory_preference_store.dart';
+
+void main() {
+  late InMemoryPreferenceStore fake;
+  late PreferenceStore store;
+
+  setUp(() {
+    fake = InMemoryPreferenceStore();
+    store = fake;
+  });
+
+  test(
+    'AC-5: true and false round-trip, and an unwritten key is null',
+    () async {
+      expect(await store.readBool('k'), isNull);
+
+      await store.writeBool('k', value: true);
+      expect(await store.readBool('k'), isTrue);
+
+      await store.writeBool('k', value: false);
+      expect(await store.readBool('k'), isFalse);
+    },
+  );
+
+  test('the failure switches throw the matching failure', () async {
+    fake
+      ..failReads = true
+      ..failWrites = true;
+
+    await expectLater(
+      store.readBool('k'),
+      throwsA(isA<PreferenceReadFailure>()),
+    );
+    await expectLater(
+      store.writeBool('k', value: true),
+      throwsA(isA<PreferenceWriteFailure>()),
+    );
+  });
+}

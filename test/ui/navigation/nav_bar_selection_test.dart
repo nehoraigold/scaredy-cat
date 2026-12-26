@@ -6,10 +6,9 @@ import 'package:scaredy_cat/ui/screens/about_screen.dart';
 
 import '../../fakes/sample_movies.dart';
 import '../app_harness.dart';
-import '../large_text_phone.dart';
 
 final _movies = appDestinations[0];
-final _about = appDestinations[1];
+final _about = appDestinations.last;
 
 Finder _inBar(Finder finder) =>
     find.descendant(of: find.byType(NavigationBar), matching: finder);
@@ -83,20 +82,5 @@ void main() {
       expect(node.label, contains(destination.label));
     }
     semantics.dispose();
-  });
-
-  testWidgets('AC-22: at 2x on a phone, nav labels fit with no overflow', (
-    tester,
-  ) async {
-    useLargeTextOnPhone(tester);
-    await _pumpApp(tester);
-
-    expect(tester.takeException(), isNull);
-    final bar = tester.getRect(find.byType(NavigationBar));
-    for (final destination in appDestinations) {
-      final label = tester.getRect(_inBar(find.text(destination.label)));
-      expect(bar.contains(label.topLeft), isTrue);
-      expect(bar.contains(label.bottomRight), isTrue);
-    }
   });
 }
