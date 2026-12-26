@@ -25,7 +25,7 @@ void main() {
     tester,
   ) async {
     useLargeTextOnPhone(tester);
-    final selection = await pumpMoviesScreen(tester, _movies);
+    await pumpMoviesScreen(tester, _movies);
     final lastCard = movieCardFor(_movies.last.title);
 
     await tester.scrollUntilVisible(
@@ -38,8 +38,10 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(tester.takeException(), isNull);
-    expect(selection.value, _movies.last);
-    expect(find.byType(MovieScreen), findsOneWidget);
+    expect(
+      tester.widget<MovieScreen>(find.byType(MovieScreen)).movie,
+      _movies.last,
+    );
   });
 
   testWidgets('AC-20: at 2x text the empty state is whole and reachable', (

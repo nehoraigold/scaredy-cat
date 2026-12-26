@@ -117,7 +117,7 @@ void main() {
     expect(find.text('NO MORE WARNINGS'), findsOneWidget);
   });
 
-  testWidgets('E-5: opening another movie resets playback and the bar', (
+  testWidgets('E-5: opening another movie keeps playback and the bar', (
     tester,
   ) async {
     final app = await playThenLeave(tester);
@@ -125,7 +125,8 @@ void main() {
     await app.openMovie(tester, otherMovie.title);
     await app.systemBack(tester);
 
-    expect(nowPlayingBar, findsNothing);
+    expect(nowPlayingBar, findsOneWidget);
+    expect(find.text('02:05'), findsOneWidget);
   });
 
   testWidgets('E-9: switching tabs keeps the bar and its state', (

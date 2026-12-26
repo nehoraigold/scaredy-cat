@@ -111,7 +111,7 @@ void main() {
     expect(app.alert.warned, [_movie.jumpScares.single]);
   });
 
-  testWidgets('AC-13: opening a different movie after tabs resets playback', (
+  testWidgets('AC-13: opening a different movie after tabs keeps playback', (
     tester,
   ) async {
     final app = await _watchUntil(tester, seconds(30));
@@ -121,7 +121,7 @@ void main() {
     await app.openMovie(tester, _other.title);
 
     expect(find.text('Watch Movie'), findsOneWidget);
-    expect(_playback(tester).isPlaying, isFalse);
-    expect(_playback(tester).elapsed, Duration.zero);
+    expect(_playback(tester).isPlaying, isTrue);
+    expect(_playback(tester).elapsed, seconds(30));
   });
 }

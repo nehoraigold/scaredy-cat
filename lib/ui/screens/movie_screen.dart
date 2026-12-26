@@ -1,6 +1,10 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import 'package:scaredy_cat/application/movie_selection.dart';
 import 'package:scaredy_cat/application/playback_controller.dart';
+import 'package:scaredy_cat/application/session_ownership.dart';
 import 'package:scaredy_cat/domain/jump_scare_schedule.dart';
 import 'package:scaredy_cat/domain/jump_scare_tally.dart';
 import 'package:scaredy_cat/domain/movie.dart';
@@ -9,7 +13,9 @@ import 'package:scaredy_cat/ui/components/movie_details.dart';
 import 'package:scaredy_cat/ui/components/primary_action_button.dart';
 import 'package:scaredy_cat/ui/components/scare_summary.dart';
 import 'package:scaredy_cat/ui/components/section_heading.dart';
+import 'package:scaredy_cat/ui/components/switch_movie_sheet.dart';
 import 'package:scaredy_cat/ui/formatting/movie_detail_lines.dart';
+import 'package:scaredy_cat/ui/navigation/now_playing_slot.dart';
 import 'package:scaredy_cat/ui/navigation/ready_route.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/movie_timer_layout.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/movie_title_row.dart';
@@ -29,22 +35,53 @@ class MovieScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final playback = context.watch<PlaybackController>();
+    final playing = context.watch<MovieSelection>().value;
+    final ownership = SessionOwnership.of(
+      movie,
+      selected: playing,
+      status: playback.status,
+    );
+    if (ownership == SessionOwnership.own) {
+      return Scaffold(
+        body: SafeArea(child: MovieTimerLayout(movie.title, playback)),
+      );
+    }
     return Scaffold(
       body: SafeArea(
-        child: playback.hasStarted
-            ? MovieTimerLayout(movie.title, playback)
-            : _idleLayout(context),
+        child: _idleLayout(
+          context,
+          onWatch: () => unawaited(_watch(context, ownership, playing)),
+        ),
       ),
+      bottomNavigationBar: const SafeArea(top: false, child: NowPlayingSlot()),
     );
   }
 
-  Widget _idleLayout(BuildContext context) {
+  // Browsing never touches playback, so replacing a session that is still
+  // running needs the viewer's say-so first.
+  Future<void> _watch(
+    BuildContext context,
+    SessionOwnership ownership,
+    Movie? playing,
+  ) async {
+    if (ModalRoute.isCurrentOf(context) != true) return;
+    if (ownership == SessionOwnership.taken && playing != null) {
+      final confirmed = await SwitchMovieSheet.show(
+        context,
+        playingTitle: playing.title,
+      );
+      if (!confirmed || !context.mounted) return;
+    }
+    ReadyRoute.open(context, movie);
+  }
+
+  Widget _idleLayout(BuildContext context, {required VoidCallback onWatch}) {
     final jumpScares = JumpScareSchedule(movie.jumpScares).inTimeOrder;
     final details = MovieDetailLines.of(movie);
     final blocks = <Widget>[
       MovieTitleRow(movie.title),
       if (details.isNotEmpty) MovieDetails(details),
-      ..._idleBlocks(context),
+      ..._idleBlocks(context, onWatch),
       if (jumpScares.isNotEmpty) const SectionHeading(jumpScaresHeading),
       for (final jumpScare in jumpScares) JumpScareTile(jumpScare),
     ];
@@ -58,14 +95,14 @@ class MovieScreen extends StatelessWidget {
     );
   }
 
-  List<Widget> _idleBlocks(BuildContext context) {
+  List<Widget> _idleBlocks(BuildContext context, VoidCallback onWatch) {
     final tally = JumpScareTally(movie.jumpScares);
     return [
       if (!tally.isEmpty) ScareSummary(tally),
       PrimaryActionButton(
         label: watchLabel,
         icon: Icons.play_arrow_rounded,
-        onPressed: () => ReadyRoute.open(context, movie),
+        onPressed: onWatch,
       ),
       Text(
         watchHint,

@@ -98,7 +98,9 @@ Widgets in lib/ui/components/ take data and callbacks through their constructors
 
 Settings are entries in settingsSections (lib/ui/settings/), each row watching its own state holder; values persist only through the PreferenceStore port, a failed read means the default, and a failed write reverts the value and is reported only through SettingsSaveStatus (why: #71).
 
-The now-playing bar appears only through NowPlayingSlot, which AppShell shows above the navigation bar; the playing movie's screen never shows it (why: #70).
+The now-playing bar appears only through NowPlayingSlot, which AppShell shows above the navigation bar and another movie's Movie screen shows at its bottom; the playing movie's screen never shows it (why: #70, #164).
+
+Opening a movie's screen never changes playback: only Watch Movie selects a movie (ReadyRoute.open), it asks first through SwitchMovieSheet while another movie plays or is paused, and a Movie screen's layout comes only from SessionOwnership (why: #164).
 
 Headings shown in upper case use CapsHeading, and other upper-case text uses CapsText, the one place that upper-cases visible text and keeps the written text as the semantics label (why: #115).
 

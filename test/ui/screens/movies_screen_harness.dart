@@ -8,7 +8,7 @@ import 'package:scaredy_cat/ui/screens/movies_screen.dart';
 import '../material_app_harness.dart';
 
 /// Pumps [MoviesScreen] over [movies], with the providers that a pushed movie
-/// screen needs, and returns the selection that opening a movie updates.
+/// screen needs, and returns the selection that Watch Movie updates.
 Future<MovieSelection> pumpMoviesScreen(
   WidgetTester tester,
   List<Movie> movies,

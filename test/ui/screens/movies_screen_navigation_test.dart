@@ -13,6 +13,9 @@ const _three = [SampleMovies.haunting, _alien, SampleMovies.quietFilm];
 Finder _inCard(Movie movie, Finder part) =>
     find.descendant(of: movieCardFor(movie.title), matching: part);
 
+Movie _openedMovie(WidgetTester tester) =>
+    tester.widget<MovieScreen>(find.byType(MovieScreen)).movie;
+
 final _cardParts = <String, Finder Function(Movie)>{
   'title': (movie) => _inCard(movie, find.text(movie.title)),
   'subtitle': (movie) => _inCard(movie, find.textContaining('jump scare')),
@@ -24,29 +27,36 @@ void main() {
   group('AC-2: a tap anywhere on the card opens the movie', () {
     for (final MapEntry(key: part, value: finderFor) in _cardParts.entries) {
       testWidgets('AC-2: tapping the $part', (tester) async {
-        final selection = await pumpMoviesScreen(tester, _three);
+        await pumpMoviesScreen(tester, _three);
 
         await tester.tap(finderFor(_alien));
         await tester.pumpAndSettle();
 
-        expect(
-          tester.widget<MovieScreen>(find.byType(MovieScreen)).movie,
-          _alien,
-        );
-        expect(selection.value, _alien);
+        expect(_openedMovie(tester), _alien);
       });
     }
 
     testWidgets('AC-2: tapping the padding', (tester) async {
-      final selection = await pumpMoviesScreen(tester, _three);
+      await pumpMoviesScreen(tester, _three);
       final card = tester.getRect(movieCardFor(_alien.title));
 
       await tester.tapAt(card.topLeft + const Offset(4, 4));
       await tester.pumpAndSettle();
 
-      expect(selection.value, _alien);
-      expect(find.byType(MovieScreen), findsOneWidget);
+      expect(_openedMovie(tester), _alien);
     });
+  });
+
+  testWidgets('EC-11: opening a movie leaves the selection alone', (
+    tester,
+  ) async {
+    final selection = await pumpMoviesScreen(tester, _three);
+
+    await tester.tap(movieCardFor(_alien.title));
+    await tester.pumpAndSettle();
+
+    expect(_openedMovie(tester), _alien);
+    expect(selection.value, isNull);
   });
 
   testWidgets('AC-3: the 2nd card opens the 2nd movie', (tester) async {
@@ -55,10 +65,7 @@ void main() {
     await tester.tap(find.byType(MovieCard).at(1));
     await tester.pumpAndSettle();
 
-    expect(
-      tester.widget<MovieScreen>(find.byType(MovieScreen)).movie,
-      _three[1],
-    );
+    expect(_openedMovie(tester), _three[1]);
   });
 
   testWidgets('AC-4: two quick taps push only one movie screen', (
