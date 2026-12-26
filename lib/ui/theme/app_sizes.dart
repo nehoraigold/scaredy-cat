@@ -6,7 +6,7 @@ abstract final class AppSizes {
   static const double playbackControlIcon = 40;
   static const double progressBar = 6;
   static const double statusCardIcon = 32;
-  static const double logoMark = 40;
+  static const double logoMark = 56;
   static const double logoHero = 120;
   static const double settingsRowHeight = 72;
 

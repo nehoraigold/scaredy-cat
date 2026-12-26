@@ -9,6 +9,7 @@ const _bundled = 'assets/logo';
 const _source = 'docs/design/logo';
 const _component = 'ui/components/scaredy_cat_logo.dart';
 const _names = 'ui/components/logo_expression.dart';
+const _fur = '_fur';
 
 /// Flashing or glowing effects a dark theater must never see behind the cat.
 final _brightEffects = RegExp(
@@ -25,7 +26,8 @@ List<String> _fileNames(String folder) =>
       ..sort();
 
 void main() {
-  test('#159 AC-9: assets/logo/ bundles exactly the 4 fur-chin SVGs', () {
+  test('#159 AC-9, #169 AC-5: assets/logo/ bundles exactly the 4 no-fur '
+      'SVGs', () {
     final expected = [
       for (final expression in LogoExpression.values)
         expression.assetPath.split('/').last,
@@ -40,6 +42,17 @@ void main() {
       );
     }
     expect(File('pubspec.yaml').readAsStringSync(), contains('- $_bundled/'));
+    expect(_fileNames(_bundled).where((name) => name.contains(_fur)), isEmpty);
+  });
+
+  test('#169 AC-6: neither lib/ nor pubspec.yaml names a fur version', () {
+    final naming = [
+      for (final file in SourceFile.allUnder('lib'))
+        if (file.source.contains(_fur)) file.libPath,
+    ];
+
+    expect(naming, isEmpty);
+    expect(File('pubspec.yaml').readAsStringSync(), isNot(contains(_fur)));
   });
 
   test('#159 AC-10: only ScaredyCatLogo imports flutter_svg', () {
