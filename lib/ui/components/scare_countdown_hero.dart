@@ -67,7 +67,7 @@ class _FinishedIcon extends StatelessWidget {
     child: Icon(
       Icons.check_circle_outline_rounded,
       size: AppSizes.statusIcon,
-      color: Theme.of(context).colorScheme.primary,
+      color: Theme.of(context).colorScheme.secondary,
     ),
   );
 }

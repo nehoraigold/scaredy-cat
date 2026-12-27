@@ -37,7 +37,7 @@ void main() {
     expect(find.text('00:42'), findsNothing);
   });
 
-  testWidgets('AC-5: finished shows the label and an accent check only', (
+  testWidgets('AC-5, #199 AC-11: finished shows the label and a check only', (
     tester,
   ) async {
     await _pumpHero(tester, PlaybackStatus.finished, _left42);
@@ -46,7 +46,7 @@ void main() {
     expect(find.text('00:42'), findsNothing);
     final icon = tester.widget<Icon>(_checkIcon);
     final scheme = appTheme(tester, _checkIcon).colorScheme;
-    expect(icon.color, scheme.primary);
+    expect(icon.color, scheme.secondary);
   });
 
   testWidgets('AC-8: the labels are live regions; the check is hidden', (

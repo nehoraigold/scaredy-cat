@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-/// The bottom navigation bar's look. The selected tab is `primary` with a
+/// The bottom navigation bar's look. The selected tab is `secondary` with a
 /// heavier label, so selection shows by weight and icon shape, not color
 /// alone.
 ///
@@ -16,12 +16,12 @@ abstract final class AppNavigationBarTheme {
         indicatorColor: colors.surfaceContainerHighest,
         labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
         iconTheme: WidgetStateProperty.fromMap({
-          WidgetState.selected: IconThemeData(color: colors.primary),
+          WidgetState.selected: IconThemeData(color: colors.secondary),
           WidgetState.any: IconThemeData(color: colors.onSurfaceVariant),
         }),
         labelTextStyle: WidgetStateProperty.fromMap({
           WidgetState.selected: text.labelLarge?.copyWith(
-            color: colors.primary,
+            color: colors.secondary,
             fontWeight: _selectedLabelWeight,
           ),
           WidgetState.any: text.labelLarge?.copyWith(

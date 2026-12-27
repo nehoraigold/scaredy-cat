@@ -56,7 +56,7 @@ void main() {
     expect(_checkIcon, findsNothing);
   });
 
-  testWidgets('AC-6: finished shows the label and an accent check', (
+  testWidgets('AC-6, #199 AC-11: finished shows the label and a check', (
     tester,
   ) async {
     await pumpBar(tester, PlaybackStatus.finished, secondsLeft(42));
@@ -64,7 +64,7 @@ void main() {
     expect(find.text('THE MOVIE IS OVER'), findsOneWidget);
     expect(find.text(barTitle), findsOneWidget);
     expect(_timeLike, findsNothing);
-    expect(tester.widget<Icon>(_checkIcon).color, barScheme(tester).primary);
+    expect(tester.widget<Icon>(_checkIcon).color, barScheme(tester).secondary);
   });
 
   testWidgets('E-1: a very long title ellipsizes on one line', (tester) async {

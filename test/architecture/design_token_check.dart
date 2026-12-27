@@ -23,6 +23,8 @@ final class DesignTokenCheck {
     RegExp(r'\bColors\.'),
     RegExp(r'\bAppColors\.'),
     RegExp(r'''fontFamily\s*:\s*['"]'''),
+    RegExp(r'\bColor\(\s*0x'),
+    RegExp(r'\b(Linear|Radial|Sweep)Gradient\('),
     RegExp('\\b($_sizeArguments)\\s*:\\s*-?\\d'),
     RegExp(r'EdgeInsets\.\w+\(\s*-?\d'),
     RegExp(r'(Border)?Radius\.circular\(\s*-?\d'),

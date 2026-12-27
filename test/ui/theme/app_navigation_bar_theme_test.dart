@@ -19,13 +19,13 @@ void main() {
     expect(theme.labelBehavior, NavigationDestinationLabelBehavior.alwaysShow);
   });
 
-  test('AC-14: selected is primary, unselected is onSurfaceVariant', () {
-    expect(theme.iconTheme!.resolve(_selected)!.color, _colors.primary);
+  test('#199 AC-11: selected is secondary, unselected onSurfaceVariant', () {
+    expect(theme.iconTheme!.resolve(_selected)!.color, _colors.secondary);
     expect(
       theme.iconTheme!.resolve(_unselected)!.color,
       _colors.onSurfaceVariant,
     );
-    expect(theme.labelTextStyle!.resolve(_selected)!.color, _colors.primary);
+    expect(theme.labelTextStyle!.resolve(_selected)!.color, _colors.secondary);
     expect(
       theme.labelTextStyle!.resolve(_unselected)!.color,
       _colors.onSurfaceVariant,
