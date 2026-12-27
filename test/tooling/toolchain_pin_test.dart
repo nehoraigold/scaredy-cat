@@ -7,6 +7,7 @@ const _sharedSetup = 'uses: ./.github/actions/setup-flutter';
 const _flutterWorkflows = [
   '.github/workflows/ci.yml',
   '.github/workflows/agent.yml',
+  '.github/workflows/ios-build.yml',
 ];
 
 String _read(String path) => File(path).readAsStringSync();
@@ -35,7 +36,7 @@ void main() {
     expect(_pinnedVersion(), matches(RegExp(r'^\d+\.\d+\.\d+$')));
   });
 
-  test('AC-2: ci.yml and agent.yml use the shared setup action', () {
+  test('AC-2: every Flutter workflow uses the shared setup action', () {
     for (final path in _flutterWorkflows) {
       final workflow = _read(path);
       expect(workflow, contains(_sharedSetup), reason: path);
@@ -64,6 +65,15 @@ void main() {
       lines[setupLine + 1].trim(),
       "if: steps.gate.outputs.go == 'true' && inputs.setup_flutter",
     );
+  });
+
+  test('AC-5: every workflow that runs Flutter is a checked workflow', () {
+    final runsFlutter = RegExp(r'setup-flutter|flutter (pub|build|test)');
+    final flutterWorkflows = _yamlFilesUnder('.github/workflows')
+        .where((file) => runsFlutter.hasMatch(file.readAsStringSync()))
+        .map((file) => file.path);
+
+    expect(flutterWorkflows, unorderedEquals(_flutterWorkflows));
   });
 
   test('AC-7: CI enforces the lockfile', () {
