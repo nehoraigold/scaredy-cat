@@ -51,6 +51,10 @@ Depends on: #3, #4
 
 When a tech plan changes files that another open issue's plan or PR also changes, the architect adds `Depends on:` for that issue, unless that issue already depends on this one. The automation won't hand the issue to any stage until every listed issue is closed. Each merge runs the pipeline straight away, so dependent work starts as soon as it's unblocked. Whoever first notices a dependency (the PM, the architect, QA or the developer) adds or extends that line by editing the issue body. **Don't use `blocked` for dependencies.** `blocked` is only for things outside the repo (an account, a backend change), and a human removes it.
 
+### Splitting big issues
+
+When an issue is too big for one developer run, the architect splits it into 2 to 4 issues linked with `Depends on:`, instead of planning it (see "Split what one run can't finish" in its role file). The original keeps the last part, so issues that depend on it still wait for everything. Each part gets its own plan, tests and PR based on `main`. **Don't stack PRs:** conflict checks compare PRs with `main` only, and a stack uses up the limit on open PRs.
+
 ### Platform changes
 
 `.github/` (workflows, plus the actions and scripts they run) and `.claude/` (agent roles and skills) belong to the **platform-engineer**. It runs on the owner's machine with the owner's credentials, through `/platform`, and never in CI. The Claude GitHub App has no `workflows` permission. Inline checks in `agent.yml` and `ci.yml` also skip or fail any other agent's PR that touches these paths.
