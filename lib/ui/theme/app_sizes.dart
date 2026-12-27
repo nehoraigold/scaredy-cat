@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 abstract final class AppSizes {
   static const double statusIcon = 48;
   static const double adjustTimeButtonHeight = 56;
@@ -19,6 +21,15 @@ abstract final class AppSizes {
   static const double statusCardIcon = 32;
   static const double logoMark = 56;
   static const double logoHero = 120;
+
+  /// The cat in the Movies loading, error and empty states.
+  static const double logoStatus = 128;
+
+  /// A minimum: a Movies row grows with large text.
+  static const double movieRowMinHeight = 70;
+
+  /// The chevron at the end of a Movies row, at its view box size.
+  static const Size rowChevron = Size(9, 15);
   static const double settingsRowHeight = 72;
 
   /// A minimum: the bar grows with large text.

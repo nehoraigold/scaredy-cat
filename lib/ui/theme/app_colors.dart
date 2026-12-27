@@ -75,6 +75,9 @@ abstract final class AppColors {
   /// The 1 dp lines between the rows or cells of a card.
   static const Color hairline = Color(0x17EBDBF9);
 
+  /// The chevron at the end of a list row.
+  static const Color chevron = Color(0xFF9A8BB0);
+
   /// The secondary button's fill and edge.
   static const Color secondaryFill = Color(0x17D4B5F7);
   static const Color secondaryEdge = Color(0x47D4B5F7);

@@ -3,8 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/domain/movie_load_failure.dart';
 import 'package:scaredy_cat/ui/app_shell.dart';
 import 'package:scaredy_cat/ui/components/app_glyph.dart';
-import 'package:scaredy_cat/ui/components/movie_card.dart';
 import 'package:scaredy_cat/ui/components/movie_load_error_view.dart';
+import 'package:scaredy_cat/ui/components/movie_row.dart';
 import 'package:scaredy_cat/ui/navigation/app_destination.dart';
 import 'package:scaredy_cat/ui/navigation/glass_tab_bar.dart';
 import 'package:scaredy_cat/ui/navigation/movie_route.dart';
@@ -22,7 +22,7 @@ AppDestination _tabWithTile(String label) => AppDestination(
     children: [
       Text('$label screen'),
       Builder(
-        builder: (context) => MovieCard(
+        builder: (context) => MovieRow(
           movie: testMovie,
           onTap: () => MovieRoute.open(context, testMovie),
         ),

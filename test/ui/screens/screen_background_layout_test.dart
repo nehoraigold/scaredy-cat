@@ -2,8 +2,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/domain/movie_load_failure.dart';
 import 'package:scaredy_cat/ui/app_shell.dart';
-import 'package:scaredy_cat/ui/components/movie_card.dart';
 import 'package:scaredy_cat/ui/components/movie_load_error_view.dart';
+import 'package:scaredy_cat/ui/components/movie_row.dart';
 import 'package:scaredy_cat/ui/components/screen_background.dart';
 import 'package:scaredy_cat/ui/components/status_view.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
@@ -123,7 +123,7 @@ void main() {
   ) async {
     await AppHarness(SampleMovies.two).pump(tester);
 
-    await tester.tap(find.widgetWithText(MovieCard, _movie.title));
+    await tester.tap(find.widgetWithText(MovieRow, _movie.title));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
 

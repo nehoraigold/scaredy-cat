@@ -2,7 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/ui/app_name.dart';
 import 'package:scaredy_cat/ui/components/app_header.dart';
 import 'package:scaredy_cat/ui/components/logo_expression.dart';
-import 'package:scaredy_cat/ui/components/movie_card.dart';
+import 'package:scaredy_cat/ui/components/movie_row.dart';
 import 'package:scaredy_cat/ui/screens/about_screen.dart';
 import 'package:scaredy_cat/ui/screens/movies_screen.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
@@ -66,7 +66,7 @@ void main() {
 
     for (final query in ['z', 'zz', '', 'zzz', 'quiet', 'q', 'zq']) {
       await searchMovies(tester, query);
-      final hasCards = find.byType(MovieCard).evaluate().isNotEmpty;
+      final hasCards = find.byType(MovieRow).evaluate().isNotEmpty;
       expect(_confusedCat, hasCards ? findsNothing : findsOneWidget);
     }
   });

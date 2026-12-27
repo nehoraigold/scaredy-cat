@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/movie_card.dart';
+import 'package:scaredy_cat/ui/components/movie_row.dart';
 import 'package:scaredy_cat/ui/components/section_heading.dart';
 import 'package:scaredy_cat/ui/components/status_view.dart';
 import 'package:scaredy_cat/ui/screens/movies_screen.dart';
@@ -13,7 +13,7 @@ const _noMatch = 'zzz';
 void _expectEmptyState() {
   expect(find.text(MoviesScreen.emptyTitle), findsOneWidget);
   expect(find.text(MoviesScreen.emptyDetail), findsOneWidget);
-  expect(find.byType(MovieCard), findsNothing);
+  expect(find.byType(MovieRow), findsNothing);
   expect(find.byType(SectionHeading), findsNothing);
 }
 

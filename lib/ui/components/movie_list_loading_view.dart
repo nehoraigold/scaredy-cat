@@ -11,7 +11,7 @@ class MovieListLoadingView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => const StatusView(
-    leading: ScaredyCatLogo(LogoExpression.peeking, size: AppSizes.logoHero),
+    leading: ScaredyCatLogo(LogoExpression.peeking, size: AppSizes.logoStatus),
     detail: message,
   );
 }

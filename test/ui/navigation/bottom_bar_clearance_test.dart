@@ -4,7 +4,7 @@ import 'package:provider/provider.dart';
 import 'package:scaredy_cat/application/settings_save_status.dart';
 import 'package:scaredy_cat/ui/app_shell.dart';
 import 'package:scaredy_cat/ui/components/app_glyph.dart';
-import 'package:scaredy_cat/ui/components/movie_card.dart';
+import 'package:scaredy_cat/ui/components/movie_row.dart';
 import 'package:scaredy_cat/ui/navigation/app_destination.dart';
 import 'package:scaredy_cat/ui/navigation/tab_dock.dart';
 import 'package:scaredy_cat/ui/screens/about_screen.dart';
@@ -47,7 +47,7 @@ void main() {
     await _scrollToEnd(tester);
 
     expect(
-      tester.getBottomLeft(find.byType(MovieCard).last).dy,
+      tester.getBottomLeft(find.byType(MovieRow).last).dy,
       lessThanOrEqualTo(_barTop(tester)),
     );
   });

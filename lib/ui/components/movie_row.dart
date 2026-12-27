@@ -1,0 +1,78 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/domain/movie.dart';
+import 'package:scaredy_cat/ui/components/app_glyph.dart';
+import 'package:scaredy_cat/ui/components/card_row_ink.dart';
+import 'package:scaredy_cat/ui/components/glyph_icon.dart';
+import 'package:scaredy_cat/ui/formatting/detail_separator.dart';
+import 'package:scaredy_cat/ui/formatting/format_scare_count.dart';
+import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
+import 'package:scaredy_cat/ui/theme/app_sizes.dart';
+import 'package:scaredy_cat/ui/theme/app_spacing.dart';
+import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
+
+/// One movie in the Movies card, as a row that opens the movie when tapped
+/// anywhere on it.
+class MovieRow extends StatelessWidget {
+  const MovieRow({required this.movie, required this.onTap, super.key});
+
+  final Movie movie;
+  final VoidCallback onTap;
+
+  List<String> get _details => [
+    ?movie.year,
+    formatScareCount(movie.jumpScares.length),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    // One node with one label, so the visible separator is never read out.
+    return Semantics(
+      button: true,
+      label: [movie.title, ..._details].join(DetailSeparator.spoken),
+      onTap: onTap,
+      excludeSemantics: true,
+      child: CardRowInk(onTap: onTap, child: _row(Theme.of(context))),
+    );
+  }
+
+  static const _padding = EdgeInsetsDirectional.only(
+    start: AppSpacing.rowStart,
+    end: AppSpacing.rowEnd,
+  );
+
+  Widget _row(ThemeData theme) => ConstrainedBox(
+    constraints: const BoxConstraints(minHeight: AppSizes.movieRowMinHeight),
+    child: Padding(
+      padding: _padding,
+      child: Row(
+        spacing: AppSpacing.rowGap,
+        children: [
+          Expanded(child: _text(theme.colorScheme)),
+          const GlyphIcon(
+            AppGlyph.rowChevron,
+            color: AppSurfaceColors.chevron,
+            size: AppSizes.rowChevron,
+          ),
+        ],
+      ),
+    ),
+  );
+
+  Widget _text(ColorScheme colors) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    mainAxisSize: MainAxisSize.min,
+    spacing: AppSpacing.rowTextGap,
+    children: [
+      Text(
+        movie.title,
+        style: AppContentTypography.rowTitle.copyWith(color: colors.onSurface),
+      ),
+      Text(
+        _details.join(DetailSeparator.visible),
+        style: AppContentTypography.rowDetail.copyWith(
+          color: colors.onSurfaceVariant,
+        ),
+      ),
+    ],
+  );
+}

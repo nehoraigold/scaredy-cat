@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/theme/app_typography.dart';
 
 /// The system-font text on the redesigned screens and their cards and
 /// buttons, from the redesign's exact values. Sizes, weights and line heights
@@ -10,6 +11,38 @@ abstract final class AppContentTypography {
   static const TextStyle detailLine = TextStyle(
     fontSize: 16,
     height: 1.45,
+    fontWeight: FontWeight.w400,
+    letterSpacing: 0,
+  );
+
+  /// A Movies row's title and its "year · N jump scares" detail.
+  static const TextStyle rowTitle = TextStyle(
+    fontSize: 17,
+    height: 20 / 17,
+    fontWeight: FontWeight.w600,
+    letterSpacing: -0.2,
+  );
+
+  static const TextStyle rowDetail = TextStyle(
+    fontSize: 15,
+    height: 18 / 15,
+    fontWeight: FontWeight.w400,
+    letterSpacing: 0,
+  );
+
+  /// A loading, error or empty state's title, in the display font, whose own
+  /// line box is 1.2 of its size, and its detail.
+  static const TextStyle statusTitle = TextStyle(
+    fontFamily: AppTypography.displayFamily,
+    fontSize: 24,
+    height: 1.2,
+    fontWeight: FontWeight.w600,
+    letterSpacing: 0,
+  );
+
+  static const TextStyle statusDetail = TextStyle(
+    fontSize: 17,
+    height: 20 / 17,
     fontWeight: FontWeight.w400,
     letterSpacing: 0,
   );

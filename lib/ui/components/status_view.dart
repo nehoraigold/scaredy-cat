@@ -1,7 +1,9 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
-/// The one centered layout for full-screen loading, error and empty states.
+/// The one layout for full-screen loading, error and empty states, placed
+/// by [alignment] and inset by [padding].
 ///
 /// [leading] is hidden from screen readers, so the text alone carries the
 /// meaning, and [title] and [detail] are announced together as one live
@@ -12,6 +14,8 @@ class StatusView extends StatelessWidget {
     this.leading,
     this.title,
     this.action,
+    this.alignment = Alignment.center,
+    this.padding = const EdgeInsets.all(AppSpacing.screenEdge),
     super.key,
   });
 
@@ -19,64 +23,60 @@ class StatusView extends StatelessWidget {
   final String detail;
   final String? title;
   final Widget? action;
+  final AlignmentGeometry alignment;
+  final EdgeInsetsGeometry padding;
 
   @override
   Widget build(BuildContext context) {
     final leading = this.leading;
     final action = this.action;
     // Scrolls so long copy never clips at large text scales.
-    return Center(
+    return Align(
+      alignment: alignment,
       child: SingleChildScrollView(
-        padding: const EdgeInsets.all(AppSpacing.screenEdge),
+        padding: padding,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: AppSpacing.statusGap,
           children: [
-            if (leading != null) ...[
+            if (leading != null)
               ExcludeSemantics(child: Center(child: leading)),
-              const SizedBox(height: AppSpacing.stackGap),
-            ],
-            _message(Theme.of(context)),
-            if (action != null) ...[
-              const SizedBox(height: AppSpacing.lg),
-              action,
-            ],
+            _message(Theme.of(context).colorScheme),
+            ?action,
           ],
         ),
       ),
     );
   }
 
-  Widget _message(ThemeData theme) {
+  Widget _message(ColorScheme colors) {
     final title = this.title;
     return MergeSemantics(
       child: Semantics(
         liveRegion: true,
         child: Column(
           mainAxisSize: MainAxisSize.min,
+          spacing: AppSpacing.statusDetailGap,
           children: [
-            if (title != null) ...[
+            if (title != null)
               Text(
                 title,
                 textAlign: TextAlign.center,
-                style: _titleStyle(theme),
+                style: AppContentTypography.statusTitle.copyWith(
+                  color: colors.onSurface,
+                ),
               ),
-              const SizedBox(height: AppSpacing.sm),
-            ],
             Text(
               detail,
               textAlign: TextAlign.center,
-              style: _detailStyle(theme),
+              style: AppContentTypography.statusDetail.copyWith(
+                color: colors.onSurfaceVariant,
+              ),
             ),
           ],
         ),
       ),
     );
   }
-
-  TextStyle? _titleStyle(ThemeData theme) =>
-      theme.textTheme.titleLarge?.copyWith(color: theme.colorScheme.onSurface);
-
-  TextStyle? _detailStyle(ThemeData theme) => theme.textTheme.bodyLarge
-      ?.copyWith(color: theme.colorScheme.onSurfaceVariant);
 }

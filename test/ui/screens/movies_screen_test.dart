@@ -4,7 +4,7 @@ import 'package:scaredy_cat/application/movie_search.dart';
 import 'package:scaredy_cat/domain/movie.dart';
 import 'package:scaredy_cat/domain/movies_matching_title.dart';
 import 'package:scaredy_cat/ui/components/app_header.dart';
-import 'package:scaredy_cat/ui/components/movie_card.dart';
+import 'package:scaredy_cat/ui/components/movie_row.dart';
 import 'package:scaredy_cat/ui/components/movie_search_field.dart';
 import 'package:scaredy_cat/ui/components/section_heading.dart';
 import 'package:scaredy_cat/ui/screens/movies_screen.dart';
@@ -18,7 +18,7 @@ const _hauntedHill = Movie(title: 'Haunted Hill', jumpScares: []);
 const _three = [...SampleMovies.two, _alien];
 
 void main() {
-  testWidgets('AC-1: one MovieCard per movie, in input order', (tester) async {
+  testWidgets('AC-1: one MovieRow per movie, in input order', (tester) async {
     await pumpMoviesScreen(tester, _three);
 
     expect(shownTitles(tester), [for (final movie in _three) movie.title]);
@@ -31,7 +31,7 @@ void main() {
 
     final header = tester.getRect(find.byType(AppHeader));
     final heading = tester.getRect(find.byType(SectionHeading));
-    final firstCard = tester.getRect(find.byType(MovieCard).first);
+    final firstCard = tester.getRect(find.byType(MovieRow).first);
     expect(find.byType(MovieSearchField), findsNothing);
     expect(find.text(MoviesScreen.listHeading), findsOneWidget);
     expect(header.bottom, lessThanOrEqualTo(heading.top));

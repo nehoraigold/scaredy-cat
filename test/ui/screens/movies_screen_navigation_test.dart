@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/domain/movie.dart';
-import 'package:scaredy_cat/ui/components/movie_card.dart';
+import 'package:scaredy_cat/ui/components/movie_row.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 
 import '../../fakes/sample_movies.dart';
@@ -62,7 +62,7 @@ void main() {
   testWidgets('AC-3: the 2nd card opens the 2nd movie', (tester) async {
     await pumpMoviesScreen(tester, _three);
 
-    await tester.tap(find.byType(MovieCard).at(1));
+    await tester.tap(find.byType(MovieRow).at(1));
     await tester.pumpAndSettle();
 
     expect(_openedMovie(tester), _three[1]);
@@ -91,7 +91,7 @@ void main() {
     const shortNoYear = Movie(title: 'It', jumpScares: []);
     await pumpMoviesScreen(tester, const [..._three, shortNoYear]);
 
-    for (final card in tester.widgetList(find.byType(MovieCard))) {
+    for (final card in tester.widgetList(find.byType(MovieRow))) {
       expect(
         tester.getSize(find.byWidget(card)).height,
         greaterThanOrEqualTo(kMinInteractiveDimension),

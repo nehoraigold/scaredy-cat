@@ -8,6 +8,13 @@ abstract final class AppSurfaceColors {
   /// The 1 dp line between a card's rows or cells.
   static const Color hairline = AppColors.hairline;
 
+  /// The chevron at the end of a list row: decoration inside a labeled row.
+  static const Color chevron = AppColors.chevron;
+
+  /// A pressed row in a card. The mockups don't draw it, so it reuses the
+  /// selected tab's fill.
+  static const Color rowPressed = AppColors.tabPill;
+
   /// The secondary button's fill and its 1 dp edge.
   static const Color secondaryFill = AppColors.secondaryFill;
   static const Color secondaryEdge = AppColors.secondaryEdge;

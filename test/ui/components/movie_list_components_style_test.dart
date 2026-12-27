@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/glass_surface.dart';
-import 'package:scaredy_cat/ui/components/movie_card.dart';
+import 'package:scaredy_cat/ui/components/movie_row.dart';
 import 'package:scaredy_cat/ui/components/movie_search_field.dart';
 import 'package:scaredy_cat/ui/components/section_heading.dart';
 import 'package:scaredy_cat/ui/theme/app_radius.dart';
@@ -16,9 +16,9 @@ void main() {
   ) async {
     await pumpComponent(
       tester,
-      MovieCard(movie: SampleMovies.haunting, onTap: () {}),
+      MovieRow(movie: SampleMovies.haunting, onTap: () {}),
     );
-    final colors = appTheme(tester, find.byType(MovieCard)).colorScheme;
+    final colors = appTheme(tester, find.byType(MovieRow)).colorScheme;
 
     final tile = tester.widget<ListTile>(find.byType(ListTile));
     final shape = tile.shape! as RoundedRectangleBorder;
