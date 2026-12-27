@@ -5,6 +5,9 @@ abstract final class AppRadius {
   /// The redesign's raised cards.
   static const double raisedCard = 26;
 
+  /// The Switch movie sheet, on all four corners.
+  static const double sheet = 38;
+
   /// Fully round ends: more than half of any height, so a capsule stays a
   /// capsule as it grows with large text.
   static const double capsule = 999;

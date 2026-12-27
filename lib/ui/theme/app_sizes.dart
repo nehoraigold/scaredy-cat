@@ -28,6 +28,14 @@ abstract final class AppSizes {
   /// A minimum: a Movies row grows with large text.
   static const double movieRowMinHeight = 70;
 
+  /// A jump scare row in the Movie card, counting the hairline above it as
+  /// the mockup's border-box rows do. A minimum: it grows with large text.
+  static const double scareRowHeight = 62;
+
+  /// A jump scare row's type glyph and its expand or collapse glyph.
+  static const double scareIcon = 24;
+  static const double expandIcon = 20;
+
   /// The chevron at the end of a Movies row, at its view box size.
   static const Size rowChevron = Size(9, 15);
 

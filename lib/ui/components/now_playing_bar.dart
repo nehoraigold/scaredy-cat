@@ -26,6 +26,7 @@ class NowPlayingBar extends StatefulWidget {
     required this.countdown,
     required this.progress,
     required this.onTap,
+    this.gapBelow = AppSpacing.dockGap,
     super.key,
   });
 
@@ -38,6 +39,10 @@ class NowPlayingBar extends StatefulWidget {
   /// How far the movie is, from 0 to 1, for the ring.
   final double progress;
   final VoidCallback onTap;
+
+  /// The bar's margin below it: the gap to the tab bar, or none where it's
+  /// the only bar.
+  final double gapBelow;
 
   @override
   State<NowPlayingBar> createState() => _NowPlayingBarState();
@@ -81,11 +86,11 @@ class _NowPlayingBarState extends State<NowPlayingBar> {
   // The bar owns its margin, so a hidden bar leaves no gap behind.
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.fromLTRB(
+    padding: EdgeInsets.fromLTRB(
       AppSpacing.dockEdge,
       AppSpacing.floatingBarGap,
       AppSpacing.dockEdge,
-      AppSpacing.dockGap,
+      widget.gapBelow,
     ),
     child: Semantics(
       button: true,

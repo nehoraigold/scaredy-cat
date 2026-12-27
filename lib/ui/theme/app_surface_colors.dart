@@ -19,6 +19,10 @@ abstract final class AppSurfaceColors {
   static const Color secondaryFill = AppColors.secondaryFill;
   static const Color secondaryEdge = AppColors.secondaryEdge;
 
+  /// The Switch movie sheet's body text, and the scrim behind the sheet.
+  static const Color sheetBody = AppColors.sheetBody;
+  static const Color scrim = AppColors.scrim;
+
   /// The primary button's own fill: none, so its press overlay paints over
   /// the gradient of the raised surface beneath it.
   static const Color raisedButtonFill = Colors.transparent;

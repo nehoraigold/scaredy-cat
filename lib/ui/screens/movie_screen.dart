@@ -5,34 +5,25 @@ import 'package:provider/provider.dart';
 import 'package:scaredy_cat/application/movie_selection.dart';
 import 'package:scaredy_cat/application/playback_controller.dart';
 import 'package:scaredy_cat/application/session_ownership.dart';
-import 'package:scaredy_cat/domain/jump_scare_schedule.dart';
-import 'package:scaredy_cat/domain/jump_scare_tally.dart';
 import 'package:scaredy_cat/domain/movie.dart';
-import 'package:scaredy_cat/ui/components/app_glyph.dart';
-import 'package:scaredy_cat/ui/components/jump_scare_tile.dart';
-import 'package:scaredy_cat/ui/components/primary_action_button.dart';
-import 'package:scaredy_cat/ui/components/scare_summary.dart';
+import 'package:scaredy_cat/ui/components/bottom_fade.dart';
 import 'package:scaredy_cat/ui/components/screen_background.dart';
-import 'package:scaredy_cat/ui/components/screen_header.dart';
-import 'package:scaredy_cat/ui/components/section_heading.dart';
 import 'package:scaredy_cat/ui/components/switch_movie_sheet.dart';
-import 'package:scaredy_cat/ui/formatting/movie_detail_lines.dart';
+import 'package:scaredy_cat/ui/navigation/floating_bottom_bar.dart';
 import 'package:scaredy_cat/ui/navigation/now_playing_slot.dart';
 import 'package:scaredy_cat/ui/navigation/ready_route.dart';
+import 'package:scaredy_cat/ui/screens/movie_screen/movie_idle_layout.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/movie_timer_layout.dart';
 import 'package:scaredy_cat/ui/theme/app_gradients.dart';
-import 'package:scaredy_cat/ui/theme/app_spacing.dart';
-import 'package:scaredy_cat/ui/theme/app_typography.dart';
 
 class MovieScreen extends StatelessWidget {
   final Movie movie;
 
   const MovieScreen(this.movie, {super.key});
 
-  static const watchLabel = 'Watch Movie';
-  static const watchHint =
-      'Tap when the movie itself begins, after trailers and ads.';
-  static const jumpScaresHeading = 'Jump scares';
+  static const watchLabel = MovieIdleLayout.watchLabel;
+  static const watchHint = MovieIdleLayout.watchHint;
+  static const jumpScaresHeading = MovieIdleLayout.jumpScaresHeading;
 
   @override
   Widget build(BuildContext context) {
@@ -52,15 +43,23 @@ class MovieScreen extends StatelessWidget {
       );
     }
     return Scaffold(
+      extendBody: true,
       body: ScreenBackground(
-        child: SafeArea(
-          child: _idleLayout(
-            context,
-            onWatch: () => unawaited(_watch(context, ownership, playing)),
-          ),
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            MovieIdleLayout(
+              movie,
+              onWatch: () => unawaited(_watch(context, ownership, playing)),
+            ),
+            const BottomFade(),
+          ],
         ),
       ),
-      bottomNavigationBar: const SafeArea(top: false, child: NowPlayingSlot()),
+      // Movie has no tab bar, so the now-playing bar sits where it would.
+      bottomNavigationBar: const FloatingBottomBar(
+        child: NowPlayingSlot(gapBelow: 0),
+      ),
     );
   }
 
@@ -80,40 +79,5 @@ class MovieScreen extends StatelessWidget {
       if (!confirmed || !context.mounted) return;
     }
     ReadyRoute.open(context, movie);
-  }
-
-  Widget _idleLayout(BuildContext context, {required VoidCallback onWatch}) {
-    final jumpScares = JumpScareSchedule(movie.jumpScares).inTimeOrder;
-    final blocks = <Widget>[
-      ScreenHeader(title: movie.title, details: MovieDetailLines.of(movie)),
-      ..._idleBlocks(context, onWatch),
-      if (jumpScares.isNotEmpty) const SectionHeading(jumpScaresHeading),
-      for (final jumpScare in jumpScares) JumpScareTile(jumpScare),
-    ];
-    return Padding(
-      padding: const EdgeInsets.all(AppSpacing.screenEdge),
-      child: ListView.separated(
-        itemCount: blocks.length,
-        itemBuilder: (_, index) => blocks[index],
-        separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.stackGap),
-      ),
-    );
-  }
-
-  List<Widget> _idleBlocks(BuildContext context, VoidCallback onWatch) {
-    final tally = JumpScareTally(movie.jumpScares);
-    return [
-      if (!tally.isEmpty) ScareSummary(tally),
-      PrimaryActionButton(
-        label: watchLabel,
-        glyph: AppGlyph.play,
-        onPressed: onWatch,
-      ),
-      Text(
-        watchHint,
-        textAlign: TextAlign.center,
-        style: AppTypography.muted(Theme.of(context)),
-      ),
-    ];
   }
 }

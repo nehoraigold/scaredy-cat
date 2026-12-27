@@ -13,7 +13,10 @@ enum AppGlyph {
   close(GlyphPaths.close, strokeWidth: 2.2),
   back(GlyphPaths.back, strokeWidth: 2.4),
   play(GlyphPaths.play, viewBox: _square),
-  rowChevron(GlyphPaths.rowChevron, strokeWidth: 2.2, viewBox: Size(9, 15));
+  rowChevron(GlyphPaths.rowChevron, strokeWidth: 2.2, viewBox: Size(9, 15)),
+  expand(GlyphPaths.expand, strokeWidth: 2.4),
+  collapse(GlyphPaths.collapse, strokeWidth: 2.4),
+  scareWarning(GlyphPaths.scareWarning, strokeWidth: 1.9);
 
   const AppGlyph(this._build, {this.strokeWidth, this.viewBox = _square});
 

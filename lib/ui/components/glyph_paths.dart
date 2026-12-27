@@ -80,6 +80,29 @@ abstract final class GlyphPaths {
     ..lineTo(7.5, 7.5)
     ..lineTo(1.5, 13.5);
 
+  /// `M6 9.5l6 6 6-6`.
+  static Path expand() => Path()
+    ..moveTo(6, 9.5)
+    ..lineTo(12, 15.5)
+    ..lineTo(18, 9.5);
+
+  /// [expand] flipped top to bottom; the mockups don't draw it.
+  static Path collapse() => Path()
+    ..moveTo(6, 14.5)
+    ..lineTo(12, 8.5)
+    ..lineTo(18, 14.5);
+
+  /// `M12 4.5L20.5 19h-17z` and `M12 10.5v3.5M12 16.6v.1`.
+  static Path scareWarning() =>
+      _lines(const [
+        (Offset(12, 10.5), Offset(12, 14)),
+        (Offset(12, 16.6), Offset(12, 16.7)),
+      ])..addPolygon(const [
+        Offset(12, 4.5),
+        Offset(20.5, 19),
+        Offset(3.5, 19),
+      ], true);
+
   static Path _lines(List<(Offset, Offset)> segments) {
     final path = Path();
     for (final (from, to) in segments) {

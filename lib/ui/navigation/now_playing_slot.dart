@@ -6,11 +6,15 @@ import 'package:scaredy_cat/application/playback_phase.dart';
 import 'package:scaredy_cat/ui/components/now_playing_bar.dart';
 import 'package:scaredy_cat/ui/navigation/movie_route.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
+import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
 /// The now-playing bar while a movie is playing, paused or finished, and
 /// nothing otherwise, fading between the two.
 class NowPlayingSlot extends StatelessWidget {
-  const NowPlayingSlot({super.key});
+  const NowPlayingSlot({this.gapBelow = AppSpacing.dockGap, super.key});
+
+  /// See [NowPlayingBar.gapBelow].
+  final double gapBelow;
 
   @override
   Widget build(BuildContext context) => AnimatedSwitcher(
@@ -36,6 +40,7 @@ class NowPlayingSlot extends StatelessWidget {
       countdown: countdown,
       progress: playback.progress,
       onTap: () => MovieRoute.resume(context, movie),
+      gapBelow: gapBelow,
     );
   }
 }

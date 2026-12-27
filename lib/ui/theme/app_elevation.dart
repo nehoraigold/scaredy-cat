@@ -50,6 +50,19 @@ abstract final class AppElevation {
     highlight: AppColors.buttonHighlight,
   );
 
+  /// The Switch movie sheet, shadowed upward: CSS `0 -10px 40px`.
+  static const SurfaceDepth sheet = SurfaceDepth(
+    shadow: [
+      BoxShadow(
+        color: AppColors.sheetShadow,
+        blurRadius: 33.8,
+        offset: Offset(0, -10),
+        blurStyle: BlurStyle.outer,
+      ),
+    ],
+    highlight: AppColors.sheetHighlight,
+  );
+
   /// How far down the top-edge highlight reaches: CSS `inset 0 1px 0`.
   static const Offset highlightOffset = Offset(0, 1);
 
