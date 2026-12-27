@@ -9,6 +9,7 @@ import 'package:scaredy_cat/ui/screens/movies_screen.dart';
 
 import '../../fakes/sample_movies.dart';
 import '../app_harness.dart';
+import '../fake_system_insets.dart';
 import '../record_platform_messages.dart';
 import '../screens/movies_screen_harness.dart';
 import 'tab_state_harness.dart';
@@ -56,7 +57,7 @@ void main() {
 
   testWidgets('AC-14: the field sits above the keyboard, or above the home '
       'indicator when there is none', (tester) async {
-    tester.view.padding = const FakeViewPadding(bottom: 34);
+    fakeSystemInsets(tester, homeIndicator: 34);
     await _pumpPhone(tester);
     await openSearch(tester);
     expect(
@@ -64,7 +65,7 @@ void main() {
       lessThanOrEqualTo(640 - 34),
     );
 
-    tester.view.viewInsets = const FakeViewPadding(bottom: 300);
+    fakeSystemInsets(tester, homeIndicator: 34, keyboard: 300);
     await tester.pumpAndSettle();
 
     expect(
