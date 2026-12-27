@@ -29,7 +29,7 @@ final _mixed = Movie(
   ],
 );
 
-const _heading = 'JUMP SCARES';
+const _heading = 'Jump scares';
 
 /// Tall enough that every block and tile is built.
 Future<void> _open(WidgetTester tester, Movie movie) async {
@@ -101,7 +101,7 @@ void main() {
     expect(find.byType(JumpScareTile), findsNothing);
   });
 
-  testWidgets('#104 AC-14: the JUMP SCARES heading sits above the tiles', (
+  testWidgets('#104 AC-14: the Jump scares heading sits above the tiles', (
     tester,
   ) async {
     await _open(tester, _mixed);

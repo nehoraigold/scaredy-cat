@@ -98,10 +98,7 @@ void main() {
 
     expect(find.byType(ScareCountdownHero), findsOneWidget);
     expect(find.byType(JumpScareTile), findsNothing);
-    expect(
-      find.text(MovieScreen.jumpScaresHeading.toUpperCase()),
-      findsNothing,
-    );
+    expect(find.text(MovieScreen.jumpScaresHeading), findsNothing);
   });
 
   testWidgets('AC-29: ticks after the screen is gone throw nothing', (

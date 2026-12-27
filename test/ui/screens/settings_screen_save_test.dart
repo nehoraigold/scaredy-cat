@@ -41,7 +41,7 @@ void main() {
     expect(find.byIcon(Icons.error_outline_rounded), findsOneWidget);
     expect(
       tester.getBottomLeft(find.byType(StatusCard)).dy,
-      lessThan(tester.getTopLeft(find.text('ALERTS')).dy),
+      lessThan(tester.getTopLeft(find.text('Alerts')).dy),
     );
   });
 
