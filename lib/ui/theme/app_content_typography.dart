@@ -14,6 +14,30 @@ abstract final class AppContentTypography {
     letterSpacing: 0,
   );
 
+  /// A Movies row's title and its "year · N jump scares" detail.
+  static const TextStyle rowTitle = TextStyle(
+    fontSize: 17,
+    height: 20 / 17,
+    fontWeight: FontWeight.w600,
+    letterSpacing: -0.2,
+  );
+
+  static const TextStyle rowDetail = TextStyle(
+    fontSize: 15,
+    height: 18 / 15,
+    fontWeight: FontWeight.w400,
+    letterSpacing: 0,
+  );
+
+  /// A loading, error or empty state's detail, under
+  /// `AppTypography.statusTitle`.
+  static const TextStyle statusDetail = TextStyle(
+    fontSize: 17,
+    height: 20 / 17,
+    fontWeight: FontWeight.w400,
+    letterSpacing: 0,
+  );
+
   /// The primary and secondary buttons' labels.
   static const TextStyle button = TextStyle(
     fontSize: 18,

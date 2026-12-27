@@ -2,7 +2,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/glass_surface.dart';
-import 'package:scaredy_cat/ui/components/movie_card.dart';
+import 'package:scaredy_cat/ui/components/movie_row.dart';
 import 'package:scaredy_cat/ui/navigation/glass_tab_bar.dart';
 
 import '../../fakes/sample_movies.dart';
@@ -71,7 +71,7 @@ void main() {
     await tester.drag(find.byType(Scrollable).first, const Offset(0, -2000));
     await tester.pumpAndSettle();
     expect(
-      tester.getBottomLeft(find.byType(MovieCard).last).dy,
+      tester.getBottomLeft(find.byType(MovieRow).last).dy,
       lessThanOrEqualTo(barTop),
     );
   });

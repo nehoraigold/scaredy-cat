@@ -61,7 +61,7 @@ void main() {
     tester,
   ) async {
     await tester.pumpWidget(MainScreenHarness(PendingMovieReader()));
-    final cat = findLogo(LogoExpression.peeking, size: AppSizes.logoHero);
+    final cat = findLogo(LogoExpression.peeking, size: AppSizes.logoStatus);
     final colors = Theme.of(tester.element(cat)).colorScheme;
 
     expect(cat, findsOneWidget);

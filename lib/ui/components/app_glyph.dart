@@ -12,7 +12,8 @@ enum AppGlyph {
   search(GlyphPaths.search, strokeWidth: 2.2),
   close(GlyphPaths.close, strokeWidth: 2.2),
   back(GlyphPaths.back, strokeWidth: 2.4),
-  play(GlyphPaths.play, viewBox: _square);
+  play(GlyphPaths.play, viewBox: _square),
+  rowChevron(GlyphPaths.rowChevron, strokeWidth: 2.2, viewBox: Size(9, 15));
 
   const AppGlyph(this._build, {this.strokeWidth, this.viewBox = _square});
 

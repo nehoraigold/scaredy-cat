@@ -77,6 +77,12 @@ bool _isInHeader(Element logo) {
   return inHeader;
 }
 
+/// The header's mark, About's hero, or (#218) the Movies status cat.
+double _sizeOf(Element logo, String state) {
+  if (_isInHeader(logo)) return AppSizes.logoMark;
+  return state == 'About' ? AppSizes.logoHero : AppSizes.logoStatus;
+}
+
 void main() {
   for (final MapEntry(key: name, value: pumpState) in _states.entries) {
     testWidgets('#169 AC-7: $name shows only no-fur logo assets', (
@@ -99,8 +105,7 @@ void main() {
       final logos = find.byType(ScaredyCatLogo).evaluate();
       expect(logos, isNotEmpty);
       for (final logo in logos) {
-        final size = _isInHeader(logo) ? AppSizes.logoMark : AppSizes.logoHero;
-        expect((logo.widget as ScaredyCatLogo).size, size);
+        expect((logo.widget as ScaredyCatLogo).size, _sizeOf(logo, name));
         expect(
           _fillBehind(logo),
           anyOf(Theme.of(logo).colorScheme.surface, AppGradients.background),

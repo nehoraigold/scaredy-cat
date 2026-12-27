@@ -3,8 +3,8 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/data/bundled_movie_reader.dart';
 import 'package:scaredy_cat/domain/movie.dart';
-import 'package:scaredy_cat/ui/components/movie_card.dart';
 import 'package:scaredy_cat/ui/components/movie_details.dart';
+import 'package:scaredy_cat/ui/components/movie_row.dart';
 import 'package:scaredy_cat/ui/formatting/movie_detail_lines.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 
@@ -27,7 +27,7 @@ void main() {
   testWidgets('AC-25: the Movies list cards are unchanged', (tester) async {
     await AppHarness(SampleMovies.two).pump(tester);
 
-    expect(find.byType(MovieCard), findsNWidgets(2));
+    expect(find.byType(MovieRow), findsNWidgets(2));
     expect(find.text('1999 · 1 jump scare'), findsOneWidget);
     expect(find.byType(MovieDetails), findsNothing);
   });

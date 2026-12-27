@@ -11,7 +11,7 @@ const _rolloutComponents = {
   'ui/components/primary_action_button.dart',
   'ui/components/playback_control.dart',
   'ui/components/app_header.dart',
-  'ui/components/movie_card.dart',
+  'ui/components/movie_row.dart',
   'ui/components/movie_search_field.dart',
   'ui/components/section_heading.dart',
   'ui/components/status_view.dart',

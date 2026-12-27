@@ -122,6 +122,7 @@ void main() {
         AppGlyph.close: 2.2,
         AppGlyph.back: 2.4,
         AppGlyph.play: null,
+        AppGlyph.rowChevron: 2.2,
       },
     );
     for (final glyph in AppGlyph.values) {

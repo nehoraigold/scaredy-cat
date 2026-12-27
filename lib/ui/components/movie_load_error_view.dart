@@ -21,7 +21,7 @@ class MovieLoadErrorView extends StatelessWidget {
     return StatusView(
       leading: const ScaredyCatLogo(
         LogoExpression.frustrated,
-        size: AppSizes.logoHero,
+        size: AppSizes.logoStatus,
       ),
       title: message.title,
       detail: message.detail,

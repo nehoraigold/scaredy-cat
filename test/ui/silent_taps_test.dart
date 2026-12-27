@@ -2,8 +2,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/domain/movie_load_failure.dart';
 import 'package:scaredy_cat/ui/components/jump_scare_tile.dart';
-import 'package:scaredy_cat/ui/components/movie_card.dart';
 import 'package:scaredy_cat/ui/components/movie_load_error_view.dart';
+import 'package:scaredy_cat/ui/components/movie_row.dart';
 import 'package:scaredy_cat/ui/components/playback_control.dart';
 
 import '../fakes/platform_call_recorder.dart';
@@ -55,7 +55,7 @@ void main() {
 
     await _tapThroughTheApp(tester, app);
 
-    expect(find.widgetWithText(MovieCard, _movie.title), findsOneWidget);
+    expect(find.widgetWithText(MovieRow, _movie.title), findsOneWidget);
     _expectSilent(calls);
   }, variant: _android);
 

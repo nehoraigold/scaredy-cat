@@ -2,7 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/application/movie_selection.dart';
 import 'package:scaredy_cat/domain/movie.dart';
-import 'package:scaredy_cat/ui/components/movie_card.dart';
+import 'package:scaredy_cat/ui/components/movie_row.dart';
 import 'package:scaredy_cat/ui/components/movie_search_field.dart';
 import 'package:scaredy_cat/ui/navigation/home_tab.dart';
 import 'package:scaredy_cat/ui/navigation/movie_search_button.dart';
@@ -87,10 +87,10 @@ final moviesScrollable = find
 
 /// The card that shows [title].
 Finder movieCardFor(String title) =>
-    find.ancestor(of: find.text(title), matching: find.byType(MovieCard));
+    find.ancestor(of: find.text(title), matching: find.byType(MovieRow));
 
 /// The titles of the cards on screen, top to bottom.
 List<String> shownTitles(WidgetTester tester) => [
-  for (final card in tester.widgetList<MovieCard>(find.byType(MovieCard)))
+  for (final card in tester.widgetList<MovieRow>(find.byType(MovieRow)))
     card.movie.title,
 ];

@@ -1,9 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/domain/movie.dart';
-import 'package:scaredy_cat/ui/components/movie_card.dart';
+import 'package:scaredy_cat/ui/components/app_glyph.dart';
+import 'package:scaredy_cat/ui/components/movie_row.dart';
 
 import '../../fakes/scare_at.dart';
+import '../find_glyph.dart';
 import '../material_app_harness.dart';
 import 'component_harness.dart';
 
@@ -20,7 +21,7 @@ final _longTitle = Movie(
 );
 
 Future<void> _pumpCard(WidgetTester tester, Movie movie) =>
-    pumpComponent(tester, MovieCard(movie: movie, onTap: () {}));
+    pumpComponent(tester, MovieRow(movie: movie, onTap: () {}));
 
 void main() {
   testWidgets('AC-5: with no providers in scope, a tap calls onTap once', (
@@ -29,10 +30,10 @@ void main() {
     var taps = 0;
     await pumpComponent(
       tester,
-      MovieCard(movie: _noScares, onTap: () => taps++),
+      MovieRow(movie: _noScares, onTap: () => taps++),
     );
 
-    await tester.tap(find.byType(MovieCard));
+    await tester.tap(find.byType(MovieRow));
 
     expect(taps, 1);
   });
@@ -64,10 +65,10 @@ void main() {
     var taps = 0;
     await pumpComponent(
       tester,
-      MovieCard(movie: _noScares, onTap: () => taps++),
+      MovieRow(movie: _noScares, onTap: () => taps++),
     );
     expect(find.text('0 jump scares'), findsOneWidget);
-    await tester.tap(find.byType(MovieCard));
+    await tester.tap(find.byType(MovieRow));
     expect(taps, 1);
   });
 
@@ -77,7 +78,7 @@ void main() {
     final handle = tester.ensureSemantics();
     await _pumpCard(tester, _withYear);
     expect(
-      tester.getSemantics(find.byType(MovieCard)),
+      tester.getSemantics(find.byType(MovieRow)),
       matchesSemantics(
         label: 'Alien, 1999, 3 jump scares',
         isButton: true,
@@ -87,7 +88,7 @@ void main() {
 
     await _pumpCard(tester, _noYear);
     expect(
-      tester.getSemantics(find.byType(MovieCard)),
+      tester.getSemantics(find.byType(MovieRow)),
       matchesSemantics(
         label: 'Alien, 3 jump scares',
         isButton: true,
@@ -108,14 +109,14 @@ void main() {
     final subtitleHeight = tester.getSize(find.text(_subtitle)).height;
     // One title line is under 1.5 subtitle lines, so more means it wrapped.
     expect(titleHeight, greaterThan(subtitleHeight * 1.5));
-    final chevron = tester.getRect(find.byIcon(Icons.chevron_right_rounded));
+    final chevron = tester.getRect(findGlyph(AppGlyph.rowChevron));
     expect(chevron.right, lessThanOrEqualTo(phoneWidth));
   });
 
-  testWidgets('AC-9: MovieCard', (tester) async {
+  testWidgets('AC-9: MovieRow', (tester) async {
     await expectRendersCleanly(
       tester,
-      MovieCard(movie: testMovie, onTap: () {}),
+      MovieRow(movie: testMovie, onTap: () {}),
       find.text(testMovie.title),
     );
   });

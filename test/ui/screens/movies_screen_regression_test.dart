@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/ui/components/movie_card.dart';
+import 'package:scaredy_cat/ui/components/movie_row.dart';
 import 'package:scaredy_cat/ui/screens/movies_screen.dart';
 
 import '../../architecture/source_file.dart';
@@ -39,6 +39,6 @@ void main() {
 
     await app.systemBack(tester);
     expect(find.byType(MoviesScreen), findsOneWidget);
-    expect(find.byType(MovieCard), findsNWidgets(SampleMovies.two.length));
+    expect(find.byType(MovieRow), findsNWidgets(SampleMovies.two.length));
   });
 }

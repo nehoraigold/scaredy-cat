@@ -74,6 +74,12 @@ abstract final class GlyphPaths {
     ..arcToPoint(const Offset(7, 4.8), radius: _playCorner, clockwise: false)
     ..close();
 
+  /// `M1.5 1.5l6 6-6 6`, on a 9×15 view box.
+  static Path rowChevron() => Path()
+    ..moveTo(1.5, 1.5)
+    ..lineTo(7.5, 7.5)
+    ..lineTo(1.5, 13.5);
+
   static Path _lines(List<(Offset, Offset)> segments) {
     final path = Path();
     for (final (from, to) in segments) {

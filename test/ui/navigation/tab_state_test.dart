@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/ui/components/movie_card.dart';
+import 'package:scaredy_cat/ui/components/movie_row.dart';
 import 'package:scaredy_cat/ui/navigation/glass_tab_bar.dart';
 import 'package:scaredy_cat/ui/screens/about_screen.dart';
 import 'package:scaredy_cat/ui/screens/movies_screen.dart';
@@ -39,7 +39,7 @@ void main() {
     await roundTripThroughAbout(tester);
 
     expect(moviesScrollOffset(tester), offset);
-    expect(find.text(scrollableMovies.first.title), findsNothing);
+    expect(find.text(scrollableMovies.first.title).hitTestable(), findsNothing);
   });
 
   testWidgets('AC-4: query and scroll position survive a movie route', (
@@ -52,8 +52,8 @@ void main() {
     final offset = moviesScrollOffset(tester);
     expect(offset, greaterThan(0));
 
-    final visible = find.byType(MovieCard).hitTestable().first;
-    await app.openMovie(tester, tester.widget<MovieCard>(visible).movie.title);
+    final visible = find.byType(MovieRow).hitTestable().first;
+    await app.openMovie(tester, tester.widget<MovieRow>(visible).movie.title);
     await app.systemBack(tester);
 
     expect(moviesScrollOffset(tester), offset);

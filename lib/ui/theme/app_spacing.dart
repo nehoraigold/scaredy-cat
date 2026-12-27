@@ -53,4 +53,29 @@ abstract final class AppSpacing {
 
   /// Between a button's glyph and its label.
   static const double buttonIconGap = 10;
+
+  /// Below the top safe area, above the first content of a tab screen: the
+  /// mockups' 60 minus their 47 dp status bar.
+  static const double headerTop = 13;
+
+  /// Between the cat and the name in `AppHeader`.
+  static const double logoGap = 10;
+
+  /// Above and below a section heading, and in from its start edge.
+  static const double headingTop = 26;
+  static const double headingBottom = 12;
+  static const double headingInset = 4;
+
+  /// In a Movies row: in from the card's start and end edges, between the
+  /// text and the chevron, and between the title and its detail.
+  static const double rowStart = 18;
+  static const double rowEnd = 16;
+  static const double rowGap = 12;
+  static const double rowTextGap = 3;
+
+  /// In the Movies empty state: from the header to the cat, between the cat,
+  /// the message and the action, and between the title and the detail.
+  static const double statusTop = 110;
+  static const double statusGap = 16;
+  static const double statusDetailGap = 8;
 }

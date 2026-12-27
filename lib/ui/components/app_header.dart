@@ -16,7 +16,7 @@ class AppHeader extends StatelessWidget {
   Widget build(BuildContext context) => const Row(
     children: [
       ScaredyCatLogo(LogoExpression.normal, size: AppSizes.logoMark),
-      SizedBox(width: AppSpacing.sm),
+      SizedBox(width: AppSpacing.logoGap),
       Expanded(
         child: FittedBox(
           fit: BoxFit.scaleDown,

@@ -35,6 +35,7 @@ abstract final class AppTypography {
       fontSize: 22,
       fontWeight: FontWeight.w600,
       letterSpacing: -0.3,
+      height: _displayLineBox,
     ),
     bodyLarge: TextStyle(fontSize: 16, fontWeight: FontWeight.w400),
     labelLarge: TextStyle(
@@ -43,6 +44,10 @@ abstract final class AppTypography {
       letterSpacing: 1.2,
     ),
   );
+
+  /// The display font's own line box over its size: the browser's `normal`
+  /// line height, for display text the mockups give no line height.
+  static const double _displayLineBox = 1.2;
 
   static const double _titleSize = 18;
   static const FontWeight _titleWeight = FontWeight.w600;
@@ -63,6 +68,15 @@ abstract final class AppTypography {
     fontWeight: FontWeight.w700,
     letterSpacing: 0,
     fontFeatures: [FontFeature.tabularFigures()],
+  );
+
+  /// A loading, error or empty state's title.
+  static const TextStyle statusTitle = TextStyle(
+    fontFamily: displayFamily,
+    fontSize: 24,
+    height: _displayLineBox,
+    fontWeight: FontWeight.w600,
+    letterSpacing: 0,
   );
 
   /// From this text scale, layouts switch to their compact large-text variant.
