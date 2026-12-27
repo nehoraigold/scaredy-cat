@@ -6,6 +6,8 @@ import 'package:scaredy_cat/ui/navigation/app_destination.dart';
 import 'package:scaredy_cat/ui/navigation/glass_tab_bar.dart';
 import 'package:scaredy_cat/ui/theme/app_gradients.dart';
 
+import '../fake_system_insets.dart';
+
 final _tabs = [
   for (final glyph in [AppGlyph.movies, AppGlyph.about])
     AppDestination(
@@ -31,8 +33,7 @@ Future<double> _gapBelowBar(
 }) async {
   tester.view.devicePixelRatio = 1;
   tester.view.physicalSize = const Size(390, 844);
-  tester.view.padding = FakeViewPadding(bottom: systemInset);
-  tester.view.viewInsets = FakeViewPadding(bottom: keyboard);
+  fakeSystemInsets(tester, homeIndicator: systemInset, keyboard: keyboard);
   addTearDown(tester.view.reset);
   await tester.pumpWidget(MaterialApp(home: AppShell(destinations: _tabs)));
   return 844 - tester.getBottomLeft(find.byType(GlassTabBar)).dy;
@@ -61,6 +62,14 @@ void main() {
   ) async {
     expect(await _gapBelowBar(tester, systemInset: 34, keyboard: 300), 308);
   }, variant: TargetPlatformVariant.all());
+
+  testWidgets('AC-5: on iOS the bar gap is 26 mid-dismiss, 308 above an '
+      'open keyboard and 26 with it closed', (tester) async {
+    // Plain padding is 25 mid-dismiss, so a gap read from it would be 17.
+    expect(await _gapBelowBar(tester, systemInset: 34, keyboard: 9), 26);
+    expect(await _gapBelowBar(tester, systemInset: 34, keyboard: 300), 308);
+    expect(await _gapBelowBar(tester, systemInset: 34), 26);
+  }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
 
   testWidgets('#200: a dark fade, full width and 200 high, lies over the '
       'content at the bottom and ignores touches', (tester) async {

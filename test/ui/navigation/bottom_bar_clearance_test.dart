@@ -12,6 +12,7 @@ import 'package:scaredy_cat/ui/screens/settings_screen.dart';
 import 'package:scaredy_cat/ui/theme/app_theme.dart';
 
 import '../app_harness.dart';
+import '../fake_system_insets.dart';
 import '../screens/settings_screen_harness.dart';
 import 'tab_state_harness.dart';
 
@@ -20,7 +21,7 @@ const _homeIndicator = 34.0;
 void _usePhoneWithHomeIndicator(WidgetTester tester) {
   tester.view.physicalSize = const Size(360, 640);
   tester.view.devicePixelRatio = 1;
-  tester.view.padding = const FakeViewPadding(bottom: _homeIndicator);
+  fakeSystemInsets(tester, homeIndicator: _homeIndicator);
   addTearDown(tester.view.reset);
 }
 

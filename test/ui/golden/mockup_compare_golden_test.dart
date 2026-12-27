@@ -4,6 +4,7 @@ import 'package:scaredy_cat/domain/movie.dart';
 
 import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
+import '../fake_system_insets.dart';
 import '../screens/movies_screen_harness.dart';
 import '../watch_movie.dart';
 import 'golden_test_case.dart';
@@ -51,10 +52,7 @@ Movie _movie((String, String, int) row) {
 }
 
 Future<AppHarness> _pumpPhone(WidgetTester tester) async {
-  tester.view.padding = const FakeViewPadding(
-    top: _statusBar,
-    bottom: _bottomInset,
-  );
+  fakeSystemInsets(tester, top: _statusBar, homeIndicator: _bottomInset);
   final app = AppHarness([for (final row in _rows) _movie(row)]);
   await app.pump(tester);
   await tester.pumpAndSettle();
