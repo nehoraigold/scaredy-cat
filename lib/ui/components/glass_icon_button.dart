@@ -13,6 +13,7 @@ class GlassIconButton extends StatelessWidget {
     required this.semanticLabel,
     required this.onPressed,
     this.dimension = AppSizes.dock,
+    this.semanticHint,
     super.key,
   });
 
@@ -23,10 +24,14 @@ class GlassIconButton extends StatelessWidget {
   final VoidCallback onPressed;
   final double dimension;
 
+  /// Read after the label, such as where the button takes the user.
+  final String? semanticHint;
+
   @override
   Widget build(BuildContext context) => Semantics(
     button: true,
     label: semanticLabel,
+    hint: semanticHint,
     onTap: onPressed,
     excludeSemantics: true,
     child: SizedBox.square(

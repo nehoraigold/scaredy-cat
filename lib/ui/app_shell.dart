@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/screen_background.dart';
 import 'package:scaredy_cat/ui/navigation/app_destination.dart';
+import 'package:scaredy_cat/ui/navigation/home_tab.dart';
 import 'package:scaredy_cat/ui/navigation/tab_dock.dart';
 import 'package:scaredy_cat/ui/theme/app_gradients.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
@@ -17,6 +18,7 @@ class AppShell extends StatefulWidget {
     required this.destinations,
     this.aboveNavigationBar = const SizedBox.shrink(),
     this.wrapBottomBar = _unchanged,
+    this.dockAction,
     super.key,
   });
 
@@ -27,6 +29,9 @@ class AppShell extends StatefulWidget {
 
   /// Lets the app replace the whole bottom bar, such as while searching.
   final Widget Function(Widget bottomBar) wrapBottomBar;
+
+  /// A round glass button beside the tab bar on every tab.
+  final Widget Function(HomeTab home)? dockAction;
 
   static Widget _unchanged(Widget bottomBar) => bottomBar;
 
@@ -87,10 +92,19 @@ class _AppShellState extends State<AppShell> {
       TabDock(
         destinations: widget.destinations,
         selectedIndex: _selectedIndex,
-        onSelected: (index) => setState(() => _selectedIndex = index),
+        onSelected: _select,
+        action: widget.dockAction?.call(_home()),
       ),
     ],
   );
+
+  HomeTab _home() => HomeTab(
+    label: widget.destinations.first.label,
+    isSelected: _selectedIndex == 0,
+    select: () => _select(0),
+  );
+
+  void _select(int index) => setState(() => _selectedIndex = index);
 
   Widget _body(BuildContext context) {
     final destinations = widget.destinations;

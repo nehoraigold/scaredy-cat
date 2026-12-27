@@ -19,6 +19,7 @@ import 'package:scaredy_cat/domain/tap_feedback.dart';
 import 'package:scaredy_cat/ui/app_name.dart';
 import 'package:scaredy_cat/ui/app_shell.dart';
 import 'package:scaredy_cat/ui/navigation/app_destinations.dart';
+import 'package:scaredy_cat/ui/navigation/movie_search_button.dart';
 import 'package:scaredy_cat/ui/navigation/movie_search_dock.dart';
 import 'package:scaredy_cat/ui/navigation/now_playing_slot.dart';
 import 'package:scaredy_cat/ui/theme/app_theme.dart';
@@ -94,6 +95,7 @@ class ScaredyCatApp extends StatelessWidget {
           destinations: appDestinations,
           aboveNavigationBar: const NowPlayingSlot(),
           wrapBottomBar: (bar) => MovieSearchDock(closed: bar),
+          dockAction: (home) => MovieSearchButton(home: home),
         ),
       ),
     );
