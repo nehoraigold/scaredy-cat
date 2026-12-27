@@ -104,6 +104,8 @@ The now-playing bar appears only through NowPlayingSlot, which AppShell shows ab
 
 Movie search state lives only in MovieSearch; while it is open MovieSearchDock replaces AppShell's whole bottom bar, now-playing included, Back closes it, and closing clears the query (why: #200).
 
+AppShell has one dockAction, shown beside the tab bar on every tab, and gives it a HomeTab (the first destination) to select; the search button selects Movies in the same frame as it opens search, and closing search never restores the earlier tab (why: #216).
+
 Tab screens scroll behind AppShell's floating bottom bar (Scaffold.extendBody): no bottom SafeArea, but the scroll view ends with MediaQuery.paddingOf(context).bottom of padding (why: #200).
 
 Opening a movie's screen never changes playback: only Watch Movie selects a movie (ReadyRoute.open), it asks first through SwitchMovieSheet while another movie plays or is paused, and a Movie screen's layout comes only from SessionOwnership (why: #164).
