@@ -199,6 +199,8 @@ Android build tooling (Gradle, AGP, Kotlin, the Java target) follows the pinned 
 
 The iOS deployment target follows the pinned Flutter's app template, set in project.pbxproj and the Podfile platform line, and moves with every Flutter bump; ios-build.yml must build the app on macOS whenever native iOS inputs change (why: #152).
 
+The iOS app uses the pinned Flutter template's UIScene lifecycle (SceneDelegate, the Info.plist scene manifest, plugins registered in didInitializeImplicitFlutterEngine), and moves with every Flutter bump (why: #177).
+
 CI fails when line coverage of all of `lib/` falls below the ratcheting gate in `tool/coverage/coverage_config.dart`. Every `lib/` file counts, untested ones as 0% through the generated coverage imports, and only generated code may be excluded (why: #17).
 
 Shared docs and tests never list every file, class, component, screen or token: tests scan folders, coverage imports are generated (`test/generated/`, gitignored) and checked by `tool/check_coverage.dart`, and docs hold purpose and rules while values stay in code (why: #126).

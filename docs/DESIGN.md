@@ -19,7 +19,7 @@ The artwork lives in `docs/design/logo/`: six expressions, each in three version
 - **`ScaredyCatLogo`** is the only component that draws it, from a `LogoExpression` and an `AppSizes` size: `logoMark` beside the name, `logoHero` in status views and About. The sizes never scale with text.
 - **Always decorative:** hidden from screen readers, because the text beside it says everything. An error is never shown by the cat alone.
 - **Dark theater:** static, never animated or glowing, no shadow, never on a light fill.
-- **App icon:** the normal cat on a solid `background` fill on Android (adaptive: a `background` layer, cat inside the central 66%), iOS (flat square, no transparency, no baked-in corners) and web (favicon, icons, and the manifest's background and theme colors). The icons are generated from `tool/app_icon/` and never edited by hand.
+- **App icon:** the no-fur normal cat, as large as each platform's icon mask allows without clipping it, on a solid `background` fill on Android (adaptive: a `background` layer, cat inside the central 66%), iOS (flat square, no transparency, no baked-in corners) and web (cat inside the maskable safe circle: favicon, icons, and the manifest's background and theme colors). The icons are generated from `tool/app_icon/` and never edited by hand.
 
 ## Tokens
 

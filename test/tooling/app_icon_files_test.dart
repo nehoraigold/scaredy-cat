@@ -45,6 +45,22 @@ bool _paintsOutsideSafeZone(PngImage png) {
   return false;
 }
 
+/// Whether any pixel outside the maskable safe circle (80% of the width)
+/// differs from the background.
+bool _paintsOutsideMaskableCircle(PngImage png) {
+  final center = (png.width - 1) / 2;
+  final radius = png.width * 0.4;
+  for (var y = 0; y < png.height; y++) {
+    for (var x = 0; x < png.width; x++) {
+      final dx = x - center;
+      final dy = y - center;
+      final outside = dx * dx + dy * dy > radius * radius;
+      if (outside && png.rgbaAt(x, y) != _background) return true;
+    }
+  }
+  return false;
+}
+
 void main() {
   testWidgets('#159 AC-16: the icon sources are 1024 px, opaque and safe', (
     tester,
@@ -58,6 +74,18 @@ void main() {
       expect([foreground.width, foreground.height], [1024, 1024]);
       expect(_corners(foreground).map((pixel) => pixel & 0xFF), [0, 0, 0, 0]);
       expect(_paintsOutsideSafeZone(foreground), isFalse);
+    });
+  });
+
+  testWidgets('the web icon source keeps the cat in the maskable circle', (
+    tester,
+  ) async {
+    await tester.runAsync(() async {
+      final web = await PngImage.read('$_source/icon_web.png');
+
+      expect([web.width, web.height], [1024, 1024]);
+      expect(_corners(web), everyElement(_background));
+      expect(_paintsOutsideMaskableCircle(web), isFalse);
     });
   });
 
