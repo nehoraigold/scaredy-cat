@@ -134,7 +134,9 @@ The time to the next jump scare and whether it is imminent come only from `Scare
 
 The timer's phase comes only from PlaybackPhase.of and its label only from PlaybackPhaseLabel, so the countdown hero and the now-playing bar always agree (why: #70).
 
-Glass and shadows are drawn only by GlassSurface: a grouped backdrop blur, or a solid fill when MediaQuery.highContrastOf is set; every glass tint keeps the text drawn on it at 4.5:1 over white, checked by test, and ColorScheme.shadow stays transparent (why: #70, #200).
+Glass and shadows are drawn only by GlassSurface: a grouped backdrop blur then saturation, or a solid fill when MediaQuery.highContrastOf is set; glass tints are the mockups' exact opacities, the text on them is checked by test against the brightest blurred content a tab can put behind them, and ColorScheme.shadow stays transparent (why: #70, #200).
+
+The bottom bars are our own widgets (GlassTabBar, GlassTab) drawing AppGlyph paths, never Material's NavigationBar or icons, so they can match the redesign mockups exactly (why: #200).
 
 Whether a movie is over comes only from `MovieEnd`: its optional runtime, never earlier than the last jump scare, and a movie with no runtime never finishes on its own (why: #106).
 
