@@ -1,4 +1,3 @@
-import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/domain/jump_scare.dart';
@@ -90,8 +89,9 @@ void main() {
   testWidgets('AC-23: each row is one button with its expanded state, the '
       'time and the type, which shows as text too', (tester) async {
     final semantics = tester.ensureSemantics();
-    final types = JumpScareType.values;
-    await _pumpCard(tester, [for (final type in types) _of(type)]);
+    await _pumpCard(tester, [
+      for (final type in JumpScareType.values) _of(type),
+    ]);
 
     for (final label in ['Major', 'Minor', 'Unknown']) {
       expect(find.text(label), findsOneWidget);

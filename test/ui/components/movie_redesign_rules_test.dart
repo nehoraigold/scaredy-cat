@@ -1,0 +1,80 @@
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+
+import '../../architecture/source_file.dart';
+
+/// The widgets #201 redesigned, which must draw only `AppGlyph`s and use no
+/// stock Material navigation or expansion widgets.
+const _redesigned = [
+  'ui/app_shell.dart',
+  'ui/components/bottom_fade.dart',
+  'ui/components/jump_scare_tile.dart',
+  'ui/components/jump_scare_type_style.dart',
+  'ui/components/scare_summary.dart',
+  'ui/components/switch_movie_sheet.dart',
+  'ui/navigation/floating_bottom_bar.dart',
+  'ui/navigation/now_playing_slot.dart',
+  'ui/screens/movie_screen.dart',
+  'ui/screens/movie_screen/movie_idle_layout.dart',
+];
+
+const _stockWidgets = ['BackButton', 'ExpansionTile', 'NavigationBar('];
+
+final _sources = {
+  for (final file in SourceFile.allUnder('lib')) file.libPath: file.source,
+};
+
+void main() {
+  test('AC-6: the Movie widgets use no Material icons, BackButton, '
+      'ExpansionTile or NavigationBar', () {
+    for (final path in _redesigned) {
+      final source = _sources[path]!;
+      expect(source, isNot(contains('Icons.')), reason: path);
+      for (final widget in _stockWidgets) {
+        expect(source, isNot(contains(widget)), reason: '$path: $widget');
+      }
+    }
+  });
+
+  test('AC-6: no file under lib/ui uses ExpansionTile, and MovieTitleRow '
+      'and MovieCard are gone', () {
+    final ui = _sources.entries.where((entry) => entry.key.startsWith('ui/'));
+    for (final MapEntry(key: path, value: source) in ui) {
+      expect(source, isNot(contains('ExpansionTile')), reason: path);
+      expect(source, isNot(contains('MovieTitleRow')), reason: path);
+      expect(source, isNot(contains('MovieCard')), reason: path);
+    }
+  });
+
+  test('AC-6: the shell and Movie share BottomFade and FloatingBottomBar', () {
+    for (final path in ['ui/app_shell.dart', 'ui/screens/movie_screen.dart']) {
+      expect(_sources[path], contains('BottomFade()'), reason: path);
+      expect(_sources[path], contains('FloatingBottomBar('), reason: path);
+    }
+  });
+
+  test('AC-45: DESIGN.md and ARCHITECTURE.md describe Movie and the '
+      'sheet', () {
+    final design = File('docs/DESIGN.md').readAsStringSync();
+    final architecture = File('docs/ARCHITECTURE.md').readAsStringSync();
+
+    for (final name in [
+      'scareWarning',
+      'JumpScareTile',
+      'ScareSummary',
+      'SwitchMovieSheet',
+      'AppElevation.sheet',
+      'scrim',
+    ]) {
+      expect(design, contains(name), reason: name);
+    }
+    expect(
+      architecture,
+      contains(
+        'Tab screens and the idle Movie screen scroll behind a floating '
+        'bottom bar placed by FloatingBottomBar under BottomFade',
+      ),
+    );
+  });
+}
