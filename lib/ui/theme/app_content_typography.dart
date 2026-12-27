@@ -21,4 +21,10 @@ abstract final class AppContentTypography {
     fontWeight: FontWeight.w700,
     letterSpacing: 0,
   );
+
+  /// [button] on the theme's body text. A button's `textStyle` replaces the
+  /// ambient text style instead of merging with it, so without the body
+  /// style the label would lose the platform's system font.
+  static TextStyle buttonLabel(ThemeData theme) =>
+      theme.textTheme.bodyLarge!.merge(button);
 }

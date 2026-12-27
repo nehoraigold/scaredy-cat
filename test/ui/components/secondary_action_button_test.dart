@@ -93,7 +93,12 @@ void main() {
     expect(side?.color, AppSurfaceColors.secondaryEdge);
     expect(side?.width, 1);
     expect(style.foregroundColor?.resolve({}), scheme.onSurface);
-    expect(style.textStyle?.resolve({}), AppContentTypography.button);
+    expect(
+      style.textStyle?.resolve({}),
+      AppContentTypography.buttonLabel(appTheme(tester, _button)),
+    );
+    expect(style.textStyle?.resolve({})?.fontSize, 18);
+    expect(style.textStyle?.resolve({})?.fontWeight, FontWeight.w700);
     expect(shape?.borderRadius, BorderRadius.circular(AppRadius.capsule));
   });
 }

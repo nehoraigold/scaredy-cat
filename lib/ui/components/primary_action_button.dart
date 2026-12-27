@@ -56,7 +56,7 @@ class PrimaryActionButton extends StatelessWidget {
     foregroundColor: theme.colorScheme.onPrimary,
     minimumSize: const Size.fromHeight(AppSizes.actionButton),
     shape: RoundedRectangleBorder(borderRadius: borderRadius),
-    textStyle: AppContentTypography.button,
+    textStyle: AppContentTypography.buttonLabel(theme),
   );
 }
 

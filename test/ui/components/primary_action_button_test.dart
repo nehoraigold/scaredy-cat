@@ -93,7 +93,10 @@ void main() {
     expect(style.backgroundColor!.resolve({}), Colors.transparent);
     expect(style.foregroundColor!.resolve({}), theme.colorScheme.onPrimary);
     expect(theme.colorScheme.onPrimary, const Color(0xFFFFFFFF));
-    expect(style.textStyle!.resolve({}), AppContentTypography.button);
+    final label = style.textStyle!.resolve({})!;
+    expect(label, AppContentTypography.buttonLabel(theme));
+    expect(label.fontFamily, theme.textTheme.bodyLarge!.fontFamily);
+    expect(label.letterSpacing, 0);
     expect(AppContentTypography.button.fontSize, 18);
     expect(AppContentTypography.button.fontWeight, FontWeight.w700);
     expect(

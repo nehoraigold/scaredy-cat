@@ -6,7 +6,8 @@ import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 import 'golden_frame.dart';
 import 'golden_test_case.dart';
 
-const _surfaceSize = Size(360, 240);
+// Tall enough for the not-asked card, whose 18 dp button label wraps.
+const _surfaceSize = Size(360, 280);
 
 const _states = {
   'not_asked': BackgroundWarningAccess.notRequested,

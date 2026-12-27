@@ -49,6 +49,6 @@ class SecondaryActionButton extends StatelessWidget {
     shape: RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(AppRadius.capsule),
     ),
-    textStyle: AppContentTypography.button,
+    textStyle: AppContentTypography.buttonLabel(theme),
   );
 }
