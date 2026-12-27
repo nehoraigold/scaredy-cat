@@ -8,14 +8,9 @@ class AppDestination {
     required this.label,
     required this.glyph,
     required this.builder,
-    this.dockAction,
   });
 
   final String label;
   final AppGlyph glyph;
   final WidgetBuilder builder;
-
-  /// A round glass button beside the tab bar, shown only while this tab is
-  /// selected.
-  final WidgetBuilder? dockAction;
 }

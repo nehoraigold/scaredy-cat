@@ -27,19 +27,16 @@ Future<void> _pumpPhone(WidgetTester tester) async {
 }
 
 void main() {
-  testWidgets('AC-8: the search button shows beside the tabs on Movies only', (
+  testWidgets('AC-8: the search button shows beside the tabs on every tab', (
     tester,
   ) async {
     await AppHarness(SampleMovies.two).pump(tester);
-    final tabs = tester.getRect(find.byType(GlassTabBar));
-    expect(tester.getRect(_searchButton).left, greaterThan(tabs.right));
 
-    await tapTab(tester, 'Settings');
-    expect(_searchButton, findsNothing);
-    await tapTab(tester, 'About');
-    expect(_searchButton, findsNothing);
-    await tapTab(tester, 'Movies');
-    expect(_searchButton, findsOneWidget);
+    for (final tab in ['Settings', 'About', 'Movies']) {
+      await tapTab(tester, tab);
+      final tabs = tester.getRect(find.byType(GlassTabBar));
+      expect(tester.getRect(_searchButton).left, greaterThan(tabs.right));
+    }
   });
 
   testWidgets('AC-13: tapping search shows a focused field and a close '
