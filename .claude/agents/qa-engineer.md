@@ -20,11 +20,11 @@ If your cases assume other issues are merged first, make sure the issue body has
 
 ## PR review (every PR)
 
-1. Wait for CI: `gh pr checks <N> --watch`. If it's red, request changes and cite the failing step and its output.
+1. Wait for CI on the PR's head commit. Find its runs with `gh run list --commit <sha> --json databaseId,workflowName,status,conclusion`, then run `gh run watch <id> --exit-status` for `CI`, and for `iOS build` if it's there. Give the command a 10-minute timeout, and run it again if it times out. Don't use `gh pr checks --watch`: your own job is one of those checks, so it would wait for itself. If CI is red, request changes and cite the failing step and its output.
 2. Check that every `AC-n` from the test plan has a matching test, and that it would fail if the feature broke.
 3. Check that the tests assert behavior through public interfaces, use fakes from `test/fakes/` rather than real time or network, and are deterministic.
 4. Check that a bug fix includes a regression test.
-5. Run `flutter test` locally to confirm the results.
+5. Don't rerun the full test suite: CI already ran it on this commit. Run only specific files (`flutter test <file>`), and only to answer a specific doubt, such as whether a test is flaky or really fails without the change. Say in the review what you ran and why.
 
 Post one review comment, with each item marked **blocking**, **follow-up** or **nit** as defined under "Review items" in `docs/WORKFLOW.md`. Put the commit you reviewed in the header, and on a re-review follow "Re-reviews" there (file or link an issue for every follow-up first), and label the PR as described in `docs/WORKFLOW.md` (`qa-approved` or `changes-requested`).
 
