@@ -195,7 +195,9 @@ Flutter is pinned to one exact version in `.github/actions/setup-flutter/action.
 
 Android build tooling (Gradle, AGP, Kotlin, the Java target) follows the pinned Flutter's app template, each version set in one Gradle file, and moves with every Flutter bump (why: #151).
 
-The iOS deployment target follows the pinned Flutter's app template, set in project.pbxproj and the Podfile platform line, and moves with every Flutter bump; ios-build.yml must build the app on macOS whenever native iOS inputs change (why: #152).
+The iOS deployment target follows the pinned Flutter's app template, set in project.pbxproj, and moves with every Flutter bump; ios-build.yml must build the app on macOS whenever native iOS inputs change (why: #152).
+
+iOS plugins come through Swift Package Manager only; CocoaPods comes back only in a PR that names the plugin needing it and restores a Podfile deployment-target check (why: #176).
 
 The iOS app uses the pinned Flutter template's UIScene lifecycle (SceneDelegate, the Info.plist scene manifest, plugins registered in didInitializeImplicitFlutterEngine), and moves with every Flutter bump (why: #177).
 

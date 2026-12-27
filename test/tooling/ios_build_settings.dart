@@ -42,9 +42,3 @@ List<String> deploymentTargets(String xcodeProject) =>
         .allMatches(xcodeProject)
         .map((match) => match.group(1)!)
         .toList();
-
-/// The version on the Podfile's uncommented `platform :ios` line, if any.
-String? podfilePlatform(String podfile) => RegExp(
-  r"^\s*platform :ios, '([\d.]+)'",
-  multiLine: true,
-).firstMatch(podfile)?.group(1);
