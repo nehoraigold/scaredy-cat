@@ -17,6 +17,7 @@ Rules:
 - **No real time, network or platform calls in tests.** Inject a fake clock, a fake movie source and fake haptics.
 - Test names state the behavior: `'vibrates when playback reaches a jump scare'`.
 - Every bug fix comes with a test that fails without the fix.
+- CI splits test files across shards, so every test file must pass when run on its own (why: #232).
 - `@TestOn('browser')` tests (for example `test/data/shared_preferences_store_web_test.dart`) exercise real browser APIs. `flutter test` skips them. Run them with `flutter test --platform chrome <file>` (DDC) and again with `--wasm`. CI runs them in the `browser-tests` job (see "CI gates").
 - Golden tests live in test/ui/golden/ and are declared only with testGolden, which fixes a 360×640 surface at pixel ratio 1, loads real fonts through the folder's flutter_test_config.dart, and skips off Linux; regenerate goldens only on Linux with the pinned Flutter (why: #81, #24).
 
@@ -55,24 +56,33 @@ The developer implements each case as a test whose name includes its ID (`'AC-1:
 
 ## CI gates (`.github/workflows/ci.yml`)
 
-Every PR and every push to `main` runs:
-0. `flutter pub get --enforce-lockfile` (fails if `pubspec.lock` can't satisfy `pubspec.yaml` with the pinned SDK. It doesn't check the lockfile's `sdks:` section: step 5 does.)
+Every PR and every push to `main` runs these jobs in parallel: `lint`, four `test` shards, `android-build` and `browser-tests`. When `lint` and the shards finish, `verify` merges the coverage and runs the gate (why: #232).
+
+Every job starts with `flutter pub get --enforce-lockfile`, which fails if `pubspec.lock` can't satisfy `pubspec.yaml` with the pinned SDK. It doesn't check the lockfile's `sdks:` section: the unchanged-files check does.
+
+**`lint`:**
 1. `dart format --set-exit-if-changed lib test tool`. Every top-level directory with committed Dart code must be in that list, and `test/tooling/format_scope_test.dart` enforces it.
 2. `flutter analyze` (no warnings)
-3. `dart run tool/generate_coverage_imports.dart` (writes the gitignored coverage imports test, see below)
-4. `flutter test --coverage`
-5. `dart run tool/check_coverage.dart` (the coverage gate, see below)
-6. Committed files are unchanged (`git status --porcelain` is empty). This fails if an earlier step rewrote or created a file, such as the lockfile's `sdks:` block or a Flutter migration of `analysis_options.yaml`.
+3. Committed files are unchanged (`git status --porcelain` is empty). This fails if an earlier step rewrote or created a file, such as the lockfile's `sdks:` block or a Flutter migration of `analysis_options.yaml`.
 
-**Android build:** the `android-build` job runs on every PR, in parallel with `verify`, so a broken native Android build (Gradle, AGP, Kotlin, the manifest or a plugin's native code) fails the PR (why: #151, #153). It sets up JDK 17 and the shared `setup-flutter` action, runs `flutter pub get --enforce-lockfile`, then `flutter build apk --debug`. Nothing is signed or uploaded. It has no `paths:` filter, because a skipped required check would stay pending forever, and any plugin change touches `pubspec.lock` anyway. Run the same build locally with JDK 17: `flutter build apk --debug`. This job doesn't cover iOS. `test/tooling/android_build_job_test.dart` fails if the job disappears or drifts.
+**`test` (a matrix of 4 shards, `fail-fast: false` so every failing shard reports):**
+1. `dart run tool/generate_coverage_imports.dart` (writes the gitignored coverage imports test, see below)
+2. `dart run tool/list_test_shard.dart <index> <total>`, with the matrix's zero-based `strategy.job-index` and `strategy.job-total`, prints this shard's files: every `*_test.dart` under `test/`, sorted, dealt round-robin. So a new test file needs no CI edit, and changing the shard count means editing only the matrix list. The tool fails on bad arguments or an empty shard, so a bad scan can't pass on no tests. It splits by file instead of using `flutter test --total-shards`, which splits the tests inside each file and so still compiles every file in every shard.
+3. `flutter test --coverage <files>` (the list passes through `env:`)
+4. Committed files are unchanged, as in `lint`.
+5. Uploads `coverage/lcov.info` as the artifact `coverage-shard-<n>`, and fails if it's missing.
 
-**Browser tests:** the `browser-tests` job runs on every PR and push to `main`, in parallel with `verify`, so a web-only regression fails the PR (why: #174, #181). `dart run tool/list_browser_tests.dart` prints every file under `test/` whose top-level `@TestOn` selector names `browser` (not `!browser`), so a new browser test needs no CI edit. An empty scan fails the job, so a renamed annotation can't pass on no tests. The job then runs those files with `flutter test --platform chrome` (DDC) and again with `--wasm`, as separate steps, using the Chrome that `ubuntu-latest` ships with. Every browser test must pass on both: Flutter 3.50.4 ignores `!wasm` in a selector, so `browser && !wasm` still runs under `--wasm`. `test/tooling/browser_test_job_test.dart` fails if the job disappears or drifts.
+**`verify`** needs `lint` and `test`, but runs unless the run was cancelled: its first step fails unless both succeeded. That keeps the required check's name and makes it red, not skipped, when lint or a shard fails, because branch protection treats a skipped check as passed. It then generates the coverage imports, downloads every `coverage-shard-*` report, merges them with `dart run tool/merge_coverage.dart coverage/lcov.info coverage/shards/*/lcov.info`, runs `dart run tool/check_coverage.dart` (the coverage gate, see below) and uploads the merged report as the `coverage` artifact. The merge keeps one record per source file and sums the hit counts, because a `lib/` file loaded by several shards would otherwise count several times. It fails if an input report is missing. `test/tooling/verify_jobs_test.dart` fails if these three jobs drift.
+
+**Android build:** the `android-build` job runs on every PR, in parallel with the test shards, so a broken native Android build (Gradle, AGP, Kotlin, the manifest or a plugin's native code) fails the PR (why: #151, #153). It sets up JDK 17 and the shared `setup-flutter` action, runs `flutter pub get --enforce-lockfile`, then `flutter build apk --debug`. Nothing is signed or uploaded. It has no `paths:` filter, because a skipped required check would stay pending forever, and any plugin change touches `pubspec.lock` anyway. Run the same build locally with JDK 17: `flutter build apk --debug`. This job doesn't cover iOS. `test/tooling/android_build_job_test.dart` fails if the job disappears or drifts.
+
+**Browser tests:** the `browser-tests` job runs on every PR and push to `main`, in parallel with the test shards, so a web-only regression fails the PR (why: #174, #181). `dart run tool/list_browser_tests.dart` prints every file under `test/` whose top-level `@TestOn` selector names `browser` (not `!browser`), so a new browser test needs no CI edit. An empty scan fails the job, so a renamed annotation can't pass on no tests. The job then runs those files with `flutter test --platform chrome` (DDC) and again with `--wasm`, as separate steps, using the Chrome that `ubuntu-latest` ships with. Every browser test must pass on both: Flutter 3.50.4 ignores `!wasm` in a selector, so `browser && !wasm` still runs under `--wasm`. `test/tooling/browser_test_job_test.dart` fails if the job disappears or drifts.
 
 **iOS build (`.github/workflows/ios-build.yml`):** a separate workflow on `macos-latest` that runs only when native iOS inputs change (`ios/**`, `pubspec.yaml`, `pubspec.lock`, `.github/actions/setup-flutter/**` or the workflow itself), on PRs and on `main`. It runs `flutter pub get --enforce-lockfile` and `flutter build ios --debug --no-codesign`. It then fails if the build changed any committed file under `ios/`, such as a regenerated `ios/Podfile` or an Xcode project migration. It prints the diff and uploads the changed files as the artifact `ios-regenerated`: get them with `gh run download <run> -n ios-regenerated`, commit them and push. Linux can't build iOS, so `test/tooling/ios_deployment_target_test.dart` also checks on every PR that the Xcode project uses the pinned Flutter template's deployment target, `test/tooling/ios_swift_package_manager_test.dart` checks that CocoaPods stays removed, and `test/tooling/ios_scene_lifecycle_test.dart` checks that the app keeps the template's UIScene setup.
 
 **Toolchain:** every workflow installs Flutter **3.50.4**, pinned in `.github/actions/setup-flutter/action.yml` (why: #13). To bump it, open one dedicated PR that changes the version in that action, runs `flutter pub get`, `flutter analyze` and `flutter test` locally on the new version (for example with `fvm spawn <version>`), commits every file the tools rewrite (`pubspec.lock`, and any migration such as `analysis_options.yaml`), and updates the version named here and in `CLAUDE.md`. Compare the Android tooling versions, the iOS deployment target and the iOS scene setup with the new Flutter's app template and update them in the same bump. `test/tooling/toolchain_pin_test.dart` fails if the docs and the action disagree.
 
-**Coverage gate:** after `dart run tool/generate_coverage_imports.dart` and `flutter test --coverage`, CI runs `dart run tool/check_coverage.dart`, which fails when total line coverage of `lib/` is below `minimumLineCoveragePercent` in `tool/coverage/coverage_config.dart`, the only place it's defined. Run the same check locally:
+**Coverage gate:** on the merged report of every shard, `verify` runs `dart run tool/check_coverage.dart`, which fails when total line coverage of `lib/` is below `minimumLineCoveragePercent` in `tool/coverage/coverage_config.dart`, the only place it's defined. Run the same check locally:
 
 ```bash
 dart run tool/generate_coverage_imports.dart && flutter test --coverage && dart run tool/check_coverage.dart
