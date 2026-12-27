@@ -107,3 +107,31 @@ jobs:
 
       - name: Build the Android debug APK
         run: flutter build apk --debug
+
+  # Runs every @TestOn('browser') test under DDC and wasm, which the VM test run skips (#181).
+  browser-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: ./.github/actions/setup-flutter
+
+      - name: Install dependencies (lockfile must be up to date)
+        run: flutter pub get --enforce-lockfile
+
+      - name: Find browser tests
+        id: find
+        run: |
+          files=$(dart run tool/list_browser_tests.dart)
+          echo "files=$files" >> "$GITHUB_OUTPUT"
+
+      - name: Browser tests (DDC)
+        env:
+          FILES: ${{ steps.find.outputs.files }}
+        run: flutter test --platform chrome $FILES
+
+      - name: Browser tests (wasm)
+        env:
+          FILES: ${{ steps.find.outputs.files }}
+        run: flutter test --platform chrome --wasm $FILES
