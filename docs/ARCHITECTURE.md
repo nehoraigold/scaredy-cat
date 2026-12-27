@@ -37,6 +37,7 @@ Every piece of knowledge has one home. Formatting, parsing, constants, theme val
 - **Immutability by default:** `final` fields, `const` constructors, models that never change after creation.
 - **Explicit errors.** No silent `catch`, no `print`. Failures are modeled (sealed result types or typed exceptions) and shown to the user.
   - A port reports failures as one `sealed` exception base that its implementations translate every expected error into. The subtypes share the base's file, the only exception to one public type per file (why: #4).
+  - A data adapter decides which caught errors become its port's failures only through PlatformErrorFilter: any Exception, and on web any thrown value that isn't a Dart Error, since browser errors don't implement Exception (why: #180).
 - **Widgets are thin.** A widget renders state and forwards user intent. Logic lives in plain Dart classes that can be unit-tested without Flutter.
 
 ### Enforcement

@@ -1,3 +1,4 @@
+import 'package:scaredy_cat/data/platform_error_filter.dart';
 import 'package:scaredy_cat/domain/preference_store.dart';
 import 'package:scaredy_cat/domain/preference_store_failure.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -5,28 +6,34 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// [PreferenceStore] over the platform's key-value storage. It uses the
 /// uncached async API, so every read sees what the platform holds.
 ///
-/// `on Exception` covers `PlatformException` too. Anything that isn't an
-/// [Exception] is a bug, so it propagates.
+/// Any [Exception] (including `PlatformException`) is a storage failure, and
+/// on web so is a thrown JS value. An [Error] is a bug, so it propagates.
 class SharedPreferencesStore implements PreferenceStore {
-  const SharedPreferencesStore(this._preferences);
+  SharedPreferencesStore(this._preferences, {required bool isWeb})
+    : _errorFilter = PlatformErrorFilter(isWeb: isWeb);
 
   final SharedPreferencesAsync _preferences;
+  final PlatformErrorFilter _errorFilter;
 
   @override
-  Future<bool?> readBool(String key) async {
-    try {
-      return await _preferences.getBool(key);
-    } on Exception {
-      throw const PreferenceReadFailure();
-    }
-  }
+  Future<bool?> readBool(String key) =>
+      _guard(() => _preferences.getBool(key), const PreferenceReadFailure());
 
   @override
-  Future<void> writeBool(String key, {required bool value}) async {
+  Future<void> writeBool(String key, {required bool value}) => _guard(
+    () => _preferences.setBool(key, value),
+    const PreferenceWriteFailure(),
+  );
+
+  Future<T> _guard<T>(
+    Future<T> Function() call,
+    PreferenceStoreFailure failure,
+  ) async {
     try {
-      await _preferences.setBool(key, value);
-    } on Exception {
-      throw const PreferenceWriteFailure();
+      return await call();
+    } on Object catch (error) {
+      if (!_errorFilter.isExpected(error)) rethrow;
+      throw failure;
     }
   }
 }
