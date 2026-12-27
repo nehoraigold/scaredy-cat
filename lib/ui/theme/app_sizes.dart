@@ -30,6 +30,7 @@ abstract final class AppSizes {
 
   /// The chevron at the end of a Movies row, at its view box size.
   static const Size rowChevron = Size(9, 15);
+
   static const double settingsRowHeight = 72;
 
   /// A minimum: the bar grows with large text.

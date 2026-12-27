@@ -4,6 +4,9 @@ import 'package:scaredy_cat/domain/movie_load_failure.dart';
 import 'package:scaredy_cat/domain/movie_reader.dart';
 import 'package:scaredy_cat/ui/components/movie_list_loading_view.dart';
 import 'package:scaredy_cat/ui/components/movie_load_error_view.dart';
+import 'package:scaredy_cat/ui/components/movie_search_field.dart';
+import 'package:scaredy_cat/ui/navigation/movie_search_button.dart';
+import 'package:scaredy_cat/ui/theme/app_motion.dart';
 
 import '../../fakes/fake_app_visibility.dart';
 import '../../fakes/fake_background_warning_permission.dart';
@@ -35,6 +38,19 @@ Future<void> _pumpApp(WidgetTester tester, MovieReader reader) async {
 }
 
 void main() {
+  testWidgets('AC-10 (#216): while loading, search from Settings opens on '
+      'Movies over the loading view', (tester) async {
+    await _pumpApp(tester, PendingMovieReader());
+    await tapTab(tester, 'Settings');
+
+    await tester.tap(find.byType(MovieSearchButton));
+    await tester.pump();
+    await tester.pump(AppMotion.fade);
+
+    expect(find.byType(MovieSearchField), findsOneWidget);
+    expect(find.text(MovieListLoadingView.message), findsOneWidget);
+  });
+
   testWidgets(
     'E-6: a load that finishes while About shows is shown on return',
     (tester) async {

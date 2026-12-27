@@ -6,6 +6,7 @@ import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
 import '../../fakes/scare_at.dart';
 import '../navigation/now_playing_harness.dart';
+import '../navigation/tab_state_harness.dart';
 import 'golden_frame.dart';
 import 'golden_test_case.dart';
 
@@ -68,6 +69,15 @@ void main() {
     pumpState: (tester) async {
       await playThenLeave(tester);
       await tester.pumpAndSettle();
+    },
+  );
+
+  testGolden(
+    'AC-16: Settings with the bar above the nav bar and search button',
+    goldenFile: 'goldens/settings_now_playing.png',
+    pumpState: (tester) async {
+      await playThenLeave(tester);
+      await tapTab(tester, 'Settings');
     },
   );
 }

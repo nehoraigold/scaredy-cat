@@ -3,23 +3,24 @@ import 'package:scaredy_cat/ui/navigation/app_destination.dart';
 import 'package:scaredy_cat/ui/navigation/glass_tab_bar.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
-/// The floating glass tab bar, with the selected tab's round glass action,
-/// if it has one, beside it.
+/// The floating glass tab bar, with a round glass [action], if given, beside
+/// it.
 class TabDock extends StatelessWidget {
   const TabDock({
     required this.destinations,
     required this.selectedIndex,
     required this.onSelected,
+    this.action,
     super.key,
   });
 
   final List<AppDestination> destinations;
   final int selectedIndex;
   final ValueChanged<int> onSelected;
+  final Widget? action;
 
   @override
   Widget build(BuildContext context) {
-    final action = destinations[selectedIndex].dockAction;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.dockEdge),
       child: Row(
@@ -32,7 +33,7 @@ class TabDock extends StatelessWidget {
               onSelected: onSelected,
             ),
           ),
-          ?action?.call(context),
+          ?action,
         ],
       ),
     );

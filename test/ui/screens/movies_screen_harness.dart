@@ -4,6 +4,7 @@ import 'package:scaredy_cat/application/movie_selection.dart';
 import 'package:scaredy_cat/domain/movie.dart';
 import 'package:scaredy_cat/ui/components/movie_row.dart';
 import 'package:scaredy_cat/ui/components/movie_search_field.dart';
+import 'package:scaredy_cat/ui/navigation/home_tab.dart';
 import 'package:scaredy_cat/ui/navigation/movie_search_button.dart';
 import 'package:scaredy_cat/ui/navigation/movie_search_dock.dart';
 import 'package:scaredy_cat/ui/screens/movies_screen.dart';
@@ -24,13 +25,20 @@ Future<MovieSelection> pumpMoviesScreen(
     Column(
       children: [
         Expanded(child: MoviesScreen(movies)),
-        const MovieSearchDock(closed: MovieSearchButton()),
+        const MovieSearchDock(
+          closed: MovieSearchButton(
+            home: HomeTab(label: 'Movies', isSelected: true, select: _stay),
+          ),
+        ),
       ],
     ),
     selection: selection,
   );
   return selection;
 }
+
+// The screen is pumped alone, so it is always the selected home tab.
+void _stay() {}
 
 /// The text field inside the open search field.
 final movieSearchInput = find.descendant(
