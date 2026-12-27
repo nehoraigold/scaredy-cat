@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/components/whole_word_text.dart';
 
 /// The back button and the movie's title, at the top of `MovieScreen`.
 class MovieTitleRow extends StatelessWidget {
@@ -14,12 +15,11 @@ class MovieTitleRow extends StatelessWidget {
     children: [
       const BackButton(),
       Flexible(
-        child: Text(
+        child: WholeWordText(
           title,
           style: Theme.of(context).textTheme.headlineLarge,
           textAlign: TextAlign.center,
           maxLines: maxLines,
-          overflow: maxLines == null ? null : TextOverflow.ellipsis,
         ),
       ),
     ],
