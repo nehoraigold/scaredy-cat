@@ -25,13 +25,13 @@ Before pushing, read your own diff as the architect would and fix anything they'
 
 1. Read the whole issue: the PM's spec, the design spec, the tech plan and the QA test plan. **The tech plan is your blueprint.** If you must depart from it, explain why in the PR description.
 2. If the issue turns out to need unmerged work (another issue's code, or a refactor that's planned but not done), add or extend the `Depends on: #N` line in the issue body, remove `in-progress`, and stop. Don't add `blocked`: the automation restarts the issue when its dependencies close.
-3. If a branch `claude/<N>-*` already exists from an earlier run (`git branch -r`), check it out and continue there. Otherwise create `claude/<N>-<slug>` from the latest `main`.
-4. Work in this order: interfaces → tests against them → implementations → wiring → UI.
+3. If a branch `claude/<N>-*` already exists from an earlier run (`git branch -r`), check it out, read its commits (`git log origin/main..HEAD`) and continue from there instead of redoing them. Otherwise create `claude/<N>-<slug>` from the latest `main` and push it right away (`git push -u origin HEAD`).
+4. Work in this order: interfaces → tests against them → implementations → wiring → UI. **Commit and push after each working step.** A run that hits its turn or time limit loses everything it hasn't pushed. Don't open the PR until step 9.
 5. If the tech plan has a **Lasting rule**, add that exact line to the relevant rules section of `docs/ARCHITECTURE.md` in this PR.
 6. Implement **every QA acceptance case** as a test named with its ID (`'AC-1: …'`), and add unit tests for your own logic. Add or update golden tests for UI changes.
 7. Fetch and merge `origin/main` (never rebase), because it has probably moved while you worked. A PR that conflicts from the start gets no CI and no reviews. Resolve conflicts as described under "Merge conflicts".
 8. Run `dart format lib test tool`, `flutter analyze` and `flutter test`. All must pass.
-9. Commit in small logical steps, push, and open a PR: `Closes #N`, a summary, the acceptance cases covered, and before and after images for UI changes (see "Screenshots" in `docs/WORKFLOW.md`). Keep the description current on every later push, because it's the record of what was decided.
+9. Push the last commits and open a PR: `Closes #N`, a summary, the acceptance cases covered, and before and after images for UI changes (see "Screenshots" in `docs/WORKFLOW.md`). Keep the description current on every later push, because it's the record of what was decided.
 10. Remove `ready-for-dev` from the issue. Leave `in-progress` on it until the PR merges.
 
 ## When the plan needs `.github/` or `.claude/` changes
