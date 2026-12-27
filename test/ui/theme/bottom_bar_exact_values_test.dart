@@ -63,17 +63,50 @@ void main() {
   });
 
   test('#200: the text on the bars is the mockup type', () {
-    void expectStyle(TextStyle style, double size, FontWeight weight) {
+    void expectStyle(
+      TextStyle style,
+      double size,
+      FontWeight weight, {
+      double? lineHeight,
+    }) {
       expect(style.fontSize, size);
       expect(style.fontWeight, weight);
       expect(style.letterSpacing, 0);
+      if (lineHeight != null) {
+        expect(style.height! * size, closeTo(lineHeight, 1e-9));
+      }
     }
 
-    expectStyle(AppGlassTypography.tabLabel, 12, FontWeight.w500);
-    expectStyle(AppGlassTypography.tabLabelSelected, 12, FontWeight.w700);
-    expectStyle(AppGlassTypography.nowPlayingLabel, 13, FontWeight.w400);
-    expectStyle(AppGlassTypography.nowPlayingTitle, 16, FontWeight.w600);
-    expectStyle(AppGlassTypography.searchInput, 18, FontWeight.w400);
+    expectStyle(
+      AppGlassTypography.tabLabel,
+      12,
+      FontWeight.w500,
+      lineHeight: 15,
+    );
+    expectStyle(
+      AppGlassTypography.tabLabelSelected,
+      12,
+      FontWeight.w700,
+      lineHeight: 15,
+    );
+    expectStyle(
+      AppGlassTypography.nowPlayingLabel,
+      13,
+      FontWeight.w400,
+      lineHeight: 16,
+    );
+    expectStyle(
+      AppGlassTypography.nowPlayingTitle,
+      16,
+      FontWeight.w600,
+      lineHeight: 18,
+    );
+    expectStyle(
+      AppGlassTypography.searchInput,
+      18,
+      FontWeight.w400,
+      lineHeight: 21,
+    );
     expectStyle(AppTypography.countdownCompact, 26, FontWeight.w700);
   });
 
