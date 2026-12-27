@@ -55,6 +55,26 @@ void main() {
     expect(tester.widget<OutlinedButton>(_button).enabled, isFalse);
   });
 
+  testWidgets('#217 AC-37: at 2x text a long label wraps and grows the '
+      'button instead of clipping', (tester) async {
+    const label = 'Stop and watch this one instead of the current movie';
+    await pumpComponent(
+      tester,
+      SecondaryActionButton(label: label, onPressed: () {}),
+      textScale: 2,
+    );
+
+    expect(tester.takeException(), isNull);
+    final buttonRect = tester.getRect(_button);
+    final textRect = tester.getRect(find.text(label));
+    expect(buttonRect.height, greaterThan(AppSizes.actionButton));
+    expect(buttonRect.contains(textRect.topLeft), isTrue);
+    expect(
+      buttonRect.contains(textRect.bottomRight - const Offset(1, 1)),
+      isTrue,
+    );
+  });
+
   testWidgets('#217 AC-36: a full-width 58 dp capsule with the lilac fill, '
       'a 1 dp lilac edge and a white 18/w700 label', (tester) async {
     await pumpComponent(

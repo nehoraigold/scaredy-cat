@@ -27,6 +27,7 @@ class DividedCard extends StatelessWidget {
       AppCard(child: axis == Axis.vertical ? _column() : _row());
 
   Widget _column() => Column(
+    mainAxisSize: MainAxisSize.min,
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: _divided(
       (child) => child,

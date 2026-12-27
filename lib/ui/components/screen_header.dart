@@ -33,6 +33,7 @@ class ScreenHeader extends StatelessWidget {
       _backButton(context),
       Expanded(
         child: Column(
+          mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [_title(context), ..._details()],
         ),
@@ -40,8 +41,7 @@ class ScreenHeader extends StatelessWidget {
     ],
   );
 
-  // Pops the way Material's BackButton does, so a route that can't pop
-  // stays put.
+  // maybePop, as system Back does, so a route that can't pop stays put.
   Widget _backButton(BuildContext context) => GlassIconButton(
     glyph: AppGlyph.back,
     dimension: AppSizes.backButton,
