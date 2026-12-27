@@ -38,10 +38,10 @@ jobs:
       - name: Install dependencies (lockfile must be up to date)
         run: flutter pub get --enforce-lockfile
 
-      - name: Build the iOS app (runs pod install)
+      - name: Build the iOS app
         run: flutter build ios --debug --no-codesign
 
-      # pod install and Flutter's migrations rewrite committed iOS files when they're stale.
+      # Flutter's build and migrations rewrite committed iOS files when they're stale, including a regenerated Podfile if a plugin without Swift Package Manager support is added.
       - name: Check that the build left committed iOS files unchanged
         id: ios-tree
         run: |
