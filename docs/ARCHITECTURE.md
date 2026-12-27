@@ -96,11 +96,15 @@ Every bottom-navigation tab stays mounted in AppShell's IndexedStack with ticker
 
 State holders in `application/` are `ChangeNotifier`s exposed with `provider`, and get their dependencies through constructors (why: #2).
 
-Widgets in lib/ui/components/ take data and callbacks through their constructors and never read providers; only screens, NowPlayingSlot and the setting rows in lib/ui/settings/ watch state holders (why: #51, #70, #71).
+Widgets in lib/ui/components/ take data and callbacks through their constructors and never read providers; only screens, NowPlayingSlot, MovieSearchDock, MovieSearchButton and the setting rows in lib/ui/settings/ read state holders (why: #51, #70, #71, #200).
 
 Settings are entries in settingsSections (lib/ui/settings/), each row watching its own state holder; values persist only through the PreferenceStore port, a failed read means the default, and a failed write reverts the value and is reported only through SettingsSaveStatus (why: #71).
 
 The now-playing bar appears only through NowPlayingSlot, which AppShell shows above the navigation bar and another movie's Movie screen shows at its bottom; the playing movie's screen never shows it (why: #70, #164).
+
+Movie search state lives only in MovieSearch; while it is open MovieSearchDock replaces AppShell's whole bottom bar, now-playing included, Back closes it, and closing clears the query (why: #200).
+
+Tab screens scroll behind AppShell's floating bottom bar (Scaffold.extendBody): no bottom SafeArea, but the scroll view ends with MediaQuery.paddingOf(context).bottom of padding (why: #200).
 
 Opening a movie's screen never changes playback: only Watch Movie selects a movie (ReadyRoute.open), it asks first through SwitchMovieSheet while another movie plays or is paused, and a Movie screen's layout comes only from SessionOwnership (why: #164).
 
@@ -130,7 +134,7 @@ The time to the next jump scare and whether it is imminent come only from `Scare
 
 The timer's phase comes only from PlaybackPhase.of and its label only from PlaybackPhaseLabel, so the countdown hero and the now-playing bar always agree (why: #70).
 
-Shadows come only from AppElevation, used only by FloatingSurface; ColorScheme.shadow stays transparent so Material widgets never cast default shadows (why: #70).
+Glass and shadows are drawn only by GlassSurface: a grouped backdrop blur, or a solid fill when MediaQuery.highContrastOf is set; every glass tint keeps the text drawn on it at 4.5:1 over white, checked by test, and ColorScheme.shadow stays transparent (why: #70, #200).
 
 Whether a movie is over comes only from `MovieEnd`: its optional runtime, never earlier than the last jump scare, and a movie with no runtime never finishes on its own (why: #106).
 
