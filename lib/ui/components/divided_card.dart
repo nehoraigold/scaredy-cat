@@ -1,10 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/app_card.dart';
+import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
 
 /// One [AppCard] holding a list: its [children] stacked along [axis], with a
-/// 1 dp hairline between each pair. The line adds to the card's size and is
-/// never taken from a child's, as the mockups' CSS borders do.
+/// hairline between each pair. The line adds to the card's size and is never
+/// taken from a child's, as the mockups' CSS borders do.
 ///
 /// Along [Axis.vertical], each line starts [dividerIndent] in from the start
 /// edge and runs to the end edge. Along [Axis.horizontal], the children share
@@ -16,9 +17,6 @@ class DividedCard extends StatelessWidget {
     this.dividerIndent = 0,
     super.key,
   });
-
-  /// The width of each line between two children.
-  static const double hairlineWidth = 1;
 
   final List<Widget> children;
   final Axis axis;
@@ -34,7 +32,7 @@ class DividedCard extends StatelessWidget {
       (child) => child,
       Padding(
         padding: EdgeInsetsDirectional.only(start: dividerIndent),
-        child: const SizedBox(height: hairlineWidth, child: _hairline),
+        child: const SizedBox(height: AppSizes.hairline, child: _hairline),
       ),
     ),
   );
@@ -44,7 +42,7 @@ class DividedCard extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: _divided(
         (child) => Expanded(child: child),
-        const SizedBox(width: hairlineWidth, child: _hairline),
+        const SizedBox(width: AppSizes.hairline, child: _hairline),
       ),
     ),
   );

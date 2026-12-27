@@ -5,6 +5,7 @@ import 'package:scaredy_cat/ui/screens/ready_screen.dart';
 
 import '../fakes/scare_at.dart';
 import 'app_harness.dart';
+import 'find_back_button.dart';
 import 'watch_movie.dart';
 
 const _watchMovie = 'Watch Movie';
@@ -70,7 +71,7 @@ void main() {
     app.clock.tickAt(seconds(7));
     await tester.pump();
 
-    await tester.tap(find.byType(BackButton));
+    await tester.tap(screenBackButton);
     await tester.pumpAndSettle();
     await app.openMovie(tester, _movieB.title);
 

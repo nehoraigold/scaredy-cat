@@ -8,6 +8,7 @@ import 'package:scaredy_cat/ui/theme/app_gradients.dart';
 import 'package:scaredy_cat/ui/theme/app_radius.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
+import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
 
 /// The one full-width call to action on a screen, such as Start: a raised
 /// violet capsule with an optional [glyph] before the label.
@@ -48,10 +49,10 @@ class PrimaryActionButton extends StatelessWidget {
     );
   }
 
-  // Transparent when enabled, so the press overlay paints over the gradient
-  // beneath. A disabled button keeps the plain Material disabled look.
+  // Only the enabled fill is set, so a disabled button keeps the plain
+  // Material disabled look.
   ButtonStyle _style(ThemeData theme) => FilledButton.styleFrom(
-    backgroundColor: Colors.transparent,
+    backgroundColor: AppSurfaceColors.raisedButtonFill,
     foregroundColor: theme.colorScheme.onPrimary,
     minimumSize: const Size.fromHeight(AppSizes.actionButton),
     shape: RoundedRectangleBorder(borderRadius: borderRadius),

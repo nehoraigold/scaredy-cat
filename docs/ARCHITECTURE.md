@@ -134,9 +134,13 @@ The time to the next jump scare and whether it is imminent come only from `Scare
 
 The timer's phase comes only from PlaybackPhase.of and its label only from PlaybackPhaseLabel, so the countdown hero and the now-playing bar always agree (why: #70).
 
-Glass and shadows are drawn only by GlassSurface: a grouped backdrop blur then saturation, or a solid fill when MediaQuery.highContrastOf is set; glass tints are the mockups' exact opacities, the text on them is checked by test against the brightest blurred content a tab can put behind them, and ColorScheme.shadow stays transparent (why: #70, #200).
+Glass and its shadow are drawn only by GlassSurface: a grouped backdrop blur then saturation, or a solid fill when MediaQuery.highContrastOf is set; glass tints are the mockups' exact opacities, the text on them is checked by test against the brightest blurred content a tab can put behind them; every other shadow and top-edge highlight comes from an AppElevation SurfaceDepth drawn by RaisedSurface, and ColorScheme.shadow stays transparent (why: #70, #200, #201).
 
-The bottom bars are our own widgets (GlassTabBar, GlassTab) drawing AppGlyph paths, never Material's NavigationBar or icons, so they can match the redesign mockups exactly (why: #200).
+The card look comes only from AppCard, and a list is one DividedCard with hairline dividers, never a card per row (why: #201).
+
+Movie, Ready and the timer start with ScreenHeader, the only back button, which pops with Navigator.maybePop (why: #201).
+
+Redesigned widgets draw icons only as AppGlyph paths copied from the mockups, never Material icons, and the bottom bars are our own widgets (GlassTabBar, GlassTab), never Material's NavigationBar (why: #200, #201).
 
 Whether a movie is over comes only from `MovieEnd`: its optional runtime, never earlier than the last jump scare, and a movie with no runtime never finishes on its own (why: #106).
 

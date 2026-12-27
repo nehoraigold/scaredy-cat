@@ -9,6 +9,7 @@ import 'package:scaredy_cat/ui/components/playback_control.dart';
 import '../fakes/platform_call_recorder.dart';
 import '../fakes/scare_at.dart';
 import 'app_harness.dart';
+import 'find_back_button.dart';
 import 'watch_movie.dart';
 
 final _movie = movieWithScaresAt('Two Scares', [seconds(60), seconds(120)]);
@@ -37,7 +38,7 @@ Future<void> _tapThroughTheApp(WidgetTester tester, AppHarness app) async {
   for (final label in ['+15 s', '+30 s', '-15 s', '-30 s']) {
     await _tap(tester, find.text(label));
   }
-  await _tap(tester, find.byType(BackButton));
+  await _tap(tester, screenBackButton);
 }
 
 void main() {

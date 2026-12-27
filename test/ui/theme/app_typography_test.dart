@@ -13,13 +13,53 @@ void main() {
       expect(style?.color, isNull, reason: 'colors come from the scheme');
     }
 
-    expectRole(_textTheme.displaySmall, 28, FontWeight.w700);
+    expectRole(_textTheme.displaySmall, 36, FontWeight.w700);
     expectRole(_textTheme.headlineSmall, 24, FontWeight.w700);
     expectRole(_textTheme.titleLarge, 18, FontWeight.w600);
     expectRole(_textTheme.bodyLarge, 16, FontWeight.w400);
     expectRole(_textTheme.labelLarge, 13, FontWeight.w500);
-    expect(_textTheme.displaySmall?.letterSpacing, 1.5);
     expect(_textTheme.labelLarge?.letterSpacing, 1.2);
+  });
+
+  test('#217 AC-5: the app name, screen title and section heading slots '
+      'are the mockup type', () {
+    final displaySmall = _textTheme.displaySmall!;
+    expect(displaySmall.fontSize, 36);
+    expect(displaySmall.fontWeight, FontWeight.w700);
+    expect(displaySmall.letterSpacing, -0.8);
+    expect(displaySmall.height, 1.1);
+    final headlineLarge = _textTheme.headlineLarge!;
+    expect(headlineLarge.fontSize, 32);
+    expect(headlineLarge.fontWeight, FontWeight.w700);
+    expect(headlineLarge.letterSpacing, -0.8);
+    expect(headlineLarge.height! * 32, closeTo(34, 1e-9));
+    final titleMedium = _textTheme.titleMedium!;
+    expect(titleMedium.fontSize, 22);
+    expect(titleMedium.fontWeight, FontWeight.w600);
+    expect(titleMedium.letterSpacing, -0.3);
+  });
+
+  test('#217 AC-5: headlineSmall, titleLarge and labelLarge are unchanged', () {
+    expect(
+      _textTheme.headlineSmall,
+      const TextStyle(
+        fontFamily: AppTypography.displayFamily,
+        fontSize: 24,
+        fontWeight: FontWeight.w700,
+      ),
+    );
+    expect(
+      _textTheme.titleLarge,
+      const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+    );
+    expect(
+      _textTheme.labelLarge,
+      const TextStyle(
+        fontSize: 13,
+        fontWeight: FontWeight.w500,
+        letterSpacing: 1.2,
+      ),
+    );
   });
 
   test('#199 AC-14: the display roles use the bundled family', () {
@@ -40,8 +80,6 @@ void main() {
   test('#199 AC-14: the new display roles have their sizes', () {
     expect(_textTheme.headlineLarge?.fontSize, 32);
     expect(_textTheme.headlineLarge?.fontWeight, FontWeight.w700);
-    expect(_textTheme.titleMedium?.fontSize, 20);
-    expect(_textTheme.titleMedium?.fontWeight, FontWeight.w700);
     const compact = AppTypography.countdownCompact;
     expect(compact.fontSize, 26);
     expect(compact.fontWeight, FontWeight.w700);

@@ -11,4 +11,8 @@ abstract final class AppSurfaceColors {
   /// The secondary button's fill and its 1 dp edge.
   static const Color secondaryFill = AppColors.secondaryFill;
   static const Color secondaryEdge = AppColors.secondaryEdge;
+
+  /// The primary button's own fill: none, so its press overlay paints over
+  /// the gradient of the raised surface beneath it.
+  static const Color raisedButtonFill = Colors.transparent;
 }

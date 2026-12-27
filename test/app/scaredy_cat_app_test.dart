@@ -9,6 +9,7 @@ import 'package:scaredy_cat/ui/theme/app_theme.dart';
 
 import '../fakes/sample_movies.dart';
 import '../ui/app_harness.dart';
+import '../ui/find_back_button.dart';
 import '../ui/watch_movie.dart';
 
 final _quiet = SampleMovies.quietFilm.title;
@@ -44,7 +45,7 @@ void main() {
     await app.pump(tester);
 
     await app.openMovie(tester, _quiet);
-    await tester.tap(find.byType(BackButton));
+    await tester.tap(screenBackButton);
     await tester.pumpAndSettle();
     await app.openMovie(tester, _haunting);
 

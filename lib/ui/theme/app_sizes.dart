@@ -8,6 +8,9 @@ abstract final class AppSizes {
   /// The glyph beside a button's label.
   static const double buttonIcon = 20;
 
+  /// The line between a card's rows or cells.
+  static const double hairline = 1;
+
   /// The round glass back button in `ScreenHeader`.
   static const double backButton = 48;
   static const double playbackControl = 72;
