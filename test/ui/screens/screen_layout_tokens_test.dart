@@ -38,16 +38,21 @@ void main() {
     );
   });
 
-  testWidgets('AC-5b: MovieScreen keeps its 20 padding', (tester) async {
+  testWidgets('AC-5b, #201: MovieScreen keeps its 20 sides, starts 13 below '
+      'the safe area and ends clear of the bottom bar', (tester) async {
     await pumpInMaterialApp(tester, const MovieScreen(testMovie));
 
-    final padding = tester.widget<Padding>(
-      find
-          .ancestor(of: find.byType(ListView), matching: find.byType(Padding))
-          .first,
+    final scrollView = find.descendant(
+      of: find.byType(MovieScreen),
+      matching: find.byType(SingleChildScrollView),
     );
+    final bottomBar = MediaQuery.paddingOf(tester.element(scrollView)).bottom;
 
-    expect(padding.padding, const EdgeInsets.all(20));
+    expect(bottomBar, greaterThan(0));
+    expect(
+      tester.widget<SingleChildScrollView>(scrollView).padding,
+      EdgeInsets.fromLTRB(20, 13, 20, 20 + bottomBar),
+    );
   });
 
   testWidgets('AC-5b and E-9: the load error shows a logoStatus cat, no icon', (

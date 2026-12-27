@@ -45,8 +45,7 @@ class SwitchMovieSheet extends StatelessWidget {
       isScrollControlled: true,
       barrierLabel: dismissLabel,
       barrierColor: AppSurfaceColors.scrim,
-      backgroundColor: Colors.transparent,
-      elevation: 0,
+      backgroundColor: AppSurfaceColors.sheetFill,
       sheetAnimationStyle: MediaQuery.disableAnimationsOf(context)
           ? AnimationStyle.noAnimation
           : null,

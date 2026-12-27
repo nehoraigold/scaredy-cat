@@ -23,6 +23,10 @@ abstract final class AppSurfaceColors {
   static const Color sheetBody = AppColors.sheetBody;
   static const Color scrim = AppColors.scrim;
 
+  /// The Material bottom sheet's own fill: none, so only the raised surface
+  /// floating inside it draws.
+  static const Color sheetFill = Colors.transparent;
+
   /// The primary button's own fill: none, so its press overlay paints over
   /// the gradient of the raised surface beneath it.
   static const Color raisedButtonFill = Colors.transparent;

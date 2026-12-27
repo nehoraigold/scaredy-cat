@@ -58,7 +58,10 @@ void main() {
 
     for (final button in [keepButton, switchButton]) {
       final rect = tester.getRect(button);
-      expect(rect.width, phoneWidth - 2 * AppSpacing.screenEdge);
+      expect(
+        rect.width,
+        phoneWidth - 2 * (AppSpacing.sheetEdge + AppSpacing.sheetSide),
+      );
       expect(rect.height, greaterThanOrEqualTo(kMinInteractiveDimension));
       expect(rect.top, greaterThan(_smallPhone.height / 2));
     }

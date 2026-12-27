@@ -77,14 +77,7 @@ class _JumpScareTileState extends State<JumpScareTile> {
                 color: style.color(colors),
                 size: const Size.square(AppSizes.scareIcon),
               ),
-              Text(
-                time,
-                softWrap: false,
-                style: AppContentTypography.scareTime.copyWith(
-                  color: colors.onSurface,
-                ),
-              ),
-              Expanded(child: _typeLabel(colors, style.label)),
+              Expanded(child: _timeAndType(colors, time, style.label)),
               _expandGlyph,
             ],
           ),
@@ -95,12 +88,28 @@ class _JumpScareTileState extends State<JumpScareTile> {
       ? AppSizes.scareRowHeight - AppSizes.hairline
       : AppSizes.scareRowHeight;
 
-  static Widget _typeLabel(ColorScheme colors, String label) => Text(
-    label,
-    style: AppContentTypography.scareType.copyWith(
-      color: colors.onSurfaceVariant,
-    ),
-  );
+  // A wrap, so at large text the type moves under the time instead of
+  // squeezing either one.
+  static Widget _timeAndType(ColorScheme colors, String time, String type) =>
+      Wrap(
+        spacing: AppSpacing.scareRowGap,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          Text(
+            time,
+            softWrap: false,
+            style: AppContentTypography.scareTime.copyWith(
+              color: colors.onSurface,
+            ),
+          ),
+          Text(
+            type,
+            style: AppContentTypography.scareType.copyWith(
+              color: colors.onSurfaceVariant,
+            ),
+          ),
+        ],
+      );
 
   Widget get _expandGlyph => GlyphIcon(
     _isExpanded ? JumpScareTile.expandedGlyph : JumpScareTile.collapsedGlyph,
