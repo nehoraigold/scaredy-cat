@@ -32,7 +32,14 @@ void _expectInOrder(List<String> job, List<String> texts) {
 
 void main() {
   test('AC-19: the workflow keeps verify next to the new jobs', () {
-    final jobs = ['lint', 'test', 'verify', 'android-build', 'browser-tests'];
+    final jobs = [
+      'lint',
+      'plan-shards',
+      'test',
+      'verify',
+      'android-build',
+      'browser-tests',
+    ];
 
     for (final job in jobs) {
       expect(_requireJob(job), isNotEmpty);
@@ -51,12 +58,28 @@ void main() {
     expect(lint.join('\n'), isNot(contains('flutter test')));
   });
 
+  test('the shard count grows with the test files, from 4 up to 8', () {
+    final plan = _requireJob('plan-shards');
+
+    expect(plan, contains('          FILES_PER_SHARD: 75'));
+    expect(plan, contains('          MIN_SHARDS: 4'));
+    expect(plan, contains('          MAX_SHARDS: 8'));
+    expect(plan, contains(r'      shards: ${{ steps.plan.outputs.shards }}'));
+    expect(plan.join('\n'), contains("find test -type f -name '*_test.dart'"));
+  });
+
   test('AC-21: test shards run every file once, with coverage', () {
     final shard = _requireJob('test');
     final text = shard.join('\n');
 
     expect(shard, contains('      fail-fast: false'));
-    expect(shard, contains('        shard: [1, 2, 3, 4]'));
+    expect(shard, contains('    needs: plan-shards'));
+    expect(
+      shard,
+      contains(
+        r'        shard: ${{ fromJSON(needs.plan-shards.outputs.shards) }}',
+      ),
+    );
     _expectInOrder(shard, [
       'run: dart run tool/generate_coverage_imports.dart',
       'tool/list_test_shard.dart',

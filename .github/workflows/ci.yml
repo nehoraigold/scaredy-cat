@@ -70,15 +70,40 @@ jobs:
             exit 1
           fi
 
+  # Adds test shards as the suite grows, so each shard's time stays about the same.
+  # The maximum bounds how many runners one CI run can take.
+  plan-shards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      shards: ${{ steps.plan.outputs.shards }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Choose the number of test shards
+        id: plan
+        env:
+          FILES_PER_SHARD: 75
+          MIN_SHARDS: 4
+          MAX_SHARDS: 8
+        run: |
+          files=$(find test -type f -name '*_test.dart' | wc -l)
+          count=$(( (files + FILES_PER_SHARD - 1) / FILES_PER_SHARD ))
+          count=$(( count < MIN_SHARDS ? MIN_SHARDS : count ))
+          count=$(( count > MAX_SHARDS ? MAX_SHARDS : count ))
+          echo "$((files)) test files: $count shards"
+          echo "shards=[$(seq 1 "$count" | paste -sd, -)]" >> "$GITHUB_OUTPUT"
+
   # Splits the VM tests by file, not with --total-shards, because compiling
   # every file is most of the cost (#232).
   test:
+    needs: plan-shards
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4]
+        shard: ${{ fromJSON(needs.plan-shards.outputs.shards) }}
     steps:
       - uses: actions/checkout@v7
 

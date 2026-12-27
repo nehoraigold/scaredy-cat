@@ -56,7 +56,7 @@ The developer implements each case as a test whose name includes its ID (`'AC-1:
 
 ## CI gates (`.github/workflows/ci.yml`)
 
-Every PR and every push to `main` runs these jobs in parallel: `lint`, four `test` shards, `android-build` and `browser-tests`. When `lint` and the shards finish, `verify` merges the coverage and runs the gate (why: #232).
+Every PR and every push to `main` runs these jobs in parallel: `lint`, the `test` shards (after a few seconds of `plan-shards`), `android-build` and `browser-tests`. When `lint` and the shards finish, `verify` merges the coverage and runs the gate (why: #232).
 
 Every job starts with `flutter pub get --enforce-lockfile`, which fails if `pubspec.lock` can't satisfy `pubspec.yaml` with the pinned SDK. It doesn't check the lockfile's `sdks:` section: the unchanged-files check does.
 
@@ -65,14 +65,16 @@ Every job starts with `flutter pub get --enforce-lockfile`, which fails if `pubs
 2. `flutter analyze` (no warnings)
 3. Committed files are unchanged (`git status --porcelain` is empty). This fails if an earlier step rewrote or created a file, such as the lockfile's `sdks:` block or a Flutter migration of `analysis_options.yaml`.
 
-**`test` (a matrix of 4 shards, `fail-fast: false` so every failing shard reports):**
+**`plan-shards`** counts the `*_test.dart` files under `test/` and sets the number of shards: one per 75 files, at least 4 and at most 8. So shards are added as the suite grows and each one's time stays about the same. Past 600 files the shards get slower instead: raise `MAX_SHARDS` in that job then. If it fails, no shard runs and `verify` fails.
+
+**`test` (a matrix of the planned shards, `fail-fast: false` so every failing shard reports):**
 1. `dart run tool/generate_coverage_imports.dart` (writes the gitignored coverage imports test, see below)
-2. `dart run tool/list_test_shard.dart <index> <total>`, with the matrix's zero-based `strategy.job-index` and `strategy.job-total`, prints this shard's files: every `*_test.dart` under `test/`, sorted, dealt round-robin. So a new test file needs no CI edit, and changing the shard count means editing only the matrix list. The tool fails on bad arguments or an empty shard, so a bad scan can't pass on no tests. It splits by file instead of using `flutter test --total-shards`, which splits the tests inside each file and so still compiles every file in every shard.
+2. `dart run tool/list_test_shard.dart <index> <total>`, with the matrix's zero-based `strategy.job-index` and `strategy.job-total`, prints this shard's files: every `*_test.dart` under `test/`, sorted, dealt round-robin. So a new test file needs no CI edit, and changing the shard limits means editing only `plan-shards`. The tool fails on bad arguments or an empty shard, so a bad scan can't pass on no tests. It splits by file instead of using `flutter test --total-shards`, which splits the tests inside each file and so still compiles every file in every shard.
 3. `flutter test --coverage <files>` (the list passes through `env:`)
 4. Committed files are unchanged, as in `lint`.
 5. Uploads `coverage/lcov.info` as the artifact `coverage-shard-<n>`, and fails if it's missing.
 
-**`verify`** needs `lint` and `test`, but runs unless the run was cancelled: its first step fails unless both succeeded. That keeps the required check's name and makes it red, not skipped, when lint or a shard fails, because branch protection treats a skipped check as passed. It then generates the coverage imports, downloads every `coverage-shard-*` report, merges them with `dart run tool/merge_coverage.dart coverage/lcov.info coverage/shards/*/lcov.info`, runs `dart run tool/check_coverage.dart` (the coverage gate, see below) and uploads the merged report as the `coverage` artifact. The merge keeps one record per source file and sums the hit counts, because a `lib/` file loaded by several shards would otherwise count several times. It fails if an input report is missing. `test/tooling/verify_jobs_test.dart` fails if these three jobs drift.
+**`verify`** needs `lint` and `test`, but runs unless the run was cancelled: its first step fails unless both succeeded. That keeps the required check's name and makes it red, not skipped, when lint or a shard fails, because branch protection treats a skipped check as passed. It then generates the coverage imports, downloads every `coverage-shard-*` report, merges them with `dart run tool/merge_coverage.dart coverage/lcov.info coverage/shards/*/lcov.info`, runs `dart run tool/check_coverage.dart` (the coverage gate, see below) and uploads the merged report as the `coverage` artifact. The merge keeps one record per source file and sums the hit counts, because a `lib/` file loaded by several shards would otherwise count several times. It fails if an input report is missing. `test/tooling/verify_jobs_test.dart` fails if these four jobs drift.
 
 **Android build:** the `android-build` job runs on every PR, in parallel with the test shards, so a broken native Android build (Gradle, AGP, Kotlin, the manifest or a plugin's native code) fails the PR (why: #151, #153). It sets up JDK 17 and the shared `setup-flutter` action, runs `flutter pub get --enforce-lockfile`, then `flutter build apk --debug`. Nothing is signed or uploaded. It has no `paths:` filter, because a skipped required check would stay pending forever, and any plugin change touches `pubspec.lock` anyway. Run the same build locally with JDK 17: `flutter build apk --debug`. This job doesn't cover iOS. `test/tooling/android_build_job_test.dart` fails if the job disappears or drifts.
 
