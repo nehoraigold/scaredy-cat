@@ -29,13 +29,21 @@ class MovieSearchDock extends StatelessWidget {
         duration: MediaQuery.disableAnimationsOf(context)
             ? Duration.zero
             : AppMotion.fade,
-        child: search.isOpen ? _open(search) : closed,
+        transitionBuilder: _fadeAsNewChild,
+        child: search.isOpen
+            ? _FocusableWhileOpen(child: _searchRow(search))
+            : closed,
       ),
     );
   }
 
-  Widget _open(MovieSearch search) => Padding(
-    key: const ValueKey(MovieSearchDock),
+  // Unlike the default, this doesn't key the fade by the child's key, so
+  // reopening during the fade builds a new field, which takes focus, instead
+  // of reusing the outgoing one, which has released it.
+  static Widget _fadeAsNewChild(Widget child, Animation<double> animation) =>
+      FadeTransition(opacity: animation, child: child);
+
+  Widget _searchRow(MovieSearch search) => Padding(
     padding: const EdgeInsets.fromLTRB(
       AppSpacing.dockEdge,
       AppSpacing.floatingBarGap,
@@ -53,5 +61,20 @@ class MovieSearchDock extends StatelessWidget {
         ),
       ],
     ),
+  );
+}
+
+/// The outgoing search row stays mounted for the whole fade. Releasing its
+/// focus as soon as search closes starts the keyboard closing in the same
+/// frame, so the bar slides down while it fades instead of after it.
+class _FocusableWhileOpen extends StatelessWidget {
+  const _FocusableWhileOpen({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => ExcludeFocus(
+    excluding: !context.select((MovieSearch search) => search.isOpen),
+    child: child,
   );
 }
