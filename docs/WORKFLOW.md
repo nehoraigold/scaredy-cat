@@ -39,6 +39,7 @@ When an agent run fails (usually because the owner's Claude usage limit was reac
 - **Issue stages:** `agent.yml` removes `in-progress` when the run fails, so the sweep claims the issue again.
 - **PR work** (reviews, `/code-review`, addressing `changes-requested`, conflict fixes): the `retry-failed-runs` job re-runs the failed jobs. It skips a run if the PR is closed, if a newer run or commit replaced it, if the work is no longer needed (`changes-requested` is gone, `needs-human` was added, or the conflict is resolved), if it already had 3 retries, or if it's more than 7 days old. The job's log gives the reason for every failed run it skips.
 - **Scheduled runs** (`agent-schedule.yml`): the next scheduled run is the retry.
+- **Developer runs that hit the turn limit:** `retry-turn-limit` in `agent-pipeline.yml` comments on the issue and runs the pipeline again straight away. On the 3rd hit it adds `needs-human` instead. The owner's reply resets the count. Any other failure waits for the sweep.
 
 ### Dependencies
 

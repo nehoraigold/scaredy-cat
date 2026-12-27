@@ -121,6 +121,67 @@ jobs:
       timeout_minutes: 90
       task: Address the review feedback on PR #${{ github.event.pull_request.number }}, which is labeled changes-requested.
 
+  # Only the turn limit gets an immediate retry. Other failures (usually the usage limit) would just fail again,
+  # so they wait for the next sweep.
+  # Inline on purpose: agents can't change this file, so they can't lift the cap.
+  # Removing needs-human (the owner's decision) starts a new count.
+  retry-turn-limit:
+    needs: develop
+    if: ${{ !cancelled() && needs.develop.result == 'failure' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      MAX_HITS: 3
+      RUN_API: repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/attempts/${{ github.run_attempt }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      HEADER: "**[Automation] Turn limit reached"
+    steps:
+      - name: Find the issue whose run hit the turn limit
+        id: hit
+        shell: bash
+        run: |
+          job=$(gh api "$RUN_API/jobs" --paginate --jq '.jobs[] | select(.name == "develop / run") | .id')
+          # curl, because gh won't show a job's log until the whole run has finished.
+          log=$(curl -sSfL --retry 5 --retry-all-errors -H "Authorization: Bearer $GH_TOKEN" \
+            "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/jobs/$job/logs")
+          if ! grep -qE '##\[error\].*Reached maximum number of turns' <<< "$log"; then
+            echo "The developer run failed for another reason. The next sweep picks the issue up."
+            exit 0
+          fi
+          issue=$(sed -nE "s/^[^ ]+ Claimed issue #([0-9]+) from 'ready-for-dev'\.\r?$/\1/p" <<< "$log")
+          labels=$(gh issue view "$issue" --repo "$GITHUB_REPOSITORY" --json labels --jq '[.labels[].name] | join(" ")')
+          if [[ " $labels " != *" ready-for-dev "* || " $labels " == *" needs-human "* ]]; then
+            echo "Issue #$issue has already moved on ($labels)."
+            exit 0
+          fi
+          echo "issue=$issue" >> "$GITHUB_OUTPUT"
+
+      - name: Retry, or ask the owner at the cap
+        if: steps.hit.outputs.issue != ''
+        shell: bash
+        env:
+          ISSUE: ${{ steps.hit.outputs.issue }}
+        run: |
+          earlier=$(gh api "repos/$GITHUB_REPOSITORY/issues/$ISSUE/timeline" --paginate --jq '.[]
+            | if .event == "unlabeled" and .label.name == "needs-human" then "reset"
+              elif .event == "commented" and .user.login == "github-actions[bot]" and (.body | startswith(env.HEADER)) then "hit"
+              else empty end' | awk '/^reset$/ { n = 0; next } { n++ } END { print n + 0 }')
+          hits=$(( earlier + 1 ))
+          comment() { gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body "$1"; }
+
+          if (( hits < MAX_HITS )); then
+            comment "$HEADER ($hits of $MAX_HITS).** Retrying now. [Run]($RUN_URL)"
+            gh workflow run agent-pipeline.yml --repo "$GITHUB_REPOSITORY"
+            exit 0
+          fi
+          gh issue edit "$ISSUE" --repo "$GITHUB_REPOSITORY" --add-label needs-human
+          comment "$HEADER ($hits of $MAX_HITS).** [Run]($RUN_URL)"
+          comment "**[Automation] Needs human:** The developer keeps running out of turns here. Split the issue (recommended), or allow $MAX_HITS more runs? Any reply restarts the developer, so split it before you reply."
+
   # main can move while the developer works, so its PR can conflict from the start, when no merge follows to catch it.
   find-conflicts:
     needs: [develop, address-review]
