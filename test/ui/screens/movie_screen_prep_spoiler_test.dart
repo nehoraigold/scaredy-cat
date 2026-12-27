@@ -89,12 +89,22 @@ void main() {
 
     expect(
       tester.getSemantics(header),
-      isSemantics(label: 'Jump scares', isButton: true, isExpanded: false),
+      isSemantics(
+        label: 'Jump scares',
+        isButton: true,
+        isExpanded: false,
+        hasTapAction: true,
+      ),
     );
     await expandScareList(tester);
     expect(
       tester.getSemantics(header),
-      isSemantics(label: 'Jump scares', isButton: true, isExpanded: true),
+      isSemantics(
+        label: 'Jump scares',
+        isButton: true,
+        isExpanded: true,
+        hasTapAction: true,
+      ),
     );
     semantics.dispose();
   });

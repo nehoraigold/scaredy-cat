@@ -49,15 +49,20 @@ class _CollapsibleSectionState extends State<CollapsibleSection> {
     );
   }
 
+  void _toggle() => setState(() => _isExpanded = !_isExpanded);
+
+  // Excluding the tile's own semantics drops its tap action too, so the
+  // header node carries it.
   Widget _header(ThemeData theme) => Semantics(
     button: true,
     expanded: _isExpanded,
     label: widget.title,
+    onTap: _toggle,
     excludeSemantics: true,
     child: ListTile(
       // Its constructor's default would beat the silent theme.
       enableFeedback: false,
-      onTap: () => setState(() => _isExpanded = !_isExpanded),
+      onTap: _toggle,
       minTileHeight: AppSizes.primaryActionHeight,
       contentPadding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
       tileColor: theme.colorScheme.surfaceContainer,
