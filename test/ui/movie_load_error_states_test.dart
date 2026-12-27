@@ -26,7 +26,7 @@ void _expectErrorFor(WidgetTester tester, MovieLoadFailure failure) {
   expect(find.text(message.title), findsOneWidget);
   expect(find.text(message.detail), findsOneWidget);
   expect(
-    findLogo(LogoExpression.frustrated, size: AppSizes.logoHero),
+    findLogo(LogoExpression.frustrated, size: AppSizes.logoStatus),
     findsOneWidget,
   );
   expect(

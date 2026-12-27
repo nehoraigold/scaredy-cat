@@ -50,7 +50,7 @@ void main() {
     expect(padding.padding, const EdgeInsets.all(20));
   });
 
-  testWidgets('AC-5b and E-9: the load error shows a logoHero cat, no icon', (
+  testWidgets('AC-5b and E-9: the load error shows a logoStatus cat, no icon', (
     tester,
   ) async {
     await tester.pumpWidget(
@@ -60,7 +60,7 @@ void main() {
 
     final inErrorView = find.descendant(
       of: find.byType(MovieLoadErrorView),
-      matching: findLogo(LogoExpression.frustrated, size: AppSizes.logoHero),
+      matching: findLogo(LogoExpression.frustrated, size: AppSizes.logoStatus),
     );
 
     expect(tester.takeException(), isNull);

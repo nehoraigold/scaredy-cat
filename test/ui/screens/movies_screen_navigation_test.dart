@@ -1,10 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/domain/movie.dart';
+import 'package:scaredy_cat/ui/components/app_glyph.dart';
 import 'package:scaredy_cat/ui/components/movie_row.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 
 import '../../fakes/sample_movies.dart';
+import '../find_glyph.dart';
 import 'movies_screen_harness.dart';
 
 const _alien = Movie(title: 'Alien', jumpScares: []);
@@ -19,8 +21,7 @@ Movie _openedMovie(WidgetTester tester) =>
 final _cardParts = <String, Finder Function(Movie)>{
   'title': (movie) => _inCard(movie, find.text(movie.title)),
   'subtitle': (movie) => _inCard(movie, find.textContaining('jump scare')),
-  'chevron': (movie) =>
-      _inCard(movie, find.byIcon(Icons.chevron_right_rounded)),
+  'chevron': (movie) => _inCard(movie, findGlyph(AppGlyph.rowChevron)),
 };
 
 void main() {

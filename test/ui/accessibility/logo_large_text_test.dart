@@ -67,7 +67,7 @@ void main() {
     final cat = findLogo(LogoExpression.frustrated);
     final title = find.text(MovieLoadFailureMessage.of(failure).title);
     expect(tester.takeException(), isNull);
-    expect(tester.getSize(cat), const Size.square(AppSizes.logoHero));
+    expect(tester.getSize(cat), const Size.square(AppSizes.logoStatus));
     expect(tester.getBottomLeft(cat).dy, lessThan(tester.getTopLeft(title).dy));
     expect(find.byType(SingleChildScrollView), findsOneWidget);
     await tester.scrollUntilVisible(

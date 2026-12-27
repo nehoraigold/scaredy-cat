@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
+import 'package:scaredy_cat/ui/theme/app_typography.dart';
 
 /// The one layout for full-screen loading, error and empty states, placed
 /// by [alignment] and inset by [padding].
@@ -63,7 +64,7 @@ class StatusView extends StatelessWidget {
               Text(
                 title,
                 textAlign: TextAlign.center,
-                style: AppContentTypography.statusTitle.copyWith(
+                style: AppTypography.statusTitle.copyWith(
                   color: colors.onSurface,
                 ),
               ),

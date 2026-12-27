@@ -1,9 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/domain/movie.dart';
+import 'package:scaredy_cat/ui/components/app_glyph.dart';
 import 'package:scaredy_cat/ui/components/movie_row.dart';
 
 import '../../fakes/scare_at.dart';
+import '../find_glyph.dart';
 import '../material_app_harness.dart';
 import 'component_harness.dart';
 
@@ -108,7 +109,7 @@ void main() {
     final subtitleHeight = tester.getSize(find.text(_subtitle)).height;
     // One title line is under 1.5 subtitle lines, so more means it wrapped.
     expect(titleHeight, greaterThan(subtitleHeight * 1.5));
-    final chevron = tester.getRect(find.byIcon(Icons.chevron_right_rounded));
+    final chevron = tester.getRect(findGlyph(AppGlyph.rowChevron));
     expect(chevron.right, lessThanOrEqualTo(phoneWidth));
   });
 

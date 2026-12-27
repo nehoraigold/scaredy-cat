@@ -14,7 +14,10 @@ import '../material_app_harness.dart';
 import 'movies_screen_harness.dart';
 
 final _headerCat = findLogo(LogoExpression.normal, size: AppSizes.logoMark);
-final _confusedCat = findLogo(LogoExpression.confused, size: AppSizes.logoHero);
+final _confusedCat = findLogo(
+  LogoExpression.confused,
+  size: AppSizes.logoStatus,
+);
 
 void main() {
   testWidgets('#159 AC-1: the header shows the normal cat before the name', (

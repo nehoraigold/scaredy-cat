@@ -39,7 +39,7 @@ void main() {
     await roundTripThroughAbout(tester);
 
     expect(moviesScrollOffset(tester), offset);
-    expect(find.text(scrollableMovies.first.title), findsNothing);
+    expect(find.text(scrollableMovies.first.title).hitTestable(), findsNothing);
   });
 
   testWidgets('AC-4: query and scroll position survive a movie route', (

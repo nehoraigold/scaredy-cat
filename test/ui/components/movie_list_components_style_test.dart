@@ -1,30 +1,42 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/components/app_card.dart';
+import 'package:scaredy_cat/ui/components/app_glyph.dart';
+import 'package:scaredy_cat/ui/components/card_row_ink.dart';
 import 'package:scaredy_cat/ui/components/glass_surface.dart';
+import 'package:scaredy_cat/ui/components/glyph_icon.dart';
 import 'package:scaredy_cat/ui/components/movie_row.dart';
 import 'package:scaredy_cat/ui/components/movie_search_field.dart';
 import 'package:scaredy_cat/ui/components/section_heading.dart';
+import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
 import 'package:scaredy_cat/ui/theme/app_radius.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
+import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
 
 import '../../fakes/sample_movies.dart';
+import '../find_glyph.dart';
 import 'component_harness.dart';
 
 void main() {
-  testWidgets('AC-24: the card sits on surface with an outline and radius', (
-    tester,
-  ) async {
-    await pumpComponent(
-      tester,
-      MovieRow(movie: SampleMovies.haunting, onTap: () {}),
-    );
+  testWidgets('#218: the row draws no card of its own: white title, muted '
+      'detail and the chevron glyph', (tester) async {
+    const movie = SampleMovies.haunting;
+    await pumpComponent(tester, MovieRow(movie: movie, onTap: () {}));
     final colors = appTheme(tester, find.byType(MovieRow)).colorScheme;
 
-    final tile = tester.widget<ListTile>(find.byType(ListTile));
-    final shape = tile.shape! as RoundedRectangleBorder;
-    expect(tile.tileColor, colors.surfaceContainer);
-    expect(shape.side.color, colors.outline);
-    expect(shape.borderRadius, BorderRadius.circular(AppRadius.card));
+    expect(find.byType(AppCard), findsNothing);
+    expect(find.byType(ListTile), findsNothing);
+    expect(find.byType(CardRowInk), findsOneWidget);
+    final title = tester.widget<Text>(find.text(movie.title)).style!;
+    expect(title.fontSize, AppContentTypography.rowTitle.fontSize);
+    expect(title.fontWeight, FontWeight.w600);
+    expect(title.color, colors.onSurface);
+    final detail = tester.widget<Text>(find.textContaining('jump scare'));
+    expect(detail.style!.fontSize, AppContentTypography.rowDetail.fontSize);
+    expect(detail.style!.color, colors.onSurfaceVariant);
+    final chevron = tester.widget<GlyphIcon>(findGlyph(AppGlyph.rowChevron));
+    expect(chevron.color, AppSurfaceColors.chevron);
+    expect(chevron.size, const Size(9, 15));
   });
 
   testWidgets('#200 AC-13: the search field is a focused glass capsule at '

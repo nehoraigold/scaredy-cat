@@ -56,7 +56,7 @@ abstract final class AppSpacing {
 
   /// Below the top safe area, above the first content of a tab screen: the
   /// mockups' 60 minus their 47 dp status bar.
-  static const double screenTop = 13;
+  static const double headerTop = 13;
 
   /// Between the cat and the name in `AppHeader`.
   static const double logoGap = 10;

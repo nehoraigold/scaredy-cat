@@ -88,4 +88,16 @@ void main() {
       await tester.pumpAndSettle();
     },
   );
+
+  testGolden(
+    '#218: No results, beside docs/design/redesign/movies_no_results.png',
+    goldenFile: 'goldens/mockup/movies_no_results.png',
+    surface: _iPhone,
+    pumpState: (tester) async {
+      await _pumpPhone(tester);
+      await searchMovies(tester, 'zzz');
+      FocusManager.instance.primaryFocus?.unfocus();
+      await tester.pumpAndSettle();
+    },
+  );
 }

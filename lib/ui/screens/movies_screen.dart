@@ -54,7 +54,7 @@ class MoviesScreen extends StatelessWidget {
 
   static const _headerPadding = EdgeInsets.fromLTRB(
     AppSpacing.screenEdge,
-    AppSpacing.screenTop,
+    AppSpacing.headerTop,
     AppSpacing.screenEdge,
     0,
   );

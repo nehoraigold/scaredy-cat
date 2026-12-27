@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/theme/app_typography.dart';
 
 /// The system-font text on the redesigned screens and their cards and
 /// buttons, from the redesign's exact values. Sizes, weights and line heights
@@ -30,16 +29,8 @@ abstract final class AppContentTypography {
     letterSpacing: 0,
   );
 
-  /// A loading, error or empty state's title, in the display font, whose own
-  /// line box is 1.2 of its size, and its detail.
-  static const TextStyle statusTitle = TextStyle(
-    fontFamily: AppTypography.displayFamily,
-    fontSize: 24,
-    height: 1.2,
-    fontWeight: FontWeight.w600,
-    letterSpacing: 0,
-  );
-
+  /// A loading, error or empty state's detail, under
+  /// `AppTypography.statusTitle`.
   static const TextStyle statusDetail = TextStyle(
     fontSize: 17,
     height: 20 / 17,
