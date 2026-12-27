@@ -1230,5 +1230,48 @@
         "type": "minor"
       }
     ]
+  },
+  {
+    "title": "V/H/S",
+    "director": "Matt Bettinelli-Olpin, David Bruckner, Tyler Gillett, Justin Martinez, Glenn McQuaid, Radio Silence, Joe Swanberg, Chad Villella, Ti West, Adam Wingard",
+    "year": "2012",
+    "runtime": "1:56:00",
+    "jumpScares": [
+      {
+        "time": "0:08:28",
+        "description": "Unexpected sight on entering a room",
+        "type": "minor"
+      },
+      {
+        "time": "0:23:46",
+        "description": "Sudden intrusion in the bathroom",
+        "type": "minor"
+      },
+      {
+        "time": "0:33:15",
+        "description": "Someone glimpsed in the dark basement",
+        "type": "minor"
+      },
+      {
+        "time": "1:19:37",
+        "description": "Small figure darts past in the background",
+        "type": "major"
+      },
+      {
+        "time": "1:21:59",
+        "description": "Camera flash lights up an unexpected visitor",
+        "type": "major"
+      },
+      {
+        "time": "1:26:25",
+        "description": "Face appears suddenly after the camera whirls",
+        "type": "major"
+      },
+      {
+        "time": "1:32:52",
+        "description": "Camera pans to someone standing nearby",
+        "type": "minor"
+      }
+    ]
   }
 ]
