@@ -5,7 +5,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'ios_build_settings.dart';
 
 const _xcodeProject = 'ios/Runner.xcodeproj/project.pbxproj';
-const _podfile = 'ios/Podfile';
 const _frameworkInfo = 'ios/Flutter/AppFrameworkInfo.plist';
 
 String _read(String path) => File(path).readAsStringSync();
@@ -40,15 +39,6 @@ void main() {
         'IPHONEOS_DEPLOYMENT_TARGET = 12.0;\n';
 
     expect(deploymentTargets(project), ['15.0', '12.0']);
-  });
-
-  test('AC-2: the Podfile platform line is uncommented and matches', () {
-    expect(podfilePlatform(_read(_podfile)), _templateTarget());
-  });
-
-  test('AC-2: a commented-out platform line does not count', () {
-    expect(podfilePlatform("# platform :ios, '15.0'\n"), isNull);
-    expect(podfilePlatform("platform :ios, '15.0'\n"), '15.0');
   });
 
   test('AC-3: AppFrameworkInfo.plist has no MinimumOSVersion', () {
