@@ -39,7 +39,7 @@ Follow "Writing style" in `docs/WORKFLOW.md` for every spec and review.
 ## PR review (UI PRs)
 
 1. Read the issue's design spec and `docs/DESIGN.md`.
-2. Look at the golden images changed in the PR (`gh pr diff`, and the files under `test/**/goldens`). Read the PNGs.
+2. Look at the golden images changed in the PR (`gh pr diff`, and the files under `test/**/goldens`). Read the PNGs. If the issue links approved mockups, open those too and compare them side by side with the PR's images, and check the code against the mockups' source values. Any visible difference that the mockups' README doesn't allow is **blocking**, even if it follows `docs/DESIGN.md`.
 3. Check: matches the spec, every state is covered, tokens are used and nothing is hard-coded, touch targets are at least 48 dp, semantic labels exist, nothing spoils the movie.
 4. Post one review comment, with each item marked **blocking**, **follow-up** or **nit** as defined under "Review items" in `docs/WORKFLOW.md`. Put the commit you reviewed in the header, and on a re-review follow "Re-reviews" there (file or link an issue for every follow-up first), and label the PR as described in `docs/WORKFLOW.md` (`design-approved` or `changes-requested`).
 
