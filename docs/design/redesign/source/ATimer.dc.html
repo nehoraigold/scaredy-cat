@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A Timer</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap">
+<style>
+body{margin:0;background:#08060C}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: radial-gradient(110% 40% at 50% 0%, #180B2C 0%, #08060C 100%); color: #FFFFFF; font-family: -apple-system, 'SF Pro Text', system-ui, sans-serif; box-sizing: border-box; padding: 60px 20px 44px; display: flex; flex-direction: column">
+<div style="flex: none; display: flex; align-items: flex-start; gap: 14px">
+<a href="Main.dc.html" aria-label="Back" style="flex: none; width: 48px; height: 48px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 24px; background: linear-gradient(180deg, rgba(92,48,142,0.52), rgba(32,17,51,0.66)); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); border: 1px solid rgba(255,255,255,0.14); box-shadow: inset 0 1px 0 rgba(255,255,255,0.20), 0 10px 28px rgba(0,0,0,0.45)"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5l-7 7 7 7"/></svg></a>
+<div style="flex: 1; min-width: 0">
+<h1 style="margin: 0; padding: 7px 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 32px; font-weight: 700; letter-spacing: -0.8px; line-height: 34px">The Conjuring</h1>
+</div>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center">
+<div style="position: relative; width: 350px; height: 350px">
+<svg role="img" aria-label="Movie progress, 32 percent" width="350" height="350" viewBox="0 0 350 350" fill="none" stroke-linecap="round"><defs><linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9D51FA"/><stop offset="1" stop-color="#7C32EF"/></linearGradient></defs><circle cx="175" cy="175" r="163" stroke="#2A1D3B" stroke-width="12"/><circle cx="175" cy="175" r="163" stroke="url(#ring)" stroke-width="12" stroke-dasharray="332.9 1024.2" transform="rotate(-90 175 175)"/><circle cx="320.2" cy="249.0" r="10" fill="#FFC857"/></svg>
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center">
+<span style="font-size: 18px; font-weight: 400; color: #B3A6C6">Next warning in</span>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 100px; font-weight: 700; letter-spacing: -1px; line-height: 1.12; color: #FFFFFF; font-variant-numeric: tabular-nums">00:42</span>
+<span style="font-size: 17px; color: #B3A6C6">Elapsed <span style="font-weight: 600; color: #FFFFFF; font-variant-numeric: tabular-nums">0:36:24</span></span>
+</div>
+</div>
+</div>
+<div style="display: flex; gap: 8px">
+<button aria-label="Back 30 seconds" style="flex: 1; height: 56px; padding: 0; color: #FFFFFF; border-radius: 28px; font: 600 17px -apple-system, 'SF Pro Text', system-ui, sans-serif; background: linear-gradient(180deg, rgba(92,48,142,0.52), rgba(32,17,51,0.66)); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); border: 1px solid rgba(255,255,255,0.14); box-shadow: inset 0 1px 0 rgba(255,255,255,0.20), 0 10px 28px rgba(0,0,0,0.45)">−30 s</button>
+<button aria-label="Back 15 seconds" style="flex: 1; height: 56px; padding: 0; color: #FFFFFF; border-radius: 28px; font: 600 17px -apple-system, 'SF Pro Text', system-ui, sans-serif; background: linear-gradient(180deg, rgba(92,48,142,0.52), rgba(32,17,51,0.66)); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); border: 1px solid rgba(255,255,255,0.14); box-shadow: inset 0 1px 0 rgba(255,255,255,0.20), 0 10px 28px rgba(0,0,0,0.45)">−15 s</button>
+<button aria-label="Forward 15 seconds" style="flex: 1; height: 56px; padding: 0; color: #FFFFFF; border-radius: 28px; font: 600 17px -apple-system, 'SF Pro Text', system-ui, sans-serif; background: linear-gradient(180deg, rgba(92,48,142,0.52), rgba(32,17,51,0.66)); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); border: 1px solid rgba(255,255,255,0.14); box-shadow: inset 0 1px 0 rgba(255,255,255,0.20), 0 10px 28px rgba(0,0,0,0.45)">+15 s</button>
+<button aria-label="Forward 30 seconds" style="flex: 1; height: 56px; padding: 0; color: #FFFFFF; border-radius: 28px; font: 600 17px -apple-system, 'SF Pro Text', system-ui, sans-serif; background: linear-gradient(180deg, rgba(92,48,142,0.52), rgba(32,17,51,0.66)); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); border: 1px solid rgba(255,255,255,0.14); box-shadow: inset 0 1px 0 rgba(255,255,255,0.20), 0 10px 28px rgba(0,0,0,0.45)">+30 s</button>
+</div>
+<button aria-label="Pause" style="flex: none; align-self: center; display: flex; align-items: center; justify-content: center; width: 88px; height: 88px; margin-top: 24px; border: 0; border-radius: 44px; color: #FFFFFF; background: linear-gradient(180deg, #9042F5 0%, #6F27D7 100%); box-shadow: inset 0 1px 0 rgba(235,219,249,0.35), 0 10px 24px rgba(0,0,0,0.45)"><svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4.4" height="14" rx="1.6"/><rect x="13.6" y="5" width="4.4" height="14" rx="1.6"/></svg></button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

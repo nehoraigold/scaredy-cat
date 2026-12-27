@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A Movies</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap">
+<style>
+body{margin:0;background:#08060C}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: radial-gradient(120% 46% at 50% 0%, #2B1252 0%, #140A22 55%, #08060C 100%); color: #FFFFFF; font-family: -apple-system, 'SF Pro Text', system-ui, sans-serif">
+<div style="position: absolute; inset: 0; overflow-y: auto; box-sizing: border-box; padding: 60px 20px 196px; scrollbar-width: none">
+<div style="display: flex; align-items: center; gap: 10px">
+<img src="cat.svg" alt="" style="width: 56px; height: 56px">
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 36px; font-weight: 700; letter-spacing: -0.8px; line-height: 1.1">Scaredy<span style="color: #A865FF">Cat</span></h1>
+</div>
+<sc-if value="{{ some }}" hint-placeholder-val="{{ true }}">
+<h2 style="margin: 26px 0 12px 4px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 600; letter-spacing: -0.3px">All movies</h2>
+<div style="border-radius: 26px; overflow: hidden; background: linear-gradient(180deg, #27173C 0%, #190F28 100%); box-shadow: inset 0 1px 0 rgba(235,219,249,0.10), 0 16px 36px rgba(0,0,0,0.35)">
+<sc-for list="{{ movies }}" as="m" hint-placeholder-count="10">
+<a href="{{ m.href }}" style="display: flex; align-items: center; gap: 12px; min-height: 70px; margin-left: 18px; padding-right: 16px; border-top: {{ m.line }}">
+<span style="flex: 1; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 17px; font-weight: 600; letter-spacing: -0.2px">{{ m.title }}</span>
+<span style="font-size: 15px; color: #B3A6C6">{{ m.year }} · {{ m.count }} jump scares</span>
+</span>
+<svg aria-hidden="true" width="9" height="15" viewBox="0 0 9 15" fill="none" stroke="#9A8BB0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.5l6 6-6 6"/></svg>
+</a>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ none }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="display: flex; flex-direction: column; align-items: center; gap: 16px; padding-top: 110px">
+<img src="confused.svg" alt="" style="width: 128px; height: 128px">
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 600">No movies found</span>
+<span style="margin-top: -8px; font-size: 17px; color: #B3A6C6">Try a different title.</span>
+</div>
+</sc-if>
+</div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 200px; background: linear-gradient(180deg, rgba(8,6,12,0) 0%, rgba(8,6,12,0.78) 100%); pointer-events: none"></div>
+<div style="position: absolute; left: 16px; right: 16px; bottom: 26px; display: flex; flex-direction: column; gap: 10px">
+<sc-if value="{{ browsing }}" hint-placeholder-val="{{ true }}">
+<a href="ATimer.dc.html" aria-label="Now playing: The Conjuring. Next warning in 42 seconds. Opens the movie." style="display: flex; align-items: center; gap: 12px; min-height: 58px; box-sizing: border-box; padding: 6px 20px 6px 12px; border-radius: 29px; background: linear-gradient(180deg, rgba(128,56,228,0.52), rgba(74,28,142,0.68)); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); border: 1px solid rgba(212,181,247,0.34); box-shadow: inset 0 1px 0 rgba(255,255,255,0.20), 0 10px 28px rgba(0,0,0,0.45)">
+<svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none" stroke-width="4" stroke-linecap="round" style="flex: none"><circle cx="18" cy="18" r="15" stroke="rgba(235,219,249,0.24)"/><circle cx="18" cy="18" r="15" stroke="#EBDBF9" stroke-dasharray="30.6 94.3" transform="rotate(-90 18 18)"/></svg>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 1px">
+<span style="font-size: 13px; color: #EBDBF9">Next warning in</span>
+<span style="font-size: 16px; font-weight: 600">The Conjuring</span>
+</span>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums">00:42</span>
+</a>
+<div style="display: flex; gap: 10px">
+<nav aria-label="Main" style="flex: 1; display: flex; box-sizing: border-box; height: 64px; padding: 4px; border-radius: 32px; background: linear-gradient(180deg, rgba(92,48,142,0.52), rgba(32,17,51,0.66)); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); border: 1px solid rgba(255,255,255,0.14); box-shadow: inset 0 1px 0 rgba(255,255,255,0.20), 0 10px 28px rgba(0,0,0,0.45)">
+<a href="Main.dc.html" aria-current="page" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border-radius: 28px; background: rgba(212,181,247,0.17); color: #E3CCFB; font: 700 12px -apple-system, 'SF Pro Text', system-ui, sans-serif"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9.5h16V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M4 8l1-3.6 3 .1L6.8 8zM8.8 8L10 4.5h3.2L12 8zM14 8l1.2-3.5H18A2 2 0 0 1 20 6.5V8z"/></svg>Movies</a>
+<a href="ASettings.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border-radius: 28px; background: none; color: #EBE4F2; font: 500 12px -apple-system, 'SF Pro Text', system-ui, sans-serif"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h8M18 7h2M4 17h2M12 17h8"/><circle cx="15" cy="7" r="2.6"/><circle cx="9" cy="17" r="2.6"/></svg>Settings</a>
+<a href="AAbout.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border-radius: 28px; background: none; color: #EBE4F2; font: 500 12px -apple-system, 'SF Pro Text', system-ui, sans-serif"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.1"/></svg>About</a>
+</nav>
+<button aria-label="Search movies" onClick="{{ open }}" style="flex: none; width: 64px; height: 64px; box-sizing: border-box; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 32px; color: #FFFFFF; background: linear-gradient(180deg, rgba(92,48,142,0.52), rgba(32,17,51,0.66)); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); border: 1px solid rgba(255,255,255,0.14); box-shadow: inset 0 1px 0 rgba(255,255,255,0.20), 0 10px 28px rgba(0,0,0,0.45)"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20.5 20.5"/></svg></button>
+</div>
+</sc-if>
+<sc-if value="{{ searching }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; gap: 10px">
+<label style="flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; box-sizing: border-box; height: 64px; padding: 0 20px; border-radius: 32px; background: linear-gradient(180deg, rgba(92,48,142,0.52), rgba(32,17,51,0.66)); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); border: 1px solid rgba(255,255,255,0.14); box-shadow: inset 0 1px 0 rgba(255,255,255,0.20), 0 10px 28px rgba(0,0,0,0.45)"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20.5 20.5"/></svg><input type="text" autoFocus="{{ true }}" aria-label="Search movies" placeholder="Search movies" value="{{ query }}" onChange="{{ type }}" style="flex: 1; min-width: 0; border: 0; outline-offset: 6px; outline-color: #D4B5F7; background: none; color: #FFFFFF; font: 400 18px -apple-system, 'SF Pro Text', system-ui, sans-serif"></label>
+<button aria-label="Close search" onClick="{{ close }}" style="flex: none; width: 64px; height: 64px; box-sizing: border-box; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 32px; color: #FFFFFF; background: linear-gradient(180deg, rgba(92,48,142,0.52), rgba(32,17,51,0.66)); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); border: 1px solid rgba(255,255,255,0.14); box-shadow: inset 0 1px 0 rgba(255,255,255,0.20), 0 10px 28px rgba(0,0,0,0.45)"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+</sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const rows = [["Alien", 1979, 11], ["The Babadook", 2014, 11], ["The Conjuring", 2013, 12], ["The Descent", 2005, 16], ["Get Out", 2017, 10], ["Halloween", 1978, 13], ["Hereditary", 2018, 8], ["Insidious", 2010, 24], ["It Follows", 2014, 5], ["Jaws", 1975, 4], ["A Quiet Place", 2018, 14], ["The Shining", 1980, 3]];
+const links = { 'The Conjuring': 'ATimer.dc.html', 'Hereditary': 'AMovie.dc.html' };
+const s = this.state ?? {}, query = s.query ?? '', searching = !!s.searching;
+const movies = rows.filter((r) => r[0].toLowerCase().includes(query.trim().toLowerCase())).map(([title, year, count], i) => ({ title, year, count, href: links[title] ?? '#', line: i ? '1px solid rgba(235,219,249,0.09)' : '0' }));
+return { movies, some: movies.length > 0, none: movies.length === 0, query, searching, browsing: !searching,
+open: () => this.setState({ searching: true }), close: () => this.setState({ searching: false, query: '' }), type: (e) => this.setState({ query: e.target.value }) };
+}
+}
+</script>
+</body>
+</html>

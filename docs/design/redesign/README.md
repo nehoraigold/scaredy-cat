@@ -6,7 +6,26 @@
 
 Where this file is silent, today's rules in `docs/DESIGN.md` still apply: behavior, copy, accessibility, silence, haptics, spoilers and reduced motion don't change. iOS and Android get the same look.
 
-The images are 390×844 mockups drawn in HTML, not Flutter. Match their look, not their exact pixels. Movie data comes from the bundled list; the timer times are examples.
+## Match the mockups exactly
+
+**The app must look the same as the mockups.** They are the spec, not inspiration. Sizes, spacing, radii, colors, opacities, icons, type and shadows all come from them, never from an existing token or a stock Material widget that is merely close. If a token or widget doesn't fit, add or replace it.
+
+- **Exact values** are in the HTML the images were rendered from, in [`source/`](source/). 1 CSS px is 1 dp. `source/render.sh` renders it again and reproduces the images. The bottom bars are also written out in [BOTTOM_BARS.md](BOTTOM_BARS.md).
+- **Tech plans** list the exact values for the part they cover, copied from the source.
+- **Every PR** shows each screen it changes next to its mockup, at 390×844 with the same data and state, and lists every remaining difference with its reason.
+- **The design review** compares against the mockup image and the source values, not only `docs/DESIGN.md`. A visible difference that isn't allowed below is **blocking**.
+- **If something can't match,** or matching would break accessibility, ask the owner with `needs-human`. Don't approximate.
+
+The only differences allowed without asking: how each platform rasterizes text and blur, Android's own system font, and layout changes needed for other screen sizes or larger text. The movies come from the bundled list and the times are examples.
+
+| Source | Images |
+|---|---|
+| `Main.dc.html` | `movies`, `movies_search`, `movies_no_results` |
+| `AMovie.dc.html` | `movie`, `switch_movie_sheet` |
+| `AReady.dc.html` | `ready` |
+| `AStart`, `ATimer`, `AImminent` (`.dc.html`) | `timer_start`, `timer_playing`, `timer_imminent` |
+| `ASettings.dc.html` | `settings` |
+| `AAbout.dc.html` | `about` |
 
 ## Screens
 
@@ -37,7 +56,7 @@ The images are 390×844 mockups drawn in HTML, not Flutter. Match their look, no
 - **Lists** are one rounded card with hairline dividers, not a card per row.
 - **Depth:** soft black shadows and a thin light top edge on cards, buttons and glass. Nothing glows or pulses.
 
-Starting values, until they become tokens in `lib/ui/theme/`:
+Main colors (the source has the rest):
 
 | Role | Value |
 |---|---|
@@ -66,7 +85,8 @@ The two rows on Settings are examples to show the style, not planned settings.
 ## To settle while building
 
 - **Glass:** Flutter can't draw Apple's own Liquid Glass, so this is a background blur. Check scrolling on a low-end Android phone, and use a solid fill where the blur is too slow or the user has asked for less transparency.
-- **Text over glass** must keep 4.5:1 contrast whatever scrolls behind it.
+- **Text over glass** must keep 4.5:1 contrast whatever scrolls behind it. Test it against the brightest content the app can really put there, after the fade and the blur, not against pure white: no screen has that, and it forces glass far more opaque than the mockups.
+- **Display font:** the mockups use Bricolage Grotesque's automatic optical size (`opsz` equals the font size). The bundled files are static, so their letter shapes and widths can differ. Compare them, and bundle the variable font with `FontVariation('opsz', <size>)` if they do.
 - **Small screens and 2x text:** the mockups show neither. The timer must still fit a 360×640 phone at 2x text, and a countdown over an hour (`h:mm:ss`) must fit inside the ring.
 - **Not drawn:** loading, error, paused, finished, "No more warnings", an expanded scare, an empty Settings, and the warning states on Ready.
 - **Fonts in golden tests:** the bundled font must load in them too (see "Golden fonts" in `docs/TESTING.md`).

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A Movie</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap">
+<style>
+body{margin:0;background:#08060C}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: radial-gradient(120% 46% at 50% 0%, #2B1252 0%, #140A22 55%, #08060C 100%); color: #FFFFFF; font-family: -apple-system, 'SF Pro Text', system-ui, sans-serif">
+<div style="position: absolute; inset: 0; overflow-y: auto; box-sizing: border-box; padding: 60px 20px 130px; scrollbar-width: none">
+<div style="flex: none; display: flex; align-items: flex-start; gap: 14px">
+<a href="Main.dc.html" aria-label="Back" style="flex: none; width: 48px; height: 48px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 24px; background: linear-gradient(180deg, rgba(92,48,142,0.52), rgba(32,17,51,0.66)); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); border: 1px solid rgba(255,255,255,0.14); box-shadow: inset 0 1px 0 rgba(255,255,255,0.20), 0 10px 28px rgba(0,0,0,0.45)"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5l-7 7 7 7"/></svg></a>
+<div style="flex: 1; min-width: 0">
+<h1 style="margin: 0; padding: 7px 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 32px; font-weight: 700; letter-spacing: -0.8px; line-height: 34px">Hereditary</h1>
+<p style="margin: 2px 0 0; font-size: 16px; line-height: 1.45; color: #B3A6C6">2018 · 2 h 7 min<br>Directed by Ari Aster</p>
+</div>
+</div>
+<div style="display: flex; margin: 22px 0 16px; border-radius: 26px; background: linear-gradient(180deg, #27173C 0%, #190F28 100%); box-shadow: inset 0 1px 0 rgba(235,219,249,0.10), 0 16px 36px rgba(0,0,0,0.35)">
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 16px 0; border-left: 0"><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 32px; font-weight: 700; line-height: 1.1">8</span><span style="font-size: 15px; color: #B3A6C6">Scares</span></div>
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 16px 0; border-left: 1px solid rgba(235,219,249,0.09)"><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 32px; font-weight: 700; line-height: 1.1">0</span><span style="font-size: 15px; color: #B3A6C6">Major</span></div>
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 16px 0; border-left: 1px solid rgba(235,219,249,0.09)"><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 32px; font-weight: 700; line-height: 1.1">8</span><span style="font-size: 15px; color: #B3A6C6">Minor</span></div>
+</div>
+<button onClick="{{ ask }}" style="display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 58px; box-sizing: border-box; border: 0; border-radius: 29px; color: #FFFFFF; background: linear-gradient(180deg, #9042F5 0%, #6F27D7 100%); box-shadow: inset 0 1px 0 rgba(235,219,249,0.35), 0 10px 24px rgba(0,0,0,0.45); font: 700 18px -apple-system, 'SF Pro Text', system-ui, sans-serif"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.8v14.4a1 1 0 0 0 1.5.9l11.5-7.2a1 1 0 0 0 0-1.8L8.5 3.9A1 1 0 0 0 7 4.8z"/></svg>Watch Movie</button>
+<p style="margin: 12px 24px 0; text-align: center; font-size: 15px; line-height: 1.4; color: #B3A6C6">Tap when the movie itself begins, after trailers and ads.</p>
+<h2 style="margin: 26px 0 12px 4px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 600; letter-spacing: -0.3px">Jump scares</h2>
+<div style="border-radius: 26px; overflow: hidden; background: linear-gradient(180deg, #27173C 0%, #190F28 100%); box-shadow: inset 0 1px 0 rgba(235,219,249,0.10), 0 16px 36px rgba(0,0,0,0.35)">
+<sc-for list="{{ scares }}" as="s" hint-placeholder-count="8">
+<button aria-expanded="false" style="display: flex; align-items: center; gap: 14px; width: 100%; height: 62px; padding: 0 18px; border: 0; border-top: {{ s.line }}; background: none; color: #FFFFFF; text-align: left; font: 400 16px -apple-system, 'SF Pro Text', system-ui, sans-serif">
+<span style="display: flex; color: #D4B5F7"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.5L20.5 19h-17z"/><path d="M12 10.5v3.5M12 16.6v.1"/></svg></span>
+<span style="font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums">{{ s.time }}</span>
+<span style="flex: 1; color: #B3A6C6">Minor</span>
+<span style="display: flex; color: #9A8BB0"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5l6 6 6-6"/></svg></span>
+</button>
+</sc-for>
+</div>
+</div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 200px; background: linear-gradient(180deg, rgba(8,6,12,0) 0%, rgba(8,6,12,0.78) 100%); pointer-events: none"></div>
+<div style="position: absolute; left: 16px; right: 16px; bottom: 26px; display: flex; flex-direction: column; gap: 10px">
+<a href="ATimer.dc.html" aria-label="Now playing: The Conjuring. Next warning in 42 seconds. Opens the movie." style="display: flex; align-items: center; gap: 12px; min-height: 58px; box-sizing: border-box; padding: 6px 20px 6px 12px; border-radius: 29px; background: linear-gradient(180deg, rgba(128,56,228,0.52), rgba(74,28,142,0.68)); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); border: 1px solid rgba(212,181,247,0.34); box-shadow: inset 0 1px 0 rgba(255,255,255,0.20), 0 10px 28px rgba(0,0,0,0.45)">
+<svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none" stroke-width="4" stroke-linecap="round" style="flex: none"><circle cx="18" cy="18" r="15" stroke="rgba(235,219,249,0.24)"/><circle cx="18" cy="18" r="15" stroke="#EBDBF9" stroke-dasharray="30.6 94.3" transform="rotate(-90 18 18)"/></svg>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 1px">
+<span style="font-size: 13px; color: #EBDBF9">Next warning in</span>
+<span style="font-size: 16px; font-weight: 600">The Conjuring</span>
+</span>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums">00:42</span>
+</a>
+</div>
+<sc-if value="{{ asking }}" hint-placeholder-val="{{ false }}">
+<button aria-label="Dismiss" onClick="{{ keep }}" style="position: absolute; inset: 0; width: 100%; border: 0; background: rgba(4,2,8,0.66)"></button>
+<div role="dialog" aria-label="Stop the current movie?" style="position: absolute; left: 8px; right: 8px; bottom: 8px; display: flex; flex-direction: column; gap: 14px; padding: 28px 20px 24px; border-radius: 38px; background: linear-gradient(180deg, #321D4D, #1D1130); box-shadow: inset 0 1px 0 rgba(235,219,249,0.18), 0 -10px 40px rgba(0,0,0,0.5)">
+<h2 style="margin: 0 4px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 25px; font-weight: 700; letter-spacing: -0.4px">Stop the current movie?</h2>
+<p style="margin: 0 4px 8px; font-size: 17px; line-height: 1.45; color: #CFC3DF">Warnings for The Conjuring will stop, and this movie will start from 0:00.</p>
+<button onClick="{{ keep }}" style="display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 58px; box-sizing: border-box; border: 0; border-radius: 29px; color: #FFFFFF; background: linear-gradient(180deg, #9042F5 0%, #6F27D7 100%); box-shadow: inset 0 1px 0 rgba(235,219,249,0.35), 0 10px 24px rgba(0,0,0,0.45); font: 700 18px -apple-system, 'SF Pro Text', system-ui, sans-serif">Keep current movie</button>
+<a href="AReady.dc.html" style="display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 58px; box-sizing: border-box; border-radius: 29px; color: #FFFFFF; background: rgba(212,181,247,0.09); border: 1px solid rgba(212,181,247,0.28); font: 700 18px -apple-system, 'SF Pro Text', system-ui, sans-serif">Stop and watch this one</a>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const t = ['0:14:29','0:37:50','1:08:50','1:18:19','1:18:29','1:27:58','1:49:47','1:53:22'];
+return { asking: !!(this.state ?? {}).asking, ask: () => this.setState({ asking: true }), keep: () => this.setState({ asking: false }), scares: t.map((time, i) => ({ time, line: i ? '1px solid rgba(235,219,249,0.09)' : '0' })) };
+}
+}
+</script>
+</body>
+</html>
