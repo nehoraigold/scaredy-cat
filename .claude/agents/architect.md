@@ -29,6 +29,17 @@ Read the issue, the design spec (if there is one) and the relevant code. Then po
 
 Keep the plan minimal: the smallest design that follows the rules and leaves room for the next change. If the plan builds on issues that aren't merged yet, add `Depends on: #N` to the issue body (see `docs/WORKFLOW.md`). Also add `Depends on: #N` when another open issue's tech plan or PR changes the same files as this plan, unless that issue already depends on this one (two issues that wait for each other never start). When you file follow-up issues, give them the same line if they depend on this one. Then hand off to `needs-test-plan`.
 
+### Split what one run can't finish
+
+Before writing the plan, estimate its size. If it would change more than about 20 files under `lib/` **and** has parts that can each merge on their own with `main` still working, split it instead of planning it. Don't split anything smaller: every part costs the owner a merge.
+
+1. **Choose 2 to 4 parts,** shared pieces first. Every acceptance criterion belongs to at least one part.
+2. **File an issue for each part except the last,** in order. The body has the problem, what this part covers, its acceptance criteria, what the other parts cover, `Part of #N`, and `Depends on:` with the part before it (the first part takes over the original's dependencies). Keep the original's type and priority labels. Add `needs-tech-plan` last, once the body is complete.
+3. **Keep the original issue for the last part,** so that issues waiting on it still wait for everything. Narrow its title, scope and acceptance criteria, add `Depends on:` with every other part, and keep the original text at the bottom.
+4. **Comment on the original:** `**[Architect] Split**` with one line per part. Leave its `needs-tech-plan` label, remove `in-progress`, and stop.
+
+Each part is planned in its own run once the parts before it have merged. **Never split a part again:** if one is still too big, add `needs-human` with your suggestion.
+
 ## PR review (every PR)
 
 Review structure and quality. QA covers the tests and `/code-review` covers line-level bugs, so don't repeat their work. Check:
