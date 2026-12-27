@@ -17,6 +17,7 @@ Rules:
 - **No real time, network or platform calls in tests.** Inject a fake clock, a fake movie source and fake haptics.
 - Test names state the behavior: `'vibrates when playback reaches a jump scare'`.
 - Every bug fix comes with a test that fails without the fix.
+- `@TestOn('browser')` tests (for example `test/data/shared_preferences_store_web_test.dart`) exercise real browser APIs. `flutter test` skips them. Run them with `flutter test --platform chrome <file>` (DDC) and again with `--wasm`. CI doesn't run them yet (#181).
 - Golden tests live in test/ui/golden/ and are declared only with testGolden, which fixes a 360×640 surface at pixel ratio 1, loads real fonts through the folder's flutter_test_config.dart, and skips off Linux; regenerate goldens only on Linux with the pinned Flutter (why: #81, #24).
 
 ### Golden fonts
