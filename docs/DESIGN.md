@@ -2,6 +2,8 @@
 
 Owner: **designer**. *Draft written from the existing code. The designer turns it into a full design system.*
 
+**A redesign is approved but not built yet:** [Moonlit glass](design/redesign/README.md). This file describes the app as it is today. A PR that builds part of the redesign updates this file for that part.
+
 ## Context drives everything
 
 The app is used **in a dark movie theater, mid-movie, often while scared**. That means:
