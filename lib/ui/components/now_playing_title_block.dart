@@ -1,10 +1,9 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/caps_text.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 import 'package:scaredy_cat/ui/theme/app_typography.dart';
 
-/// The now-playing bar's phase [label], fading when it changes, over the
-/// movie's [title] on one line.
+/// The now-playing bar's phase [label] in sentence case, fading when it
+/// changes, over the movie's [title] on one line.
 class NowPlayingTitleBlock extends StatelessWidget {
   const NowPlayingTitleBlock({
     required this.label,
@@ -14,6 +13,8 @@ class NowPlayingTitleBlock extends StatelessWidget {
 
   final String label;
   final String title;
+
+  static const FontWeight _titleWeight = FontWeight.w600;
 
   @override
   Widget build(BuildContext context) {
@@ -30,17 +31,17 @@ class NowPlayingTitleBlock extends StatelessWidget {
             alignment: AlignmentDirectional.centerStart,
             children: [...previous, ?current],
           ),
-          child: CapsText(
+          child: Text(
             label,
             key: ValueKey(label),
-            style: AppTypography.label(theme),
+            style: AppTypography.caption(theme),
           ),
         ),
         Text(
           title,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: theme.textTheme.bodyLarge,
+          style: theme.textTheme.bodyLarge?.copyWith(fontWeight: _titleWeight),
         ),
       ],
     );

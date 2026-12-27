@@ -67,6 +67,6 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byIcon(Icons.pause_rounded), findsOneWidget);
-    expect(find.text('PAUSED'), findsOneWidget);
+    expect(find.text('Paused'), findsOneWidget);
   });
 }

@@ -14,7 +14,7 @@ void main() {
   ) async {
     await pumpBar(tester, PlaybackStatus.paused, secondsLeft(125));
 
-    expect(find.text('PAUSED'), findsOneWidget);
+    expect(find.text('Paused'), findsOneWidget);
     expect(find.text(barTitle), findsOneWidget);
     expect(_pauseIcon, findsOneWidget);
     expect(_timeLike, findsNothing);
@@ -24,7 +24,7 @@ void main() {
     tester,
   ) async {
     await pumpBar(tester, PlaybackStatus.playing, secondsLeft(125));
-    expect(find.text('NEXT WARNING IN'), findsOneWidget);
+    expect(find.text('Next warning in'), findsOneWidget);
     expect(find.text(barTitle), findsOneWidget);
     expect(find.text('02:05'), findsOneWidget);
 
@@ -37,19 +37,19 @@ void main() {
   ) async {
     await pumpBar(tester, PlaybackStatus.playing, secondsLeft(10));
     await tester.pumpAndSettle();
-    expect(find.text('NEXT WARNING IN'), findsOneWidget);
+    expect(find.text('Next warning in'), findsOneWidget);
     expect(textColor(tester, '00:10'), barScheme(tester).onSurface);
 
     await pumpBar(tester, PlaybackStatus.playing, secondsLeft(9));
     await tester.pumpAndSettle();
-    expect(find.text('JUMP SCARE NOW'), findsOneWidget);
+    expect(find.text('Jump scare now'), findsOneWidget);
     expect(textColor(tester, '00:09'), barScheme(tester).error);
   });
 
   testWidgets('AC-5: no more warnings has no trailing value', (tester) async {
     await pumpBar(tester, PlaybackStatus.playing, null);
 
-    expect(find.text('NO MORE WARNINGS'), findsOneWidget);
+    expect(find.text('No more warnings'), findsOneWidget);
     expect(find.text(barTitle), findsOneWidget);
     expect(_timeLike, findsNothing);
     expect(_pauseIcon, findsNothing);
@@ -61,7 +61,7 @@ void main() {
   ) async {
     await pumpBar(tester, PlaybackStatus.finished, secondsLeft(42));
 
-    expect(find.text('THE MOVIE IS OVER'), findsOneWidget);
+    expect(find.text('The movie is over'), findsOneWidget);
     expect(find.text(barTitle), findsOneWidget);
     expect(_timeLike, findsNothing);
     expect(tester.widget<Icon>(_checkIcon).color, barScheme(tester).secondary);
@@ -88,6 +88,6 @@ void main() {
     await pumpBar(tester, PlaybackStatus.playing, secondsLeft(0));
 
     expect(find.text('00:00'), findsOneWidget);
-    expect(find.text('JUMP SCARE NOW'), findsOneWidget);
+    expect(find.text('Jump scare now'), findsOneWidget);
   });
 }

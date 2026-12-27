@@ -99,7 +99,7 @@ void main() {
     app.clock.tickAt(seconds(5000));
     await tester.pumpAndSettle();
     await app.openMovie(tester, otherMovie.title);
-    expect(find.text('THE MOVIE IS OVER'), findsOneWidget);
+    expect(find.text('The movie is over'), findsOneWidget);
 
     await openSwitchSheet(tester);
 

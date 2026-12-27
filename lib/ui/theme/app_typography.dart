@@ -38,6 +38,8 @@ abstract final class AppTypography {
       fontWeight: FontWeight.w500,
       letterSpacing: 1.2,
     ),
+    labelMedium: TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+    bodySmall: TextStyle(fontSize: 13, fontWeight: FontWeight.w400),
   );
 
   static const double _titleSize = 18;
@@ -70,6 +72,10 @@ abstract final class AppTypography {
 
   /// The `label` role: small muted text, upper-cased by the widget.
   static TextStyle label(ThemeData theme) => theme.textTheme.labelLarge!
+      .copyWith(color: theme.colorScheme.onSurfaceVariant);
+
+  /// Small muted text in sentence case, such as the now-playing bar's label.
+  static TextStyle caption(ThemeData theme) => theme.textTheme.bodySmall!
       .copyWith(color: theme.colorScheme.onSurfaceVariant);
 
   /// A section heading above a group of content, in sentence case.

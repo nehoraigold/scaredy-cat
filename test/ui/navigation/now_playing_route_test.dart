@@ -77,7 +77,7 @@ void main() {
 
     await app.systemBack(tester);
 
-    expect(find.text('THE MOVIE IS OVER'), findsOneWidget);
+    expect(find.text('The movie is over'), findsOneWidget);
   });
 
   testWidgets('E-6: a double tap on the bar pushes one route', (tester) async {
