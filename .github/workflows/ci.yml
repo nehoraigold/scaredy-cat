@@ -39,9 +39,9 @@ jobs:
             exit 1
           fi
 
-  verify:
+  lint:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
 
@@ -59,15 +59,6 @@ jobs:
       - name: Analyze
         run: flutter analyze
 
-      - name: Generate coverage imports
-        run: dart run tool/generate_coverage_imports.dart
-
-      - name: Test
-        run: flutter test --coverage
-
-      - name: Coverage gate
-        run: dart run tool/check_coverage.dart
-
       # Tools rewrite committed files when they're stale (for example the lockfile's sdks block, which
       # --enforce-lockfile doesn't check, or Flutter's own migrations). Committed files must already match.
       - name: Check that tools left committed files unchanged
@@ -78,6 +69,89 @@ jobs:
             git diff
             exit 1
           fi
+
+  # Splits the VM tests by file, not with --total-shards, because compiling
+  # every file is most of the cost (#232).
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: ./.github/actions/setup-flutter
+
+      - name: Install dependencies (lockfile must be up to date)
+        run: flutter pub get --enforce-lockfile
+
+      - name: Generate coverage imports
+        run: dart run tool/generate_coverage_imports.dart
+
+      - name: Find this shard's tests
+        id: find
+        run: |
+          files=$(dart run tool/list_test_shard.dart ${{ strategy.job-index }} ${{ strategy.job-total }})
+          echo "files=$files" >> "$GITHUB_OUTPUT"
+
+      - name: Test (with coverage)
+        env:
+          FILES: ${{ steps.find.outputs.files }}
+        run: flutter test --coverage $FILES
+
+      - name: Check that tools left committed files unchanged
+        run: |
+          if [[ -n "$(git status --porcelain)" ]]; then
+            echo "::error::A tool changed or created files. Commit what the tools generate:"
+            git status --short
+            git diff
+            exit 1
+          fi
+
+      - name: Upload shard coverage
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-shard-${{ matrix.shard }}
+          path: coverage/lcov.info
+          if-no-files-found: error
+
+  # Keeps the required check's name. It runs even when lint or a shard fails and
+  # fails itself, because branch protection treats a skipped check as passed.
+  verify:
+    needs: [lint, test]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Fail unless lint and every test shard passed
+        if: needs.lint.result != 'success' || needs.test.result != 'success'
+        run: |
+          echo "::error::lint or a test shard failed"
+          exit 1
+
+      - uses: actions/checkout@v7
+
+      - uses: ./.github/actions/setup-flutter
+
+      - name: Install dependencies (lockfile must be up to date)
+        run: flutter pub get --enforce-lockfile
+
+      - name: Generate coverage imports
+        run: dart run tool/generate_coverage_imports.dart
+
+      - name: Download shard coverage
+        uses: actions/download-artifact@v4
+        with:
+          pattern: coverage-shard-*
+          path: coverage/shards
+
+      - name: Merge coverage
+        run: dart run tool/merge_coverage.dart coverage/lcov.info coverage/shards/*/lcov.info
+
+      - name: Coverage gate
+        run: dart run tool/check_coverage.dart
 
       - name: Upload coverage
         if: always()
