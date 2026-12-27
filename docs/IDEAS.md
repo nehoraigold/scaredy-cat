@@ -9,3 +9,4 @@ Owner: **human**. Write rough ideas, feedback or annoyances here, one bullet eac
 - Continuous dev release cycle (after each merge or once a day or something) such that I could have the latest version automatically updated on my device without needing to connect to the MacBook and manually building and deploying it. It doesn't HAVE to be the paid Apple program.
 - Change UI to be more iOS-native (glass-like menu bar at the bottom), sleeker colors with gradients or shadows, more unique typefaces, generally better UI. I want to approve any and all designs before proceeding with development.
 - Add IMDb link to movies for additional information about the film (can open in webview in-app or link to IMDb app or browser). Low priority at the moment.
+- Allow users to provide feedback on jump scare data (timing, intensity, description) and overall movie experience (thumbs up, thumbs down)
