@@ -25,7 +25,7 @@ final class JumpScareTypeStyle {
   static final _minor = JumpScareTypeStyle._(
     label: 'Minor',
     icon: Icons.warning_amber_rounded,
-    color: (scheme) => scheme.primary,
+    color: (scheme) => scheme.secondary,
   );
   static final _unknown = JumpScareTypeStyle._(
     label: 'Unknown',

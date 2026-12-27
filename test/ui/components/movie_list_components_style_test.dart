@@ -45,12 +45,13 @@ void main() {
     expect(find.text(MovieSearchField.hint), findsOneWidget);
   });
 
-  testWidgets('AC-13: the heading is upper case but read as written', (
+  testWidgets('#199 AC-18: the heading is sentence case and a header', (
     tester,
   ) async {
     await pumpComponent(tester, const SectionHeading('All movies'));
 
-    expect(find.text('ALL MOVIES'), findsOneWidget);
+    expect(find.text('All movies'), findsOneWidget);
+    expect(find.text('ALL MOVIES'), findsNothing);
     expect(
       tester.getSemantics(find.byType(SectionHeading)),
       matchesSemantics(label: 'All movies', isHeader: true),

@@ -32,7 +32,7 @@ void main() {
     final heading = tester.getRect(find.byType(SectionHeading));
     final firstCard = tester.getRect(find.byType(MovieCard).first);
     expect(find.text(MovieSearchField.hint), findsOneWidget);
-    expect(find.text(MoviesScreen.listHeading.toUpperCase()), findsOneWidget);
+    expect(find.text(MoviesScreen.listHeading), findsOneWidget);
     expect(search.bottom, lessThanOrEqualTo(heading.top));
     expect(heading.bottom, lessThanOrEqualTo(firstCard.top));
   });

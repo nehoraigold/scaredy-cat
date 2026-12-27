@@ -12,6 +12,7 @@ import 'package:scaredy_cat/ui/components/jump_scare_tile.dart';
 import 'package:scaredy_cat/ui/components/movie_details.dart';
 import 'package:scaredy_cat/ui/components/primary_action_button.dart';
 import 'package:scaredy_cat/ui/components/scare_summary.dart';
+import 'package:scaredy_cat/ui/components/screen_background.dart';
 import 'package:scaredy_cat/ui/components/section_heading.dart';
 import 'package:scaredy_cat/ui/components/switch_movie_sheet.dart';
 import 'package:scaredy_cat/ui/formatting/movie_detail_lines.dart';
@@ -19,6 +20,7 @@ import 'package:scaredy_cat/ui/navigation/now_playing_slot.dart';
 import 'package:scaredy_cat/ui/navigation/ready_route.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/movie_timer_layout.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/movie_title_row.dart';
+import 'package:scaredy_cat/ui/theme/app_gradients.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 import 'package:scaredy_cat/ui/theme/app_typography.dart';
 
@@ -43,14 +45,19 @@ class MovieScreen extends StatelessWidget {
     );
     if (ownership == SessionOwnership.own) {
       return Scaffold(
-        body: SafeArea(child: MovieTimerLayout(movie.title, playback)),
+        body: ScreenBackground(
+          gradient: AppGradients.timerBackground,
+          child: SafeArea(child: MovieTimerLayout(movie.title, playback)),
+        ),
       );
     }
     return Scaffold(
-      body: SafeArea(
-        child: _idleLayout(
-          context,
-          onWatch: () => unawaited(_watch(context, ownership, playing)),
+      body: ScreenBackground(
+        child: SafeArea(
+          child: _idleLayout(
+            context,
+            onWatch: () => unawaited(_watch(context, ownership, playing)),
+          ),
         ),
       ),
       bottomNavigationBar: const SafeArea(top: false, child: NowPlayingSlot()),

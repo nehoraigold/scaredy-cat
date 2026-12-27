@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/components/screen_background.dart';
 import 'package:scaredy_cat/ui/navigation/app_destination.dart';
 
 /// The root page: the selected tab's screen above a bottom navigation bar.
@@ -26,7 +27,7 @@ class _AppShellState extends State<AppShell> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: _body(context),
+      body: ScreenBackground(child: _body(context)),
       bottomNavigationBar: Column(
         mainAxisSize: MainAxisSize.min,
         children: [widget.aboveNavigationBar, _navigationBar()],

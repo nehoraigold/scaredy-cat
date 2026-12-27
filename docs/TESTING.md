@@ -23,7 +23,7 @@ Rules:
 ### Golden fonts
 
 Flutter tests draw text with a placeholder font that renders every glyph as a solid block. `test/ui/golden/flutter_test_config.dart` runs before each test file in that folder and loads the real fonts through the helpers in `test/golden_fonts/`:
-- `ManifestFontSource` reads every family in the test asset bundle's `FontManifest.json`. The app bundles no fonts of its own, so that is only `MaterialIcons` (from `uses-material-design`).
+- `ManifestFontSource` reads every family in the test asset bundle's `FontManifest.json`. That is the app's bundled `BricolageGrotesque` (the display font) and `MaterialIcons` (from `uses-material-design`).
 - `SdkRobotoFontSource` reads `Roboto-*.ttf` from `$FLUTTER_ROOT/bin/cache/artifacts/material_fonts/`. Roboto is the theme's default text font on Android, and using the SDK's copy ties its version to the pinned toolchain, so no font files are committed.
 - `loadFonts` registers each family with `FontLoader`.
 

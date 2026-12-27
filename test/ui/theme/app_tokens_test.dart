@@ -11,24 +11,33 @@ import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 import 'package:scaredy_cat/ui/theme/app_theme.dart';
 
 const _palette = {
-  'background': (AppColors.background, Color(0xFF08090D)),
-  'surface': (AppColors.surface, Color(0xFF171923)),
-  'surfaceHigh': (AppColors.surfaceHigh, Color(0xFF20212B)),
-  'outline': (AppColors.outline, Color(0xFF2D2F3D)),
-  'accent': (AppColors.accent, Color(0xFFA78BFA)),
-  'onAccent': (AppColors.onAccent, Color(0xFF08090D)),
+  'background': (AppColors.background, Color(0xFF08060C)),
+  'surface': (AppColors.surface, Color(0xFF190F28)),
+  'surfaceHigh': (AppColors.surfaceHigh, Color(0xFF27173C)),
+  'outline': (AppColors.outline, Color(0xFF2A1D3B)),
+  'accentFill': (AppColors.accentFill, Color(0xFF9042F5)),
+  'accent': (AppColors.accent, Color(0xFFD4B5F7)),
+  'nameAccent': (AppColors.nameAccent, Color(0xFFA865FF)),
   'textPrimary': (AppColors.textPrimary, Color(0xFFFFFFFF)),
-  'textMuted': (AppColors.textMuted, Color(0xFFA1A1AA)),
-  'error': (AppColors.error, Color(0xFFF87171)),
+  'textMuted': (AppColors.textMuted, Color(0xFFB3A6C6)),
+  'error': (AppColors.error, Color(0xFFFF8A8A)),
+  'timerDot': (AppColors.timerDot, Color(0xFFFFC857)),
+  'ringTrack': (AppColors.ringTrack, Color(0xFF2A1D3B)),
 };
 
 void main() {
-  test('AC-1: AppColors holds the design spec palette', () {
+  test('#199 AC-1: AppColors holds the Moonlit glass palette', () {
     _palette.forEach((name, pair) {
       final (actual, expected) = pair;
 
       expect(actual, expected, reason: name);
     });
+  });
+
+  test('#199 AC-1: onAccent is gone, because text on violet is white', () {
+    final colors = File('lib/ui/theme/app_colors.dart').readAsStringSync();
+
+    expect(colors, isNot(contains('onAccent')));
   });
 
   test('E-4: every palette color is fully opaque', () {

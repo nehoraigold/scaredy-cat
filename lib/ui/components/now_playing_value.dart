@@ -31,7 +31,7 @@ class NowPlayingValue extends StatelessWidget {
       ),
       PlaybackPhase.finished => Icon(
         Icons.check_circle_outline_rounded,
-        color: scheme.primary,
+        color: scheme.secondary,
       ),
       PlaybackPhase.counting ||
       PlaybackPhase.imminent when countdown != null => _time(countdown, scheme),

@@ -31,8 +31,9 @@ Every piece of knowledge has one home. Formatting, parsing, constants, theme val
 - **Small files:** 150 lines or fewer (checked by test), **one public type per file**, with the file named after the type (`playback_clock.dart` → `PlaybackClock`).
 - **Minimal comments.** Code explains *what*; a comment may explain *why* when the reason isn't obvious. No commented-out code, no `TODO`s without an issue number, no doc comments that restate the name.
 - **No magic values.** Durations, sizes, colors and strings go in named constants or the theme.
-  - Design values live only in lib/ui/theme/ as token classes (AppSpacing, AppRadius, AppSizes, AppColors, AppTypography, AppMotion) or ThemeData; test/design_token_rules_test.dart rejects Colors.*, font family strings and numeric spacing, size or radius literals elsewhere in lib/ui/ (why: #21).
-  - The ColorScheme is AppColorScheme.dark, built explicitly from AppColors and never seeded, and widgets read colors only through it; test/design_token_rules_test.dart rejects AppColors outside lib/ui/theme/ (why: #50).
+  - Design values live only in lib/ui/theme/ as token classes (AppSpacing, AppRadius, AppSizes, AppColors, AppGradients, AppTypography, AppMotion) or ThemeData; test/design_token_rules_test.dart rejects Colors.*, font family strings and numeric spacing, size or radius literals elsewhere in lib/ui/ (why: #21).
+  - The ColorScheme is AppColorScheme.dark, built explicitly from AppColors and never seeded; widgets read colors only through it and gradients only through AppGradients, and test/design_token_rules_test.dart rejects AppColors outside lib/ui/theme/ (why: #50, #199).
+  - Bundled fonts live in assets/fonts/<family>/ with their license file, and only AppTypography names a font family (why: #199).
   - A jump scare type's label, icon and color come only from JumpScareTypeStyle, and the type is always shown as text or icon as well as color (why: #104).
 - **Immutability by default:** `final` fields, `const` constructors, models that never change after creation.
 - **Explicit errors.** No silent `catch`, no `print`. Failures are modeled (sealed result types or typed exceptions) and shown to the user.
@@ -103,7 +104,7 @@ The now-playing bar appears only through NowPlayingSlot, which AppShell shows ab
 
 Opening a movie's screen never changes playback: only Watch Movie selects a movie (ReadyRoute.open), it asks first through SwitchMovieSheet while another movie plays or is paused, and a Movie screen's layout comes only from SessionOwnership (why: #164).
 
-Headings shown in upper case use CapsHeading, and other upper-case text uses CapsText, the one place that upper-cases visible text and keeps the written text as the semantics label (why: #115).
+Section headings are sentence case through SectionHeading; other upper-case text uses CapsText, the one place that upper-cases visible text and keeps the written text as the semantics label (why: #115, #199).
 
 Full-screen loading, error and empty states are built with StatusView, and movie-load failure copy lives only in MovieLoadFailureMessage (why: #107).
 

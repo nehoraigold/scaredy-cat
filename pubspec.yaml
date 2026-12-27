@@ -39,3 +39,12 @@ flutter:
   assets:
     - assets/movies.json
     - assets/logo/
+    # SIL OFL 1.1 requires the license to ship with the font.
+    - assets/fonts/bricolage_grotesque/OFL.txt
+  fonts:
+    - family: BricolageGrotesque
+      fonts:
+        - asset: assets/fonts/bricolage_grotesque/BricolageGrotesque-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/bricolage_grotesque/BricolageGrotesque-Bold.ttf
+          weight: 700

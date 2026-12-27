@@ -8,7 +8,7 @@ import 'package:scaredy_cat/ui/theme/app_theme.dart';
 
 import 'component_harness.dart';
 
-const _otherPrimary = Color(0xFF00C853);
+const _otherTertiary = Color(0xFF00C853);
 final _header = find.byType(AppHeader);
 final _name = find.descendant(of: _header, matching: find.byType(RichText));
 
@@ -31,7 +31,7 @@ void main() {
     expect(find.text(appName.toUpperCase(), findRichText: true), findsNothing);
   });
 
-  testWidgets('AC-2: Scaredy inherits the text color and Cat is primary', (
+  testWidgets('#199 AC-11: Scaredy inherits the text color, Cat is tertiary', (
     tester,
   ) async {
     await pumpComponent(tester, const AppHeader());
@@ -40,24 +40,24 @@ void main() {
     expect(lead.text, appNameLead);
     expect(lead.style?.color, isNull);
     expect(accent.text, appNameAccent);
-    expect(accent.style?.color, appTheme(tester, _header).colorScheme.primary);
+    expect(accent.style?.color, appTheme(tester, _header).colorScheme.tertiary);
   });
 
   testWidgets('AC-3: the accent color comes from the theme', (tester) async {
     await pumpComponent(tester, const AppHeader());
-    expect(_spans(tester).$2.style?.color, AppColors.accent);
+    expect(_spans(tester).$2.style?.color, AppColors.nameAccent);
 
     final base = AppTheme.build();
     await tester.pumpWidget(
       MaterialApp(
         theme: base.copyWith(
-          colorScheme: base.colorScheme.copyWith(primary: _otherPrimary),
+          colorScheme: base.colorScheme.copyWith(tertiary: _otherTertiary),
         ),
         home: const Scaffold(body: AppHeader()),
       ),
     );
     await tester.pumpAndSettle();
-    expect(_spans(tester).$2.style?.color, _otherPrimary);
+    expect(_spans(tester).$2.style?.color, _otherTertiary);
   });
 
   testWidgets('AC-5: exactly one header node, labeled ScaredyCat', (

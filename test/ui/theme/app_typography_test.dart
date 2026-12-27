@@ -22,10 +22,63 @@ void main() {
     expect(_textTheme.labelLarge?.letterSpacing, 1.2);
   });
 
-  test('#105: the countdown is 72/w600 with tabular figures, system font', () {
+  test('#199 AC-14: the display roles use the bundled family', () {
+    final displayRoles = {
+      'displaySmall': _textTheme.displaySmall,
+      'headlineLarge': _textTheme.headlineLarge,
+      'headlineSmall': _textTheme.headlineSmall,
+      'titleMedium': _textTheme.titleMedium,
+      'countdown': AppTypography.countdown,
+      'countdownCompact': AppTypography.countdownCompact,
+    };
+
+    displayRoles.forEach((role, style) {
+      expect(style?.fontFamily, AppTypography.displayFamily, reason: role);
+    });
+  });
+
+  test('#199 AC-14: the new display roles have their sizes', () {
+    expect(_textTheme.headlineLarge?.fontSize, 32);
+    expect(_textTheme.headlineLarge?.fontWeight, FontWeight.w700);
+    expect(_textTheme.titleMedium?.fontSize, 20);
+    expect(_textTheme.titleMedium?.fontWeight, FontWeight.w700);
+    const compact = AppTypography.countdownCompact;
+    expect(compact.fontSize, _textTheme.titleLarge?.fontSize);
+    expect(compact.fontWeight, _textTheme.titleLarge?.fontWeight);
+    expect(compact.fontFeatures, [const FontFeature.tabularFigures()]);
+  });
+
+  test('#199 AC-15: running text stays on the system font', () {
+    final theme = AppTheme.build();
+    final systemRoles = {
+      'label': AppTypography.label(theme),
+      'muted': AppTypography.muted(theme),
+      'titleLarge': theme.textTheme.titleLarge,
+      'body': theme.textTheme.bodyLarge,
+    };
+
+    systemRoles.forEach((role, style) {
+      expect(
+        style?.fontFamily,
+        isNot(AppTypography.displayFamily),
+        reason: role,
+      );
+    });
+  });
+
+  test('#199: the section heading is titleMedium in onSurface', () {
+    final theme = AppTheme.build();
+
+    final style = AppTypography.sectionHeading(theme);
+
+    expect(style.fontFamily, AppTypography.displayFamily);
+    expect(style.fontSize, theme.textTheme.titleMedium?.fontSize);
+    expect(style.color, theme.colorScheme.onSurface);
+  });
+
+  test('#105: the countdown is 72/w600 with tabular figures', () {
     const style = AppTypography.countdown;
 
-    expect(style.fontFamily, isNull);
     expect(style.fontSize, 72);
     expect(style.fontWeight, FontWeight.w600);
     expect(style.fontFeatures, [const FontFeature.tabularFigures()]);

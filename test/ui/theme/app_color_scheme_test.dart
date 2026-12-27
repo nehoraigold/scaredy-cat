@@ -9,10 +9,12 @@ const _scheme = AppColorScheme.dark;
 
 /// The tech plan's role-to-palette mapping.
 final _mapping = <String, (Color, Color)>{
-  'primary': (_scheme.primary, AppColors.accent),
-  'onPrimary': (_scheme.onPrimary, AppColors.onAccent),
-  'secondary': (_scheme.secondary, AppColors.surfaceHigh),
-  'onSecondary': (_scheme.onSecondary, AppColors.textPrimary),
+  'primary': (_scheme.primary, AppColors.accentFill),
+  'onPrimary': (_scheme.onPrimary, AppColors.textPrimary),
+  'secondary': (_scheme.secondary, AppColors.accent),
+  'onSecondary': (_scheme.onSecondary, AppColors.background),
+  'tertiary': (_scheme.tertiary, AppColors.nameAccent),
+  'onTertiary': (_scheme.onTertiary, AppColors.background),
   'error': (_scheme.error, AppColors.error),
   'onError': (_scheme.onError, AppColors.background),
   'surface': (_scheme.surface, AppColors.background),
@@ -39,8 +41,6 @@ final _unmappedRoles = <String, Color>{
   'onPrimaryContainer': _scheme.onPrimaryContainer,
   'secondaryContainer': _scheme.secondaryContainer,
   'onSecondaryContainer': _scheme.onSecondaryContainer,
-  'tertiary': _scheme.tertiary,
-  'onTertiary': _scheme.onTertiary,
   'tertiaryContainer': _scheme.tertiaryContainer,
   'onTertiaryContainer': _scheme.onTertiaryContainer,
   'errorContainer': _scheme.errorContainer,
@@ -57,14 +57,16 @@ final _palette = {
   AppColors.surface,
   AppColors.surfaceHigh,
   AppColors.outline,
+  AppColors.accentFill,
   AppColors.accent,
+  AppColors.nameAccent,
   AppColors.textPrimary,
   AppColors.textMuted,
   AppColors.error,
 };
 
 void main() {
-  test('AC-2: every mapped role holds its AppColors value', () {
+  test('AC-2, #199 AC-3: every mapped role holds its AppColors value', () {
     expect(_scheme.brightness, Brightness.dark);
     _mapping.forEach((role, pair) {
       expect(pair.$1, pair.$2, reason: role);

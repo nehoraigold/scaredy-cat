@@ -30,13 +30,13 @@ void main() {
     );
   });
 
-  test('#104 AC-6: colors come from the color scheme roles', () {
+  test('#104 AC-6, #199 AC-11: colors come from the color scheme roles', () {
     const scheme = AppColorScheme.dark;
     Color colorOf(JumpScareType type) =>
         JumpScareTypeStyle.of(type).color(scheme);
 
     expect(colorOf(JumpScareType.major), scheme.error);
-    expect(colorOf(JumpScareType.minor), scheme.primary);
+    expect(colorOf(JumpScareType.minor), scheme.secondary);
     expect(colorOf(JumpScareType.unknown), scheme.onSurfaceVariant);
   });
 }

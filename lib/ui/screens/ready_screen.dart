@@ -8,6 +8,7 @@ import 'package:scaredy_cat/domain/movie.dart';
 import 'package:scaredy_cat/ui/components/haptic_status_card.dart';
 import 'package:scaredy_cat/ui/components/notification_status_card.dart';
 import 'package:scaredy_cat/ui/components/primary_action_button.dart';
+import 'package:scaredy_cat/ui/components/screen_background.dart';
 import 'package:scaredy_cat/ui/components/secondary_action_button.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
@@ -25,20 +26,22 @@ class ReadyScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    body: SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.all(AppSpacing.screenEdge),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Expanded(child: SingleChildScrollView(child: _content(context))),
-            const SizedBox(height: AppSpacing.stackGap),
-            PrimaryActionButton(
-              label: startLabel,
-              icon: Icons.play_arrow_rounded,
-              onPressed: () => _start(context),
-            ),
-          ],
+    body: ScreenBackground(
+      child: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(AppSpacing.screenEdge),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(child: SingleChildScrollView(child: _content(context))),
+              const SizedBox(height: AppSpacing.stackGap),
+              PrimaryActionButton(
+                label: startLabel,
+                icon: Icons.play_arrow_rounded,
+                onPressed: () => _start(context),
+              ),
+            ],
+          ),
         ),
       ),
     ),

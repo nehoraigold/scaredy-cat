@@ -1,39 +1,43 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/theme/app_color_scheme.dart';
+import 'package:scaredy_cat/ui/theme/app_gradients.dart';
 
 import 'contrast_ratio.dart';
 
 const _scheme = AppColorScheme.dark;
 const _textMinimum = 4.5;
+const _fillMinimum = 3.0;
+
+/// The brightest part of the screen background: the top of its gradient.
+final _gradientTop = AppGradients.background.colors.first;
 
 final _surfaces = <String, Color>{
   'surface': _scheme.surface,
   'surfaceContainer': _scheme.surfaceContainer,
   'surfaceContainerHigh': _scheme.surfaceContainerHigh,
   'surfaceContainerHighest': _scheme.surfaceContainerHighest,
+  'the gradient top': _gradientTop,
+};
+
+final _textColors = <String, Color>{
+  'onSurface': _scheme.onSurface,
+  'onSurfaceVariant': _scheme.onSurfaceVariant,
+  'secondary': _scheme.secondary,
+  'tertiary': _scheme.tertiary,
+  'error': _scheme.error,
 };
 
 /// Every text color and the background it sits on, by name.
 final _textPairs = <String, (Color, Color)>{
-  for (final MapEntry(key: name, value: surface) in _surfaces.entries) ...{
-    'onSurface on $name': (_scheme.onSurface, surface),
-    'onSurfaceVariant on $name': (_scheme.onSurfaceVariant, surface),
-  },
-  'onPrimary on primary': (_scheme.onPrimary, _scheme.primary),
+  for (final MapEntry(key: surfaceName, value: surface) in _surfaces.entries)
+    for (final MapEntry(key: textName, value: text) in _textColors.entries)
+      '$textName on $surfaceName': (text, surface),
   'onError on error': (_scheme.onError, _scheme.error),
-  'primary on surface': (_scheme.primary, _scheme.surface),
-  'primary on surfaceContainer': (_scheme.primary, _scheme.surfaceContainer),
-  'primary on surfaceContainerHighest': (
-    _scheme.primary,
-    _scheme.surfaceContainerHighest,
-  ),
-  'error on surface': (_scheme.error, _scheme.surface),
-  'error on surfaceContainer': (_scheme.error, _scheme.surfaceContainer),
 };
 
 void main() {
-  test('AC-7: every text pair reaches 4.5:1', () {
+  test('AC-7, #199 AC-20: every text pair reaches 4.5:1', () {
     _textPairs.forEach((pair, colors) {
       final ratio = contrastRatio(colors.$1, colors.$2);
 
@@ -51,19 +55,22 @@ void main() {
     expect(ratio, greaterThanOrEqualTo(_textMinimum));
   });
 
-  test('AC-8: the accent can be text and a component border', () {
-    final ratio = contrastRatio(_scheme.primary, _scheme.surface);
+  test('#199 AC-19: white text on the violet fill and its gradient', () {
+    for (final fill in [
+      _scheme.primary,
+      ...AppGradients.primaryButton.colors,
+    ]) {
+      final ratio = contrastRatio(_scheme.onPrimary, fill);
 
-    expect(ratio, greaterThanOrEqualTo(_textMinimum));
+      expect(ratio, greaterThanOrEqualTo(_textMinimum), reason: '$fill');
+    }
+    expect(_scheme.onPrimary, const Color(0xFFFFFFFF));
   });
 
-  test('AC-3b: white text on the accent fails 4.5:1, so onAccent is dark', () {
-    const white = Color(0xFFFFFFFF);
+  test('#199 AC-21: the violet fill is a fill only, at 3:1 on surface', () {
+    final ratio = contrastRatio(_scheme.primary, _scheme.surface);
 
-    expect(contrastRatio(white, _scheme.primary), lessThan(_textMinimum));
-    expect(
-      contrastRatio(_scheme.onPrimary, _scheme.primary),
-      greaterThanOrEqualTo(_textMinimum),
-    );
+    expect(ratio, greaterThanOrEqualTo(_fillMinimum));
+    expect(ratio, lessThan(_textMinimum), reason: 'AC-11 keeps it off text');
   });
 }

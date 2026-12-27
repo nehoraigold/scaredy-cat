@@ -36,6 +36,11 @@ const _forbiddenLines = [
   'offset: const Offset(-3, 3),',
   'static const _iconSize = 48;',
   'const double _gap = 8.0;',
+  'color: Color(0xFF9042F5),',
+  'color: const Color(0x99000000),',
+  'gradient: LinearGradient(colors: [a, b]),',
+  'gradient: const RadialGradient(colors: [a, b]),',
+  'gradient: SweepGradient(colors: [a, b]),',
 ];
 
 const _allowedLines = [
@@ -47,6 +52,8 @@ const _allowedLines = [
   'final ColorScheme scheme = theme.colorScheme;',
   "static const message = 'Loading movies...';",
   'fontFamily: theme.textTheme.bodyLarge?.fontFamily,',
+  'gradient: AppGradients.primaryButton,',
+  'final Gradient gradient;',
 ];
 
 void main() {

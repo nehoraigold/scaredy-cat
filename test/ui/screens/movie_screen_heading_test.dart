@@ -25,7 +25,7 @@ void main() {
     final heading = find.byType(SectionHeading);
     expect(heading, findsOneWidget);
     expect(
-      find.descendant(of: heading, matching: find.text('JUMP SCARES')),
+      find.descendant(of: heading, matching: find.text('Jump scares')),
       findsOneWidget,
     );
     expect(find.bySemanticsLabel('Jump scares'), findsOneWidget);

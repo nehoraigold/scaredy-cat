@@ -1,6 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/caps_heading.dart';
 import 'package:scaredy_cat/ui/components/section_heading.dart';
 import 'package:scaredy_cat/ui/components/status_card.dart';
 import 'package:scaredy_cat/ui/components/status_view.dart';
@@ -11,7 +10,7 @@ import 'package:scaredy_cat/ui/settings/settings_sections.dart';
 import 'settings_screen_harness.dart';
 
 List<String> _headings(WidgetTester tester) => tester
-    .widgetList<CapsHeading>(find.byType(CapsHeading))
+    .widgetList<SectionHeading>(find.byType(SectionHeading))
     .map((heading) => heading.text)
     .toList();
 
@@ -44,7 +43,7 @@ void main() {
 
     expect(find.byType(StatusView), findsNothing);
     expect(_headings(tester), ['Alerts', 'Appearance']);
-    expect(find.text('ALERTS'), findsOneWidget);
+    expect(find.text('Alerts'), findsOneWidget);
     final rowTops = [
       'Alerts row 1',
       'Alerts row 2',
@@ -70,7 +69,7 @@ void main() {
     final semantics = tester.ensureSemantics();
     await pumpSettingsScreen(tester, [sampleSection('Alerts')]);
 
-    for (final text in [SettingsScreen.heading, 'ALERTS']) {
+    for (final text in [SettingsScreen.heading, 'Alerts']) {
       expect(tester.getSemantics(find.text(text)), isSemantics(isHeader: true));
     }
     semantics.dispose();
@@ -82,7 +81,7 @@ void main() {
     ]);
 
     expect(tester.takeException(), isNull);
-    expect(find.text('EMPTY'), findsOneWidget);
+    expect(find.text('Empty'), findsOneWidget);
     expect(find.byType(StatusView), findsNothing);
   });
 

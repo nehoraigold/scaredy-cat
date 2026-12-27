@@ -6,7 +6,7 @@ import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
 /// The cat mark and the product name as a heading, in the display style.
-/// The name is mixed case, with its accent part in the primary color.
+/// The name is mixed case, with its accent part in the tertiary color.
 class AppHeader extends StatelessWidget {
   const AppHeader({super.key});
 
@@ -45,7 +45,7 @@ class _AppName extends StatelessWidget {
           children: [
             TextSpan(
               text: appNameAccent,
-              style: TextStyle(color: theme.colorScheme.primary),
+              style: TextStyle(color: theme.colorScheme.tertiary),
             ),
           ],
         ),

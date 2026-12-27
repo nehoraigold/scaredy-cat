@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/theme/app_gradients.dart';
 import 'package:scaredy_cat/ui/theme/app_radius.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 
@@ -36,13 +37,33 @@ class PrimaryActionButton extends StatelessWidget {
     );
   }
 
+  static final _radius = BorderRadius.circular(AppRadius.button);
+
   ButtonStyle _style(ThemeData theme) => FilledButton.styleFrom(
     backgroundColor: theme.colorScheme.primary,
     foregroundColor: theme.colorScheme.onPrimary,
     minimumSize: const Size.fromHeight(AppSizes.primaryActionHeight),
-    shape: RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(AppRadius.button),
-    ),
+    shape: RoundedRectangleBorder(borderRadius: _radius),
     textStyle: theme.textTheme.labelLarge,
+    backgroundBuilder: _gradient,
   );
+
+  // Ink, not DecoratedBox, so the press highlight paints above the gradient.
+  // A disabled button keeps the plain Material disabled look.
+  static Widget _gradient(
+    BuildContext context,
+    Set<WidgetState> states,
+    Widget? child,
+  ) {
+    if (states.contains(WidgetState.disabled)) {
+      return child ?? const SizedBox.shrink();
+    }
+    return Ink(
+      decoration: BoxDecoration(
+        gradient: AppGradients.primaryButton,
+        borderRadius: _radius,
+      ),
+      child: child,
+    );
+  }
 }
