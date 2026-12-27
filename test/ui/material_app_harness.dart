@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:scaredy_cat/application/movie_selection.dart';
 import 'package:scaredy_cat/application/playback_controller.dart';
+import 'package:scaredy_cat/application/scare_visibility_settings.dart';
 import 'package:scaredy_cat/domain/background_warning_permission.dart';
 import 'package:scaredy_cat/domain/haptic_device.dart';
 import 'package:scaredy_cat/domain/jump_scare.dart';
@@ -12,6 +13,7 @@ import 'package:scaredy_cat/domain/tap_feedback.dart';
 
 import '../fakes/fake_background_warning_permission.dart';
 import '../fakes/fake_playback_clock.dart';
+import '../fakes/in_memory_preference_store.dart';
 import '../fakes/recording_haptic_device.dart';
 import '../fakes/recording_jump_scare_alert.dart';
 import '../fakes/recording_tap_feedback.dart';
@@ -28,7 +30,8 @@ const testMovie = Movie(
 );
 
 /// Pumps [child] inside a `material_ui` [MaterialApp] that provides
-/// [selection] and a [PlaybackController] over fakes, and returns that
+/// [selection], [visibilitySettings] (spoiler-free over an empty store by
+/// default) and a [PlaybackController] over fakes, and returns that
 /// controller.
 ///
 /// The providers get these objects through `.value` so they never dispose
@@ -38,8 +41,12 @@ Future<PlaybackController> pumpInMaterialApp(
   WidgetTester tester,
   Widget child, {
   MovieSelection? selection,
+  ScareVisibilitySettings? visibilitySettings,
 }) async {
   final movieSelection = selection ?? _ownedSelection();
+  final settings =
+      visibilitySettings ??
+      _owned(ScareVisibilitySettings(InMemoryPreferenceStore()));
   final playback = PlaybackController(
     selection: movieSelection,
     clock: FakePlaybackClock(),
@@ -51,6 +58,7 @@ Future<PlaybackController> pumpInMaterialApp(
       providers: [
         ChangeNotifierProvider.value(value: movieSelection),
         ChangeNotifierProvider.value(value: playback),
+        ChangeNotifierProvider.value(value: settings),
         Provider<HapticDevice>.value(value: RecordingHapticDevice()),
         Provider<TapFeedback>.value(value: RecordingTapFeedback()),
         Provider<BackgroundWarningPermission>.value(
@@ -76,8 +84,9 @@ Future<void> expectRendersCleanly(
   expect(visible, findsWidgets);
 }
 
-MovieSelection _ownedSelection() {
-  final selection = MovieSelection();
-  addTearDown(selection.dispose);
-  return selection;
+MovieSelection _ownedSelection() => _owned(MovieSelection());
+
+T _owned<T extends ChangeNotifier>(T notifier) {
+  addTearDown(notifier.dispose);
+  return notifier;
 }

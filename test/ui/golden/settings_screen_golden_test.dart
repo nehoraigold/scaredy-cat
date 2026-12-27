@@ -5,7 +5,6 @@ import 'package:scaredy_cat/ui/components/settings_switch_row.dart';
 import 'package:scaredy_cat/ui/screens/settings_screen.dart';
 import 'package:scaredy_cat/ui/settings/settings_section.dart';
 
-import '../app_harness.dart';
 import '../screens/settings_screen_harness.dart';
 import 'golden_test_case.dart';
 
@@ -50,9 +49,7 @@ void main() {
       subject: find.byType(SettingsScreen),
       pumpState: (tester) async {
         _useTextScale(tester, scale);
-        await AppHarness(const []).pump(tester);
-        await tester.tap(find.text('Settings'));
-        await tester.pumpAndSettle();
+        await pumpSettingsScreen(tester, const []);
       },
     );
 

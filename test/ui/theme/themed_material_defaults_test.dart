@@ -11,6 +11,7 @@ import '../../fakes/fake_app_visibility.dart';
 import '../../fakes/fake_background_warning_permission.dart';
 import '../../fakes/fake_movie_reader.dart';
 import '../../fakes/fake_playback_clock.dart';
+import '../../fakes/in_memory_preference_store.dart';
 import '../../fakes/recording_background_warning_scheduler.dart';
 import '../../fakes/recording_haptic_device.dart';
 import '../../fakes/recording_jump_scare_alert.dart';
@@ -81,6 +82,7 @@ void main() {
         backgroundWarningPermission: FakeBackgroundWarningPermission(),
         backgroundWarningScheduler: RecordingBackgroundWarningScheduler(),
         createAppVisibility: FakeAppVisibility.new,
+        preferenceStore: InMemoryPreferenceStore(),
       ),
     );
     await tester.pump();

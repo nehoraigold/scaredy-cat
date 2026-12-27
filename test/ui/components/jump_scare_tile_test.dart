@@ -6,6 +6,7 @@ import 'package:scaredy_cat/ui/components/jump_scare_tile.dart';
 import 'package:scaredy_cat/ui/formatting/format_duration.dart';
 
 import '../../fakes/scare_at.dart';
+import '../../fakes/scare_visibilities.dart';
 import '../material_app_harness.dart';
 
 const _doorSlam = JumpScare(
@@ -29,7 +30,12 @@ final _doorSlamTime = formatDuration(_doorSlam.time);
 Future<void> _pumpTiles(WidgetTester tester, List<JumpScare> scares) =>
     pumpInMaterialApp(
       tester,
-      Column(children: [for (final scare in scares) JumpScareTile(scare)]),
+      Column(
+        children: [
+          for (final scare in scares)
+            JumpScareTile(scare, visibility: revealEverything),
+        ],
+      ),
     );
 
 Future<void> _tap(WidgetTester tester, String text) async {
@@ -152,7 +158,7 @@ void main() {
   testWidgets('AC-9: JumpScareTile', (tester) async {
     await expectRendersCleanly(
       tester,
-      JumpScareTile(testMovie.jumpScares.first),
+      JumpScareTile(testMovie.jumpScares.first, visibility: revealEverything),
       find.text('0:00:05'),
     );
   });

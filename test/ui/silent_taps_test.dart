@@ -9,6 +9,7 @@ import 'package:scaredy_cat/ui/components/playback_control.dart';
 import '../fakes/platform_call_recorder.dart';
 import '../fakes/scare_at.dart';
 import 'app_harness.dart';
+import 'expand_scare_list.dart';
 import 'watch_movie.dart';
 
 final _movie = movieWithScaresAt('Two Scares', [seconds(60), seconds(120)]);
@@ -31,6 +32,7 @@ Future<void> _tap(WidgetTester tester, Finder finder) async {
 Future<void> _tapThroughTheApp(WidgetTester tester, AppHarness app) async {
   await _tap(tester, find.text(MovieLoadErrorView.retryLabel));
   await app.openMovie(tester, _movie.title);
+  await _tap(tester, scareListHeader);
   await _tap(tester, find.byType(JumpScareTile).first);
   await watchMovie(tester);
   await _tap(tester, find.byTooltip(PlaybackControl.pauseLabel));

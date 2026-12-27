@@ -1,17 +1,19 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/domain/jump_scare.dart';
+import 'package:scaredy_cat/domain/scare_visibility.dart';
 import 'package:scaredy_cat/ui/components/jump_scare_type_style.dart';
 import 'package:scaredy_cat/ui/formatting/format_duration.dart';
 import 'package:scaredy_cat/ui/theme/app_radius.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 import 'package:scaredy_cat/ui/theme/app_typography.dart';
 
-/// One jump scare: its type and time, with the description hidden until
-/// tapped so the list never spoils the movie.
+/// One jump scare: its time and, when [visibility] allows, its type and a
+/// description that stays hidden until tapped.
 class JumpScareTile extends StatefulWidget {
   final JumpScare jumpScare;
+  final ScareVisibility visibility;
 
-  const JumpScareTile(this.jumpScare, {super.key});
+  const JumpScareTile(this.jumpScare, {required this.visibility, super.key});
 
   static const collapsedIcon = Icons.expand_more_rounded;
   static const expandedIcon = Icons.expand_less_rounded;
@@ -27,6 +29,35 @@ class _JumpScareTileState extends State<JumpScareTile> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final style = JumpScareTypeStyle.of(widget.jumpScare.type);
+    // The icon names the type too, so it hides along with the label.
+    final leading = widget.visibility.intensity
+        ? ExcludeSemantics(
+            child: Icon(style.icon, color: style.color(theme.colorScheme)),
+          )
+        : null;
+    final title = _title(theme, style.label);
+    if (!widget.visibility.description) {
+      return _plainTile(theme, leading: leading, title: title);
+    }
+    return _expandableTile(theme, leading: leading, title: title);
+  }
+
+  Widget _plainTile(
+    ThemeData theme, {
+    required Widget? leading,
+    required Widget title,
+  }) => ListTile(
+    shape: _shape(theme.colorScheme),
+    tileColor: theme.colorScheme.surfaceContainer,
+    leading: leading,
+    title: title,
+  );
+
+  Widget _expandableTile(
+    ThemeData theme, {
+    required Widget? leading,
+    required Widget title,
+  }) {
     final shape = _shape(theme.colorScheme);
     return ExpansionTile(
       // Its constructor defaults this to true, which beats the silent theme.
@@ -37,10 +68,8 @@ class _JumpScareTileState extends State<JumpScareTile> {
       collapsedBackgroundColor: theme.colorScheme.surfaceContainer,
       iconColor: theme.colorScheme.onSurface,
       collapsedIconColor: theme.colorScheme.onSurface,
-      leading: ExcludeSemantics(
-        child: Icon(style.icon, color: style.color(theme.colorScheme)),
-      ),
-      title: _title(theme, style.label),
+      leading: leading,
+      title: title,
       trailing: Icon(
         _isExpanded ? JumpScareTile.expandedIcon : JumpScareTile.collapsedIcon,
       ),
@@ -70,7 +99,8 @@ class _JumpScareTileState extends State<JumpScareTile> {
         formatDuration(widget.jumpScare.time),
         style: theme.textTheme.titleLarge,
       ),
-      Text(typeLabel, style: AppTypography.muted(theme)),
+      if (widget.visibility.intensity)
+        Text(typeLabel, style: AppTypography.muted(theme)),
     ],
   );
 

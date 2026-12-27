@@ -6,6 +6,7 @@ import 'package:scaredy_cat/ui/components/playback_control.dart';
 import 'package:scaredy_cat/ui/components/playback_progress.dart';
 import 'package:scaredy_cat/ui/components/scare_countdown_hero.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
+import 'package:scaredy_cat/ui/screens/movie_screen/movie_scare_list.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
 import '../../fakes/scare_at.dart';
@@ -98,10 +99,7 @@ void main() {
 
     expect(find.byType(ScareCountdownHero), findsOneWidget);
     expect(find.byType(JumpScareTile), findsNothing);
-    expect(
-      find.text(MovieScreen.jumpScaresHeading.toUpperCase()),
-      findsNothing,
-    );
+    expect(find.text(MovieScareList.heading), findsNothing);
   });
 
   testWidgets('AC-29: ticks after the screen is gone throw nothing', (

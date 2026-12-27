@@ -8,6 +8,7 @@ import '../fakes/fake_app_visibility.dart';
 import '../fakes/fake_background_warning_permission.dart';
 import '../fakes/fake_movie_reader.dart';
 import '../fakes/fake_playback_clock.dart';
+import '../fakes/in_memory_preference_store.dart';
 import '../fakes/recording_background_warning_scheduler.dart';
 import '../fakes/recording_haptic_device.dart';
 import '../fakes/recording_jump_scare_alert.dart';
@@ -23,6 +24,9 @@ class AppHarness {
   final tapFeedback = RecordingTapFeedback();
   final backgroundWarningPermission = FakeBackgroundWarningPermission();
   final backgroundWarningScheduler = RecordingBackgroundWarningScheduler();
+
+  /// Outlives remounts, like the device's storage.
+  final preferenceStore = InMemoryPreferenceStore();
 
   /// Every visibility the app has asked for, oldest first.
   final createdVisibilities = <FakeAppVisibility>[];
@@ -54,6 +58,7 @@ class AppHarness {
       createdVisibilities.add(visibility);
       return visibility;
     },
+    preferenceStore: preferenceStore,
   );
 
   Future<void> pump(WidgetTester tester) async {

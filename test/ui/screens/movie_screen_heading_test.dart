@@ -1,10 +1,11 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/ui/components/section_heading.dart';
+import 'package:scaredy_cat/ui/components/collapsible_section.dart';
 
 import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
+import '../expand_scare_list.dart';
 
 void main() {
   test('AC-5: the Movie screen declares no private heading', () {
@@ -13,7 +14,8 @@ void main() {
     expect(source, isNot(contains('_SectionHeading')));
   });
 
-  testWidgets('AC-5: the scare list heading is a SectionHeading', (
+  // #108 replaced the SectionHeading with the collapsible section's header.
+  testWidgets('#108: the scare list heading is a CollapsibleSection header', (
     tester,
   ) async {
     final semantics = tester.ensureSemantics();
@@ -22,10 +24,11 @@ void main() {
     await app.pump(tester);
     await app.openMovie(tester, movie.title);
 
-    final heading = find.byType(SectionHeading);
-    expect(heading, findsOneWidget);
     expect(
-      find.descendant(of: heading, matching: find.text('JUMP SCARES')),
+      find.descendant(
+        of: find.byType(CollapsibleSection),
+        matching: scareListHeader,
+      ),
       findsOneWidget,
     );
     expect(find.bySemanticsLabel('Jump scares'), findsOneWidget);

@@ -6,6 +6,7 @@ import 'package:scaredy_cat/application/background_warnings.dart';
 import 'package:scaredy_cat/application/movie_list_controller.dart';
 import 'package:scaredy_cat/application/movie_selection.dart';
 import 'package:scaredy_cat/application/playback_controller.dart';
+import 'package:scaredy_cat/application/scare_visibility_settings.dart';
 import 'package:scaredy_cat/application/settings_save_status.dart';
 import 'package:scaredy_cat/domain/app_visibility.dart';
 import 'package:scaredy_cat/domain/background_warning_permission.dart';
@@ -14,6 +15,7 @@ import 'package:scaredy_cat/domain/haptic_device.dart';
 import 'package:scaredy_cat/domain/jump_scare_alert.dart';
 import 'package:scaredy_cat/domain/movie_reader.dart';
 import 'package:scaredy_cat/domain/playback_clock.dart';
+import 'package:scaredy_cat/domain/preference_store.dart';
 import 'package:scaredy_cat/domain/tap_feedback.dart';
 import 'package:scaredy_cat/ui/app_name.dart';
 import 'package:scaredy_cat/ui/app_shell.dart';
@@ -31,6 +33,7 @@ class ScaredyCatApp extends StatelessWidget {
     required this.backgroundWarningPermission,
     required this.backgroundWarningScheduler,
     required this.createAppVisibility,
+    required this.preferenceStore,
     super.key,
   });
 
@@ -47,6 +50,7 @@ class ScaredyCatApp extends StatelessWidget {
 
   /// A factory, like [createPlaybackClock]: [BackgroundWarnings] disposes it.
   final AppVisibility Function() createAppVisibility;
+  final PreferenceStore preferenceStore;
 
   @override
   Widget build(BuildContext context) {
@@ -59,6 +63,13 @@ class ScaredyCatApp extends StatelessWidget {
         ),
         ChangeNotifierProvider(create: (_) => MovieSelection()),
         ChangeNotifierProvider(create: (_) => SettingsSaveStatus()),
+        ChangeNotifierProvider(
+          create: (_) {
+            final settings = ScareVisibilitySettings(preferenceStore);
+            unawaited(settings.load());
+            return settings;
+          },
+        ),
         ChangeNotifierProvider(
           create: (context) => PlaybackController(
             selection: context.read<MovieSelection>(),

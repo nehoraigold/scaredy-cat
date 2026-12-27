@@ -1,13 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/application/playback_status.dart';
-import 'package:scaredy_cat/ui/components/jump_scare_tile.dart';
-import 'package:scaredy_cat/ui/components/scare_summary.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/movie_timer_layout.dart';
 import 'package:scaredy_cat/ui/screens/movies_screen.dart';
 
 import '../../fakes/scare_at.dart';
+import '../expand_scare_list.dart';
 import 'now_playing_harness.dart';
 import 'switch_movie_harness.dart';
 
@@ -63,9 +62,8 @@ void main() {
   ) async {
     await browseOtherWhilePlaying(tester);
 
-    expect(find.byType(ScareSummary), findsOneWidget);
     expect(find.text(MovieScreen.watchHint), findsOneWidget);
-    expect(find.byType(JumpScareTile), findsOneWidget);
+    expect(scareListHeader, findsOneWidget);
     final watch = find.widgetWithText(FilledButton, MovieScreen.watchLabel);
     expect(tester.widget<FilledButton>(watch).onPressed, isNotNull);
     expect(nowPlayingBar, findsOneWidget);

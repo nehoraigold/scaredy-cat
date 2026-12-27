@@ -36,10 +36,10 @@ void main() {
 
   test('AC-2: the other preset differs only in the playback description', () {
     expect(_fields(notSpoilerFree.prep), _fields(spoilerFree.prep));
-    expect(
-      _fields(notSpoilerFree.playback),
-      {..._fields(spoilerFree.playback), 'description': true},
-    );
+    expect(_fields(notSpoilerFree.playback), {
+      ..._fields(spoilerFree.playback),
+      'description': true,
+    });
     expect(
       notSpoilerFree.prepListStartsExpanded,
       spoilerFree.prepListStartsExpanded,

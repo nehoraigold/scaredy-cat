@@ -10,7 +10,9 @@ import 'package:scaredy_cat/data/haptic_jump_scare_alert.dart';
 import 'package:scaredy_cat/data/haptic_tap_feedback.dart';
 import 'package:scaredy_cat/data/lifecycle_app_visibility.dart';
 import 'package:scaredy_cat/data/platform_haptic_device.dart';
+import 'package:scaredy_cat/data/shared_preferences_store.dart';
 import 'package:scaredy_cat/data/timer_playback_clock.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -37,6 +39,10 @@ void main() {
       backgroundWarningPermission: backgroundWarnings.permission,
       backgroundWarningScheduler: backgroundWarnings.scheduler,
       createAppVisibility: LifecycleAppVisibility.new,
+      preferenceStore: SharedPreferencesStore(
+        SharedPreferencesAsync(),
+        isWeb: kIsWeb,
+      ),
     ),
   );
 }

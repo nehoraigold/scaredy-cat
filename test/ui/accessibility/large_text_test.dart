@@ -4,12 +4,12 @@ import 'package:scaredy_cat/domain/jump_scare_type.dart';
 import 'package:scaredy_cat/domain/movie.dart';
 import 'package:scaredy_cat/domain/movie_load_failure.dart';
 import 'package:scaredy_cat/ui/components/playback_control.dart';
-import 'package:scaredy_cat/ui/components/scare_summary.dart';
 import 'package:scaredy_cat/ui/screens/movies_screen.dart';
 
 import '../../fakes/fake_movie_reader.dart';
 import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
+import '../expand_scare_list.dart';
 import '../large_text_phone.dart';
 import '../main_screen_harness.dart';
 import '../watch_movie.dart';
@@ -53,8 +53,9 @@ void main() {
       await app.openMovie(tester, _movie.title);
 
       expect(tester.takeException(), isNull);
-      expect(find.byType(ScareSummary), findsOneWidget);
       expect(find.text('Watch Movie'), findsOneWidget);
+      await expandScareList(tester);
+      expect(tester.takeException(), isNull);
     },
   );
 
@@ -92,14 +93,23 @@ void main() {
     await tester.ensureVisible(find.text(_longMovie.title));
     await tester.pumpAndSettle();
     await app.openMovie(tester, _longMovie.title);
+    await expandScareList(tester);
 
     final tile = find.text('0:42:00');
-    await tester.scrollUntilVisible(tile, 100);
+    await tester.scrollUntilVisible(
+      tile,
+      100,
+      scrollable: movieScreenScrollable,
+    );
     await tester.ensureVisible(tile);
     await tester.pumpAndSettle();
     await tester.tap(tile);
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.text(_longDescription), 100);
+    await tester.scrollUntilVisible(
+      find.text(_longDescription),
+      100,
+      scrollable: movieScreenScrollable,
+    );
 
     expect(tester.takeException(), isNull);
     expect(find.text(_longDescription), findsOneWidget);

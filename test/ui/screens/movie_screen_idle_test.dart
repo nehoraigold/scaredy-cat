@@ -11,6 +11,7 @@ import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 
 import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
+import '../expand_scare_list.dart';
 import '../watch_movie.dart';
 
 JumpScare _scare(int second, JumpScareType type) => JumpScare(
@@ -29,8 +30,6 @@ final _mixed = Movie(
   ],
 );
 
-const _heading = 'JUMP SCARES';
-
 /// Tall enough that every block and tile is built.
 Future<void> _open(WidgetTester tester, Movie movie) async {
   tester.view.physicalSize = const Size(800, 2000);
@@ -41,21 +40,15 @@ Future<void> _open(WidgetTester tester, Movie movie) async {
   await app.openMovie(tester, movie.title);
 }
 
-Finder _inSummary(String text) =>
-    find.descendant(of: find.byType(ScareSummary), matching: find.text(text));
-
-int _countOf(JumpScareType type) =>
-    _mixed.jumpScares.where((scare) => scare.type == type).length;
-
 void main() {
-  testWidgets('#104 AC-10: the summary matches the movie scare list', (
-    tester,
-  ) async {
+  // #108 hides the summary counts in both modes, so #104 AC-10 no longer
+  // applies; ScareSummary's own tests still pin its numbers.
+  testWidgets('#108 AC-21: the summary is hidden, and the list holds every '
+      'scare once expanded', (tester) async {
     await _open(tester, _mixed);
 
-    expect(_inSummary('${_mixed.jumpScares.length}'), findsOneWidget);
-    expect(_inSummary('${_countOf(JumpScareType.major)}'), findsOneWidget);
-    expect(_inSummary('${_countOf(JumpScareType.minor)}'), findsOneWidget);
+    expect(find.byType(ScareSummary), findsNothing);
+    await expandScareList(tester);
     expect(find.byType(JumpScareTile), findsNWidgets(_mixed.jumpScares.length));
   });
 
@@ -101,12 +94,13 @@ void main() {
     expect(find.byType(JumpScareTile), findsNothing);
   });
 
-  testWidgets('#104 AC-14: the JUMP SCARES heading sits above the tiles', (
+  testWidgets('#104 AC-14: the Jump scares heading sits above the tiles', (
     tester,
   ) async {
     await _open(tester, _mixed);
+    await expandScareList(tester);
 
-    final headingBottom = tester.getBottomLeft(find.text(_heading)).dy;
+    final headingBottom = tester.getBottomLeft(scareListHeader).dy;
     final firstTileTop = tester.getTopLeft(find.byType(JumpScareTile).first).dy;
     expect(headingBottom, lessThan(firstTileTop));
     expect(find.bySemanticsLabel('Jump scares'), findsOneWidget);
@@ -114,6 +108,7 @@ void main() {
 
   testWidgets('#104 AC-15: tiles show in time order', (tester) async {
     await _open(tester, _mixed);
+    await expandScareList(tester);
 
     final tops = [
       for (final time in ['0:00:10', '0:00:30', '0:00:50', '0:01:30'])
@@ -126,6 +121,7 @@ void main() {
     tester,
   ) async {
     await _open(tester, _mixed);
+    await expandScareList(tester);
 
     for (final target in [
       find.byType(PrimaryActionButton),

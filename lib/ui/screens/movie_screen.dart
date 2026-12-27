@@ -4,19 +4,21 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:scaredy_cat/application/movie_selection.dart';
 import 'package:scaredy_cat/application/playback_controller.dart';
+import 'package:scaredy_cat/application/scare_visibility_settings.dart';
 import 'package:scaredy_cat/application/session_ownership.dart';
 import 'package:scaredy_cat/domain/jump_scare_schedule.dart';
 import 'package:scaredy_cat/domain/jump_scare_tally.dart';
 import 'package:scaredy_cat/domain/movie.dart';
-import 'package:scaredy_cat/ui/components/jump_scare_tile.dart';
+import 'package:scaredy_cat/domain/scare_visibility.dart';
+import 'package:scaredy_cat/domain/scare_visibility_policy.dart';
 import 'package:scaredy_cat/ui/components/movie_details.dart';
 import 'package:scaredy_cat/ui/components/primary_action_button.dart';
 import 'package:scaredy_cat/ui/components/scare_summary.dart';
-import 'package:scaredy_cat/ui/components/section_heading.dart';
 import 'package:scaredy_cat/ui/components/switch_movie_sheet.dart';
 import 'package:scaredy_cat/ui/formatting/movie_detail_lines.dart';
 import 'package:scaredy_cat/ui/navigation/now_playing_slot.dart';
 import 'package:scaredy_cat/ui/navigation/ready_route.dart';
+import 'package:scaredy_cat/ui/screens/movie_screen/movie_scare_list.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/movie_timer_layout.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/movie_title_row.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
@@ -30,7 +32,6 @@ class MovieScreen extends StatelessWidget {
   static const watchLabel = 'Watch Movie';
   static const watchHint =
       'Tap when the movie itself begins, after trailers and ads.';
-  static const jumpScaresHeading = 'Jump scares';
 
   @override
   Widget build(BuildContext context) {
@@ -41,15 +42,23 @@ class MovieScreen extends StatelessWidget {
       selected: playing,
       status: playback.status,
     );
+    final policy = context.watch<ScareVisibilitySettings>().policy;
     if (ownership == SessionOwnership.own) {
       return Scaffold(
-        body: SafeArea(child: MovieTimerLayout(movie.title, playback)),
+        body: SafeArea(
+          child: MovieTimerLayout(
+            movie.title,
+            playback,
+            visibility: policy.playback,
+          ),
+        ),
       );
     }
     return Scaffold(
       body: SafeArea(
         child: _idleLayout(
           context,
+          policy,
           onWatch: () => unawaited(_watch(context, ownership, playing)),
         ),
       ),
@@ -75,15 +84,22 @@ class MovieScreen extends StatelessWidget {
     ReadyRoute.open(context, movie);
   }
 
-  Widget _idleLayout(BuildContext context, {required VoidCallback onWatch}) {
-    final jumpScares = JumpScareSchedule(movie.jumpScares).inTimeOrder;
+  Widget _idleLayout(
+    BuildContext context,
+    ScareVisibilityPolicy policy, {
+    required VoidCallback onWatch,
+  }) {
     final details = MovieDetailLines.of(movie);
     final blocks = <Widget>[
       MovieTitleRow(movie.title),
       if (details.isNotEmpty) MovieDetails(details),
-      ..._idleBlocks(context, onWatch),
-      if (jumpScares.isNotEmpty) const SectionHeading(jumpScaresHeading),
-      for (final jumpScare in jumpScares) JumpScareTile(jumpScare),
+      ..._idleBlocks(context, policy.prep, onWatch),
+      if (policy.prep.futureTimestamps)
+        MovieScareList(
+          jumpScares: JumpScareSchedule(movie.jumpScares).inTimeOrder,
+          visibility: policy.prep,
+          initiallyExpanded: policy.prepListStartsExpanded,
+        ),
     ];
     return Padding(
       padding: const EdgeInsets.all(AppSpacing.screenEdge),
@@ -95,10 +111,14 @@ class MovieScreen extends StatelessWidget {
     );
   }
 
-  List<Widget> _idleBlocks(BuildContext context, VoidCallback onWatch) {
+  List<Widget> _idleBlocks(
+    BuildContext context,
+    ScareVisibility visibility,
+    VoidCallback onWatch,
+  ) {
     final tally = JumpScareTally(movie.jumpScares);
     return [
-      if (!tally.isEmpty) ScareSummary(tally),
+      if (visibility.count && !tally.isEmpty) ScareSummary(tally),
       PrimaryActionButton(
         label: watchLabel,
         icon: Icons.play_arrow_rounded,

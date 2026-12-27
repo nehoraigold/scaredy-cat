@@ -8,6 +8,7 @@ import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 
 import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
+import '../expand_scare_list.dart';
 import 'golden_test_case.dart';
 
 /// Both types, so the images show both icons and both labels.
@@ -40,8 +41,9 @@ Future<AppHarness> _openMovie(
 }
 
 void main() {
+  // #108 AC-46: prep shows no summary and starts with the list collapsed.
   testGolden(
-    '#104 AC-24, AC-5, E-10: idle, summary, Watch, hint and collapsed tiles',
+    '#104 AC-24, E-10, #108 AC-46: idle, Watch, hint and collapsed list',
     goldenFile: 'goldens/movie_screen_idle.png',
     subject: _screen,
     pumpState: (tester) async {
@@ -53,11 +55,12 @@ void main() {
   );
 
   testGolden(
-    '#104 AC-25: idle, with the first tile expanded',
+    '#104 AC-25, #108 AC-46: the list expanded, with the first tile open',
     goldenFile: 'goldens/movie_screen_tile_expanded.png',
     subject: _screen,
     pumpState: (tester) async {
       await _openMovie(tester);
+      await expandScareList(tester);
       final tile = find.byType(JumpScareTile).first;
       await tester.ensureVisible(tile);
       await tester.tap(tile);
@@ -77,7 +80,7 @@ void main() {
   );
 
   testGolden(
-    '#104 AC-27: a movie with no scares has no summary and no list',
+    '#104 AC-27, #108: a movie with no scares keeps the collapsed header',
     goldenFile: 'goldens/movie_screen_no_scares.png',
     subject: _screen,
     pumpState: (tester) =>

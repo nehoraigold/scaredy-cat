@@ -4,6 +4,7 @@ import 'package:scaredy_cat/ui/components/jump_scare_tile.dart';
 
 import '../../fakes/platform_call_recorder.dart';
 import '../../fakes/scare_at.dart';
+import '../../fakes/scare_visibilities.dart';
 import '../material_app_harness.dart';
 
 void main() {
@@ -13,7 +14,10 @@ void main() {
     tester,
   ) async {
     final calls = PlatformCallRecorder.start(tester);
-    await pumpInMaterialApp(tester, JumpScareTile(scareAt(seconds(65))));
+    await pumpInMaterialApp(
+      tester,
+      JumpScareTile(scareAt(seconds(65)), visibility: revealEverything),
+    );
 
     await tester.tap(find.byType(JumpScareTile));
     await tester.pumpAndSettle();

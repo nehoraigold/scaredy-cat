@@ -6,6 +6,7 @@ import 'package:scaredy_cat/ui/screens/ready_screen.dart';
 
 import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
+import '../expand_scare_list.dart';
 import '../material_app_harness.dart';
 import '../watch_movie.dart';
 
@@ -39,6 +40,7 @@ void main() {
     tester,
   ) async {
     await _open(tester, _outOfOrder);
+    await expandScareList(tester);
 
     expect(_top(tester, _at5s), lessThan(_top(tester, _at65s)));
   });
@@ -50,6 +52,7 @@ void main() {
       tester,
       movieWithScaresAt('In Order', [seconds(5), seconds(65)]),
     );
+    await expandScareList(tester);
 
     expect(find.text(_at5s), findsOneWidget);
     expect(find.text(_at65s), findsOneWidget);
@@ -57,6 +60,7 @@ void main() {
 
   testWidgets('AC-13: scares at the same time are both shown', (tester) async {
     await _open(tester, movieWithScaresAt('Twins', [seconds(5), seconds(5)]));
+    await expandScareList(tester);
 
     expect(find.text(_at5s), findsNWidgets(2));
   });

@@ -91,7 +91,9 @@ void main() {
     expect(find.byTooltip(PlaybackControl.playLabel), findsOneWidget);
   });
 
-  testWidgets('AC-5: at 2x text the whole top block fits unscrolled', (
+  // #108 adds the next-scare card below the progress bar; at 2x text it is
+  // the one part that scrolls into view, so the hero above it still fits.
+  testWidgets('AC-5: at 2x text the title and hero fit unscrolled', (
     tester,
   ) async {
     useSurface(tester, phone);
@@ -99,7 +101,6 @@ void main() {
     await _playAt42Seconds(tester);
 
     expect(topBlockPosition(tester).pixels, 0);
-    expect(topBlockPosition(tester).maxScrollExtent, 0);
     expectFullyOnScreen(tester, find.text(_movie.title));
     expectFullyOnScreen(
       tester,

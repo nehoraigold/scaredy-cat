@@ -5,7 +5,6 @@ import 'package:scaredy_cat/domain/jump_scare_type.dart';
 import 'package:scaredy_cat/domain/movie.dart';
 import 'package:scaredy_cat/ui/components/movie_details.dart';
 import 'package:scaredy_cat/ui/components/playback_control.dart';
-import 'package:scaredy_cat/ui/components/scare_summary.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/movie_title_row.dart';
 import 'package:scaredy_cat/ui/screens/ready_screen.dart';
@@ -43,7 +42,8 @@ Iterable<String> _textsIn(WidgetTester tester, Finder finder) => tester
     .map((text) => text.data!);
 
 void main() {
-  testWidgets('AC-19: details sit below the title, above summary and Watch', (
+  // #108 hides the summary, so Watch is the block below the details.
+  testWidgets('AC-19: details sit below the title, above Watch', (
     tester,
   ) async {
     await _open(tester, _detailed);
@@ -53,7 +53,6 @@ void main() {
     final top = tester.getTopLeft(_details).dy;
     final bottom = tester.getBottomLeft(_details).dy;
     expect(tester.getBottomLeft(find.byType(MovieTitleRow)).dy, lessThan(top));
-    expect(bottom, lessThan(tester.getTopLeft(find.byType(ScareSummary)).dy));
     expect(
       bottom,
       lessThan(tester.getTopLeft(find.text(MovieScreen.watchLabel)).dy),

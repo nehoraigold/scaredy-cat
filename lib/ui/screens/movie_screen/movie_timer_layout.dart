@@ -2,12 +2,11 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/application/playback_controller.dart';
-import 'package:scaredy_cat/application/playback_phase.dart';
 import 'package:scaredy_cat/application/playback_status.dart';
-import 'package:scaredy_cat/ui/components/playback_progress.dart';
+import 'package:scaredy_cat/domain/scare_visibility.dart';
 import 'package:scaredy_cat/ui/components/primary_action_button.dart';
-import 'package:scaredy_cat/ui/components/scare_countdown_hero.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/movie_timer_controls.dart';
+import 'package:scaredy_cat/ui/screens/movie_screen/movie_timer_display.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/movie_title_row.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 import 'package:scaredy_cat/ui/theme/app_typography.dart';
@@ -15,10 +14,16 @@ import 'package:scaredy_cat/ui/theme/app_typography.dart';
 /// `MovieScreen` once the timer has started. The bottom block is pinned, in
 /// thumb reach at any text size; only the content above scrolls.
 class MovieTimerLayout extends StatelessWidget {
-  const MovieTimerLayout(this.title, this.playback, {super.key});
+  const MovieTimerLayout(
+    this.title,
+    this.playback, {
+    required this.visibility,
+    super.key,
+  });
 
   final String title;
   final PlaybackController playback;
+  final ScareVisibility visibility;
 
   static const backToMoviesLabel = 'Back to movies';
 
@@ -68,17 +73,7 @@ class MovieTimerLayout extends StatelessWidget {
   static bool _isLargeText(BuildContext context) =>
       MediaQuery.textScalerOf(context).scale(1) >= AppTypography.largeTextScale;
 
-  Widget _timer() => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      ScareCountdownHero(
-        phase: PlaybackPhase.of(playback.status, playback.countdown),
-        countdown: playback.countdown,
-      ),
-      const SizedBox(height: AppSpacing.xl),
-      PlaybackProgress(progress: playback.progress, elapsed: playback.elapsed),
-    ],
-  );
+  Widget _timer() => MovieTimerDisplay(playback, visibility: visibility);
 
   /// "Back to movies" once the movie is over, otherwise the adjust row and
   /// the play/pause control.

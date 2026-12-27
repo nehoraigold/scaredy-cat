@@ -30,8 +30,12 @@ void main() {
     expect(find.text(SettingsScreen.heading), findsOneWidget);
   });
 
-  test('AC-4: production ships no sections yet', () {
-    expect(settingsSections, isEmpty);
+  // #108 added the first real section.
+  test('AC-4: production ships the While watching section', () {
+    expect(
+      [for (final section in settingsSections) section.title],
+      ['While watching'],
+    );
   });
 
   testWidgets('AC-4: two sections show their headings and rows in order', (
