@@ -12,17 +12,19 @@ class AboutScreen extends StatelessWidget {
       'This app was created by Ori Gold after being dragged kicking and screaming to countless scary movies by his partner.';
 
   /// The tab's [Scaffold] has no app bar, so [SafeArea] keeps the heading out
-  /// from under the status bar and notch.
+  /// from under the status bar and notch. The bottom is left to scroll behind
+  /// the floating bottom bar, with padding so the end still clears it.
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     return SafeArea(
+      bottom: false,
       child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(
+        padding: EdgeInsets.fromLTRB(
           AppSpacing.screenEdge,
           AppSpacing.xl,
           AppSpacing.screenEdge,
-          AppSpacing.xl,
+          AppSpacing.xl + MediaQuery.paddingOf(context).bottom,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

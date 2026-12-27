@@ -1,7 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/application/movie_search.dart';
 import 'package:scaredy_cat/domain/movie.dart';
 import 'package:scaredy_cat/domain/movies_matching_title.dart';
+import 'package:scaredy_cat/ui/components/app_header.dart';
 import 'package:scaredy_cat/ui/components/movie_card.dart';
 import 'package:scaredy_cat/ui/components/movie_search_field.dart';
 import 'package:scaredy_cat/ui/components/section_heading.dart';
@@ -23,17 +25,16 @@ void main() {
     expect(find.byType(ElevatedButton), findsNothing);
   });
 
-  testWidgets('AC-13: search field, then heading, then the first card', (
-    tester,
-  ) async {
+  testWidgets('AC-13, #200 AC-8: header, heading, then the first card, with '
+      'no search field until search opens', (tester) async {
     await pumpMoviesScreen(tester, _three);
 
-    final search = tester.getRect(find.byType(MovieSearchField));
+    final header = tester.getRect(find.byType(AppHeader));
     final heading = tester.getRect(find.byType(SectionHeading));
     final firstCard = tester.getRect(find.byType(MovieCard).first);
-    expect(find.text(MovieSearchField.hint), findsOneWidget);
+    expect(find.byType(MovieSearchField), findsNothing);
     expect(find.text(MoviesScreen.listHeading), findsOneWidget);
-    expect(search.bottom, lessThanOrEqualTo(heading.top));
+    expect(header.bottom, lessThanOrEqualTo(heading.top));
     expect(heading.bottom, lessThanOrEqualTo(firstCard.top));
   });
 
@@ -66,9 +67,10 @@ void main() {
     tester,
   ) async {
     await pumpMoviesScreen(tester, _three);
+    await openSearch(tester);
 
     for (final query in ['z', 'zz', 'q', 'qu', 'h', 'ha', 'x', 'a', 'al']) {
-      await tester.enterText(find.byType(SearchBar), query);
+      await tester.enterText(movieSearchInput, query);
     }
     await searchMovies(tester, 'alien');
 
@@ -78,10 +80,22 @@ void main() {
   testWidgets('new movies from the parent keep the current query', (
     tester,
   ) async {
-    await pumpMoviesScreen(tester, SampleMovies.two);
-    await searchMovies(tester, 'haunt');
+    final search = MovieSearch()
+      ..open()
+      ..updateQuery('haunt');
+    addTearDown(search.dispose);
+    await pumpInMaterialApp(
+      tester,
+      const MoviesScreen(SampleMovies.two),
+      movieSearch: search,
+    );
+    expect(shownTitles(tester), [SampleMovies.haunting.title]);
 
-    await pumpMoviesScreen(tester, [_alien, _hauntedHill]);
+    await pumpInMaterialApp(
+      tester,
+      const MoviesScreen([_alien, _hauntedHill]),
+      movieSearch: search,
+    );
 
     expect(shownTitles(tester), [_hauntedHill.title]);
   });

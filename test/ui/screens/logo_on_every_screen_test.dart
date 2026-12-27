@@ -14,6 +14,7 @@ import '../../architecture/source_file.dart';
 import '../../fakes/sample_movies.dart';
 import '../app_harness.dart';
 import '../golden/golden_frame.dart';
+import 'movies_screen_harness.dart';
 
 const _sizesFile = 'ui/theme/app_sizes.dart';
 const _headerFile = 'ui/components/app_header.dart';
@@ -21,8 +22,7 @@ const _headerFile = 'ui/components/app_header.dart';
 Future<void> _pumpApp(WidgetTester tester, {String? search}) async {
   await AppHarness(SampleMovies.two).pump(tester);
   if (search == null) return;
-  await tester.enterText(find.byType(SearchBar), search);
-  await tester.pump();
+  await searchMovies(tester, search);
 }
 
 /// Every screen state that shows a cat, pumped with the app's real theme.

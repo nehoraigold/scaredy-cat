@@ -58,17 +58,22 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('E-7: nothing shows above the bar unless given, and the bar '
-      'keeps the bottom inset', (tester) async {
+  testWidgets('E-7, #200 AC-7: nothing shows above the bar unless given, the '
+      'bar sits above the home indicator and the body runs behind it', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
     tester.view.padding = const FakeViewPadding(bottom: 34);
     addTearDown(tester.view.reset);
     await tester.pumpWidget(MaterialApp(home: AppShell(destinations: _two)));
     final plainBar = tester.getRect(find.byType(NavigationBar));
-    expect(tester.getSize(find.byType(Scaffold)).height, plainBar.bottom);
+    final screenHeight = tester.getSize(find.byType(Scaffold)).height;
+    expect(plainBar.bottom, screenHeight - 34);
+    expect(tester.widget<Scaffold>(find.byType(Scaffold)).extendBody, isTrue);
     final bottomSlot = find
         .ancestor(of: find.byType(NavigationBar), matching: find.byType(Column))
         .first;
-    expect(tester.getRect(bottomSlot), plainBar);
+    expect(tester.getSize(bottomSlot).height, plainBar.height);
 
     await tester.pumpWidget(
       MaterialApp(

@@ -9,10 +9,15 @@ class AppDestination {
     required this.icon,
     required this.selectedIcon,
     required this.builder,
+    this.dockAction,
   });
 
   final String label;
   final IconData icon;
   final IconData selectedIcon;
   final WidgetBuilder builder;
+
+  /// A round glass button beside the tab bar, shown only while this tab is
+  /// selected.
+  final WidgetBuilder? dockAction;
 }

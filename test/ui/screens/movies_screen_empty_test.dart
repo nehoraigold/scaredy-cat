@@ -26,9 +26,7 @@ void main() {
     await searchMovies(tester, _noMatch);
 
     _expectEmptyState();
-    expect(find.byType(SearchBar), findsOneWidget);
-    final field = tester.widget<EditableText>(find.byType(EditableText));
-    expect(field.controller.text, _noMatch);
+    expect(searchFieldText(tester), _noMatch);
   });
 
   testWidgets('AC-17: a matching query brings the cards back', (tester) async {

@@ -25,17 +25,6 @@ Future<void> roundTripThroughAbout(WidgetTester tester) async {
   await tapTab(tester, 'Movies');
 }
 
-/// The text currently in the Movies search field.
-String searchFieldText(WidgetTester tester) => tester
-    .widget<EditableText>(
-      find.descendant(
-        of: find.byType(SearchBar),
-        matching: find.byType(EditableText),
-      ),
-    )
-    .controller
-    .text;
-
 /// How far the Movies list is scrolled, in logical pixels.
 double moviesScrollOffset(WidgetTester tester) =>
     tester.state<ScrollableState>(moviesScrollable).position.pixels;
