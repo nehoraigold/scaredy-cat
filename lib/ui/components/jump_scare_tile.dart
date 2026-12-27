@@ -52,15 +52,20 @@ class _JumpScareTileState extends State<JumpScareTile> {
           excludeSemantics: true,
           child: CardRowInk(onTap: _toggle, child: _row(colors, style, time)),
         ),
-        AnimatedSize(
-          duration: MediaQuery.disableAnimationsOf(context)
-              ? Duration.zero
-              : AppMotion.move,
-          curve: AppMotion.standard,
-          alignment: AlignmentDirectional.topStart,
-          child: _isExpanded ? _description(colors) : const SizedBox.shrink(),
-        ),
+        _resizing(context, _isExpanded ? _description(colors) : null),
       ],
+    );
+  }
+
+  // AnimatedSize asserts with a zero duration, so reduced motion skips it.
+  static Widget _resizing(BuildContext context, Widget? child) {
+    final content = child ?? const SizedBox.shrink();
+    if (MediaQuery.disableAnimationsOf(context)) return content;
+    return AnimatedSize(
+      duration: AppMotion.move,
+      curve: AppMotion.standard,
+      alignment: AlignmentDirectional.topStart,
+      child: content,
     );
   }
 
