@@ -19,6 +19,7 @@ class SettingsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SafeArea(
+    bottom: false,
     child: sections.isEmpty ? const _EmptySettings() : _SectionList(sections),
   );
 }
@@ -40,25 +41,28 @@ class _EmptySettings extends StatelessWidget {
   const _EmptySettings();
 
   @override
-  Widget build(BuildContext context) => const Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      Padding(
-        padding: EdgeInsets.fromLTRB(
-          AppSpacing.screenEdge,
-          AppSpacing.xl,
-          AppSpacing.screenEdge,
-          0,
+  Widget build(BuildContext context) => Padding(
+    padding: EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom),
+    child: const Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: EdgeInsets.fromLTRB(
+            AppSpacing.screenEdge,
+            AppSpacing.xl,
+            AppSpacing.screenEdge,
+            0,
+          ),
+          child: _Heading(),
         ),
-        child: _Heading(),
-      ),
-      Expanded(
-        child: StatusView(
-          title: SettingsScreen.emptyTitle,
-          detail: SettingsScreen.emptyDetail,
+        Expanded(
+          child: StatusView(
+            title: SettingsScreen.emptyTitle,
+            detail: SettingsScreen.emptyDetail,
+          ),
         ),
-      ),
-    ],
+      ],
+    ),
   );
 }
 
@@ -69,11 +73,11 @@ class _SectionList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SingleChildScrollView(
-    padding: const EdgeInsets.fromLTRB(
+    padding: EdgeInsets.fromLTRB(
       AppSpacing.screenEdge,
       AppSpacing.xl,
       AppSpacing.screenEdge,
-      AppSpacing.xl,
+      AppSpacing.xl + MediaQuery.paddingOf(context).bottom,
     ),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,

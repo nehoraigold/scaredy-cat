@@ -61,9 +61,8 @@ void main() {
     expect(detail.right, lessThanOrEqualTo(360));
   });
 
-  testWidgets('AC-22: header, search, heading, then cards in order', (
-    tester,
-  ) async {
+  testWidgets('AC-22, #200: header, heading, cards, then the search button '
+      'in the bottom bar', (tester) async {
     final handle = tester.ensureSemantics();
     await pumpMoviesScreen(tester, SampleMovies.two);
 
@@ -75,10 +74,10 @@ void main() {
 
     expect(spoken, [
       appName,
-      MovieSearchField.hint,
       MoviesScreen.listHeading,
       'The Haunting, 1999, 1 jump scare',
       'Quiet Film, 0 jump scares',
+      MovieSearchField.hint,
     ]);
     handle.dispose();
   });

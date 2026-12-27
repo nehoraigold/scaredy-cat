@@ -35,6 +35,35 @@ abstract final class AppColors {
   static const Color ringStart = Color(0xFF9D51FA);
   static const Color ringEnd = Color(0xFF7C32EF);
 
+  /// Glass tints, top to bottom, exactly as in the redesign mockups; the
+  /// `Solid` twins replace them without blur.
+  static const Color glass = Color(0x855C308E);
+  static const Color glassDeep = Color(0xA8201133);
+  static const Color glassAccent = Color(0x858038E4);
+  static const Color glassAccentDeep = Color(0xAD4A1C8E);
+  static const Color glassAccentSolid = Color(0xFF421F86);
+  static const Color glassAccentDeepSolid = Color(0xFF2E145E);
+
+  /// The thin edge round plain glass, and round the now-playing bar.
+  static const Color glassEdge = Color(0x24FFFFFF);
+  static const Color glassAccentEdge = Color(0x57D4B5F7);
+
+  /// The light line just inside the top edge of every glass surface.
+  static const Color glassHighlight = Color(0x33FFFFFF);
+
+  /// The tab labels and icons on glass, and the selected tab's pill.
+  static const Color tabSelected = Color(0xFFE3CCFB);
+  static const Color tabUnselected = Color(0xFFEBE4F2);
+  static const Color tabPill = Color(0x2BD4B5F7);
+
+  /// The now-playing bar's label and ring, and the ring's track.
+  static const Color onGlassAccentMuted = Color(0xFFEBDBF9);
+  static const Color nowPlayingRingTrack = Color(0x3DEBDBF9);
+
+  /// The dark fade behind the bottom bars, from its top to the screen edge.
+  static const Color bottomFadeTop = Color(0x0008060C);
+  static const Color bottomFadeBottom = Color(0xC708060C);
+
   /// Black, because a lighter shadow would glow on the dark background.
-  static const Color shadow = Color(0x99000000);
+  static const Color shadow = Color(0x73000000);
 }

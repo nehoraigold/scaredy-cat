@@ -12,6 +12,7 @@ import 'golden_test_case.dart';
 // Tall enough for the bar and its margins at 2x text, where the label wraps.
 const _surfaceSize = Size(360, 240);
 const _title = 'The Conjuring';
+const _progress = 0.3;
 
 ScareCountdown _left(int value) =>
     ScareCountdown.until(seconds(value), elapsed: Duration.zero);
@@ -51,6 +52,7 @@ void main() {
               title: title,
               phase: phase,
               countdown: countdown,
+              progress: _progress,
               onTap: () {},
             ),
           ),

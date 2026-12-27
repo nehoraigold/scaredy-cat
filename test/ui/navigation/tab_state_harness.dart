@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/domain/movie.dart';
+import 'package:scaredy_cat/ui/navigation/glass_tab_bar.dart';
 
 import '../screens/movies_screen_harness.dart';
 
@@ -25,17 +26,6 @@ Future<void> roundTripThroughAbout(WidgetTester tester) async {
   await tapTab(tester, 'Movies');
 }
 
-/// The text currently in the Movies search field.
-String searchFieldText(WidgetTester tester) => tester
-    .widget<EditableText>(
-      find.descendant(
-        of: find.byType(SearchBar),
-        matching: find.byType(EditableText),
-      ),
-    )
-    .controller
-    .text;
-
 /// How far the Movies list is scrolled, in logical pixels.
 double moviesScrollOffset(WidgetTester tester) =>
     tester.state<ScrollableState>(moviesScrollable).position.pixels;
@@ -48,4 +38,4 @@ Future<void> scrollMovies(WidgetTester tester, double distance) async {
 
 /// The selected index of the bottom navigation bar.
 int selectedTab(WidgetTester tester) =>
-    tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex;
+    tester.widget<GlassTabBar>(find.byType(GlassTabBar)).selectedIndex;

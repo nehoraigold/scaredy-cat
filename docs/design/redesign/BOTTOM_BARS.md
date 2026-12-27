@@ -20,6 +20,17 @@ Both also have:
 - **Top highlight:** a 1 px line inside the top edge that follows the corners, `#FFFFFF` 20%.
 - **Shadow:** black 45%, offset (0, 10), CSS blur 28 (sigma 14; `BoxShadow.blurRadius` of about 23.4). Use `BlurStyle.outer`: CSS doesn't paint a shadow under the box, but Flutter does by default, which darkens see-through glass.
 
+## Line heights
+
+Measured from the mockup. In Flutter, `height` = line height ÷ font size, so these styles don't inherit Material's 1.43.
+
+| Text | Font size | Line height |
+|---|---|---|
+| Tab label, both weights | 12 | 15 |
+| Now-playing label | 13 | 16 |
+| Now-playing title | 16 | 18 |
+| Search text and hint | 18 | 21 |
+
 ## Tab bar
 
 - 64 high, radius 32, padding 4 inside the border. The three tabs share the width equally.
@@ -53,4 +64,4 @@ Movies uses the same filled icon whether or not it is selected.
 - **Ring:** 36×36, radius 15 to the middle of a 4 wide stroke. Track `#EBDBF9` 24%, progress `#EBDBF9`, round caps, clockwise from the top.
 - **Label:** system font 13 / 400 / `#EBDBF9`, sentence case ("Next warning in"), letter spacing 0. Gap 1 to the title.
 - **Title:** system font 16 / 600 / `#FFFFFF`, letter spacing 0.
-- **Time:** Bricolage Grotesque 26 / 700 / `#FFFFFF`, letter spacing 0, tabular figures. Imminent stays `error`.
+- **Time:** Bricolage Grotesque 26 / 700 / `#FFFFFF`, letter spacing 0, tabular figures. Imminent stays `error` (`#FF8A8A`). It's the one text on glass allowed below 4.5:1: it must reach **3.6:1** over the brightest blurred content (it reaches 3.65:1), per the owner.

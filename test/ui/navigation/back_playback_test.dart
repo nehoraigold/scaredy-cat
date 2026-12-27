@@ -6,6 +6,7 @@ import 'package:scaredy_cat/ui/screens/movies_screen.dart';
 
 import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
+import '../screens/movies_screen_harness.dart';
 import '../watch_movie.dart';
 
 final _movieA = movieWithScaresAt('Movie A', [seconds(5)]);
@@ -76,8 +77,7 @@ void main() {
   testWidgets('E-7: Back with a search typed shows the list', (tester) async {
     final app = AppHarness([_movieA, _movieB]);
     await app.pump(tester);
-    await tester.enterText(find.byType(SearchBar), 'movie a');
-    await tester.pump();
+    await searchMovies(tester, 'movie a');
 
     await app.openMovie(tester, _movieA.title);
     await app.systemBack(tester);

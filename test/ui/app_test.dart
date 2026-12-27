@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/app/scaredy_cat_app.dart';
+import 'package:scaredy_cat/ui/navigation/glass_tab_bar.dart';
 import 'package:scaredy_cat/ui/screens/about_screen.dart';
 import 'package:scaredy_cat/ui/screens/main_screen.dart';
 import 'package:scaredy_cat/ui/theme/app_theme.dart';
@@ -32,7 +33,7 @@ void main() {
     await tester.pumpWidget(_app());
 
     expect(tester.takeException(), isNull);
-    expect(find.byType(NavigationBar), findsOneWidget);
+    expect(find.byType(GlassTabBar), findsOneWidget);
     expect(find.text('Movies'), findsOneWidget);
     expect(find.text('About'), findsOneWidget);
   });
@@ -56,7 +57,7 @@ void main() {
   testWidgets('AC-8: the theme below MaterialApp is AppTheme', (tester) async {
     await tester.pumpWidget(_app());
 
-    final context = tester.element(find.byType(NavigationBar));
+    final context = tester.element(find.byType(GlassTabBar));
     final theme = Theme.of(context);
     final expected = AppTheme.build().colorScheme;
 

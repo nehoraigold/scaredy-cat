@@ -1,0 +1,86 @@
+import 'dart:ui' show ImageFilter;
+
+import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/components/glass_highlight_painter.dart';
+import 'package:scaredy_cat/ui/components/glass_tint.dart';
+import 'package:scaredy_cat/ui/components/saturation_matrix.dart';
+import 'package:scaredy_cat/ui/theme/app_elevation.dart';
+
+/// A glass surface floating above scrolling content: it blurs and saturates
+/// what is behind it under a translucent tint, with a thin edge, a light line
+/// inside the top edge, and a shadow outside the shape. The only widget that
+/// blurs or casts a shadow.
+///
+/// When the platform asks for more contrast, it paints a solid fill instead,
+/// since Flutter exposes no "reduce transparency" setting.
+class GlassSurface extends StatelessWidget {
+  const GlassSurface({
+    required this.child,
+    required this.borderRadius,
+    this.tint = GlassTint.plain,
+    this.onTap,
+    super.key,
+  });
+
+  /// Blur, then saturate, as the mockups' CSS `blur() saturate()` does.
+  static final ImageFilter backdrop = ImageFilter.compose(
+    outer: ColorFilter.matrix(saturationMatrix(AppElevation.glassSaturation)),
+    inner: ImageFilter.blur(
+      sigmaX: AppElevation.glassBlurSigma,
+      sigmaY: AppElevation.glassBlurSigma,
+    ),
+  );
+
+  final Widget child;
+  final BorderRadius borderRadius;
+  final GlassTint tint;
+
+  /// When set, the whole shape is one silent tap target with its pressed
+  /// state clipped to the shape.
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final isSolid = MediaQuery.highContrastOf(context);
+    final fill = _fill(context, isSolid);
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: borderRadius,
+        boxShadow: AppElevation.floatingShadow,
+      ),
+      child: ClipRRect(
+        borderRadius: borderRadius,
+        child: isSolid
+            ? fill
+            : BackdropFilter.grouped(filter: backdrop, child: fill),
+      ),
+    );
+  }
+
+  Widget _fill(BuildContext context, bool isSolid) => DecoratedBox(
+    decoration: BoxDecoration(
+      gradient: isSolid ? tint.solidGradient : tint.gradient,
+      borderRadius: borderRadius,
+      border: Border.fromBorderSide(tint.edge),
+    ),
+    child: CustomPaint(
+      foregroundPainter: GlassHighlightPainter(
+        borderRadius: borderRadius,
+        inset: tint.edge.width,
+      ),
+      child: onTap == null ? child : _tappable(context),
+    ),
+  );
+
+  Widget _tappable(BuildContext context) => Material(
+    type: MaterialType.transparency,
+    child: InkWell(
+      onTap: onTap,
+      borderRadius: borderRadius,
+      enableFeedback: false,
+      splashFactory: NoSplash.splashFactory,
+      highlightColor: Theme.of(context).colorScheme.surfaceContainerHighest,
+      child: child,
+    ),
+  );
+}

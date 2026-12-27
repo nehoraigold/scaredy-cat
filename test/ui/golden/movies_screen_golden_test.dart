@@ -4,6 +4,7 @@ import 'package:scaredy_cat/ui/screens/movies_screen.dart';
 
 import '../../fakes/sample_movies.dart';
 import '../app_harness.dart';
+import '../screens/movies_screen_harness.dart';
 import 'golden_test_case.dart';
 
 /// Matches no title in [SampleMovies.two], so the empty state shows.
@@ -20,12 +21,11 @@ Future<void> _pumpMovies(WidgetTester tester, double textScale) async {
   await tester.pumpAndSettle();
 }
 
-Future<void> _searchForNothing(WidgetTester tester) async {
-  await tester.enterText(find.byType(SearchBar), _queryWithNoMatch);
+Future<void> _search(WidgetTester tester, String query) async {
+  await searchMovies(tester, query);
   // Unfocused, so a blinking cursor can't make the image flaky.
   FocusManager.instance.primaryFocus?.unfocus();
   await tester.pumpAndSettle();
-  expect(find.text(MoviesScreen.emptyTitle), findsOneWidget);
 }
 
 void main() {
@@ -37,12 +37,31 @@ void main() {
     );
 
     testGolden(
-      'AC-29, AC-30: the empty search at text scale $scaleName',
+      'AC-29, AC-30, #200 AC-23: the empty search at text scale $scaleName',
       goldenFile: 'goldens/movies_empty_$scaleName.png',
       pumpState: (tester) async {
         await _pumpMovies(tester, scale);
-        await _searchForNothing(tester);
+        await _search(tester, _queryWithNoMatch);
+        expect(find.text(MoviesScreen.emptyTitle), findsOneWidget);
       },
     );
   }
+
+  testGolden(
+    '#200 AC-23: search open with an empty query',
+    goldenFile: 'goldens/movies_search_open.png',
+    pumpState: (tester) async {
+      await _pumpMovies(tester, 1);
+      await _search(tester, '');
+    },
+  );
+
+  testGolden(
+    '#200 AC-23: search open with results',
+    goldenFile: 'goldens/movies_search_results.png',
+    pumpState: (tester) async {
+      await _pumpMovies(tester, 1);
+      await _search(tester, 'haunt');
+    },
+  );
 }

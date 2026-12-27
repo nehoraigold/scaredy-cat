@@ -2,12 +2,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/application/playback_status.dart';
 import 'package:scaredy_cat/domain/scare_countdown.dart';
-import 'package:scaredy_cat/ui/components/floating_surface.dart';
+import 'package:scaredy_cat/ui/components/glass_surface.dart';
+import 'package:scaredy_cat/ui/components/glass_tint.dart';
 import 'package:scaredy_cat/ui/components/now_playing_bar.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 
 import '../record_platform_messages.dart';
 import '../theme/contrast_ratio.dart';
+import '../theme/glass_backdrops.dart';
 import 'component_harness.dart';
 import 'now_playing_bar_harness.dart';
 
@@ -23,7 +25,7 @@ final _states = <String, (PlaybackStatus, ScareCountdown?)>{
   'finished': (PlaybackStatus.finished, null),
 };
 
-final _card = find.byType(FloatingSurface);
+final _card = find.byType(GlassSurface);
 
 EdgeInsets _margins(WidgetTester tester) {
   final bar = tester.getRect(find.byType(NowPlayingBar));
@@ -77,16 +79,16 @@ void main() {
     expect(announced, ['Jump scare now']);
   });
 
-  testWidgets('AC-13: the card is a 320 x 56 dp+ target inside its margins', (
+  testWidgets('AC-13: the card is a 328 x 58 dp+ target inside its margins', (
     tester,
   ) async {
     final semantics = tester.ensureSemantics();
     await pumpBar(tester, PlaybackStatus.playing, secondsLeft(125));
 
     final card = tester.getRect(_card);
-    expect(card.width, greaterThanOrEqualTo(phoneWidth - 2 * 20));
+    expect(card.width, greaterThanOrEqualTo(phoneWidth - 2 * 16));
     expect(card.height, greaterThanOrEqualTo(AppSizes.nowPlayingBarHeight));
-    expect(_margins(tester), const EdgeInsets.fromLTRB(20, 12, 20, 12));
+    expect(_margins(tester), const EdgeInsets.fromLTRB(16, 12, 16, 10));
     final node = tester.getSemantics(find.bySemanticsLabel(_playingLabel));
     expect(node.rect.size, card.size);
     semantics.dispose();
@@ -129,13 +131,15 @@ void main() {
 
     expect(tester.takeException(), isNull);
     expect(tester.getSize(_card).height, greaterThan(normalHeight));
-    expect(_margins(tester), const EdgeInsets.fromLTRB(20, 12, 20, 12));
+    expect(_margins(tester), const EdgeInsets.fromLTRB(16, 12, 16, 10));
     expect(tester.widget<Text>(find.text(barTitle)).maxLines, 1);
   });
 
   for (final MapEntry(key: name, value: (status, countdown))
       in _states.entries) {
-    testWidgets('AC-13: text in the $name state reaches 4.5:1', (tester) async {
+    // The imminent time is large text (26 dp bold), so WCAG asks 3:1 of it.
+    testWidgets('AC-13: text in the $name state reaches 4.5:1, or 3:1 for '
+        'the large imminent time', (tester) async {
       await pumpBar(tester, status, countdown);
       await tester.pumpAndSettle();
       final scheme = barScheme(tester);
@@ -147,11 +151,13 @@ void main() {
         ),
       )) {
         final color = text.style?.color ?? scheme.onSurface;
-        for (final fill in [
-          scheme.surfaceContainer,
-          scheme.surfaceContainerHighest,
-        ]) {
-          expect(contrastRatio(color, fill), greaterThanOrEqualTo(4.5));
+        final minimum = color == scheme.error ? 3.0 : 4.5;
+        for (final fill in glassBackdropsOf(GlassTint.accent)) {
+          expect(
+            contrastRatio(color, fill),
+            greaterThanOrEqualTo(minimum),
+            reason: '"${text.data}"',
+          );
         }
       }
     });

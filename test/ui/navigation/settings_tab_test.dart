@@ -3,18 +3,21 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:scaredy_cat/application/settings_save_status.dart';
 import 'package:scaredy_cat/ui/app_shell.dart';
+import 'package:scaredy_cat/ui/components/app_glyph.dart';
 import 'package:scaredy_cat/ui/navigation/app_destination.dart';
 import 'package:scaredy_cat/ui/navigation/app_destinations.dart';
+import 'package:scaredy_cat/ui/navigation/glass_tab_bar.dart';
 import 'package:scaredy_cat/ui/screens/about_screen.dart';
 import 'package:scaredy_cat/ui/screens/movies_screen.dart';
 import 'package:scaredy_cat/ui/screens/settings_screen.dart';
 
 import '../../fakes/sample_movies.dart';
 import '../app_harness.dart';
+import '../find_glyph.dart';
 import '../screens/settings_screen_harness.dart';
 
 Finder _inBar(Finder finder) =>
-    find.descendant(of: find.byType(NavigationBar), matching: finder);
+    find.descendant(of: find.byType(GlassTabBar), matching: finder);
 
 final _screenHeading = find.descendant(
   of: find.byType(SettingsScreen),
@@ -44,14 +47,12 @@ Future<void> _pumpScrollingSettings(WidgetTester tester) async {
           destinations: [
             AppDestination(
               label: 'Settings',
-              icon: _settings.icon,
-              selectedIcon: _settings.selectedIcon,
+              glyph: _settings.glyph,
               builder: (_) => SettingsScreen(sections: sections),
             ),
             AppDestination(
               label: 'About',
-              icon: Icons.info_outline,
-              selectedIcon: Icons.info,
+              glyph: AppGlyph.about,
               builder: (_) => const AboutScreen(),
             ),
           ],
@@ -88,20 +89,17 @@ void main() {
         tester.getTopLeft(_inBar(find.text(label))).dx,
     ];
     expect(lefts, orderedEquals([...lefts]..sort()));
-    expect(_inBar(find.byIcon(Icons.settings_outlined)), findsOneWidget);
-    expect(_inBar(find.byIcon(Icons.settings)), findsNothing);
+    expect(_inBar(findGlyph(AppGlyph.settings)), findsOneWidget);
   });
 
-  testWidgets('AC-1 and E-6: selected, Settings shows the filled icon', (
-    tester,
-  ) async {
+  testWidgets('AC-1 and E-6: selected, Settings keeps its sliders glyph '
+      'and is reported selected', (tester) async {
     final semantics = tester.ensureSemantics();
     await AppHarness(SampleMovies.two).pump(tester);
 
     await _tapTab(tester, 'Settings');
 
-    expect(_inBar(find.byIcon(Icons.settings)), findsOneWidget);
-    expect(_inBar(find.byIcon(Icons.settings_outlined)), findsNothing);
+    expect(_inBar(findGlyph(AppGlyph.settings)), findsOneWidget);
     final node = tester.getSemantics(_inBar(find.text('Settings')));
     expect(node, isSemantics(isSelected: true));
     expect(node.label, contains('Settings'));

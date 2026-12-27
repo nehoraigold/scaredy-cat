@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/app_shell.dart';
+import 'package:scaredy_cat/ui/components/app_glyph.dart';
 import 'package:scaredy_cat/ui/navigation/app_destination.dart';
 
 import '../material_app_harness.dart';
@@ -11,8 +12,7 @@ import 'tab_state_harness.dart';
 AppDestination _stubTab(String label, Map<String, bool> tickerModes) =>
     AppDestination(
       label: label,
-      icon: Icons.circle_outlined,
-      selectedIcon: Icons.circle,
+      glyph: AppGlyph.about,
       builder: (_) => Builder(
         builder: (context) {
           tickerModes[label] = TickerMode.valuesOf(context).enabled;
@@ -28,8 +28,7 @@ AppDestination _stubTab(String label, Map<String, bool> tickerModes) =>
 
 AppDestination _spinnerTab(String label) => AppDestination(
   label: label,
-  icon: Icons.circle_outlined,
-  selectedIcon: Icons.circle,
+  glyph: AppGlyph.about,
   builder: (_) => const Center(child: CircularProgressIndicator()),
 );
 

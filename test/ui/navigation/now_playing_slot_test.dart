@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/navigation/glass_tab_bar.dart';
 import 'package:scaredy_cat/ui/navigation/now_playing_slot.dart';
 import 'package:scaredy_cat/ui/screens/about_screen.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
@@ -35,7 +36,7 @@ void main() {
     tester,
   ) async {
     await playThenLeave(tester);
-    final navigationBar = find.byType(NavigationBar);
+    final navigationBar = find.byType(GlassTabBar);
     expect(nowPlayingBar, findsOneWidget);
     expect(
       tester.getBottomLeft(nowPlayingBar).dy,
@@ -49,7 +50,7 @@ void main() {
 
   testWidgets('AC-3: the time ticks with the clock', (tester) async {
     final app = await playThenLeave(tester);
-    expect(find.text('NEXT WARNING IN'), findsOneWidget);
+    expect(find.text('Next warning in'), findsOneWidget);
     expect(find.text('02:05'), findsOneWidget);
 
     app.clock.tickAt(seconds(6));
@@ -66,7 +67,7 @@ void main() {
     playbackOf(tester).pause();
     await tester.pumpAndSettle();
 
-    expect(find.text('PAUSED'), findsOneWidget);
+    expect(find.text('Paused'), findsOneWidget);
     expect(find.text('02:05'), findsNothing);
   });
 
@@ -75,7 +76,7 @@ void main() {
   ) async {
     await playThenLeave(tester, elapsed: seconds(4001));
 
-    expect(find.text('NO MORE WARNINGS'), findsOneWidget);
+    expect(find.text('No more warnings'), findsOneWidget);
   });
 
   testWidgets('AC-6: a finished movie keeps the bar on the list', (
@@ -86,7 +87,7 @@ void main() {
     app.clock.tickAt(seconds(5000));
     await tester.pumpAndSettle();
 
-    expect(find.text('THE MOVIE IS OVER'), findsOneWidget);
+    expect(find.text('The movie is over'), findsOneWidget);
     expect(find.byIcon(Icons.check_circle_outline_rounded), findsOneWidget);
   });
 
@@ -104,8 +105,8 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(tester.takeException(), isNull);
-    expect(find.text('NEXT WARNING IN'), findsOneWidget);
-    expect(find.text('PAUSED'), findsNothing);
+    expect(find.text('Next warning in'), findsOneWidget);
+    expect(find.text('Paused'), findsNothing);
   });
 
   testWidgets('E-3: a movie with no scares says no more warnings', (
@@ -114,7 +115,7 @@ void main() {
     await playThenLeave(tester, movie: movieWithScaresAt('Calm', []));
 
     expect(tester.takeException(), isNull);
-    expect(find.text('NO MORE WARNINGS'), findsOneWidget);
+    expect(find.text('No more warnings'), findsOneWidget);
   });
 
   testWidgets('E-5: opening another movie keeps playback and the bar', (

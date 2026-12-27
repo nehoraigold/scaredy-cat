@@ -52,12 +52,12 @@ abstract final class AppTypography {
     fontFeatures: [FontFeature.tabularFigures()],
   );
 
-  /// The now-playing bar's time: `title` size and weight in the display
-  /// font, with tabular figures like [countdown].
+  /// The now-playing bar's time, with tabular figures like [countdown].
   static const TextStyle countdownCompact = TextStyle(
     fontFamily: displayFamily,
-    fontSize: _titleSize,
-    fontWeight: _titleWeight,
+    fontSize: 26,
+    fontWeight: FontWeight.w700,
+    letterSpacing: 0,
     fontFeatures: [FontFeature.tabularFigures()],
   );
 

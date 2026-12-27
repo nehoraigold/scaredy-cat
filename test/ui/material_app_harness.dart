@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import 'package:scaredy_cat/application/movie_search.dart';
 import 'package:scaredy_cat/application/movie_selection.dart';
 import 'package:scaredy_cat/application/playback_controller.dart';
 import 'package:scaredy_cat/domain/background_warning_permission.dart';
@@ -28,8 +29,8 @@ const testMovie = Movie(
 );
 
 /// Pumps [child] inside a `material_ui` [MaterialApp] that provides
-/// [selection] and a [PlaybackController] over fakes, and returns that
-/// controller.
+/// [selection], [movieSearch] (a new closed one by default) and a
+/// [PlaybackController] over fakes, and returns that controller.
 ///
 /// The providers get these objects through `.value` so they never dispose
 /// what they didn't create. The harness disposes what it builds after the
@@ -38,6 +39,7 @@ Future<PlaybackController> pumpInMaterialApp(
   WidgetTester tester,
   Widget child, {
   MovieSelection? selection,
+  MovieSearch? movieSearch,
 }) async {
   final movieSelection = selection ?? _ownedSelection();
   final playback = PlaybackController(
@@ -46,10 +48,12 @@ Future<PlaybackController> pumpInMaterialApp(
     alert: RecordingJumpScareAlert(),
   );
   addTearDown(playback.dispose);
+  final search = movieSearch ?? _ownedSearch();
   await tester.pumpWidget(
     MultiProvider(
       providers: [
         ChangeNotifierProvider.value(value: movieSelection),
+        ChangeNotifierProvider.value(value: search),
         ChangeNotifierProvider.value(value: playback),
         Provider<HapticDevice>.value(value: RecordingHapticDevice()),
         Provider<TapFeedback>.value(value: RecordingTapFeedback()),
@@ -74,6 +78,12 @@ Future<void> expectRendersCleanly(
 
   expect(tester.takeException(), isNull);
   expect(visible, findsWidgets);
+}
+
+MovieSearch _ownedSearch() {
+  final search = MovieSearch();
+  addTearDown(search.dispose);
+  return search;
 }
 
 MovieSelection _ownedSelection() {

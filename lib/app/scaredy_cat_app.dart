@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:scaredy_cat/application/background_warnings.dart';
 import 'package:scaredy_cat/application/movie_list_controller.dart';
+import 'package:scaredy_cat/application/movie_search.dart';
 import 'package:scaredy_cat/application/movie_selection.dart';
 import 'package:scaredy_cat/application/playback_controller.dart';
 import 'package:scaredy_cat/application/settings_save_status.dart';
@@ -18,6 +19,7 @@ import 'package:scaredy_cat/domain/tap_feedback.dart';
 import 'package:scaredy_cat/ui/app_name.dart';
 import 'package:scaredy_cat/ui/app_shell.dart';
 import 'package:scaredy_cat/ui/navigation/app_destinations.dart';
+import 'package:scaredy_cat/ui/navigation/movie_search_dock.dart';
 import 'package:scaredy_cat/ui/navigation/now_playing_slot.dart';
 import 'package:scaredy_cat/ui/theme/app_theme.dart';
 
@@ -59,6 +61,7 @@ class ScaredyCatApp extends StatelessWidget {
         ),
         ChangeNotifierProvider(create: (_) => MovieSelection()),
         ChangeNotifierProvider(create: (_) => SettingsSaveStatus()),
+        ChangeNotifierProvider(create: (_) => MovieSearch()),
         ChangeNotifierProvider(
           create: (context) => PlaybackController(
             selection: context.read<MovieSelection>(),
@@ -90,6 +93,7 @@ class ScaredyCatApp extends StatelessWidget {
         home: AppShell(
           destinations: appDestinations,
           aboveNavigationBar: const NowPlayingSlot(),
+          wrapBottomBar: (bar) => MovieSearchDock(closed: bar),
         ),
       ),
     );

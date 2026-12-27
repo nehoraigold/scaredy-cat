@@ -4,15 +4,16 @@ import 'package:flutter/semantics.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/application/playback_phase.dart';
 import 'package:scaredy_cat/domain/scare_countdown.dart';
-import 'package:scaredy_cat/ui/components/caps_text.dart';
-import 'package:scaredy_cat/ui/components/floating_surface.dart';
+import 'package:scaredy_cat/ui/components/glass_surface.dart';
+import 'package:scaredy_cat/ui/components/glass_tint.dart';
+import 'package:scaredy_cat/ui/components/now_playing_progress_ring.dart';
+import 'package:scaredy_cat/ui/components/now_playing_title_block.dart';
 import 'package:scaredy_cat/ui/components/now_playing_value.dart';
 import 'package:scaredy_cat/ui/formatting/describe_duration.dart';
 import 'package:scaredy_cat/ui/formatting/playback_phase_label.dart';
-import 'package:scaredy_cat/ui/theme/app_motion.dart';
+import 'package:scaredy_cat/ui/theme/app_radius.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
-import 'package:scaredy_cat/ui/theme/app_typography.dart';
 
 /// A glanceable bar for the movie that is playing: its title and the time to
 /// the next jump scare, opening the movie when tapped anywhere on it.
@@ -23,6 +24,7 @@ class NowPlayingBar extends StatefulWidget {
     required this.title,
     required this.phase,
     required this.countdown,
+    required this.progress,
     required this.onTap,
     super.key,
   });
@@ -32,6 +34,9 @@ class NowPlayingBar extends StatefulWidget {
 
   /// Null when no jump scare is left.
   final ScareCountdown? countdown;
+
+  /// How far the movie is, from 0 to 1, for the ring.
+  final double progress;
   final VoidCallback onTap;
 
   @override
@@ -39,6 +44,9 @@ class NowPlayingBar extends StatefulWidget {
 }
 
 class _NowPlayingBarState extends State<NowPlayingBar> {
+  static final _radius = BorderRadius.circular(AppRadius.capsule);
+  static final _edge = GlassTint.accent.edge.width;
+
   String get _label => PlaybackPhaseLabel.of(widget.phase);
 
   // Announced by hand rather than as a live region, which would read the
@@ -74,70 +82,47 @@ class _NowPlayingBarState extends State<NowPlayingBar> {
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.fromLTRB(
-      AppSpacing.screenEdge,
+      AppSpacing.dockEdge,
       AppSpacing.floatingBarGap,
-      AppSpacing.screenEdge,
-      AppSpacing.floatingBarGap,
+      AppSpacing.dockEdge,
+      AppSpacing.dockGap,
     ),
     child: Semantics(
       button: true,
       label: _semanticsLabel,
       onTap: widget.onTap,
       excludeSemantics: true,
-      child: FloatingSurface(
+      child: GlassSurface(
+        borderRadius: _radius,
+        tint: GlassTint.accent,
         onTap: widget.onTap,
         child: ConstrainedBox(
           constraints: const BoxConstraints(
             minHeight: AppSizes.nowPlayingBarHeight,
           ),
-          child: _content(Theme.of(context).colorScheme),
+          child: _content(),
         ),
       ),
     ),
   );
 
-  Widget _content(ColorScheme scheme) => Padding(
-    padding: const EdgeInsets.symmetric(
-      horizontal: AppSpacing.md,
-      vertical: AppSpacing.xs,
+  // Padded inside the edge, as CSS pads inside a border.
+  Widget _content() => Padding(
+    padding: EdgeInsetsDirectional.fromSTEB(
+      AppSpacing.nowPlayingStart + _edge,
+      AppSpacing.nowPlayingVertical + _edge,
+      AppSpacing.nowPlayingEnd + _edge,
+      AppSpacing.nowPlayingVertical + _edge,
     ),
     child: Row(
-      spacing: AppSpacing.sm,
+      spacing: AppSpacing.nowPlayingGap,
       children: [
-        Expanded(child: _titleBlock()),
+        NowPlayingProgressRing(progress: widget.progress),
+        Expanded(
+          child: NowPlayingTitleBlock(label: _label, title: widget.title),
+        ),
         NowPlayingValue(phase: widget.phase, countdown: widget.countdown),
-        Icon(Icons.chevron_right_rounded, color: scheme.onSurfaceVariant),
       ],
     ),
   );
-
-  Widget _titleBlock() {
-    final theme = Theme.of(context);
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        AnimatedSwitcher(
-          duration: MediaQuery.disableAnimationsOf(context)
-              ? Duration.zero
-              : AppMotion.fade,
-          layoutBuilder: (current, previous) => Stack(
-            alignment: AlignmentDirectional.centerStart,
-            children: [...previous, ?current],
-          ),
-          child: CapsText(
-            _label,
-            key: ValueKey(_label),
-            style: AppTypography.label(theme),
-          ),
-        ),
-        Text(
-          widget.title,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: theme.textTheme.bodyLarge,
-        ),
-      ],
-    );
-  }
 }

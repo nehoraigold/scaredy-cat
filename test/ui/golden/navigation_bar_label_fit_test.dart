@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/navigation/app_destinations.dart';
+import 'package:scaredy_cat/ui/navigation/glass_tab_bar.dart';
 
 import '../../fakes/sample_movies.dart';
 import '../app_harness.dart';
@@ -16,11 +16,11 @@ void main() {
     await AppHarness(SampleMovies.two).pump(tester);
 
     expect(tester.takeException(), isNull);
-    final bar = tester.getRect(find.byType(NavigationBar));
+    final bar = tester.getRect(find.byType(GlassTabBar));
     for (final destination in appDestinations) {
       final label = tester.getRect(
         find.descendant(
-          of: find.byType(NavigationBar),
+          of: find.byType(GlassTabBar),
           matching: find.text(destination.label),
         ),
       );
