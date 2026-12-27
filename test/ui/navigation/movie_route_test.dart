@@ -6,6 +6,7 @@ import 'package:scaredy_cat/ui/screens/movies_screen.dart';
 
 import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
+import '../find_back_button.dart';
 
 final _movie = movieWithScaresAt('Movie A', [seconds(5)]);
 
@@ -45,8 +46,7 @@ void main() {
 
   group('AC-3: the on-screen back button matches system Back', () {
     final ways = <String, Future<void> Function(WidgetTester)>{
-      'BackButton': (tester) => tester.tap(find.byType(BackButton)),
-      'pageBack': (tester) => tester.pageBack(),
+      'the glass back button': (tester) => tester.tap(screenBackButton),
       'maybePop': (tester) => _navigator(tester).maybePop(),
     };
     for (final MapEntry(key: name, value: goBack) in ways.entries) {

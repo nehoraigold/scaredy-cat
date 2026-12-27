@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/glass_highlight_painter.dart';
 import 'package:scaredy_cat/ui/components/glass_surface.dart';
 import 'package:scaredy_cat/ui/components/glass_tint.dart';
+import 'package:scaredy_cat/ui/components/top_edge_highlight_painter.dart';
 import 'package:scaredy_cat/ui/theme/app_elevation.dart';
 import 'package:scaredy_cat/ui/theme/app_radius.dart';
 
@@ -75,7 +75,7 @@ void main() {
     await _pump(tester);
 
     final decorations = _decorations(tester);
-    expect(decorations.first.boxShadow, AppElevation.floatingShadow);
+    expect(decorations.first.boxShadow, AppElevation.glass.shadow);
     expect(
       decorations.first.boxShadow!.single.blurStyle,
       BlurStyle.outer,
@@ -91,13 +91,14 @@ void main() {
           find.descendant(of: _surface, matching: find.byType(CustomPaint)),
         )
         .map((paint) => paint.foregroundPainter)
-        .whereType<GlassHighlightPainter>()
+        .whereType<TopEdgeHighlightPainter>()
         .single;
     expect(highlight.borderRadius, _radius);
     expect(highlight.inset, GlassTint.plain.edge.width);
+    expect(highlight.color, AppElevation.glass.highlight);
     expect(
       find.descendant(of: _surface, matching: find.byType(CustomPaint)).first,
-      paints..path(color: AppElevation.glassHighlight),
+      paints..path(color: AppElevation.glass.highlight),
     );
   });
 

@@ -12,14 +12,17 @@ abstract final class AppTypography {
   static const TextTheme textTheme = TextTheme(
     displaySmall: TextStyle(
       fontFamily: displayFamily,
-      fontSize: 28,
+      fontSize: 36,
       fontWeight: FontWeight.w700,
-      letterSpacing: 1.5,
+      letterSpacing: -0.8,
+      height: 1.1,
     ),
     headlineLarge: TextStyle(
       fontFamily: displayFamily,
       fontSize: 32,
       fontWeight: FontWeight.w700,
+      letterSpacing: -0.8,
+      height: 34 / 32,
     ),
     headlineSmall: TextStyle(
       fontFamily: displayFamily,
@@ -29,8 +32,9 @@ abstract final class AppTypography {
     titleLarge: TextStyle(fontSize: _titleSize, fontWeight: _titleWeight),
     titleMedium: TextStyle(
       fontFamily: displayFamily,
-      fontSize: 20,
-      fontWeight: FontWeight.w700,
+      fontSize: 22,
+      fontWeight: FontWeight.w600,
+      letterSpacing: -0.3,
     ),
     bodyLarge: TextStyle(fontSize: 16, fontWeight: FontWeight.w400),
     labelLarge: TextStyle(

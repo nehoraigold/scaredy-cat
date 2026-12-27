@@ -8,18 +8,18 @@ import 'package:scaredy_cat/application/session_ownership.dart';
 import 'package:scaredy_cat/domain/jump_scare_schedule.dart';
 import 'package:scaredy_cat/domain/jump_scare_tally.dart';
 import 'package:scaredy_cat/domain/movie.dart';
+import 'package:scaredy_cat/ui/components/app_glyph.dart';
 import 'package:scaredy_cat/ui/components/jump_scare_tile.dart';
-import 'package:scaredy_cat/ui/components/movie_details.dart';
 import 'package:scaredy_cat/ui/components/primary_action_button.dart';
 import 'package:scaredy_cat/ui/components/scare_summary.dart';
 import 'package:scaredy_cat/ui/components/screen_background.dart';
+import 'package:scaredy_cat/ui/components/screen_header.dart';
 import 'package:scaredy_cat/ui/components/section_heading.dart';
 import 'package:scaredy_cat/ui/components/switch_movie_sheet.dart';
 import 'package:scaredy_cat/ui/formatting/movie_detail_lines.dart';
 import 'package:scaredy_cat/ui/navigation/now_playing_slot.dart';
 import 'package:scaredy_cat/ui/navigation/ready_route.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/movie_timer_layout.dart';
-import 'package:scaredy_cat/ui/screens/movie_screen/movie_title_row.dart';
 import 'package:scaredy_cat/ui/theme/app_gradients.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 import 'package:scaredy_cat/ui/theme/app_typography.dart';
@@ -84,10 +84,8 @@ class MovieScreen extends StatelessWidget {
 
   Widget _idleLayout(BuildContext context, {required VoidCallback onWatch}) {
     final jumpScares = JumpScareSchedule(movie.jumpScares).inTimeOrder;
-    final details = MovieDetailLines.of(movie);
     final blocks = <Widget>[
-      MovieTitleRow(movie.title),
-      if (details.isNotEmpty) MovieDetails(details),
+      ScreenHeader(title: movie.title, details: MovieDetailLines.of(movie)),
       ..._idleBlocks(context, onWatch),
       if (jumpScares.isNotEmpty) const SectionHeading(jumpScaresHeading),
       for (final jumpScare in jumpScares) JumpScareTile(jumpScare),
@@ -108,7 +106,7 @@ class MovieScreen extends StatelessWidget {
       if (!tally.isEmpty) ScareSummary(tally),
       PrimaryActionButton(
         label: watchLabel,
-        icon: Icons.play_arrow_rounded,
+        glyph: AppGlyph.play,
         onPressed: onWatch,
       ),
       Text(

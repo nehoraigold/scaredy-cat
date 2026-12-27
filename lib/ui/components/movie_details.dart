@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/formatting/movie_detail_line.dart';
-import 'package:scaredy_cat/ui/theme/app_typography.dart';
+import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
 
-/// A movie's detail [lines] under its title: centered muted text with no gap
-/// between lines.
+/// A movie's detail [lines] under its title: start-aligned muted text with
+/// no gap between lines.
 class MovieDetails extends StatelessWidget {
   const MovieDetails(this.lines, {super.key});
 
@@ -11,7 +11,9 @@ class MovieDetails extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final style = AppTypography.muted(Theme.of(context));
+    final style = AppContentTypography.detailLine.copyWith(
+      color: Theme.of(context).colorScheme.onSurfaceVariant,
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [for (final line in lines) _line(line, style)],
@@ -22,6 +24,6 @@ class MovieDetails extends StatelessWidget {
   Widget _line(MovieDetailLine line, TextStyle style) => Semantics(
     label: line.spoken,
     excludeSemantics: true,
-    child: Text(line.visible, textAlign: TextAlign.center, style: style),
+    child: Text(line.visible, textAlign: TextAlign.start, style: style),
   );
 }

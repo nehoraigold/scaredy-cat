@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/movie_details.dart';
 import 'package:scaredy_cat/ui/formatting/movie_detail_line.dart';
+import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
 import 'package:scaredy_cat/ui/theme/app_typography.dart';
 
 import 'component_harness.dart';
@@ -16,22 +17,26 @@ const _director = MovieDetailLine(
 );
 
 void main() {
-  testWidgets('AC-15: each line is centered muted text with its own label', (
-    tester,
-  ) async {
+  testWidgets('AC-15, #217 AC-10: each line is start-aligned muted '
+      'detailLine text with its own label', (tester) async {
     await pumpComponent(
       tester,
-      const MovieDetails([_yearAndRuntime, _director]),
+      const SizedBox(
+        width: phoneWidth,
+        child: MovieDetails([_yearAndRuntime, _director]),
+      ),
     );
 
     for (final line in [_yearAndRuntime, _director]) {
       final text = find.text(line.visible);
-      expect(tester.widget<Text>(text).textAlign, TextAlign.center);
+      expect(tester.widget<Text>(text).textAlign, TextAlign.start);
       expect(
         tester.widget<Text>(text).style,
-        AppTypography.muted(appTheme(tester, text)),
+        AppContentTypography.detailLine.copyWith(
+          color: appTheme(tester, text).colorScheme.onSurfaceVariant,
+        ),
       );
-      expect(tester.getCenter(text).dx, phoneWidth / 2);
+      expect(tester.getTopLeft(text).dx, 0);
       expect(find.bySemanticsLabel(line.spoken), findsOneWidget);
     }
     expect(find.bySemanticsLabel(RegExp('·')), findsNothing);

@@ -27,10 +27,10 @@ void main() {
     expect(GlassTint.plain.edge.color, _css(0xFFFFFF, 0.14));
     expect(GlassTint.accent.edge.color, _css(0xD4B5F7, 0.34));
     expect(GlassTint.plain.edge.width, 1);
-    expect(AppElevation.glassHighlight, _css(0xFFFFFF, 0.20));
+    expect(AppElevation.glass.highlight, _css(0xFFFFFF, 0.20));
     expect(AppElevation.glassBlurSigma, 20);
     expect(AppElevation.glassSaturation, 1.8);
-    expect(AppElevation.floatingShadow.single.color, _css(0x000000, 0.45));
+    expect(AppElevation.glass.shadow.single.color, _css(0x000000, 0.45));
   });
 
   test('#200: the tab bar, buttons and search field are the mockup values', () {
@@ -110,7 +110,8 @@ void main() {
     expectStyle(AppTypography.countdownCompact, 26, FontWeight.w700);
   });
 
-  test('#200: the glyphs have the mockup strokes, and Movies is filled', () {
+  test('#200, #217 AC-7: the glyphs have the mockup strokes, and Movies and '
+      'Play are filled', () {
     expect(
       {for (final glyph in AppGlyph.values) glyph: glyph.strokeWidth},
       {
@@ -119,17 +120,16 @@ void main() {
         AppGlyph.about: 1.9,
         AppGlyph.search: 2.2,
         AppGlyph.close: 2.2,
+        AppGlyph.back: 2.4,
+        AppGlyph.play: null,
       },
     );
     for (final glyph in AppGlyph.values) {
+      final viewBox = Offset.zero & glyph.viewBox;
       final bounds = glyph.path.getBounds();
+      expect(viewBox.contains(bounds.topLeft), isTrue, reason: '$glyph');
       expect(
-        const Rect.fromLTWH(
-          0,
-          0,
-          AppGlyph.viewBox,
-          AppGlyph.viewBox,
-        ).contains(bounds.topLeft),
+        viewBox.contains(bounds.bottomRight - const Offset(1e-3, 1e-3)),
         isTrue,
         reason: '$glyph',
       );

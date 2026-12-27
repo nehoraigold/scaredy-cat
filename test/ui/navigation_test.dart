@@ -4,6 +4,7 @@ import 'package:scaredy_cat/application/movie_selection.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 import 'package:scaredy_cat/ui/screens/movies_screen.dart';
 
+import 'find_back_button.dart';
 import 'material_app_harness.dart';
 import 'watch_movie.dart';
 
@@ -45,7 +46,7 @@ void main() {
 
       await watchMovie(tester);
       expect(find.byIcon(Icons.pause_rounded), findsOneWidget);
-      await tester.tap(find.byType(BackButton));
+      await tester.tap(screenBackButton);
       await tester.pumpAndSettle();
 
       expect(find.byType(MoviesScreen), findsOneWidget);

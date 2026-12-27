@@ -2,17 +2,23 @@ import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/app_glyph.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 
-/// One [AppGlyph], `dockIcon` across, in [color]. Decoration only: the
-/// button or tab around it carries the label.
+/// One [AppGlyph] at [size], in [color], scaled from its view box.
+/// Decoration only: the button or tab around it carries the label.
 class GlyphIcon extends StatelessWidget {
-  const GlyphIcon(this.glyph, {required this.color, super.key});
+  const GlyphIcon(
+    this.glyph, {
+    required this.color,
+    this.size = const Size.square(AppSizes.dockIcon),
+    super.key,
+  });
 
   final AppGlyph glyph;
   final Color color;
+  final Size size;
 
   @override
-  Widget build(BuildContext context) => SizedBox.square(
-    dimension: AppSizes.dockIcon,
+  Widget build(BuildContext context) => SizedBox.fromSize(
+    size: size,
     child: CustomPaint(painter: _GlyphPainter(glyph, color)),
   );
 }
@@ -37,7 +43,7 @@ class _GlyphPainter extends CustomPainter {
         ..strokeJoin = StrokeJoin.round;
     }
     canvas
-      ..scale(size.width / AppGlyph.viewBox)
+      ..scale(size.width / glyph.viewBox.width)
       ..drawPath(glyph.path, paint);
   }
 

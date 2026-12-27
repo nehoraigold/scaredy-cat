@@ -38,7 +38,7 @@ class AdjustTimeButton extends StatelessWidget {
     backgroundColor: theme.colorScheme.surfaceContainerHighest,
     foregroundColor: theme.colorScheme.onSurface,
     disabledBackgroundColor: theme.colorScheme.surfaceContainer,
-    minimumSize: const Size.fromHeight(AppSizes.primaryActionHeight),
+    minimumSize: const Size.fromHeight(AppSizes.adjustTimeButtonHeight),
     padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
     shape: RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(AppRadius.button),

@@ -5,6 +5,7 @@ import 'package:scaredy_cat/application/haptic_check_controller.dart';
 import 'package:scaredy_cat/application/playback_controller.dart';
 import 'package:scaredy_cat/domain/background_warning_access.dart';
 import 'package:scaredy_cat/domain/movie.dart';
+import 'package:scaredy_cat/ui/components/app_glyph.dart';
 import 'package:scaredy_cat/ui/components/haptic_status_card.dart';
 import 'package:scaredy_cat/ui/components/notification_status_card.dart';
 import 'package:scaredy_cat/ui/components/primary_action_button.dart';
@@ -37,7 +38,7 @@ class ReadyScreen extends StatelessWidget {
               const SizedBox(height: AppSpacing.stackGap),
               PrimaryActionButton(
                 label: startLabel,
-                icon: Icons.play_arrow_rounded,
+                glyph: AppGlyph.play,
                 onPressed: () => _start(context),
               ),
             ],

@@ -66,4 +66,16 @@ abstract final class AppColors {
 
   /// Black, because a lighter shadow would glow on the dark background.
   static const Color shadow = Color(0x73000000);
+  static const Color cardShadow = Color(0x59000000);
+
+  /// The light lines just inside the top edge of a card and a primary button.
+  static const Color cardHighlight = Color(0x1AEBDBF9);
+  static const Color buttonHighlight = Color(0x59EBDBF9);
+
+  /// The 1 dp lines between the rows or cells of a card.
+  static const Color hairline = Color(0x17EBDBF9);
+
+  /// The secondary button's fill and edge.
+  static const Color secondaryFill = Color(0x17D4B5F7);
+  static const Color secondaryEdge = Color(0x47D4B5F7);
 }

@@ -7,7 +7,6 @@ import 'package:scaredy_cat/ui/components/movie_details.dart';
 import 'package:scaredy_cat/ui/components/playback_control.dart';
 import 'package:scaredy_cat/ui/components/scare_summary.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
-import 'package:scaredy_cat/ui/screens/movie_screen/movie_title_row.dart';
 import 'package:scaredy_cat/ui/screens/ready_screen.dart';
 
 import '../app_harness.dart';
@@ -52,7 +51,7 @@ void main() {
     expect(find.text('Directed by Robert Wise'), findsOneWidget);
     final top = tester.getTopLeft(_details).dy;
     final bottom = tester.getBottomLeft(_details).dy;
-    expect(tester.getBottomLeft(find.byType(MovieTitleRow)).dy, lessThan(top));
+    expect(tester.getBottomLeft(find.text(_detailed.title)).dy, lessThan(top));
     expect(bottom, lessThan(tester.getTopLeft(find.byType(ScareSummary)).dy));
     expect(
       bottom,

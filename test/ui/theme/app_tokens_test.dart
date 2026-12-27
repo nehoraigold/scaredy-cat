@@ -63,7 +63,7 @@ void main() {
 
   test('AC-16, #200: the floating shadow, outside the shape only, and the '
       'floating bar gap', () {
-    expect(AppElevation.floatingShadow, const [
+    expect(AppElevation.glass.shadow, const [
       BoxShadow(
         color: AppColors.shadow,
         blurRadius: 23.4,

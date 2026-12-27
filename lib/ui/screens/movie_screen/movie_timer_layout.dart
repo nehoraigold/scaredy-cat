@@ -7,8 +7,8 @@ import 'package:scaredy_cat/application/playback_status.dart';
 import 'package:scaredy_cat/ui/components/playback_progress.dart';
 import 'package:scaredy_cat/ui/components/primary_action_button.dart';
 import 'package:scaredy_cat/ui/components/scare_countdown_hero.dart';
+import 'package:scaredy_cat/ui/components/screen_header.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/movie_timer_controls.dart';
-import 'package:scaredy_cat/ui/screens/movie_screen/movie_title_row.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 import 'package:scaredy_cat/ui/theme/app_typography.dart';
 
@@ -53,7 +53,7 @@ class MovieTimerLayout extends StatelessWidget {
     mainAxisAlignment: MainAxisAlignment.spaceBetween,
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      MovieTitleRow(title, maxLines: isLargeText ? 1 : 2),
+      ScreenHeader(title: title, maxLines: isLargeText ? 1 : 2),
       Padding(
         padding: EdgeInsets.only(
           top: isLargeText ? 0 : AppSpacing.md,

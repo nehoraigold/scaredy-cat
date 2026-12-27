@@ -6,6 +6,7 @@ import 'package:scaredy_cat/ui/screens/movies_screen.dart';
 
 import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
+import '../find_back_button.dart';
 import '../screens/movies_screen_harness.dart';
 import '../watch_movie.dart';
 
@@ -28,7 +29,7 @@ Future<AppHarness> _watchMovieA(WidgetTester tester) async {
 void main() {
   final backs = <String, Future<void> Function(WidgetTester)>{
     'system Back': (tester) => tester.binding.handlePopRoute(),
-    'the on-screen button': (tester) => tester.tap(find.byType(BackButton)),
+    'the on-screen button': (tester) => tester.tap(screenBackButton),
   };
   for (final MapEntry(key: name, value: goBack) in backs.entries) {
     testWidgets('AC-8: $name keeps the timer running and alerting', (

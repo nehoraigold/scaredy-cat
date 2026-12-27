@@ -7,7 +7,7 @@ import '../../architecture/source_file.dart';
 
 const _glassFile = 'ui/components/glass_surface.dart';
 final _blur = RegExp(r'BackdropFilter|ImageFilter\.blur');
-final _shadow = RegExp(r'AppElevation\.floatingShadow');
+final _shadow = RegExp(r'AppElevation\.glass\b');
 
 final _sources = SourceFile.allUnder('lib');
 
@@ -17,7 +17,7 @@ List<String> _filesMatching(RegExp pattern) => [
 ];
 
 void main() {
-  test('AC-34: only GlassSurface blurs or casts the floating shadow', () {
+  test('AC-34: only GlassSurface blurs or casts the glass shadow', () {
     expect(_filesMatching(_blur), [_glassFile]);
     expect(_filesMatching(_shadow), [_glassFile]);
   });
@@ -42,7 +42,7 @@ void main() {
       expect(design, contains(name), reason: name);
     }
     for (final rule in [
-      'Glass and shadows are drawn only by GlassSurface',
+      'Glass and its shadow are drawn only by GlassSurface',
       'Movie search state lives only in MovieSearch',
       'Tab screens scroll behind AppShell',
       'MovieSearchDock, MovieSearchButton',

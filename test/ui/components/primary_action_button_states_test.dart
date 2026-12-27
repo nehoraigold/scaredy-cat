@@ -45,7 +45,7 @@ void main() {
     );
 
     _expectLabelFits(tester, label);
-    expect(_height(tester), greaterThanOrEqualTo(AppSizes.primaryActionHeight));
+    expect(_height(tester), greaterThanOrEqualTo(AppSizes.actionButton));
   });
 
   testWidgets('AC-8: a null callback disables it and changes its colors', (
@@ -87,7 +87,7 @@ void main() {
     );
 
     expect(tester.takeException(), isNull);
-    expect(_height(tester), greaterThanOrEqualTo(AppSizes.primaryActionHeight));
+    expect(_height(tester), greaterThanOrEqualTo(AppSizes.actionButton));
   });
 
   testWidgets('AC-25: a 60 character label wraps without overflow', (

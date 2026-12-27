@@ -5,13 +5,14 @@ import 'package:scaredy_cat/ui/components/glyph_icon.dart';
 import 'package:scaredy_cat/ui/theme/app_radius.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 
-/// A round glass button with one white glyph, as tall as the tab bar beside
-/// it.
+/// A round glass button with one white glyph, [dimension] across: as tall as
+/// the tab bar beside it by default.
 class GlassIconButton extends StatelessWidget {
   const GlassIconButton({
     required this.glyph,
     required this.semanticLabel,
     required this.onPressed,
+    this.dimension = AppSizes.dock,
     super.key,
   });
 
@@ -20,6 +21,7 @@ class GlassIconButton extends StatelessWidget {
   final AppGlyph glyph;
   final String semanticLabel;
   final VoidCallback onPressed;
+  final double dimension;
 
   @override
   Widget build(BuildContext context) => Semantics(
@@ -28,7 +30,7 @@ class GlassIconButton extends StatelessWidget {
     onTap: onPressed,
     excludeSemantics: true,
     child: SizedBox.square(
-      dimension: AppSizes.dock,
+      dimension: dimension,
       child: GlassSurface(
         borderRadius: _round,
         onTap: onPressed,

@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/theme/app_color_scheme.dart';
 import 'package:scaredy_cat/ui/theme/app_gradients.dart';
+import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
 
 import 'contrast_ratio.dart';
 
@@ -65,6 +66,36 @@ void main() {
       expect(ratio, greaterThanOrEqualTo(_textMinimum), reason: '$fill');
     }
     expect(_scheme.onPrimary, const Color(0xFFFFFFFF));
+  });
+
+  test('#217 AC-42: white, muted, lilac and red text reach 4.5:1 on the '
+      "card gradient's lightest stop", () {
+    final cardTop = AppGradients.card.colors.first;
+    for (final MapEntry(key: name, value: text) in {
+      'onSurface': _scheme.onSurface,
+      'onSurfaceVariant': _scheme.onSurfaceVariant,
+      'secondary': _scheme.secondary,
+      'error': _scheme.error,
+    }.entries) {
+      final ratio = contrastRatio(text, cardTop);
+
+      expect(
+        ratio,
+        greaterThanOrEqualTo(_textMinimum),
+        reason: '$name is ${ratio.toStringAsFixed(2)}:1',
+      );
+    }
+    expect(cardTop, const Color(0xFF27173C));
+  });
+
+  test('#217 AC-42: the secondary button label reaches 4.5:1 on its fill '
+      'over the background gradient top', () {
+    final fill = Color.alphaBlend(AppSurfaceColors.secondaryFill, _gradientTop);
+
+    expect(
+      contrastRatio(_scheme.onSurface, fill),
+      greaterThanOrEqualTo(_textMinimum),
+    );
   });
 
   test('#199 AC-21: the violet fill is a fill only, at 3:1 on surface', () {
