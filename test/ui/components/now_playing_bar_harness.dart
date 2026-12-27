@@ -22,12 +22,14 @@ Future<void> pumpBar(
   String title = barTitle,
   VoidCallback? onTap,
   double textScale = 1.0,
+  double progress = 0.5,
 }) => pumpComponent(
   tester,
   NowPlayingBar(
     title: title,
     phase: PlaybackPhase.of(status, countdown),
     countdown: countdown,
+    progress: progress,
     onTap: onTap ?? () {},
   ),
   textScale: textScale,

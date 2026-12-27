@@ -2,12 +2,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/application/playback_status.dart';
 import 'package:scaredy_cat/domain/scare_countdown.dart';
-import 'package:scaredy_cat/ui/components/floating_surface.dart';
+import 'package:scaredy_cat/ui/components/glass_surface.dart';
+import 'package:scaredy_cat/ui/components/glass_tint.dart';
 import 'package:scaredy_cat/ui/components/now_playing_bar.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 
 import '../record_platform_messages.dart';
 import '../theme/contrast_ratio.dart';
+import '../theme/glass_backdrops.dart';
 import 'component_harness.dart';
 import 'now_playing_bar_harness.dart';
 
@@ -23,7 +25,7 @@ final _states = <String, (PlaybackStatus, ScareCountdown?)>{
   'finished': (PlaybackStatus.finished, null),
 };
 
-final _card = find.byType(FloatingSurface);
+final _card = find.byType(GlassSurface);
 
 EdgeInsets _margins(WidgetTester tester) {
   final bar = tester.getRect(find.byType(NowPlayingBar));
@@ -147,10 +149,7 @@ void main() {
         ),
       )) {
         final color = text.style?.color ?? scheme.onSurface;
-        for (final fill in [
-          scheme.surfaceContainer,
-          scheme.surfaceContainerHighest,
-        ]) {
+        for (final fill in glassBackdropsOf(GlassTint.accent)) {
           expect(contrastRatio(color, fill), greaterThanOrEqualTo(4.5));
         }
       }
