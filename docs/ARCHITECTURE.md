@@ -119,6 +119,8 @@ Taps never play a system sound: `AppTheme` turns off `enableFeedback` for every 
 
 Every jump scare vibration (the alert and the haptic test) goes through the HapticDevice port, which alone knows the pattern and which platforms can't vibrate, so a haptic test feels exactly like a real alert (why: #110).
 
+What the UI reveals about jump scares comes only from ScareVisibilityPolicy flags: widgets never branch on spoiler-free, alerts never read the policy, and only the spoiler-free preset is persisted, so per-field overrides are added as optional keys (why: #108).
+
 Jump scare order is known only to JumpScareSchedule; UI lists scares through JumpScareSchedule.inTimeOrder, never in payload order (why: #23).
 
 Elapsed playback time comes from a monotonic clock behind PlaybackClock, plus wall-clock time the device slept or the app was suspended while running. Ticks only trigger re-evaluation, and PlaybackController warns once for the scares crossed since its last check, but never for one more than DueJumpScare.lateLimit in the past (why: #5, #69).

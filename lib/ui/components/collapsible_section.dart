@@ -30,19 +30,24 @@ class _CollapsibleSectionState extends State<CollapsibleSection> {
   late bool _isExpanded = widget.initiallyExpanded;
 
   @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      _header(Theme.of(context)),
-      AnimatedSize(
-        duration: MediaQuery.disableAnimationsOf(context)
-            ? Duration.zero
-            : AppMotion.fade,
-        alignment: Alignment.topCenter,
-        child: _isExpanded ? _body() : const SizedBox(width: double.infinity),
-      ),
-    ],
-  );
+  Widget build(BuildContext context) {
+    final body = _isExpanded ? _body() : const SizedBox(width: double.infinity);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _header(Theme.of(context)),
+        // AnimatedSize asserts on a zero duration, so reduced motion skips it.
+        if (MediaQuery.disableAnimationsOf(context))
+          body
+        else
+          AnimatedSize(
+            duration: AppMotion.fade,
+            alignment: Alignment.topCenter,
+            child: body,
+          ),
+      ],
+    );
+  }
 
   Widget _header(ThemeData theme) => Semantics(
     button: true,
