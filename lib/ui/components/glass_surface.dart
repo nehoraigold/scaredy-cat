@@ -1,15 +1,15 @@
 import 'dart:ui' show ImageFilter;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/glass_highlight_painter.dart';
 import 'package:scaredy_cat/ui/components/glass_tint.dart';
 import 'package:scaredy_cat/ui/components/saturation_matrix.dart';
+import 'package:scaredy_cat/ui/components/top_edge_highlight_painter.dart';
 import 'package:scaredy_cat/ui/theme/app_elevation.dart';
 
 /// A glass surface floating above scrolling content: it blurs and saturates
 /// what is behind it under a translucent tint, with a thin edge, a light line
 /// inside the top edge, and a shadow outside the shape. The only widget that
-/// blurs or casts a shadow.
+/// blurs; opaque raised surfaces are `RaisedSurface`.
 ///
 /// When the platform asks for more contrast, it paints a solid fill instead,
 /// since Flutter exposes no "reduce transparency" setting.
@@ -46,7 +46,7 @@ class GlassSurface extends StatelessWidget {
     return DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: borderRadius,
-        boxShadow: AppElevation.floatingShadow,
+        boxShadow: AppElevation.glass.shadow,
       ),
       child: ClipRRect(
         borderRadius: borderRadius,
@@ -64,8 +64,9 @@ class GlassSurface extends StatelessWidget {
       border: Border.fromBorderSide(tint.edge),
     ),
     child: CustomPaint(
-      foregroundPainter: GlassHighlightPainter(
+      foregroundPainter: TopEdgeHighlightPainter(
         borderRadius: borderRadius,
+        color: AppElevation.glass.highlight,
         inset: tint.edge.width,
       ),
       child: onTap == null ? child : _tappable(context),

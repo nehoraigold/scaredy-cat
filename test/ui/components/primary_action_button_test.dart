@@ -1,9 +1,15 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/components/app_glyph.dart';
+import 'package:scaredy_cat/ui/components/glyph_icon.dart';
 import 'package:scaredy_cat/ui/components/primary_action_button.dart';
+import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
 import 'package:scaredy_cat/ui/theme/app_radius.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
+import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
+import '../find_glyph.dart';
+import '../record_platform_messages.dart';
 import 'component_harness.dart';
 
 const _label = 'Start movie';
@@ -26,6 +32,7 @@ void main() {
     expect(find.text(_label), findsOneWidget);
     expect(find.byType(FilledButton), findsOneWidget);
     expect(find.byType(Icon), findsNothing);
+    expect(find.byType(GlyphIcon), findsNothing);
   });
 
   testWidgets('AC-2: a tap runs the callback exactly once', (tester) async {
@@ -40,40 +47,42 @@ void main() {
     expect(taps, 1);
   });
 
-  testWidgets('AC-3: shows the icon next to the label when one is given', (
-    tester,
-  ) async {
+  testWidgets('#217 AC-34: the play glyph is 20 dp, white, 10 dp before the '
+      'label', (tester) async {
     await pumpComponent(
       tester,
       PrimaryActionButton(
         label: _label,
-        icon: Icons.play_arrow_rounded,
+        glyph: AppGlyph.play,
         onPressed: () {},
       ),
     );
 
-    expect(find.byIcon(Icons.play_arrow_rounded), findsOneWidget);
-    expect(find.text(_label), findsOneWidget);
+    final glyph = findGlyph(AppGlyph.play);
+    final scheme = appTheme(tester, _button).colorScheme;
+    expect(tester.getSize(glyph), const Size.square(AppSizes.buttonIcon));
+    expect(tester.widget<GlyphIcon>(glyph).color, scheme.onPrimary);
+    expect(
+      tester.getTopLeft(find.text(_label)).dx - tester.getTopRight(glyph).dx,
+      AppSpacing.buttonIconGap,
+    );
+    expect(find.byType(Icon), findsNothing);
   });
 
-  testWidgets('AC-4: fills the parent width at the minimum height', (
-    tester,
-  ) async {
+  testWidgets('AC-4, #217 AC-34: fills the parent width, at least 58 dp '
+      'high', (tester) async {
     await pumpComponent(
       tester,
       PrimaryActionButton(label: _label, onPressed: () {}),
     );
 
     expect(_buttonSize(tester).width, phoneWidth);
-    expect(
-      _buttonSize(tester).height,
-      greaterThanOrEqualTo(AppSizes.primaryActionHeight),
-    );
+    expect(_buttonSize(tester).height, AppSizes.actionButton);
+    expect(AppSizes.actionButton, 58);
   });
 
-  testWidgets('AC-6: uses the primary colors, button radius and label type', (
-    tester,
-  ) async {
+  testWidgets('#217 AC-34: a white 18/w700 label on a capsule whose fill '
+      'lets the gradient show', (tester) async {
     await pumpComponent(
       tester,
       PrimaryActionButton(label: _label, onPressed: () {}),
@@ -81,15 +90,34 @@ void main() {
     final theme = appTheme(tester, _button);
     final style = _style(tester);
 
-    expect(style.backgroundColor!.resolve({}), theme.colorScheme.primary);
+    expect(style.backgroundColor!.resolve({}), Colors.transparent);
     expect(style.foregroundColor!.resolve({}), theme.colorScheme.onPrimary);
-    expect(style.textStyle!.resolve({}), theme.textTheme.labelLarge);
+    expect(theme.colorScheme.onPrimary, const Color(0xFFFFFFFF));
+    expect(style.textStyle!.resolve({}), AppContentTypography.button);
+    expect(AppContentTypography.button.fontSize, 18);
+    expect(AppContentTypography.button.fontWeight, FontWeight.w700);
     expect(
       style.shape!.resolve({}),
       RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppRadius.button),
+        borderRadius: BorderRadius.circular(AppRadius.capsule),
       ),
     );
+  });
+
+  testWidgets('#217 AC-34: the press overlay shows and the tap is silent', (
+    tester,
+  ) async {
+    await pumpComponent(
+      tester,
+      PrimaryActionButton(label: _label, onPressed: () {}),
+    );
+    final calls = recordPlatformCalls(tester);
+    final overlay = _style(tester).overlayColor!;
+
+    expect(overlay.resolve({WidgetState.pressed})!.a, greaterThan(0));
+    await tester.tap(_button);
+    await tester.pumpAndSettle();
+    expect(calls, isEmpty);
   });
 
   testWidgets('AC-7: is an enabled button named by its label', (tester) async {

@@ -1,0 +1,24 @@
+import 'package:material_ui/material_ui.dart';
+
+/// The system-font text on the redesigned screens and their cards and
+/// buttons, from the redesign's exact values. Sizes, weights and line heights
+/// only: each widget adds its color from the `ColorScheme`. Where the mockup
+/// sets no line height, `height` is its rendered line box over the font size,
+/// so none inherits Material's 1.43.
+abstract final class AppContentTypography {
+  /// A movie's detail lines under its title in `ScreenHeader`.
+  static const TextStyle detailLine = TextStyle(
+    fontSize: 16,
+    height: 1.45,
+    fontWeight: FontWeight.w400,
+    letterSpacing: 0,
+  );
+
+  /// The primary and secondary buttons' labels.
+  static const TextStyle button = TextStyle(
+    fontSize: 18,
+    height: 21 / 18,
+    fontWeight: FontWeight.w700,
+    letterSpacing: 0,
+  );
+}

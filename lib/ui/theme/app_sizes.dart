@@ -1,6 +1,15 @@
 abstract final class AppSizes {
   static const double statusIcon = 48;
-  static const double primaryActionHeight = 56;
+  static const double adjustTimeButtonHeight = 56;
+
+  /// Minimums: the primary and secondary buttons grow with large text.
+  static const double actionButton = 58;
+
+  /// The glyph beside a button's label.
+  static const double buttonIcon = 20;
+
+  /// The round glass back button in `ScreenHeader`.
+  static const double backButton = 48;
   static const double playbackControl = 72;
   static const double playbackControlIcon = 40;
   static const double progressBar = 6;

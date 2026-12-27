@@ -44,4 +44,13 @@ abstract final class AppSpacing {
   /// Inside the search field's ends, and between its icon and its text.
   static const double searchFieldPadding = screenEdge;
   static const double searchFieldGap = 12;
+
+  /// In `ScreenHeader`: between the back button and the title, above and
+  /// below the title, and between the title and its detail lines.
+  static const double headerGap = 14;
+  static const double titleVertical = 7;
+  static const double detailTop = 2;
+
+  /// Between a button's glyph and its label.
+  static const double buttonIconGap = 10;
 }

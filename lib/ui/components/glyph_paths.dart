@@ -1,0 +1,86 @@
+import 'dart:ui';
+
+/// The path behind each `AppGlyph`, copied from the mockups' SVG.
+abstract final class GlyphPaths {
+  static const _corner = Radius.circular(2);
+  static const _playCorner = Radius.circular(1);
+
+  static Path movies() => Path()
+    ..moveTo(4, 9.5)
+    ..lineTo(20, 9.5)
+    ..lineTo(20, 18)
+    ..arcToPoint(const Offset(18, 20), radius: _corner)
+    ..lineTo(6, 20)
+    ..arcToPoint(const Offset(4, 18), radius: _corner)
+    ..close()
+    ..addPolygon(const [
+      Offset(4, 8),
+      Offset(5, 4.4),
+      Offset(8, 4.5),
+      Offset(6.8, 8),
+    ], true)
+    ..addPolygon(const [
+      Offset(8.8, 8),
+      Offset(10, 4.5),
+      Offset(13.2, 4.5),
+      Offset(12, 8),
+    ], true)
+    ..moveTo(14, 8)
+    ..lineTo(15.2, 4.5)
+    ..lineTo(18, 4.5)
+    ..arcToPoint(const Offset(20, 6.5), radius: _corner)
+    ..lineTo(20, 8)
+    ..close();
+
+  static Path settings() =>
+      _lines(const [
+          (Offset(4, 7), Offset(12, 7)),
+          (Offset(18, 7), Offset(20, 7)),
+          (Offset(4, 17), Offset(6, 17)),
+          (Offset(12, 17), Offset(20, 17)),
+        ])
+        ..addOval(Rect.fromCircle(center: const Offset(15, 7), radius: 2.6))
+        ..addOval(Rect.fromCircle(center: const Offset(9, 17), radius: 2.6));
+
+  static Path about() => _lines(const [
+    (Offset(12, 11), Offset(12, 16)),
+    (Offset(12, 8), Offset(12, 8.1)),
+  ])..addOval(Rect.fromCircle(center: const Offset(12, 12), radius: 8.5));
+
+  static Path search() => _lines(const [
+    (Offset(15.5, 15.5), Offset(20.5, 20.5)),
+  ])..addOval(Rect.fromCircle(center: const Offset(10.5, 10.5), radius: 6.5));
+
+  static Path close() => _lines(const [
+    (Offset(6, 6), Offset(18, 18)),
+    (Offset(18, 6), Offset(6, 18)),
+  ]);
+
+  /// `M14.5 5l-7 7 7 7`.
+  static Path back() => Path()
+    ..moveTo(14.5, 5)
+    ..lineTo(7.5, 12)
+    ..lineTo(14.5, 19);
+
+  /// `M7 4.8v14.4a1 1 0 0 0 1.5.9l11.5-7.2a1 1 0 0 0 0-1.8L8.5 3.9A1 1 0 0
+  /// 0 7 4.8z`. Its arcs have SVG sweep flag 0, which is counter-clockwise.
+  static Path play() => Path()
+    ..moveTo(7, 4.8)
+    ..lineTo(7, 19.2)
+    ..arcToPoint(const Offset(8.5, 20.1), radius: _playCorner, clockwise: false)
+    ..lineTo(20, 12.9)
+    ..arcToPoint(const Offset(20, 11.1), radius: _playCorner, clockwise: false)
+    ..lineTo(8.5, 3.9)
+    ..arcToPoint(const Offset(7, 4.8), radius: _playCorner, clockwise: false)
+    ..close();
+
+  static Path _lines(List<(Offset, Offset)> segments) {
+    final path = Path();
+    for (final (from, to) in segments) {
+      path
+        ..moveTo(from.dx, from.dy)
+        ..lineTo(to.dx, to.dy);
+    }
+    return path;
+  }
+}

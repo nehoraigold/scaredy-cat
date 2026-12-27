@@ -1,0 +1,68 @@
+import 'dart:async';
+
+import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/components/app_glyph.dart';
+import 'package:scaredy_cat/ui/components/glass_icon_button.dart';
+import 'package:scaredy_cat/ui/components/movie_details.dart';
+import 'package:scaredy_cat/ui/components/whole_word_text.dart';
+import 'package:scaredy_cat/ui/formatting/movie_detail_line.dart';
+import 'package:scaredy_cat/ui/theme/app_sizes.dart';
+import 'package:scaredy_cat/ui/theme/app_spacing.dart';
+
+/// The top of a pushed screen: the round glass back button, then the
+/// [title] with any [details] under it, start-aligned.
+class ScreenHeader extends StatelessWidget {
+  const ScreenHeader({
+    required this.title,
+    this.details = const <MovieDetailLine>[],
+    this.maxLines,
+    super.key,
+  });
+
+  final String title;
+  final List<MovieDetailLine> details;
+
+  /// Null lets the title wrap freely. Otherwise it ellipsizes.
+  final int? maxLines;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    spacing: AppSpacing.headerGap,
+    children: [
+      _backButton(context),
+      Expanded(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [_title(context), ..._details()],
+        ),
+      ),
+    ],
+  );
+
+  // Pops the way Material's BackButton does, so a route that can't pop
+  // stays put.
+  Widget _backButton(BuildContext context) => GlassIconButton(
+    glyph: AppGlyph.back,
+    dimension: AppSizes.backButton,
+    semanticLabel: MaterialLocalizations.of(context).backButtonTooltip,
+    onPressed: () => unawaited(Navigator.maybePop(context)),
+  );
+
+  Widget _title(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(vertical: AppSpacing.titleVertical),
+    child: WholeWordText(
+      title,
+      style: Theme.of(context).textTheme.headlineLarge,
+      textAlign: TextAlign.start,
+      maxLines: maxLines,
+    ),
+  );
+
+  List<Widget> _details() => [
+    if (details.isNotEmpty) ...[
+      const SizedBox(height: AppSpacing.detailTop),
+      MovieDetails(details),
+    ],
+  ];
+}

@@ -111,7 +111,7 @@ void main() {
 
     expect(tester.takeException(), isNull);
     final button = tester.getSize(find.byType(OutlinedButton));
-    expect(button.height, greaterThanOrEqualTo(AppSizes.primaryActionHeight));
+    expect(button.height, greaterThanOrEqualTo(AppSizes.actionButton));
     expect(button.height, greaterThanOrEqualTo(56));
   });
 
