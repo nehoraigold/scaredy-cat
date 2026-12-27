@@ -39,10 +39,18 @@ class NowPlayingValue extends StatelessWidget {
     };
   }
 
-  Widget _time(ScareCountdown countdown, ColorScheme scheme) => Text(
-    formatCountdown(countdown.remaining),
-    style: AppTypography.countdownCompact.copyWith(
-      color: phase == PlaybackPhase.imminent ? scheme.error : scheme.onSurface,
-    ),
-  );
+  // Already large, so it stops growing at the large-text scale and leaves
+  // the title room on a narrow phone.
+  Widget _time(ScareCountdown countdown, ColorScheme scheme) =>
+      MediaQuery.withClampedTextScaling(
+        maxScaleFactor: AppTypography.largeTextScale,
+        child: Text(
+          formatCountdown(countdown.remaining),
+          style: AppTypography.countdownCompact.copyWith(
+            color: phase == PlaybackPhase.imminent
+                ? scheme.error
+                : scheme.onSurface,
+          ),
+        ),
+      );
 }

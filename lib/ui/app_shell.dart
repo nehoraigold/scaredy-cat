@@ -4,10 +4,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/screen_background.dart';
 import 'package:scaredy_cat/ui/navigation/app_destination.dart';
 import 'package:scaredy_cat/ui/navigation/tab_dock.dart';
+import 'package:scaredy_cat/ui/theme/app_gradients.dart';
+import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
 /// The root page: the selected tab's screen, scrolling behind a floating
-/// bottom bar.
+/// bottom bar over a dark fade.
 ///
 /// Every tab stays mounted, so moving between tabs never loses a tab's state.
 class AppShell extends StatefulWidget {
@@ -39,7 +41,12 @@ class _AppShellState extends State<AppShell> {
   Widget build(BuildContext context) {
     return Scaffold(
       extendBody: true,
-      body: ScreenBackground(child: _body(context)),
+      body: ScreenBackground(
+        child: Stack(
+          fit: StackFit.expand,
+          children: [_body(context), _bottomFade()],
+        ),
+      ),
       bottomNavigationBar: BackdropGroup(
         child: Padding(
           padding: EdgeInsets.only(bottom: _bottomInset(context)),
@@ -50,11 +57,28 @@ class _AppShellState extends State<AppShell> {
   }
 
   // Scaffold never lifts its bottom bar above the keyboard, so the bar does.
-  static double _bottomInset(BuildContext context) => [
-    MediaQuery.viewInsetsOf(context).bottom + AppSpacing.sm,
-    MediaQuery.paddingOf(context).bottom,
-    AppSpacing.floatingBarGap,
-  ].reduce(max);
+  // On iOS it overlaps the home indicator inset, as the system's bars do.
+  static double _bottomInset(BuildContext context) {
+    final keyboard = MediaQuery.viewInsetsOf(context).bottom;
+    if (keyboard > 0) return keyboard + AppSpacing.sm;
+    final isIOS = Theme.of(context).platform == TargetPlatform.iOS;
+    final system = MediaQuery.paddingOf(context).bottom;
+    final overlap = isIOS ? AppSpacing.iosHomeIndicatorOverlap : 0.0;
+    return max(system - overlap, AppSpacing.floatingBarGap);
+  }
+
+  static Widget _bottomFade() => const Align(
+    alignment: Alignment.bottomCenter,
+    child: IgnorePointer(
+      child: SizedBox(
+        width: double.infinity,
+        height: AppSizes.bottomFadeHeight,
+        child: DecoratedBox(
+          decoration: BoxDecoration(gradient: AppGradients.bottomFade),
+        ),
+      ),
+    ),
+  );
 
   Widget _bottomBar() => Column(
     mainAxisSize: MainAxisSize.min,

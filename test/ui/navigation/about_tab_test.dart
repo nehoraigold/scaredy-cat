@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/navigation/glass_tab_bar.dart';
 import 'package:scaredy_cat/ui/screens/about_screen.dart';
 import 'package:scaredy_cat/ui/screens/movies_screen.dart';
 
@@ -7,11 +8,11 @@ import '../../fakes/sample_movies.dart';
 import '../app_harness.dart';
 
 final _aboutTab = find.descendant(
-  of: find.byType(NavigationBar),
+  of: find.byType(GlassTabBar),
   matching: find.text('About'),
 );
 final _moviesTab = find.descendant(
-  of: find.byType(NavigationBar),
+  of: find.byType(GlassTabBar),
   matching: find.text('Movies'),
 );
 

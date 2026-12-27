@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/navigation/glass_tab_bar.dart';
 import 'package:scaredy_cat/ui/navigation/now_playing_slot.dart';
 import 'package:scaredy_cat/ui/screens/about_screen.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
@@ -35,7 +36,7 @@ void main() {
     tester,
   ) async {
     await playThenLeave(tester);
-    final navigationBar = find.byType(NavigationBar);
+    final navigationBar = find.byType(GlassTabBar);
     expect(nowPlayingBar, findsOneWidget);
     expect(
       tester.getBottomLeft(nowPlayingBar).dy,

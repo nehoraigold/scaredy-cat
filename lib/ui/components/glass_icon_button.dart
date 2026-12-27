@@ -1,12 +1,15 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/components/app_glyph.dart';
 import 'package:scaredy_cat/ui/components/glass_surface.dart';
+import 'package:scaredy_cat/ui/components/glyph_icon.dart';
 import 'package:scaredy_cat/ui/theme/app_radius.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 
-/// A round glass button with one icon, as tall as the tab bar beside it.
+/// A round glass button with one white glyph, as tall as the tab bar beside
+/// it.
 class GlassIconButton extends StatelessWidget {
   const GlassIconButton({
-    required this.icon,
+    required this.glyph,
     required this.semanticLabel,
     required this.onPressed,
     super.key,
@@ -14,7 +17,7 @@ class GlassIconButton extends StatelessWidget {
 
   static final _round = BorderRadius.circular(AppRadius.capsule);
 
-  final IconData icon;
+  final AppGlyph glyph;
   final String semanticLabel;
   final VoidCallback onPressed;
 
@@ -30,10 +33,9 @@ class GlassIconButton extends StatelessWidget {
         borderRadius: _round,
         onTap: onPressed,
         child: Center(
-          child: Icon(
-            icon,
-            size: AppSizes.dockIcon,
-            color: Theme.of(context).colorScheme.secondary,
+          child: GlyphIcon(
+            glyph,
+            color: Theme.of(context).colorScheme.onSurface,
           ),
         ),
       ),

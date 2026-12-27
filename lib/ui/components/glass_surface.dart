@@ -1,13 +1,15 @@
 import 'dart:ui' show ImageFilter;
 
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/components/glass_highlight_painter.dart';
 import 'package:scaredy_cat/ui/components/glass_tint.dart';
+import 'package:scaredy_cat/ui/components/saturation_matrix.dart';
 import 'package:scaredy_cat/ui/theme/app_elevation.dart';
-import 'package:scaredy_cat/ui/theme/app_gradients.dart';
 
-/// A glass surface floating above scrolling content: it blurs what is
-/// behind it under a translucent tint, with a thin light edge and a shadow.
-/// The only widget that blurs or casts a shadow.
+/// A glass surface floating above scrolling content: it blurs and saturates
+/// what is behind it under a translucent tint, with a thin edge, a light line
+/// inside the top edge, and a shadow outside the shape. The only widget that
+/// blurs or casts a shadow.
 ///
 /// When the platform asks for more contrast, it paints a solid fill instead,
 /// since Flutter exposes no "reduce transparency" setting.
@@ -19,6 +21,15 @@ class GlassSurface extends StatelessWidget {
     this.onTap,
     super.key,
   });
+
+  /// Blur, then saturate, as the mockups' CSS `blur() saturate()` does.
+  static final ImageFilter backdrop = ImageFilter.compose(
+    outer: ColorFilter.matrix(saturationMatrix(AppElevation.glassSaturation)),
+    inner: ImageFilter.blur(
+      sigmaX: AppElevation.glassBlurSigma,
+      sigmaY: AppElevation.glassBlurSigma,
+    ),
+  );
 
   final Widget child;
   final BorderRadius borderRadius;
@@ -39,26 +50,26 @@ class GlassSurface extends StatelessWidget {
       ),
       child: ClipRRect(
         borderRadius: borderRadius,
-        child: isSolid ? fill : _blurred(fill),
+        child: isSolid
+            ? fill
+            : BackdropFilter.grouped(filter: backdrop, child: fill),
       ),
     );
   }
 
-  Widget _blurred(Widget fill) => BackdropFilter.grouped(
-    filter: ImageFilter.blur(
-      sigmaX: AppElevation.glassBlurSigma,
-      sigmaY: AppElevation.glassBlurSigma,
-    ),
-    child: fill,
-  );
-
   Widget _fill(BuildContext context, bool isSolid) => DecoratedBox(
     decoration: BoxDecoration(
-      gradient: _gradient(isSolid),
+      gradient: isSolid ? tint.solidGradient : tint.gradient,
       borderRadius: borderRadius,
-      border: const Border.fromBorderSide(AppElevation.glassEdge),
+      border: Border.fromBorderSide(tint.edge),
     ),
-    child: onTap == null ? child : _tappable(context),
+    child: CustomPaint(
+      foregroundPainter: GlassHighlightPainter(
+        borderRadius: borderRadius,
+        inset: tint.edge.width,
+      ),
+      child: onTap == null ? child : _tappable(context),
+    ),
   );
 
   Widget _tappable(BuildContext context) => Material(
@@ -72,11 +83,4 @@ class GlassSurface extends StatelessWidget {
       child: child,
     ),
   );
-
-  Gradient _gradient(bool isSolid) => switch ((tint, isSolid)) {
-    (GlassTint.plain, false) => AppGradients.glass,
-    (GlassTint.plain, true) => AppGradients.glassSolid,
-    (GlassTint.accent, false) => AppGradients.glassAccent,
-    (GlassTint.accent, true) => AppGradients.glassAccentSolid,
-  };
 }

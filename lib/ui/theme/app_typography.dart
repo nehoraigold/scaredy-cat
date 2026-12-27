@@ -38,8 +38,6 @@ abstract final class AppTypography {
       fontWeight: FontWeight.w500,
       letterSpacing: 1.2,
     ),
-    labelMedium: TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
-    bodySmall: TextStyle(fontSize: 13, fontWeight: FontWeight.w400),
   );
 
   static const double _titleSize = 18;
@@ -54,12 +52,12 @@ abstract final class AppTypography {
     fontFeatures: [FontFeature.tabularFigures()],
   );
 
-  /// The now-playing bar's time: `title` size and weight in the display
-  /// font, with tabular figures like [countdown].
+  /// The now-playing bar's time, with tabular figures like [countdown].
   static const TextStyle countdownCompact = TextStyle(
     fontFamily: displayFamily,
-    fontSize: _titleSize,
-    fontWeight: _titleWeight,
+    fontSize: 26,
+    fontWeight: FontWeight.w700,
+    letterSpacing: 0,
     fontFeatures: [FontFeature.tabularFigures()],
   );
 
@@ -72,10 +70,6 @@ abstract final class AppTypography {
 
   /// The `label` role: small muted text, upper-cased by the widget.
   static TextStyle label(ThemeData theme) => theme.textTheme.labelLarge!
-      .copyWith(color: theme.colorScheme.onSurfaceVariant);
-
-  /// Small muted text in sentence case, such as the now-playing bar's label.
-  static TextStyle caption(ThemeData theme) => theme.textTheme.bodySmall!
       .copyWith(color: theme.colorScheme.onSurfaceVariant);
 
   /// A section heading above a group of content, in sentence case.

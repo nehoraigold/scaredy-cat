@@ -43,8 +43,9 @@ void main() {
     expect(_textTheme.titleMedium?.fontSize, 20);
     expect(_textTheme.titleMedium?.fontWeight, FontWeight.w700);
     const compact = AppTypography.countdownCompact;
-    expect(compact.fontSize, _textTheme.titleLarge?.fontSize);
-    expect(compact.fontWeight, _textTheme.titleLarge?.fontWeight);
+    expect(compact.fontSize, 26);
+    expect(compact.fontWeight, FontWeight.w700);
+    expect(compact.letterSpacing, 0);
     expect(compact.fontFeatures, [const FontFeature.tabularFigures()]);
   });
 

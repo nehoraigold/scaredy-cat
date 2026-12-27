@@ -61,11 +61,17 @@ void main() {
     expect(AppMotion.fade, const Duration(milliseconds: 150));
   });
 
-  test('AC-16: the floating shadow and the floating bar gap', () {
+  test('AC-16, #200: the floating shadow, outside the shape only, and the '
+      'floating bar gap', () {
     expect(AppElevation.floatingShadow, const [
-      BoxShadow(color: AppColors.shadow, blurRadius: 16, offset: Offset(0, 4)),
+      BoxShadow(
+        color: AppColors.shadow,
+        blurRadius: 23.4,
+        offset: Offset(0, 10),
+        blurStyle: BlurStyle.outer,
+      ),
     ]);
-    expect(AppColors.shadow, const Color(0x99000000));
+    expect(AppColors.shadow, const Color(0x73000000));
     expect(AppSpacing.floatingBarGap, 12);
     expect(AppTheme.build().colorScheme.shadow.a, 0);
   });

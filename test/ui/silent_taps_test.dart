@@ -41,7 +41,7 @@ Future<void> _tapThroughTheApp(WidgetTester tester, AppHarness app) async {
 }
 
 void main() {
-  // NavigationBar's ink well has no feedback switch, so its click is muted
+  // GlassTabBar's ink well has no feedback switch, so its click is muted
   // natively in MainActivity, which a Dart test can't observe.
   testWidgets('AC-1: every button, tile and back tap is silent on Android', (
     tester,

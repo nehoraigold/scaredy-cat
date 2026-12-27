@@ -45,6 +45,7 @@ class NowPlayingBar extends StatefulWidget {
 
 class _NowPlayingBarState extends State<NowPlayingBar> {
   static final _radius = BorderRadius.circular(AppRadius.capsule);
+  static final _edge = GlassTint.accent.edge.width;
 
   String get _label => PlaybackPhaseLabel.of(widget.phase);
 
@@ -81,10 +82,10 @@ class _NowPlayingBarState extends State<NowPlayingBar> {
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.fromLTRB(
-      AppSpacing.screenEdge,
+      AppSpacing.dockEdge,
       AppSpacing.floatingBarGap,
-      AppSpacing.screenEdge,
-      AppSpacing.floatingBarGap,
+      AppSpacing.dockEdge,
+      AppSpacing.dockGap,
     ),
     child: Semantics(
       button: true,
@@ -105,13 +106,16 @@ class _NowPlayingBarState extends State<NowPlayingBar> {
     ),
   );
 
+  // Padded inside the edge, as CSS pads inside a border.
   Widget _content() => Padding(
-    padding: const EdgeInsets.symmetric(
-      horizontal: AppSpacing.md,
-      vertical: AppSpacing.xs,
+    padding: EdgeInsetsDirectional.fromSTEB(
+      AppSpacing.nowPlayingStart + _edge,
+      AppSpacing.nowPlayingVertical + _edge,
+      AppSpacing.nowPlayingEnd + _edge,
+      AppSpacing.nowPlayingVertical + _edge,
     ),
     child: Row(
-      spacing: AppSpacing.sm,
+      spacing: AppSpacing.nowPlayingGap,
       children: [
         NowPlayingProgressRing(progress: widget.progress),
         Expanded(

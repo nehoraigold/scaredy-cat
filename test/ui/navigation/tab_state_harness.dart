@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/domain/movie.dart';
+import 'package:scaredy_cat/ui/navigation/glass_tab_bar.dart';
 
 import '../screens/movies_screen_harness.dart';
 
@@ -37,4 +38,4 @@ Future<void> scrollMovies(WidgetTester tester, double distance) async {
 
 /// The selected index of the bottom navigation bar.
 int selectedTab(WidgetTester tester) =>
-    tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex;
+    tester.widget<GlassTabBar>(find.byType(GlassTabBar)).selectedIndex;

@@ -4,6 +4,7 @@ import 'package:scaredy_cat/domain/movie_load_failure.dart';
 import 'package:scaredy_cat/ui/components/movie_load_error_view.dart';
 import 'package:scaredy_cat/ui/components/status_view.dart';
 import 'package:scaredy_cat/ui/navigation/app_destinations.dart';
+import 'package:scaredy_cat/ui/navigation/glass_tab_bar.dart';
 import 'package:scaredy_cat/ui/screens/movies_screen.dart';
 import 'package:scaredy_cat/ui/screens/ready_screen.dart';
 
@@ -18,7 +19,7 @@ final _android = TargetPlatformVariant.only(TargetPlatform.android);
 
 Future<void> _tapNav(WidgetTester tester, String label) async {
   await tester.tap(
-    find.descendant(of: find.byType(NavigationBar), matching: find.text(label)),
+    find.descendant(of: find.byType(GlassTabBar), matching: find.text(label)),
   );
   await tester.pumpAndSettle();
 }

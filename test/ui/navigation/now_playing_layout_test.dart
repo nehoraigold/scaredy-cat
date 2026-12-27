@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/glass_surface.dart';
 import 'package:scaredy_cat/ui/components/movie_card.dart';
+import 'package:scaredy_cat/ui/navigation/glass_tab_bar.dart';
 
 import '../../fakes/sample_movies.dart';
 import '../app_harness.dart';
@@ -12,7 +13,7 @@ final _card = find.descendant(
   of: nowPlayingBar,
   matching: find.byType(GlassSurface),
 );
-final _navigationBar = find.byType(NavigationBar);
+final _navigationBar = find.byType(GlassTabBar);
 
 Finder get _bottomSlot =>
     find.ancestor(of: _navigationBar, matching: find.byType(Column)).first;
@@ -33,14 +34,16 @@ bool _clipsAboveCard(WidgetTester tester) {
 }
 
 void main() {
-  testWidgets('AC-17: the card has a 12 dp gap above it and to the nav bar', (
-    tester,
-  ) async {
+  testWidgets('AC-17, #200: the card has a 12 dp gap above it, 10 to the tab '
+      'bar, and lines up with the tab bar 16 from each side', (tester) async {
     await playThenLeave(tester);
 
     final card = tester.getRect(_card);
-    expect(tester.getTopLeft(_navigationBar).dy - card.bottom, 12);
+    final tabs = tester.getRect(_navigationBar);
+    expect(tabs.top - card.bottom, 10);
     expect(card.top - tester.getTopLeft(nowPlayingBar).dy, 12);
+    expect(card.left, 16);
+    expect(tabs.left, card.left);
     expect(_clipsAboveCard(tester), isFalse);
   });
 

@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/components/app_glyph.dart';
 import 'package:scaredy_cat/ui/navigation/app_destination.dart';
 import 'package:scaredy_cat/ui/navigation/movie_search_button.dart';
 import 'package:scaredy_cat/ui/screens/about_screen.dart';
@@ -10,21 +10,18 @@ import 'package:scaredy_cat/ui/settings/settings_sections.dart';
 final List<AppDestination> appDestinations = [
   AppDestination(
     label: 'Movies',
-    icon: Icons.movie_outlined,
-    selectedIcon: Icons.movie,
+    glyph: AppGlyph.movies,
     builder: (_) => const MainScreen(),
     dockAction: (_) => const MovieSearchButton(),
   ),
   AppDestination(
     label: 'Settings',
-    icon: Icons.settings_outlined,
-    selectedIcon: Icons.settings,
+    glyph: AppGlyph.settings,
     builder: (_) => SettingsScreen(sections: settingsSections),
   ),
   AppDestination(
     label: 'About',
-    icon: Icons.info_outline,
-    selectedIcon: Icons.info,
+    glyph: AppGlyph.about,
     builder: (_) => const AboutScreen(),
   ),
 ];

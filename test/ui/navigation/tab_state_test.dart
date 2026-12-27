@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/movie_card.dart';
+import 'package:scaredy_cat/ui/navigation/glass_tab_bar.dart';
 import 'package:scaredy_cat/ui/screens/about_screen.dart';
 import 'package:scaredy_cat/ui/screens/movies_screen.dart';
 
@@ -19,7 +19,7 @@ void main() {
     await AppHarness(SampleMovies.two).pump(tester);
     await searchMovies(tester, 'haunt');
 
-    expect(find.byType(NavigationBar), findsNothing);
+    expect(find.byType(GlassTabBar), findsNothing);
     expect(shownTitles(tester), [SampleMovies.haunting.title]);
 
     await closeSearch(tester);

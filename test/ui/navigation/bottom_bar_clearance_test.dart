@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:scaredy_cat/application/settings_save_status.dart';
 import 'package:scaredy_cat/ui/app_shell.dart';
+import 'package:scaredy_cat/ui/components/app_glyph.dart';
 import 'package:scaredy_cat/ui/components/movie_card.dart';
 import 'package:scaredy_cat/ui/navigation/app_destination.dart';
 import 'package:scaredy_cat/ui/navigation/tab_dock.dart';
@@ -74,8 +75,7 @@ void main() {
     addTearDown(saveStatus.dispose);
     final settings = AppDestination(
       label: 'Settings',
-      icon: Icons.settings,
-      selectedIcon: Icons.settings,
+      glyph: AppGlyph.about,
       builder: (_) =>
           SettingsScreen(sections: [sampleSection('Long', rowCount: 12)]),
     );

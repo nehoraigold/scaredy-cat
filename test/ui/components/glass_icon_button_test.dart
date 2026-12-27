@@ -1,23 +1,25 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/components/app_glyph.dart';
 import 'package:scaredy_cat/ui/components/glass_icon_button.dart';
 import 'package:scaredy_cat/ui/components/glass_surface.dart';
+import 'package:scaredy_cat/ui/components/glyph_icon.dart';
 import 'package:scaredy_cat/ui/theme/app_radius.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 
+import '../find_glyph.dart';
 import '../record_platform_messages.dart';
 import 'component_harness.dart';
 
 const _label = 'Search movies';
 
 void main() {
-  testWidgets('AC-32: a round dock-sized glass button, 48 dp or more', (
-    tester,
-  ) async {
+  testWidgets('AC-32: a round dock-sized glass button, 48 dp or more, with '
+      'a white glyph', (tester) async {
     await pumpComponent(
       tester,
       GlassIconButton(
-        icon: Icons.search_rounded,
+        glyph: AppGlyph.search,
         semanticLabel: _label,
         onPressed: () {},
       ),
@@ -30,11 +32,11 @@ void main() {
       tester.widget<GlassSurface>(find.byType(GlassSurface)).borderRadius,
       BorderRadius.circular(AppRadius.capsule),
     );
-    final icon = tester.widget<Icon>(find.byIcon(Icons.search_rounded));
-    expect(icon.size, AppSizes.dockIcon);
+    final glyph = findGlyph(AppGlyph.search);
+    expect(tester.getSize(glyph), const Size.square(AppSizes.dockIcon));
     expect(
-      icon.color,
-      appTheme(tester, find.byType(GlassIconButton)).colorScheme.secondary,
+      tester.widget<GlyphIcon>(glyph).color,
+      appTheme(tester, find.byType(GlassIconButton)).colorScheme.onSurface,
     );
   });
 
@@ -46,7 +48,7 @@ void main() {
     await pumpComponent(
       tester,
       GlassIconButton(
-        icon: Icons.close_rounded,
+        glyph: AppGlyph.close,
         semanticLabel: _label,
         onPressed: () => presses++,
       ),

@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/theme/app_color_scheme.dart';
-import 'package:scaredy_cat/ui/theme/app_navigation_bar_theme.dart';
 import 'package:scaredy_cat/ui/theme/app_switch_theme.dart';
 import 'package:scaredy_cat/ui/theme/app_typography.dart';
 
@@ -10,10 +9,6 @@ abstract final class AppTheme {
     useMaterial3: true,
     colorScheme: AppColorScheme.dark,
     textTheme: AppTypography.textTheme,
-    navigationBarTheme: AppNavigationBarTheme.of(
-      AppColorScheme.dark,
-      AppTypography.textTheme,
-    ),
     switchTheme: AppSwitchTheme.of(AppColorScheme.dark),
     filledButtonTheme: const FilledButtonThemeData(style: _silent),
     elevatedButtonTheme: const ElevatedButtonThemeData(style: _silent),

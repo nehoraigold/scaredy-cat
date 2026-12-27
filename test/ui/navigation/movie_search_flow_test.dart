@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:scaredy_cat/application/movie_search.dart';
 import 'package:scaredy_cat/ui/components/movie_search_field.dart';
+import 'package:scaredy_cat/ui/navigation/glass_tab_bar.dart';
 import 'package:scaredy_cat/ui/navigation/movie_search_button.dart';
 import 'package:scaredy_cat/ui/screens/movies_screen.dart';
 
@@ -30,7 +31,7 @@ void main() {
     tester,
   ) async {
     await AppHarness(SampleMovies.two).pump(tester);
-    final tabs = tester.getRect(find.byType(NavigationBar));
+    final tabs = tester.getRect(find.byType(GlassTabBar));
     expect(tester.getRect(_searchButton).left, greaterThan(tabs.right));
 
     await tapTab(tester, 'Settings');
@@ -52,7 +53,7 @@ void main() {
     final input = tester.widget<EditableText>(find.byType(EditableText));
     expect(input.focusNode.hasFocus, isTrue);
     expect(_closeButton, findsOneWidget);
-    expect(find.byType(NavigationBar), findsNothing);
+    expect(find.byType(GlassTabBar), findsNothing);
     expect(_searchButton, findsNothing);
   });
 
@@ -84,7 +85,7 @@ void main() {
     await closeSearch(tester);
 
     expect(find.byType(MovieSearchField), findsNothing);
-    expect(find.byType(NavigationBar), findsOneWidget);
+    expect(find.byType(GlassTabBar), findsOneWidget);
     expect(_searchButton, findsOneWidget);
     expect(shownTitles(tester), [
       for (final movie in SampleMovies.two) movie.title,
@@ -120,7 +121,7 @@ void main() {
       ..close();
     await tester.pumpAndSettle();
     expect(_searchOf(tester).isOpen, isFalse);
-    expect(find.byType(NavigationBar), findsOneWidget);
+    expect(find.byType(GlassTabBar), findsOneWidget);
 
     await openSearch(tester);
     const typed = 'the haunting of a hill';

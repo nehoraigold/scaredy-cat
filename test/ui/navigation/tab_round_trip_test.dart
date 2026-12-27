@@ -2,9 +2,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/domain/movie_load_failure.dart';
 import 'package:scaredy_cat/ui/app_shell.dart';
+import 'package:scaredy_cat/ui/components/app_glyph.dart';
 import 'package:scaredy_cat/ui/components/movie_card.dart';
 import 'package:scaredy_cat/ui/components/movie_load_error_view.dart';
 import 'package:scaredy_cat/ui/navigation/app_destination.dart';
+import 'package:scaredy_cat/ui/navigation/glass_tab_bar.dart';
 import 'package:scaredy_cat/ui/navigation/movie_route.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 import 'package:scaredy_cat/ui/screens/movies_screen.dart';
@@ -15,8 +17,7 @@ import '../material_app_harness.dart';
 
 AppDestination _tabWithTile(String label) => AppDestination(
   label: label,
-  icon: Icons.circle_outlined,
-  selectedIcon: Icons.circle,
+  glyph: AppGlyph.about,
   builder: (_) => Column(
     children: [
       Text('$label screen'),
@@ -31,7 +32,7 @@ AppDestination _tabWithTile(String label) => AppDestination(
 );
 
 int _selectedIndex(WidgetTester tester) =>
-    tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex;
+    tester.widget<GlassTabBar>(find.byType(GlassTabBar)).selectedIndex;
 
 Future<void> _tapAndSettle(WidgetTester tester, Finder finder) async {
   await tester.tap(finder);

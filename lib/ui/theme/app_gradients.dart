@@ -59,6 +59,14 @@ abstract final class AppGradients {
     colors: [AppColors.glassAccentSolid, AppColors.glassAccentDeepSolid],
   );
 
+  /// The dark fade over the content and under the bottom bars, so the glass
+  /// stays readable over bright rows.
+  static const Gradient bottomFade = LinearGradient(
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    colors: [AppColors.bottomFadeTop, AppColors.bottomFadeBottom],
+  );
+
   static const Gradient timerRing = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
