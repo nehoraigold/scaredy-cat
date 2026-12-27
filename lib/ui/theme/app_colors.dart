@@ -35,6 +35,18 @@ abstract final class AppColors {
   static const Color ringStart = Color(0xFF9D51FA);
   static const Color ringEnd = Color(0xFF7C32EF);
 
+  /// Glass tints. Opaque enough that text on them keeps 4.5:1 even with
+  /// white behind the blur; the `Solid` twins replace them without blur.
+  static const Color glass = Color(0xEB2A1B40);
+  static const Color glassDeep = Color(0xEB170E25);
+  static const Color glassAccent = Color(0xF2421F86);
+  static const Color glassAccentDeep = Color(0xF22E145E);
+  static const Color glassAccentSolid = Color(0xFF421F86);
+  static const Color glassAccentDeepSolid = Color(0xFF2E145E);
+
+  /// The thin light edge round every glass surface.
+  static const Color glassEdge = Color(0x24FFFFFF);
+
   /// Black, because a lighter shadow would glow on the dark background.
   static const Color shadow = Color(0x99000000);
 }

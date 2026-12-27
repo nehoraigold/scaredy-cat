@@ -36,6 +36,29 @@ abstract final class AppGradients {
     colors: [AppColors.accentFill, AppColors.accentFillDeep],
   );
 
+  /// The tab bar, round buttons and search field, over a backdrop blur.
+  static const Gradient glass = LinearGradient(
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    colors: [AppColors.glass, AppColors.glassDeep],
+  );
+
+  /// [glass] without see-through, for when the blur is off.
+  static const Gradient glassSolid = card;
+
+  /// The now-playing bar: brighter violet, so it stands apart from the list.
+  static const Gradient glassAccent = LinearGradient(
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    colors: [AppColors.glassAccent, AppColors.glassAccentDeep],
+  );
+
+  static const Gradient glassAccentSolid = LinearGradient(
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    colors: [AppColors.glassAccentSolid, AppColors.glassAccentDeepSolid],
+  );
+
   static const Gradient timerRing = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,

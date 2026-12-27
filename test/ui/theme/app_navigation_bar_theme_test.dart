@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/theme/app_color_scheme.dart';
 import 'package:scaredy_cat/ui/theme/app_navigation_bar_theme.dart';
+import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_theme.dart';
 import 'package:scaredy_cat/ui/theme/app_typography.dart';
 
@@ -12,10 +13,13 @@ const _unselected = <WidgetState>{};
 void main() {
   final theme = AppNavigationBarTheme.of(_colors, AppTypography.textTheme);
 
-  test('AC-14: the bar is flat on surfaceContainer', () {
-    expect(theme.backgroundColor, _colors.surfaceContainer);
+  test('AC-14, #200: the bar is flat and transparent inside its glass, '
+      'dock high, with a pill indicator', () {
+    expect(theme.backgroundColor, Colors.transparent);
     expect(theme.elevation, 0);
+    expect(theme.height, AppSizes.dock);
     expect(theme.indicatorColor, _colors.surfaceContainerHighest);
+    expect(theme.indicatorShape, const StadiumBorder());
     expect(theme.labelBehavior, NavigationDestinationLabelBehavior.alwaysShow);
   });
 

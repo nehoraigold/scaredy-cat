@@ -1,8 +1,10 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 
-/// The bottom navigation bar's look. The selected tab is `secondary` with a
-/// heavier label, so selection shows by weight and icon shape, not color
-/// alone.
+/// The bottom navigation bar's look. It is transparent, because the glass
+/// capsule around it paints the fill. The selected tab sits in a pill and is
+/// `secondary` with a heavier label, so selection shows by weight and icon
+/// shape, not color alone.
 ///
 /// The state properties are maps rather than closures, so two builds of the
 /// theme compare equal.
@@ -11,9 +13,11 @@ abstract final class AppNavigationBarTheme {
 
   static NavigationBarThemeData of(ColorScheme colors, TextTheme text) =>
       NavigationBarThemeData(
-        backgroundColor: colors.surfaceContainer,
+        backgroundColor: Colors.transparent,
         elevation: 0,
+        height: AppSizes.dock,
         indicatorColor: colors.surfaceContainerHighest,
+        indicatorShape: const StadiumBorder(),
         labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
         iconTheme: WidgetStateProperty.fromMap({
           WidgetState.selected: IconThemeData(color: colors.secondary),
