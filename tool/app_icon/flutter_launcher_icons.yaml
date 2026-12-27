@@ -1,4 +1,4 @@
-# Generates every app icon from the two PNGs in this folder (why: #159).
+# Generates every app icon from the three PNGs in this folder (why: #159).
 # Run from the repo root:
 #   dart pub global activate flutter_launcher_icons
 #   dart pub global run flutter_launcher_icons -f tool/app_icon/flutter_launcher_icons.yaml
@@ -21,6 +21,7 @@ flutter_launcher_icons:
   remove_alpha_ios: true
   web:
     generate: true
-    image_path: "tool/app_icon/icon.png"
+    # Smaller than icon.png, so a circular maskable icon never clips the cat.
+    image_path: "tool/app_icon/icon_web.png"
     background_color: "#08090D"
     theme_color: "#08090D"

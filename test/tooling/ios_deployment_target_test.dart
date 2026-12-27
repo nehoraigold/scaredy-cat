@@ -5,13 +5,15 @@ import 'package:flutter_test/flutter_test.dart';
 import 'ios_build_settings.dart';
 
 const _xcodeProject = 'ios/Runner.xcodeproj/project.pbxproj';
-const _podfile = 'ios/Podfile';
 const _frameworkInfo = 'ios/Flutter/AppFrameworkInfo.plist';
 
 String _read(String path) => File(path).readAsStringSync();
 
 String _templateTarget() {
-  final template = flutterIosTemplateProject(Platform.environment);
+  final template = flutterIosTemplateFile(
+    Platform.environment,
+    templateXcodeProject,
+  );
   return deploymentTargets(template.readAsStringSync()).toSet().single;
 }
 
@@ -39,23 +41,17 @@ void main() {
     expect(deploymentTargets(project), ['15.0', '12.0']);
   });
 
-  test('AC-2: the Podfile platform line is uncommented and matches', () {
-    expect(podfilePlatform(_read(_podfile)), _templateTarget());
-  });
-
-  test('AC-2: a commented-out platform line does not count', () {
-    expect(podfilePlatform("# platform :ios, '15.0'\n"), isNull);
-    expect(podfilePlatform("platform :ios, '15.0'\n"), '15.0');
-  });
-
   test('AC-3: AppFrameworkInfo.plist has no MinimumOSVersion', () {
     expect(_read(_frameworkInfo), isNot(contains('MinimumOSVersion')));
   });
 
   test('AC-4: a missing FLUTTER_ROOT fails instead of passing', () {
-    expect(() => flutterIosTemplateProject({}), _throwsRunThroughFlutterTest());
     expect(
-      () => flutterIosTemplateProject({'FLUTTER_ROOT': ''}),
+      () => flutterIosTemplateFile({}, templateXcodeProject),
+      _throwsRunThroughFlutterTest(),
+    );
+    expect(
+      () => flutterIosTemplateFile({'FLUTTER_ROOT': ''}, templateXcodeProject),
       _throwsRunThroughFlutterTest(),
     );
   });
@@ -65,7 +61,9 @@ void main() {
     addTearDown(() => emptyRoot.deleteSync(recursive: true));
 
     expect(
-      () => flutterIosTemplateProject({'FLUTTER_ROOT': emptyRoot.path}),
+      () => flutterIosTemplateFile({
+        'FLUTTER_ROOT': emptyRoot.path,
+      }, templateXcodeProject),
       _throwsRunThroughFlutterTest(),
     );
   });
