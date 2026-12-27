@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/glass_surface.dart';
 import 'package:scaredy_cat/ui/navigation/app_destination.dart';
-import 'package:scaredy_cat/ui/theme/app_sizes.dart';
+import 'package:scaredy_cat/ui/theme/app_radius.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
 /// The floating glass tab bar, with the selected tab's round glass action,
@@ -14,7 +14,7 @@ class TabDock extends StatelessWidget {
     super.key,
   });
 
-  static final _capsule = BorderRadius.circular(AppSizes.dock / 2);
+  static final _capsule = BorderRadius.circular(AppRadius.capsule);
 
   final List<AppDestination> destinations;
   final int selectedIndex;

@@ -20,15 +20,21 @@ abstract final class AppNavigationBarTheme {
         indicatorShape: const StadiumBorder(),
         labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
         iconTheme: WidgetStateProperty.fromMap({
-          WidgetState.selected: IconThemeData(color: colors.secondary),
-          WidgetState.any: IconThemeData(color: colors.onSurfaceVariant),
+          WidgetState.selected: IconThemeData(
+            size: AppSizes.dockIcon,
+            color: colors.secondary,
+          ),
+          WidgetState.any: IconThemeData(
+            size: AppSizes.dockIcon,
+            color: colors.onSurfaceVariant,
+          ),
         }),
         labelTextStyle: WidgetStateProperty.fromMap({
-          WidgetState.selected: text.labelLarge?.copyWith(
+          WidgetState.selected: text.labelMedium?.copyWith(
             color: colors.secondary,
             fontWeight: _selectedLabelWeight,
           ),
-          WidgetState.any: text.labelLarge?.copyWith(
+          WidgetState.any: text.labelMedium?.copyWith(
             color: colors.onSurfaceVariant,
           ),
         }),

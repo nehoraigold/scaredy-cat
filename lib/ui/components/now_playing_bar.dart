@@ -44,7 +44,7 @@ class NowPlayingBar extends StatefulWidget {
 }
 
 class _NowPlayingBarState extends State<NowPlayingBar> {
-  static final _radius = BorderRadius.circular(AppRadius.card);
+  static final _radius = BorderRadius.circular(AppRadius.capsule);
 
   String get _label => PlaybackPhaseLabel.of(widget.phase);
 

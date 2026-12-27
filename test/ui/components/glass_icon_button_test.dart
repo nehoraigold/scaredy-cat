@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/glass_icon_button.dart';
 import 'package:scaredy_cat/ui/components/glass_surface.dart';
+import 'package:scaredy_cat/ui/theme/app_radius.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 
 import '../record_platform_messages.dart';
@@ -27,9 +28,10 @@ void main() {
     expect(size.width, greaterThanOrEqualTo(48));
     expect(
       tester.widget<GlassSurface>(find.byType(GlassSurface)).borderRadius,
-      BorderRadius.circular(AppSizes.dock / 2),
+      BorderRadius.circular(AppRadius.capsule),
     );
     final icon = tester.widget<Icon>(find.byIcon(Icons.search_rounded));
+    expect(icon.size, AppSizes.dockIcon);
     expect(
       icon.color,
       appTheme(tester, find.byType(GlassIconButton)).colorScheme.secondary,

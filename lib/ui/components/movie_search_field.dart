@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/glass_surface.dart';
+import 'package:scaredy_cat/ui/theme/app_radius.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 import 'package:scaredy_cat/ui/theme/app_typography.dart';
@@ -11,7 +12,7 @@ class MovieSearchField extends StatelessWidget {
 
   static const hint = 'Search movies';
 
-  static final _capsule = BorderRadius.circular(AppSizes.dock / 2);
+  static final _capsule = BorderRadius.circular(AppRadius.capsule);
 
   final ValueChanged<String> onChanged;
 
@@ -40,6 +41,7 @@ class MovieSearchField extends StatelessWidget {
       border: InputBorder.none,
       prefixIcon: Icon(
         Icons.search_rounded,
+        size: AppSizes.dockIcon,
         color: theme.colorScheme.secondary,
       ),
       contentPadding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),

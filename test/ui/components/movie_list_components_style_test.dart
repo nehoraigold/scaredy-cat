@@ -38,7 +38,7 @@ void main() {
     );
     expect(
       tester.widget<GlassSurface>(glass).borderRadius,
-      BorderRadius.circular(AppSizes.dock / 2),
+      BorderRadius.circular(AppRadius.capsule),
     );
     expect(
       tester.getSize(find.byType(MovieSearchField)).height,
