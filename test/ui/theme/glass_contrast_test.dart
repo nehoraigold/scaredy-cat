@@ -10,9 +10,10 @@ import 'glass_backdrops.dart';
 const _scheme = AppColorScheme.dark;
 const _minimum = 4.5;
 
-/// WCAG's minimum for large text (bold 14 pt and up), which the 26 dp bold
-/// now-playing time is.
-const _largeTextMinimum = 3.0;
+/// The owner's exception for the imminent now-playing time only: it keeps the
+/// mockup's red and glass and scores 3.65:1, so this floor stops it getting
+/// worse. It's large text (26 dp bold), above WCAG's 3:1 for that.
+const _imminentTimeMinimum = 3.6;
 
 /// Every foreground drawn on each tint, with the contrast it needs: the tab
 /// labels and glyphs, the white glyphs and search text, the search hint, and
@@ -29,7 +30,7 @@ final _foregrounds = <GlassTint, Map<String, (Color, double)>>{
     'onSurface': (_scheme.onSurface, _minimum),
     'onAccentMuted': (AppGlassColors.onAccentMuted, _minimum),
     'secondary': (_scheme.secondary, _minimum),
-    'imminent time (error)': (_scheme.error, _largeTextMinimum),
+    'imminent time (error)': (_scheme.error, _imminentTimeMinimum),
   },
 };
 
