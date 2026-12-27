@@ -17,6 +17,8 @@ import '../fakes/recording_tap_feedback.dart';
 class AppHarness {
   AppHarness(List<Movie> movies) : reader = FakeMovieReader.returning(movies);
 
+  AppHarness.reading(this.reader);
+
   final FakeMovieReader reader;
   final alert = RecordingJumpScareAlert();
   final hapticDevice = RecordingHapticDevice();

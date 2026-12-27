@@ -1,0 +1,147 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/domain/movie_load_failure.dart';
+import 'package:scaredy_cat/ui/app_shell.dart';
+import 'package:scaredy_cat/ui/components/movie_card.dart';
+import 'package:scaredy_cat/ui/components/movie_load_error_view.dart';
+import 'package:scaredy_cat/ui/components/screen_background.dart';
+import 'package:scaredy_cat/ui/components/status_view.dart';
+import 'package:scaredy_cat/ui/screens/movie_screen.dart';
+import 'package:scaredy_cat/ui/screens/ready_screen.dart';
+import 'package:scaredy_cat/ui/theme/app_gradients.dart';
+
+import '../../fakes/fake_movie_reader.dart';
+import '../../fakes/sample_movies.dart';
+import '../app_harness.dart';
+import '../watch_movie.dart';
+
+const _movie = SampleMovies.haunting;
+
+/// The [ScreenBackground] that is the nearest ancestor of [content].
+ScreenBackground _backgroundOf(WidgetTester tester, Finder content) =>
+    tester.widget<ScreenBackground>(
+      find.ancestor(of: content, matching: find.byType(ScreenBackground)).first,
+    );
+
+/// Checks that [screen]'s background paints [gradient], sits outside every
+/// [SafeArea] and reaches the top of the viewport.
+void _expectBackground(WidgetTester tester, Finder screen, Gradient gradient) {
+  final background = find
+      .descendant(of: screen, matching: find.byType(ScreenBackground))
+      .first;
+  expect(tester.widget<ScreenBackground>(background).gradient, gradient);
+  expect(
+    find.ancestor(of: background, matching: find.byType(SafeArea)),
+    findsNothing,
+  );
+  expect(tester.getTopLeft(background).dy, 0);
+}
+
+/// The opaque fill [screen]'s [Scaffold] paints.
+Color _scaffoldFill(WidgetTester tester, Finder screen) => tester
+    .widget<Material>(
+      find
+          .descendant(
+            of: find.descendant(of: screen, matching: find.byType(Scaffold)),
+            matching: find.byType(Material),
+          )
+          .first,
+    )
+    .color!;
+
+Future<AppHarness> _openMovie(WidgetTester tester) async {
+  final app = AppHarness(SampleMovies.two);
+  await app.pump(tester);
+  await app.openMovie(tester, _movie.title);
+  return app;
+}
+
+void main() {
+  testWidgets('#199 AC-5: the shell paints the background gradient', (
+    tester,
+  ) async {
+    await AppHarness(SampleMovies.two).pump(tester);
+
+    _expectBackground(tester, find.byType(AppShell), AppGradients.background);
+  });
+
+  testWidgets('#199 AC-5: the idle Movie screen paints it too', (tester) async {
+    await _openMovie(tester);
+
+    _expectBackground(
+      tester,
+      find.byType(MovieScreen),
+      AppGradients.background,
+    );
+  });
+
+  testWidgets('#199 AC-5: the Ready screen paints it too', (tester) async {
+    await _openMovie(tester);
+    await openReadyScreen(tester);
+
+    _expectBackground(
+      tester,
+      find.byType(ReadyScreen),
+      AppGradients.background,
+    );
+  });
+
+  testWidgets('#199 AC-6: the timer paints the fainter timer gradient', (
+    tester,
+  ) async {
+    await _openMovie(tester);
+    await watchMovie(tester);
+
+    _expectBackground(
+      tester,
+      find.byType(MovieScreen),
+      AppGradients.timerBackground,
+    );
+  });
+
+  testWidgets('#199 AC-7: every scaffold paints the opaque surface', (
+    tester,
+  ) async {
+    void expectSurface(Type screen) {
+      final finder = find.byType(screen);
+      final fill = _scaffoldFill(tester, finder);
+      expect(fill, Theme.of(tester.element(finder)).colorScheme.surface);
+      expect(fill.a, 1.0, reason: '$screen');
+    }
+
+    final app = AppHarness(SampleMovies.two);
+    await app.pump(tester);
+    expectSurface(AppShell);
+    await app.openMovie(tester, _movie.title);
+    expectSurface(MovieScreen);
+    await openReadyScreen(tester);
+    expectSurface(ReadyScreen);
+  });
+
+  testWidgets('#199 E-2: a pushed route is opaque mid-transition', (
+    tester,
+  ) async {
+    await AppHarness(SampleMovies.two).pump(tester);
+
+    await tester.tap(find.widgetWithText(MovieCard, _movie.title));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+
+    expect(_scaffoldFill(tester, find.byType(MovieScreen)).a, 1.0);
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets('#199 E-4: the load error and empty states show the gradient', (
+    tester,
+  ) async {
+    await AppHarness.reading(
+      FakeMovieReader.failing(const MovieNetworkFailure()),
+    ).pump(tester);
+    final error = find.byType(MovieLoadErrorView);
+    expect(_backgroundOf(tester, error).gradient, AppGradients.background);
+
+    await AppHarness(const []).pump(tester);
+    final empty = find.byType(StatusView);
+    expect(_backgroundOf(tester, empty).gradient, AppGradients.background);
+  });
+}

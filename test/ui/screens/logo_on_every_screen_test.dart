@@ -7,6 +7,7 @@ import 'package:scaredy_cat/ui/components/logo_expression.dart';
 import 'package:scaredy_cat/ui/components/movie_list_loading_view.dart';
 import 'package:scaredy_cat/ui/components/movie_load_error_view.dart';
 import 'package:scaredy_cat/ui/components/scaredy_cat_logo.dart';
+import 'package:scaredy_cat/ui/theme/app_gradients.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 
 import '../../architecture/source_file.dart';
@@ -48,17 +49,17 @@ Iterable<String> _svgAssetPaths(WidgetTester tester) => tester
     .widgetList<SvgPicture>(find.byType(SvgPicture))
     .map((picture) => (picture.bytesLoader as SvgAssetLoader).assetName);
 
-/// The first fill painted behind [logo], or `null` if nothing paints one.
-/// A gradient counts as transparent, so it never passes for the background.
-Color? _fillBehind(Element logo) {
-  Color? fill;
+/// The first fill painted behind [logo], a [Color] or a [Gradient], or `null`
+/// if nothing paints one.
+Object? _fillBehind(Element logo) {
+  Object? fill;
   logo.visitAncestorElements((ancestor) {
     fill = switch (ancestor.widget) {
       Material(:final type) when type == MaterialType.transparency => null,
       Material(:final color) => color,
       ColoredBox(:final color) => color,
-      DecoratedBox(decoration: BoxDecoration(gradient: _?)) =>
-        Colors.transparent,
+      DecoratedBox(decoration: BoxDecoration(:final Gradient gradient)) =>
+        gradient,
       DecoratedBox(decoration: BoxDecoration(:final color)) => color,
       _ => null,
     };
@@ -88,6 +89,8 @@ void main() {
       expect(_noFurPaths, containsAll(paths));
     });
 
+    // #199: the background gradient is allowed too, but never a card or a
+    // light fill.
     testWidgets('#169 AC-3, AC-11: $name keeps its sizes, on background', (
       tester,
     ) async {
@@ -98,7 +101,10 @@ void main() {
       for (final logo in logos) {
         final size = _isInHeader(logo) ? AppSizes.logoMark : AppSizes.logoHero;
         expect((logo.widget as ScaredyCatLogo).size, size);
-        expect(_fillBehind(logo), Theme.of(logo).colorScheme.surface);
+        expect(
+          _fillBehind(logo),
+          anyOf(Theme.of(logo).colorScheme.surface, AppGradients.background),
+        );
       }
     });
   }
