@@ -1,8 +1,15 @@
 import 'dart:io';
 
-/// The pinned Flutter's iOS app template project, found through
-/// `FLUTTER_ROOT` in [environment], which `flutter test` always sets.
-File flutterIosTemplateProject(Map<String, String> environment) {
+/// The pinned Flutter iOS app template's Xcode project.
+const templateXcodeProject = 'Runner.xcodeproj/project.pbxproj.tmpl';
+
+/// The file at [relativePath] (`/`-separated) in the pinned Flutter's iOS app
+/// template, found through `FLUTTER_ROOT` in [environment], which
+/// `flutter test` always sets.
+File flutterIosTemplateFile(
+  Map<String, String> environment,
+  String relativePath,
+) {
   final flutterRoot = environment['FLUTTER_ROOT'];
   if (flutterRoot == null || flutterRoot.isEmpty) {
     throw StateError(
@@ -17,13 +24,12 @@ File flutterIosTemplateProject(Map<String, String> environment) {
       'templates',
       'app',
       'ios.tmpl',
-      'Runner.xcodeproj',
-      'project.pbxproj.tmpl',
+      ...relativePath.split('/'),
     ].join(Platform.pathSeparator),
   );
   if (!template.existsSync()) {
     throw StateError(
-      'No iOS app template at ${template.path}: '
+      'No iOS app template file at ${template.path}: '
       'tooling tests must run through `flutter test`.',
     );
   }
