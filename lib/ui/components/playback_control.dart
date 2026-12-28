@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/app_glyph.dart';
+import 'package:scaredy_cat/ui/components/fade_switcher.dart';
 import 'package:scaredy_cat/ui/components/glyph_icon.dart';
 import 'package:scaredy_cat/ui/components/raised_surface.dart';
 import 'package:scaredy_cat/ui/theme/app_elevation.dart';
@@ -45,12 +46,20 @@ class PlaybackControl extends StatelessWidget {
           shape: const CircleBorder(),
           backgroundColor: AppSurfaceColors.raisedButtonFill,
         ),
-        icon: GlyphIcon(
-          isPlaying ? AppGlyph.pause : AppGlyph.play,
-          color: Theme.of(context).colorScheme.onPrimary,
-          size: const Size.square(AppSizes.playbackControlIcon),
-        ),
+        icon: FadeSwitcher(child: _glyph(context)),
       ),
     ),
   );
+
+  // Keyed by the glyph, so play ⇄ pause cross-fades while the tooltip and
+  // semantics switch at once.
+  Widget _glyph(BuildContext context) {
+    final glyph = isPlaying ? AppGlyph.pause : AppGlyph.play;
+    return GlyphIcon(
+      glyph,
+      key: ValueKey(glyph),
+      color: Theme.of(context).colorScheme.onPrimary,
+      size: const Size.square(AppSizes.playbackControlIcon),
+    );
+  }
 }

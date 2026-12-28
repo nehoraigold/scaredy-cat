@@ -73,6 +73,8 @@ void main() {
           isPlaying = !isPlaying;
         },
       );
+      // #229: the old glyph fades out first.
+      await tester.pumpAndSettle();
       shown.add(_play.evaluate().isNotEmpty);
       await tester.tap(_control);
     }

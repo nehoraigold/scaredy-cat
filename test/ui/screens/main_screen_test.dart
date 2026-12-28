@@ -38,7 +38,8 @@ void main() {
     tester,
   ) async {
     await tester.pumpWidget(MainScreenHarness(FakeMovieReader.returning([])));
-    await tester.pump();
+    // #229: the loading view fades out.
+    await tester.pumpAndSettle();
 
     expect(tester.takeException(), isNull);
     expect(find.byType(MovieLoadErrorView), findsNothing);
@@ -51,7 +52,7 @@ void main() {
     expect(find.text(_loadingText), findsOneWidget);
 
     reader.fail(const MovieNetworkFailure());
-    await tester.pump();
+    await tester.pumpAndSettle();
 
     expect(tester.takeException(), isNull);
     expect(find.byType(MovieLoadErrorView), findsOneWidget);

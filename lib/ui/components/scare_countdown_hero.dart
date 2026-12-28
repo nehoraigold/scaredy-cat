@@ -3,6 +3,7 @@ import 'package:scaredy_cat/application/playback_phase.dart';
 import 'package:scaredy_cat/domain/scare_countdown.dart';
 import 'package:scaredy_cat/ui/components/app_glyph.dart';
 import 'package:scaredy_cat/ui/components/elapsed_line.dart';
+import 'package:scaredy_cat/ui/components/fade_switcher.dart';
 import 'package:scaredy_cat/ui/components/glyph_icon.dart';
 import 'package:scaredy_cat/ui/formatting/describe_duration.dart';
 import 'package:scaredy_cat/ui/formatting/format_duration.dart';
@@ -43,7 +44,7 @@ class ScareCountdownHero extends StatelessWidget {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        _HeroLabel(phase),
+        FadeSwitcher(child: _HeroLabel(phase, key: _fadeGroupOf(phase))),
         if (isFinished) ...const [_finishedGap, _FinishedIcon(), _finishedGap],
         if (!isFinished && countdown != null)
           Flexible(child: _CountdownNumber(countdown)),
@@ -51,12 +52,20 @@ class ScareCountdownHero extends StatelessWidget {
       ],
     );
   }
+
+  // Pause, resume and finishing cross-fade the label; the changes while
+  // running, such as the red "Jump scare now", stay cuts.
+  static ValueKey<PlaybackPhase> _fadeGroupOf(PlaybackPhase phase) =>
+      ValueKey(switch (phase) {
+        PlaybackPhase.paused || PlaybackPhase.finished => phase,
+        _ => PlaybackPhase.counting,
+      });
 }
 
 /// A live region, so a screen reader announces each new label once, when it
 /// appears, instead of the number every second.
 class _HeroLabel extends StatelessWidget {
-  const _HeroLabel(this.phase);
+  const _HeroLabel(this.phase, {super.key});
 
   final PlaybackPhase phase;
 

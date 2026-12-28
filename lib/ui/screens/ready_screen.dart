@@ -7,6 +7,7 @@ import 'package:scaredy_cat/ui/components/bottom_fade.dart';
 import 'package:scaredy_cat/ui/components/primary_action_button.dart';
 import 'package:scaredy_cat/ui/components/screen_background.dart';
 import 'package:scaredy_cat/ui/navigation/floating_bottom_bar.dart';
+import 'package:scaredy_cat/ui/navigation/screen_slide_route.dart';
 import 'package:scaredy_cat/ui/screens/ready_screen/ready_checks.dart';
 import 'package:scaredy_cat/ui/screens/ready_screen/ready_layout.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
@@ -44,10 +45,12 @@ class ReadyScreen extends StatelessWidget {
   );
 
   // Once Start or Back has popped this route, a second tap in the same frame
-  // would otherwise pop the Movie screen too.
+  // would otherwise pop the Movie screen too. Start pops in place because the
+  // Movie screen below has already switched to the timer, so leaving reads
+  // as a cross-fade to it.
   void _start(BuildContext context) {
     if (ModalRoute.isCurrentOf(context) != true) return;
     context.read<PlaybackController>().start();
-    Navigator.of(context).pop();
+    ScreenSlideRoute.popInPlace(context);
   }
 }

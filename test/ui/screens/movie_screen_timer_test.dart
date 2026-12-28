@@ -83,12 +83,13 @@ void main() {
     );
 
     await tester.tap(find.byTooltip(PlaybackControl.pauseLabel));
-    await tester.pump();
+    // #229: the glyphs cross-fade.
+    await tester.pumpAndSettle();
     expect(app.clock.isRunning, isFalse);
     expect(findGlyph(AppGlyph.play), findsOneWidget);
 
     await tester.tap(find.byTooltip(PlaybackControl.playLabel));
-    await tester.pump();
+    await tester.pumpAndSettle();
     expect(app.clock.isRunning, isTrue);
     expect(findGlyph(AppGlyph.pause), findsOneWidget);
   });

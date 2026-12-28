@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/application/playback_controller.dart';
 import 'package:scaredy_cat/application/playback_status.dart';
+import 'package:scaredy_cat/ui/components/fade_switcher.dart';
 import 'package:scaredy_cat/ui/components/primary_action_button.dart';
 import 'package:scaredy_cat/ui/components/screen_header.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/movie_timer_controls.dart';
@@ -36,7 +37,7 @@ class MovieTimerLayout extends StatelessWidget {
       children: [
         ScreenHeader(title: title, maxLines: _isLargeText(context) ? 1 : 2),
         Expanded(child: MovieTimerDial(playback)),
-        _bottomBlock(context),
+        FadeSwitcher(child: _bottomBlock(context)),
       ],
     ),
   );

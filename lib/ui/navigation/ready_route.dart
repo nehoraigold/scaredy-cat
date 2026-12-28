@@ -8,6 +8,7 @@ import 'package:scaredy_cat/application/movie_selection.dart';
 import 'package:scaredy_cat/domain/background_warning_permission.dart';
 import 'package:scaredy_cat/domain/haptic_device.dart';
 import 'package:scaredy_cat/domain/movie.dart';
+import 'package:scaredy_cat/ui/navigation/screen_slide_route.dart';
 import 'package:scaredy_cat/ui/screens/ready_screen.dart';
 
 /// The page between a movie and its timer, pushed over the Movie screen.
@@ -16,7 +17,7 @@ import 'package:scaredy_cat/ui/screens/ready_screen.dart';
 /// [BackgroundWarningCheck], disposed with the route, so a check never
 /// carries over from an earlier visit, and a permission changed in the phone
 /// settings shows on the next visit.
-class ReadyRoute extends MaterialPageRoute<void> {
+class ReadyRoute extends ScreenSlideRoute<void> {
   ReadyRoute._(Movie movie)
     : super(
         builder: (_) => MultiProvider(

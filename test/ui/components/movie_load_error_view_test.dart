@@ -31,7 +31,8 @@ void main() {
       await tester.pumpWidget(
         MainScreenHarness(FakeMovieReader.failing(failure)),
       );
-      await tester.pump();
+      // #229: the loading view fades out.
+      await tester.pumpAndSettle();
       messages.add(_shownLines(tester).join(' '));
 
       expect(find.text('Loading movies...'), findsNothing);
