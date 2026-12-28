@@ -25,7 +25,7 @@ Bugs: QA or the PM files them with `bug` and a priority. A small, obvious fix go
 ### Handoff rules
 
 - The automation adds `in-progress` when an agent picks up an issue, and removes it when the issue closes. An agent never picks up an issue labeled `in-progress`, `needs-human` or `blocked`.
-- To hand off, **first** remove your stage label and `in-progress`, **then** add the next stage label, as two separate commands.
+- To hand off, **first** remove your stage label and `in-progress`, **then** add the next stage label, as two separate commands. If you forget `in-progress`, `agent.yml` removes it when your run ends, and `agent-pipeline.yml` runs the pipeline again so the next stage isn't missed. The developer is the exception: after a successful run, its claim stays.
 - Every handoff comment starts with a header: `**[PM] Triaged**`, `**[Designer] Design spec**`, `**[Architect] Tech plan**`, `**[QA] Test plan**`.
 - Never skip a stage, with two exceptions: the PM may send an issue with no UI straight to `needs-tech-plan`, and the architect's dependency sweep sends Flutter and GitHub Actions upgrades straight to `needs-platform` (see "Platform changes").
 
@@ -36,7 +36,7 @@ GitHub doesn't run `pull_request` workflows on a PR that conflicts with `main`, 
 ### Failed runs
 
 When an agent run fails (usually because the owner's Claude usage limit was reached), the pipeline sweep in `agent-pipeline.yml` recovers it. The sweep runs every 4 hours, after every merge, and when the owner answers a `needs-human`.
-- **Issue stages:** `agent.yml` removes `in-progress` when the run fails, so the sweep claims the issue again. The developer pushes its branch as it works and keeps one short `**[Developer] Progress**` comment on the issue, so the next run continues from there.
+- **Issue stages:** `agent.yml` removes `in-progress` when the run fails (unless a later stage has claimed the issue since), so the sweep claims the issue again. The developer pushes its branch as it works and keeps one short `**[Developer] Progress**` comment on the issue, so the next run continues from there.
 - **PR work** (reviews, `/code-review`, addressing `changes-requested`, conflict fixes): the `retry-failed-runs` job re-runs the failed jobs. It skips a run if the PR is closed, if a newer run or commit replaced it, if the work is no longer needed (`changes-requested` is gone, `needs-human` was added, or the conflict is resolved), if it already had 3 retries, or if it's more than 7 days old. The job's log gives the reason for every failed run it skips.
 - **Scheduled runs** (`agent-schedule.yml`): the next scheduled run is the retry.
 - **Developer runs that hit the turn limit:** `retry-turn-limit` in `agent-pipeline.yml` comments on the issue and runs the pipeline again straight away. On the 3rd hit it adds `needs-human` instead. The owner's reply resets the count. Any other failure waits for the sweep.
