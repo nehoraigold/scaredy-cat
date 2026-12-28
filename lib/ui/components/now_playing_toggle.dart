@@ -4,6 +4,8 @@ import 'package:scaredy_cat/ui/components/fade_switcher.dart';
 import 'package:scaredy_cat/ui/components/glyph_icon.dart';
 import 'package:scaredy_cat/ui/components/now_playing_progress_ring.dart';
 import 'package:scaredy_cat/ui/components/playback_control.dart';
+import 'package:scaredy_cat/ui/components/pressed_fill.dart';
+import 'package:scaredy_cat/ui/components/silent_tap_target.dart';
 import 'package:scaredy_cat/ui/theme/app_glass_colors.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 
@@ -47,22 +49,25 @@ class NowPlayingToggle extends StatelessWidget {
     onTap: onPressed,
     excludeSemantics: true,
     // Silent: mid-movie, a vibration would feel like a false scare.
-    child: InkResponse(
+    child: SilentTapTarget(
       onTap: onPressed,
-      highlightShape: BoxShape.circle,
-      radius: AppSizes.nowPlayingRing / 2,
-      highlightColor: AppGlassColors.ringTrack,
-      splashFactory: NoSplash.splashFactory,
-      enableFeedback: false,
       excludeFromSemantics: true,
-      child: Stack(
+      builder: (context, isPressed) => Stack(
         alignment: Alignment.center,
         children: [
+          _pressedDisc(isPressed),
           NowPlayingProgressRing(progress: progress),
           _glyph(context),
         ],
       ),
     ),
+  );
+
+  static Widget _pressedDisc(bool isPressed) => PressedFill(
+    isPressed: isPressed,
+    color: AppGlassColors.ringTrack,
+    shape: BoxShape.circle,
+    child: const SizedBox.square(dimension: AppSizes.nowPlayingRing),
   );
 
   // Keyed by the glyph, so play ⇄ pause cross-fades while the semantics

@@ -7,8 +7,10 @@ import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
 import 'package:scaredy_cat/ui/theme/app_radius.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
+import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
 
 import '../find_glyph.dart';
+import '../pressed_fill_probe.dart';
 import '../record_platform_messages.dart';
 import 'component_harness.dart';
 
@@ -115,9 +117,15 @@ void main() {
       PrimaryActionButton(label: _label, onPressed: () {}),
     );
     final calls = recordPlatformCalls(tester);
-    final overlay = _style(tester).overlayColor!;
 
-    expect(overlay.resolve({WidgetState.pressed})!.a, greaterThan(0));
+    final press = await tester.startGesture(tester.getCenter(_button));
+    await tester.pumpAndSettle();
+    final pressed = paintedFillColor(tester, pressedFillIn(_button));
+    expect(pressed, AppSurfaceColors.primaryPressed);
+    expect(pressed.a, greaterThan(0));
+    await press.up();
+    await tester.pumpAndSettle();
+
     await tester.tap(_button);
     await tester.pumpAndSettle();
     expect(calls, isEmpty);

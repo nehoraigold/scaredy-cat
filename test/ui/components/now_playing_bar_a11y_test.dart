@@ -8,6 +8,7 @@ import 'package:scaredy_cat/ui/components/glass_tint.dart';
 import 'package:scaredy_cat/ui/components/now_playing_bar.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 
+import '../pressed_fill_probe.dart';
 import '../record_platform_messages.dart';
 import '../theme/contrast_ratio.dart';
 import '../theme/glass_backdrops.dart';
@@ -216,14 +217,21 @@ void main() {
     );
     final calls = recordPlatformCalls(tester);
 
-    final ink = tester.widget<InkWell>(find.byType(InkWell));
-    expect(ink.highlightColor, barScheme(tester).surfaceContainerHighest);
-    expect(ink.enableFeedback, isFalse);
-
-    await tester.tap(find.byType(NowPlayingBar));
+    final bar = find.byType(NowPlayingBar);
+    expect(silentInkIn(tester, bar).enableFeedback, isFalse);
+    final press = await tester.startGesture(tester.getCenter(bar));
+    await tester.pumpAndSettle();
+    expect(
+      paintedFillColor(tester, pressedFillIn(bar, first: true)),
+      barScheme(tester).surfaceContainerHighest,
+    );
+    await press.up();
     await tester.pumpAndSettle();
 
-    expect(taps, 1);
+    await tester.tap(bar);
+    await tester.pumpAndSettle();
+
+    expect(taps, 2);
     expect(calls, isEmpty, reason: 'no haptic and no system sound');
   });
 }

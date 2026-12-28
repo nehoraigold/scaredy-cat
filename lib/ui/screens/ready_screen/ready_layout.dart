@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/domain/movie.dart';
 import 'package:scaredy_cat/ui/components/screen_header.dart';
 import 'package:scaredy_cat/ui/screens/ready_screen/ready_checks.dart';
 import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
@@ -8,9 +9,9 @@ import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
 /// Ready's scrolling content: the header, the instruction and the checks.
 /// It scrolls behind the floating Start and ends clear of it.
 class ReadyLayout extends StatelessWidget {
-  const ReadyLayout(this.title, {super.key});
+  const ReadyLayout(this.movie, {super.key});
 
-  final String title;
+  final Movie movie;
 
   static const instruction =
       'Press Start when the movie itself begins, after the trailers and ads.';
@@ -25,7 +26,7 @@ class ReadyLayout extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            ScreenHeader(title: title),
+            ScreenHeader(title: movie.title, sharedTag: movie),
             Padding(
               padding: _instructionPadding,
               child: Text(

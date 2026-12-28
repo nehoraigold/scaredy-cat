@@ -30,7 +30,16 @@ abstract final class AppSurfaceColors {
   /// floating inside it draws.
   static const Color sheetFill = Colors.transparent;
 
-  /// The primary button's own fill: none, so its press overlay paints over
+  /// The primary button's own fill: none, so its pressed fill paints over
   /// the gradient of the raised surface beneath it.
   static const Color raisedButtonFill = Colors.transparent;
+
+  /// Material's own ink highlight and pressed overlay: none, because
+  /// `PressedFill` draws every pressed state.
+  static const Color noInkHighlight = Colors.transparent;
+
+  /// The pressed fills of the primary and secondary buttons: their white
+  /// label color at 10%, the pressed overlay Material painted before.
+  static const Color primaryPressed = AppColors.buttonPressed;
+  static const Color secondaryPressed = AppColors.buttonPressed;
 }

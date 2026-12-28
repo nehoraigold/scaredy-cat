@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/domain/movie.dart';
@@ -10,6 +11,7 @@ import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
 
 import '../material_app_harness.dart';
+import '../pressed_fill_probe.dart';
 import 'movies_screen_harness.dart';
 
 const _alien = Movie(
@@ -64,15 +66,20 @@ void main() {
       'rowPressed', (tester) async {
     await pumpMoviesScreen(tester, const [_alien]);
 
-    final ink = tester.widget<InkWell>(
-      find.descendant(
-        of: find.byType(CardRowInk),
-        matching: find.byType(InkWell),
-      ),
-    );
+    final row = find.byType(CardRowInk);
+    final ink = silentInkIn(tester, row);
     expect(ink.enableFeedback, isFalse);
     expect(ink.splashFactory, NoSplash.splashFactory);
-    expect(ink.highlightColor, AppSurfaceColors.rowPressed);
+    expect(ink.highlightColor, AppSurfaceColors.noInkHighlight);
+
+    final press = await tester.startGesture(tester.getCenter(row));
+    await tester.pump(kPressTimeout);
+    await tester.pumpAndSettle();
+    expect(
+      paintedFillColor(tester, pressedFillIn(row)),
+      AppSurfaceColors.rowPressed,
+    );
+    await press.up();
   });
 
   testWidgets('AC-19: scrolled to the end, the card ends screenEdge plus '
