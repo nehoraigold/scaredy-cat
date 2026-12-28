@@ -126,9 +126,13 @@ void main() {
     addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
     await _pumpCard(tester, BackgroundWarningAccess.notRequested);
 
-    final switcher = tester.widget<AnimatedSwitcher>(
+    final switchers = tester.widgetList<AnimatedSwitcher>(
       find.byType(AnimatedSwitcher),
     );
-    expect(switcher.duration, Duration.zero);
+    expect(switchers, isNotEmpty);
+    expect(
+      switchers.map((switcher) => switcher.duration),
+      everyElement(Duration.zero),
+    );
   });
 }

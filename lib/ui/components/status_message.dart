@@ -8,4 +8,16 @@ class StatusMessage {
   final AppGlyph glyph;
   final String text;
   final bool isWarning;
+
+  // Equal by value, so a status card keeps an unchanged message still even
+  // when its owner builds a new instance.
+  @override
+  bool operator ==(Object other) =>
+      other is StatusMessage &&
+      other.glyph == glyph &&
+      other.text == text &&
+      other.isWarning == isWarning;
+
+  @override
+  int get hashCode => Object.hash(glyph, text, isWarning);
 }

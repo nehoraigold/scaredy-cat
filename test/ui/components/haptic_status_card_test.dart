@@ -32,8 +32,10 @@ Finder get _liveRegion => find.descendant(
   ),
 );
 
-Duration _fadeDuration(WidgetTester tester) =>
-    tester.widget<AnimatedSwitcher>(find.byType(AnimatedSwitcher)).duration;
+// The words and the action fade in their own switchers.
+Iterable<Duration> _fadeDurations(WidgetTester tester) => tester
+    .widgetList<AnimatedSwitcher>(find.byType(AnimatedSwitcher))
+    .map((switcher) => switcher.duration);
 
 void main() {
   for (final status in HapticCheckStatus.values) {
@@ -96,7 +98,10 @@ void main() {
   testWidgets('the swap fades for 150 ms', (tester) async {
     await _pumpCard(tester, HapticCheckStatus.notTested);
 
-    expect(_fadeDuration(tester), const Duration(milliseconds: 150));
+    expect(
+      _fadeDurations(tester),
+      everyElement(const Duration(milliseconds: 150)),
+    );
   });
 
   testWidgets('E-8: with reduce-motion the swap is instant', (tester) async {
@@ -106,6 +111,6 @@ void main() {
 
     await _pumpCard(tester, HapticCheckStatus.notTested);
 
-    expect(_fadeDuration(tester), Duration.zero);
+    expect(_fadeDurations(tester), everyElement(Duration.zero));
   });
 }

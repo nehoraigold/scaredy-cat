@@ -112,7 +112,7 @@ void main() {
         of: find.byType(AppCard),
         matching: find.byType(AnimatedSwitcher),
       ),
-      findsOneWidget,
+      findsWidgets,
     );
     expect(
       find.ancestor(
