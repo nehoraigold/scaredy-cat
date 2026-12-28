@@ -1,3 +1,4 @@
+import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/application/playback_status.dart';
@@ -27,6 +28,12 @@ final _states = <String, (PlaybackStatus, ScareCountdown?)>{
 
 final _card = find.byType(GlassSurface);
 
+Iterable<SemanticsNode> _ancestorsOf(SemanticsNode node) sync* {
+  for (var parent = node.parent; parent != null; parent = parent.parent) {
+    yield parent;
+  }
+}
+
 EdgeInsets _margins(WidgetTester tester) {
   final bar = tester.getRect(find.byType(NowPlayingBar));
   final card = tester.getRect(_card);
@@ -39,18 +46,37 @@ EdgeInsets _margins(WidgetTester tester) {
 }
 
 void main() {
-  testWidgets('AC-12: the bar is one button node with the full label', (
-    tester,
-  ) async {
+  testWidgets('AC-12, #252 AC-7: the bar is a button node with the full '
+      'label, with the toggle a separate button inside it', (tester) async {
     final semantics = tester.ensureSemantics();
-    await pumpBar(tester, PlaybackStatus.playing, secondsLeft(125));
-
-    expect(
-      tester.getSemantics(find.bySemanticsLabel(_playingLabel)),
-      isSemantics(isButton: true, hasTapAction: true, isLiveRegion: false),
+    var opens = 0;
+    var toggles = 0;
+    await pumpBar(
+      tester,
+      PlaybackStatus.playing,
+      secondsLeft(125),
+      onTap: () => opens++,
+      onToggle: () => toggles++,
     );
+
+    final bar = tester.getSemantics(find.bySemanticsLabel(_playingLabel));
+    final toggle = tester.getSemantics(find.bySemanticsLabel('Pause movie'));
+    final buttonNode = isSemantics(
+      isButton: true,
+      hasTapAction: true,
+      isLiveRegion: false,
+    );
+    expect(bar, buttonNode);
+    expect(toggle, buttonNode);
+    expect(_ancestorsOf(toggle), contains(same(bar)));
+    expect(bar.label, isNot(contains('Pause movie')));
+    expect(bar.label, isNot(contains('Resume movie')));
     expect(find.bySemanticsLabel(barTitle), findsNothing);
     expect(find.bySemanticsLabel('02:05'), findsNothing);
+
+    tester.semantics.tap(find.semantics.byLabel('Pause movie'));
+    tester.semantics.tap(find.semantics.byLabel(_playingLabel));
+    expect((toggles, opens), (1, 1));
     semantics.dispose();
   });
 

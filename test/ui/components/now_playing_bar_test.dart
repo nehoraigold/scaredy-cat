@@ -9,14 +9,14 @@ final _checkIcon = find.byIcon(Icons.check_circle_outline_rounded);
 final _timeLike = find.textContaining(RegExp(r'^\d+:\d\d'));
 
 void main() {
-  testWidgets('AC-2: paused shows the label, title and a pause icon', (
+  testWidgets('AC-2: paused shows the label, title and no trailing value', (
     tester,
   ) async {
     await pumpBar(tester, PlaybackStatus.paused, secondsLeft(125));
 
     expect(find.text('Paused'), findsOneWidget);
     expect(find.text(barTitle), findsOneWidget);
-    expect(_pauseIcon, findsOneWidget);
+    expect(_pauseIcon, findsNothing);
     expect(_timeLike, findsNothing);
   });
 
