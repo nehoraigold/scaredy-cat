@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Test warnings, did you feel it</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap">
+<style>
+body{margin:0;background:#08060C}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: radial-gradient(120% 46% at 50% 0%, #2B1252 0%, #140A22 55%, #08060C 100%); color: #FFFFFF; font-family: -apple-system, 'SF Pro Text', system-ui, sans-serif">
+<div style="position: absolute; inset: 0; overflow-y: auto; box-sizing: border-box; padding: 60px 20px 230px; scrollbar-width: none">
+<div style="flex: none; display: flex; align-items: flex-start; gap: 14px"><a href="ASettingsWarnings.dc.html" aria-label="Back to Warnings" style="flex: none; width: 48px; height: 48px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 24px; background: linear-gradient(180deg, rgba(92,48,142,0.52), rgba(32,17,51,0.66)); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); border: 1px solid rgba(255,255,255,0.14); box-shadow: inset 0 1px 0 rgba(255,255,255,0.20), 0 10px 28px rgba(0,0,0,0.45)"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5l-7 7 7 7"/></svg></a><h1 style="flex: 1; min-width: 0; margin: 0; padding: 7px 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 32px; font-weight: 700; letter-spacing: -0.8px; line-height: 34px">Test warnings</h1></div><div role="status" style="display: flex; flex-direction: column; align-items: center; gap: 16px; padding-top: 96px; text-align: center"><img src="confused.svg" alt="" style="width: 128px; height: 128px"><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 600; line-height: 1.2">Did you feel the test warning?</span><span style="margin-top: -8px; max-width: 300px; font-size: 17px; line-height: 1.4; color: #B3A6C6">Your answer shows in Settings, so you know which device buzzes.</span></div>
+</div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 200px; background: linear-gradient(180deg, rgba(8,6,12,0) 0%, rgba(8,6,12,0.78) 100%); pointer-events: none"></div>
+<div style="position: absolute; left: 16px; right: 16px; bottom: 26px; display: flex; flex-direction: column; gap: 10px">
+<a href="AWarningTestFelt.dc.html" style="display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 58px; box-sizing: border-box; border: 0; border-radius: 29px; color: #FFFFFF; background: linear-gradient(180deg, #9042F5 0%, #6F27D7 100%); box-shadow: inset 0 1px 0 rgba(235,219,249,0.35), 0 10px 24px rgba(0,0,0,0.45); font: 700 18px -apple-system, 'SF Pro Text', system-ui, sans-serif">Yes, on my phone</a><a href="AWarningTestFelt.dc.html" style="display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 54px; box-sizing: border-box; border-radius: 27px; color: #FFFFFF; background: rgba(212,181,247,0.09); border: 1px solid rgba(212,181,247,0.28); font: 700 17px -apple-system, 'SF Pro Text', system-ui, sans-serif">Yes, on my watch</a><a href="AWarningTestNotFelt.dc.html" style="display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 54px; box-sizing: border-box; border-radius: 27px; color: #FFFFFF; background: rgba(212,181,247,0.09); border: 1px solid rgba(212,181,247,0.28); font: 700 17px -apple-system, 'SF Pro Text', system-ui, sans-serif">No, I didn&#39;t feel it</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+renderVals() {
+const s = this.state ?? {};
+const sw = (key, start) => { const on = s[key] ?? start; return { on, flip: () => this.setState({ [key]: !on }), side: on ? 'flex-end' : 'flex-start', track: on ? '#9042F5' : '#2A1D3B', edge: on ? '#9042F5' : '#B3A6C6' }; };
+const row = (key, start) => { const on = s[key] ?? start; return { on, off: !on, flip: () => this.setState({ [key]: !on }) }; };
+const pick = (key, start, all) => { const now = s[key] ?? start; return Object.fromEntries(all.map((v) => [v, { on: now === v, pick: () => this.setState({ [key]: v }), fill: now === v ? '#9042F5' : 'transparent', ink: now === v ? '#FFFFFF' : '#CFC3DF', tick: now === v ? 1 : 0 }])); };
+return { playing: this.props.playing ?? true,  };
+}
+}
+</script>
+</body>
+</html>
