@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A · One selector: On</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap">
+<style>
+body{margin:0;background:#08060C}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: radial-gradient(120% 46% at 50% 0%, #2B1252 0%, #140A22 55%, #08060C 100%); color: #FFFFFF; font-family: -apple-system, 'SF Pro Text', system-ui, sans-serif">
+<div style="position: absolute; inset: 0; overflow-y: auto; box-sizing: border-box; padding: 60px 20px 130px; scrollbar-width: none">
+<div style="flex: none; display: flex; align-items: flex-start; gap: 14px"><a href="#" aria-label="Back to Settings" style="flex: none; width: 48px; height: 48px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 24px; background: linear-gradient(180deg, rgba(92,48,142,0.52), rgba(32,17,51,0.66)); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); border: 1px solid rgba(255,255,255,0.14); box-shadow: inset 0 1px 0 rgba(255,255,255,0.20), 0 10px 28px rgba(0,0,0,0.45)"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5l-7 7 7 7"/></svg></a><h1 style="flex: 1; min-width: 0; margin: 0; padding: 7px 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 32px; font-weight: 700; letter-spacing: -0.8px; line-height: 34px">Display &amp; Motion</h1></div><div style="height: 26px"></div><div style="border-radius: 26px; overflow: hidden; background: linear-gradient(180deg, #27173C 0%, #190F28 100%); box-shadow: inset 0 1px 0 rgba(235,219,249,0.10), 0 16px 36px rgba(0,0,0,0.35)">
+<div style="display: flex; flex-direction: column; gap: 12px; padding: 16px 18px"><span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 17px; font-weight: 600">Reduce motion</span><span style="font-size: 15px; line-height: 1.3; color: #B3A6C6">System follows your phone's setting</span></span><div role="radiogroup" aria-label="Reduce motion" style="position: relative; display: flex; padding: 4px; border-radius: 26px; background: rgba(8,6,12,0.50); box-shadow: inset 0 0 0 1px rgba(235,219,249,0.10)"><span aria-hidden="true" style="position: absolute; top: 4px; left: 4px; width: calc((100% - 8px) / 3); height: 44px; border-radius: 22px; background: #9042F5; transform: translateX({{ pillX }}); transition: transform {{ pillTime }} cubic-bezier(0.215, 0.61, 0.355, 1)"></span><button role="radio" aria-checked="{{ choice.system.on }}" onClick="{{ choice.system.pick }}" style="position: relative; flex: 1; min-width: 0; height: 44px; padding: 0; border: 0; border-radius: 22px; background: transparent; color: {{ choice.system.ink }}; font: 600 15px -apple-system, 'SF Pro Text', system-ui, sans-serif">System</button><button role="radio" aria-checked="{{ choice.on.on }}" onClick="{{ choice.on.pick }}" style="position: relative; flex: 1; min-width: 0; height: 44px; padding: 0; border: 0; border-radius: 22px; background: transparent; color: {{ choice.on.ink }}; font: 600 15px -apple-system, 'SF Pro Text', system-ui, sans-serif">On</button><button role="radio" aria-checked="{{ choice.off.on }}" onClick="{{ choice.off.pick }}" style="position: relative; flex: 1; min-width: 0; height: 44px; padding: 0; border: 0; border-radius: 22px; background: transparent; color: {{ choice.off.ink }}; font: 600 15px -apple-system, 'SF Pro Text', system-ui, sans-serif">Off</button></div></div>
+</div><h2 style="margin: 26px 0 12px 4px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 600; letter-spacing: -0.3px; line-height: 26px">During the movie</h2><div style="border-radius: 26px; overflow: hidden; background: linear-gradient(180deg, #27173C 0%, #190F28 100%); box-shadow: inset 0 1px 0 rgba(235,219,249,0.10), 0 16px 36px rgba(0,0,0,0.35)">
+<button role="switch" aria-checked="{{ awake.on }}" onClick="{{ awake.flip }}" style="display: flex; align-items: center; gap: 14px; min-height: 78px; padding: 12px 18px; width: 100%; box-sizing: border-box; border: 0; background: none; color: #FFFFFF; text-align: left; font: 400 15px -apple-system, 'SF Pro Text', system-ui, sans-serif; border-top: 0"><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 17px; font-weight: 600">Keep screen on</span><span style="font-size: 15px; line-height: 1.3; color: #B3A6C6">Uses more battery and adds light in a dark theater</span></span><span style="flex: none; display: flex; justify-content: {{ awake.side }}; box-sizing: border-box; width: 60px; height: 32px; padding: 3px; border-radius: 16px; background: {{ awake.track }}; box-shadow: inset 0 0 0 1px {{ awake.edge }}"><span style="width: 36px; height: 26px; border-radius: 13px; background: #FFFFFF"></span></span></button>
+</div>
+</div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 120px; background: linear-gradient(180deg, rgba(8,6,12,0) 0%, rgba(8,6,12,0.78) 100%); pointer-events: none"></div>
+<div style="position: absolute; left: 16px; right: 16px; bottom: 26px; display: flex; flex-direction: column; gap: 10px">
+<sc-if value="{{ playing }}" hint-placeholder-val="{{ true }}"><div role="group" aria-label="Now playing: The Conjuring. Next scare in 42 seconds." style="display: flex; align-items: center; gap: 12px; min-height: 58px; box-sizing: border-box; padding: 6px 20px 6px 12px; border-radius: 29px; background: linear-gradient(180deg, rgba(128,56,228,0.52), rgba(74,28,142,0.68)); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); border: 1px solid rgba(212,181,247,0.34); box-shadow: inset 0 1px 0 rgba(255,255,255,0.20), 0 10px 28px rgba(0,0,0,0.45)">
+<svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none" stroke-width="4" stroke-linecap="round" style="flex: none"><circle cx="18" cy="18" r="15" stroke="rgba(235,219,249,0.24)"/><circle cx="18" cy="18" r="15" stroke="#EBDBF9" stroke-dasharray="30.6 94.3" transform="rotate(-90 18 18)"/></svg>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 13px; color: #EBDBF9">Next scare in</span><span style="font-size: 16px; font-weight: 600">The Conjuring</span></span>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums">00:42</span></div></sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"playing": {"editor": "boolean", "default": true, "tsType": "boolean"}, "$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+renderVals() {
+const s = { ...{"choice": "on"}, ...(this.state ?? {}) };
+const sw = (key, start) => { const on = s[key] ?? start; return { on, flip: () => this.setState({ [key]: !on }), side: on ? 'flex-end' : 'flex-start', track: on ? '#9042F5' : '#2A1D3B', edge: on ? '#9042F5' : '#B3A6C6' }; };
+const pick = (key, start, all) => { const now = s[key] ?? start; return Object.fromEntries(all.map((v) => [v, { on: now === v, pick: () => this.setState({ [key]: v }), fill: now === v ? '#9042F5' : 'transparent', ink: now === v ? '#FFFFFF' : '#CFC3DF', tick: now === v ? 1 : 0 }])); };
+return { playing: this.props.playing ?? true, motion: sw('motion', false), override: sw('override', false), choice: pick('choice', 'system', ['system', 'on', 'off']), pillX: { system: '0%', on: '100%', off: '200%' }[s.choice ?? 'system'], pillTime: s.choice === 'on' ? '0ms' : '250ms', awake: sw('awake', false) };
+}
+}
+</script>
+</body>
+</html>
