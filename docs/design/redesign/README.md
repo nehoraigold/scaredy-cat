@@ -1,6 +1,6 @@
 # Redesign: Moonlit glass
 
-**Status:** approved by the owner as the target look. Movies, Movie, the Switch movie sheet, Ready, the timer, Settings and About have shipped, and their mockups are deleted (they stay in git history). What's left here is still open.
+**Status:** approved by the owner as the target look. Movies, Movie, the Switch movie sheet, Ready, the timer, Settings, About and About's move into Settings have shipped, and their mockups are deleted (they stay in git history). What's left here is still open.
 
 `docs/DESIGN.md` describes the app as it is today. Each PR that builds part of this redesign updates `docs/DESIGN.md` for that part, and deletes the mockups and sources it shipped, in the same PR. The PR that ships the last open part deletes this folder.
 
@@ -20,11 +20,11 @@ The only differences allowed without asking: how each platform rasterizes text a
 
 | Source | Images |
 |---|---|
-| `ASettingsMenu.dc.html` | `settings_menu`, `settings_menu_about_tab` |
+| `ASettingsMenu.dc.html` | `settings_menu` |
 | `AWarningTest`, `AWarningTestWaiting`, `AWarningTestQuestion`, `AWarningTestFelt` (`.dc.html`) | `warning_test`, `warning_test_waiting`, `warning_test_question`, `warning_test_felt` |
 | `AWarningTestNotFelt.dc.html` | `warning_test_not_felt`, `warning_test_not_felt_watch` |
 | `AReadyFirst`, `AReadyOffer`, `AReadyLater` (`.dc.html`) | `ready_first_time`, `ready_offer_test`, `ready_later` |
-| `ASettingsWarnings`, `ASettingsSpoilers`, `ASettingsDisplay`, `ASettingsAbout` (`.dc.html`) | `settings_warnings`, `settings_spoilers`, `settings_display_motion`, `settings_about` |
+| `ASettingsWarnings`, `ASettingsSpoilers`, `ASettingsDisplay` (`.dc.html`) | `settings_warnings`, `settings_spoilers`, `settings_display_motion` |
 
 ## Screens
 
@@ -32,15 +32,11 @@ The only differences allowed without asking: how each platform rasterizes text a
 
 Settings becomes a menu of areas, and each area opens its own screen. These replace the content of the shipped Settings screen, whose two mockup rows only showed the style.
 
-| Menu | Menu while About is still a tab | Warnings |
-|---|---|---|
-| ![Settings menu](settings_menu.png) | ![Settings menu with the About tab](settings_menu_about_tab.png) | ![Warnings](settings_warnings.png) |
+| Menu | Warnings | Spoilers | Display & Motion |
+|---|---|---|---|
+| ![Settings menu](settings_menu.png) | ![Warnings](settings_warnings.png) | ![Spoilers](settings_spoilers.png) | ![Display & Motion](settings_display_motion.png) |
 
-| Spoilers | Display & Motion | About |
-|---|---|---|
-| ![Spoilers](settings_spoilers.png) | ![Display & Motion](settings_display_motion.png) | ![About in Settings](settings_about.png) |
-
-- **The menu and the shared area screen** shipped in #247 and are in `docs/DESIGN.md`. The areas themselves ship with their settings.
+- **The menu, the shared area screen and the About card** shipped in #247 and #248 and are in `docs/DESIGN.md`. The areas themselves ship with their settings.
 - **Area screens** have the shared screen header and the now-playing bar, but no tab bar.
 - **Each setting ships with its own issue.** An area with no settings yet isn't shown, so the menu grows into the one drawn here.
 - **"Next scare in"** replaces "Next warning in" once warnings can come early: the countdown runs to the scare, not to the warning. The other mockups still show the old label.

@@ -14,11 +14,9 @@ shot() {
   sips -c 844 390 "$out/$1.png" >/dev/null
 }
 shot settings_menu ASettingsMenu
-shot settings_menu_about_tab ASettingsMenu '%7B%22aboutTab%22%3Atrue%7D'
 shot settings_warnings ASettingsWarnings
 shot settings_spoilers ASettingsSpoilers
 shot settings_display_motion ASettingsDisplay
-shot settings_about ASettingsAbout
 shot warning_test AWarningTest
 shot warning_test_waiting AWarningTestWaiting
 shot warning_test_question AWarningTestQuestion
