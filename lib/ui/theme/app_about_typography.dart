@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-/// The system-font text on About, from `AAbout.dc.html`. Apart from
+/// The system-font text on About, from the About mockup. Apart from
 /// `AppContentTypography` only to keep that file within the size limit.
 /// Sizes, weights and line heights only: the screen adds the colors.
 abstract final class AppAboutTypography {

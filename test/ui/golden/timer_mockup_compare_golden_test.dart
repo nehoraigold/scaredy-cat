@@ -6,7 +6,7 @@ import '../watch_movie.dart';
 import 'golden_test_case.dart';
 import 'mockup_phone.dart';
 
-/// The Conjuring as `ATimer` and `AImminent` draw it: 1:52 long, with a
+/// The Conjuring as the timer mockups draw it: 1:52 long, with a
 /// scare at 0:37:06, so 0:36:24 reads 00:42 at 32.5% and 0:36:59 reads 00:07
 /// at 33%.
 final _conjuring = movieWithScaresAt('The Conjuring', [

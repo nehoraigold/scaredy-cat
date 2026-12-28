@@ -192,6 +192,8 @@ Movie data source is chosen at build time in the composition root: a blank `BACK
 
 The backend URL is build-time configuration (`--dart-define=BACKEND_URL`), checked by `BackendUri.parse` at startup: HTTPS only, absolute, with a host, and no query or fragment. A set but invalid value fails fast (why: #4).
 
+Build info (APP_VERSION, GIT_COMMIT, BUILD_TIME) is build-time configuration parsed only by BuildInfoDefines into one BuildInfo provided at the root; an unset or invalid value shows as unknown and never fails startup, and only BuildInfoLines words it (why: #204).
+
 ### Target layers
 
 ```mermaid

@@ -51,7 +51,7 @@ SettingsSection sampleSection(String title, {int rowCount = 1}) =>
 
 const mockupDimTitle = 'Dim screen';
 
-/// Test-only: `ASettings.dc.html`'s section, whose two rows are style
+/// Test-only: the Settings mockup's section, whose two rows are style
 /// examples and not real settings.
 final mockupSettingsSections = [
   SettingsSection(

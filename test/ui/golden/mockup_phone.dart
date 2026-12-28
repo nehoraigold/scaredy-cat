@@ -38,7 +38,7 @@ const _runtime = Duration(minutes: 100);
 const _elapsed = Duration(seconds: 1948);
 const _nextScare = Duration(seconds: 1990);
 
-/// Hereditary as `AMovie.dc.html` draws it: its details and its 8 minor
+/// Hereditary as the Movie mockup draws it: its details and its 8 minor
 /// scares at the mockup's times.
 final Movie mockupHereditary = Movie(
   title: 'Hereditary',
