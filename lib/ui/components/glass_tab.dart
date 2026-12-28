@@ -17,8 +17,6 @@ class GlassTab extends StatelessWidget {
     super.key,
   });
 
-  static final _pill = BorderRadius.circular(AppRadius.tabPill);
-
   final String label;
   final AppGlyph glyph;
   final bool isSelected;
@@ -43,7 +41,7 @@ class GlassTab extends StatelessWidget {
         type: MaterialType.transparency,
         child: InkWell(
           onTap: onTap,
-          borderRadius: _pill,
+          borderRadius: AppRadius.tabPillCorners,
           enableFeedback: false,
           splashFactory: NoSplash.splashFactory,
           child: GlassTabContent(
