@@ -37,12 +37,7 @@ class GlassCapsuleButton extends StatelessWidget {
       onTap: onPressed,
       child: ConstrainedBox(
         constraints: constraints,
-        // Hugs the label under loose width, as in a header; a tight width,
-        // as in the adjust row, still fills.
-        child: Center(
-          widthFactor: 1,
-          child: _label(Theme.of(context).colorScheme),
-        ),
+        child: Center(child: _label(Theme.of(context).colorScheme)),
       ),
     ),
   );

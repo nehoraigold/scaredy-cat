@@ -13,16 +13,20 @@ class EndMovieButton extends StatelessWidget {
 
   final VoidCallback onPressed;
 
+  // A capsule fills the width it's given, so this one sizes to its label
+  // instead of taking the title's room.
   @override
-  Widget build(BuildContext context) => GlassCapsuleButton(
-    label: label,
-    semanticsLabel: semanticsLabel,
-    onPressed: onPressed,
-    constraints: const BoxConstraints(
-      minWidth: AppSizes.backButton,
-      minHeight: AppSizes.backButton,
-      maxWidth: AppSizes.endButtonMaxWidth,
+  Widget build(BuildContext context) => IntrinsicWidth(
+    child: GlassCapsuleButton(
+      label: label,
+      semanticsLabel: semanticsLabel,
+      onPressed: onPressed,
+      constraints: const BoxConstraints(
+        minWidth: AppSizes.backButton,
+        minHeight: AppSizes.backButton,
+        maxWidth: AppSizes.endButtonMaxWidth,
+      ),
+      labelPadding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
     ),
-    labelPadding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
   );
 }
