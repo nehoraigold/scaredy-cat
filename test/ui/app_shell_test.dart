@@ -26,7 +26,7 @@ int _selectedIndex(WidgetTester tester) =>
 
 Future<void> _tapTab(WidgetTester tester, String label) async {
   await tester.tap(find.text(label));
-  await tester.pumpAndSettle();
+  await tester.pump();
 }
 
 void main() {

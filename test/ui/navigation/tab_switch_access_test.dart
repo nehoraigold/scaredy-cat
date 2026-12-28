@@ -19,27 +19,16 @@ Future<void> _pumpApp(WidgetTester tester) =>
 TextStyle _labelStyle(WidgetTester tester, String label) =>
     tester.widget<Text>(inBar(find.text(label))).style!;
 
-bool _ignoresTaps(WidgetTester tester, String tab) => tester
-    .widget<IgnorePointer>(
-      find
-          .ancestor(of: screenOf(tab), matching: find.byType(IgnorePointer))
-          .first,
-    )
-    .ignoring;
-
 bool _tickersOn(WidgetTester tester, String tab) =>
     TickerMode.valuesOf(tester.element(screenOf(tab))).enabled;
 
 void main() {
-  testWidgets('AC-8: a hidden tab is offstage with tickers off, and only '
-      'the incoming tab takes taps mid-fade', (tester) async {
+  testWidgets('AC-8: a hidden tab is offstage with tickers off from the '
+      'first frame', (tester) async {
     await _pumpApp(tester);
+
     await startSwitchTo(tester, 'Settings');
 
-    expect(_ignoresTaps(tester, 'Movies'), isTrue);
-    expect(_ignoresTaps(tester, 'Settings'), isFalse);
-
-    await tester.pumpAndSettle();
     expect(isShown('Movies'), isFalse);
     expect(_tickersOn(tester, 'Movies'), isFalse);
     expect(_tickersOn(tester, 'Settings'), isTrue);
@@ -52,13 +41,11 @@ void main() {
     ) async {
       useReduceMotionSetting(tester, setting);
       await _pumpApp(tester);
-      final rest = contentTop(tester, 'Movies');
 
       await startSwitchTo(tester, 'Settings');
 
       expect(pillRect(tester), cellRect(tester, 'Settings'));
-      expect(contentOpacity(tester, 'Settings'), 1);
-      expect(contentTop(tester, 'Settings'), rest);
+      expect(isShown('Settings'), isTrue);
       expect(isShown('Movies'), isFalse);
       final label = _labelStyle(tester, 'Settings');
       expect(label.color, AppGlassColors.tabSelected);
@@ -76,7 +63,7 @@ void main() {
       await tester.pump();
       expect(shownTab(tester), 0);
       expect(isShown('Settings'), isFalse);
-      expect(contentOpacity(tester, 'Movies'), 1);
+      expect(isShown('Movies'), isTrue);
 
       await tester.tap(find.bySemanticsLabel(MovieSearchDock.closeLabel));
       await tester.pump();
@@ -84,12 +71,12 @@ void main() {
     });
   }
 
-  testWidgets('AC-9: turning on reduce motion mid-fade never throws', (
+  testWidgets('AC-9: turning on reduce motion mid-slide never throws', (
     tester,
   ) async {
     await _pumpApp(tester);
     await startSwitchTo(tester, 'Settings');
-    await tester.pump(halfFade);
+    await tester.pump(halfMove);
 
     useReduceMotionSetting(tester, reduceMotionSettings.values.first);
     await tester.pump();
@@ -101,7 +88,7 @@ void main() {
     expect(isShown('Settings'), isFalse);
   });
 
-  testWidgets('AC-10: search from Settings cross-fades to Movies, and the '
+  testWidgets('AC-10: search from Settings shows Movies at once, and the '
       'returning bar has its pill on Movies at once', (tester) async {
     await _pumpApp(tester);
     await startSwitchTo(tester, 'Settings');
@@ -109,9 +96,8 @@ void main() {
 
     await tester.tap(searchButton);
     await tester.pump();
-    await tester.pump(halfFade);
-    expect(isBetween(contentOpacity(tester, 'Movies'), 0, 1), isTrue);
-    expect(isBetween(contentOpacity(tester, 'Settings'), 0, 1), isTrue);
+    expect(isShown('Movies'), isTrue);
+    expect(isShown('Settings'), isFalse);
     await tester.pumpAndSettle();
 
     await tester.tap(find.bySemanticsLabel(MovieSearchDock.closeLabel));

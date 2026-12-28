@@ -94,7 +94,7 @@ lib/
 test/architecture_test.dart enforces the dependency rule and a 150-line limit on every lib/ file; lib/ holds only domain/, data/, application/, ui/, app/ and main.dart, and only app/ and main.dart may import every layer (why: #18).
 
 Screens below the shell open as routes pushed on the root `Navigator`, never by swapping widgets in place, and bottom-navigation tabs are a list of `AppDestination`s, never a `switch` (why: #20).
-Every bottom-navigation tab stays mounted in AppShell's TabCrossFadeStack, Offstage with tickers off while hidden and cross-fading through FadeRiseTransition when selected, so switching tabs never loses a tab's state; a tab is built lazily only if its own plan needs it (why: #67, #228).
+Every bottom-navigation tab stays mounted in AppShell's IndexedStack with tickers off while hidden, so switching tabs never loses a tab's state and the content switches at once; a tab is built lazily only if its own plan needs it (why: #67, #228).
 
 State holders in `application/` are `ChangeNotifier`s exposed with `provider`, and get their dependencies through constructors (why: #2).
 

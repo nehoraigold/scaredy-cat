@@ -8,7 +8,7 @@ import 'package:scaredy_cat/ui/screens/movies_screen.dart';
 import 'package:scaredy_cat/ui/screens/settings_screen.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 
-final halfFade = AppMotion.fade ~/ 2;
+final halfMove = AppMotion.move ~/ 2;
 
 /// Each tab's label and the screen it shows, in bar order.
 const tabScreens = {
@@ -24,17 +24,8 @@ Finder inBar(Finder finder) =>
 Finder screenOf(String tab) =>
     find.byType(tabScreens[tab]!, skipOffstage: false);
 
-/// Whether [tab]'s screen is laid out and painted, even while fading.
+/// Whether [tab]'s screen is laid out and painted.
 bool isShown(String tab) => find.byType(tabScreens[tab]!).evaluate().isNotEmpty;
-
-double contentOpacity(WidgetTester tester, String tab) => tester
-    .widget<Opacity>(
-      find.ancestor(of: screenOf(tab), matching: find.byType(Opacity)).first,
-    )
-    .opacity;
-
-double contentTop(WidgetTester tester, String tab) =>
-    tester.getTopLeft(screenOf(tab)).dy;
 
 Rect pillRect(WidgetTester tester) => tester.getRect(
   find.descendant(

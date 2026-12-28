@@ -19,7 +19,7 @@ List<double> _opacitiesAboveBar(WidgetTester tester) => [
 ];
 
 void main() {
-  testWidgets('AC-1: pill and content reach their end state after move', (
+  testWidgets('AC-1: the pill reaches the tapped tab after move', (
     tester,
   ) async {
     await _pumpApp(tester);
@@ -28,42 +28,26 @@ void main() {
     await tester.pump(AppMotion.move);
 
     expect(pillRect(tester), cellRect(tester, 'Settings'));
-    expect(contentOpacity(tester, 'Settings'), 1);
+    expect(isShown('Settings'), isTrue);
     expect(isShown('Movies'), isFalse);
     expect(await tester.pumpAndSettle(), 1, reason: 'nothing left to run');
   });
 
-  testWidgets('AC-2: halfway through, both tabs and the pill are between', (
-    tester,
-  ) async {
+  testWidgets('AC-2: the content switches in the first frame, while the '
+      'pill is still between tabs halfway through', (tester) async {
     await _pumpApp(tester);
     final movies = cellRect(tester, 'Movies');
     final settings = cellRect(tester, 'Settings');
 
     await startSwitchTo(tester, 'Settings');
-    await tester.pump(halfFade);
+    expect(isShown('Settings'), isTrue);
+    expect(isShown('Movies'), isFalse);
 
-    expect(isBetween(contentOpacity(tester, 'Settings'), 0, 1), isTrue);
-    expect(isBetween(contentOpacity(tester, 'Movies'), 0, 1), isTrue);
+    await tester.pump(halfMove);
     expect(
       isBetween(pillRect(tester).left, movies.left, settings.left),
       isTrue,
     );
-  });
-
-  testWidgets('AC-3: the incoming tab rises 8 dp; the outgoing one only '
-      'fades', (tester) async {
-    await _pumpApp(tester);
-    final rest = contentTop(tester, 'Movies');
-
-    await startSwitchTo(tester, 'Settings');
-    expect(contentTop(tester, 'Settings'), moreOrLessEquals(rest + 8));
-    expect(contentTop(tester, 'Movies'), rest);
-
-    await tester.pump(halfFade);
-    expect(contentTop(tester, 'Movies'), rest);
-    await tester.pump(halfFade);
-    expect(contentTop(tester, 'Settings'), rest);
   });
 
   testWidgets('AC-4: the bars never move or fade while tabs switch', (
@@ -74,31 +58,27 @@ void main() {
     final opacities = _opacitiesAboveBar(tester);
 
     await startSwitchTo(tester, 'Settings');
-    for (final step in [Duration.zero, halfFade, halfFade]) {
+    for (final step in [Duration.zero, halfMove, halfMove]) {
       await tester.pump(step);
       expect(tester.getRect(find.byType(GlassTabBar)), bar);
       expect(_opacitiesAboveBar(tester), opacities);
     }
   });
 
-  testWidgets('AC-5: a second tap retargets from the current value', (
+  testWidgets('AC-5: a second tap retargets the pill from where it is', (
     tester,
   ) async {
     await _pumpApp(tester);
     await startSwitchTo(tester, 'Settings');
-    await tester.pump(halfFade);
-    final halfway = contentOpacity(tester, 'Settings');
+    await tester.pump(halfMove);
+    final halfway = pillRect(tester);
 
     await startSwitchTo(tester, 'About');
-    // Close, not equal: the leave curve differs slightly from the enter one.
-    expect(
-      contentOpacity(tester, 'Settings'),
-      moreOrLessEquals(halfway, epsilon: 0.05),
-    );
+    expect(pillRect(tester), halfway);
     await tester.pump(AppMotion.move);
 
     expect(pillRect(tester), cellRect(tester, 'About'));
-    expect(contentOpacity(tester, 'About'), 1);
+    expect(isShown('About'), isTrue);
     expect(isShown('Settings'), isFalse);
     expect(await tester.pumpAndSettle(), 1, reason: 'nothing queued');
   });
@@ -124,7 +104,7 @@ void main() {
   testWidgets('AC-12: a tab tapped mid-transition is selected', (tester) async {
     await _pumpApp(tester);
     await startSwitchTo(tester, 'About');
-    await tester.pump(halfFade);
+    await tester.pump(halfMove);
 
     await startSwitchTo(tester, 'Settings');
 
@@ -141,7 +121,8 @@ void main() {
 
     await startSwitchTo(tester, 'Movies');
 
-    expect(contentOpacity(tester, 'Movies'), 1);
+    expect(isShown('Movies'), isTrue);
+    expect(pillRect(tester), cellRect(tester, 'Movies'));
     expect(await tester.pumpAndSettle(), 1);
   });
 }

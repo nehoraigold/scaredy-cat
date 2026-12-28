@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/application/settings_save_status.dart';
 import 'package:scaredy_cat/domain/preference_store_failure.dart';
 import 'package:scaredy_cat/ui/components/settings_switch_row.dart';
+import 'package:scaredy_cat/ui/screens/settings_screen.dart';
 import 'package:scaredy_cat/ui/settings/settings_section.dart';
 
 import '../app_harness.dart';
@@ -45,8 +46,8 @@ void main() {
   for (final MapEntry(key: scaleName, value: scale) in _textScales.entries) {
     testGolden(
       'AC-17: the empty Settings screen at text scale $scaleName',
-      // The whole app: each tab paints in its own opacity layer (#228).
       goldenFile: 'goldens/settings_screen_empty_$scaleName.png',
+      subject: find.byType(SettingsScreen),
       pumpState: (tester) async {
         _useTextScale(tester, scale);
         await AppHarness(const []).pump(tester);

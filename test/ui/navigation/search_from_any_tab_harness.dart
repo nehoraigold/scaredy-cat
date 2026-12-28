@@ -5,7 +5,6 @@ import 'package:scaredy_cat/application/movie_search.dart';
 import 'package:scaredy_cat/ui/navigation/app_destinations.dart';
 import 'package:scaredy_cat/ui/navigation/glass_tab_bar.dart';
 import 'package:scaredy_cat/ui/navigation/movie_search_button.dart';
-import 'package:scaredy_cat/ui/navigation/tab_cross_fade_stack.dart';
 
 import '../screens/movies_screen_harness.dart';
 
@@ -21,9 +20,8 @@ MovieSearch searchOf(WidgetTester tester) =>
     tester.element(find.byType(MaterialApp)).read<MovieSearch>();
 
 /// The index of the tab whose screen shows, whatever the bar says.
-int shownTab(WidgetTester tester) => tester
-    .widget<TabCrossFadeStack>(find.byType(TabCrossFadeStack))
-    .selectedIndex;
+int shownTab(WidgetTester tester) =>
+    tester.widget<IndexedStack>(find.byType(IndexedStack)).index!;
 
 /// Tab bars in the tree, even fading out, that show Movies selected.
 Iterable<GlassTabBar> moviesTabBars(WidgetTester tester) => tester
