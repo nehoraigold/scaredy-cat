@@ -60,7 +60,7 @@ class _JumpScareTileState extends State<JumpScareTile> {
   // AnimatedSize asserts with a zero duration, so reduced motion skips it.
   static Widget _resizing(BuildContext context, Widget? child) {
     final content = child ?? const SizedBox.shrink();
-    if (MediaQuery.disableAnimationsOf(context)) return content;
+    if (AppMotion.isReduced(context)) return content;
     return AnimatedSize(
       duration: AppMotion.move,
       curve: AppMotion.standard,

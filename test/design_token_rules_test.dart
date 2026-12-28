@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/ui/theme/app_typography.dart';
 
 import 'architecture/design_token_check.dart';
+import 'architecture/reduce_motion_check.dart';
 import 'architecture/source_file.dart';
 
 /// Names that went away with the E1234 timer panel (#105).
@@ -17,6 +18,14 @@ const _removedNames = [
 void main() {
   test('AC-3: no widget under lib/ui/ hard-codes a design value', () {
     final problems = const DesignTokenCheck().problemsIn(
+      SourceFile.allUnder('lib'),
+    );
+
+    expect(problems, isEmpty, reason: problems.join('\n'));
+  });
+
+  test('#227 AC-1: only AppMotion reads the reduce-motion flag', () {
+    final problems = const ReduceMotionCheck().problemsIn(
       SourceFile.allUnder('lib'),
     );
 
