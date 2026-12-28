@@ -6,7 +6,6 @@ import 'package:scaredy_cat/ui/screens/about_screen.dart';
 import 'package:scaredy_cat/ui/theme/app_about_typography.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
-import 'package:scaredy_cat/ui/theme/app_typography.dart';
 
 import 'about_screen_harness.dart';
 

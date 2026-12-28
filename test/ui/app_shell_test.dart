@@ -5,8 +5,8 @@ import 'package:scaredy_cat/ui/components/app_glyph.dart';
 import 'package:scaredy_cat/ui/components/glass_tab.dart';
 import 'package:scaredy_cat/ui/navigation/app_destination.dart';
 import 'package:scaredy_cat/ui/navigation/glass_tab_bar.dart';
-import 'package:scaredy_cat/ui/screens/settings_screen.dart';
 import 'package:scaredy_cat/ui/screens/movies_screen.dart';
+import 'package:scaredy_cat/ui/screens/settings_screen.dart';
 
 import '../fakes/sample_movies.dart';
 import 'app_harness.dart';

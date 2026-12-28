@@ -109,7 +109,7 @@ Settings is a menu of SettingsAreas built once at startup by SettingsMenu.of fro
 
 A Settings row is a SettingsRow inside its section's DividedCard, the whole row is its only tap target, and an on/off setting draws SettingsSwitch, never Material's Switch (why: #203).
 
-The now-playing bar appears only through NowPlayingSlot, which AppShell shows above the navigation bar and another movie's Movie screen, every Settings area screen and About show at their bottom (Settings areas and About through NowPlayingScreenFrame); the playing movie's screen never shows it (why: #70, #164, #247).
+The now-playing bar appears only through NowPlayingSlot, which AppShell shows above the navigation bar and another movie's Movie screen, every Settings area screen and About show at their bottom (Settings areas and About through NowPlayingScreenFrame); the playing movie's screen never shows it (why: #70, #164, #247, #248).
 
 Movie search state lives only in MovieSearch; while it is open MovieSearchDock replaces AppShell's whole bottom bar, now-playing included, Back closes it, and closing clears the query (why: #200).
 
@@ -157,7 +157,7 @@ Pressed states are drawn by PressedFill (through SilentTapTarget or PressedButto
 
 The card look comes only from AppCard, and a list is one DividedCard with hairline dividers, never a card per row (why: #201).
 
-Movie, Ready, the timer, Settings area screens and About start with ScreenHeader, the only back button, which pops with Navigator.maybePop (why: #201, #247).
+Movie, Ready, the timer, Settings area screens and About start with ScreenHeader, the only back button, which pops with Navigator.maybePop (why: #201, #247, #248).
 
 Redesigned widgets draw icons only as AppGlyph paths copied from the mockups, never Material icons, and the bottom bars are our own widgets (GlassTabBar, GlassTab), never Material's NavigationBar (why: #200, #201).
 
