@@ -35,6 +35,7 @@ class PlaybackController extends ChangeNotifier {
   JumpScareSchedule _schedule = JumpScareSchedule.empty;
   MovieEnd _end = MovieEnd.unknown;
   ProgressSpan _progressSpan = ProgressSpan.empty;
+  PlaybackRange _range = PlaybackRange.empty;
   Duration _checkedUntil = DueJumpScare.beforeStart;
   bool _hasStarted = false;
   bool _isFinished = false;
@@ -53,13 +54,10 @@ class PlaybackController extends ChangeNotifier {
   }
 
   JumpScare? get nextJumpScare => _schedule.nextAfter(_checkedUntil);
-
-  /// Null when no jump scare is left.
-  ScareCountdown? get countdown {
-    final next = nextJumpScare;
-    if (next == null) return null;
-    return ScareCountdown.until(next.time, elapsed: _clock.elapsed);
-  }
+  ScareCountdown? get countdown => switch (nextJumpScare) {
+    final next? => ScareCountdown.until(next.time, elapsed: _clock.elapsed),
+    null => null,
+  };
 
   /// Whole seconds, like [elapsed], so the bar moves with the elapsed display.
   double get progress => _progressSpan.at(elapsed);
@@ -91,17 +89,16 @@ class PlaybackController extends ChangeNotifier {
   bool get canMoveForward => _canAdjust && _range.canMoveForward(elapsed);
   bool get _canAdjust => _hasStarted && !_isFinished;
 
-  PlaybackRange get _range => PlaybackRange(end: _schedule.end);
-
   /// Moves playback by [offset], clamped to the movie, keeping [isPlaying].
   /// Scares at or before the new position never alert; scares after it alert
-  /// once when reached. Does nothing if that direction isn't allowed.
+  /// once when reached. A move onto the movie's end finishes it (a seek emits
+  /// no tick). Does nothing if that direction isn't allowed.
   void adjustBy(Duration offset) {
-    final isAllowed = offset.isNegative ? canMoveBack : canMoveForward;
-    if (!isAllowed) return;
+    if (!(offset.isNegative ? canMoveBack : canMoveForward)) return;
     final target = _range.shift(_clock.elapsed, offset);
     _clock.seekTo(target);
     _checkedUntil = target;
+    _finishIfOver(target);
     notifyListeners();
   }
 
@@ -114,6 +111,7 @@ class PlaybackController extends ChangeNotifier {
     _schedule = JumpScareSchedule(movie.jumpScares);
     _end = MovieEnd(movie);
     _progressSpan = ProgressSpan.of(movie);
+    _range = PlaybackRange.of(movie);
     _resetSession();
     notifyListeners();
   }
@@ -133,11 +131,14 @@ class PlaybackController extends ChangeNotifier {
     final secondChanged = now.inSeconds != _checkedUntil.inSeconds;
     _checkedUntil = now;
     if (due != null) _alert.warn(due);
-    if (_end.hasPassed(now)) {
-      _clock.pause();
-      _isFinished = true;
-    }
+    _finishIfOver(now);
     if (due != null || secondChanged || _isFinished) notifyListeners();
+  }
+
+  void _finishIfOver(Duration position) {
+    if (!_end.hasPassed(position)) return;
+    _clock.pause();
+    _isFinished = true;
   }
 
   @override

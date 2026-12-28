@@ -19,6 +19,11 @@ final class MovieEnd {
     return time != null && elapsed >= time;
   }
 
+  /// The furthest point the timer can reach: the movie's end when known,
+  /// otherwise the last jump scare.
+  static Duration timelineEnd(Movie movie) =>
+      MovieEnd(movie).time ?? JumpScareSchedule(movie.jumpScares).end;
+
   static Duration? _endOf(Movie movie) {
     final runtime = movie.runtime;
     if (runtime == null) return null;

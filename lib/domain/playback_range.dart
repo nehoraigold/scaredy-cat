@@ -1,6 +1,13 @@
+import 'package:scaredy_cat/domain/movie.dart';
+import 'package:scaredy_cat/domain/movie_end.dart';
+
 /// Where playback may be moved to: from zero to [end].
 final class PlaybackRange {
   const PlaybackRange({required this.end});
+
+  /// From zero to [MovieEnd.timelineEnd].
+  factory PlaybackRange.of(Movie movie) =>
+      PlaybackRange(end: MovieEnd.timelineEnd(movie));
 
   static const empty = PlaybackRange(end: Duration.zero);
 
