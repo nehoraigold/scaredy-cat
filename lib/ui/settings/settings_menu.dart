@@ -12,9 +12,8 @@ final class SettingsMenu {
   factory SettingsMenu.of(
     List<SettingsAreaBuilder> builders,
     SettingsPlatform platform,
-  ) => SettingsMenu([
-    for (final build in builders) ?_withRows(build(platform)),
-  ]);
+  ) =>
+      SettingsMenu([for (final build in builders) ?_withRows(build(platform))]);
 
   static const SettingsMenu empty = SettingsMenu([]);
 

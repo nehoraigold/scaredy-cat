@@ -1,10 +1,11 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/application/settings_save_status.dart';
-import 'package:scaredy_cat/domain/preference_store_failure.dart';
+import 'package:scaredy_cat/ui/components/settings_area_row.dart';
 import 'package:scaredy_cat/ui/screens/settings_screen.dart';
+import 'package:scaredy_cat/ui/settings/settings_menu.dart';
 
 import '../app_harness.dart';
+import '../screens/settings_mockup_menu.dart';
 import '../screens/settings_screen_harness.dart';
 import 'golden_test_case.dart';
 
@@ -15,10 +16,27 @@ void _useTextScale(WidgetTester tester, double scale) {
   addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
 }
 
+/// The mockup menu with a Warnings title long enough to wrap at 2x.
+final _longTitleMenu = SettingsMenu([
+  sampleArea(
+    'Warnings before every jump scare',
+    summary: '3 s before · All scares',
+  ),
+  ...mockupSettingsMenu.areas.skip(1),
+]);
+
+Future<void> _press(WidgetTester tester, Finder target) async {
+  final press = await tester.startGesture(tester.getCenter(target));
+  addTearDown(press.up);
+  await tester.pump(kPressTimeout);
+  await tester.pumpAndSettle();
+}
+
 void main() {
   for (final MapEntry(key: scaleName, value: scale) in _textScales.entries) {
     testGolden(
-      'AC-9: the empty Settings screen at text scale $scaleName',
+      '#71 AC-9, #247 AC-10: the empty Settings menu at text scale '
+      '$scaleName',
       goldenFile: 'goldens/settings_screen_empty_$scaleName.png',
       subject: find.byType(SettingsScreen),
       pumpState: (tester) async {
@@ -30,37 +48,53 @@ void main() {
     );
 
     testGolden(
-      'AC-1: the mockup rows, one off and one on, at text scale $scaleName',
-      goldenFile: 'goldens/settings_screen_sections_$scaleName.png',
+      'AC-14, E-4: the Settings menu at text scale $scaleName',
+      goldenFile: 'goldens/settings_menu_$scaleName.png',
       pumpState: (tester) async {
         _useTextScale(tester, scale);
-        await pumpSettingsScreen(tester, mockupSettingsSections);
+        await pumpSettings(tester, _longTitleMenu);
+      },
+    );
+
+    testGolden(
+      'AC-14: an area screen, one off and one on, at text scale $scaleName',
+      goldenFile: 'goldens/settings_area_sections_$scaleName.png',
+      pumpState: (tester) async {
+        _useTextScale(tester, scale);
+        await pumpSettings(tester, mockupSettingsMenu);
+        await openArea(tester, mockupDisplayTitle);
       },
     );
   }
 
   testGolden(
-    'AC-10: the save error card above the sections',
-    goldenFile: 'goldens/settings_screen_save_error.png',
+    'AC-14: the save error card above the area\'s sections',
+    goldenFile: 'goldens/settings_area_save_error.png',
     pumpState: (tester) async {
-      final status = SettingsSaveStatus();
-      addTearDown(status.dispose);
-      await status.save(() async => throw const PreferenceWriteFailure());
-      await pumpSettingsScreen(tester, mockupSettingsSections, status: status);
+      await pumpSettings(tester, mockupSettingsMenu);
+      await openArea(tester, mockupDisplayTitle);
+      await failSave(saveStatusOf(tester));
+      await tester.pumpAndSettle();
     },
   );
 
   testGolden(
-    'AC-11: a pressed row shows the pressed fill and no splash',
-    goldenFile: 'goldens/settings_screen_row_pressed.png',
+    'AC-14 (#71 AC-11): a pressed setting row shows the pressed fill and no '
+    'splash',
+    goldenFile: 'goldens/settings_area_row_pressed.png',
     pumpState: (tester) async {
-      await pumpSettingsScreen(tester, mockupSettingsSections);
-      final press = await tester.startGesture(
-        tester.getCenter(find.text(mockupDimTitle)),
-      );
-      addTearDown(press.up);
-      await tester.pump(kPressTimeout);
-      await tester.pumpAndSettle();
+      await pumpSettings(tester, mockupSettingsMenu);
+      await openArea(tester, mockupDisplayTitle);
+      await _press(tester, find.text(mockupReduceMotionTitle));
+    },
+  );
+
+  testGolden(
+    'AC-14: a pressed menu row shows the pressed fill and no splash',
+    goldenFile: 'goldens/settings_menu_row_pressed.png',
+    pumpState: (tester) async {
+      await pumpSettings(tester, mockupSettingsMenu);
+      await _press(tester, find.widgetWithText(SettingsAreaRow, 'Spoilers'));
     },
   );
 }

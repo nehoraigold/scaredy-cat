@@ -19,7 +19,7 @@ const _redesigned = [
   'ui/screens/ready_screen.dart',
   'ui/screens/ready_screen/ready_checks.dart',
   'ui/screens/ready_screen/ready_layout.dart',
-  'ui/screens/settings_screen/settings_save_error_card.dart',
+  'ui/screens/settings_area_screen/settings_save_error_card.dart',
 ];
 
 final _sources = {

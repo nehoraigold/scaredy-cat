@@ -70,6 +70,25 @@ void main() {
     expect(notifications, 1);
   });
 
+  test('#247 AC-12: clear forgets a failure and notifies once', () async {
+    await status.save(_fails);
+    notifications = 0;
+
+    status
+      ..clear()
+      ..clear();
+
+    expect(status.hasFailed, isFalse);
+    expect(notifications, 1);
+  });
+
+  test('#247 AC-12: clear with no failure notifies nobody', () {
+    status.clear();
+
+    expect(status.hasFailed, isFalse);
+    expect(notifications, 0);
+  });
+
   test('an Error from the save is a bug, so it propagates', () async {
     await expectLater(
       status.save(() async => throw StateError('bug')),
