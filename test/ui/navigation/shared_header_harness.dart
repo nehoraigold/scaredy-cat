@@ -13,6 +13,7 @@ import '../app_harness.dart';
 
 /// A movie with enough scares that its Movie screen scrolls.
 final sharedMovie = Movie(
+  id: 'test-the-haunting',
   title: 'The Haunting',
   year: '1999',
   jumpScares: [
@@ -25,7 +26,11 @@ final sharedMovie = Movie(
   ],
 );
 
-const otherMovie = Movie(title: 'Quiet Film', jumpScares: []);
+const otherMovie = Movie(
+  id: 'test-quiet-film',
+  title: 'Quiet Film',
+  jumpScares: [],
+);
 
 /// The visible header back buttons, whether on a screen or flying.
 final headerBack = find.byWidgetPredicate(
