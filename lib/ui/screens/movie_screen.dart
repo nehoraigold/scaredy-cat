@@ -7,6 +7,7 @@ import 'package:scaredy_cat/application/playback_controller.dart';
 import 'package:scaredy_cat/application/session_ownership.dart';
 import 'package:scaredy_cat/domain/movie.dart';
 import 'package:scaredy_cat/ui/components/bottom_fade.dart';
+import 'package:scaredy_cat/ui/components/now_playing_bar.dart';
 import 'package:scaredy_cat/ui/components/screen_background.dart';
 import 'package:scaredy_cat/ui/components/switch_movie_sheet.dart';
 import 'package:scaredy_cat/ui/navigation/floating_bottom_bar.dart';
@@ -58,7 +59,7 @@ class MovieScreen extends StatelessWidget {
       ),
       // Movie has no tab bar, so the now-playing bar sits where it would.
       bottomNavigationBar: const FloatingBottomBar(
-        child: NowPlayingSlot(gapBelow: 0),
+        child: NowPlayingSlot(gapBelow: NowPlayingBar.noGap),
       ),
     );
   }

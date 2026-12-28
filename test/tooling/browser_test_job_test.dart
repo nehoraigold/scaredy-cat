@@ -107,11 +107,11 @@ void main() {
     expect(job, isNot(contains('permissions:')));
   });
 
-  test('AC-20: the verify job still runs the VM tests only', () {
-    final verify = _requireJob('verify').join('\n');
+  test('AC-20 (#232 AC-23): the test job still runs the VM tests only', () {
+    final vmTests = _requireJob('test').join('\n');
 
-    expect(verify, contains('run: flutter test --coverage'));
-    expect(verify, isNot(contains('--platform chrome')));
+    expect(vmTests, contains('run: flutter test --coverage'));
+    expect(vmTests, isNot(contains('--platform chrome')));
   });
 
   test('AC-23: the testing doc describes the job', () {

@@ -15,6 +15,7 @@ import 'package:scaredy_cat/ui/screens/ready_screen.dart';
 
 import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
+import '../fake_system_insets.dart';
 import '../navigation/now_playing_harness.dart';
 
 const _systemInset = 26.0;
@@ -90,7 +91,7 @@ void main() {
       'does on the tabs, over the bottom fade, and the scroll ends above '
       'it', (tester) async {
     tester.view.devicePixelRatio = 1;
-    tester.view.padding = const FakeViewPadding(bottom: _systemInset);
+    fakeSystemInsets(tester, homeIndicator: _systemInset);
     addTearDown(tester.view.reset);
     final app = await playThenLeave(tester);
     await tester.pumpAndSettle();

@@ -1,6 +1,7 @@
 /// Spacing tokens: the spacing scale and the layout roles built on it. The
 /// values live only here: `docs/DESIGN.md` describes what each role is for.
 abstract final class AppSpacing {
+  static const double none = 0;
   static const double xs = 4;
   static const double sm = 8;
   static const double md = 16;

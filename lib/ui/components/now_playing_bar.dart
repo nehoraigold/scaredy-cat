@@ -44,6 +44,9 @@ class NowPlayingBar extends StatefulWidget {
   /// the only bar.
   final double gapBelow;
 
+  /// The [gapBelow] for a bar with no tab bar under it.
+  static const double noGap = AppSpacing.none;
+
   @override
   State<NowPlayingBar> createState() => _NowPlayingBarState();
 }
