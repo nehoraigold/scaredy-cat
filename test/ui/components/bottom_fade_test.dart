@@ -59,6 +59,25 @@ void main() {
     });
   }
 
+  for (final (padding, below, height) in const [
+    (60.0, 0.0, 60.0),
+    (60.0, 50.0, 110.0),
+    (60.0, 1000.0, AppSizes.bottomFadeHeight),
+    (0.0, -30.0, 0.0),
+    (250.0, 1000.0, 250.0),
+  ]) {
+    testWidgets('#294 review: barArea under $padding padding with $below '
+        'below is $height tall', (tester) async {
+      await _pumpFade(
+        tester,
+        BottomFade.barArea(contentBelow: below),
+        bottomPadding: padding,
+      );
+
+      expect(_height(tester), height);
+    });
+  }
+
   testWidgets('#294 AC-11: taps go through the fade', (tester) async {
     var taps = 0;
     await _pumpFade(
