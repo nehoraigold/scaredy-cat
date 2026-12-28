@@ -2,6 +2,8 @@ import 'package:scaredy_cat/domain/jump_scare.dart';
 import 'package:scaredy_cat/domain/jump_scare_type.dart';
 import 'package:scaredy_cat/domain/movie.dart';
 
+import 'movie_builder.dart';
+
 /// A minor jump scare at [time], described by its time.
 JumpScare scareAt(Duration time) => JumpScare(
   time: time,
@@ -14,8 +16,7 @@ Movie movieWithScaresAt(
   String title,
   List<Duration> times, {
   Duration? runtime,
-}) => Movie(
-  id: 'test-$title',
+}) => buildMovie(
   title: title,
   jumpScares: times.map(scareAt).toList(),
   runtime: runtime,

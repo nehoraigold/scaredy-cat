@@ -3,7 +3,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/application/playback_status.dart';
 import 'package:scaredy_cat/domain/jump_scare.dart';
 import 'package:scaredy_cat/domain/jump_scare_type.dart';
-import 'package:scaredy_cat/domain/movie.dart';
 import 'package:scaredy_cat/ui/components/adjust_time_button.dart';
 import 'package:scaredy_cat/ui/components/app_glyph.dart';
 import 'package:scaredy_cat/ui/components/glass_icon_button.dart';
@@ -17,6 +16,7 @@ import 'package:scaredy_cat/ui/components/settings_row.dart';
 import 'package:scaredy_cat/ui/theme/app_glass_colors.dart';
 import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
 
+import '../../fakes/movie_builder.dart';
 import '../pressed_fill_probe.dart';
 import 'component_harness.dart';
 import 'now_playing_bar_harness.dart';
@@ -30,7 +30,7 @@ const _scare = JumpScare(
 /// Each card row, by the type its pressed fill is found under.
 final _cardRows = <Type, Widget>{
   MovieRow: MovieRow(
-    movie: const Movie(id: 'test-alien', title: 'Alien', jumpScares: [_scare]),
+    movie: buildMovie(title: 'Alien', jumpScares: const [_scare]),
     onTap: () {},
   ),
   SettingsRow: SettingsRow(

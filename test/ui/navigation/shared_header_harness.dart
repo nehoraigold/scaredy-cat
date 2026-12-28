@@ -9,11 +9,11 @@ import 'package:scaredy_cat/ui/components/whole_word_text.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 import 'package:scaredy_cat/ui/screens/ready_screen.dart';
 
+import '../../fakes/movie_builder.dart';
 import '../app_harness.dart';
 
 /// A movie with enough scares that its Movie screen scrolls.
-final sharedMovie = Movie(
-  id: 'test-the-haunting',
+final sharedMovie = buildMovie(
   title: 'The Haunting',
   year: '1999',
   jumpScares: [
@@ -26,11 +26,7 @@ final sharedMovie = Movie(
   ],
 );
 
-const otherMovie = Movie(
-  id: 'test-quiet-film',
-  title: 'Quiet Film',
-  jumpScares: [],
-);
+final otherMovie = buildMovie(title: 'Quiet Film');
 
 /// The visible header back buttons, whether on a screen or flying.
 final headerBack = find.byWidgetPredicate(

@@ -2,7 +2,6 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/application/haptic_check_controller.dart';
-import 'package:scaredy_cat/domain/movie.dart';
 import 'package:scaredy_cat/ui/components/haptic_status_card.dart';
 import 'package:scaredy_cat/ui/components/haptic_status_message.dart';
 import 'package:scaredy_cat/ui/components/scare_countdown_hero.dart';
@@ -10,14 +9,13 @@ import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 import 'package:scaredy_cat/ui/screens/ready_screen.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
+import '../../fakes/movie_builder.dart';
 import '../find_back_button.dart';
 import '../large_text_phone.dart';
 import 'ready_screen_harness.dart';
 
-const _longTitle = Movie(
-  id: 'test-the-haunting-of-the-very-long-title-at-hill-house-manor',
+final _longTitle = buildMovie(
   title: 'The Haunting of the Very Long Title at Hill House Manor',
-  jumpScares: [],
 );
 
 bool _isTestEnabled(WidgetTester tester) =>

@@ -26,7 +26,8 @@ void useSurface(WidgetTester tester, Size size, {double textScale = 2}) {
 }
 
 /// Opens [movie], starts its timer through the Ready screen, and moves the
-/// clock to [elapsed]. Scrolls only on the screens before the timer.
+/// clock to [elapsed]. Scrolls only on the screens before the timer. The tap
+/// count starts back at zero, so tests count only timer-control taps.
 Future<AppHarness> startTimer(
   WidgetTester tester,
   Movie movie, {
@@ -38,6 +39,7 @@ Future<AppHarness> startTimer(
   await tester.scrollUntilVisible(find.text(MovieScreen.watchLabel), 100);
   await _tapReachable(tester, find.text(MovieScreen.watchLabel));
   await _tapReachable(tester, find.text(ReadyScreen.startLabel));
+  app.tapFeedback.reset();
   app.clock.tickAt(elapsed);
   await tester.pumpAndSettle();
   return app;

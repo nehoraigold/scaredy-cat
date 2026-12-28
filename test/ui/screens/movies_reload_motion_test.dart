@@ -31,7 +31,7 @@ void main() {
   testWidgets('AC-27: a new list on the loaded view updates in place, with '
       'no fade', (tester) async {
     final movieList = _ScriptedMovieList(
-      const MovieListLoaded([SampleMovies.haunting]),
+      MovieListLoaded([SampleMovies.haunting]),
     );
     await tester.pumpWidget(
       MultiProvider(
@@ -44,7 +44,7 @@ void main() {
       ),
     );
 
-    movieList.show(const MovieListLoaded(SampleMovies.two));
+    movieList.show(MovieListLoaded(SampleMovies.two));
     await tester.pump();
 
     expect(find.byType(MoviesScreen), findsOneWidget);

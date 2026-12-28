@@ -129,7 +129,7 @@ void main() {
   testWidgets('AC-9: MovieScreen', (tester) async {
     await expectRendersCleanly(
       tester,
-      const MovieScreen(testMovie),
+      MovieScreen(testMovie),
       find.text('Watch Movie'),
     );
   });

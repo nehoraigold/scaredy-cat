@@ -14,6 +14,7 @@ Future<AppHarness> _watch(WidgetTester tester) async {
   await app.pump(tester);
   await app.openMovie(tester, _movie.title);
   await watchMovie(tester);
+  app.tapFeedback.reset();
   return app;
 }
 

@@ -1,11 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/domain/movie.dart';
 import 'package:scaredy_cat/domain/movie_load_failure.dart';
 import 'package:scaredy_cat/ui/components/movie_list_loading_view.dart';
 import 'package:scaredy_cat/ui/components/movie_load_error_view.dart';
 import 'package:scaredy_cat/ui/screens/main_screen.dart';
 
 import '../../fakes/fake_movie_reader.dart';
+import '../../fakes/movie_builder.dart';
 import '../../fakes/pending_movie_reader.dart';
 import '../../fakes/sample_movies.dart';
 import '../main_screen_harness.dart';
@@ -62,7 +62,7 @@ void main() {
   testWidgets('E-1: a movie without year or director still renders', (
     tester,
   ) async {
-    const bare = Movie(id: 'test-bare', title: 'Bare', jumpScares: []);
+    final bare = buildMovie(title: 'Bare');
     await tester.pumpWidget(
       MainScreenHarness(FakeMovieReader.returning([bare])),
     );

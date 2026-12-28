@@ -8,4 +8,6 @@ class RecordingTapFeedback implements TapFeedback {
 
   @override
   void confirmTap() => _tapCount++;
+
+  void reset() => _tapCount = 0;
 }

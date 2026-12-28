@@ -8,6 +8,7 @@ import 'package:scaredy_cat/ui/screens/movies_screen.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
 
+import '../../fakes/movie_builder.dart';
 import '../../fakes/scare_at.dart';
 import '../large_text_phone.dart';
 import 'movies_screen_harness.dart';
@@ -18,13 +19,7 @@ final _hairlines = find.byWidgetPredicate(
 );
 
 List<Movie> _movies(int count) => [
-  for (var i = 1; i <= count; i++)
-    Movie(
-      id: 'test-movie-$i',
-      title: 'Movie $i',
-      year: '2000',
-      jumpScares: const [],
-    ),
+  for (var i = 1; i <= count; i++) buildMovie(title: 'Movie $i', year: '2000'),
 ];
 
 Rect _rowRect(WidgetTester tester, int index) =>
@@ -83,7 +78,7 @@ void main() {
   testWidgets('AC-17: the detail keeps the scare count copy', (tester) async {
     await pumpMoviesScreen(tester, [
       movieWithScaresAt('One', [seconds(1)]),
-      const Movie(id: 'test-none', title: 'None', year: '1999', jumpScares: []),
+      buildMovie(title: 'None', year: '1999'),
     ]);
 
     expect(find.text('1 jump scare'), findsOneWidget);
@@ -108,12 +103,7 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await pumpMoviesScreen(tester, [
-      Movie(
-        id: 'test-long-title',
-        title: List.filled(12, 'Longtitle').join(' '),
-        year: '2000',
-        jumpScares: const [],
-      ),
+      buildMovie(title: List.filled(12, 'Longtitle').join(' '), year: '2000'),
     ]);
 
     expect(tester.takeException(), isNull);

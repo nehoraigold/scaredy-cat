@@ -12,7 +12,7 @@ import '../../fakes/sample_movies.dart';
 import '../app_harness.dart';
 import '../watch_movie.dart';
 
-const _movie = SampleMovies.haunting;
+final _movie = SampleMovies.haunting;
 const _display = AppTypography.displayFamily;
 
 String? _family(WidgetTester tester, Finder text) =>

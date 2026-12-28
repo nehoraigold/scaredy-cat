@@ -5,6 +5,7 @@ import 'package:scaredy_cat/domain/jump_scare.dart';
 import 'package:scaredy_cat/domain/movie.dart';
 import 'package:scaredy_cat/ui/settings/settings_menu.dart';
 
+import '../../fakes/movie_builder.dart';
 import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
 import '../fake_system_insets.dart';
@@ -41,8 +42,7 @@ const _nextScare = Duration(seconds: 1990);
 
 /// Hereditary as the Movie mockup draws it: its details and its 8 minor
 /// scares at the mockup's times.
-final Movie mockupHereditary = Movie(
-  id: 'test-hereditary',
+final Movie mockupHereditary = buildMovie(
   title: 'Hereditary',
   year: '2018',
   runtime: const Duration(hours: 2, minutes: 7),
@@ -66,8 +66,7 @@ Movie _movie((String, String, int) row) {
   final (title, year, count) = row;
   if (title == mockupHereditary.title) return mockupHereditary;
   final first = title == 'The Conjuring' ? _nextScare : seconds(60);
-  return Movie(
-    id: 'test-$title',
+  return buildMovie(
     title: title,
     year: year,
     runtime: _runtime,

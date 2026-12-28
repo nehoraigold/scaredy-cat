@@ -2,18 +2,15 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/domain/movie.dart';
 import 'package:scaredy_cat/domain/movies_matching_title.dart';
 
+import '../fakes/movie_builder.dart';
 import '../fakes/sample_movies.dart';
 
-const _alien = Movie(id: 'test-alien', title: 'Alien', jumpScares: []);
-const _aliens = Movie(id: 'test-aliens', title: 'Aliens', jumpScares: []);
-const _carrie = Movie(id: 'test-carrie', title: 'Carrie', jumpScares: []);
-const _rec = Movie(id: 'test-rec', title: '[REC]', jumpScares: []);
-const _evilDead = Movie(
-  id: 'test-evil-dead',
-  title: 'Evil Dead',
-  jumpScares: [],
-);
-const _ame = Movie(id: 'test-ame', title: 'Âme', jumpScares: []);
+final _alien = buildMovie(title: 'Alien');
+final _aliens = buildMovie(title: 'Aliens');
+final _carrie = buildMovie(title: 'Carrie');
+final _rec = buildMovie(title: '[REC]');
+final _evilDead = buildMovie(title: 'Evil Dead');
+final _ame = buildMovie(title: 'Âme');
 
 List<String> _titles(List<Movie> movies) => [for (final m in movies) m.title];
 

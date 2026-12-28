@@ -113,6 +113,6 @@ void main() {
     expect(_onReady(find.text(scare.description)), findsNothing);
     expect(_onReady(find.text('0:00:05')), findsNothing);
     expect(_onReady(find.textContaining('Jump scares')), findsNothing);
-    expect(const ReadyScreen(readyMovie).movie, same(readyMovie));
+    expect(ReadyScreen(readyMovie).movie, same(readyMovie));
   });
 }

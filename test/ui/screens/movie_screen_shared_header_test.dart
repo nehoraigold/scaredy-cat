@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/domain/movie.dart';
 import 'package:scaredy_cat/ui/components/movie_details.dart';
 import 'package:scaredy_cat/ui/components/screen_header.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/movie_timer_layout.dart';
 
+import '../../fakes/movie_builder.dart';
 import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
 import '../find_back_button.dart';
@@ -13,8 +13,7 @@ import 'movie_timer_harness.dart';
 
 const _runtime = Duration(hours: 2, minutes: 7);
 
-final _movie = Movie(
-  id: 'test-hereditary',
+final _movie = buildMovie(
   title: 'Hereditary',
   year: '2018',
   runtime: _runtime,
