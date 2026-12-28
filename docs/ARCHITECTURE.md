@@ -112,7 +112,7 @@ An on/off setting's state holder extends StoredChoice, the one implementation of
 
 A Settings row is a SettingsRow inside its section's DividedCard, the whole row is its only tap target, and an on/off setting draws SettingsSwitch, never Material's Switch (why: #203).
 
-The now-playing bar appears only through NowPlayingSlot, which AppShell shows above the navigation bar and another movie's Movie screen, every Settings area screen and About show at their bottom (Settings areas and About through NowPlayingScreenFrame); the playing movie's screen never shows it (why: #70, #164, #247, #248).
+The now-playing bar appears only through NowPlayingSlot, which AppShell shows above the navigation bar, and NowPlayingScreenFrame shows at the bottom of every pushed screen with no tab bar (another movie's Movie screen, every Settings area screen and About); the playing movie's screen never shows it (why: #70, #164, #247, #248, #298).
 
 Movie search state lives only in MovieSearch; while it is open MovieSearchDock replaces AppShell's whole bottom bar, now-playing included, Back closes it, and closing clears the query (why: #200).
 
