@@ -30,3 +30,12 @@ shot settings_warnings ASettingsWarnings
 shot settings_spoilers ASettingsSpoilers
 shot settings_display_motion ASettingsDisplay
 shot settings_about ASettingsAbout
+shot warning_test AWarningTest
+shot warning_test_waiting AWarningTestWaiting
+shot warning_test_question AWarningTestQuestion
+shot warning_test_felt AWarningTestFelt
+shot warning_test_not_felt AWarningTestNotFelt
+shot warning_test_not_felt_watch AWarningTestNotFelt '%7B%22focus%22%3Afalse%2C%22watch%22%3Atrue%7D'
+shot ready_first_time AReadyFirst
+shot ready_offer_test AReadyOffer
+shot ready_later AReadyLater
