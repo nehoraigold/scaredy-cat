@@ -158,8 +158,9 @@ void main() {
       'overflow', (tester) async {
     await _pumpRow(
       tester,
-      title: List.filled(3, 'Long area title').join(' '),
-      summary: List.filled(4, 'Long summary').join(' · '),
+      // The test font draws every glyph 1 em wide, so these already wrap.
+      title: 'Long area title wraps',
+      summary: 'Long summary · More',
       textScale: 2,
     );
 

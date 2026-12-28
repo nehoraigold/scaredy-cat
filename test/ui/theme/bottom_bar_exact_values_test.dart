@@ -138,6 +138,8 @@ void main() {
         AppGlyph.scareWarning: 1.9,
         AppGlyph.bell: 1.8,
         AppGlyph.vibrate: 2,
+        AppGlyph.eyeOff: 1.9,
+        AppGlyph.moon: 1.9,
       },
     );
     for (final glyph in AppGlyph.values) {

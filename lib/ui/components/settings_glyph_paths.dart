@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:ui';
 
 /// The paths behind the `AppGlyph`s that only the Settings menu draws, copied
@@ -36,15 +37,21 @@ abstract final class SettingsGlyphPaths {
       clockwise: false,
     );
 
-  /// `M20 14.2A8.3 8.3 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2z`.
-  static Path moon() => Path()
-    ..moveTo(20, 14.2)
-    ..arcToPoint(const Offset(9.8, 4), radius: const Radius.circular(8.3))
-    ..relativeArcToPoint(
-      const Offset(10.2, 10.2),
-      radius: const Radius.circular(8.3),
-      largeArc: true,
-      clockwise: false,
-    )
-    ..close();
+  /// `M20 14.2A8.3 8.3 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2z`. The large arc
+  /// is drawn round its circle at (12, 12) with `arcTo`, which splits it
+  /// into quarter turns, so the path's bounds stay inside the view box.
+  static Path moon() {
+    final start = math.atan2(4 - 12, 9.8 - 12);
+    final end = math.atan2(14.2 - 12, 20 - 12);
+    return Path()
+      ..moveTo(20, 14.2)
+      ..arcToPoint(const Offset(9.8, 4), radius: const Radius.circular(8.3))
+      ..arcTo(
+        Rect.fromCircle(center: const Offset(12, 12), radius: 8.3),
+        start,
+        end - start - 2 * math.pi,
+        false,
+      )
+      ..close();
+  }
 }
