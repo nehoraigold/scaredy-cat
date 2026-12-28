@@ -1,8 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/domain/build_info.dart';
-import 'package:scaredy_cat/ui/screens/about_screen.dart';
 
-import '../navigation/tab_state_harness.dart';
 import '../screens/about_screen_harness.dart';
 import 'golden_test_case.dart';
 import 'mockup_phone.dart';
@@ -10,13 +8,14 @@ import 'mockup_phone.dart';
 Future<void> _openAbout(WidgetTester tester, BuildInfo info) async {
   final app = await pumpMockupPhone(tester, buildInfo: info);
   await playConjuringThenLeave(tester, app);
-  await tapTab(tester, AboutScreen.heading);
+  await openAboutFromSettings(tester);
 }
 
 void main() {
   testGolden(
-    '#204 AC-21: About, beside the about mockup (deleted in #204)',
-    goldenFile: 'goldens/mockup/about.png',
+    '#204 AC-21, #248 AC-12: About, beside the settings_about mockup '
+    '(deleted in #248)',
+    goldenFile: 'goldens/mockup/settings_about.png',
     surface: mockupPhone,
     pumpState: (tester) => _openAbout(tester, mockupBuildInfo),
   );

@@ -35,9 +35,9 @@ Future<void> _press(WidgetTester tester, Finder target) async {
 void main() {
   for (final MapEntry(key: scaleName, value: scale) in _textScales.entries) {
     testGolden(
-      '#71 AC-9, #247 AC-10: the empty Settings menu at text scale '
-      '$scaleName',
-      goldenFile: 'goldens/settings_screen_empty_$scaleName.png',
+      '#71 AC-9, #248 AC-12: Settings with no areas, only About, at text '
+      'scale $scaleName',
+      goldenFile: 'goldens/settings_screen_no_areas_$scaleName.png',
       subject: find.byType(SettingsScreen),
       pumpState: (tester) async {
         _useTextScale(tester, scale);

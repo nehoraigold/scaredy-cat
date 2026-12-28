@@ -74,11 +74,14 @@ class ScreenHeader extends StatelessWidget {
 
   Widget _title(BuildContext context) => Padding(
     padding: const EdgeInsets.symmetric(vertical: AppSpacing.titleVertical),
-    child: WholeWordText(
-      title,
-      style: Theme.of(context).textTheme.headlineLarge,
-      textAlign: TextAlign.start,
-      maxLines: maxLines,
+    child: Semantics(
+      header: true,
+      child: WholeWordText(
+        title,
+        style: Theme.of(context).textTheme.headlineLarge,
+        textAlign: TextAlign.start,
+        maxLines: maxLines,
+      ),
     ),
   );
 

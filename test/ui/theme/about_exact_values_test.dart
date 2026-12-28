@@ -35,10 +35,10 @@ void main() {
     ]);
   });
 
-  test('#204 AC-19: the About spacing and cat size are the mockup values', () {
-    expect(AppSpacing.aboutCatTop, 12);
-    expect(AppSpacing.aboutTitleTop, 16);
-    expect(AppSpacing.aboutTitleBottom, 14);
+  test('#204 AC-19, #248: the About spacing and cat size are the mockup '
+      'values', () {
+    expect(AppSpacing.aboutBodyTop, 28);
+    expect(AppSpacing.aboutBodyBottom, 20);
     expect(AppSpacing.aboutBuildInfoTop, AppSpacing.xl);
     expect(AppSpacing.xl, 32);
     expect(AppSizes.logoHero, 152);

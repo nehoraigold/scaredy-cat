@@ -42,17 +42,14 @@ double _settingsScrollOffset(WidgetTester tester) => tester
     .pixels;
 
 void main() {
-  testWidgets('AC-1: the bar shows Movies, Settings, About in order', (
+  testWidgets('AC-1, #248 AC-7: the bar shows only Movies, then Settings', (
     tester,
   ) async {
     await AppHarness(SampleMovies.two).pump(tester);
 
-    expect(appDestinations.map((tab) => tab.label), [
-      'Movies',
-      'Settings',
-      'About',
-    ]);
-    final labels = ['Movies', 'Settings', 'About'];
+    final labels = ['Movies', 'Settings'];
+    expect(appDestinations.map((tab) => tab.label), labels);
+    expect(_inBar(find.text('About')), findsNothing);
     final lefts = [
       for (final label in labels)
         tester.getTopLeft(_inBar(find.text(label))).dx,
@@ -101,7 +98,7 @@ void main() {
     final scrolled = _settingsScrollOffset(tester);
     expect(scrolled, greaterThan(0));
 
-    await _tapTab(tester, 'About');
+    await _tapTab(tester, 'Movies');
     await _tapTab(tester, 'Settings');
 
     expect(_settingsScrollOffset(tester), scrolled);

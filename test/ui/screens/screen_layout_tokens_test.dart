@@ -15,19 +15,24 @@ import '../main_screen_harness.dart';
 import '../material_app_harness.dart';
 
 void main() {
-  testWidgets('#52 AC-6, #204: AboutScreen keeps its 20 sides, starts 13 '
-      'below the safe area and ends 20 above the bottom inset', (tester) async {
+  testWidgets('#52 AC-6, #204, #248: AboutScreen keeps its 20 sides, starts '
+      '13 below the safe area and ends 20 above the bottom inset, which '
+      'counts the bottom bar', (tester) async {
     await pumpInMaterialApp(tester, const AboutScreen());
 
-    final padding = tester.widget<SliverPadding>(
-      find.descendant(
-        of: find.byType(AboutScreen),
-        matching: find.byType(SliverPadding),
-      ),
+    final paddings = find.descendant(
+      of: find.byType(AboutScreen),
+      matching: find.byType(SliverPadding),
     );
+    final header = tester.widget<SliverPadding>(paddings.first);
+    final content = tester.widget<SliverPadding>(paddings.last);
 
     expect(
-      padding.padding,
+      content.padding,
+      const EdgeInsets.symmetric(horizontal: AppSpacing.screenEdge),
+    );
+    expect(
+      header.padding,
       const EdgeInsets.fromLTRB(
         AppSpacing.screenEdge,
         AppSpacing.headerTop,
@@ -35,15 +40,19 @@ void main() {
         AppSpacing.none,
       ),
     );
-    final end = tester.widget<Padding>(
-      find
-          .descendant(
-            of: find.byType(SliverFillRemaining),
-            matching: find.byType(Padding),
-          )
-          .first,
+    final endFinder = find
+        .descendant(
+          of: find.byType(SliverFillRemaining),
+          matching: find.byType(Padding),
+        )
+        .first;
+    final end = tester.widget<Padding>(endFinder);
+    final bottomBar = MediaQuery.paddingOf(tester.element(endFinder)).bottom;
+    expect(bottomBar, greaterThan(0));
+    expect(
+      end.padding,
+      EdgeInsets.only(bottom: AppSpacing.screenEdge + bottomBar),
     );
-    expect(end.padding, const EdgeInsets.only(bottom: AppSpacing.screenEdge));
   });
 
   testWidgets('AC-5b, #201: MovieScreen keeps its 20 sides, starts 13 below '

@@ -36,16 +36,16 @@ void main() {
     );
   });
 
-  testWidgets('#159 AC-2, #204: About shows the normal cat aboutTitleTop '
-      'above the heading', (tester) async {
+  testWidgets('#159 AC-2, #204, #248: About shows the happy cat '
+      'aboutBodyBottom below the body', (tester) async {
     await pumpInMaterialApp(tester, const AboutScreen());
 
-    final cat = findLogo(LogoExpression.normal, size: AppSizes.logoHero);
-    final heading = find.text(AboutScreen.heading);
+    final cat = findLogo(LogoExpression.happy, size: AppSizes.logoHero);
     expect(cat, findsOneWidget);
     expect(
-      tester.getTopLeft(heading).dy - tester.getBottomLeft(cat).dy,
-      AppSpacing.aboutTitleTop,
+      tester.getTopLeft(cat).dy -
+          tester.getBottomLeft(find.text(AboutScreen.body)).dy,
+      AppSpacing.aboutBodyBottom,
     );
   });
 

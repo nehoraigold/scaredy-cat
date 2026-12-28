@@ -3,8 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/movie_row.dart';
 import 'package:scaredy_cat/ui/components/settings_area_row.dart';
 import 'package:scaredy_cat/ui/navigation/tab_dock.dart';
-import 'package:scaredy_cat/ui/screens/about_screen.dart';
 import 'package:scaredy_cat/ui/screens/settings_area_screen.dart';
+import 'package:scaredy_cat/ui/screens/settings_screen/about_menu_card.dart';
 import 'package:scaredy_cat/ui/settings/settings_menu.dart';
 
 import '../app_harness.dart';
@@ -49,17 +49,16 @@ void main() {
     );
   });
 
-  testWidgets('AC-10: the end of About scrolls clear of the bar', (
-    tester,
-  ) async {
+  testWidgets('AC-10, #248: the end of Settings, its About card, scrolls '
+      'clear of the bar', (tester) async {
     _usePhoneWithHomeIndicator(tester);
     await AppHarness(const []).pump(tester);
-    await tapTab(tester, 'About');
+    await tapTab(tester, 'Settings');
 
     await _scrollToEnd(tester);
 
     expect(
-      tester.getBottomLeft(find.text(AboutScreen.body)).dy,
+      tester.getBottomLeft(find.byType(AboutMenuCard)).dy,
       lessThanOrEqualTo(_barTop(tester)),
     );
   });

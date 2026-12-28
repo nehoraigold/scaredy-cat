@@ -77,7 +77,7 @@ void main() {
   ) async {
     await AppHarness(SampleMovies.two).pump(tester);
 
-    await startSwitchTo(tester, 'About');
+    await startSwitchTo(tester, 'Settings');
     await tester.pumpAndSettle();
 
     final selected = [
@@ -86,6 +86,6 @@ void main() {
             AppGlassTypography.tabLabelSelected.fontWeight)
           tab,
     ];
-    expect(selected, ['About']);
+    expect(selected, ['Settings']);
   });
 }
