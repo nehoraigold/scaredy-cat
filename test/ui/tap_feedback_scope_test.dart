@@ -25,22 +25,25 @@ Future<void> _tapNav(WidgetTester tester, String label) async {
 }
 
 void main() {
-  testWidgets('AC-8: navigation, movie cards and Watch Movie give no haptic', (
-    tester,
-  ) async {
-    final app = AppHarness([_movie]);
-    await app.pump(tester);
+  testWidgets(
+    'AC-8, E-7: navigation, movie cards and Start give no haptic; only '
+    'Watch Movie does',
+    (tester) async {
+      final app = AppHarness([_movie]);
+      await app.pump(tester);
 
-    await _tapNav(tester, appDestinations[1].label);
-    await _tapNav(tester, appDestinations[0].label);
-    await app.openMovie(tester, _movie.title);
-    await openReadyScreen(tester);
-    expect(find.text(ReadyScreen.startLabel), findsOneWidget);
-    await tester.tap(find.text(ReadyScreen.startLabel));
-    await tester.pumpAndSettle();
+      await _tapNav(tester, appDestinations[1].label);
+      await _tapNav(tester, appDestinations[0].label);
+      await app.openMovie(tester, _movie.title);
+      expect(app.tapFeedback.tapCount, 0);
+      await openReadyScreen(tester);
+      expect(app.tapFeedback.tapCount, 1);
+      await tester.tap(find.text(ReadyScreen.startLabel));
+      await tester.pumpAndSettle();
 
-    expect(app.tapFeedback.tapCount, 0);
-  });
+      expect(app.tapFeedback.tapCount, 1);
+    },
+  );
 
   testWidgets('EC-5: Try again in the error state is silent, with no haptic', (
     tester,
