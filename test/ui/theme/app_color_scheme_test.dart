@@ -87,7 +87,7 @@ void main() {
   test('AC-3: AppTheme uses Material 3, the scheme and the text theme', () {
     final theme = AppTheme.build();
     final text = theme.textTheme;
-    const expected = AppTypography.textTheme;
+    final expected = AppTypography.textTheme;
 
     expect(theme.useMaterial3, isTrue);
     expect(theme.colorScheme, _scheme);
