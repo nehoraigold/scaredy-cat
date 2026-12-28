@@ -76,8 +76,8 @@ void main() {
     expect(
       architecture,
       contains(
-        'Tab screens and the idle Movie screen scroll behind a floating '
-        'bottom bar placed by FloatingBottomBar under BottomFade',
+        'Tab screens and pushed screens with no tab bar scroll behind a '
+        'floating bottom bar placed by FloatingBottomBar under BottomFade',
       ),
     );
   });

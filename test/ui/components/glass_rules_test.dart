@@ -44,7 +44,8 @@ void main() {
     for (final rule in [
       'Glass and its shadow are drawn only by GlassSurface',
       'Movie search state lives only in MovieSearch',
-      'Tab screens and the idle Movie screen scroll behind a floating',
+      'Tab screens and pushed screens with no tab bar scroll behind a '
+          'floating',
       'MovieSearchDock, MovieSearchButton',
     ]) {
       expect(architecture, contains(rule), reason: rule);
