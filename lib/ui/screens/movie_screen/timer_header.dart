@@ -43,6 +43,9 @@ class _TimerHeaderState extends State<TimerHeader>
   );
   var _isOpen = false;
 
+  /// "<" shares the menu's tap group, so a tap on it isn't consumed.
+  final _menuGroup = Object();
+
   @override
   void didUpdateWidget(TimerHeader oldWidget) {
     super.didUpdateWidget(oldWidget);
@@ -66,6 +69,11 @@ class _TimerHeaderState extends State<TimerHeader>
     unawaited(isOpen ? _controller.forward() : _controller.reverse());
   }
 
+  // "<" leaves in one tap even while PopScope holds system Back to close the
+  // open menu first.
+  void _back() =>
+      _isOpen ? Navigator.pop(context) : unawaited(Navigator.maybePop(context));
+
   @override
   Widget build(BuildContext context) => PopScope(
     canPop: !_isOpen,
@@ -87,6 +95,8 @@ class _TimerHeaderState extends State<TimerHeader>
     trailing: widget.onEndMovie == null
         ? null
         : const SizedBox.square(dimension: AppSizes.backButton),
+    onBack: _back,
+    wrapBack: (back) => TapRegion(groupId: _menuGroup, child: back),
     wrapTitle: (title) => EndFadeMask(
       progress: _openness,
       inset: _maskInset,
@@ -95,11 +105,13 @@ class _TimerHeaderState extends State<TimerHeader>
     ),
   );
 
-  // The outside tap is consumed, so it only closes the menu.
+  // The outside tap is consumed, so it only closes the menu. "<" is in the
+  // group, so it isn't outside.
   Widget _menu() {
     final onEndMovie = widget.onEndMovie;
     if (onEndMovie == null) return const SizedBox.shrink();
     return TapRegion(
+      groupId: _menuGroup,
       enabled: _isOpen,
       consumeOutsideTaps: true,
       onTapOutside: (_) => _setOpen(isOpen: false),
