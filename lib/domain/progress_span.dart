@@ -1,4 +1,3 @@
-import 'package:scaredy_cat/domain/jump_scare_schedule.dart';
 import 'package:scaredy_cat/domain/movie.dart';
 import 'package:scaredy_cat/domain/movie_end.dart';
 
@@ -6,12 +5,10 @@ import 'package:scaredy_cat/domain/movie_end.dart';
 final class ProgressSpan {
   const ProgressSpan({required this.end});
 
-  /// To the movie's end when it is known, otherwise to the last jump scare.
-  /// [MovieEnd] rather than the raw runtime, so the bar is full on the same
-  /// tick the movie finishes and never while scares are still coming.
-  factory ProgressSpan.of(Movie movie) => ProgressSpan(
-    end: MovieEnd(movie).time ?? JumpScareSchedule(movie.jumpScares).end,
-  );
+  /// Ends where [MovieEnd] says, so the bar is full on the same tick the movie
+  /// finishes and never while scares are still coming.
+  factory ProgressSpan.of(Movie movie) =>
+      ProgressSpan(end: MovieEnd.timelineEnd(movie));
 
   static const empty = ProgressSpan(end: Duration.zero);
 

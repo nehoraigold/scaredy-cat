@@ -43,6 +43,19 @@ void main() {
     }
   });
 
+  test('#251 E-10: the timeline ends at the runtime, else the last scare', () {
+    final withRuntime = movieWithScaresAt('A', [_lastScare], runtime: _runtime);
+    final shortRuntime = movieWithScaresAt('B', [_lastScare], runtime: _second);
+
+    expect(MovieEnd.timelineEnd(withRuntime), _runtime);
+    expect(MovieEnd.timelineEnd(shortRuntime), _lastScare);
+    expect(
+      MovieEnd.timelineEnd(movieWithScaresAt('C', [_lastScare])),
+      _lastScare,
+    );
+    expect(MovieEnd.timelineEnd(movieWithScaresAt('D', [])), Duration.zero);
+  });
+
   test('AC-13: a movie with no scares ends at its runtime, if it has one', () {
     final withRuntime = MovieEnd(movieWithScaresAt('A', [], runtime: _runtime));
     final withoutRuntime = MovieEnd(movieWithScaresAt('B', []));
