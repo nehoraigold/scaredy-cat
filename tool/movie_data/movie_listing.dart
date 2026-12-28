@@ -12,6 +12,9 @@ class MovieListing {
   final String year;
   final Uri url;
 
+  /// The page's name, such as `alien-1979`, which the owner's choices use.
+  String get page => url.pathSegments.firstOrNull ?? '$url';
+
   @override
   String toString() => '$title ($year), $director';
 }
