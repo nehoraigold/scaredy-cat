@@ -51,9 +51,11 @@ void main() {
 
   test('AC-6: the shell and Movie share BottomFade and FloatingBottomBar', () {
     for (final path in ['ui/app_shell.dart', 'ui/screens/movie_screen.dart']) {
-      expect(_sources[path], contains('BottomFade()'), reason: path);
+      expect(_sources[path], contains('BottomFade'), reason: path);
       expect(_sources[path], contains('FloatingBottomBar('), reason: path);
     }
+    // #294 AC-12: only Movie trims the fade to the bar area.
+    expect(_sources['ui/app_shell.dart'], contains('BottomFade()'));
   });
 
   test('AC-45: DESIGN.md and ARCHITECTURE.md describe Movie and the '

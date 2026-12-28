@@ -54,7 +54,7 @@ class MovieScreen extends StatelessWidget {
               movie,
               onWatch: () => unawaited(_watch(context, ownership, playing)),
             ),
-            const BottomFade(),
+            const BottomFade.barArea(),
           ],
         ),
       ),
