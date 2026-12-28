@@ -9,7 +9,7 @@ final _checkIcon = find.byIcon(Icons.check_circle_outline_rounded);
 final _timeLike = find.textContaining(RegExp(r'^\d+:\d\d'));
 
 void main() {
-  testWidgets('AC-2: paused shows the label, title and no trailing value', (
+  testWidgets('AC-2: paused keeps the time, frozen in white, with no icon', (
     tester,
   ) async {
     await pumpBar(tester, PlaybackStatus.paused, secondsLeft(125));
@@ -17,6 +17,22 @@ void main() {
     expect(find.text('Paused'), findsOneWidget);
     expect(find.text(barTitle), findsOneWidget);
     expect(_pauseIcon, findsNothing);
+    expect(textColor(tester, '02:05'), barScheme(tester).onSurface);
+  });
+
+  testWidgets('AC-2: paused under 10 s keeps the time white', (tester) async {
+    await pumpBar(tester, PlaybackStatus.paused, secondsLeft(7));
+
+    expect(find.text('Paused'), findsOneWidget);
+    expect(textColor(tester, '00:07'), barScheme(tester).onSurface);
+  });
+
+  testWidgets('AC-2: paused after the last scare shows no time', (
+    tester,
+  ) async {
+    await pumpBar(tester, PlaybackStatus.paused, null);
+
+    expect(find.text('Paused'), findsOneWidget);
     expect(_timeLike, findsNothing);
   });
 

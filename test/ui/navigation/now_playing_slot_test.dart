@@ -59,7 +59,7 @@ void main() {
     expect(find.text('02:04'), findsOneWidget);
   });
 
-  testWidgets('AC-2: pausing shows "Paused" and hides the time', (
+  testWidgets('AC-2: pausing shows "Paused" and keeps the time', (
     tester,
   ) async {
     await playThenLeave(tester);
@@ -68,7 +68,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Paused'), findsOneWidget);
-    expect(find.text('02:05'), findsNothing);
+    expect(find.text('02:05'), findsOneWidget);
   });
 
   testWidgets('AC-5: after the last scare it says no more warnings', (

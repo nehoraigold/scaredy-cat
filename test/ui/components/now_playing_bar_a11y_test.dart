@@ -80,11 +80,26 @@ void main() {
     semantics.dispose();
   });
 
-  testWidgets('AC-12: states without a time leave it out of the label', (
+  testWidgets('AC-12: paused keeps the frozen time in the label', (
     tester,
   ) async {
     final semantics = tester.ensureSemantics();
     await pumpBar(tester, PlaybackStatus.paused, secondsLeft(125));
+    expect(
+      find.bySemanticsLabel(
+        'Now playing: $barTitle. Paused, 2 minutes 5 seconds. '
+        'Opens the movie.',
+      ),
+      findsOneWidget,
+    );
+    semantics.dispose();
+  });
+
+  testWidgets('AC-12: states without a time leave it out of the label', (
+    tester,
+  ) async {
+    final semantics = tester.ensureSemantics();
+    await pumpBar(tester, PlaybackStatus.paused, null);
     expect(
       find.bySemanticsLabel('Now playing: $barTitle. Paused. Opens the movie.'),
       findsOneWidget,

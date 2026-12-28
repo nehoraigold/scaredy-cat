@@ -16,7 +16,7 @@ void main() {
       'nowPlayingToggle',
       'nowPlayingToggleIcon',
       'toggles playback in place',
-      'nothing while paused',
+      'frozen in white while paused',
       'The rest of the card',
       'two nodes',
       'Pause movie',
@@ -26,5 +26,6 @@ void main() {
     }
     expect(entry, isNot(contains('a pause icon')));
     expect(entry, isNot(contains('one tap target')));
+    expect(entry, isNot(contains('nothing while paused')));
   });
 }
