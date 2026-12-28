@@ -40,6 +40,7 @@ class MovieIdleLayout extends StatelessWidget {
             ScreenHeader(
               title: movie.title,
               details: MovieDetailLines.of(movie),
+              sharedTag: movie,
             ),
             ..._summary(),
             PrimaryActionButton(

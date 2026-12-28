@@ -1,15 +1,17 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/domain/jump_scare.dart';
-import 'package:scaredy_cat/ui/components/app_glyph.dart';
 import 'package:scaredy_cat/ui/components/card_row_ink.dart';
-import 'package:scaredy_cat/ui/components/glyph_icon.dart';
+import 'package:scaredy_cat/ui/components/expand_chevron.dart';
+import 'package:scaredy_cat/ui/components/jump_scare_row.dart';
 import 'package:scaredy_cat/ui/components/jump_scare_type_style.dart';
+import 'package:scaredy_cat/ui/components/reveal_transition.dart';
 import 'package:scaredy_cat/ui/formatting/format_duration.dart';
 import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
-import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
 
 /// One jump scare as a row in the Movie card: its type and time, with the
 /// description hidden until tapped so the list never spoils the movie.
@@ -22,21 +24,37 @@ class JumpScareTile extends StatefulWidget {
   final JumpScare jumpScare;
   final bool followsDivider;
 
-  static const collapsedGlyph = AppGlyph.expand;
-  static const expandedGlyph = AppGlyph.collapse;
-
   @override
   State<JumpScareTile> createState() => _JumpScareTileState();
 }
 
-class _JumpScareTileState extends State<JumpScareTile> {
+class _JumpScareTileState extends State<JumpScareTile>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _expansion = AnimationController(vsync: this);
   bool _isExpanded = false;
 
-  void _toggle() => setState(() => _isExpanded = !_isExpanded);
+  // Reruns when reduce motion changes, so the next toggle follows it.
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _expansion.duration = AppMotion.duration(context, AppMotion.move);
+  }
+
+  @override
+  void dispose() {
+    _expansion.dispose();
+    super.dispose();
+  }
+
+  // Forward or reverse from wherever the animation is, so a tap mid-way
+  // turns it around instead of jumping.
+  void _toggle() {
+    setState(() => _isExpanded = !_isExpanded);
+    unawaited(_isExpanded ? _expansion.forward() : _expansion.reverse());
+  }
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
     final style = JumpScareTypeStyle.of(widget.jumpScare.type);
     final time = formatDuration(widget.jumpScare.time);
     return Column(
@@ -50,76 +68,18 @@ class _JumpScareTileState extends State<JumpScareTile> {
           label: '$time, ${style.label}',
           onTap: _toggle,
           excludeSemantics: true,
-          child: CardRowInk(onTap: _toggle, child: _row(colors, style, time)),
+          child: CardRowInk(onTap: _toggle, child: _row(style, time)),
         ),
-        _resizing(context, _isExpanded ? _description(colors) : null),
+        RevealTransition(animation: _expansion, child: _description(context)),
       ],
     );
   }
 
-  // AnimatedSize asserts with a zero duration, so reduced motion skips it.
-  static Widget _resizing(BuildContext context, Widget? child) {
-    final content = child ?? const SizedBox.shrink();
-    if (AppMotion.isReduced(context)) return content;
-    return AnimatedSize(
-      duration: AppMotion.move,
-      curve: AppMotion.standard,
-      alignment: AlignmentDirectional.topStart,
-      child: content,
-    );
-  }
-
-  Widget _row(ColorScheme colors, JumpScareTypeStyle style, String time) =>
-      ConstrainedBox(
-        constraints: BoxConstraints(minHeight: _minHeight),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.rowStart),
-          child: Row(
-            spacing: AppSpacing.scareRowGap,
-            children: [
-              GlyphIcon(
-                style.glyph,
-                color: style.color(colors),
-                size: const Size.square(AppSizes.scareIcon),
-              ),
-              Expanded(child: _timeAndType(colors, time, style.label)),
-              _expandGlyph,
-            ],
-          ),
-        ),
-      );
-
-  double get _minHeight => widget.followsDivider
-      ? AppSizes.scareRowHeight - AppSizes.hairline
-      : AppSizes.scareRowHeight;
-
-  // A wrap, so at large text the type moves under the time instead of
-  // squeezing either one.
-  static Widget _timeAndType(ColorScheme colors, String time, String type) =>
-      Wrap(
-        spacing: AppSpacing.scareRowGap,
-        crossAxisAlignment: WrapCrossAlignment.center,
-        children: [
-          Text(
-            time,
-            softWrap: false,
-            style: AppContentTypography.scareTime.copyWith(
-              color: colors.onSurface,
-            ),
-          ),
-          Text(
-            type,
-            style: AppContentTypography.scareType.copyWith(
-              color: colors.onSurfaceVariant,
-            ),
-          ),
-        ],
-      );
-
-  Widget get _expandGlyph => GlyphIcon(
-    _isExpanded ? JumpScareTile.expandedGlyph : JumpScareTile.collapsedGlyph,
-    color: AppSurfaceColors.chevron,
-    size: const Size.square(AppSizes.expandIcon),
+  Widget _row(JumpScareTypeStyle style, String time) => JumpScareRow(
+    style: style,
+    time: time,
+    followsDivider: widget.followsDivider,
+    trailing: ExpandChevron(animation: _expansion),
   );
 
   static const _descriptionPadding = EdgeInsetsDirectional.only(
@@ -128,12 +88,12 @@ class _JumpScareTileState extends State<JumpScareTile> {
     bottom: AppSpacing.rowStart,
   );
 
-  Widget _description(ColorScheme colors) => Padding(
+  Widget _description(BuildContext context) => Padding(
     padding: _descriptionPadding,
     child: Text(
       widget.jumpScare.description,
       style: AppContentTypography.rowDetail.copyWith(
-        color: colors.onSurfaceVariant,
+        color: Theme.of(context).colorScheme.onSurfaceVariant,
       ),
     ),
   );

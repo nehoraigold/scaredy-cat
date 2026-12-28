@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/app_glyph.dart';
 import 'package:scaredy_cat/ui/components/button_label.dart';
+import 'package:scaredy_cat/ui/components/pressed_button_style.dart';
 import 'package:scaredy_cat/ui/components/raised_surface.dart';
 import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
 import 'package:scaredy_cat/ui/theme/app_elevation.dart';
@@ -37,6 +38,7 @@ class PrimaryActionButton extends StatelessWidget {
     final button = FilledButton(
       onPressed: onPressed,
       style: _style(Theme.of(context)),
+      clipBehavior: PressedButtonStyle.clipBehavior,
       child: ButtonLabel(
         label: label,
         glyph: glyph,
@@ -54,7 +56,12 @@ class PrimaryActionButton extends StatelessWidget {
 
   // Only the enabled fill is set, so a disabled button keeps the plain
   // Material disabled look.
-  ButtonStyle _style(ThemeData theme) => FilledButton.styleFrom(
+  ButtonStyle _style(ThemeData theme) => PressedButtonStyle.fill(
+    color: AppSurfaceColors.primaryPressed,
+    borderRadius: borderRadius,
+  ).merge(_ownStyle(theme));
+
+  ButtonStyle _ownStyle(ThemeData theme) => FilledButton.styleFrom(
     backgroundColor: AppSurfaceColors.raisedButtonFill,
     foregroundColor: theme.colorScheme.onPrimary,
     minimumSize: const Size.fromHeight(AppSizes.actionButton),

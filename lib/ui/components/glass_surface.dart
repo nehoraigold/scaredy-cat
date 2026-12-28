@@ -2,7 +2,9 @@ import 'dart:ui' show ImageFilter;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/glass_tint.dart';
+import 'package:scaredy_cat/ui/components/pressed_fill.dart';
 import 'package:scaredy_cat/ui/components/saturation_matrix.dart';
+import 'package:scaredy_cat/ui/components/silent_tap_target.dart';
 import 'package:scaredy_cat/ui/components/top_edge_highlight_painter.dart';
 import 'package:scaredy_cat/ui/theme/app_elevation.dart';
 
@@ -73,14 +75,13 @@ class GlassSurface extends StatelessWidget {
     ),
   );
 
-  Widget _tappable(BuildContext context) => Material(
-    type: MaterialType.transparency,
-    child: InkWell(
-      onTap: onTap,
+  Widget _tappable(BuildContext context) => SilentTapTarget(
+    onTap: onTap,
+    borderRadius: borderRadius,
+    builder: (context, isPressed) => PressedFill(
+      isPressed: isPressed,
+      color: Theme.of(context).colorScheme.surfaceContainerHighest,
       borderRadius: borderRadius,
-      enableFeedback: false,
-      splashFactory: NoSplash.splashFactory,
-      highlightColor: Theme.of(context).colorScheme.surfaceContainerHighest,
       child: child,
     ),
   );

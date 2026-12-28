@@ -16,6 +16,7 @@ class ScreenHeader extends StatelessWidget {
     required this.title,
     this.details = const <MovieDetailLine>[],
     this.maxLines,
+    this.sharedTag,
     super.key,
   });
 
@@ -25,21 +26,36 @@ class ScreenHeader extends StatelessWidget {
   /// Null lets the title wrap freely. Otherwise it ellipsizes.
   final int? maxLines;
 
+  /// When set, the back button and title stay still across a push to or
+  /// from another route whose header has the same tag. Null shares nothing.
+  final Object? sharedTag;
+
   @override
   Widget build(BuildContext context) => Row(
     crossAxisAlignment: CrossAxisAlignment.start,
     spacing: AppSpacing.headerGap,
     children: [
-      _backButton(context),
+      _shared(_HeaderPart.back, _backButton(context)),
       Expanded(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [_title(context), ..._details()],
+          children: [
+            _shared(_HeaderPart.title, _title(context)),
+            ..._details(),
+          ],
         ),
       ),
     ],
   );
+
+  // One copy flies on top, still and opaque, while the rest of the incoming
+  // screen slides and fades; it also follows the iOS back swipe.
+  Widget _shared(_HeaderPart part, Widget child) {
+    final tag = sharedTag;
+    if (tag == null) return child;
+    return Hero(tag: (tag, part), transitionOnUserGestures: true, child: child);
+  }
 
   Widget _backButton(BuildContext context) => GlassIconButton(
     glyph: AppGlyph.back,
@@ -73,3 +89,5 @@ class ScreenHeader extends StatelessWidget {
     ],
   ];
 }
+
+enum _HeaderPart { back, title }

@@ -65,6 +65,7 @@ The lint baseline is `flutter_lints` 6 (`lints` 6.x `recommended` plus the Flutt
 | No `TODO` without an issue number | `test/architecture_test.dart` |
 | No hard-coded design values in widgets | `test/design_token_rules_test.dart` |
 | Reduce motion read only through `AppMotion` | `test/design_token_rules_test.dart` |
+| No ink highlight outside `SilentTapTarget` | `test/ui/components/pressed_state_rules_test.dart` |
 | **Review only** | SOLID, function size, naming quality, *why*-not-*what* comments, no magic values, thin widgets |
 
 Rules left out on purpose:
@@ -97,6 +98,7 @@ test/architecture_test.dart enforces the dependency rule and a 150-line limit on
 
 Screens below the shell open as routes pushed on the root `Navigator`, never by swapping widgets in place, and bottom-navigation tabs are a list of `AppDestination`s, never a `switch` (why: #20).
 Screens are pushed only as ScreenSlideRoute, never MaterialPageRoute: it owns the push transition, its reduce-motion durations and the iOS edge swipe (EdgeSwipeBack), and a screen that hands over to the one below pops with ScreenSlideRoute.popInPlace (why: #229).
+Only the idle Movie header and Ready's share an element across a push, through ScreenHeader.sharedTag (a Hero per part with Flutter's default flight, which measures the header inside the route's slide, so it never follows it); no other route uses Hero (why: #278).
 Every bottom-navigation tab stays mounted in AppShell's IndexedStack with tickers off while hidden, so switching tabs never loses a tab's state and the content switches at once; a tab is built lazily only if its own plan needs it (why: #67, #228).
 
 State holders in `application/` are `ChangeNotifier`s exposed with `provider`, and get their dependencies through constructors (why: #2).
@@ -148,6 +150,8 @@ Glass and its shadow are drawn only by GlassSurface: a grouped backdrop blur the
 Widgets learn about reduce motion only from AppMotion.duration and AppMotion.isReduced, which count either MediaQuery.disableAnimationsOf (Android) or MediaQuery.reduceMotionOf (iOS) and are the only readers of both (checked by test/design_token_rules_test.dart), so an in-app setting overrides them once at the root by setting both flags (why: #227).
 
 Content that fades and rises in uses FadeRiseTransition, and a state swap that only fades uses FadeSwitcher; a leaving child only fades, takes no taps and leaves semantics at once (why: #227, #229).
+
+Pressed states are drawn by PressedFill (through SilentTapTarget or PressedButtonStyle), never by InkWell's highlight or a button's pressed overlay, whose fade is fixed at 200 ms and ignores reduce motion (why: #220).
 
 The card look comes only from AppCard, and a list is one DividedCard with hairline dividers, never a card per row (why: #201).
 

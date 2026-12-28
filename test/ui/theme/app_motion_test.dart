@@ -71,6 +71,31 @@ void main() {
     });
   }
 
+  for (final token in [AppMotion.quick, AppMotion.move, AppMotion.sheet]) {
+    testWidgets('AC-5f (#220): the ${token.inMilliseconds} ms token is kept, '
+        'and zero with reduce motion', (tester) async {
+      Future<Duration> read() async {
+        late Duration result;
+        await tester.pumpWidget(
+          MediaQuery.fromView(
+            view: tester.view,
+            child: Builder(
+              builder: (context) {
+                result = AppMotion.duration(context, token);
+                return const SizedBox.shrink();
+              },
+            ),
+          ),
+        );
+        return result;
+      }
+
+      expect(await read(), token);
+      useReduceMotionSetting(tester, reduceMotionSettings.values.first);
+      expect(await read(), Duration.zero);
+    });
+  }
+
   for (final MapEntry(key: name, value: override) in _rootOverrides.entries) {
     testWidgets('AC-3: a $name override above a widget reduces motion', (
       tester,
