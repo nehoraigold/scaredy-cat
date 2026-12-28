@@ -64,4 +64,15 @@ void main() {
     expect(range.canMoveBack(Duration.zero), isFalse);
     expect(range.shift(Duration.zero, seconds(30)), Duration.zero);
   });
+
+  test('#251 E-10: of(movie) ends at the runtime, else the last scare', () {
+    final scares = [seconds(10), seconds(40)];
+
+    expect(
+      PlaybackRange.of(movieWithScaresAt('R', scares, runtime: seconds(90)))
+          .end,
+      seconds(90),
+    );
+    expect(PlaybackRange.of(movieWithScaresAt('N', scares)).end, seconds(40));
+  });
 }

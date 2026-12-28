@@ -71,15 +71,28 @@ void main() {
     }
   });
 
-  test('AC-10: adjusting stops at the last scare, short of full', () {
+  // #251 moved the limit from the last scare to the runtime.
+  test('AC-10, #251 E-11: adjusting stops at the runtime, exactly full', () {
     final rig = PlaybackRig(_withRuntime)..playThrough([seconds(5)]);
 
     for (var i = 0; i < 5; i++) {
       rig.controller.adjustBy(seconds(30));
     }
 
+    expect(rig.controller.elapsed, _runtime);
+    expect(_progress(rig), 1.0);
+    expect(rig.controller.status, PlaybackStatus.finished);
+  });
+
+  test('AC-10: with no runtime adjusting stops at the last scare', () {
+    final rig = PlaybackRig(_noRuntime)..playThrough([seconds(5)]);
+
+    for (var i = 0; i < 5; i++) {
+      rig.controller.adjustBy(seconds(30));
+    }
+
     expect(rig.controller.elapsed, seconds(40));
-    expect(_progress(rig), 0.4);
+    expect(_progress(rig), 1.0);
   });
 
   test("AC-11: selecting another movie uses that movie's span", () {
