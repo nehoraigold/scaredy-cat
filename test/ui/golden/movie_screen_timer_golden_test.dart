@@ -111,4 +111,11 @@ void main() {
     subject: _screen,
     pumpState: (tester) => _playTo(tester, Duration.zero, movie: _long),
   );
+
+  testGolden(
+    '#245 AC-12: an h:mm:ss countdown at 80 fits inside the ring at 360×640',
+    goldenFile: 'goldens/movie_screen_countdown_hours_360.png',
+    subject: _screen,
+    pumpState: (tester) => _playTo(tester, Duration.zero, movie: _long),
+  );
 }
