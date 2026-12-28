@@ -19,4 +19,13 @@ class InMemoryPreferenceStore implements PreferenceStore {
     if (failWrites) throw const PreferenceWriteFailure();
     _values[key] = value;
   }
+
+  @override
+  Future<void> remove(String key) async {
+    if (failWrites) throw const PreferenceWriteFailure();
+    _values.remove(key);
+  }
+
+  /// Whether [key] holds a value, as distinct from holding none.
+  bool containsKey(String key) => _values.containsKey(key);
 }

@@ -29,6 +29,20 @@ void main() {
       test('an unwritten key reads as null', () async {
         expect(await newStore().readBool('missing'), isNull);
       });
+
+      test('AC-25: a removed key reads as null in a new store', () async {
+        await newStore().writeBool('k', value: true);
+
+        await newStore().remove('k');
+
+        expect(await newStore().readBool('k'), isNull);
+      });
+
+      test('AC-25: removing a key that was never written succeeds', () async {
+        await newStore().remove('missing');
+
+        expect(await newStore().readBool('missing'), isNull);
+      });
     });
   }
 }
