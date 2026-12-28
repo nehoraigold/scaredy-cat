@@ -45,28 +45,19 @@ void main() {
     expect(rig.notifications, notifications);
   });
 
-  test('AC-17: dismissFinished starts the movie over', () {
+  test('AC-17: ending a finished session resets it, and the same movie '
+      'starts over', () {
     final rig = _finishedRig();
     final notifications = rig.notifications;
 
-    rig.controller.dismissFinished();
+    rig.selection.value = null;
 
     expect(rig.controller.status, PlaybackStatus.notStarted);
     expect(rig.controller.elapsed, Duration.zero);
     expect(rig.notifications, notifications + 1);
+    rig.selection.value = _movie;
     rig.playThrough([seconds(5)]);
     expect(rig.warnedTimes, [seconds(5), seconds(5)]);
-  });
-
-  test('AC-17: dismissFinished does nothing unless finished', () {
-    final rig = PlaybackRig(_movie)..playThrough([seconds(3)]);
-    final notifications = rig.notifications;
-
-    rig.controller.dismissFinished();
-
-    expect(rig.controller.status, PlaybackStatus.playing);
-    expect(rig.controller.elapsed, seconds(3));
-    expect(rig.notifications, notifications);
   });
 
   test('AC-18: selecting another movie clears finished', () {

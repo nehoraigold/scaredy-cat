@@ -14,4 +14,11 @@ class MovieSelection extends ChangeNotifier implements ValueListenable<Movie?> {
     _value = movie;
     notifyListeners();
   }
+
+  /// Ends the session. Does nothing if nothing is selected.
+  void clear() {
+    if (_value == null) return;
+    _value = null;
+    notifyListeners();
+  }
 }

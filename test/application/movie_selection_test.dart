@@ -34,6 +34,24 @@ void main() {
     expect(notifications, 0);
   });
 
+  test('AC-25: clear empties the selection and notifies once', () {
+    selection.select(SampleMovies.haunting);
+
+    selection
+      ..clear()
+      ..clear();
+
+    expect(selection.value, isNull);
+    expect(notifications, 2);
+  });
+
+  test('AC-25: clear with nothing selected does not notify', () {
+    selection.clear();
+
+    expect(selection.value, isNull);
+    expect(notifications, 0);
+  });
+
   test('selecting a different movie replaces it and notifies', () {
     selection.select(SampleMovies.haunting);
     selection.select(SampleMovies.quietFilm);
