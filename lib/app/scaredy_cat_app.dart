@@ -8,6 +8,7 @@ import 'package:scaredy_cat/application/movie_search.dart';
 import 'package:scaredy_cat/application/movie_selection.dart';
 import 'package:scaredy_cat/application/playback_controller.dart';
 import 'package:scaredy_cat/application/reduce_motion_preference.dart';
+import 'package:scaredy_cat/application/session_auto_end.dart';
 import 'package:scaredy_cat/application/settings_save_status.dart';
 import 'package:scaredy_cat/domain/app_visibility.dart';
 import 'package:scaredy_cat/domain/background_warning_permission.dart';
@@ -16,6 +17,7 @@ import 'package:scaredy_cat/domain/build_info.dart';
 import 'package:scaredy_cat/domain/haptic_device.dart';
 import 'package:scaredy_cat/domain/jump_scare_alert.dart';
 import 'package:scaredy_cat/domain/movie_reader.dart';
+import 'package:scaredy_cat/domain/one_shot_timer.dart';
 import 'package:scaredy_cat/domain/playback_clock.dart';
 import 'package:scaredy_cat/domain/preference_store.dart';
 import 'package:scaredy_cat/domain/tap_feedback.dart';
@@ -39,6 +41,7 @@ class ScaredyCatApp extends StatelessWidget {
     required this.backgroundWarningPermission,
     required this.backgroundWarningScheduler,
     required this.createAppVisibility,
+    required this.createAutoEndTimer,
     required this.preferenceStore,
     this.buildInfo = BuildInfo.unknown,
     this.settingsMenu = SettingsMenu.empty,
@@ -58,6 +61,9 @@ class ScaredyCatApp extends StatelessWidget {
 
   /// A factory, like [createPlaybackClock]: [BackgroundWarnings] disposes it.
   final AppVisibility Function() createAppVisibility;
+
+  /// A factory, like [createPlaybackClock]: [SessionAutoEnd] cancels it.
+  final OneShotTimer Function() createAutoEndTimer;
 
   /// Where settings persist. Each setting's state holder is built from it
   /// here, so the one store created at startup is the only one.
@@ -106,6 +112,15 @@ class ScaredyCatApp extends StatelessWidget {
             visibility: createAppVisibility(),
           ),
           dispose: (_, BackgroundWarnings warnings) => warnings.dispose(),
+        ),
+        Provider(
+          lazy: false,
+          create: (context) => SessionAutoEnd(
+            playback: context.read<PlaybackController>(),
+            selection: context.read<MovieSelection>(),
+            timer: createAutoEndTimer(),
+          ),
+          dispose: (_, SessionAutoEnd autoEnd) => autoEnd.dispose(),
         ),
         ChangeNotifierProvider(
           create: (_) {

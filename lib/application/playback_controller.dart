@@ -8,10 +8,8 @@ import 'package:scaredy_cat/domain/jump_scare.dart';
 import 'package:scaredy_cat/domain/jump_scare_alert.dart';
 import 'package:scaredy_cat/domain/jump_scare_schedule.dart';
 import 'package:scaredy_cat/domain/movie.dart';
-import 'package:scaredy_cat/domain/movie_end.dart';
+import 'package:scaredy_cat/domain/movie_timeline.dart';
 import 'package:scaredy_cat/domain/playback_clock.dart';
-import 'package:scaredy_cat/domain/playback_range.dart';
-import 'package:scaredy_cat/domain/progress_span.dart';
 import 'package:scaredy_cat/domain/scare_countdown.dart';
 
 /// Plays the selected movie, alerts at each scare, and owns its clock.
@@ -32,10 +30,7 @@ class PlaybackController extends ChangeNotifier {
   late final StreamSubscription<Duration> _ticks;
 
   Movie? _movie;
-  JumpScareSchedule _schedule = JumpScareSchedule.empty;
-  MovieEnd _end = MovieEnd.unknown;
-  ProgressSpan _progressSpan = ProgressSpan.empty;
-  PlaybackRange _range = PlaybackRange.empty;
+  MovieTimeline _timeline = MovieTimeline.empty;
   Duration _checkedUntil = DueJumpScare.beforeStart;
   bool _hasStarted = false;
   bool _isFinished = false;
@@ -45,7 +40,7 @@ class PlaybackController extends ChangeNotifier {
   Duration get exactElapsed => _clock.elapsed;
   bool get isPlaying => _clock.isRunning;
   bool get hasStarted => _hasStarted;
-  JumpScareSchedule get schedule => _schedule;
+  JumpScareSchedule get schedule => _timeline.schedule;
 
   PlaybackStatus get status {
     if (_isFinished) return PlaybackStatus.finished;
@@ -53,14 +48,14 @@ class PlaybackController extends ChangeNotifier {
     return isPlaying ? PlaybackStatus.playing : PlaybackStatus.paused;
   }
 
-  JumpScare? get nextJumpScare => _schedule.nextAfter(_checkedUntil);
+  JumpScare? get nextJumpScare => _timeline.schedule.nextAfter(_checkedUntil);
   ScareCountdown? get countdown => switch (nextJumpScare) {
     final next? => ScareCountdown.until(next.time, elapsed: _clock.elapsed),
     null => null,
   };
 
   /// Whole seconds, like [elapsed], so the bar moves with the elapsed display.
-  double get progress => _progressSpan.at(elapsed);
+  double get progress => _timeline.progressSpan.at(elapsed);
 
   void start() {
     if (_movie == null || _clock.isRunning || _isFinished) return;
@@ -77,16 +72,10 @@ class PlaybackController extends ChangeNotifier {
 
   void toggle() => isPlaying ? pause() : start();
 
-  /// Starts a finished movie over, back to [PlaybackStatus.notStarted].
-  void dismissFinished() {
-    if (!_isFinished) return;
-    _resetSession();
-    notifyListeners();
-  }
-
   // Whole seconds, so a button's state matches the time on screen.
-  bool get canMoveBack => _canAdjust && _range.canMoveBack(elapsed);
-  bool get canMoveForward => _canAdjust && _range.canMoveForward(elapsed);
+  bool get canMoveBack => _canAdjust && _timeline.range.canMoveBack(elapsed);
+  bool get canMoveForward =>
+      _canAdjust && _timeline.range.canMoveForward(elapsed);
   bool get _canAdjust => _hasStarted && !_isFinished;
 
   /// Moves playback by [offset] if allowed, clamped to the range, keeping
@@ -94,23 +83,21 @@ class PlaybackController extends ChangeNotifier {
   /// position never alert; scares after it alert once when reached.
   void adjustBy(Duration offset) {
     if (!(offset.isNegative ? canMoveBack : canMoveForward)) return;
-    final target = _range.shift(_clock.elapsed, offset);
+    final target = _timeline.range.shift(_clock.elapsed, offset);
     _clock.seekTo(target);
     _checkedUntil = target;
     _finishIfOver(target);
     notifyListeners();
   }
 
-  // Null means no movie has been watched yet. A new selection comes only from
-  // Watch Movie, which has already asked before replacing a running session.
+  // Null means no movie has been watched yet, or the session ended. A new
+  // selection comes only from Watch Movie, which has already asked before
+  // replacing a running session.
   void _onSelectionChanged() {
     final movie = _selection.value;
-    if (movie == null || identical(movie, _movie)) return;
+    if (identical(movie, _movie)) return;
     _movie = movie;
-    _schedule = JumpScareSchedule(movie.jumpScares);
-    _end = MovieEnd(movie);
-    _progressSpan = ProgressSpan.of(movie);
-    _range = PlaybackRange.of(movie);
+    _timeline = movie == null ? MovieTimeline.empty : MovieTimeline.of(movie);
     _resetSession();
     notifyListeners();
   }
@@ -126,7 +113,11 @@ class PlaybackController extends ChangeNotifier {
   void _onTick(Duration _) {
     if (_isFinished) return;
     final now = _clock.elapsed;
-    final due = DueJumpScare.find(_schedule, after: _checkedUntil, upTo: now);
+    final due = DueJumpScare.find(
+      _timeline.schedule,
+      after: _checkedUntil,
+      upTo: now,
+    );
     final secondChanged = now.inSeconds != _checkedUntil.inSeconds;
     _checkedUntil = now;
     if (due != null) _alert.warn(due);
@@ -135,7 +126,7 @@ class PlaybackController extends ChangeNotifier {
   }
 
   void _finishIfOver(Duration position) {
-    if (!_end.hasPassed(position)) return;
+    if (!_timeline.end.hasPassed(position)) return;
     _clock.pause();
     _isFinished = true;
   }

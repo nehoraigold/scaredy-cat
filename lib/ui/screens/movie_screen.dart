@@ -14,6 +14,7 @@ import 'package:scaredy_cat/ui/components/switch_movie_sheet.dart';
 import 'package:scaredy_cat/ui/navigation/floating_bottom_bar.dart';
 import 'package:scaredy_cat/ui/navigation/now_playing_slot.dart';
 import 'package:scaredy_cat/ui/navigation/ready_route.dart';
+import 'package:scaredy_cat/ui/screens/movie_screen/leave_on_session_end.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/movie_idle_layout.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/movie_timer_layout.dart';
 import 'package:scaredy_cat/ui/theme/app_gradients.dart';
@@ -37,10 +38,13 @@ class MovieScreen extends StatelessWidget {
       status: playback.status,
     );
     if (ownership == SessionOwnership.own) {
-      return Scaffold(
-        body: ScreenBackground(
-          gradient: AppGradients.timerBackground,
-          child: SafeArea(child: MovieTimerLayout(movie.title, playback)),
+      return LeaveOnSessionEnd(
+        movie: movie,
+        child: Scaffold(
+          body: ScreenBackground(
+            gradient: AppGradients.timerBackground,
+            child: SafeArea(child: MovieTimerLayout(movie.title, playback)),
+          ),
         ),
       );
     }

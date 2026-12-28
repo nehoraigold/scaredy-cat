@@ -19,11 +19,11 @@ void main() {
     expect(rig.scheduler.scheduled, hasLength(1));
   });
 
-  test('AC-7: dismissing a finished movie schedules nothing', () {
+  test('AC-7: ending a finished movie schedules nothing', () {
     final rig = BackgroundWarningsRig([seconds(10)], runtime: seconds(20));
     rig.playback.controller.start();
     rig.tickAt(seconds(20));
-    rig.playback.controller.dismissFinished();
+    rig.playback.selection.value = null;
     rig.visibility.hide();
 
     expect(rig.scheduler.scheduled, isEmpty);

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/app_glyph.dart';
+import 'package:scaredy_cat/ui/components/fade_switcher.dart';
 import 'package:scaredy_cat/ui/components/glass_icon_button.dart';
 import 'package:scaredy_cat/ui/components/movie_details.dart';
 import 'package:scaredy_cat/ui/components/whole_word_text.dart';
@@ -17,6 +18,7 @@ class ScreenHeader extends StatelessWidget {
     this.details = const <MovieDetailLine>[],
     this.maxLines,
     this.sharedTag,
+    this.trailing,
     super.key,
   });
 
@@ -30,12 +32,20 @@ class ScreenHeader extends StatelessWidget {
   /// from another route whose header has the same tag. Null shares nothing.
   final Object? sharedTag;
 
+  /// Shown after the title, at the row's end; it fades in and out as it
+  /// comes and goes. It is never shared by [sharedTag].
+  final Widget? trailing;
+
+  static const _trailingGap = EdgeInsetsDirectional.only(
+    start: AppSpacing.headerGap,
+  );
+
   @override
   Widget build(BuildContext context) => Row(
     crossAxisAlignment: CrossAxisAlignment.start,
-    spacing: AppSpacing.headerGap,
     children: [
       _shared(_HeaderPart.back, _backButton(context)),
+      const SizedBox(width: AppSpacing.headerGap),
       Expanded(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -46,8 +56,20 @@ class ScreenHeader extends StatelessWidget {
           ],
         ),
       ),
+      _trailing(),
     ],
   );
+
+  // The gap goes with the trailing widget, so without one the title keeps
+  // the full width.
+  Widget _trailing() {
+    final trailing = this.trailing;
+    return FadeSwitcher(
+      child: trailing == null
+          ? const SizedBox.shrink()
+          : Padding(padding: _trailingGap, child: trailing),
+    );
+  }
 
   // One copy flies on top, still and opaque, while the rest of the incoming
   // screen slides and fades; it also follows the iOS back swipe.

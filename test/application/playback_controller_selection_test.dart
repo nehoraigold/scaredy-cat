@@ -35,21 +35,31 @@ void main() {
     ]);
   });
 
-  test('AC-24: going Back keeps playing; re-selecting resumes', () {
-    final rig = PlaybackRig(_movieA)..playThrough([seconds(2)]);
+  test('AC-26: the selection becoming null ends the session', () {
+    final rig = _rigPlayingAAtSeven();
     final resetsBefore = rig.clock.resetCount;
 
     rig.selection.value = null;
-    expect(rig.clock.resetCount, resetsBefore);
-    expect(rig.controller.elapsed, seconds(2));
-    expect(rig.controller.isPlaying, isTrue);
 
-    rig.clock.tickAt(seconds(5));
-    expect(rig.warnedTimes, [seconds(5)]);
+    expect(rig.clock.resetCount, resetsBefore + 1);
+    expect(rig.controller.elapsed, Duration.zero);
+    expect(rig.controller.isPlaying, isFalse);
+    expect(rig.controller.hasStarted, isFalse);
+    expect(rig.controller.schedule.inTimeOrder, isEmpty);
+    expect(rig.controller.nextJumpScare, isNull);
+    rig.controller.start();
+    rig.clock.tickAt(seconds(9));
+    expect(rig.alert.warned, [_movieA.jumpScares.first]);
+  });
+
+  test('AC-24: re-selecting the same movie keeps the session', () {
+    final rig = _rigPlayingAAtSeven();
+    final resetsBefore = rig.clock.resetCount;
 
     rig.selection.value = _movieA;
+
     expect(rig.clock.resetCount, resetsBefore);
-    expect(rig.controller.elapsed, seconds(5));
-    expect(rig.controller.hasStarted, isTrue);
+    expect(rig.controller.elapsed, seconds(7));
+    expect(rig.controller.isPlaying, isTrue);
   });
 }

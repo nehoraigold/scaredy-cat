@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/components/confirm_sheet.dart';
 import 'package:scaredy_cat/ui/components/switch_movie_sheet.dart';
 
 import '../../fakes/reduce_motion_settings.dart';
@@ -21,7 +22,7 @@ void main() {
       tester.getSemantics(_heading),
       isSemantics(label: SwitchMovieSheet.heading, isHeader: true),
     );
-    expect(find.bySemanticsLabel(SwitchMovieSheet.dismissLabel), findsOne);
+    expect(find.bySemanticsLabel(ConfirmSheet.dismissLabel), findsOne);
     handle.dispose();
   });
 

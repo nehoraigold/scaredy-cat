@@ -9,6 +9,7 @@ import 'package:scaredy_cat/ui/components/movie_load_error_view.dart';
 import '../fakes/fake_app_visibility.dart';
 import '../fakes/fake_background_warning_permission.dart';
 import '../fakes/fake_movie_reader.dart';
+import '../fakes/fake_one_shot_timer.dart';
 import '../fakes/fake_playback_clock.dart';
 import '../fakes/in_memory_preference_store.dart';
 import '../fakes/pending_movie_reader.dart';
@@ -38,6 +39,7 @@ Future<void> _remountReading(WidgetTester tester, MovieReader reader) async {
     backgroundWarningPermission: FakeBackgroundWarningPermission(),
     backgroundWarningScheduler: RecordingBackgroundWarningScheduler(),
     createAppVisibility: FakeAppVisibility.new,
+    createAutoEndTimer: FakeOneShotTimer.new,
     preferenceStore: InMemoryPreferenceStore(),
   );
   await tester.pumpWidget(app());
