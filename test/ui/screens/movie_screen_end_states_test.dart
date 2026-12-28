@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/data/movie_payload_decoder.dart';
+import 'package:scaredy_cat/data/movie_api_v1.dart';
 import 'package:scaredy_cat/ui/components/playback_control.dart';
 import 'package:scaredy_cat/ui/formatting/playback_phase_label.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/movie_timer_layout.dart';
@@ -62,7 +62,7 @@ void main() {
   testWidgets('AC-26: a payload with no runtime plays and never finishes', (
     tester,
   ) async {
-    final decoded = MoviePayloadDecoder.decode(
+    final decoded = MovieApiV1.decode(
       MoviePayloads.encodeMovies([
         {
           'title': 'From The Backend',

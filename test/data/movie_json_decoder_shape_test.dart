@@ -2,8 +2,8 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:scaredy_cat/data/movie_api_v1.dart';
 import 'package:scaredy_cat/data/movie_json_decoder.dart';
-import 'package:scaredy_cat/data/movie_payload_decoder.dart';
 import 'package:scaredy_cat/domain/jump_scare_type.dart';
 import 'package:scaredy_cat/domain/movie.dart';
 import 'package:scaredy_cat/domain/movie_load_failure.dart';
@@ -23,7 +23,7 @@ Matcher _failsNamingMoviesObject() => throwsA(
 
 void main() {
   test('AC-1: the films decode from the "movies" key, in order', () {
-    final movies = MoviePayloadDecoder.decode(MoviePayloads.twoMovies);
+    final movies = MovieApiV1.decode(MoviePayloads.twoMovies);
 
     expect(movies.map((movie) => movie.title), ['The Haunting', 'Quiet Film']);
   });
@@ -31,10 +31,7 @@ void main() {
   test('AC-2: the old top-level array is rejected', () {
     final oldShape = MoviePayloads.encode(MoviePayloads.twoMoviesJson);
 
-    expect(
-      () => MoviePayloadDecoder.decode(oldShape),
-      throwsA(isA<MovieDataFailure>()),
-    );
+    expect(() => MovieApiV1.decode(oldShape), throwsA(isA<MovieDataFailure>()));
     expect(
       () => _decode(MoviePayloads.twoMoviesJson),
       _failsNamingMoviesObject(),
@@ -52,7 +49,7 @@ void main() {
     for (final json in shapes) {
       expect(() => _decode(json), _failsNamingMoviesObject(), reason: '$json');
       expect(
-        () => MoviePayloadDecoder.decode(MoviePayloads.encode(json)),
+        () => MovieApiV1.decode(MoviePayloads.encode(json)),
         throwsA(isA<MovieDataFailure>()),
         reason: '$json',
       );
@@ -60,7 +57,7 @@ void main() {
   });
 
   test('AC-4: the existing fields decode as before', () {
-    final haunting = MoviePayloadDecoder.decode(MoviePayloads.twoMovies).first;
+    final haunting = MovieApiV1.decode(MoviePayloads.twoMovies).first;
 
     expect(haunting.director, 'Jane Doe');
     expect(haunting.year, '1999');
@@ -96,7 +93,7 @@ void main() {
         {'id': id, 'title': 'Bad'},
       ]);
       expect(
-        () => MoviePayloadDecoder.decode(MoviePayloads.encode(json)),
+        () => MovieApiV1.decode(MoviePayloads.encode(json)),
         throwsA(isA<MovieDataFailure>()),
         reason: '$id',
       );
@@ -119,12 +116,9 @@ void main() {
   });
 
   test('AC-8: an empty "movies" list is an empty list, not a failure', () {
-    expect(MoviePayloadDecoder.decode(MoviePayloads.emptyList), isEmpty);
+    expect(MovieApiV1.decode(MoviePayloads.emptyList), isEmpty);
     for (final bytes in [const <int>[], utf8.encode('{oops')]) {
-      expect(
-        () => MoviePayloadDecoder.decode(bytes),
-        throwsA(isA<MovieDataFailure>()),
-      );
+      expect(() => MovieApiV1.decode(bytes), throwsA(isA<MovieDataFailure>()));
     }
   });
 

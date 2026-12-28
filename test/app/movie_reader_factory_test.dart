@@ -48,9 +48,14 @@ void main() {
 
       expect(reader, isA<HttpMovieReader>());
       await reader.readAll();
-      expect(requested, [Uri.parse('https://example.com/movies')]);
+      expect(requested, [Uri.parse('https://example.com/v1/movies')]);
     },
   );
+
+  test('AC-1e: a URL that carries a version fails fast', () {
+    expect(() => create('https://example.com/v1/'), throwsArgumentError);
+    expect(clientsCreated, 0);
+  });
 
   test('AC-18: an invalid URL fails fast instead of using bundled data', () {
     for (final invalid in ['http://example.com', 'not a url']) {
@@ -64,6 +69,6 @@ void main() {
 
     expect(reader, isA<HttpMovieReader>());
     await reader.readAll();
-    expect(requested, [Uri.parse('https://example.com/movies')]);
+    expect(requested, [Uri.parse('https://example.com/v1/movies')]);
   });
 }
