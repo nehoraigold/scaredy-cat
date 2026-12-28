@@ -4,7 +4,7 @@ import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
 import 'package:scaredy_cat/ui/theme/app_theme.dart';
 import 'package:scaredy_cat/ui/theme/app_typography.dart';
 
-const _textTheme = AppTypography.textTheme;
+final _textTheme = AppTypography.textTheme;
 
 void main() {
   test('AC-4: the text theme maps the spec roles onto Material slots', () {
@@ -47,6 +47,10 @@ void main() {
         fontFamily: AppTypography.displayFamily,
         fontSize: 24,
         fontWeight: FontWeight.w700,
+        fontVariations: [
+          FontVariation.opticalSize(24),
+          FontVariation.weight(700),
+        ],
       ),
     );
     expect(
@@ -81,7 +85,7 @@ void main() {
   test('#199 AC-14: the new display roles have their sizes', () {
     expect(_textTheme.headlineLarge?.fontSize, 32);
     expect(_textTheme.headlineLarge?.fontWeight, FontWeight.w700);
-    const compact = AppTypography.countdownCompact;
+    final compact = AppTypography.countdownCompact;
     expect(compact.fontSize, 26);
     expect(compact.fontWeight, FontWeight.w700);
     expect(compact.letterSpacing, 0);
@@ -116,11 +120,11 @@ void main() {
     expect(style.color, theme.colorScheme.onSurface);
   });
 
-  test('#202 AC-15, AC-23: the countdown is 100/w700, h:mm:ss is 76, both '
-      'at -1 spacing, 1.12 high, with tabular figures', () {
+  test('#202 AC-15, AC-23, #245 AC-5: the countdown is 100/w700, h:mm:ss is '
+      '80, both at -1 spacing, 1.12 high, with tabular figures', () {
     for (final (style, size) in [
       (AppTypography.countdown, 100.0),
-      (AppTypography.countdownLong, 76.0),
+      (AppTypography.countdownLong, 80.0),
     ]) {
       expect(style.fontFamily, AppTypography.displayFamily);
       expect(style.fontSize, size);

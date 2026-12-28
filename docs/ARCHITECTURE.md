@@ -34,6 +34,7 @@ Every piece of knowledge has one home. Formatting, parsing, constants, theme val
   - Design values live only in lib/ui/theme/ as token classes (AppSpacing, AppRadius, AppSizes, AppColors, AppGradients, AppTypography, AppMotion) or ThemeData; test/design_token_rules_test.dart rejects Colors.*, font family strings and numeric spacing, size or radius literals elsewhere in lib/ui/ (why: #21).
   - The ColorScheme is AppColorScheme.dark, built explicitly from AppColors and never seeded; widgets read colors only through it and gradients only through AppGradients, and test/design_token_rules_test.dart rejects AppColors outside lib/ui/theme/ (why: #50, #199).
   - Bundled fonts live in assets/fonts/<family>/ with their license file, and only AppTypography names a font family (why: #199).
+  - Display-font styles are built only through AppTypography's display factory, which sets opsz to the font size (clamped 12–96) and wght to the weight via DisplayAxes; never change a display style's fontSize with copyWith (why: #245).
   - A jump scare type's label, icon and color come only from JumpScareTypeStyle, and the type is always shown as text or icon as well as color (why: #104).
 - **Immutability by default:** `final` fields, `const` constructors, models that never change after creation.
 - **Explicit errors.** No silent `catch`, no `print`. Failures are modeled (sealed result types or typed exceptions) and shown to the user.
@@ -95,7 +96,7 @@ lib/
 test/architecture_test.dart enforces the dependency rule and a 150-line limit on every lib/ file; lib/ holds only domain/, data/, application/, ui/, app/ and main.dart, and only app/ and main.dart may import every layer (why: #18).
 
 Screens below the shell open as routes pushed on the root `Navigator`, never by swapping widgets in place, and bottom-navigation tabs are a list of `AppDestination`s, never a `switch` (why: #20).
-Every bottom-navigation tab stays mounted in AppShell's IndexedStack with tickers off while hidden, so switching tabs never loses a tab's state; a tab is built lazily only if its own plan needs it (why: #67).
+Every bottom-navigation tab stays mounted in AppShell's IndexedStack with tickers off while hidden, so switching tabs never loses a tab's state and the content switches at once; a tab is built lazily only if its own plan needs it (why: #67, #228).
 
 State holders in `application/` are `ChangeNotifier`s exposed with `provider`, and get their dependencies through constructors (why: #2).
 
@@ -150,6 +151,8 @@ The card look comes only from AppCard, and a list is one DividedCard with hairli
 Movie, Ready and the timer start with ScreenHeader, the only back button, which pops with Navigator.maybePop (why: #201).
 
 Redesigned widgets draw icons only as AppGlyph paths copied from the mockups, never Material icons, and the bottom bars are our own widgets (GlassTabBar, GlassTab), never Material's NavigationBar (why: #200, #201).
+
+The selected-tab pill is one SlidingTabPill behind GlassTabBar's tabs, never drawn by each GlassTab, so it slides between tabs (why: #228).
 
 Whether a movie is over comes only from `MovieEnd`: its optional runtime, never earlier than the last jump scare, and a movie with no runtime never finishes on its own (why: #106).
 

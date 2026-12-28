@@ -26,7 +26,7 @@ double _fontSize(WidgetTester tester, String text) =>
 void main() {
   for (final (left, shown, size) in [
     (const Duration(minutes: 59, seconds: 59), '59:59', 100.0),
-    (const Duration(hours: 1), '1:00:00', 76.0),
+    (const Duration(hours: 1), '1:00:00', 80.0),
   ]) {
     testWidgets('AC-23: $shown is drawn at $size', (tester) async {
       await startOnMockupPhone(tester, movieWithScaresAt('Edge', [left]));
