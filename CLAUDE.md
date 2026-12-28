@@ -47,7 +47,7 @@ The full rules are in `docs/ARCHITECTURE.md`. In short:
 
 If you change something a doc describes, update the doc in the same PR.
 
-Owner-only skills: `/add-idea` adds to `docs/IDEAS.md`, `/open-issue` files a rough issue for PM triage, `/add-movie-data` adds a real movie to the bundled data, `/deploy-ios` installs the app on the owner's iPhone, and `/status-report` shows what needs the owner (read-only). Agents don't use them.
+Owner-only skills: `/add-idea` adds to `docs/IDEAS.md`, `/open-issue` files a rough issue for PM triage, `/add-movie-data` adds a real movie to the bundled data, `/design` turns designs waiting for approval into Claude Artifacts, `/deploy-ios` installs the app on the owner's iPhone, and `/status-report` shows what needs the owner (read-only). Agents don't use them.
 
 ## Trust boundary
 

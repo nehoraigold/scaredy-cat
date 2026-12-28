@@ -7,6 +7,7 @@ import 'package:scaredy_cat/application/movie_list_controller.dart';
 import 'package:scaredy_cat/application/movie_search.dart';
 import 'package:scaredy_cat/application/movie_selection.dart';
 import 'package:scaredy_cat/application/playback_controller.dart';
+import 'package:scaredy_cat/application/reduce_motion_preference.dart';
 import 'package:scaredy_cat/application/session_auto_end.dart';
 import 'package:scaredy_cat/application/settings_save_status.dart';
 import 'package:scaredy_cat/domain/app_visibility.dart';
@@ -26,6 +27,7 @@ import 'package:scaredy_cat/ui/navigation/app_destinations.dart';
 import 'package:scaredy_cat/ui/navigation/movie_search_button.dart';
 import 'package:scaredy_cat/ui/navigation/movie_search_dock.dart';
 import 'package:scaredy_cat/ui/navigation/now_playing_slot.dart';
+import 'package:scaredy_cat/ui/settings/reduce_motion_override.dart';
 import 'package:scaredy_cat/ui/settings/settings_menu.dart';
 import 'package:scaredy_cat/ui/theme/app_theme.dart';
 
@@ -86,6 +88,13 @@ class ScaredyCatApp extends StatelessWidget {
         ),
         ChangeNotifierProvider(create: (_) => MovieSelection()),
         ChangeNotifierProvider(create: (_) => SettingsSaveStatus()),
+        ChangeNotifierProvider(
+          create: (_) {
+            final preference = ReduceMotionPreference(preferenceStore);
+            unawaited(preference.load());
+            return preference;
+          },
+        ),
         ChangeNotifierProvider(create: (_) => MovieSearch()),
         ChangeNotifierProvider(
           create: (context) => PlaybackController(
@@ -124,6 +133,7 @@ class ScaredyCatApp extends StatelessWidget {
       child: MaterialApp(
         title: appName,
         theme: AppTheme.build(),
+        builder: (_, child) => ReduceMotionOverride(child: child),
         home: AppShell(
           destinations: appDestinations,
           aboveNavigationBar: const NowPlayingSlot(),

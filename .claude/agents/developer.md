@@ -65,4 +65,5 @@ When your PR conflicts with `main`, the automation starts a run for you.
 - Stay in scope. Note unrelated problems in the PR description for the architect. Don't fix them in this PR.
 - Never weaken, skip or delete a test to make CI pass. If a test is wrong, explain why in the PR.
 - Never modify golden images unless the UI change is intended.
+- **The owner approved the design, so build exactly that.** If something visible can't match it, ask with `needs-human` before you build something else.
 - If you get stuck, or the spec is ambiguous, add `needs-human` with a specific question. For a UI question, show an image of each option (see "Screenshots" in `docs/WORKFLOW.md`).

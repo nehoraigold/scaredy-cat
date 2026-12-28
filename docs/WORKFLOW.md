@@ -6,14 +6,15 @@ Owner: **coordinator**. Agents coordinate only through GitHub issues, PRs and la
 
 ```
 needs-triage ─▶ needs-design ─▶ needs-tech-plan ─▶ needs-test-plan ─▶ ready-for-dev ─▶ PR
-(owner's rough   (skip if no UI)
- issues)
+(owner's rough   (skip if no UI;
+ issues)          new UI waits for
+                  the owner's approval)
 ```
 
 | Label | Who acts | Output (as an issue comment) | Then |
 |---|---|---|---|
 | `needs-triage` | product-manager | The issue rewritten as a spec, with a priority; the owner's original text kept | → first stage that applies |
-| `needs-design` | designer | UX flow, states (loading/empty/error), layout, tokens used | → `needs-tech-plan` |
+| `needs-design` | designer | UX flow, states (loading/empty/error), layout, tokens used | → `needs-tech-plan`, once the owner approves new UI (see "Design approval") |
 | `needs-tech-plan` | architect | Interfaces to add or change, files touched, layer placement, risks | → `needs-test-plan` |
 | `needs-test-plan` | qa-engineer | Numbered acceptance test cases (Given/When/Then) | → `ready-for-dev` |
 | `ready-for-dev` | developer | A PR that says `Closes #N` | label removed when the PR opens |
@@ -28,6 +29,27 @@ Bugs: QA or the PM files them with `bug` and a priority. A small, obvious fix go
 - To hand off, **first** remove your stage label and `in-progress`, **then** add the next stage label, as two separate commands. If you forget `in-progress`, `agent.yml` removes it when your run ends, and `agent-pipeline.yml` runs the pipeline again so the next stage isn't missed. The developer is the exception: after a successful run, its claim stays.
 - Every handoff comment starts with a header: `**[PM] Triaged**`, `**[Designer] Design spec**`, `**[Architect] Tech plan**`, `**[QA] Test plan**`.
 - Never skip a stage, with two exceptions: the PM may send an issue with no UI straight to `needs-tech-plan`, and the architect's dependency sweep sends Flutter and GitHub Actions upgrades straight to `needs-platform` (see "Platform changes").
+
+### Design approval
+
+**The owner approves every new design before anyone plans or builds it.**
+
+| Needs approval | Doesn't (`design-minor`) |
+|---|---|
+| A new, moved or removed control, screen, sheet, flow or navigation | A change of color, shadow, spacing, size or motion to something that exists |
+| A different type of control (a switch becomes a list) | A small copy change |
+
+When unsure, ask. A mockup approved as part of other work doesn't count as approval for this issue: use it, and still ask.
+
+1. **The designer asks.** It posts the spec with mockups, then `**[Designer] Needs human:** Do you approve this design?`, and adds `needs-human`. The issue **stays in `needs-design`**.
+2. **The owner can run `/design`,** which turns the design into a Claude Artifact and links it on the issue in a `**[Designer] Artifact**` comment, with the same version's images and source. The Artifact is private to the owner, so agents use the images and source. CI can't publish Artifacts, so this runs on the owner's Mac.
+3. **The owner replies.** If the whole reply is "Approved", `agent-resume.yml` adds `design-signed-off` and moves the issue to `needs-tech-plan`. Any other reply goes to the designer, who revises the design and asks again. The owner can also approve inside a `/design` session.
+
+**The approved design** is the latest `**[Designer] Artifact**` comment, or the latest spec if that's newer. Where an Artifact comment differs from the spec, the Artifact comment wins.
+
+**Minor changes** don't wait: the designer gives the reason in the spec, adds `design-minor` and hands off.
+
+**The automation enforces this.** `agent.yml` won't start a later stage on an issue that went through `needs-design` unless `design-signed-off` or `design-minor` was added since. It accepts `design-signed-off` only from the owner or `agent-resume.yml`, and sends anything else back to `needs-design` with `needs-human`. An issue that returns to `needs-design` needs a new approval.
 
 ### Merge conflicts
 
@@ -114,6 +136,8 @@ Add `needs-human` instead of guessing whenever:
 
 Post a comment `**[Role] Needs human:**` with **one specific question** and the options you see, giving your recommendation first. Remove `in-progress`.
 
+A comment that starts with a `**[Role]` header is never the human's answer, even from their account: local skills such as `/platform` and `/design` comment from it.
+
 The human answers with a comment from their own account or, on issues only, their delegate account (see "Trust boundary" in `CLAUDE.md`), and that's all they need to do. `agent-resume.yml` removes `needs-human` and runs the pipeline, and the next agent continues from the answer. On a PR, the human adds `changes-requested` to send it back to the developer.
 
 ## Writing style
@@ -137,6 +161,7 @@ The owner reviews UI work from images, without running the app. Work with no vis
 |---|---|---|
 | A PR changes how the UI looks | developer | Before and after images in the PR description, updated whenever the UI changes again |
 | A design spec is posted | designer | A mockup of each main state, in the spec comment |
+| A design waits for approval | the owner, with `/design` | A Claude Artifact, plus its images and source on the `screenshots` branch |
 | A UI question goes to `needs-human` | whoever asks | An image of each option, next to the question |
 
 `gh` can't attach images, so embed images that are already pushed: `![<state>](https://raw.githubusercontent.com/<owner>/<repo>/<commit SHA>/<path>)`. **Always use a full commit SHA, never a branch name,** so the image can't change or break later. The repo is public, so an image must never show anything private.
@@ -155,7 +180,8 @@ The owner reviews UI work from images, without running the app. Work with no vis
 | Topic | Decides | Can veto |
 |---|---|---|
 | What to build, priority, scope | product-manager | human |
-| UX and visual design | designer | human |
+| New UI | human (see "Design approval") | |
+| Other UX and visual design | designer | human |
 | Code structure, tech choices, security | architect | human |
 | Whether quality is good enough to ship | qa-engineer | human |
 

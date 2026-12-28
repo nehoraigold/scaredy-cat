@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:scaredy_cat/ui/settings/display_motion_area.dart';
 import 'package:scaredy_cat/ui/settings/settings_area.dart';
 import 'package:scaredy_cat/ui/settings/settings_area_builder.dart';
 import 'package:scaredy_cat/ui/settings/settings_area_builders.dart';
@@ -109,8 +110,8 @@ void main() {
     expect(SettingsMenu.empty.areas, isEmpty);
   });
 
-  test('AC-10: the app ships no area yet', () {
-    expect(settingsAreaBuilders, isEmpty);
+  test('#225 E-9: the app ships exactly the Display & Motion area', () {
+    expect(settingsAreaBuilders, [DisplayMotionArea.build]);
   });
 
   test('E-9: building the menu leaves the builders list unchanged', () {
