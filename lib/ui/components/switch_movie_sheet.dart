@@ -47,13 +47,23 @@ class SwitchMovieSheet extends StatelessWidget {
       barrierLabel: dismissLabel,
       barrierColor: AppSurfaceColors.scrim,
       backgroundColor: AppSurfaceColors.sheetFill,
-      sheetAnimationStyle: AppMotion.isReduced(context)
-          ? AnimationStyle.noAnimation
-          : null,
+      sheetAnimationStyle: _animation(context),
       builder: (_) => SwitchMovieSheet(playingTitle: playingTitle),
     );
     return choice ?? false;
   }
+
+  // The scrim fades with the route over the same duration. The leave curve is
+  // flipped because a reversing animation runs its curve from 1 down to 0.
+  static AnimationStyle _animation(BuildContext context) =>
+      AppMotion.isReduced(context)
+      ? AnimationStyle.noAnimation
+      : AnimationStyle(
+          duration: AppMotion.sheet,
+          reverseDuration: AppMotion.sheet,
+          curve: AppMotion.standard,
+          reverseCurve: AppMotion.exit.flipped,
+        );
 
   static const _edge = EdgeInsets.fromLTRB(
     AppSpacing.sheetEdge,
