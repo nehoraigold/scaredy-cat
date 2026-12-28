@@ -50,3 +50,7 @@ app.*.map.json
 
 # Coverage imports test, written by tool/generate_coverage_imports.dart
 /test/generated/
+
+# The backend seed export, written by tool/export_movies.dart. It holds hours
+# of cached pages, so it lives outside build/, and the seed is never committed.
+/movie_export/
