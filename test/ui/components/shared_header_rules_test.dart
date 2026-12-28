@@ -20,7 +20,7 @@ const _redesigned = [
 /// The screens that start with `ScreenHeader` so far; Ready joins in #203.
 const _headerScreens = [
   'ui/screens/movie_screen/movie_idle_layout.dart',
-  'ui/screens/movie_screen/movie_timer_layout.dart',
+  'ui/screens/movie_screen/timer_header.dart',
 ];
 
 final _sources = {

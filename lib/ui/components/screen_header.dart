@@ -19,6 +19,9 @@ class ScreenHeader extends StatelessWidget {
     this.maxLines,
     this.sharedTag,
     this.trailing,
+    this.wrapTitle,
+    this.wrapBack,
+    this.onBack,
     super.key,
   });
 
@@ -35,6 +38,15 @@ class ScreenHeader extends StatelessWidget {
   /// Shown after the title, at the row's end; it fades in and out as it
   /// comes and goes. It is never shared by [sharedTag].
   final Widget? trailing;
+
+  /// Wraps the title, for example in a mask. Null shows it as is.
+  final Widget Function(Widget title)? wrapTitle;
+
+  /// Wraps the back button, for example in a tap region. Null shows it as is.
+  final Widget Function(Widget back)? wrapBack;
+
+  /// Replaces the back button's `Navigator.maybePop`. Null keeps it.
+  final VoidCallback? onBack;
 
   static const _trailingGap = EdgeInsetsDirectional.only(
     start: AppSpacing.headerGap,
@@ -79,22 +91,32 @@ class ScreenHeader extends StatelessWidget {
     return Hero(tag: (tag, part), transitionOnUserGestures: true, child: child);
   }
 
-  Widget _backButton(BuildContext context) => GlassIconButton(
-    glyph: AppGlyph.back,
-    dimension: AppSizes.backButton,
-    semanticLabel: MaterialLocalizations.of(context).backButtonTooltip,
-    onPressed: () => _back(context),
-  );
+  Widget _backButton(BuildContext context) {
+    final button = GlassIconButton(
+      glyph: AppGlyph.back,
+      dimension: AppSizes.backButton,
+      semanticLabel: MaterialLocalizations.of(context).backButtonTooltip,
+      onPressed: () => _back(context),
+    );
+    return wrapBack?.call(button) ?? button;
+  }
 
   // maybePop, as system Back does, so a route that can't pop stays put. Once
   // this route has popped, a second tap in the same frame would otherwise
-  // pop the screen beneath it too.
-  static void _back(BuildContext context) {
+  // pop the screen beneath it too, even through [onBack].
+  void _back(BuildContext context) {
     if (ModalRoute.isCurrentOf(context) == false) return;
+    final onBack = this.onBack;
+    if (onBack != null) return onBack();
     unawaited(Navigator.maybePop(context));
   }
 
-  Widget _title(BuildContext context) => Padding(
+  Widget _title(BuildContext context) {
+    final title = _plainTitle(context);
+    return wrapTitle?.call(title) ?? title;
+  }
+
+  Widget _plainTitle(BuildContext context) => Padding(
     padding: const EdgeInsets.symmetric(vertical: AppSpacing.titleVertical),
     child: Semantics(
       header: true,
