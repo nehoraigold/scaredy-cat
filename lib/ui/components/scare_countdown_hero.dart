@@ -120,9 +120,7 @@ class _CountdownNumber extends StatelessWidget {
         child: FittedBox(
           fit: BoxFit.scaleDown,
           child: AnimatedDefaultTextStyle(
-            duration: MediaQuery.disableAnimationsOf(context)
-                ? Duration.zero
-                : AppMotion.fade,
+            duration: AppMotion.duration(context, AppMotion.fade),
             style: theme.textTheme.displayLarge!
                 .merge(_size)
                 .copyWith(color: color),

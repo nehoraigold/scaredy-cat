@@ -5,6 +5,7 @@ import 'package:scaredy_cat/ui/components/secondary_action_button.dart';
 import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
 import 'package:scaredy_cat/ui/theme/app_elevation.dart';
 import 'package:scaredy_cat/ui/theme/app_gradients.dart';
+import 'package:scaredy_cat/ui/theme/app_motion.dart';
 import 'package:scaredy_cat/ui/theme/app_radius.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
@@ -46,7 +47,7 @@ class SwitchMovieSheet extends StatelessWidget {
       barrierLabel: dismissLabel,
       barrierColor: AppSurfaceColors.scrim,
       backgroundColor: AppSurfaceColors.sheetFill,
-      sheetAnimationStyle: MediaQuery.disableAnimationsOf(context)
+      sheetAnimationStyle: AppMotion.isReduced(context)
           ? AnimationStyle.noAnimation
           : null,
       builder: (_) => SwitchMovieSheet(playingTitle: playingTitle),

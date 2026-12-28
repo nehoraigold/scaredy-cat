@@ -23,9 +23,7 @@ class NowPlayingTitleBlock extends StatelessWidget {
     spacing: AppSpacing.nowPlayingLabelGap,
     children: [
       AnimatedSwitcher(
-        duration: MediaQuery.disableAnimationsOf(context)
-            ? Duration.zero
-            : AppMotion.fade,
+        duration: AppMotion.duration(context, AppMotion.fade),
         layoutBuilder: (current, previous) => Stack(
           alignment: AlignmentDirectional.centerStart,
           children: [...previous, ?current],

@@ -26,9 +26,7 @@ class MovieSearchDock extends StatelessWidget {
         if (!didPop) search.close();
       },
       child: AnimatedSwitcher(
-        duration: MediaQuery.disableAnimationsOf(context)
-            ? Duration.zero
-            : AppMotion.fade,
+        duration: AppMotion.duration(context, AppMotion.fade),
         transitionBuilder: _fadeAsNewChild,
         child: search.isOpen
             ? _FocusableWhileOpen(child: _searchRow(search))

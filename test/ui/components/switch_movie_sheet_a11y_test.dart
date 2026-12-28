@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/switch_movie_sheet.dart';
 
+import '../../fakes/reduce_motion_settings.dart';
 import 'switch_movie_sheet_harness.dart';
 
 final _heading = find.text(SwitchMovieSheet.heading);
@@ -43,20 +44,24 @@ void main() {
     expect(opener.hasFocus, isTrue);
   });
 
-  testWidgets('AC-19: with reduce motion the sheet appears at once', (
-    tester,
-  ) async {
-    tester.platformDispatcher.accessibilityFeaturesTestValue =
-        const FakeAccessibilityFeatures(disableAnimations: true);
-    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
-    final host = SwitchMovieSheetHost();
-    await host.pump(tester);
+  for (final MapEntry(key: name, value: setting)
+      in reduceMotionSettings.entries) {
+    testWidgets('AC-19: with $name the sheet comes and goes at once', (
+      tester,
+    ) async {
+      useReduceMotionSetting(tester, setting);
+      final host = SwitchMovieSheetHost();
+      await host.pump(tester);
 
-    await tester.tap(find.text(openSheetLabel));
-    await tester.pump();
-    final firstFrame = tester.getRect(_heading);
-    await tester.pumpAndSettle();
+      await tester.tap(find.text(openSheetLabel));
+      await tester.pump();
+      final firstFrame = tester.getRect(_heading);
+      await tester.pumpAndSettle();
+      expect(firstFrame, tester.getRect(_heading));
 
-    expect(firstFrame, tester.getRect(_heading));
-  });
+      await tester.tap(keepButton);
+      await tester.pump();
+      expect(find.byType(SwitchMovieSheet), findsNothing);
+    });
+  }
 }

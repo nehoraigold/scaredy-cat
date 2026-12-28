@@ -1,10 +1,10 @@
-import 'package:flutter/animation.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
 /// Motion tokens. Motion is short, quiet and never decorative: opacity and
-/// small position shifts only, with no bounce. Widgets drop every duration
-/// when the platform asks for reduced motion.
+/// small position shifts only, with no bounce. Widgets get every duration
+/// through [duration], so reduced motion drops them all in one place.
 abstract final class AppMotion {
   /// Content swaps, cards and bars appearing, and things leaving.
   static const Duration fade = Duration(milliseconds: 150);
@@ -26,4 +26,18 @@ abstract final class AppMotion {
 
   /// The only translation distance in the app.
   static const double slideOffset = AppSpacing.lg;
+
+  /// The rise of content that fades in.
+  static const double rise = slideOffset / 3;
+
+  // Android's "Remove animations" sets disableAnimations and iOS Reduce Motion
+  // sets reduceMotion, so either one counts. Read from MediaQuery so an in-app
+  // setting can override both once, at the root.
+  static bool isReduced(BuildContext context) =>
+      MediaQuery.disableAnimationsOf(context) ||
+      MediaQuery.reduceMotionOf(context);
+
+  /// [token], or [Duration.zero] when motion is reduced.
+  static Duration duration(BuildContext context, Duration token) =>
+      isReduced(context) ? Duration.zero : token;
 }

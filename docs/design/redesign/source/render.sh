@@ -24,3 +24,9 @@ shot timer_playing ATimer
 shot timer_imminent AImminent
 shot settings ASettings
 shot about AAbout
+shot settings_menu ASettingsMenu
+shot settings_menu_about_tab ASettingsMenu '%7B%22aboutTab%22%3Atrue%7D'
+shot settings_warnings ASettingsWarnings
+shot settings_spoilers ASettingsSpoilers
+shot settings_display_motion ASettingsDisplay
+shot settings_about ASettingsAbout
