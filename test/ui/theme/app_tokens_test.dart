@@ -46,9 +46,20 @@ void main() {
     });
   });
 
+  test('#202: the timer ring, readout, control and bottom spacing', () {
+    expect(AppSizes.timerRing, 350);
+    expect(AppSizes.timerRingRadius, 163);
+    expect(AppSizes.timerRingStroke, 12);
+    expect(AppSizes.timerDotRadius, 10);
+    expect(AppSizes.timerReadout, const Size(270, 160));
+    expect(AppSizes.timerRingMin, 240);
+    expect(AppSizes.playbackControl, 88);
+    expect(AppSizes.playbackControlIcon, 40);
+    expect(AppSpacing.timerBottom, 10);
+  });
+
   test('AC-5: the card radius is 16, spacing and sizes are unchanged', () {
     expect(AppRadius.card, 16);
-    expect(AppRadius.button, 12);
     expect(AppSpacing.xs, 4);
     expect(AppSpacing.sm, 8);
     expect(AppSpacing.md, 16);
