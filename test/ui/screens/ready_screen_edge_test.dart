@@ -15,6 +15,7 @@ import '../large_text_phone.dart';
 import 'ready_screen_harness.dart';
 
 const _longTitle = Movie(
+  id: 'test-the-haunting-of-the-very-long-title-at-hill-house-manor',
   title: 'The Haunting of the Very Long Title at Hill House Manor',
   jumpScares: [],
 );

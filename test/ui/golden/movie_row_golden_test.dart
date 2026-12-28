@@ -14,8 +14,18 @@ import 'golden_test_case.dart';
 
 const _surfaceSize = Size(360, 240);
 
-const _alien = Movie(title: 'Alien', year: '1979', jumpScares: []);
-const _jaws = Movie(title: 'Jaws', year: '1975', jumpScares: []);
+const _alien = Movie(
+  id: 'test-alien',
+  title: 'Alien',
+  year: '1979',
+  jumpScares: [],
+);
+const _jaws = Movie(
+  id: 'test-jaws',
+  title: 'Jaws',
+  year: '1975',
+  jumpScares: [],
+);
 
 final _cases = <String, Widget>{
   'movie_rows': DividedCard(

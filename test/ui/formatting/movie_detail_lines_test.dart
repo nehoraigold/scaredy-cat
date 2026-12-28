@@ -6,6 +6,7 @@ import 'package:scaredy_cat/ui/formatting/movie_detail_lines.dart';
 const _runtime = Duration(hours: 1, minutes: 52);
 
 Movie _movie({String? year, Duration? runtime, String? director}) => Movie(
+  id: 'test-the-haunting',
   title: 'The Haunting',
   jumpScares: const [],
   year: year,

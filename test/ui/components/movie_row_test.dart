@@ -9,12 +9,22 @@ import '../material_app_harness.dart';
 import 'component_harness.dart';
 
 final _threeScares = [for (var i = 1; i <= 3; i++) scareAt(seconds(i))];
-final _withYear = Movie(title: 'Alien', year: '1999', jumpScares: _threeScares);
-final _noYear = Movie(title: 'Alien', jumpScares: _threeScares);
+final _withYear = Movie(
+  id: 'test-alien',
+  title: 'Alien',
+  year: '1999',
+  jumpScares: _threeScares,
+);
+final _noYear = Movie(
+  id: 'test-alien',
+  title: 'Alien',
+  jumpScares: _threeScares,
+);
 final _oneScare = movieWithScaresAt('Alien', [seconds(1)]);
-const _noScares = Movie(title: 'Alien', jumpScares: []);
+const _noScares = Movie(id: 'test-alien', title: 'Alien', jumpScares: []);
 const _subtitle = '1999 · 3 jump scares';
 final _longTitle = Movie(
+  id: 'test-long-title',
   title: List.filled(16, 'Title').join(' '),
   year: '1999',
   jumpScares: _threeScares,

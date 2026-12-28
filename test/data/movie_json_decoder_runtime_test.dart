@@ -4,11 +4,15 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/data/movie_json_decoder.dart';
 import 'package:scaredy_cat/domain/movie.dart';
 
+import '../fakes/movie_payloads.dart';
+
 Movie _decodeWith(Map<String, Object?> extraFields) =>
     MovieJsonDecoder.decodeList(
-      jsonEncode([
-        {'title': 'A', ...extraFields},
-      ]),
+      jsonEncode(
+        MoviePayloads.withIds([
+          {'title': 'A', ...extraFields},
+        ]),
+      ),
     ).single;
 
 void main() {

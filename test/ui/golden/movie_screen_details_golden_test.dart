@@ -21,6 +21,7 @@ const _jumpScares = [
 ];
 
 Movie _movie({String? year, Duration? runtime, String? director}) => Movie(
+  id: 'test-the-haunting',
   title: 'The Haunting',
   jumpScares: _jumpScares,
   year: year,

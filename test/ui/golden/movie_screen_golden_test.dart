@@ -12,6 +12,7 @@ import 'golden_test_case.dart';
 
 /// Both types, so the images show both icons and both labels.
 const _movie = Movie(
+  id: 'test-the-haunting',
   title: 'The Haunting',
   jumpScares: [
     JumpScare(

@@ -10,6 +10,7 @@ import 'now_playing_harness.dart';
 const _description = 'The ghost bursts out of the wardrobe';
 
 final _movie = Movie(
+  id: 'test-spoiler-test',
   title: 'Spoiler Test',
   jumpScares: [
     JumpScare(

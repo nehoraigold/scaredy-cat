@@ -1,9 +1,12 @@
 import 'dart:convert';
 
+import 'package:scaredy_cat/data/movie_json_decoder.dart';
+
 /// Raw `/movies` payloads shared by every reader and decoder test.
 abstract final class MoviePayloads {
   static const twoMoviesJson = [
     {
+      'id': 'tmdb-1',
       'title': 'The Haunting',
       'director': 'Jane Doe',
       'year': '1999',
@@ -13,16 +16,38 @@ abstract final class MoviePayloads {
         {'time': '1:05:30', 'description': 'Second', 'type': 'major'},
       ],
     },
-    {'title': 'Quiet Film', 'director': 'John Roe', 'year': '2001'},
+    {
+      'id': 'tmdb-2',
+      'title': 'Quiet Film',
+      'director': 'John Roe',
+      'year': '2001',
+    },
   ];
 
-  static List<int> get twoMovies => encode(twoMoviesJson);
+  static List<int> get twoMovies => encode(wrap(twoMoviesJson));
 
-  static List<int> get emptyList => utf8.encode('[]');
+  static List<int> get emptyList => encode(wrap(const []));
 
   static List<int> encode(Object? json) => utf8.encode(jsonEncode(json));
 
-  static List<int> _scareWithTime(String time) => encode([
+  /// [films] in the `{ "movies": [...] }` shape, unchanged.
+  static Map<String, Object?> wrap(List<Object?> films) => {
+    MovieJsonDecoder.listKey: films,
+  };
+
+  /// [films] in the `{ "movies": [...] }` shape, each given an id unless it
+  /// has one, so tests only spell out the fields they're about.
+  static Map<String, Object?> withIds(List<Map<String, Object?>> films) => wrap(
+    [
+      for (final (index, film) in films.indexed) {'id': 'test-$index', ...film},
+    ],
+  );
+
+  /// [withIds], encoded as UTF-8 JSON bytes.
+  static List<int> encodeMovies(List<Map<String, Object?>> films) =>
+      encode(withIds(films));
+
+  static List<int> _scareWithTime(String time) => encodeMovies([
     {
       'title': 'Bad time',
       'jumpScares': [
@@ -31,20 +56,42 @@ abstract final class MoviePayloads {
     },
   ]);
 
-  static List<int> _movieWithRuntime(Object runtime) => encode([
+  static List<int> _movieWithRuntime(Object runtime) => encodeMovies([
     {'title': 'Bad runtime', 'runtime': runtime},
   ]);
+
+  static List<int> _movieWithId(Object? id) => encode(
+    wrap([
+      {'id': id, 'title': 'Bad id'},
+    ]),
+  );
 
   /// Each value must decode to a data failure.
   static final malformed = <String, List<int>>{
     'not JSON': utf8.encode('{oops'),
     'empty file': const [],
     'invalid UTF-8': const [0xFF, 0xFE],
-    'top-level object': encode({'title': 'Not a list'}),
-    'movie without title': encode([
+    'top-level array': encode(twoMoviesJson),
+    'missing "movies" key': encode({'title': 'Not a list'}),
+    '"movies" is null': encode({MovieJsonDecoder.listKey: null}),
+    '"movies" is an object': encode({
+      MovieJsonDecoder.listKey: <String, Object?>{},
+    }),
+    '"movies" is a string': encode({MovieJsonDecoder.listKey: 'x'}),
+    '"movies" is a number': encode({MovieJsonDecoder.listKey: 5}),
+    'movie without id': encode(
+      wrap([
+        {'title': 'No id'},
+      ]),
+    ),
+    'empty id': _movieWithId(''),
+    'null id': _movieWithId(null),
+    'numeric id': _movieWithId(348),
+    'list id': _movieWithId(['tmdb-348']),
+    'movie without title': encodeMovies([
       {'director': 'Nobody'},
     ]),
-    'jumpScares not an array': encode([
+    'jumpScares not an array': encodeMovies([
       {'title': 'Odd', 'jumpScares': 'soon'},
     ]),
     'time "1:2"': _scareWithTime('1:2'),

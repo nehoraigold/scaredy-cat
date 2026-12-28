@@ -9,8 +9,8 @@ import '../screens/movies_screen_harness.dart';
 /// so a query still leaves a list that scrolls.
 final scrollableMovies = [
   for (var i = 1; i <= 20; i++) ...[
-    Movie(title: 'Night $i', jumpScares: const []),
-    Movie(title: 'Day $i', jumpScares: const []),
+    Movie(id: 'test-night-$i', title: 'Night $i', jumpScares: const []),
+    Movie(id: 'test-day-$i', title: 'Day $i', jumpScares: const []),
   ],
 ];
 

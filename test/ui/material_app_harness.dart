@@ -19,6 +19,7 @@ import '../fakes/recording_jump_scare_alert.dart';
 import '../fakes/recording_tap_feedback.dart';
 
 const testMovie = Movie(
+  id: 'test-the-haunting',
   title: 'The Haunting',
   jumpScares: [
     JumpScare(
