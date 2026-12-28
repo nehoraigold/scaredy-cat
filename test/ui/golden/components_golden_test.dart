@@ -1,8 +1,10 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/components/app_glyph.dart';
 import 'package:scaredy_cat/ui/components/app_header.dart';
 import 'package:scaredy_cat/ui/components/playback_control.dart';
 import 'package:scaredy_cat/ui/components/primary_action_button.dart';
 import 'package:scaredy_cat/ui/components/secondary_action_button.dart';
+import 'package:scaredy_cat/ui/components/secondary_action_size.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
 import 'golden_frame.dart';
@@ -26,7 +28,8 @@ final _cases = <String, (Widget, double)>{
   'secondary_action_button': (
     SecondaryActionButton(
       label: 'Test vibration',
-      icon: Icons.vibration,
+      glyph: AppGlyph.vibrate,
+      size: SecondaryActionSize.standalone,
       onPressed: () {},
     ),
     1.0,
@@ -34,8 +37,17 @@ final _cases = <String, (Widget, double)>{
   'secondary_action_button_disabled': (
     const SecondaryActionButton(
       label: 'Test vibration',
-      icon: Icons.vibration,
+      glyph: AppGlyph.vibrate,
+      size: SecondaryActionSize.standalone,
       onPressed: null,
+    ),
+    1.0,
+  ),
+  'secondary_action_button_in_card': (
+    SecondaryActionButton(
+      label: 'I felt it',
+      size: SecondaryActionSize.inCard,
+      onPressed: () {},
     ),
     1.0,
   ),

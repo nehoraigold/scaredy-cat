@@ -8,6 +8,7 @@ import 'package:scaredy_cat/ui/screens/ready_screen.dart';
 
 import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
+import '../find_back_button.dart';
 import '../watch_movie.dart';
 import 'now_playing_harness.dart';
 import 'switch_movie_harness.dart';
@@ -32,7 +33,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(readyScreen, findsOneWidget);
-    await tester.tap(find.byType(BackButton));
+    await tester.tap(screenBackButton);
     await tester.pumpAndSettle();
     expect(shownMovie(tester), same(otherMovie));
   });

@@ -1,11 +1,15 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/components/app_glyph.dart';
+import 'package:scaredy_cat/ui/components/glyph_icon.dart';
 import 'package:scaredy_cat/ui/components/secondary_action_button.dart';
+import 'package:scaredy_cat/ui/components/secondary_action_size.dart';
 import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
 import 'package:scaredy_cat/ui/theme/app_radius.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
 
+import '../find_glyph.dart';
 import 'component_harness.dart';
 
 const _label = 'Test vibration';
@@ -15,7 +19,7 @@ ButtonStyle _style(WidgetTester tester) =>
     tester.widget<OutlinedButton>(_button).style!;
 
 void main() {
-  testWidgets('shows the label in an OutlinedButton with no icon', (
+  testWidgets('shows the label in an OutlinedButton with no glyph', (
     tester,
   ) async {
     await pumpComponent(
@@ -24,10 +28,11 @@ void main() {
     );
 
     expect(find.text(_label), findsOneWidget);
+    expect(find.byType(GlyphIcon), findsNothing);
     expect(find.byType(Icon), findsNothing);
   });
 
-  testWidgets('shows the icon next to the label, and a tap runs once', (
+  testWidgets('shows the glyph next to the label, and a tap runs once', (
     tester,
   ) async {
     var taps = 0;
@@ -35,14 +40,14 @@ void main() {
       tester,
       SecondaryActionButton(
         label: _label,
-        icon: Icons.vibration,
+        glyph: AppGlyph.vibrate,
         onPressed: () => taps++,
       ),
     );
 
     await tester.tap(_button);
 
-    expect(find.byIcon(Icons.vibration), findsOneWidget);
+    expect(findGlyph(AppGlyph.vibrate), findsOneWidget);
     expect(taps, 1);
   });
 
@@ -73,6 +78,71 @@ void main() {
       buttonRect.contains(textRect.bottomRight - const Offset(1, 1)),
       isTrue,
     );
+  });
+
+  testWidgets('#254 AC-7: standalone is 54 high with a 17/w700 label and a '
+      '22 dp glyph 10 from it', (tester) async {
+    await pumpComponent(
+      tester,
+      SecondaryActionButton(
+        label: _label,
+        glyph: AppGlyph.vibrate,
+        size: SecondaryActionSize.standalone,
+        onPressed: () {},
+      ),
+    );
+    final label = _style(tester).textStyle?.resolve({});
+    final glyph = findGlyph(AppGlyph.vibrate);
+    final gap =
+        tester.getTopLeft(find.text(_label)).dx - tester.getTopRight(glyph).dx;
+
+    expect(tester.getSize(_button).height, 54);
+    expect(label?.fontSize, 17);
+    expect(label?.fontWeight, FontWeight.w700);
+    expect(tester.getSize(glyph), const Size.square(22));
+    expect(gap, 10);
+  });
+
+  final heights = {
+    SecondaryActionSize.regular: (58.0, 18.0),
+    SecondaryActionSize.standalone: (54.0, 17.0),
+    SecondaryActionSize.inCard: (48.0, 17.0),
+  };
+  for (final MapEntry(key: size, value: (height, fontSize))
+      in heights.entries) {
+    testWidgets('#254 AC-7: ${size.name} is $height high, label $fontSize', (
+      tester,
+    ) async {
+      await pumpComponent(
+        tester,
+        SecondaryActionButton(label: _label, size: size, onPressed: () {}),
+      );
+      final shape =
+          _style(tester).shape?.resolve({}) as RoundedRectangleBorder?;
+
+      expect(tester.getSize(_button).height, height);
+      expect(_style(tester).textStyle?.resolve({})?.fontSize, fontSize);
+      expect(shape?.borderRadius, BorderRadius.circular(AppRadius.capsule));
+    });
+  }
+
+  testWidgets('#254 AC-8: disabled, the glyph dims with the label', (
+    tester,
+  ) async {
+    await pumpComponent(
+      tester,
+      const SecondaryActionButton(
+        label: _label,
+        glyph: AppGlyph.vibrate,
+        size: SecondaryActionSize.standalone,
+        onPressed: null,
+      ),
+    );
+    final glyph = tester.widget<GlyphIcon>(findGlyph(AppGlyph.vibrate));
+    final label = DefaultTextStyle.of(tester.element(find.text(_label)));
+
+    expect(glyph.color, label.style.color);
+    expect(glyph.color, isNot(appTheme(tester, _button).colorScheme.onSurface));
   });
 
   testWidgets('#217 AC-36: a full-width 58 dp capsule with the lilac fill, '

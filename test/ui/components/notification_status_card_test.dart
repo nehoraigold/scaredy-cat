@@ -1,11 +1,13 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/domain/background_warning_access.dart';
+import 'package:scaredy_cat/ui/components/glyph_icon.dart';
 import 'package:scaredy_cat/ui/components/notification_status_card.dart';
 import 'package:scaredy_cat/ui/components/notification_status_message.dart';
 import 'package:scaredy_cat/ui/components/status_card.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 
+import '../find_glyph.dart';
 import 'component_harness.dart';
 
 final _turnOn = find.text(NotificationStatusMessage.turnOnLabel);
@@ -42,7 +44,7 @@ void main() {
 
       expect(_liveRegion, findsOneWidget);
       expect(find.text(message.text), findsOneWidget);
-      expect(find.byIcon(message.icon), findsOneWidget);
+      expect(findGlyph(message.glyph), findsOneWidget);
     });
 
     testWidgets(
@@ -81,7 +83,10 @@ void main() {
     final scheme = appTheme(tester, find.byType(StatusCard)).colorScheme;
 
     expect(message.text, contains('off'));
-    expect(tester.widget<Icon>(find.byIcon(message.icon)).color, scheme.error);
+    expect(
+      tester.widget<GlyphIcon>(findGlyph(message.glyph)).color,
+      scheme.error,
+    );
     expect(
       tester.widget<Text>(find.text(message.text)).style?.color,
       scheme.error,

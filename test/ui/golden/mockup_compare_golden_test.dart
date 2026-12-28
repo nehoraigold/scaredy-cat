@@ -1,4 +1,8 @@
+import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/application/haptic_check_controller.dart';
+import 'package:scaredy_cat/domain/background_warning_access.dart';
+import 'package:scaredy_cat/ui/screens/ready_screen.dart';
 
 import '../screens/movies_screen_harness.dart';
 import '../watch_movie.dart';
@@ -61,6 +65,23 @@ void main() {
       await playConjuringThenLeave(tester, app);
       await app.openMovie(tester, mockupHereditary.title);
       await openSwitchSheet(tester);
+    },
+  );
+
+  testGolden(
+    '#254 AC-1: Ready, beside docs/design/redesign/ready.png',
+    goldenFile: 'goldens/mockup/ready.png',
+    surface: mockupPhone,
+    pumpState: (tester) async {
+      final app = await pumpMockupPhone(tester);
+      app.backgroundWarningPermission.access =
+          BackgroundWarningAccess.notRequested;
+      await app.openMovie(tester, mockupHereditary.title);
+      await openReadyScreen(tester);
+      await tester.tap(find.text(ReadyScreen.testLabel));
+      // Past the cooldown, so Test vibration is enabled as in the mockup.
+      await tester.pump(HapticCheckController.testCooldown);
+      await tester.pumpAndSettle();
     },
   );
 }

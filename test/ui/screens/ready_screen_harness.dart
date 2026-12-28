@@ -11,6 +11,7 @@ import 'package:scaredy_cat/ui/components/status_message.dart';
 import 'package:scaredy_cat/ui/screens/ready_screen.dart';
 
 import '../app_harness.dart';
+import '../find_glyph.dart';
 import '../watch_movie.dart';
 
 const readyMovie = Movie(
@@ -49,12 +50,18 @@ Future<void> tapAndSettle(WidgetTester tester, Finder target) async {
 }
 
 final testButton = find.text(ReadyScreen.testLabel);
+
+/// The button around Test vibration's label.
+final testOutlinedButton = find.ancestor(
+  of: testButton,
+  matching: find.bySubtype<OutlinedButton>(),
+);
 final startButton = find.text(ReadyScreen.startLabel);
 
 PlaybackController playbackOf(WidgetTester tester) =>
     tester.element(find.byType(MaterialApp)).read<PlaybackController>();
 
-/// Expects the status card to show [message]'s words and icon.
+/// Expects the status card to show [message]'s words and glyph.
 void expectCardShows(StatusMessage message) {
   final card = find.byType(HapticStatusCard);
   expect(
@@ -62,7 +69,7 @@ void expectCardShows(StatusMessage message) {
     findsOneWidget,
   );
   expect(
-    find.descendant(of: card, matching: find.byIcon(message.icon)),
+    find.descendant(of: card, matching: findGlyph(message.glyph)),
     findsOneWidget,
   );
 }

@@ -1,9 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/application/haptic_check_status.dart';
+import 'package:scaredy_cat/ui/components/glyph_icon.dart';
 import 'package:scaredy_cat/ui/components/haptic_status_card.dart';
 import 'package:scaredy_cat/ui/components/haptic_status_message.dart';
 
+import '../find_glyph.dart';
 import 'component_harness.dart';
 
 final _felt = find.text(HapticStatusCard.feltLabel);
@@ -43,7 +45,7 @@ void main() {
 
       expect(_liveRegion, findsOneWidget);
       expect(find.text(message.text), findsOneWidget);
-      expect(find.byIcon(message.icon), findsOneWidget);
+      expect(findGlyph(message.glyph), findsOneWidget);
     });
 
     testWidgets('E-9: the felt question shows only in sent (${status.name})', (
@@ -81,7 +83,10 @@ void main() {
     const message = HapticStatusMessage.notFelt;
     final scheme = appTheme(tester, find.byType(HapticStatusCard)).colorScheme;
 
-    expect(tester.widget<Icon>(find.byIcon(message.icon)).color, scheme.error);
+    expect(
+      tester.widget<GlyphIcon>(findGlyph(message.glyph)).color,
+      scheme.error,
+    );
     expect(
       tester.widget<Text>(find.text(message.text)).style?.color,
       scheme.error,

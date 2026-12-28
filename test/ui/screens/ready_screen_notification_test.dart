@@ -8,6 +8,7 @@ import 'package:scaredy_cat/ui/components/status_message.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 
 import '../app_harness.dart';
+import '../find_back_button.dart';
 import '../watch_movie.dart';
 import 'ready_screen_harness.dart';
 
@@ -18,7 +19,7 @@ void _expectShows(StatusMessage message) =>
     expect(find.text(message.text), findsOneWidget);
 
 Future<void> _visitReadyAgain(WidgetTester tester) async {
-  await tapAndSettle(tester, find.byType(BackButton));
+  await tapAndSettle(tester, screenBackButton);
   await tapAndSettle(tester, find.text(MovieScreen.watchLabel));
 }
 
