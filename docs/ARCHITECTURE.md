@@ -108,6 +108,8 @@ Widgets in lib/ui/components/ take data and callbacks through their constructors
 
 Settings is a menu of SettingsAreas built once at startup by SettingsMenu.of from settingsAreaBuilders and the SettingsPlatform, and each area opens the shared SettingsAreaScreen; an area or setting never changes the menu or that screen, values persist only through the PreferenceStore built in main.dart, a failed read means the default, and a failed write reverts the value and is reported only through SettingsSaveStatus (why: #71, #247).
 
+An on/off setting's state holder extends StoredChoice, the one implementation of the save contract and its load and save races (why: #250).
+
 A Settings row is a SettingsRow inside its section's DividedCard, the whole row is its only tap target, and an on/off setting draws SettingsSwitch, never Material's Switch (why: #203).
 
 The now-playing bar appears only through NowPlayingSlot, which AppShell shows above the navigation bar and another movie's Movie screen, every Settings area screen and About show at their bottom (Settings areas and About through NowPlayingScreenFrame); the playing movie's screen never shows it (why: #70, #164, #247, #248).
@@ -133,6 +135,8 @@ The composition root injects a factory for each collaborator a state holder owns
 Platform side effects (time, haptics, network, storage) always sit behind a domain interface, so tests can substitute fakes.
 
 Background jump scare warnings go only through BackgroundWarningScheduler, which receives times and never scare data, and are pending only while the app is hidden and playing, so the foreground gets exactly one warning per scare; only LocalNotificationBackgroundWarnings uses the notification plugin (why: #141).
+
+The screen is kept on only through the ScreenWakeLock port, held by ScreenWakeKeeper exactly while Keep screen on is on, the app is visible and playback is playing; only WakelockPlusScreenWakeLock imports wakelock_plus (why: #250).
 
 Taps never play a system sound: `AppTheme` turns off `enableFeedback` for every button, list tile and tooltip, widgets whose default overrides the theme set it off themselves, and Android's `MainActivity` mutes view sound effects; only play/pause, adjust-time and Watch Movie confirm a tap, through `TapFeedback`, which is lighter than `JumpScareAlert` (why: #111, #122).
 
