@@ -1,20 +1,28 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/theme/app_glass_colors.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
-import 'package:scaredy_cat/ui/theme/app_radius.dart';
 
-/// The selected tab's pill: it fills one of [count] equal cells and slides
-/// to the cell at [selectedIndex], retargeting from wherever it is.
-class SlidingTabPill extends StatelessWidget {
-  const SlidingTabPill({
+/// The selection pill behind a row of equal cells: it fills one of [count]
+/// cells and moves to the cell at [selectedIndex], retargeting from wherever
+/// it is.
+///
+/// Each move slides or cuts by the reduce-motion value in force after the
+/// selection changed, so a choice that itself changes reduce motion moves
+/// the pill under the setting being chosen.
+class SlidingPill extends StatelessWidget {
+  const SlidingPill({
     required this.selectedIndex,
     required this.count,
+    required this.decoration,
     super.key,
   });
 
   final int selectedIndex;
   final int count;
+  final BoxDecoration decoration;
 
+  // A choice applies before the frame that rebuilds the pill, so this reads
+  // the value being chosen. A move takes its duration when it starts, so a
+  // later change of reduce motion never alters a slide under way.
   @override
   Widget build(BuildContext context) => TweenAnimationBuilder<double>(
     tween: Tween(end: selectedIndex.toDouble()),
@@ -30,20 +38,15 @@ class SlidingTabPill extends StatelessWidget {
     ),
     // Clipped to its box as Material clips Ink, so its antialiased edges
     // match the pill each tab used to paint for itself.
-    child: const ClipRect(
+    child: ClipRect(
       clipBehavior: Clip.antiAlias,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: AppGlassColors.tabPill,
-          borderRadius: AppRadius.tabPillCorners,
-        ),
-      ),
+      child: DecoratedBox(decoration: decoration),
     ),
   );
 }
 
 // Sizes and places the pill with the same arithmetic as a Row of equal
-// Expanded cells, so at rest it covers its tab to the last bit.
+// Expanded cells, so at rest it covers its cell to the last bit.
 class _CellLayout extends SingleChildLayoutDelegate {
   const _CellLayout({
     required this.cell,

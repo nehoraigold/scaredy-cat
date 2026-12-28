@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/application/reduce_motion_preference.dart';
 
+import '../fakes/gated_preference_store.dart';
 import '../fakes/in_memory_preference_store.dart';
 
 ReduceMotionPreference _preference(InMemoryPreferenceStore store) {
@@ -48,6 +49,34 @@ void main() {
     await preference.load();
 
     expect(preference.choice, isNull);
+  });
+
+  for (final stored in [true, false, null]) {
+    test('AC-8: a stored $stored under reduce_motion loads as $stored and '
+        'nothing is written', () async {
+      final gated = GatedPreferenceStore();
+      final preference = ReduceMotionPreference(gated);
+      addTearDown(preference.dispose);
+
+      final loading = preference.load();
+      gated.pendingReads.single.complete(stored);
+      await loading;
+
+      expect(preference.choice, stored);
+      expect(gated.written, isEmpty);
+    });
+  }
+
+  test('AC-7: Auto after a choice leaves no value under reduce_motion, and '
+      'a new holder loads null', () async {
+    await _preference(store).choose(value: true);
+    await _preference(store).choose(value: null);
+    final reloaded = _preference(store);
+
+    await reloaded.load();
+
+    expect(reloaded.choice, isNull);
+    expect(store.containsKey('reduce_motion'), isFalse);
   });
 
   test(

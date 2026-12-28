@@ -33,6 +33,11 @@ void _expectMapped(Object error, {required bool isWeb}) {
     final store = _storeThrowing(error, isWeb: isWeb);
     await expectLater(store.writeBool('k', value: true), _writeFailure);
   });
+
+  test('AC-25: a remove throws only PreferenceWriteFailure', () async {
+    final store = _storeThrowing(error, isWeb: isWeb);
+    await expectLater(store.remove('k'), _writeFailure);
+  });
 }
 
 void _expectPropagated(Object error, {required bool isWeb}) {
@@ -44,6 +49,11 @@ void _expectPropagated(Object error, {required bool isWeb}) {
   test('a write lets it through', () async {
     final store = _storeThrowing(error, isWeb: isWeb);
     await expectLater(store.writeBool('k', value: true), throwsA(same(error)));
+  });
+
+  test('a remove lets it through', () async {
+    final store = _storeThrowing(error, isWeb: isWeb);
+    await expectLater(store.remove('k'), throwsA(same(error)));
   });
 }
 

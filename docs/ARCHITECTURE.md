@@ -110,7 +110,9 @@ Settings is a menu of SettingsAreas built once at startup by SettingsMenu.of fro
 
 An on/off setting's state holder extends StoredChoice, the one implementation of the save contract and its load and save races (why: #250).
 
-A Settings row is a SettingsRow inside its section's DividedCard, the whole row is its only tap target, and an on/off setting draws SettingsSwitch, never Material's Switch (why: #203).
+A setting's "follow the default" option (such as Auto) is stored as no value, through StoredChoice.choose(value: null) and PreferenceStore.remove, never as a third stored value, so earlier choices load unchanged (why: #305).
+
+A Settings row is a SettingsRow inside its section's DividedCard, the whole row is its only tap target, and an on/off setting draws SettingsSwitch, never Material's Switch (why: #203); a setting with more than two choices is a SettingsSelectorRow, whose ChoiceSelector options are its only tap targets (why: #305).
 
 The now-playing bar appears only through NowPlayingSlot, which AppShell shows above the navigation bar, and NowPlayingScreenFrame shows at the bottom of every pushed screen with no tab bar (another movie's Movie screen, every Settings area screen and About); the playing movie's screen never shows it (why: #70, #164, #247, #248, #298).
 
@@ -160,7 +162,9 @@ A control that closes on an outside tap uses TapRegion(consumeOutsideTaps: true)
 
 Widgets learn about reduce motion only from AppMotion.duration and AppMotion.isReduced, which count either MediaQuery.disableAnimationsOf (Android) or MediaQuery.reduceMotionOf (iOS) and are the only readers of both (checked by test/design_token_rules_test.dart), so an in-app setting overrides them once at the root by setting both flags (why: #227).
 
-The in-app Reduce motion choice lives only in ReduceMotionPreference (null until the user chooses) and reaches widgets only through ReduceMotionOverride in MaterialApp.builder, which always wraps the app in one MediaQuery, either setting both flags to the choice or passing the platform's values through, so a change never remounts the Navigator (why: #225).
+The in-app Reduce motion choice lives only in ReduceMotionPreference (null means Auto: follow the phone) and reaches widgets only through ReduceMotionOverride in MaterialApp.builder, which always wraps the app in one MediaQuery, either setting both flags to the choice or passing the platform's values through, so a change never remounts the Navigator (why: #225).
+
+A selection pill (SlidingPill) moves under the reduce-motion value in force after its selection changed, so a choice that changes reduce motion moves the pill under the setting being chosen (why: #305).
 
 Content that fades and rises in uses FadeRiseTransition, and a state swap that only fades uses FadeSwitcher; a leaving child only fades, takes no taps and leaves semantics at once (why: #227, #229).
 
@@ -172,7 +176,7 @@ Movie, Ready, the timer, Settings area screens and About start with ScreenHeader
 
 Redesigned widgets draw icons only as AppGlyph paths copied from the mockups, never Material icons, and the bottom bars are our own widgets (GlassTabBar, GlassTab), never Material's NavigationBar (why: #200, #201).
 
-The selected-tab pill is one SlidingTabPill behind GlassTabBar's tabs, never drawn by each GlassTab, so it slides between tabs (why: #228).
+The selected-tab pill is one SlidingPill behind GlassTabBar's tabs, never drawn by each GlassTab, so it slides between tabs (why: #228).
 
 Whether a movie is over comes only from `MovieEnd`: its optional runtime, never earlier than the last jump scare, and a movie with no runtime never finishes on its own (why: #106).
 

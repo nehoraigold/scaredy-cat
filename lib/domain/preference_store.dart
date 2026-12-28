@@ -7,4 +7,8 @@ abstract interface class PreferenceStore {
 
   /// Throws [PreferenceWriteFailure].
   Future<void> writeBool(String key, {required bool value});
+
+  /// Forgets [key], so readBool returns null. Removing a key that was never
+  /// written succeeds. Throws [PreferenceWriteFailure].
+  Future<void> remove(String key);
 }

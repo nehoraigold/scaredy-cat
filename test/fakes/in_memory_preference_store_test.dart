@@ -26,6 +26,28 @@ void main() {
     },
   );
 
+  test(
+    'AC-25: remove forgets a key, and removing a missing key succeeds',
+    () async {
+      await store.writeBool('k', value: true);
+
+      await store.remove('k');
+      await store.remove('missing');
+
+      expect(await store.readBool('k'), isNull);
+      expect(fake.containsKey('k'), isFalse);
+    },
+  );
+
+  test('AC-25: failWrites makes remove throw a write failure', () async {
+    fake.failWrites = true;
+
+    await expectLater(
+      store.remove('k'),
+      throwsA(isA<PreferenceWriteFailure>()),
+    );
+  });
+
   test('the failure switches throw the matching failure', () async {
     fake
       ..failReads = true

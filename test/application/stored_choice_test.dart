@@ -85,6 +85,65 @@ void main() {
     expect(choice.choice, isTrue);
   });
 
+  test('AC-24: choosing null applies and notifies, then removes the '
+      'key', () async {
+    final gated = GatedPreferenceStore();
+    final choice = _choice(gated);
+    final first = choice.choose(value: true);
+    gated.pendingWrites.single.complete();
+    await first;
+    var notified = 0;
+    choice.addListener(() => notified++);
+
+    final saving = choice.choose(value: null);
+
+    expect(choice.choice, isNull);
+    expect(notified, 1);
+    expect(gated.written, [true, null]);
+    gated.pendingWrites.last.complete();
+    await saving;
+  });
+
+  test('AC-24: true and false are written, null leaves no value', () async {
+    final store = InMemoryPreferenceStore();
+    final choice = _choice(store);
+
+    await choice.choose(value: true);
+    expect(await store.readBool(_key), isTrue);
+    await choice.choose(value: false);
+    expect(await store.readBool(_key), isFalse);
+    await choice.choose(value: null);
+    expect(store.containsKey(_key), isFalse);
+  });
+
+  test('AC-24: a failed remove reverts to the previous choice', () async {
+    final store = InMemoryPreferenceStore();
+    final choice = _choice(store);
+    await choice.choose(value: false);
+    store.failWrites = true;
+
+    await expectLater(
+      choice.choose(value: null),
+      throwsA(isA<PreferenceWriteFailure>()),
+    );
+
+    expect(choice.choice, isFalse);
+  });
+
+  test('AC-24: a slow failed remove does not undo a newer choice', () async {
+    final gated = GatedPreferenceStore();
+    final choice = _choice(gated);
+    final first = choice.choose(value: null);
+    final second = choice.choose(value: true);
+
+    gated.failWrite(0);
+    await expectLater(first, throwsA(isA<PreferenceWriteFailure>()));
+    gated.pendingWrites[1].complete();
+    await second;
+
+    expect(choice.choice, isTrue);
+  });
+
   test('choosing the current choice again is stable', () async {
     final store = InMemoryPreferenceStore();
     await store.writeBool(_key, value: true);

@@ -29,6 +29,13 @@ abstract final class AppSurfaceColors {
   /// Ready's instruction: the same color as the sheet body.
   static const Color instruction = AppColors.sheetBody;
 
+  /// A `ChoiceSelector`'s track, the edge just inside it, and the label of
+  /// an option that isn't selected. The selected label is `onPrimary`, on
+  /// the `primary` pill.
+  static const Color selectorTrack = AppColors.selectorTrack;
+  static const Color selectorEdge = AppColors.cardHighlight;
+  static const Color selectorLabel = AppColors.sheetBody;
+
   /// About's body text.
   static const Color aboutBody = AppColors.aboutBody;
 

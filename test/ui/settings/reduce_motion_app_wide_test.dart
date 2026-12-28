@@ -84,10 +84,13 @@ void main() {
     final app = await pumpShippedSettings(tester);
     expect(displayMotionSummary(tester), isNull);
 
-    for (final expected in [DisplayMotionArea.reducedSummary, null]) {
+    for (final (option, expected) in [
+      (onOption, DisplayMotionArea.reducedSummary),
+      (offOption, null),
+    ]) {
       await tester.tap(find.text(DisplayMotionArea.title));
       await tester.pumpAndSettle();
-      await tapReduceMotion(tester);
+      await chooseReduceMotion(tester, option);
       await app.systemBack(tester);
 
       expect(displayMotionSummary(tester), expected);

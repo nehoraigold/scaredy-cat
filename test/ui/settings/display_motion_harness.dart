@@ -7,11 +7,13 @@ import 'package:scaredy_cat/application/reduce_motion_preference.dart';
 import 'package:scaredy_cat/application/settings_save_status.dart';
 import 'package:scaredy_cat/domain/movie.dart';
 import 'package:scaredy_cat/domain/preference_store.dart';
+import 'package:scaredy_cat/ui/components/choice_selector.dart';
+import 'package:scaredy_cat/ui/components/choice_selector_option.dart';
 import 'package:scaredy_cat/ui/components/settings_area_row.dart';
-import 'package:scaredy_cat/ui/components/settings_switch.dart';
+import 'package:scaredy_cat/ui/components/sliding_pill.dart';
 import 'package:scaredy_cat/ui/settings/display_motion_area.dart';
 import 'package:scaredy_cat/ui/settings/reduce_motion_override.dart';
-import 'package:scaredy_cat/ui/settings/reduce_motion_row.dart';
+import 'package:scaredy_cat/ui/settings/reduce_motion_selector_row.dart';
 import 'package:scaredy_cat/ui/settings/settings_area_builders.dart';
 import 'package:scaredy_cat/ui/settings/settings_menu.dart';
 import 'package:scaredy_cat/ui/settings/settings_platform.dart';
@@ -25,6 +27,11 @@ final shippedMenu = SettingsMenu.of(
   settingsAreaBuilders,
   const SettingsPlatform(platform: TargetPlatform.android, isWeb: false),
 );
+
+/// The Reduce motion options, in order.
+const autoOption = ReduceMotionSelectorRow.autoLabel;
+const onOption = ReduceMotionSelectorRow.onLabel;
+const offOption = ReduceMotionSelectorRow.offLabel;
 
 /// Pumps the app with the shipped menu and, unless [stored] is null, that
 /// choice already saved, then opens the Settings tab.
@@ -55,20 +62,46 @@ Future<AppHarness> pumpDisplayMotion(
   return app;
 }
 
-/// Taps the Reduce motion row and settles.
-Future<void> tapReduceMotion(WidgetTester tester) async {
-  await tester.tap(find.text(ReduceMotionRow.title));
+/// [matching] inside the Reduce motion row, apart from the area's other rows.
+Finder inReduceMotionRow(Finder matching) => find.descendant(
+  of: find.byType(ReduceMotionSelectorRow),
+  matching: matching,
+);
+
+/// The Reduce motion option labelled [label].
+Finder reduceMotionOption(String label) => inReduceMotionRow(find.text(label));
+
+/// Taps the Reduce motion option labelled [label] and settles.
+Future<void> chooseReduceMotion(WidgetTester tester, String label) async {
+  await tester.tap(reduceMotionOption(label));
   await tester.pumpAndSettle();
 }
 
-/// [matching] inside the Reduce motion row, apart from the area's other rows.
-Finder inReduceMotionRow(Finder matching) =>
-    find.descendant(of: find.byType(ReduceMotionRow), matching: matching);
+/// The label of the selected Reduce motion option.
+String selectedOption(WidgetTester tester) {
+  final selector = tester.widget<ChoiceSelector>(
+    inReduceMotionRow(find.byType(ChoiceSelector)),
+  );
+  return selector.labels[selector.selectedIndex];
+}
 
-/// The Reduce motion switch's value.
-bool switchValue(WidgetTester tester) => tester
-    .widget<SettingsSwitch>(inReduceMotionRow(find.byType(SettingsSwitch)))
-    .value;
+/// Where the Reduce motion selector's pill is drawn.
+Rect pillRect(WidgetTester tester) => tester.getRect(
+  inReduceMotionRow(
+    find.descendant(
+      of: find.byType(SlidingPill),
+      matching: find.byType(DecoratedBox),
+    ),
+  ),
+);
+
+/// The cell of the Reduce motion option labelled [label].
+Rect optionRect(WidgetTester tester, String label) => tester.getRect(
+  find.ancestor(
+    of: reduceMotionOption(label),
+    matching: find.byType(ChoiceSelectorOption),
+  ),
+);
 
 /// What `AppMotion` says at the first widget [finder] matches.
 bool isReducedAt(WidgetTester tester, Finder finder) =>
@@ -108,7 +141,7 @@ Future<void> pumpBareRow(
         home: Scaffold(
           body: Directionality(
             textDirection: textDirection,
-            child: const ReduceMotionRow(),
+            child: const ReduceMotionSelectorRow(),
           ),
         ),
       ),
