@@ -11,6 +11,7 @@ import 'package:scaredy_cat/application/settings_save_status.dart';
 import 'package:scaredy_cat/domain/app_visibility.dart';
 import 'package:scaredy_cat/domain/background_warning_permission.dart';
 import 'package:scaredy_cat/domain/background_warning_scheduler.dart';
+import 'package:scaredy_cat/domain/build_info.dart';
 import 'package:scaredy_cat/domain/haptic_device.dart';
 import 'package:scaredy_cat/domain/jump_scare_alert.dart';
 import 'package:scaredy_cat/domain/movie_reader.dart';
@@ -34,6 +35,7 @@ class ScaredyCatApp extends StatelessWidget {
     required this.backgroundWarningPermission,
     required this.backgroundWarningScheduler,
     required this.createAppVisibility,
+    this.buildInfo = BuildInfo.unknown,
     super.key,
   });
 
@@ -51,10 +53,14 @@ class ScaredyCatApp extends StatelessWidget {
   /// A factory, like [createPlaybackClock]: [BackgroundWarnings] disposes it.
   final AppVisibility Function() createAppVisibility;
 
+  /// Which build is running, shown on About.
+  final BuildInfo buildInfo;
+
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
+        Provider<BuildInfo>.value(value: buildInfo),
         Provider<HapticDevice>.value(value: hapticDevice),
         Provider<TapFeedback>.value(value: tapFeedback),
         Provider<BackgroundWarningPermission>.value(

@@ -10,7 +10,8 @@ BuildInfo _parse({
   String version = _version,
   String commit = _commit,
   String builtAt = _builtAt,
-}) => BuildInfoDefines.parse(version: version, commit: commit, builtAt: builtAt);
+}) =>
+    BuildInfoDefines.parse(version: version, commit: commit, builtAt: builtAt);
 
 void main() {
   test('AC-1: parses a full, valid stamp', () {

@@ -4,6 +4,7 @@ import 'package:scaredy_cat/ui/screens/about_screen.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
 import '../material_app_harness.dart';
+import 'about_screen_harness.dart';
 
 const _copy =
     'This app was created by Ori Gold after being dragged kicking and '
@@ -31,15 +32,19 @@ void main() {
     expect(find.text(_copy), findsOneWidget);
   });
 
-  testWidgets('AC-6: the heading and body are one stackGap apart', (
-    tester,
-  ) async {
+  testWidgets('#204 AC-14: the title is aboutTitleBottom above the body, and '
+      'both are in by headingInset', (tester) async {
     await pumpInMaterialApp(tester, const AboutScreen());
 
-    final headingBottom = tester.getBottomLeft(find.text('About')).dy;
-    final bodyTop = tester.getTopLeft(find.text(_copy)).dy;
+    final heading = tester.getRect(aboutHeading);
+    final body = tester.getRect(aboutBody);
+    final screen = tester.getRect(find.byType(AboutScreen));
 
-    expect(bodyTop - headingBottom, AppSpacing.stackGap);
+    expect(body.top - heading.bottom, AppSpacing.aboutTitleBottom);
+    const inset = AppSpacing.screenEdge + AppSpacing.headingInset;
+    expect(heading.left - screen.left, inset);
+    expect(body.left - screen.left, inset);
+    expect(screen.right - body.right, inset);
   });
 
   testWidgets('AC-6: the content sits inside a SafeArea', (tester) async {
@@ -47,7 +52,7 @@ void main() {
 
     expect(
       find.ancestor(
-        of: find.byType(SingleChildScrollView),
+        of: find.byType(CustomScrollView),
         matching: find.byType(SafeArea),
       ),
       findsOneWidget,

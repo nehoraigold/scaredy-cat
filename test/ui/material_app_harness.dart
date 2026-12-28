@@ -5,6 +5,7 @@ import 'package:scaredy_cat/application/movie_search.dart';
 import 'package:scaredy_cat/application/movie_selection.dart';
 import 'package:scaredy_cat/application/playback_controller.dart';
 import 'package:scaredy_cat/domain/background_warning_permission.dart';
+import 'package:scaredy_cat/domain/build_info.dart';
 import 'package:scaredy_cat/domain/haptic_device.dart';
 import 'package:scaredy_cat/domain/jump_scare.dart';
 import 'package:scaredy_cat/domain/jump_scare_type.dart';
@@ -29,8 +30,8 @@ const testMovie = Movie(
 );
 
 /// Pumps [child] inside a `material_ui` [MaterialApp] that provides
-/// [selection], [movieSearch] (a new closed one by default) and a
-/// [PlaybackController] over fakes, and returns that controller.
+/// [selection], [movieSearch] (a new closed one by default), [buildInfo] and
+/// a [PlaybackController] over fakes, and returns that controller.
 ///
 /// The providers get these objects through `.value` so they never dispose
 /// what they didn't create. The harness disposes what it builds after the
@@ -40,6 +41,7 @@ Future<PlaybackController> pumpInMaterialApp(
   Widget child, {
   MovieSelection? selection,
   MovieSearch? movieSearch,
+  BuildInfo buildInfo = BuildInfo.unknown,
 }) async {
   final movieSelection = selection ?? _ownedSelection();
   final playback = PlaybackController(
@@ -55,6 +57,7 @@ Future<PlaybackController> pumpInMaterialApp(
         ChangeNotifierProvider.value(value: movieSelection),
         ChangeNotifierProvider.value(value: search),
         ChangeNotifierProvider.value(value: playback),
+        Provider<BuildInfo>.value(value: buildInfo),
         Provider<HapticDevice>.value(value: RecordingHapticDevice()),
         Provider<TapFeedback>.value(value: RecordingTapFeedback()),
         Provider<BackgroundWarningPermission>.value(

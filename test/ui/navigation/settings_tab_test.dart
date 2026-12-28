@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:scaredy_cat/application/settings_save_status.dart';
+import 'package:scaredy_cat/domain/build_info.dart';
 import 'package:scaredy_cat/ui/app_shell.dart';
 import 'package:scaredy_cat/ui/components/app_glyph.dart';
 import 'package:scaredy_cat/ui/navigation/app_destination.dart';
@@ -40,8 +41,11 @@ Future<void> _pumpScrollingSettings(WidgetTester tester) async {
     for (var i = 1; i <= 6; i++) sampleSection('Section $i', rowCount: 3),
   ];
   await tester.pumpWidget(
-    ChangeNotifierProvider.value(
-      value: status,
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider.value(value: status),
+        Provider<BuildInfo>.value(value: BuildInfo.unknown),
+      ],
       child: MaterialApp(
         home: AppShell(
           destinations: [

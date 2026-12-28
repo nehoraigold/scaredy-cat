@@ -11,6 +11,7 @@ import '../../fakes/fake_asset_bundle.dart';
 import 'component_harness.dart';
 
 const _logo = ScaredyCatLogo(LogoExpression.normal, size: AppSizes.logoHero);
+const _logoBox = Size(AppSizes.logoHero, AppSizes.logoHero);
 
 void main() {
   test('#159 AC-8, #169 AC-4, #261 AC-4: five expressions, each a no-fur '
@@ -28,9 +29,9 @@ void main() {
     }
   });
 
-  test('#169 AC-1: the logo sizes are 56 and 120', () {
+  test('#169 AC-1, #204 AC-20: the logo sizes are 56 and 152', () {
     expect(AppSizes.logoMark, 56);
-    expect(AppSizes.logoHero, 120);
+    expect(AppSizes.logoHero, 152);
   });
 
   testWidgets('#159 AC-12: the box is size by size before the SVG loads', (
@@ -38,7 +39,7 @@ void main() {
   ) async {
     await pumpComponent(tester, _logo);
 
-    expect(tester.getSize(find.byType(ScaredyCatLogo)), const Size(120, 120));
+    expect(tester.getSize(find.byType(ScaredyCatLogo)), _logoBox);
   });
 
   testWidgets('#261 E-4: the happy cat builds in a 48 by 48 box', (
@@ -86,6 +87,6 @@ void main() {
 
     expect(garbage.loadedKeys, contains(LogoExpression.normal.assetPath));
     expect(tester.takeException(), isNull);
-    expect(tester.getSize(find.byType(ScaredyCatLogo)), const Size(120, 120));
+    expect(tester.getSize(find.byType(ScaredyCatLogo)), _logoBox);
   });
 }
