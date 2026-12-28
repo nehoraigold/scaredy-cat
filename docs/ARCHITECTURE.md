@@ -152,7 +152,7 @@ Glass and its shadow are drawn only by GlassSurface: a grouped backdrop blur the
 
 A tappable GlassSurface adds no semantics of its own: its caller wraps it in a labeled Semantics with the same onTap (why: #282).
 
-A control that closes on an outside tap uses TapRegion(consumeOutsideTaps: true), not a full-screen barrier, so the tap does nothing else (why: #312).
+A control that closes on an outside tap uses TapRegion(consumeOutsideTaps: true), not a full-screen barrier, so the tap does nothing else; a control that must still act on that tap joins the region's groupId (why: #312).
 
 Widgets learn about reduce motion only from AppMotion.duration and AppMotion.isReduced, which count either MediaQuery.disableAnimationsOf (Android) or MediaQuery.reduceMotionOf (iOS) and are the only readers of both (checked by test/design_token_rules_test.dart), so an in-app setting overrides them once at the root by setting both flags (why: #227).
 
@@ -164,7 +164,7 @@ Pressed states are drawn by PressedFill (through SilentTapTarget or PressedButto
 
 The card look comes only from AppCard, and a list is one DividedCard with hairline dividers, never a card per row (why: #201).
 
-Movie, Ready, the timer, Settings area screens and About start with ScreenHeader, the only back button, which pops with Navigator.maybePop (why: #201, #247, #248).
+Movie, Ready, the timer, Settings area screens and About start with ScreenHeader, the only back button, which pops with Navigator.maybePop (why: #201, #247, #248). Only the timer replaces that through ScreenHeader.onBack, with Navigator.pop while its "…" menu is open, so "<" leaves in one tap while system Back closes the menu first (why: #312).
 
 Redesigned widgets draw icons only as AppGlyph paths copied from the mockups, never Material icons, and the bottom bars are our own widgets (GlassTabBar, GlassTab), never Material's NavigationBar (why: #200, #201).
 
