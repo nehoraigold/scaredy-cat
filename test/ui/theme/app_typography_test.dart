@@ -4,7 +4,7 @@ import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
 import 'package:scaredy_cat/ui/theme/app_theme.dart';
 import 'package:scaredy_cat/ui/theme/app_typography.dart';
 
-const _textTheme = AppTypography.textTheme;
+final _textTheme = AppTypography.textTheme;
 
 void main() {
   test('AC-4: the text theme maps the spec roles onto Material slots', () {
@@ -81,7 +81,7 @@ void main() {
   test('#199 AC-14: the new display roles have their sizes', () {
     expect(_textTheme.headlineLarge?.fontSize, 32);
     expect(_textTheme.headlineLarge?.fontWeight, FontWeight.w700);
-    const compact = AppTypography.countdownCompact;
+    final compact = AppTypography.countdownCompact;
     expect(compact.fontSize, 26);
     expect(compact.fontWeight, FontWeight.w700);
     expect(compact.letterSpacing, 0);
