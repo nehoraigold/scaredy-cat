@@ -69,6 +69,8 @@ void main() {
     expect(AppSpacing.stackGap, 16);
     expect(AppSizes.statusIcon, 48);
     expect(AppMotion.fade, const Duration(milliseconds: 150));
+    expect(AppMotion.screenEnter, const Duration(milliseconds: 350));
+    expect(AppMotion.screenExit, const Duration(milliseconds: 250));
   });
 
   test('AC-16, #200: the floating shadow, outside the shape only, and the '

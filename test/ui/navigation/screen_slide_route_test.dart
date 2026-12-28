@@ -18,19 +18,19 @@ Iterable<double> _opacitiesAbove(WidgetTester tester, Finder screen) => [
 
 void main() {
   testWidgets('AC-1: a pushed screen fades in while sliding slideOffset '
-      'from the right, at rest after move', (tester) async {
+      'from the right, at rest after screenEnter', (tester) async {
     final navigator = await pumpRouteHost(tester);
     await pushPage(tester, navigator);
 
     expect(slideOpacity(tester, page), 0);
     expect(slideOffset(tester, page), AppMotion.slideOffset);
 
-    await tester.pump(halfMove);
+    await tester.pump(halfEnter);
     expect(isStrictlyBetween(slideOpacity(tester, page), 0, 1), isTrue);
     final offset = slideOffset(tester, page);
     expect(isStrictlyBetween(offset, 0, AppMotion.slideOffset), isTrue);
 
-    await tester.pump(AppMotion.move - halfMove);
+    await tester.pump(AppMotion.screenEnter - halfEnter);
     expect(slideOpacity(tester, page), 1);
     expect(slideOffset(tester, page), 0);
     expect(await tester.pumpAndSettle(), 1, reason: 'nothing left to run');
@@ -46,7 +46,7 @@ void main() {
     for (var frame = 0; frame < 5; frame++) {
       expect(tester.getRect(home), resting);
       expect(_opacitiesAbove(tester, home), everyElement(1));
-      await tester.pump(AppMotion.move ~/ 5);
+      await tester.pump(AppMotion.screenEnter ~/ 5);
     }
   });
 
@@ -55,22 +55,22 @@ void main() {
     ('system Back', (_) => WidgetsBinding.instance.handlePopRoute()),
   ]) {
     testWidgets('AC-3: $name fades the screen out and slides it back right '
-        'over fade', (tester) async {
+        'over screenExit', (tester) async {
       final navigator = await pumpRouteHost(tester);
       await pushPage(tester, navigator);
       await tester.pumpAndSettle();
 
       await back(navigator);
       await tester.pump();
-      await tester.pump(halfFade);
+      await tester.pump(halfExit);
       expect(isStrictlyBetween(slideOpacity(tester, page), 0, 1), isTrue);
       final offset = slideOffset(tester, page);
       expect(isStrictlyBetween(offset, 0, AppMotion.slideOffset), isTrue);
 
-      await tester.pump(AppMotion.fade - halfFade);
+      await tester.pump(AppMotion.screenExit - halfExit);
       expect(slideOpacity(tester, page), 0);
       expect(slideOffset(tester, page), AppMotion.slideOffset);
-      expect(AppMotion.fade, lessThan(AppMotion.move));
+      expect(AppMotion.screenExit, lessThan(AppMotion.screenEnter));
       await tester.pumpAndSettle();
       expect(page, findsNothing);
     });
@@ -108,7 +108,7 @@ void main() {
     await tester.pump();
     navigator.pop();
     await tester.pump();
-    await tester.pump(halfFade);
+    await tester.pump(halfExit);
     expect(isStrictlyBetween(slideOpacity(tester, page), 0, 1), isTrue);
   });
 
@@ -121,7 +121,7 @@ void main() {
 
     expect(find.bySemanticsLabel(pageButtonLabel), findsOneWidget);
 
-    await tester.pump(halfMove);
+    await tester.pump(halfEnter);
     await tester.tap(pageButton);
     expect(taps, 1);
     semantics.dispose();

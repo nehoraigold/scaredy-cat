@@ -26,7 +26,7 @@ Future<void> _tapToPush(WidgetTester tester, Finder target) async {
 }
 
 /// Expects [entering] at the start of its push while [below] stays at
-/// [restingBelow], then at rest after move.
+/// [restingBelow], then at rest after screenEnter.
 Future<void> _expectSlidesInOver(
   WidgetTester tester, {
   required Finder entering,
@@ -36,9 +36,9 @@ Future<void> _expectSlidesInOver(
   expect(slideOpacity(tester, entering), 0);
   expect(slideOffset(tester, entering), AppMotion.slideOffset);
   expect(tester.getRect(below), restingBelow);
-  await tester.pump(halfMove);
+  await tester.pump(halfEnter);
   expect(tester.getRect(below), restingBelow);
-  await tester.pump(AppMotion.move - halfMove);
+  await tester.pump(AppMotion.screenEnter - halfEnter);
   expect(slideOffset(tester, entering), 0);
   await tester.pumpAndSettle();
 }
@@ -88,18 +88,18 @@ void main() {
   });
 
   testWidgets('AC-3: the back button fades the Movie screen out sliding '
-      'right, over fade', (tester) async {
+      'right, over screenExit', (tester) async {
     final app = AppHarness([nowPlayingMovie]);
     await app.pump(tester);
     await app.openMovie(tester, nowPlayingMovie.title);
 
     await tester.tap(screenBackButton);
     await tester.pump();
-    await tester.pump(halfFade);
+    await tester.pump(halfExit);
     final offset = slideOffset(tester, _movieScreen);
     expect(isStrictlyBetween(offset, 0, AppMotion.slideOffset), isTrue);
 
-    await tester.pump(AppMotion.fade - halfFade);
+    await tester.pump(AppMotion.screenExit - halfExit);
     expect(slideOpacity(tester, _movieScreen), 0);
     await tester.pumpAndSettle();
     expect(_movieScreen, findsNothing);

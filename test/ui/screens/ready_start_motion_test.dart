@@ -62,7 +62,7 @@ void main() {
 
     await tester.tap(find.descendant(of: _ready, matching: screenBackButton));
     await tester.pump();
-    await tester.pump(halfFade);
+    await tester.pump(halfExit);
 
     final offset = slideOffset(tester, _ready);
     expect(isStrictlyBetween(offset, 0, AppMotion.slideOffset), isTrue);

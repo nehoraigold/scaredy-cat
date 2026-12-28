@@ -12,10 +12,13 @@ final home = find.byKey(homeKey);
 final page = find.byKey(pageKey);
 final pageButton = find.text(pageButtonLabel);
 
-/// Half of [AppMotion.move], for checks midway through a push.
-final halfMove = AppMotion.move ~/ 2;
+/// Half of [AppMotion.screenEnter], for checks midway through a push.
+final halfEnter = AppMotion.screenEnter ~/ 2;
 
-/// Half of [AppMotion.fade], for checks midway through a pop.
+/// Half of [AppMotion.screenExit], for checks midway through a pop.
+final halfExit = AppMotion.screenExit ~/ 2;
+
+/// Half of [AppMotion.fade], for checks midway through a content swap.
 final halfFade = AppMotion.fade ~/ 2;
 
 /// A bare app whose home can push a [ScreenSlideRoute] page, so a test sees

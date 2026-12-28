@@ -16,7 +16,7 @@ Future<AnimationController> _pump(
 }) async {
   final controller = AnimationController(
     vsync: tester,
-    duration: AppMotion.move,
+    duration: AppMotion.screenEnter,
     reverseDuration: AppMotion.fade,
     value: 1,
   );
