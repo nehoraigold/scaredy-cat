@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Timer with a long title</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap">
+<style>
+body{margin:0;background:#08060C}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+button{transition:filter 120ms cubic-bezier(0.215,0.61,0.355,1);cursor:pointer}button:active{filter:brightness(1.15)}
+@media (prefers-reduced-motion: reduce){*{transition-duration:0s!important;transition-delay:0s!important}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #08060C; color: #FFFFFF; font-family: -apple-system, 'SF Pro Text', system-ui, sans-serif">
+<div style="position: absolute; inset: 0; opacity: {{ timerFade }}; transform: translateX({{ timerX }}); visibility: {{ timerSeen }}; transition: opacity {{ timerTime }} {{ timerEase }}, transform {{ timerTime }} {{ timerEase }}, visibility 0s linear {{ timerHide }}; width: 390px; height: 844px; overflow: hidden; background: radial-gradient(110% 40% at 50% 0%, #180B2C 0%, #08060C 100%); color: #FFFFFF; font-family: -apple-system, 'SF Pro Text', system-ui, sans-serif; box-sizing: border-box; padding: 60px 20px 44px; display: flex; flex-direction: column">
+<div style="flex: none; display: flex; align-items: flex-start; gap: 14px">
+<a href="#" aria-label="Back" style="flex: none; width: 48px; height: 48px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 24px; background: linear-gradient(180deg, rgba(92,48,142,0.52), rgba(32,17,51,0.66)); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); border: 1px solid rgba(255,255,255,0.14); box-shadow: inset 0 1px 0 rgba(255,255,255,0.20), 0 10px 28px rgba(0,0,0,0.45)"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5l-7 7 7 7"/></svg></a>
+<div style="flex: 1; min-width: 0">
+<h1 style="display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; -webkit-mask: linear-gradient(90deg, #000 calc(100% - 90px), transparent calc(100% - 62px)) no-repeat; mask: linear-gradient(90deg, #000 calc(100% - 90px), transparent calc(100% - 62px)) no-repeat; -webkit-mask-size: calc(100% + 90px) 100%; mask-size: calc(100% + 90px) 100%; -webkit-mask-position: {{ titleShift }} 0; mask-position: {{ titleShift }} 0; transition: -webkit-mask-position 250ms {{ ease }}, mask-position 250ms {{ ease }}; margin: 7px 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 32px; font-weight: 700; letter-spacing: -0.8px; line-height: 34px">The Texas Chain Saw Massacre</h1>
+</div>
+<div style="flex: none; width: 48px; height: 48px"></div>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center">
+<div style="position: relative; width: 350px; height: 350px">
+<svg role="img" aria-label="Movie progress, 32 percent" width="350" height="350" viewBox="0 0 350 350" fill="none" stroke-linecap="round"><defs><linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9D51FA"/><stop offset="1" stop-color="#7C32EF"/></linearGradient></defs><circle cx="175" cy="175" r="163" stroke="#2A1D3B" stroke-width="12"/><circle cx="175" cy="175" r="163" stroke="url(#ring)" stroke-width="12" stroke-dasharray="332.9 1024.2" transform="rotate(-90 175 175)"/><circle cx="320.2" cy="249.0" r="10" fill="#FFC857"/></svg>
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center">
+<span style="font-size: 18px; font-weight: 400; color: #B3A6C6">Next warning in</span>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 100px; font-weight: 700; letter-spacing: -1px; line-height: 1.12; color: #FFFFFF; font-variant-numeric: tabular-nums">00:42</span>
+<span style="font-size: 17px; color: #B3A6C6">Elapsed <span style="font-weight: 600; color: #FFFFFF; font-variant-numeric: tabular-nums">0:36:24</span></span>
+</div>
+</div>
+</div>
+<div style="display: flex; gap: 8px">
+<button aria-label="Back 30 seconds" style="flex: 1; height: 56px; padding: 0; color: #FFFFFF; border-radius: 28px; font: 600 17px -apple-system, 'SF Pro Text', system-ui, sans-serif; background: linear-gradient(180deg, rgba(92,48,142,0.52), rgba(32,17,51,0.66)); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); border: 1px solid rgba(255,255,255,0.14); box-shadow: inset 0 1px 0 rgba(255,255,255,0.20), 0 10px 28px rgba(0,0,0,0.45)">−30 s</button>
+<button aria-label="Back 15 seconds" style="flex: 1; height: 56px; padding: 0; color: #FFFFFF; border-radius: 28px; font: 600 17px -apple-system, 'SF Pro Text', system-ui, sans-serif; background: linear-gradient(180deg, rgba(92,48,142,0.52), rgba(32,17,51,0.66)); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); border: 1px solid rgba(255,255,255,0.14); box-shadow: inset 0 1px 0 rgba(255,255,255,0.20), 0 10px 28px rgba(0,0,0,0.45)">−15 s</button>
+<button aria-label="Forward 15 seconds" style="flex: 1; height: 56px; padding: 0; color: #FFFFFF; border-radius: 28px; font: 600 17px -apple-system, 'SF Pro Text', system-ui, sans-serif; background: linear-gradient(180deg, rgba(92,48,142,0.52), rgba(32,17,51,0.66)); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); border: 1px solid rgba(255,255,255,0.14); box-shadow: inset 0 1px 0 rgba(255,255,255,0.20), 0 10px 28px rgba(0,0,0,0.45)">+15 s</button>
+<button aria-label="Forward 30 seconds" style="flex: 1; height: 56px; padding: 0; color: #FFFFFF; border-radius: 28px; font: 600 17px -apple-system, 'SF Pro Text', system-ui, sans-serif; background: linear-gradient(180deg, rgba(92,48,142,0.52), rgba(32,17,51,0.66)); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); border: 1px solid rgba(255,255,255,0.14); box-shadow: inset 0 1px 0 rgba(255,255,255,0.20), 0 10px 28px rgba(0,0,0,0.45)">+30 s</button>
+</div>
+<button aria-label="Pause" style="flex: none; align-self: center; display: flex; align-items: center; justify-content: center; width: 88px; height: 88px; margin-top: 24px; border: 0; border-radius: 44px; color: #FFFFFF; background: linear-gradient(180deg, #9042F5 0%, #6F27D7 100%); box-shadow: inset 0 1px 0 rgba(235,219,249,0.35), 0 10px 24px rgba(0,0,0,0.45)"><svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4.4" height="14" rx="1.6"/><rect x="13.6" y="5" width="4.4" height="14" rx="1.6"/></svg></button>
+<button aria-label="Close menu" onClick="{{ closeMenu }}" style="position: absolute; inset: 0; z-index: 1; width: 100%; border: 0; background: none; visibility: {{ menuSeen }}"></button>
+<div style="position: absolute; z-index: 2; top: 60px; right: 20px; width: {{ menuW }}; height: 48px; box-sizing: border-box; overflow: hidden; border-radius: 24px; background: linear-gradient(180deg, rgba(92,48,142,0.52), rgba(32,17,51,0.66)); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); border: 1px solid rgba(255,255,255,0.14); box-shadow: inset 0 1px 0 rgba(255,255,255,0.20), 0 10px 28px rgba(0,0,0,0.45); transition: width 250ms {{ ease }}">
+<button aria-label="More options" onClick="{{ openMenu }}" style="position: absolute; top: -1px; right: -1px; width: 48px; height: 48px; padding: 0; border: 0; display: flex; align-items: center; justify-content: center; background: none; color: #FFFFFF; opacity: {{ dotsFade }}; visibility: {{ dotsSeen }}; transition: opacity 150ms {{ ease }}, visibility 0s linear {{ dotsHide }}"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><circle cx="5.5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="18.5" cy="12" r="2"/></svg></button>
+<button onClick="{{ ask }}" style="position: absolute; top: -1px; right: -1px; width: 124px; height: 48px; padding: 0; border: 0; background: none; color: #FFFFFF; font: 600 17px -apple-system, 'SF Pro Text', system-ui, sans-serif; white-space: nowrap; opacity: {{ menuFade }}; visibility: {{ menuSeen }}; transition: opacity 150ms {{ ease }}, visibility 0s linear {{ menuHide }}">End movie</button>
+</div>
+</div>
+<button aria-label="Dismiss" onClick="{{ keep }}" style="position: absolute; inset: 0; width: 100%; border: 0; background: rgba(4,2,8,0.66); opacity: {{ scrim }}; visibility: {{ sheetSeen }}; transition: opacity 300ms {{ sheetEase }}, visibility 0s linear {{ sheetHide }}"></button>
+<div role="dialog" aria-label="End this movie?" style="position: absolute; left: 8px; right: 8px; bottom: 8px; display: flex; flex-direction: column; gap: 14px; padding: 28px 20px 24px; border-radius: 38px; background: linear-gradient(180deg, #321D4D, #1D1130); box-shadow: inset 0 1px 0 rgba(235,219,249,0.18), 0 -10px 40px rgba(0,0,0,0.5); visibility: {{ sheetSeen }}; transform: translateY({{ sheetY }}); transition: transform 300ms {{ sheetEase }}, visibility 0s linear {{ sheetHide }}">
+<h2 style="margin: 0 4px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 25px; font-weight: 700; letter-spacing: -0.4px">End this movie?</h2>
+<p style="margin: 0 4px 8px; font-size: 17px; line-height: 1.45; color: #CFC3DF">Warnings for The Texas Chain Saw Massacre will stop, and the timer will reset.</p>
+<button onClick="{{ keep }}" style="display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 58px; box-sizing: border-box; border: 0; border-radius: 29px; color: #FFFFFF; background: linear-gradient(180deg, #9042F5 0%, #6F27D7 100%); box-shadow: inset 0 1px 0 rgba(235,219,249,0.35), 0 10px 24px rgba(0,0,0,0.45); font: 700 18px -apple-system, 'SF Pro Text', system-ui, sans-serif">Keep watching</button>
+<button onClick="{{ end }}" style="display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 58px; box-sizing: border-box; border-radius: 29px; color: #FFFFFF; background: rgba(212,181,247,0.09); border: 1px solid rgba(212,181,247,0.28); font: 700 18px -apple-system, 'SF Pro Text', system-ui, sans-serif">End movie</button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const s = this.state ?? {}, menu = s.menu ?? true, asking = s.asking ?? false, ended = !!s.ended;
+const enter = 'cubic-bezier(0.215, 0.61, 0.355, 1)', leave = 'cubic-bezier(0.55, 0.055, 0.675, 0.19)';
+const seen = (on) => (on ? 'inherit' : 'hidden');
+return {
+titleShift: menu ? '-90px' : '0px', menuW: menu ? '124px' : '48px', menuFade: menu ? 1 : 0, menuSeen: seen(menu), menuHide: menu ? '0ms' : '150ms', dotsFade: menu ? 0 : 1, dotsSeen: seen(!menu), dotsHide: menu ? '150ms' : '0ms', ease: enter,
+sheetY: asking ? '0px' : 'calc(100% + 60px)', scrim: asking ? 1 : 0, sheetSeen: seen(asking), sheetEase: asking ? enter : leave, sheetHide: asking ? '0ms' : '300ms',
+timerX: ended ? '24px' : '0px', timerFade: ended ? 0 : 1, timerSeen: seen(!ended), timerTime: ended ? '250ms' : '350ms', timerEase: ended ? leave : enter, timerHide: ended ? '250ms' : '0ms',
+openMenu: () => this.setState({ menu: true }), closeMenu: () => this.setState({ menu: false }), ask: () => this.setState({ asking: true }), keep: () => this.setState({ asking: false }),
+end: () => this.setState({ asking: false, ended: true }), watch: () => this.setState({ ended: false, menu: false }) };
+}
+}
+</script>
+</body>
+</html>

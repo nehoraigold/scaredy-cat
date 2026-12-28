@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Timer</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap">
+<style>
+body{margin:0;background:#08060C}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+button{transition:filter 120ms cubic-bezier(0.215,0.61,0.355,1);cursor:pointer}button:active{filter:brightness(1.15)}
+@media (prefers-reduced-motion: reduce){*{transition-duration:0s!important;transition-delay:0s!important}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #08060C; color: #FFFFFF; font-family: -apple-system, 'SF Pro Text', system-ui, sans-serif">
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: radial-gradient(120% 46% at 50% 0%, #2B1252 0%, #140A22 55%, #08060C 100%); color: #FFFFFF; font-family: -apple-system, 'SF Pro Text', system-ui, sans-serif">
+<div style="position: absolute; inset: 0; overflow-y: auto; box-sizing: border-box; padding: 60px 20px 196px; scrollbar-width: none">
+<div style="display: flex; align-items: center; gap: 10px">
+<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" style="width: 56px; height: 56px">
+  <title>ScaredyCat</title>
+  <defs>
+    <linearGradient id="normal-1" gradientUnits="userSpaceOnUse" x1="249.55" y1="307.63" x2="255.78" y2="130.21">
+      <stop offset="0" stop-color="#6f27d7"/>
+      <stop offset="0.5" stop-color="#9042f5"/>
+      <stop offset="1" stop-color="#9d51fa"/>
+    </linearGradient>
+    <linearGradient id="normal-2" gradientUnits="userSpaceOnUse" x1="173.5" y1="206.75" x2="117.51" y2="198.97">
+      <stop offset="0" stop-color="#53199d"/>
+      <stop offset="0.5" stop-color="#6826ba"/>
+      <stop offset="1" stop-color="#742ecb"/>
+    </linearGradient>
+    <linearGradient id="normal-3" gradientUnits="userSpaceOnUse" x1="194.53" y1="346.78" x2="185.92" y2="259.34">
+      <stop offset="0" stop-color="#d4b5f7"/>
+      <stop offset="0.5" stop-color="#ebdbf9"/>
+      <stop offset="1" stop-color="#f1e4fa"/>
+    </linearGradient>
+    <linearGradient id="normal-4" gradientUnits="userSpaceOnUse" x1="316.31" y1="346.8" x2="329.3" y2="260.15">
+      <stop offset="0" stop-color="#d3b4f7"/>
+      <stop offset="0.5" stop-color="#ecdcfa"/>
+      <stop offset="1" stop-color="#f1e4fa"/>
+    </linearGradient>
+    <linearGradient id="normal-5" gradientUnits="userSpaceOnUse" x1="85.19" y1="317.01" x2="84.82" y2="311.04">
+      <stop offset="0" stop-color="#7c2dd7"/>
+      <stop offset="0.5" stop-color="#7e30dd"/>
+      <stop offset="1" stop-color="#7d34e5"/>
+    </linearGradient>
+    <linearGradient id="normal-6" gradientUnits="userSpaceOnUse" x1="427.48" y1="315.64" x2="427.45" y2="311.48">
+      <stop offset="0" stop-color="#812fdc"/>
+      <stop offset="0.5" stop-color="#8034e2"/>
+      <stop offset="1" stop-color="#8137ea"/>
+    </linearGradient>
+    <linearGradient id="normal-7" gradientUnits="userSpaceOnUse" x1="88.89" y1="343.15" x2="87.28" y2="338.19">
+      <stop offset="0" stop-color="#7827e6"/>
+      <stop offset="0.5" stop-color="#7e33eb"/>
+      <stop offset="1" stop-color="#7c39ee"/>
+    </linearGradient>
+    <linearGradient id="normal-8" gradientUnits="userSpaceOnUse" x1="423.72" y1="346.48" x2="425.4" y2="337.97">
+      <stop offset="0" stop-color="#772ce5"/>
+      <stop offset="0.5" stop-color="#8032ec"/>
+      <stop offset="1" stop-color="#8338ee"/>
+    </linearGradient>
+    <linearGradient id="normal-9" gradientUnits="userSpaceOnUse" x1="252.18" y1="355.27" x2="264.31" y2="341.39">
+      <stop offset="0" stop-color="#7e33e3"/>
+      <stop offset="0.5" stop-color="#8237e8"/>
+      <stop offset="1" stop-color="#843aea"/>
+    </linearGradient>
+    <linearGradient id="normal-10" gradientUnits="userSpaceOnUse" x1="105.78" y1="375.98" x2="103.66" y2="352.8">
+      <stop offset="0" stop-color="#7322dd"/>
+      <stop offset="0.5" stop-color="#7c32ef"/>
+      <stop offset="1" stop-color="#8136f2"/>
+    </linearGradient>
+    <linearGradient id="normal-11" gradientUnits="userSpaceOnUse" x1="403.98" y1="366.83" x2="408.89" y2="360.15">
+      <stop offset="0" stop-color="#782ae2"/>
+      <stop offset="0.5" stop-color="#7c2fe9"/>
+      <stop offset="1" stop-color="#7c2fe9"/>
+    </linearGradient>
+    <linearGradient id="normal-12" gradientUnits="userSpaceOnUse" x1="339.3" y1="205.48" x2="394.65" y2="201.06">
+      <stop offset="0" stop-color="#551ba0"/>
+      <stop offset="0.5" stop-color="#6927bb"/>
+      <stop offset="1" stop-color="#7831ce"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#normal-1)" fill-rule="evenodd" d="M412.22 304.39C408.27 288.04 401.81 277.09 395.76 262.11C396.18 261.33 397.38 261.45 397.94 260.28C399.73 256.51 400.63 251.67 401.54 247.6C406.2 226.85 408.02 206.21 405.68 185C404.8 177.07 400.81 151.45 394.92 146.55C392 144.12 383.62 146.75 380.16 147.55C356.77 152.92 333.93 164.67 314.69 179.03C312.13 180.94 299.27 192.19 297.95 192.63C297.35 192.84 274.31 189.13 271.11 188.8C258.1 187.44 244.59 188.37 231.63 189.8C228.36 190.16 220.38 192.68 217.91 192.4C217 192.29 201.04 178.97 198.42 177.18C177.61 162.9 152.14 149.27 126.89 145.71C124.41 145.36 120.45 144.06 118.41 145.99C114.13 150.02 112.64 157.71 111.15 163.14C104.52 187.25 103.99 212.57 108.49 237.13C109.79 244.22 111.09 251.71 113.78 258.42C114.33 259.78 115.5 261.85 115.33 263.32C115.09 265.49 109.8 274.61 108.51 277.32C105.8 283.04 103.32 289.09 101.55 295.18C100.73 297.98 100.3 300.93 99.33 303.68C99.21 304 98.68 304.41 98.63 304.6C95.62 303.89 92.25 303.93 89.14 303.47C88.7 303.4 88.04 302.76 87.8 302.74C88.75 297.86 89.89 292.96 91.73 288.21C93.11 284.63 101.22 270.23 101.43 268.52C101.75 265.87 99.28 260.51 98.57 257.74C96.5 249.76 94.69 241.67 93.68 233.49C90.13 204.95 92.7 174.64 103.13 147.78C104.64 143.88 106.97 136.7 110.2 133.99C113.56 131.16 125.92 133.29 130.2 134.15C156.89 139.51 181.78 150.38 204.1 166.06C206.44 167.7 220.74 179.08 221.6 179.34C222.87 179.72 224.64 178.97 225.93 178.79C234.13 177.61 242.24 176.57 250.52 176.02C264.1 175.1 277.72 177.46 291.03 179.65C295.67 180.41 298.79 175.82 302.28 173.23C327.59 154.55 354.92 140.45 385.98 134.55C390.2 133.75 399.71 131.67 403.04 134.93C406.43 138.26 408 143.74 409.72 148.03C421 176.2 421.31 208.1 417.28 237.79C416.66 242.38 410.34 268.12 410.39 268.94C410.51 270.97 415.93 280.69 417.14 283.38C419.95 289.65 421.23 295.89 422.55 302.46C422.4 302.48 421.85 303.05 421.59 303.14C419.32 303.88 416.51 304.04 414.14 304.55C413.55 304.68 412.6 304.29 412.22 304.39Z"/>
+  <path fill="url(#normal-2)" fill-rule="evenodd" d="M120.36 253.9C120.33 253.75 119.6 253.08 119.5 252.66C118.75 249.46 118.27 246.08 117.73 242.83C113.91 219.94 114.61 195.88 120.21 173.38C120.99 170.26 122.61 162.77 125.55 161.08C127.42 159.99 130.27 161.82 131.95 162.61C146.52 169.57 164.18 186.36 173.94 199.21C174.89 200.46 175.58 202.09 176.41 203.24C176.12 203.39 175.74 204.1 175.33 204.34C152.18 217.83 137.21 231.21 121.57 253.03C121.32 253.39 120.45 253.75 120.36 253.9Z"/>
+  <path fill="url(#normal-3)" fill-rule="evenodd" d="M193.2 348.75C170.11 348.75 152.59 326.65 153.38 304.24C154.21 280.55 172.96 254.4 198.95 256.78C221.34 258.83 237.64 282.2 237.3 303.71C237.06 319.13 228.64 333.53 215.79 341.88C208.9 346.36 201.42 348.75 193.2 348.75ZM227.62 295.94C218.88 272.69 196.32 285.81 198.34 306.61C198.73 310.66 200.13 314.79 202.92 317.9C217.14 333.72 233.46 311.47 227.62 295.94Z"/>
+  <path fill="url(#normal-4)" fill-rule="evenodd" d="M319.45 348.75C295.65 348.75 277.76 327.19 276.63 304.42C276.52 302.11 277.03 299.95 277.3 297.68C279.67 277.94 294.03 258.37 315.2 256.77C324.46 256.07 333.59 259.73 340.71 265.42C372.5 290.85 361.43 348.75 319.45 348.75ZM285.14 300.08C282.71 321.23 304.66 332.22 313.17 314.03C321.18 296.9 305.68 274.24 291.19 287.38C287.57 290.67 285.69 295.33 285.14 300.08Z"/>
+  <path fill="url(#normal-5)" fill-rule="evenodd" d="M59.64 316C59.96 315.81 60.49 314.33 61.23 313.89C73.4 306.76 94.34 308.6 106.82 314.06C108.69 314.88 110.91 315.7 112.6 316.85C112.9 317.05 113.33 318.14 113.33 318.14C113.23 318.13 112.4 318.67 111.95 318.63C99.14 317.63 86.55 315.56 73.63 316C69.78 316.14 65.93 316.88 62.06 316.99C61.45 317.01 60.64 316.99 60.12 316.61C59.91 316.46 59.9 315.99 59.64 316Z"/>
+  <path fill="url(#normal-6)" fill-rule="evenodd" d="M399.37 318.34C399.7 318.17 399.42 317.55 399.67 317.27C400.59 316.21 402.6 315.52 403.85 314.93C416.16 309.18 437.78 306.59 450.18 313.22C451.02 313.67 452.26 314.29 452.48 315.32C452.54 315.57 452.23 315.96 452.45 316.1C452.17 316.1 451.28 316.74 450.69 316.75C443.75 316.89 436.87 315.88 429.9 316C421.13 316.16 412.35 317.47 403.64 318.45C402.25 318.6 400.52 318.23 399.37 318.34Z"/>
+  <path fill="url(#normal-7)" fill-rule="evenodd" d="M65.53 351.99C65.69 351.78 65.2 351.55 65.15 351.29C65.01 350.62 65.41 349.97 65.81 349.48C74.37 338.79 97.13 331.88 110.4 333.03C112.66 333.22 115.81 333.34 117.91 334.2C118.38 334.39 118.49 335.18 118.98 335.26C118.78 335.29 117.77 336.36 117.12 336.5C106.07 338.81 95.27 340.89 84.63 344.84C79.36 346.8 74.44 349.46 69.26 351.61C68.5 351.93 67.44 352.48 66.6 352.44C66.21 352.42 65.89 351.85 65.53 351.99Z"/>
+  <path fill="url(#normal-8)" fill-rule="evenodd" d="M393.24 335.35C393.61 335.29 393.51 334.58 393.82 334.37C394.51 333.89 395.73 333.86 396.55 333.78C411.56 332.41 426.72 334.99 439.33 343.68C441.58 345.23 444.5 347.07 445.97 349.43C446.39 350.09 446.72 350.93 446.42 351.71C446.33 351.95 445.84 352.13 445.97 352.36C445.61 352.21 444.39 352.71 443.68 352.43C436.09 349.47 428.89 345.6 421.16 342.94C412.64 340.02 403.86 338.63 395.12 336.61C394.39 336.44 393.61 335.43 393.24 335.35Z"/>
+  <path fill="url(#normal-9)" fill-rule="evenodd" d="M257.63 341.75C259.52 341.75 261.36 341.91 263.23 342.01C265.39 342.11 269.03 342.06 270.11 344.36C271.32 346.95 261.52 358.76 259.09 360.42C258.51 360.81 257.9 361 257.2 360.97C254.55 360.85 243.11 347.23 244.6 344.1C245.73 341.73 255.11 341.75 257.63 341.75Z"/>
+  <path fill="url(#normal-10)" fill-rule="evenodd" d="M94.48 379.08C94.43 378.88 92.57 378.19 92.41 377C90.92 366.41 108.22 353.07 117.04 350.11C119.31 349.35 122.51 348.7 124.91 348.77C125.28 348.78 126.22 349.4 126.3 349.39C126.29 349.39 125.73 350.89 125.18 351.25C122.4 353.07 119.28 354.36 116.54 356.27C108.29 362.01 102.93 370.46 96.46 377.88C95.97 378.45 94.81 378.68 94.48 379.08Z"/>
+  <path fill="url(#normal-11)" fill-rule="evenodd" d="M417.5 377.88C417.21 377.57 415.62 377.6 414.99 376.97C412.02 373.99 409.78 370.12 406.94 366.97C402.18 361.69 396.69 357.16 390.74 353.29C389.4 352.42 387.85 351.86 386.54 350.94C386.15 350.67 386.32 349.9 385.91 349.66C386.28 349.73 386.55 349.15 386.93 349.13C389.45 349 393.9 350.1 396.37 350.86C404.56 353.39 419.21 365.58 419.12 374.91C419.1 376.43 417.53 377.6 417.5 377.88Z"/>
+  <path fill="url(#normal-12)" fill-rule="evenodd" d="M394.5 259.5C388.6 251.82 383.19 243.37 376.7 235.98C365.75 223.51 351.45 212.03 337.27 203.74C337.46 203.5 337.5 202.66 337.76 202.28C341.17 197.33 345.67 192.71 349.72 188.29C354.18 183.44 382.11 157.81 387.81 161.56C390.34 163.23 390.72 167.54 391.58 170.21C397.31 187.95 398.22 209.97 396.33 228.43C395.56 236 393.69 243.87 393.38 251.42C393.26 254.32 394.75 256.65 394.74 258.82C394.74 259.06 394.43 259.27 394.5 259.5Z"/>
+</svg>
+
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 36px; font-weight: 700; letter-spacing: -0.8px; line-height: 1.1">Scaredy<span style="color: #A865FF">Cat</span></h1>
+</div>
+
+<h2 style="margin: 26px 0 12px 4px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 600; letter-spacing: -0.3px">All movies</h2>
+<div style="border-radius: 26px; overflow: hidden; background: linear-gradient(180deg, #27173C 0%, #190F28 100%); box-shadow: inset 0 1px 0 rgba(235,219,249,0.10), 0 16px 36px rgba(0,0,0,0.35)">
+<sc-for list="{{ movies }}" as="m" hint-placeholder-count="10">
+<button onClick="{{ watch }}" style="display: flex; align-items: center; gap: 12px; min-height: 70px; margin-left: 18px; padding-right: 16px; border-top: {{ m.line }}; width: calc(100% - 18px); box-sizing: border-box; background: none; border: 0; border-top: {{ m.line }}; color: #FFFFFF; font: inherit; text-align: left">
+<span style="flex: 1; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 17px; font-weight: 600; letter-spacing: -0.2px">{{ m.title }}</span>
+<span style="font-size: 15px; color: #B3A6C6">{{ m.year }} · {{ m.count }} jump scares</span>
+</span>
+<svg aria-hidden="true" width="9" height="15" viewBox="0 0 9 15" fill="none" stroke="#9A8BB0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.5l6 6-6 6"/></svg>
+</button>
+</sc-for>
+</div>
+
+
+</div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 200px; background: linear-gradient(180deg, rgba(8,6,12,0) 0%, rgba(8,6,12,0.78) 100%); pointer-events: none"></div>
+<div style="position: absolute; left: 16px; right: 16px; bottom: 26px; display: flex; flex-direction: column; gap: 10px">
+
+
+<div style="display: flex; gap: 10px">
+<nav aria-label="Main" style="flex: 1; display: flex; box-sizing: border-box; height: 64px; padding: 4px; border-radius: 32px; background: linear-gradient(180deg, rgba(92,48,142,0.52), rgba(32,17,51,0.66)); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); border: 1px solid rgba(255,255,255,0.14); box-shadow: inset 0 1px 0 rgba(255,255,255,0.20), 0 10px 28px rgba(0,0,0,0.45)">
+<a href="#" aria-current="page" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border-radius: 28px; background: rgba(212,181,247,0.17); color: #E3CCFB; font: 700 12px -apple-system, 'SF Pro Text', system-ui, sans-serif"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9.5h16V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M4 8l1-3.6 3 .1L6.8 8zM8.8 8L10 4.5h3.2L12 8zM14 8l1.2-3.5H18A2 2 0 0 1 20 6.5V8z"/></svg>Movies</a>
+<a href="#" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border-radius: 28px; background: none; color: #EBE4F2; font: 500 12px -apple-system, 'SF Pro Text', system-ui, sans-serif"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h8M18 7h2M4 17h2M12 17h8"/><circle cx="15" cy="7" r="2.6"/><circle cx="9" cy="17" r="2.6"/></svg>Settings</a>
+
+</nav>
+<button aria-label="Search movies" style="flex: none; width: 64px; height: 64px; box-sizing: border-box; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 32px; color: #FFFFFF; background: linear-gradient(180deg, rgba(92,48,142,0.52), rgba(32,17,51,0.66)); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); border: 1px solid rgba(255,255,255,0.14); box-shadow: inset 0 1px 0 rgba(255,255,255,0.20), 0 10px 28px rgba(0,0,0,0.45)"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20.5 20.5"/></svg></button>
+</div>
+
+
+</div>
+</div>
+<div style="position: absolute; inset: 0; opacity: {{ timerFade }}; transform: translateX({{ timerX }}); visibility: {{ timerSeen }}; transition: opacity {{ timerTime }} {{ timerEase }}, transform {{ timerTime }} {{ timerEase }}, visibility 0s linear {{ timerHide }}; width: 390px; height: 844px; overflow: hidden; background: radial-gradient(110% 40% at 50% 0%, #180B2C 0%, #08060C 100%); color: #FFFFFF; font-family: -apple-system, 'SF Pro Text', system-ui, sans-serif; box-sizing: border-box; padding: 60px 20px 44px; display: flex; flex-direction: column">
+<div style="flex: none; display: flex; align-items: flex-start; gap: 14px">
+<a href="#" aria-label="Back" style="flex: none; width: 48px; height: 48px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 24px; background: linear-gradient(180deg, rgba(92,48,142,0.52), rgba(32,17,51,0.66)); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); border: 1px solid rgba(255,255,255,0.14); box-shadow: inset 0 1px 0 rgba(255,255,255,0.20), 0 10px 28px rgba(0,0,0,0.45)"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5l-7 7 7 7"/></svg></a>
+<div style="flex: 1; min-width: 0">
+<h1 style="display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; -webkit-mask: linear-gradient(90deg, #000 calc(100% - 90px), transparent calc(100% - 62px)) no-repeat; mask: linear-gradient(90deg, #000 calc(100% - 90px), transparent calc(100% - 62px)) no-repeat; -webkit-mask-size: calc(100% + 90px) 100%; mask-size: calc(100% + 90px) 100%; -webkit-mask-position: {{ titleShift }} 0; mask-position: {{ titleShift }} 0; transition: -webkit-mask-position 250ms {{ ease }}, mask-position 250ms {{ ease }}; margin: 7px 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 32px; font-weight: 700; letter-spacing: -0.8px; line-height: 34px">The Conjuring</h1>
+</div>
+<div style="flex: none; width: 48px; height: 48px"></div>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center">
+<div style="position: relative; width: 350px; height: 350px">
+<svg role="img" aria-label="Movie progress, 32 percent" width="350" height="350" viewBox="0 0 350 350" fill="none" stroke-linecap="round"><defs><linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9D51FA"/><stop offset="1" stop-color="#7C32EF"/></linearGradient></defs><circle cx="175" cy="175" r="163" stroke="#2A1D3B" stroke-width="12"/><circle cx="175" cy="175" r="163" stroke="url(#ring)" stroke-width="12" stroke-dasharray="332.9 1024.2" transform="rotate(-90 175 175)"/><circle cx="320.2" cy="249.0" r="10" fill="#FFC857"/></svg>
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center">
+<span style="font-size: 18px; font-weight: 400; color: #B3A6C6">Next warning in</span>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 100px; font-weight: 700; letter-spacing: -1px; line-height: 1.12; color: #FFFFFF; font-variant-numeric: tabular-nums">00:42</span>
+<span style="font-size: 17px; color: #B3A6C6">Elapsed <span style="font-weight: 600; color: #FFFFFF; font-variant-numeric: tabular-nums">0:36:24</span></span>
+</div>
+</div>
+</div>
+<div style="display: flex; gap: 8px">
+<button aria-label="Back 30 seconds" style="flex: 1; height: 56px; padding: 0; color: #FFFFFF; border-radius: 28px; font: 600 17px -apple-system, 'SF Pro Text', system-ui, sans-serif; background: linear-gradient(180deg, rgba(92,48,142,0.52), rgba(32,17,51,0.66)); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); border: 1px solid rgba(255,255,255,0.14); box-shadow: inset 0 1px 0 rgba(255,255,255,0.20), 0 10px 28px rgba(0,0,0,0.45)">−30 s</button>
+<button aria-label="Back 15 seconds" style="flex: 1; height: 56px; padding: 0; color: #FFFFFF; border-radius: 28px; font: 600 17px -apple-system, 'SF Pro Text', system-ui, sans-serif; background: linear-gradient(180deg, rgba(92,48,142,0.52), rgba(32,17,51,0.66)); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); border: 1px solid rgba(255,255,255,0.14); box-shadow: inset 0 1px 0 rgba(255,255,255,0.20), 0 10px 28px rgba(0,0,0,0.45)">−15 s</button>
+<button aria-label="Forward 15 seconds" style="flex: 1; height: 56px; padding: 0; color: #FFFFFF; border-radius: 28px; font: 600 17px -apple-system, 'SF Pro Text', system-ui, sans-serif; background: linear-gradient(180deg, rgba(92,48,142,0.52), rgba(32,17,51,0.66)); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); border: 1px solid rgba(255,255,255,0.14); box-shadow: inset 0 1px 0 rgba(255,255,255,0.20), 0 10px 28px rgba(0,0,0,0.45)">+15 s</button>
+<button aria-label="Forward 30 seconds" style="flex: 1; height: 56px; padding: 0; color: #FFFFFF; border-radius: 28px; font: 600 17px -apple-system, 'SF Pro Text', system-ui, sans-serif; background: linear-gradient(180deg, rgba(92,48,142,0.52), rgba(32,17,51,0.66)); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); border: 1px solid rgba(255,255,255,0.14); box-shadow: inset 0 1px 0 rgba(255,255,255,0.20), 0 10px 28px rgba(0,0,0,0.45)">+30 s</button>
+</div>
+<button aria-label="Pause" style="flex: none; align-self: center; display: flex; align-items: center; justify-content: center; width: 88px; height: 88px; margin-top: 24px; border: 0; border-radius: 44px; color: #FFFFFF; background: linear-gradient(180deg, #9042F5 0%, #6F27D7 100%); box-shadow: inset 0 1px 0 rgba(235,219,249,0.35), 0 10px 24px rgba(0,0,0,0.45)"><svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4.4" height="14" rx="1.6"/><rect x="13.6" y="5" width="4.4" height="14" rx="1.6"/></svg></button>
+<button aria-label="Close menu" onClick="{{ closeMenu }}" style="position: absolute; inset: 0; z-index: 1; width: 100%; border: 0; background: none; visibility: {{ menuSeen }}"></button>
+<div style="position: absolute; z-index: 2; top: 60px; right: 20px; width: {{ menuW }}; height: 48px; box-sizing: border-box; overflow: hidden; border-radius: 24px; background: linear-gradient(180deg, rgba(92,48,142,0.52), rgba(32,17,51,0.66)); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); border: 1px solid rgba(255,255,255,0.14); box-shadow: inset 0 1px 0 rgba(255,255,255,0.20), 0 10px 28px rgba(0,0,0,0.45); transition: width 250ms {{ ease }}">
+<button aria-label="More options" onClick="{{ openMenu }}" style="position: absolute; top: -1px; right: -1px; width: 48px; height: 48px; padding: 0; border: 0; display: flex; align-items: center; justify-content: center; background: none; color: #FFFFFF; opacity: {{ dotsFade }}; visibility: {{ dotsSeen }}; transition: opacity 150ms {{ ease }}, visibility 0s linear {{ dotsHide }}"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><circle cx="5.5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="18.5" cy="12" r="2"/></svg></button>
+<button onClick="{{ ask }}" style="position: absolute; top: -1px; right: -1px; width: 124px; height: 48px; padding: 0; border: 0; background: none; color: #FFFFFF; font: 600 17px -apple-system, 'SF Pro Text', system-ui, sans-serif; white-space: nowrap; opacity: {{ menuFade }}; visibility: {{ menuSeen }}; transition: opacity 150ms {{ ease }}, visibility 0s linear {{ menuHide }}">End movie</button>
+</div>
+</div>
+<button aria-label="Dismiss" onClick="{{ keep }}" style="position: absolute; inset: 0; width: 100%; border: 0; background: rgba(4,2,8,0.66); opacity: {{ scrim }}; visibility: {{ sheetSeen }}; transition: opacity 300ms {{ sheetEase }}, visibility 0s linear {{ sheetHide }}"></button>
+<div role="dialog" aria-label="End this movie?" style="position: absolute; left: 8px; right: 8px; bottom: 8px; display: flex; flex-direction: column; gap: 14px; padding: 28px 20px 24px; border-radius: 38px; background: linear-gradient(180deg, #321D4D, #1D1130); box-shadow: inset 0 1px 0 rgba(235,219,249,0.18), 0 -10px 40px rgba(0,0,0,0.5); visibility: {{ sheetSeen }}; transform: translateY({{ sheetY }}); transition: transform 300ms {{ sheetEase }}, visibility 0s linear {{ sheetHide }}">
+<h2 style="margin: 0 4px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 25px; font-weight: 700; letter-spacing: -0.4px">End this movie?</h2>
+<p style="margin: 0 4px 8px; font-size: 17px; line-height: 1.45; color: #CFC3DF">Warnings for The Conjuring will stop, and the timer will reset.</p>
+<button onClick="{{ keep }}" style="display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 58px; box-sizing: border-box; border: 0; border-radius: 29px; color: #FFFFFF; background: linear-gradient(180deg, #9042F5 0%, #6F27D7 100%); box-shadow: inset 0 1px 0 rgba(235,219,249,0.35), 0 10px 24px rgba(0,0,0,0.45); font: 700 18px -apple-system, 'SF Pro Text', system-ui, sans-serif">Keep watching</button>
+<button onClick="{{ end }}" style="display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 58px; box-sizing: border-box; border-radius: 29px; color: #FFFFFF; background: rgba(212,181,247,0.09); border: 1px solid rgba(212,181,247,0.28); font: 700 18px -apple-system, 'SF Pro Text', system-ui, sans-serif">End movie</button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const rows = [["Alien", 1979, 11], ["The Babadook", 2014, 11], ["The Conjuring", 2013, 12], ["The Descent", 2005, 16], ["Get Out", 2017, 10], ["Halloween", 1978, 13], ["Hereditary", 2018, 8], ["Insidious", 2010, 24], ["It Follows", 2014, 5], ["Jaws", 1975, 4], ["A Quiet Place", 2018, 14], ["The Shining", 1980, 3]];
+const s = this.state ?? {}, menu = s.menu ?? false, asking = s.asking ?? false, ended = !!s.ended;
+const enter = 'cubic-bezier(0.215, 0.61, 0.355, 1)', leave = 'cubic-bezier(0.55, 0.055, 0.675, 0.19)';
+const seen = (on) => (on ? 'inherit' : 'hidden');
+return {
+titleShift: menu ? '-90px' : '0px', menuW: menu ? '124px' : '48px', menuFade: menu ? 1 : 0, menuSeen: seen(menu), menuHide: menu ? '0ms' : '150ms', dotsFade: menu ? 0 : 1, dotsSeen: seen(!menu), dotsHide: menu ? '150ms' : '0ms', ease: enter,
+sheetY: asking ? '0px' : 'calc(100% + 60px)', scrim: asking ? 1 : 0, sheetSeen: seen(asking), sheetEase: asking ? enter : leave, sheetHide: asking ? '0ms' : '300ms',
+timerX: ended ? '24px' : '0px', timerFade: ended ? 0 : 1, timerSeen: seen(!ended), timerTime: ended ? '250ms' : '350ms', timerEase: ended ? leave : enter, timerHide: ended ? '250ms' : '0ms',
+openMenu: () => this.setState({ menu: true }), closeMenu: () => this.setState({ menu: false }), ask: () => this.setState({ asking: true }), keep: () => this.setState({ asking: false }),
+end: () => this.setState({ asking: false, ended: true }), watch: () => this.setState({ ended: false, menu: false }), movies: rows.map(([title, year, count], i) => ({ title, year, count, line: i ? '1px solid rgba(235,219,249,0.09)' : '0' })) };
+}
+}
+</script>
+</body>
+</html>
