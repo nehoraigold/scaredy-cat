@@ -14,6 +14,7 @@ class MovieDraft {
   const MovieDraft(this.json);
 
   factory MovieDraft.of(MovieListing listing, MoviePage page) => MovieDraft({
+    'id': '',
     'title': listing.title,
     'director': listing.director,
     'year': listing.year,
@@ -63,7 +64,11 @@ class MovieDraft {
   // Checked with the app's own decoder, so both always accept the same data.
   List<String> get _formatProblems {
     try {
-      final movie = MovieJsonDecoder.decodeList(jsonEncode([json])).single;
+      final movie = MovieJsonDecoder.decodeList(
+        jsonEncode({
+          MovieJsonDecoder.listKey: [json],
+        }),
+      ).single;
       final times = [for (final scare in movie.jumpScares) scare.time];
       return [
         for (var i = 1; i < times.length; i++)

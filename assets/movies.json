@@ -1,1277 +1,1304 @@
-[
-  {
-    "title": "Alien",
-    "director": "Ridley Scott",
-    "year": "1979",
-    "runtime": "1:57:00",
-    "jumpScares": [
-      {
-        "time": "0:34:28",
-        "description": "The egg’s occupant springs at Kane",
-        "type": "minor"
-      },
-      {
-        "time": "0:47:39",
-        "description": "Clatter in the medical bay",
-        "type": "minor"
-      },
-      {
-        "time": "0:48:38",
-        "description": "Something falls on Ripley from above",
-        "type": "minor"
-      },
-      {
-        "time": "0:48:55",
-        "description": "The specimen jerks when prodded",
-        "type": "minor"
-      },
-      {
-        "time": "0:56:08",
-        "description": "Violent convulsions at the dinner table",
-        "type": "minor"
-      },
-      {
-        "time": "1:02:58",
-        "description": "Hissing cat bolts from hiding",
-        "type": "minor"
-      },
-      {
-        "time": "1:07:31",
-        "description": "A shape unfolds behind Brett",
-        "type": "minor"
-      },
-      {
-        "time": "1:15:42",
-        "description": "Dallas’s light finds the alien in the vent",
-        "type": "major"
-      },
-      {
-        "time": "1:23:48",
-        "description": "Ash seizes Parker",
-        "type": "minor"
-      },
-      {
-        "time": "1:31:55",
-        "description": "Jones the cat springs out",
-        "type": "minor"
-      },
-      {
-        "time": "1:46:49",
-        "description": "A hand shoots from the shuttle wall",
-        "type": "minor"
-      }
-    ]
-  },
-  {
-    "title": "The Babadook",
-    "director": "Jennifer Kent",
-    "year": "2014",
-    "runtime": "1:34:00",
-    "jumpScares": [
-      {
-        "time": "0:15:41",
-        "description": "Samuel leaps onto the bed",
-        "type": "minor"
-      },
-      {
-        "time": "0:26:49",
-        "description": "Heavy thud, then a scream",
-        "type": "minor"
-      },
-      {
-        "time": "0:46:19",
-        "description": "Dark figure in the neighbour’s house",
-        "type": "minor"
-      },
-      {
-        "time": "0:49:23",
-        "description": "Creature scuttles over the ceiling",
-        "type": "major"
-      },
-      {
-        "time": "0:49:37",
-        "description": "Creature swoops down at Amelia",
-        "type": "major"
-      },
-      {
-        "time": "0:54:26",
-        "description": "Figure in the car mirror",
-        "type": "minor"
-      },
-      {
-        "time": "0:57:58",
-        "description": "Burst of garbled voices",
-        "type": "minor"
-      },
-      {
-        "time": "1:07:32",
-        "description": "Creature flings its arms wide",
-        "type": "minor"
-      },
-      {
-        "time": "1:07:48",
-        "description": "Top hat drops down the chimney",
-        "type": "minor"
-      },
-      {
-        "time": "1:16:30",
-        "description": "Amelia bellows at Samuel",
-        "type": "minor"
-      },
-      {
-        "time": "1:27:45",
-        "description": "Roar rushes at Amelia in the cellar",
-        "type": "minor"
-      }
-    ]
-  },
-  {
-    "title": "The Blair Witch Project",
-    "director": "Daniel Myrick & Eduardo Sánchez",
-    "year": "1999",
-    "runtime": "1:21:00",
-    "jumpScares": []
-  },
-  {
-    "title": "The Conjuring",
-    "director": "James Wan",
-    "year": "2013",
-    "runtime": "1:52:00",
-    "jumpScares": [
-      {
-        "time": "0:03:36",
-        "description": "Sudden bang in the girls’ room",
-        "type": "minor"
-      },
-      {
-        "time": "0:32:52",
-        "description": "Bedroom door slams by itself",
-        "type": "minor"
-      },
-      {
-        "time": "0:37:06",
-        "description": "Framed pictures crash off the wall",
-        "type": "minor"
-      },
-      {
-        "time": "0:39:10",
-        "description": "Cellar door swings shut on Carolyn",
-        "type": "minor"
-      },
-      {
-        "time": "0:40:38",
-        "description": "Two hands clap out of the dark",
-        "type": "major"
-      },
-      {
-        "time": "0:42:40",
-        "description": "Something is crouching on the wardrobe",
-        "type": "major"
-      },
-      {
-        "time": "1:07:28",
-        "description": "Windblown laundry wraps around an unseen shape",
-        "type": "minor"
-      },
-      {
-        "time": "1:12:40",
-        "description": "A woman’s voice yells at Roger",
-        "type": "major"
-      },
-      {
-        "time": "1:18:59",
-        "description": "Face behind the lowered music box",
-        "type": "minor"
-      },
-      {
-        "time": "1:19:21",
-        "description": "Dangling legs drop into view",
-        "type": "minor"
-      },
-      {
-        "time": "1:20:30",
-        "description": "Nancy is yanked by the hair",
-        "type": "minor"
-      },
-      {
-        "time": "1:25:13",
-        "description": "A child is dragged across the bed",
-        "type": "minor"
-      }
-    ]
-  },
-  {
-    "title": "The Descent",
-    "director": "Neil Marshall",
-    "year": "2005",
-    "runtime": "1:40:00",
-    "jumpScares": [
-      {
-        "time": "0:05:40",
-        "description": "Sarah collides with Beth",
-        "type": "minor"
-      },
-      {
-        "time": "0:14:07",
-        "description": "Metal pipe spears through the window",
-        "type": "major"
-      },
-      {
-        "time": "0:23:52",
-        "description": "Swarm of bats erupts",
-        "type": "minor"
-      },
-      {
-        "time": "0:27:16",
-        "description": "Juno drops into view",
-        "type": "minor"
-      },
-      {
-        "time": "0:52:32",
-        "description": "Juno is suddenly at Sarah’s back",
-        "type": "minor"
-      },
-      {
-        "time": "0:56:35",
-        "description": "Pale creature shows up on the camcorder",
-        "type": "major"
-      },
-      {
-        "time": "0:57:50",
-        "description": "Creature shrieks in the torchlight",
-        "type": "major"
-      },
-      {
-        "time": "1:01:38",
-        "description": "Child’s face turns monstrous",
-        "type": "major"
-      },
-      {
-        "time": "1:03:07",
-        "description": "Body thuds down next to Sarah",
-        "type": "minor"
-      },
-      {
-        "time": "1:11:07",
-        "description": "Crawler drops from above",
-        "type": "major"
-      },
-      {
-        "time": "1:14:10",
-        "description": "Beth’s arm shoots up",
-        "type": "minor"
-      },
-      {
-        "time": "1:16:57",
-        "description": "Small crawler leaps on Sarah",
-        "type": "minor"
-      },
-      {
-        "time": "1:23:04",
-        "description": "Crawler scuttles overhead",
-        "type": "minor"
-      },
-      {
-        "time": "1:23:44",
-        "description": "Rebecca is seized",
-        "type": "minor"
-      },
-      {
-        "time": "1:24:13",
-        "description": "Crawler snarls at Juno by the water",
-        "type": "minor"
-      },
-      {
-        "time": "1:34:12",
-        "description": "Someone is in the passenger seat (original ending)",
-        "type": "major"
-      }
-    ]
-  },
-  {
-    "title": "Get Out",
-    "director": "Jordan Peele",
-    "year": "2017",
-    "runtime": "1:44:00",
-    "jumpScares": [
-      {
-        "time": "0:10:20",
-        "description": "Deer slams into the car",
-        "type": "minor"
-      },
-      {
-        "time": "0:29:31",
-        "description": "Figure crosses the dark hallway",
-        "type": "minor"
-      },
-      {
-        "time": "0:30:26",
-        "description": "Georgina at the window, with a musical sting",
-        "type": "minor"
-      },
-      {
-        "time": "0:38:16",
-        "description": "Georgina spins to face Chris",
-        "type": "minor"
-      },
-      {
-        "time": "1:06:40",
-        "description": "Rose is right behind the door",
-        "type": "minor"
-      },
-      {
-        "time": "1:29:21",
-        "description": "Chris charges out of the silence",
-        "type": "minor"
-      },
-      {
-        "time": "1:31:18",
-        "description": "Jeremy grabs Chris at the exit",
-        "type": "minor"
-      },
-      {
-        "time": "1:33:27",
-        "description": "The car hits someone",
-        "type": "minor"
-      },
-      {
-        "time": "1:34:51",
-        "description": "Gunshot shatters the wing mirror",
-        "type": "minor"
-      },
-      {
-        "time": "1:36:44",
-        "description": "Musical sting as Rose comes into view",
-        "type": "minor"
-      }
-    ]
-  },
-  {
-    "title": "Halloween",
-    "director": "John Carpenter",
-    "year": "1978",
-    "runtime": "1:31:00",
-    "jumpScares": [
-      {
-        "time": "0:09:59",
-        "description": "Someone leaps on top of the car",
-        "type": "minor"
-      },
-      {
-        "time": "0:10:08",
-        "description": "An arm lunges in through the car window",
-        "type": "minor"
-      },
-      {
-        "time": "0:10:31",
-        "description": "Car window is smashed by hand",
-        "type": "minor"
-      },
-      {
-        "time": "0:13:47",
-        "description": "Dark figure steps into frame behind Laurie",
-        "type": "minor"
-      },
-      {
-        "time": "0:17:18",
-        "description": "Tommy bumps into a man by the school",
-        "type": "minor"
-      },
-      {
-        "time": "0:25:09",
-        "description": "Laurie collides with the sheriff",
-        "type": "minor"
-      },
-      {
-        "time": "0:38:18",
-        "description": "Breaking glass",
-        "type": "minor"
-      },
-      {
-        "time": "0:50:50",
-        "description": "A man emerges from behind the car",
-        "type": "minor"
-      },
-      {
-        "time": "0:53:35",
-        "description": "Attack from the back seat",
-        "type": "major"
-      },
-      {
-        "time": "1:03:13",
-        "description": "Shadow passes over the couple",
-        "type": "minor"
-      },
-      {
-        "time": "1:05:16",
-        "description": "Attack from behind a cupboard door",
-        "type": "minor"
-      },
-      {
-        "time": "1:16:06",
-        "description": "A body swings down in the doorway",
-        "type": "major"
-      },
-      {
-        "time": "1:20:06",
-        "description": "Michael rises from behind the couch",
-        "type": "minor"
-      }
-    ]
-  },
-  {
-    "title": "Hereditary",
-    "director": "Ari Aster",
-    "year": "2018",
-    "runtime": "2:07:00",
-    "jumpScares": [
-      {
-        "time": "0:14:29",
-        "description": "Bird smacks into the classroom window",
-        "type": "minor"
-      },
-      {
-        "time": "0:37:50",
-        "description": "Cut to a gruesome roadside image",
-        "type": "minor"
-      },
-      {
-        "time": "1:08:50",
-        "description": "Tongue click in the car",
-        "type": "minor"
-      },
-      {
-        "time": "1:18:19",
-        "description": "Cabinet glass shatters",
-        "type": "minor"
-      },
-      {
-        "time": "1:18:29",
-        "description": "Candle flame shoots up",
-        "type": "minor"
-      },
-      {
-        "time": "1:27:58",
-        "description": "Hands seize Peter’s head from behind",
-        "type": "minor"
-      },
-      {
-        "time": "1:49:47",
-        "description": "Loud thump overhead",
-        "type": "minor"
-      },
-      {
-        "time": "1:53:22",
-        "description": "Annie charges out of the dark",
-        "type": "minor"
-      }
-    ]
-  },
-  {
-    "title": "Insidious",
-    "director": "James Wan",
-    "year": "2010",
-    "runtime": "1:43:00",
-    "jumpScares": [
-      {
-        "time": "0:13:35",
-        "description": "Ladder rung snaps under Dalton",
-        "type": "minor"
-      },
-      {
-        "time": "0:22:32",
-        "description": "Shout through the baby monitor",
-        "type": "minor"
-      },
-      {
-        "time": "0:27:52",
-        "description": "A man is standing in the nursery",
-        "type": "minor"
-      },
-      {
-        "time": "0:28:12",
-        "description": "Alarm blares through the house",
-        "type": "minor"
-      },
-      {
-        "time": "0:29:43",
-        "description": "Alarm blares a second time",
-        "type": "minor"
-      },
-      {
-        "time": "0:35:55",
-        "description": "Renai jolts awake",
-        "type": "minor"
-      },
-      {
-        "time": "0:36:56",
-        "description": "Pacing man is suddenly inside the room",
-        "type": "major"
-      },
-      {
-        "time": "0:41:09",
-        "description": "Child darts past in the background",
-        "type": "minor"
-      },
-      {
-        "time": "0:42:17",
-        "description": "Door flies open at Renai’s back",
-        "type": "minor"
-      },
-      {
-        "time": "0:43:04",
-        "description": "Boy bursts out of the wardrobe",
-        "type": "major"
-      },
-      {
-        "time": "0:46:05",
-        "description": "Red face right behind Josh",
-        "type": "major"
-      },
-      {
-        "time": "0:49:41",
-        "description": "Two pale women in the viewfinder",
-        "type": "major"
-      },
-      {
-        "time": "1:03:12",
-        "description": "Loud crack and camera flashes",
-        "type": "minor"
-      },
-      {
-        "time": "1:07:08",
-        "description": "Dalton is suddenly at the table",
-        "type": "minor"
-      },
-      {
-        "time": "1:18:15",
-        "description": "Bride drifts past Josh",
-        "type": "minor"
-      },
-      {
-        "time": "1:21:50",
-        "description": "Grinning family out of nowhere",
-        "type": "major"
-      },
-      {
-        "time": "1:22:31",
-        "description": "Man steps in front of the red door",
-        "type": "major"
-      },
-      {
-        "time": "1:26:01",
-        "description": "Red-faced demon next to Josh",
-        "type": "major"
-      },
-      {
-        "time": "1:30:29",
-        "description": "Hand shoots from a closing drawer",
-        "type": "major"
-      },
-      {
-        "time": "1:31:40",
-        "description": "Doors crash open on a screaming family",
-        "type": "minor"
-      },
-      {
-        "time": "1:31:44",
-        "description": "Torchlight lands on a stranger",
-        "type": "minor"
-      },
-      {
-        "time": "1:32:46",
-        "description": "Demon leaps from behind the bedroom door",
-        "type": "major"
-      },
-      {
-        "time": "1:32:59",
-        "description": "Claw grabs Dalton from under the bed",
-        "type": "major"
-      },
-      {
-        "time": "1:38:28",
-        "description": "Old woman rushes Elise",
-        "type": "minor"
-      }
-    ]
-  },
-  {
-    "title": "It",
-    "director": "Andy Muschietti",
-    "year": "2017",
-    "runtime": "2:15:00",
-    "jumpScares": [
-      {
-        "time": "0:02:48",
-        "description": "Walkie-talkie squawks on the cellar stairs",
-        "type": "minor"
-      },
-      {
-        "time": "0:06:05",
-        "description": "Glowing eyes light up in the storm drain",
-        "type": "minor"
-      },
-      {
-        "time": "0:19:34",
-        "description": "Something pounds on a door near Mike",
-        "type": "minor"
-      },
-      {
-        "time": "0:20:21",
-        "description": "Car nearly hits Mike",
-        "type": "minor"
-      },
-      {
-        "time": "0:22:55",
-        "description": "Painted woman steps out at Stan",
-        "type": "minor"
-      },
-      {
-        "time": "0:28:13",
-        "description": "Clown lunges in the library basement",
-        "type": "major"
-      },
-      {
-        "time": "0:28:45",
-        "description": "Ben is grabbed outside the library",
-        "type": "minor"
-      },
-      {
-        "time": "0:35:08",
-        "description": "Dead children in the lighter’s glow",
-        "type": "minor"
-      },
-      {
-        "time": "0:35:46",
-        "description": "Balloon bursts, clown behind it",
-        "type": "minor"
-      },
-      {
-        "time": "0:53:34",
-        "description": "Hair whips around Beverly’s wrist",
-        "type": "minor"
-      },
-      {
-        "time": "0:57:34",
-        "description": "Small figure dashes across the kitchen",
-        "type": "minor"
-      },
-      {
-        "time": "0:59:19",
-        "description": "Clown charges through the flooded cellar",
-        "type": "minor"
-      },
-      {
-        "time": "1:13:51",
-        "description": "Giant clown bursts from the projector screen",
-        "type": "major"
-      },
-      {
-        "time": "1:19:10",
-        "description": "Betty is yanked out of sight",
-        "type": "minor"
-      },
-      {
-        "time": "1:21:36",
-        "description": "Clown doll right behind Richie",
-        "type": "minor"
-      },
-      {
-        "time": "1:22:43",
-        "description": "Clown springs from the coffin",
-        "type": "major"
-      },
-      {
-        "time": "1:24:37",
-        "description": "Lights reveal a hanging body",
-        "type": "minor"
-      },
-      {
-        "time": "1:38:10",
-        "description": "Clown grabs Beverly in the bathroom",
-        "type": "major"
-      },
-      {
-        "time": "1:45:43",
-        "description": "Jack-in-the-box pops",
-        "type": "minor"
-      },
-      {
-        "time": "1:48:49",
-        "description": "Clown flashes up in the tunnel",
-        "type": "minor"
-      },
-      {
-        "time": "1:49:45",
-        "description": "Painted woman rushes Stan",
-        "type": "minor"
-      },
-      {
-        "time": "1:52:28",
-        "description": "Eddie falls among floating bodies",
-        "type": "minor"
-      },
-      {
-        "time": "1:56:32",
-        "description": "Still body starts convulsing",
-        "type": "minor"
-      }
-    ]
-  },
-  {
-    "title": "It Follows",
-    "director": "David Robert Mitchell",
-    "year": "2014",
-    "runtime": "1:40:00",
-    "jumpScares": [
-      {
-        "time": "0:26:46",
-        "description": "Ball thumps against the window",
-        "type": "minor"
-      },
-      {
-        "time": "0:38:04",
-        "description": "Stranger advances through the kitchen",
-        "type": "minor"
-      },
-      {
-        "time": "0:40:55",
-        "description": "Very tall man fills the doorway",
-        "type": "major"
-      },
-      {
-        "time": "0:47:13",
-        "description": "Closet wall gives way",
-        "type": "minor"
-      },
-      {
-        "time": "1:01:30",
-        "description": "Boy lunges through the hole in the shed",
-        "type": "minor"
-      }
-    ]
-  },
-  {
-    "title": "Jaws",
-    "director": "Steven Spielberg",
-    "year": "1975",
-    "runtime": "2:04:00",
-    "jumpScares": [
-      {
-        "time": "0:49:55",
-        "description": "A head bobs out of the wrecked hull",
-        "type": "major"
-      },
-      {
-        "time": "1:21:10",
-        "description": "Shark surfaces right behind Brody",
-        "type": "minor"
-      },
-      {
-        "time": "1:37:59",
-        "description": "Shark breaches beside the boat",
-        "type": "minor"
-      },
-      {
-        "time": "1:54:15",
-        "description": "Shark rams the diving cage",
-        "type": "minor"
-      }
-    ]
-  },
-  {
-    "title": "Nope",
-    "director": "Jordan Peele",
-    "year": "2022",
-    "runtime": "2:11:00",
-    "jumpScares": [
-      {
-        "time": "1:22:08",
-        "description": "Metal horse smashes into the truck",
-        "type": "major"
-      }
-    ]
-  },
-  {
-    "title": "A Quiet Place",
-    "director": "John Krasinski",
-    "year": "2018",
-    "runtime": "1:30:00",
-    "jumpScares": [
-      {
-        "time": "0:10:04",
-        "description": "A creature rushes in on Beau",
-        "type": "minor"
-      },
-      {
-        "time": "0:19:21",
-        "description": "A lamp crashes over during the board game",
-        "type": "minor"
-      },
-      {
-        "time": "0:20:26",
-        "description": "Heavy thud overhead",
-        "type": "minor"
-      },
-      {
-        "time": "0:21:10",
-        "description": "Raccoon shrieks past the window",
-        "type": "major"
-      },
-      {
-        "time": "0:21:44",
-        "description": "Creature pounces on the raccoon",
-        "type": "major"
-      },
-      {
-        "time": "0:27:45",
-        "description": "Lee snatches Regan back from the stairs",
-        "type": "major"
-      },
-      {
-        "time": "0:42:25",
-        "description": "A stranger is standing in the woods",
-        "type": "minor"
-      },
-      {
-        "time": "0:45:57",
-        "description": "Something crosses the top of the stairs",
-        "type": "minor"
-      },
-      {
-        "time": "0:46:14",
-        "description": "Creature lets out a harsh cry",
-        "type": "minor"
-      },
-      {
-        "time": "0:53:26",
-        "description": "Bloody palm slaps the shower glass",
-        "type": "minor"
-      },
-      {
-        "time": "1:00:52",
-        "description": "Marcus catches Regan’s arm in the dark",
-        "type": "minor"
-      },
-      {
-        "time": "1:06:48",
-        "description": "The silo hatch gives way",
-        "type": "minor"
-      },
-      {
-        "time": "1:09:39",
-        "description": "Creature crashes into the silo",
-        "type": "major"
-      },
-      {
-        "time": "1:13:57",
-        "description": "Creature smashes into the car",
-        "type": "minor"
-      }
-    ]
-  },
-  {
-    "title": "[Rec]",
-    "director": "Jaume Balagueró, Paco Plaza",
-    "year": "2007",
-    "runtime": "1:19:00",
-    "jumpScares": [
-      {
-        "time": "0:18:00",
-        "description": "Body plunges down the stairwell",
-        "type": "minor"
-      },
-      {
-        "time": "0:19:54",
-        "description": "Figure sprints past a doorway",
-        "type": "minor"
-      },
-      {
-        "time": "0:43:40",
-        "description": "Infected person rams the glass door",
-        "type": "minor"
-      },
-      {
-        "time": "0:48:15",
-        "description": "Little girl lunges at the officer",
-        "type": "minor"
-      },
-      {
-        "time": "0:49:01",
-        "description": "Infected woman leaps into the hall",
-        "type": "minor"
-      },
-      {
-        "time": "0:53:33",
-        "description": "Arm smashes through a pane of glass",
-        "type": "minor"
-      },
-      {
-        "time": "0:56:48",
-        "description": "Camera light finds an infected face",
-        "type": "minor"
-      },
-      {
-        "time": "1:05:14",
-        "description": "Attic hatch drops open",
-        "type": "minor"
-      },
-      {
-        "time": "1:05:51",
-        "description": "Boy’s face lunges at the camera",
-        "type": "major"
-      },
-      {
-        "time": "1:08:49",
-        "description": "Infected figure whips around at a noise",
-        "type": "minor"
-      },
-      {
-        "time": "1:10:25",
-        "description": "Ángela is yanked into the dark",
-        "type": "minor"
-      }
-    ]
-  },
-  {
-    "title": "The Ring",
-    "director": "Gore Verbinski",
-    "year": "2002",
-    "runtime": "1:55:00",
-    "jumpScares": [
-      {
-        "time": "0:06:02",
-        "description": "Movement mirrored in the TV screen",
-        "type": "minor"
-      },
-      {
-        "time": "0:07:28",
-        "description": "Hard cut to the TV as a door opens",
-        "type": "minor"
-      },
-      {
-        "time": "0:15:30",
-        "description": "Flash of a twisted face",
-        "type": "major"
-      },
-      {
-        "time": "0:18:15",
-        "description": "Reflection warps in the screen",
-        "type": "minor"
-      },
-      {
-        "time": "0:48:56",
-        "description": "Girl clamps onto Rachel’s arm",
-        "type": "minor"
-      },
-      {
-        "time": "0:56:49",
-        "description": "Horse snorts",
-        "type": "minor"
-      },
-      {
-        "time": "1:15:29",
-        "description": "Centipede scurries out of the papers",
-        "type": "minor"
-      },
-      {
-        "time": "1:30:52",
-        "description": "Hand grabs Rachel in the well",
-        "type": "minor"
-      },
-      {
-        "time": "1:41:53",
-        "description": "Girl lurches forward at Noah",
-        "type": "minor"
-      }
-    ]
-  },
-  {
-    "title": "Sample: A Quiet Evening",
-    "year": "2023"
-  },
-  {
-    "title": "Sample: The Hollow House",
-    "director": "Sample Director",
-    "year": "2024",
-    "runtime": "1:35:00",
-    "jumpScares": [
-      {
-        "time": "0:12:30",
-        "description": "A cat leaps from the cupboard",
-        "type": "minor"
-      },
-      {
-        "time": "0:47:05",
-        "description": "Face at the window — behind the café sign",
-        "type": "major"
-      },
-      {
-        "time": "1:21:40",
-        "description": "The cellar door bursts open",
-        "type": "major"
-      }
-    ]
-  },
-  {
-    "title": "Sample: Whispering Pines",
-    "director": "Sample Director",
-    "year": "2025",
-    "runtime": "1:28:00",
-    "jumpScares": [
-      {
-        "time": "0:33:15",
-        "description": "Branch snaps right behind the camper",
-        "type": "minor"
-      }
-    ]
-  },
-  {
-    "title": "The Shining",
-    "director": "Stanley Kubrick",
-    "year": "1980",
-    "runtime": "2:24:00",
-    "jumpScares": [
-      {
-        "time": "0:50:08",
-        "description": "Flashes of the murdered twins",
-        "type": "minor"
-      },
-      {
-        "time": "2:08:40",
-        "description": "Jack strikes from behind a pillar",
-        "type": "minor"
-      },
-      {
-        "time": "2:12:52",
-        "description": "Bloodied guest greets Wendy",
-        "type": "minor"
-      }
-    ]
-  },
-  {
-    "title": "The Sixth Sense",
-    "director": "M. Night Shyamalan",
-    "year": "1999",
-    "runtime": "1:47:00",
-    "jumpScares": [
-      {
-        "time": "0:07:06",
-        "description": "Dark shape crosses behind the couple",
-        "type": "minor"
-      },
-      {
-        "time": "0:54:48",
-        "description": "Someone passes the bathroom door",
-        "type": "minor"
-      },
-      {
-        "time": "0:57:31",
-        "description": "Hanging figures at school",
-        "type": "minor"
-      },
-      {
-        "time": "1:03:24",
-        "description": "Boy crosses the hall at home",
-        "type": "minor"
-      },
-      {
-        "time": "1:03:37",
-        "description": "Boy turns, showing a head wound",
-        "type": "minor"
-      },
-      {
-        "time": "1:07:17",
-        "description": "Shop window shatters",
-        "type": "minor"
-      },
-      {
-        "time": "1:16:29",
-        "description": "Sick girl is inside the tent",
-        "type": "major"
-      },
-      {
-        "time": "1:21:42",
-        "description": "Hand grabs Cole from under the bed",
-        "type": "major"
-      }
-    ]
-  },
-  {
-    "title": "The Thing",
-    "director": "John Carpenter",
-    "year": "1982",
-    "runtime": "1:49:00",
-    "jumpScares": [
-      {
-        "time": "0:29:39",
-        "description": "Dog lunges in the kennel",
-        "type": "minor"
-      },
-      {
-        "time": "1:05:37",
-        "description": "Shadow darts past the lab door",
-        "type": "minor"
-      },
-      {
-        "time": "1:13:37",
-        "description": "MacReady is jumped from behind",
-        "type": "minor"
-      },
-      {
-        "time": "1:15:22",
-        "description": "Chest splits open during defibrillation",
-        "type": "major"
-      },
-      {
-        "time": "1:22:58",
-        "description": "Blood sample leaps from the dish",
-        "type": "minor"
-      },
-      {
-        "time": "1:35:41",
-        "description": "Garry is grabbed from behind",
-        "type": "minor"
-      },
-      {
-        "time": "1:37:39",
-        "description": "Floor bursts open in the tunnel",
-        "type": "minor"
-      }
-    ]
-  },
-  {
-    "title": "Train to Busan",
-    "director": "Sang-ho Yeon",
-    "year": "2016",
-    "runtime": "1:58:00",
-    "jumpScares": [
-      {
-        "time": "0:02:23",
-        "description": "Truck hits something with a bang",
-        "type": "minor"
-      },
-      {
-        "time": "0:31:25",
-        "description": "Man pounds on the carriage window",
-        "type": "minor"
-      },
-      {
-        "time": "1:30:03",
-        "description": "Zombie slams up against the glass",
-        "type": "minor"
-      },
-      {
-        "time": "1:50:43",
-        "description": "Charred zombie stirs",
-        "type": "minor"
-      }
-    ]
-  },
-  {
-    "title": "Us",
-    "director": "Jordan Peele",
-    "year": "2019",
-    "runtime": "1:56:00",
-    "jumpScares": [
-      {
-        "time": "0:06:47",
-        "description": "Mechanical owl pops up in the funhouse",
-        "type": "minor"
-      },
-      {
-        "time": "0:18:15",
-        "description": "Masked Jason startles Zora",
-        "type": "minor"
-      },
-      {
-        "time": "0:27:38",
-        "description": "Frisbee flies past on the beach",
-        "type": "minor"
-      },
-      {
-        "time": "0:40:12",
-        "description": "Pounding at the front door",
-        "type": "minor"
-      },
-      {
-        "time": "0:40:47",
-        "description": "Masked face at Zora’s window",
-        "type": "minor"
-      },
-      {
-        "time": "0:43:51",
-        "description": "Crash as a boy scrambles into the room",
-        "type": "minor"
-      },
-      {
-        "time": "1:02:36",
-        "description": "Double steps out behind Jason",
-        "type": "minor"
-      },
-      {
-        "time": "1:20:50",
-        "description": "Double leaps at Adelaide",
-        "type": "minor"
-      },
-      {
-        "time": "1:23:05",
-        "description": "Double smashes in through the sunroof",
-        "type": "minor"
-      },
-      {
-        "time": "1:24:25",
-        "description": "Double lunges from the undergrowth",
-        "type": "minor"
-      },
-      {
-        "time": "1:31:11",
-        "description": "Mechanical owl pops up again",
-        "type": "minor"
-      }
-    ]
-  },
-  {
-    "title": "V/H/S",
-    "director": "Matt Bettinelli-Olpin, David Bruckner, Tyler Gillett, Justin Martinez, Glenn McQuaid, Radio Silence, Joe Swanberg, Chad Villella, Ti West, Adam Wingard",
-    "year": "2012",
-    "runtime": "1:56:00",
-    "jumpScares": [
-      {
-        "time": "0:08:28",
-        "description": "Unexpected sight on entering a room",
-        "type": "minor"
-      },
-      {
-        "time": "0:23:46",
-        "description": "Sudden intrusion in the bathroom",
-        "type": "minor"
-      },
-      {
-        "time": "0:33:15",
-        "description": "Someone glimpsed in the dark basement",
-        "type": "minor"
-      },
-      {
-        "time": "1:19:37",
-        "description": "Small figure darts past in the background",
-        "type": "major"
-      },
-      {
-        "time": "1:21:59",
-        "description": "Camera flash lights up an unexpected visitor",
-        "type": "major"
-      },
-      {
-        "time": "1:26:25",
-        "description": "Face appears suddenly after the camera whirls",
-        "type": "major"
-      },
-      {
-        "time": "1:32:52",
-        "description": "Camera pans to someone standing nearby",
-        "type": "minor"
-      }
-    ]
-  }
-]
+{
+  "movies": [
+    {
+      "id": "tmdb-348",
+      "title": "Alien",
+      "director": "Ridley Scott",
+      "year": "1979",
+      "runtime": "1:57:00",
+      "jumpScares": [
+        {
+          "time": "0:34:28",
+          "description": "The egg’s occupant springs at Kane",
+          "type": "minor"
+        },
+        {
+          "time": "0:47:39",
+          "description": "Clatter in the medical bay",
+          "type": "minor"
+        },
+        {
+          "time": "0:48:38",
+          "description": "Something falls on Ripley from above",
+          "type": "minor"
+        },
+        {
+          "time": "0:48:55",
+          "description": "The specimen jerks when prodded",
+          "type": "minor"
+        },
+        {
+          "time": "0:56:08",
+          "description": "Violent convulsions at the dinner table",
+          "type": "minor"
+        },
+        {
+          "time": "1:02:58",
+          "description": "Hissing cat bolts from hiding",
+          "type": "minor"
+        },
+        {
+          "time": "1:07:31",
+          "description": "A shape unfolds behind Brett",
+          "type": "minor"
+        },
+        {
+          "time": "1:15:42",
+          "description": "Dallas’s light finds the alien in the vent",
+          "type": "major"
+        },
+        {
+          "time": "1:23:48",
+          "description": "Ash seizes Parker",
+          "type": "minor"
+        },
+        {
+          "time": "1:31:55",
+          "description": "Jones the cat springs out",
+          "type": "minor"
+        },
+        {
+          "time": "1:46:49",
+          "description": "A hand shoots from the shuttle wall",
+          "type": "minor"
+        }
+      ]
+    },
+    {
+      "id": "tmdb-242224",
+      "title": "The Babadook",
+      "director": "Jennifer Kent",
+      "year": "2014",
+      "runtime": "1:34:00",
+      "jumpScares": [
+        {
+          "time": "0:15:41",
+          "description": "Samuel leaps onto the bed",
+          "type": "minor"
+        },
+        {
+          "time": "0:26:49",
+          "description": "Heavy thud, then a scream",
+          "type": "minor"
+        },
+        {
+          "time": "0:46:19",
+          "description": "Dark figure in the neighbour’s house",
+          "type": "minor"
+        },
+        {
+          "time": "0:49:23",
+          "description": "Creature scuttles over the ceiling",
+          "type": "major"
+        },
+        {
+          "time": "0:49:37",
+          "description": "Creature swoops down at Amelia",
+          "type": "major"
+        },
+        {
+          "time": "0:54:26",
+          "description": "Figure in the car mirror",
+          "type": "minor"
+        },
+        {
+          "time": "0:57:58",
+          "description": "Burst of garbled voices",
+          "type": "minor"
+        },
+        {
+          "time": "1:07:32",
+          "description": "Creature flings its arms wide",
+          "type": "minor"
+        },
+        {
+          "time": "1:07:48",
+          "description": "Top hat drops down the chimney",
+          "type": "minor"
+        },
+        {
+          "time": "1:16:30",
+          "description": "Amelia bellows at Samuel",
+          "type": "minor"
+        },
+        {
+          "time": "1:27:45",
+          "description": "Roar rushes at Amelia in the cellar",
+          "type": "minor"
+        }
+      ]
+    },
+    {
+      "id": "tmdb-2667",
+      "title": "The Blair Witch Project",
+      "director": "Daniel Myrick & Eduardo Sánchez",
+      "year": "1999",
+      "runtime": "1:21:00",
+      "jumpScares": []
+    },
+    {
+      "id": "tmdb-138843",
+      "title": "The Conjuring",
+      "director": "James Wan",
+      "year": "2013",
+      "runtime": "1:52:00",
+      "jumpScares": [
+        {
+          "time": "0:03:36",
+          "description": "Sudden bang in the girls’ room",
+          "type": "minor"
+        },
+        {
+          "time": "0:32:52",
+          "description": "Bedroom door slams by itself",
+          "type": "minor"
+        },
+        {
+          "time": "0:37:06",
+          "description": "Framed pictures crash off the wall",
+          "type": "minor"
+        },
+        {
+          "time": "0:39:10",
+          "description": "Cellar door swings shut on Carolyn",
+          "type": "minor"
+        },
+        {
+          "time": "0:40:38",
+          "description": "Two hands clap out of the dark",
+          "type": "major"
+        },
+        {
+          "time": "0:42:40",
+          "description": "Something is crouching on the wardrobe",
+          "type": "major"
+        },
+        {
+          "time": "1:07:28",
+          "description": "Windblown laundry wraps around an unseen shape",
+          "type": "minor"
+        },
+        {
+          "time": "1:12:40",
+          "description": "A woman’s voice yells at Roger",
+          "type": "major"
+        },
+        {
+          "time": "1:18:59",
+          "description": "Face behind the lowered music box",
+          "type": "minor"
+        },
+        {
+          "time": "1:19:21",
+          "description": "Dangling legs drop into view",
+          "type": "minor"
+        },
+        {
+          "time": "1:20:30",
+          "description": "Nancy is yanked by the hair",
+          "type": "minor"
+        },
+        {
+          "time": "1:25:13",
+          "description": "A child is dragged across the bed",
+          "type": "minor"
+        }
+      ]
+    },
+    {
+      "id": "tmdb-9392",
+      "title": "The Descent",
+      "director": "Neil Marshall",
+      "year": "2005",
+      "runtime": "1:40:00",
+      "jumpScares": [
+        {
+          "time": "0:05:40",
+          "description": "Sarah collides with Beth",
+          "type": "minor"
+        },
+        {
+          "time": "0:14:07",
+          "description": "Metal pipe spears through the window",
+          "type": "major"
+        },
+        {
+          "time": "0:23:52",
+          "description": "Swarm of bats erupts",
+          "type": "minor"
+        },
+        {
+          "time": "0:27:16",
+          "description": "Juno drops into view",
+          "type": "minor"
+        },
+        {
+          "time": "0:52:32",
+          "description": "Juno is suddenly at Sarah’s back",
+          "type": "minor"
+        },
+        {
+          "time": "0:56:35",
+          "description": "Pale creature shows up on the camcorder",
+          "type": "major"
+        },
+        {
+          "time": "0:57:50",
+          "description": "Creature shrieks in the torchlight",
+          "type": "major"
+        },
+        {
+          "time": "1:01:38",
+          "description": "Child’s face turns monstrous",
+          "type": "major"
+        },
+        {
+          "time": "1:03:07",
+          "description": "Body thuds down next to Sarah",
+          "type": "minor"
+        },
+        {
+          "time": "1:11:07",
+          "description": "Crawler drops from above",
+          "type": "major"
+        },
+        {
+          "time": "1:14:10",
+          "description": "Beth’s arm shoots up",
+          "type": "minor"
+        },
+        {
+          "time": "1:16:57",
+          "description": "Small crawler leaps on Sarah",
+          "type": "minor"
+        },
+        {
+          "time": "1:23:04",
+          "description": "Crawler scuttles overhead",
+          "type": "minor"
+        },
+        {
+          "time": "1:23:44",
+          "description": "Rebecca is seized",
+          "type": "minor"
+        },
+        {
+          "time": "1:24:13",
+          "description": "Crawler snarls at Juno by the water",
+          "type": "minor"
+        },
+        {
+          "time": "1:34:12",
+          "description": "Someone is in the passenger seat (original ending)",
+          "type": "major"
+        }
+      ]
+    },
+    {
+      "id": "tmdb-419430",
+      "title": "Get Out",
+      "director": "Jordan Peele",
+      "year": "2017",
+      "runtime": "1:44:00",
+      "jumpScares": [
+        {
+          "time": "0:10:20",
+          "description": "Deer slams into the car",
+          "type": "minor"
+        },
+        {
+          "time": "0:29:31",
+          "description": "Figure crosses the dark hallway",
+          "type": "minor"
+        },
+        {
+          "time": "0:30:26",
+          "description": "Georgina at the window, with a musical sting",
+          "type": "minor"
+        },
+        {
+          "time": "0:38:16",
+          "description": "Georgina spins to face Chris",
+          "type": "minor"
+        },
+        {
+          "time": "1:06:40",
+          "description": "Rose is right behind the door",
+          "type": "minor"
+        },
+        {
+          "time": "1:29:21",
+          "description": "Chris charges out of the silence",
+          "type": "minor"
+        },
+        {
+          "time": "1:31:18",
+          "description": "Jeremy grabs Chris at the exit",
+          "type": "minor"
+        },
+        {
+          "time": "1:33:27",
+          "description": "The car hits someone",
+          "type": "minor"
+        },
+        {
+          "time": "1:34:51",
+          "description": "Gunshot shatters the wing mirror",
+          "type": "minor"
+        },
+        {
+          "time": "1:36:44",
+          "description": "Musical sting as Rose comes into view",
+          "type": "minor"
+        }
+      ]
+    },
+    {
+      "id": "tmdb-948",
+      "title": "Halloween",
+      "director": "John Carpenter",
+      "year": "1978",
+      "runtime": "1:31:00",
+      "jumpScares": [
+        {
+          "time": "0:09:59",
+          "description": "Someone leaps on top of the car",
+          "type": "minor"
+        },
+        {
+          "time": "0:10:08",
+          "description": "An arm lunges in through the car window",
+          "type": "minor"
+        },
+        {
+          "time": "0:10:31",
+          "description": "Car window is smashed by hand",
+          "type": "minor"
+        },
+        {
+          "time": "0:13:47",
+          "description": "Dark figure steps into frame behind Laurie",
+          "type": "minor"
+        },
+        {
+          "time": "0:17:18",
+          "description": "Tommy bumps into a man by the school",
+          "type": "minor"
+        },
+        {
+          "time": "0:25:09",
+          "description": "Laurie collides with the sheriff",
+          "type": "minor"
+        },
+        {
+          "time": "0:38:18",
+          "description": "Breaking glass",
+          "type": "minor"
+        },
+        {
+          "time": "0:50:50",
+          "description": "A man emerges from behind the car",
+          "type": "minor"
+        },
+        {
+          "time": "0:53:35",
+          "description": "Attack from the back seat",
+          "type": "major"
+        },
+        {
+          "time": "1:03:13",
+          "description": "Shadow passes over the couple",
+          "type": "minor"
+        },
+        {
+          "time": "1:05:16",
+          "description": "Attack from behind a cupboard door",
+          "type": "minor"
+        },
+        {
+          "time": "1:16:06",
+          "description": "A body swings down in the doorway",
+          "type": "major"
+        },
+        {
+          "time": "1:20:06",
+          "description": "Michael rises from behind the couch",
+          "type": "minor"
+        }
+      ]
+    },
+    {
+      "id": "tmdb-493922",
+      "title": "Hereditary",
+      "director": "Ari Aster",
+      "year": "2018",
+      "runtime": "2:07:00",
+      "jumpScares": [
+        {
+          "time": "0:14:29",
+          "description": "Bird smacks into the classroom window",
+          "type": "minor"
+        },
+        {
+          "time": "0:37:50",
+          "description": "Cut to a gruesome roadside image",
+          "type": "minor"
+        },
+        {
+          "time": "1:08:50",
+          "description": "Tongue click in the car",
+          "type": "minor"
+        },
+        {
+          "time": "1:18:19",
+          "description": "Cabinet glass shatters",
+          "type": "minor"
+        },
+        {
+          "time": "1:18:29",
+          "description": "Candle flame shoots up",
+          "type": "minor"
+        },
+        {
+          "time": "1:27:58",
+          "description": "Hands seize Peter’s head from behind",
+          "type": "minor"
+        },
+        {
+          "time": "1:49:47",
+          "description": "Loud thump overhead",
+          "type": "minor"
+        },
+        {
+          "time": "1:53:22",
+          "description": "Annie charges out of the dark",
+          "type": "minor"
+        }
+      ]
+    },
+    {
+      "id": "tmdb-49018",
+      "title": "Insidious",
+      "director": "James Wan",
+      "year": "2010",
+      "runtime": "1:43:00",
+      "jumpScares": [
+        {
+          "time": "0:13:35",
+          "description": "Ladder rung snaps under Dalton",
+          "type": "minor"
+        },
+        {
+          "time": "0:22:32",
+          "description": "Shout through the baby monitor",
+          "type": "minor"
+        },
+        {
+          "time": "0:27:52",
+          "description": "A man is standing in the nursery",
+          "type": "minor"
+        },
+        {
+          "time": "0:28:12",
+          "description": "Alarm blares through the house",
+          "type": "minor"
+        },
+        {
+          "time": "0:29:43",
+          "description": "Alarm blares a second time",
+          "type": "minor"
+        },
+        {
+          "time": "0:35:55",
+          "description": "Renai jolts awake",
+          "type": "minor"
+        },
+        {
+          "time": "0:36:56",
+          "description": "Pacing man is suddenly inside the room",
+          "type": "major"
+        },
+        {
+          "time": "0:41:09",
+          "description": "Child darts past in the background",
+          "type": "minor"
+        },
+        {
+          "time": "0:42:17",
+          "description": "Door flies open at Renai’s back",
+          "type": "minor"
+        },
+        {
+          "time": "0:43:04",
+          "description": "Boy bursts out of the wardrobe",
+          "type": "major"
+        },
+        {
+          "time": "0:46:05",
+          "description": "Red face right behind Josh",
+          "type": "major"
+        },
+        {
+          "time": "0:49:41",
+          "description": "Two pale women in the viewfinder",
+          "type": "major"
+        },
+        {
+          "time": "1:03:12",
+          "description": "Loud crack and camera flashes",
+          "type": "minor"
+        },
+        {
+          "time": "1:07:08",
+          "description": "Dalton is suddenly at the table",
+          "type": "minor"
+        },
+        {
+          "time": "1:18:15",
+          "description": "Bride drifts past Josh",
+          "type": "minor"
+        },
+        {
+          "time": "1:21:50",
+          "description": "Grinning family out of nowhere",
+          "type": "major"
+        },
+        {
+          "time": "1:22:31",
+          "description": "Man steps in front of the red door",
+          "type": "major"
+        },
+        {
+          "time": "1:26:01",
+          "description": "Red-faced demon next to Josh",
+          "type": "major"
+        },
+        {
+          "time": "1:30:29",
+          "description": "Hand shoots from a closing drawer",
+          "type": "major"
+        },
+        {
+          "time": "1:31:40",
+          "description": "Doors crash open on a screaming family",
+          "type": "minor"
+        },
+        {
+          "time": "1:31:44",
+          "description": "Torchlight lands on a stranger",
+          "type": "minor"
+        },
+        {
+          "time": "1:32:46",
+          "description": "Demon leaps from behind the bedroom door",
+          "type": "major"
+        },
+        {
+          "time": "1:32:59",
+          "description": "Claw grabs Dalton from under the bed",
+          "type": "major"
+        },
+        {
+          "time": "1:38:28",
+          "description": "Old woman rushes Elise",
+          "type": "minor"
+        }
+      ]
+    },
+    {
+      "id": "tmdb-346364",
+      "title": "It",
+      "director": "Andy Muschietti",
+      "year": "2017",
+      "runtime": "2:15:00",
+      "jumpScares": [
+        {
+          "time": "0:02:48",
+          "description": "Walkie-talkie squawks on the cellar stairs",
+          "type": "minor"
+        },
+        {
+          "time": "0:06:05",
+          "description": "Glowing eyes light up in the storm drain",
+          "type": "minor"
+        },
+        {
+          "time": "0:19:34",
+          "description": "Something pounds on a door near Mike",
+          "type": "minor"
+        },
+        {
+          "time": "0:20:21",
+          "description": "Car nearly hits Mike",
+          "type": "minor"
+        },
+        {
+          "time": "0:22:55",
+          "description": "Painted woman steps out at Stan",
+          "type": "minor"
+        },
+        {
+          "time": "0:28:13",
+          "description": "Clown lunges in the library basement",
+          "type": "major"
+        },
+        {
+          "time": "0:28:45",
+          "description": "Ben is grabbed outside the library",
+          "type": "minor"
+        },
+        {
+          "time": "0:35:08",
+          "description": "Dead children in the lighter’s glow",
+          "type": "minor"
+        },
+        {
+          "time": "0:35:46",
+          "description": "Balloon bursts, clown behind it",
+          "type": "minor"
+        },
+        {
+          "time": "0:53:34",
+          "description": "Hair whips around Beverly’s wrist",
+          "type": "minor"
+        },
+        {
+          "time": "0:57:34",
+          "description": "Small figure dashes across the kitchen",
+          "type": "minor"
+        },
+        {
+          "time": "0:59:19",
+          "description": "Clown charges through the flooded cellar",
+          "type": "minor"
+        },
+        {
+          "time": "1:13:51",
+          "description": "Giant clown bursts from the projector screen",
+          "type": "major"
+        },
+        {
+          "time": "1:19:10",
+          "description": "Betty is yanked out of sight",
+          "type": "minor"
+        },
+        {
+          "time": "1:21:36",
+          "description": "Clown doll right behind Richie",
+          "type": "minor"
+        },
+        {
+          "time": "1:22:43",
+          "description": "Clown springs from the coffin",
+          "type": "major"
+        },
+        {
+          "time": "1:24:37",
+          "description": "Lights reveal a hanging body",
+          "type": "minor"
+        },
+        {
+          "time": "1:38:10",
+          "description": "Clown grabs Beverly in the bathroom",
+          "type": "major"
+        },
+        {
+          "time": "1:45:43",
+          "description": "Jack-in-the-box pops",
+          "type": "minor"
+        },
+        {
+          "time": "1:48:49",
+          "description": "Clown flashes up in the tunnel",
+          "type": "minor"
+        },
+        {
+          "time": "1:49:45",
+          "description": "Painted woman rushes Stan",
+          "type": "minor"
+        },
+        {
+          "time": "1:52:28",
+          "description": "Eddie falls among floating bodies",
+          "type": "minor"
+        },
+        {
+          "time": "1:56:32",
+          "description": "Still body starts convulsing",
+          "type": "minor"
+        }
+      ]
+    },
+    {
+      "id": "tmdb-270303",
+      "title": "It Follows",
+      "director": "David Robert Mitchell",
+      "year": "2014",
+      "runtime": "1:40:00",
+      "jumpScares": [
+        {
+          "time": "0:26:46",
+          "description": "Ball thumps against the window",
+          "type": "minor"
+        },
+        {
+          "time": "0:38:04",
+          "description": "Stranger advances through the kitchen",
+          "type": "minor"
+        },
+        {
+          "time": "0:40:55",
+          "description": "Very tall man fills the doorway",
+          "type": "major"
+        },
+        {
+          "time": "0:47:13",
+          "description": "Closet wall gives way",
+          "type": "minor"
+        },
+        {
+          "time": "1:01:30",
+          "description": "Boy lunges through the hole in the shed",
+          "type": "minor"
+        }
+      ]
+    },
+    {
+      "id": "tmdb-578",
+      "title": "Jaws",
+      "director": "Steven Spielberg",
+      "year": "1975",
+      "runtime": "2:04:00",
+      "jumpScares": [
+        {
+          "time": "0:49:55",
+          "description": "A head bobs out of the wrecked hull",
+          "type": "major"
+        },
+        {
+          "time": "1:21:10",
+          "description": "Shark surfaces right behind Brody",
+          "type": "minor"
+        },
+        {
+          "time": "1:37:59",
+          "description": "Shark breaches beside the boat",
+          "type": "minor"
+        },
+        {
+          "time": "1:54:15",
+          "description": "Shark rams the diving cage",
+          "type": "minor"
+        }
+      ]
+    },
+    {
+      "id": "tmdb-762504",
+      "title": "Nope",
+      "director": "Jordan Peele",
+      "year": "2022",
+      "runtime": "2:11:00",
+      "jumpScares": [
+        {
+          "time": "1:22:08",
+          "description": "Metal horse smashes into the truck",
+          "type": "major"
+        }
+      ]
+    },
+    {
+      "id": "tmdb-447332",
+      "title": "A Quiet Place",
+      "director": "John Krasinski",
+      "year": "2018",
+      "runtime": "1:30:00",
+      "jumpScares": [
+        {
+          "time": "0:10:04",
+          "description": "A creature rushes in on Beau",
+          "type": "minor"
+        },
+        {
+          "time": "0:19:21",
+          "description": "A lamp crashes over during the board game",
+          "type": "minor"
+        },
+        {
+          "time": "0:20:26",
+          "description": "Heavy thud overhead",
+          "type": "minor"
+        },
+        {
+          "time": "0:21:10",
+          "description": "Raccoon shrieks past the window",
+          "type": "major"
+        },
+        {
+          "time": "0:21:44",
+          "description": "Creature pounces on the raccoon",
+          "type": "major"
+        },
+        {
+          "time": "0:27:45",
+          "description": "Lee snatches Regan back from the stairs",
+          "type": "major"
+        },
+        {
+          "time": "0:42:25",
+          "description": "A stranger is standing in the woods",
+          "type": "minor"
+        },
+        {
+          "time": "0:45:57",
+          "description": "Something crosses the top of the stairs",
+          "type": "minor"
+        },
+        {
+          "time": "0:46:14",
+          "description": "Creature lets out a harsh cry",
+          "type": "minor"
+        },
+        {
+          "time": "0:53:26",
+          "description": "Bloody palm slaps the shower glass",
+          "type": "minor"
+        },
+        {
+          "time": "1:00:52",
+          "description": "Marcus catches Regan’s arm in the dark",
+          "type": "minor"
+        },
+        {
+          "time": "1:06:48",
+          "description": "The silo hatch gives way",
+          "type": "minor"
+        },
+        {
+          "time": "1:09:39",
+          "description": "Creature crashes into the silo",
+          "type": "major"
+        },
+        {
+          "time": "1:13:57",
+          "description": "Creature smashes into the car",
+          "type": "minor"
+        }
+      ]
+    },
+    {
+      "id": "tmdb-8329",
+      "title": "[Rec]",
+      "director": "Jaume Balagueró, Paco Plaza",
+      "year": "2007",
+      "runtime": "1:19:00",
+      "jumpScares": [
+        {
+          "time": "0:18:00",
+          "description": "Body plunges down the stairwell",
+          "type": "minor"
+        },
+        {
+          "time": "0:19:54",
+          "description": "Figure sprints past a doorway",
+          "type": "minor"
+        },
+        {
+          "time": "0:43:40",
+          "description": "Infected person rams the glass door",
+          "type": "minor"
+        },
+        {
+          "time": "0:48:15",
+          "description": "Little girl lunges at the officer",
+          "type": "minor"
+        },
+        {
+          "time": "0:49:01",
+          "description": "Infected woman leaps into the hall",
+          "type": "minor"
+        },
+        {
+          "time": "0:53:33",
+          "description": "Arm smashes through a pane of glass",
+          "type": "minor"
+        },
+        {
+          "time": "0:56:48",
+          "description": "Camera light finds an infected face",
+          "type": "minor"
+        },
+        {
+          "time": "1:05:14",
+          "description": "Attic hatch drops open",
+          "type": "minor"
+        },
+        {
+          "time": "1:05:51",
+          "description": "Boy’s face lunges at the camera",
+          "type": "major"
+        },
+        {
+          "time": "1:08:49",
+          "description": "Infected figure whips around at a noise",
+          "type": "minor"
+        },
+        {
+          "time": "1:10:25",
+          "description": "Ángela is yanked into the dark",
+          "type": "minor"
+        }
+      ]
+    },
+    {
+      "id": "tmdb-565",
+      "title": "The Ring",
+      "director": "Gore Verbinski",
+      "year": "2002",
+      "runtime": "1:55:00",
+      "jumpScares": [
+        {
+          "time": "0:06:02",
+          "description": "Movement mirrored in the TV screen",
+          "type": "minor"
+        },
+        {
+          "time": "0:07:28",
+          "description": "Hard cut to the TV as a door opens",
+          "type": "minor"
+        },
+        {
+          "time": "0:15:30",
+          "description": "Flash of a twisted face",
+          "type": "major"
+        },
+        {
+          "time": "0:18:15",
+          "description": "Reflection warps in the screen",
+          "type": "minor"
+        },
+        {
+          "time": "0:48:56",
+          "description": "Girl clamps onto Rachel’s arm",
+          "type": "minor"
+        },
+        {
+          "time": "0:56:49",
+          "description": "Horse snorts",
+          "type": "minor"
+        },
+        {
+          "time": "1:15:29",
+          "description": "Centipede scurries out of the papers",
+          "type": "minor"
+        },
+        {
+          "time": "1:30:52",
+          "description": "Hand grabs Rachel in the well",
+          "type": "minor"
+        },
+        {
+          "time": "1:41:53",
+          "description": "Girl lurches forward at Noah",
+          "type": "minor"
+        }
+      ]
+    },
+    {
+      "id": "sample-a-quiet-evening",
+      "title": "Sample: A Quiet Evening",
+      "year": "2023"
+    },
+    {
+      "id": "sample-the-hollow-house",
+      "title": "Sample: The Hollow House",
+      "director": "Sample Director",
+      "year": "2024",
+      "runtime": "1:35:00",
+      "jumpScares": [
+        {
+          "time": "0:12:30",
+          "description": "A cat leaps from the cupboard",
+          "type": "minor"
+        },
+        {
+          "time": "0:47:05",
+          "description": "Face at the window — behind the café sign",
+          "type": "major"
+        },
+        {
+          "time": "1:21:40",
+          "description": "The cellar door bursts open",
+          "type": "major"
+        }
+      ]
+    },
+    {
+      "id": "sample-whispering-pines",
+      "title": "Sample: Whispering Pines",
+      "director": "Sample Director",
+      "year": "2025",
+      "runtime": "1:28:00",
+      "jumpScares": [
+        {
+          "time": "0:33:15",
+          "description": "Branch snaps right behind the camper",
+          "type": "minor"
+        }
+      ]
+    },
+    {
+      "id": "tmdb-694",
+      "title": "The Shining",
+      "director": "Stanley Kubrick",
+      "year": "1980",
+      "runtime": "2:24:00",
+      "jumpScares": [
+        {
+          "time": "0:50:08",
+          "description": "Flashes of the murdered twins",
+          "type": "minor"
+        },
+        {
+          "time": "2:08:40",
+          "description": "Jack strikes from behind a pillar",
+          "type": "minor"
+        },
+        {
+          "time": "2:12:52",
+          "description": "Bloodied guest greets Wendy",
+          "type": "minor"
+        }
+      ]
+    },
+    {
+      "id": "tmdb-745",
+      "title": "The Sixth Sense",
+      "director": "M. Night Shyamalan",
+      "year": "1999",
+      "runtime": "1:47:00",
+      "jumpScares": [
+        {
+          "time": "0:07:06",
+          "description": "Dark shape crosses behind the couple",
+          "type": "minor"
+        },
+        {
+          "time": "0:54:48",
+          "description": "Someone passes the bathroom door",
+          "type": "minor"
+        },
+        {
+          "time": "0:57:31",
+          "description": "Hanging figures at school",
+          "type": "minor"
+        },
+        {
+          "time": "1:03:24",
+          "description": "Boy crosses the hall at home",
+          "type": "minor"
+        },
+        {
+          "time": "1:03:37",
+          "description": "Boy turns, showing a head wound",
+          "type": "minor"
+        },
+        {
+          "time": "1:07:17",
+          "description": "Shop window shatters",
+          "type": "minor"
+        },
+        {
+          "time": "1:16:29",
+          "description": "Sick girl is inside the tent",
+          "type": "major"
+        },
+        {
+          "time": "1:21:42",
+          "description": "Hand grabs Cole from under the bed",
+          "type": "major"
+        }
+      ]
+    },
+    {
+      "id": "tmdb-1091",
+      "title": "The Thing",
+      "director": "John Carpenter",
+      "year": "1982",
+      "runtime": "1:49:00",
+      "jumpScares": [
+        {
+          "time": "0:29:39",
+          "description": "Dog lunges in the kennel",
+          "type": "minor"
+        },
+        {
+          "time": "1:05:37",
+          "description": "Shadow darts past the lab door",
+          "type": "minor"
+        },
+        {
+          "time": "1:13:37",
+          "description": "MacReady is jumped from behind",
+          "type": "minor"
+        },
+        {
+          "time": "1:15:22",
+          "description": "Chest splits open during defibrillation",
+          "type": "major"
+        },
+        {
+          "time": "1:22:58",
+          "description": "Blood sample leaps from the dish",
+          "type": "minor"
+        },
+        {
+          "time": "1:35:41",
+          "description": "Garry is grabbed from behind",
+          "type": "minor"
+        },
+        {
+          "time": "1:37:39",
+          "description": "Floor bursts open in the tunnel",
+          "type": "minor"
+        }
+      ]
+    },
+    {
+      "id": "tmdb-396535",
+      "title": "Train to Busan",
+      "director": "Sang-ho Yeon",
+      "year": "2016",
+      "runtime": "1:58:00",
+      "jumpScares": [
+        {
+          "time": "0:02:23",
+          "description": "Truck hits something with a bang",
+          "type": "minor"
+        },
+        {
+          "time": "0:31:25",
+          "description": "Man pounds on the carriage window",
+          "type": "minor"
+        },
+        {
+          "time": "1:30:03",
+          "description": "Zombie slams up against the glass",
+          "type": "minor"
+        },
+        {
+          "time": "1:50:43",
+          "description": "Charred zombie stirs",
+          "type": "minor"
+        }
+      ]
+    },
+    {
+      "id": "tmdb-458723",
+      "title": "Us",
+      "director": "Jordan Peele",
+      "year": "2019",
+      "runtime": "1:56:00",
+      "jumpScares": [
+        {
+          "time": "0:06:47",
+          "description": "Mechanical owl pops up in the funhouse",
+          "type": "minor"
+        },
+        {
+          "time": "0:18:15",
+          "description": "Masked Jason startles Zora",
+          "type": "minor"
+        },
+        {
+          "time": "0:27:38",
+          "description": "Frisbee flies past on the beach",
+          "type": "minor"
+        },
+        {
+          "time": "0:40:12",
+          "description": "Pounding at the front door",
+          "type": "minor"
+        },
+        {
+          "time": "0:40:47",
+          "description": "Masked face at Zora’s window",
+          "type": "minor"
+        },
+        {
+          "time": "0:43:51",
+          "description": "Crash as a boy scrambles into the room",
+          "type": "minor"
+        },
+        {
+          "time": "1:02:36",
+          "description": "Double steps out behind Jason",
+          "type": "minor"
+        },
+        {
+          "time": "1:20:50",
+          "description": "Double leaps at Adelaide",
+          "type": "minor"
+        },
+        {
+          "time": "1:23:05",
+          "description": "Double smashes in through the sunroof",
+          "type": "minor"
+        },
+        {
+          "time": "1:24:25",
+          "description": "Double lunges from the undergrowth",
+          "type": "minor"
+        },
+        {
+          "time": "1:31:11",
+          "description": "Mechanical owl pops up again",
+          "type": "minor"
+        }
+      ]
+    },
+    {
+      "id": "tmdb-82507",
+      "title": "V/H/S",
+      "director": "Matt Bettinelli-Olpin, David Bruckner, Tyler Gillett, Justin Martinez, Glenn McQuaid, Radio Silence, Joe Swanberg, Chad Villella, Ti West, Adam Wingard",
+      "year": "2012",
+      "runtime": "1:56:00",
+      "jumpScares": [
+        {
+          "time": "0:08:28",
+          "description": "Unexpected sight on entering a room",
+          "type": "minor"
+        },
+        {
+          "time": "0:23:46",
+          "description": "Sudden intrusion in the bathroom",
+          "type": "minor"
+        },
+        {
+          "time": "0:33:15",
+          "description": "Someone glimpsed in the dark basement",
+          "type": "minor"
+        },
+        {
+          "time": "1:19:37",
+          "description": "Small figure darts past in the background",
+          "type": "major"
+        },
+        {
+          "time": "1:21:59",
+          "description": "Camera flash lights up an unexpected visitor",
+          "type": "major"
+        },
+        {
+          "time": "1:26:25",
+          "description": "Face appears suddenly after the camera whirls",
+          "type": "major"
+        },
+        {
+          "time": "1:32:52",
+          "description": "Camera pans to someone standing nearby",
+          "type": "minor"
+        }
+      ]
+    }
+  ]
+}

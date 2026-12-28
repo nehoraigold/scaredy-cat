@@ -7,15 +7,22 @@ import 'package:scaredy_cat/domain/jump_scare.dart';
 import 'package:scaredy_cat/domain/movie.dart';
 
 abstract final class MovieJsonDecoder {
+  /// The top-level key that holds the films. The list sits under a key so
+  /// other top-level fields can be added later without breaking the app.
+  static const listKey = 'movies';
+
   /// Throws only [FormatException], so callers can map every decoding
   /// problem to a single failure.
   static List<Movie> decodeList(String body) => switch (jsonDecode(body)) {
-    final List<Object?> items => items.map(_decodeMovie).toList(),
-    _ => throw const FormatException('The movie list must be a JSON array'),
+    {listKey: final List<Object?> items} => items.map(_decodeMovie).toList(),
+    _ => throw const FormatException(
+      'The movie data must be an object with a "movies" array',
+    ),
   };
 
   static Movie _decodeMovie(Object? json) => switch (json) {
     final Map<String, Object?> fields && {'title': final String title} => Movie(
+      id: _decodeId(fields['id']),
       title: title,
       director: JsonField.optionalString(fields, 'director'),
       year: JsonField.optionalString(fields, 'year'),
@@ -25,6 +32,11 @@ abstract final class MovieJsonDecoder {
     _ => throw const FormatException(
       'A movie must be an object with a string "title"',
     ),
+  };
+
+  static String _decodeId(Object? json) => switch (json) {
+    final String id when id.isNotEmpty => id,
+    _ => throw const FormatException('A movie must have a non-empty string "id"'),
   };
 
   static Duration? _decodeRuntime(String? text) {
