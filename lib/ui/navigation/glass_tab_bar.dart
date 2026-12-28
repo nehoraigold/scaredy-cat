@@ -2,14 +2,16 @@ import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/glass_surface.dart';
 import 'package:scaredy_cat/ui/components/glass_tab.dart';
 import 'package:scaredy_cat/ui/components/glass_tint.dart';
+import 'package:scaredy_cat/ui/components/sliding_tab_pill.dart';
 import 'package:scaredy_cat/ui/navigation/app_destination.dart';
 import 'package:scaredy_cat/ui/theme/app_radius.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
 /// The glass capsule of tabs, one [GlassTab] per destination sharing the
-/// width equally. Our own widget rather than Material's `NavigationBar`,
-/// which can't put the selected pill around both icon and label.
+/// width equally over one [SlidingTabPill]. Our own widget rather than
+/// Material's `NavigationBar`, which can't put the selected pill around both
+/// icon and label.
 class GlassTabBar extends StatelessWidget {
   const GlassTabBar({
     required this.destinations,
@@ -34,7 +36,19 @@ class GlassTabBar extends StatelessWidget {
       constraints: const BoxConstraints(minHeight: AppSizes.dock),
       child: Padding(
         padding: EdgeInsets.all(AppSpacing.tabBarPadding + _edge),
-        child: IntrinsicHeight(child: Row(children: _tabs())),
+        child: IntrinsicHeight(
+          child: Stack(
+            children: [
+              Positioned.fill(
+                child: SlidingTabPill(
+                  selectedIndex: selectedIndex,
+                  count: destinations.length,
+                ),
+              ),
+              Row(children: _tabs()),
+            ],
+          ),
+        ),
       ),
     ),
   );
