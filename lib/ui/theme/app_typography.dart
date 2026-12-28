@@ -67,7 +67,7 @@ abstract final class AppTypography {
   /// `mm:ss`, so it's smaller to fit inside the timer ring unscaled.
   static const TextStyle countdownLong = TextStyle(
     fontFamily: displayFamily,
-    fontSize: 80,
+    fontSize: 76,
     fontWeight: FontWeight.w700,
     letterSpacing: -1,
     height: 1.12,

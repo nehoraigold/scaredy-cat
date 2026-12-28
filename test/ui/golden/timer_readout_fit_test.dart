@@ -35,7 +35,7 @@ void main() {
     _expectUnscaled(tester, find.text('Elapsed 0:36:24'));
   });
 
-  testWidgets('AC-23: 1:23:45 is 80 and narrower than 270, unscaled', (
+  testWidgets('AC-23: 1:23:45 is 76 and narrower than 270, unscaled', (
     tester,
   ) async {
     final long = movieWithScaresAt('Long', [
@@ -44,7 +44,7 @@ void main() {
     await startOnMockupPhone(tester, long);
 
     final number = find.text('1:23:45');
-    expect(drawnStyle(tester, '1:23:45').fontSize, 80);
+    expect(drawnStyle(tester, '1:23:45').fontSize, 76);
     expect(
       _naturalWidth(tester, number),
       lessThan(AppSizes.timerReadout.width),

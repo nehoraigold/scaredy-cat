@@ -116,11 +116,11 @@ void main() {
     expect(style.color, theme.colorScheme.onSurface);
   });
 
-  test('#202 AC-15, AC-23: the countdown is 100/w700, h:mm:ss is 80, both '
+  test('#202 AC-15, AC-23: the countdown is 100/w700, h:mm:ss is 76, both '
       'at -1 spacing, 1.12 high, with tabular figures', () {
     for (final (style, size) in [
       (AppTypography.countdown, 100.0),
-      (AppTypography.countdownLong, 80.0),
+      (AppTypography.countdownLong, 76.0),
     ]) {
       expect(style.fontFamily, AppTypography.displayFamily);
       expect(style.fontSize, size);
