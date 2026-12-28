@@ -2,7 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/glass_tab.dart';
 import 'package:scaredy_cat/ui/navigation/movie_search_dock.dart';
-import 'package:scaredy_cat/ui/screens/about_screen.dart';
+import 'package:scaredy_cat/ui/screens/settings_screen/about_menu_card.dart';
 import 'package:scaredy_cat/ui/theme/app_glass_colors.dart';
 import 'package:scaredy_cat/ui/theme/app_glass_typography.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
@@ -80,11 +80,11 @@ void main() {
 
     useReduceMotionSetting(tester, reduceMotionSettings.values.first);
     await tester.pump();
-    await startSwitchTo(tester, 'About');
+    await startSwitchTo(tester, 'Movies');
     await tester.pumpAndSettle();
 
     expect(tester.takeException(), isNull);
-    expect(isShown('About'), isTrue);
+    expect(isShown('Movies'), isTrue);
     expect(isShown('Settings'), isFalse);
   });
 
@@ -111,9 +111,12 @@ void main() {
     final semantics = tester.ensureSemantics();
     await _pumpApp(tester);
 
-    await startSwitchTo(tester, 'About');
+    await startSwitchTo(tester, 'Settings');
 
-    expect(find.bySemanticsLabel(AboutScreen.body), findsOneWidget);
+    expect(
+      find.bySemanticsLabel(RegExp('^${AboutMenuCard.title}')),
+      findsOneWidget,
+    );
     expect(find.bySemanticsLabel(SampleMovies.haunting.title), findsNothing);
     for (final tab in tabScreens.keys) {
       final node = tester.getSemantics(
@@ -122,7 +125,7 @@ void main() {
           matching: find.byType(GlassTab),
         ),
       );
-      expect(node, isSemantics(isButton: true, isSelected: tab == 'About'));
+      expect(node, isSemantics(isButton: true, isSelected: tab == 'Settings'));
     }
     semantics.dispose();
   });
@@ -136,7 +139,7 @@ void main() {
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     await _pumpApp(tester);
 
-    for (final tab in ['About', 'Settings', 'Movies']) {
+    for (final tab in ['Settings', 'Movies']) {
       await startSwitchTo(tester, tab);
       await tester.pump(AppMotion.move);
       expect(pillRect(tester), cellRect(tester, tab));

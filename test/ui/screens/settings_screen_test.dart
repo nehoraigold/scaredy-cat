@@ -8,6 +8,7 @@ import 'package:scaredy_cat/ui/components/status_card.dart';
 import 'package:scaredy_cat/ui/components/status_view.dart';
 import 'package:scaredy_cat/ui/screens/settings_area_screen.dart';
 import 'package:scaredy_cat/ui/screens/settings_screen.dart';
+import 'package:scaredy_cat/ui/screens/settings_screen/about_menu_card.dart';
 import 'package:scaredy_cat/ui/settings/settings_area.dart';
 import 'package:scaredy_cat/ui/settings/settings_menu.dart';
 import 'package:scaredy_cat/ui/settings/settings_platform.dart';
@@ -27,19 +28,21 @@ Finder _inRow(String title, Finder finder) => find.descendant(
 
 void main() {
   testWidgets('AC-1: one row per area, in order, each with its glyph, title '
-      'and chevron, in one card', (tester) async {
+      'and chevron, in one card, then About in its own', (tester) async {
     await pumpSettings(tester, mockupSettingsMenu);
 
-    expect(find.byType(DividedCard), findsOneWidget);
+    expect(find.byType(DividedCard), findsNWidgets(2));
     expect(_rows(tester).map((row) => row.title), [
       'Warnings',
       'Spoilers',
       'Display & Motion',
+      AboutMenuCard.title,
     ]);
     expect(_rows(tester).map((row) => row.glyph), [
       AppGlyph.vibrate,
       AppGlyph.eyeOff,
       AppGlyph.moon,
+      AppGlyph.about,
     ]);
     for (final title in ['Warnings', 'Spoilers', 'Display & Motion']) {
       expect(_inRow(title, findGlyph(AppGlyph.rowChevron)), findsOneWidget);
@@ -105,36 +108,32 @@ void main() {
     expect(_inRow('Live', find.text('On')), findsOneWidget);
 
     value.value = 'Later';
-    await tapBarTab(tester, 'About');
+    await tapBarTab(tester, 'Movies');
     await tapBarTab(tester, SettingsScreen.heading);
     expect(_inRow('Live', find.text('Later')), findsOneWidget);
   });
 
-  testWidgets('AC-10: no areas shows today\'s empty state and no card', (
-    tester,
-  ) async {
+  testWidgets('#248 E-4: no areas shows the title, then only the About '
+      'card, and no empty state', (tester) async {
     await pumpSettings(tester, SettingsMenu.empty);
 
-    final view = tester.widget<StatusView>(find.byType(StatusView));
-    expect(view.title, 'Nothing to adjust yet');
-    expect(view.detail, 'Settings will appear here as they are added.');
-    expect(view.leading, isNull);
-    expect(view.action, isNull);
-    expect(find.byType(DividedCard), findsNothing);
+    expect(find.byType(StatusView), findsNothing);
+    expect(find.text('Nothing to adjust yet'), findsNothing);
+    expect(find.byType(DividedCard), findsOneWidget);
+    expect(_rows(tester).map((row) => row.title), [AboutMenuCard.title]);
     expect(find.byType(StatusCard), findsNothing);
     expect(find.text(SettingsScreen.heading), findsWidgets);
   });
 
-  testWidgets('AC-10: a menu whose every area is filtered out is empty too', (
-    tester,
-  ) async {
+  testWidgets('AC-10: a menu whose every area is filtered out shows only '
+      'About', (tester) async {
     final menu = SettingsMenu.of([
       (_) => sampleArea('Gone', sections: [sampleSection('S', rowCount: 0)]),
     ], const SettingsPlatform(platform: TargetPlatform.iOS, isWeb: false));
     await pumpSettings(tester, menu);
 
-    expect(find.byType(StatusView), findsOneWidget);
-    expect(find.byType(DividedCard), findsNothing);
+    expect(find.byType(StatusView), findsNothing);
+    expect(_rows(tester).map((row) => row.title), [AboutMenuCard.title]);
   });
 
   testWidgets('AC-11: the menu shows no save error card', (tester) async {
@@ -160,14 +159,15 @@ void main() {
 
     await app.systemBack(tester);
     expect(find.byType(SettingsAreaScreen), findsNothing);
-    expect(find.byType(SettingsAreaRow).hitTestable(), findsNWidgets(3));
+    // The menu's three areas, then About.
+    expect(find.byType(SettingsAreaRow).hitTestable(), findsNWidgets(4));
   });
 
   testWidgets('E-12: the default app builds without a backend and shows the '
-      'empty state', (tester) async {
+      'About card', (tester) async {
     await pumpSettings(tester, SettingsMenu.empty);
 
     expect(tester.takeException(), isNull);
-    expect(find.text(SettingsScreen.emptyTitle), findsOneWidget);
+    expect(find.byType(AboutMenuCard), findsOneWidget);
   });
 }

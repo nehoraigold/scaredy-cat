@@ -56,7 +56,8 @@ void main() {
     await tester.tap(_back);
     await tester.pumpAndSettle();
     expect(find.byType(SettingsAreaScreen), findsNothing);
-    expect(find.byType(SettingsAreaRow).hitTestable(), findsNWidgets(3));
+    // The menu's three areas, then About.
+    expect(find.byType(SettingsAreaRow).hitTestable(), findsNWidgets(4));
 
     await openArea(tester, 'Spoilers');
     await app.systemBack(tester);

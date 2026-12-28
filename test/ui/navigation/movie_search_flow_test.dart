@@ -33,7 +33,7 @@ void main() {
   ) async {
     await AppHarness(SampleMovies.two).pump(tester);
 
-    for (final tab in ['Settings', 'About', 'Movies']) {
+    for (final tab in ['Settings', 'Movies']) {
       await tapTab(tester, tab);
       final tabs = tester.getRect(find.byType(GlassTabBar));
       expect(tester.getRect(_searchButton).left, greaterThan(tabs.right));

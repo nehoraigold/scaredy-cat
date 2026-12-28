@@ -20,9 +20,9 @@ Future<void> tapTab(WidgetTester tester, String label) async {
   await tester.pumpAndSettle();
 }
 
-/// Leaves Movies for About and comes back.
-Future<void> roundTripThroughAbout(WidgetTester tester) async {
-  await tapTab(tester, 'About');
+/// Leaves Movies for Settings and comes back.
+Future<void> roundTripThroughSettings(WidgetTester tester) async {
+  await tapTab(tester, 'Settings');
   await tapTab(tester, 'Movies');
 }
 

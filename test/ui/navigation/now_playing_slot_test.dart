@@ -2,7 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/navigation/glass_tab_bar.dart';
 import 'package:scaredy_cat/ui/navigation/now_playing_slot.dart';
-import 'package:scaredy_cat/ui/screens/about_screen.dart';
+import 'package:scaredy_cat/ui/screens/settings_screen.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 
 import '../../fakes/sample_movies.dart';
@@ -43,8 +43,8 @@ void main() {
       tester.getTopLeft(navigationBar).dy,
     );
 
-    await _tapTab(tester, 'About');
-    expect(find.byType(AboutScreen), findsOneWidget);
+    await _tapTab(tester, 'Settings');
+    expect(find.byType(SettingsScreen), findsOneWidget);
     expect(nowPlayingBar, findsOneWidget);
   });
 
@@ -135,7 +135,7 @@ void main() {
   ) async {
     await playThenLeave(tester);
 
-    await _tapTab(tester, 'About');
+    await _tapTab(tester, 'Settings');
     await _tapTab(tester, 'Movies');
 
     expect(find.text('02:05'), findsOneWidget);

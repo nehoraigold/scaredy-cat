@@ -20,4 +20,11 @@ void main() {
     expect(spacing, isNot(contains('screenTop')));
     expect(_aboutSource, isNot(contains('screenTop')));
   });
+
+  test('#248 E-10: the About title spacing roles are gone', () {
+    final spacing = File('lib/ui/theme/app_spacing.dart').readAsStringSync();
+
+    expect(spacing, isNot(contains('aboutTitleTop')));
+    expect(spacing, isNot(contains('aboutTitleBottom')));
+  });
 }
