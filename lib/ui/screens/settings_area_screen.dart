@@ -1,11 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/bottom_fade.dart';
-import 'package:scaredy_cat/ui/components/now_playing_bar.dart';
-import 'package:scaredy_cat/ui/components/screen_background.dart';
 import 'package:scaredy_cat/ui/components/screen_header.dart';
 import 'package:scaredy_cat/ui/components/settings_section_view.dart';
-import 'package:scaredy_cat/ui/navigation/floating_bottom_bar.dart';
-import 'package:scaredy_cat/ui/navigation/now_playing_slot.dart';
+import 'package:scaredy_cat/ui/navigation/now_playing_screen_frame.dart';
 import 'package:scaredy_cat/ui/screens/settings_area_screen/settings_save_error_card.dart';
 import 'package:scaredy_cat/ui/settings/settings_area.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
@@ -27,19 +23,8 @@ class SettingsAreaScreen extends StatelessWidget {
   );
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    extendBody: true,
-    body: ScreenBackground(
-      child: Stack(
-        fit: StackFit.expand,
-        children: [_content(context), const BottomFade()],
-      ),
-    ),
-    // An area has no tab bar, so the now-playing bar sits where it would.
-    bottomNavigationBar: const FloatingBottomBar(
-      child: NowPlayingSlot(gapBelow: NowPlayingBar.noGap),
-    ),
-  );
+  Widget build(BuildContext context) =>
+      NowPlayingScreenFrame(child: _content(context));
 
   Widget _content(BuildContext context) {
     final bottom = AppSpacing.screenEdge + MediaQuery.paddingOf(context).bottom;

@@ -132,11 +132,10 @@ abstract final class AppSpacing {
   static const double statusCardGap = 14;
   static const double statusAnswerGap = sm;
 
-  /// On About: above the cat, above and below the title, and above the
-  /// build info.
-  static const double aboutCatTop = 12;
-  static const double aboutTitleTop = 16;
-  static const double aboutTitleBottom = 14;
+  /// On About: between the header and the cat, between the cat and the
+  /// body, and above the build info.
+  static const double aboutCatTop = 28;
+  static const double aboutCatBottom = 20;
   static const double aboutBuildInfoTop = xl;
 
   /// Below the timer's play/pause control, above the bottom safe area: the
