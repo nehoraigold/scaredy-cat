@@ -49,7 +49,7 @@ Future<void> _openMenu(WidgetTester tester) async {
 
 void main() {
   testGolden(
-    '#191 AC-36: a long title keeps Back, title and End in the header',
+    '#191 AC-36: a long title keeps Back, title and "…" in the header',
     goldenFile: 'goldens/movie_screen_end_long_title.png',
     subject: find.byType(MovieScreen),
     pumpState: (tester) => _play(tester, _longTitle),
