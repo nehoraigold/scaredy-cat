@@ -5,6 +5,7 @@ import 'package:scaredy_cat/domain/preference_store_failure.dart';
 import 'package:scaredy_cat/ui/components/app_card.dart';
 import 'package:scaredy_cat/ui/components/app_glyph.dart';
 import 'package:scaredy_cat/ui/components/glyph_icon.dart';
+import 'package:scaredy_cat/ui/components/settings_switch.dart';
 import 'package:scaredy_cat/ui/components/status_card.dart';
 import 'package:scaredy_cat/ui/screens/settings_screen/settings_save_error_card.dart';
 import 'package:scaredy_cat/ui/settings/settings_section.dart';
@@ -31,7 +32,7 @@ Future<void> _fail(SettingsSaveStatus status) =>
     status.save(() async => throw const PreferenceWriteFailure());
 
 bool _switchValue(WidgetTester tester) =>
-    tester.widget<Switch>(find.byType(Switch)).value;
+    tester.widget<SettingsSwitch>(find.byType(SettingsSwitch)).value;
 
 void main() {
   testWidgets('AC-14, #254 AC-10: a failed save shows the warning card above '
@@ -47,7 +48,13 @@ void main() {
       tester.widget<GlyphIcon>(findGlyph(AppGlyph.scareWarning)).color,
       scheme.error,
     );
-    expect(find.byType(AppCard), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byType(StatusCard),
+        matching: find.byType(AppCard),
+      ),
+      findsOneWidget,
+    );
     expect(
       tester.getBottomLeft(find.byType(StatusCard)).dy,
       lessThan(tester.getTopLeft(find.text('Alerts')).dy),
@@ -88,7 +95,7 @@ void main() {
     expect(find.text(_errorText), findsNothing);
   });
 
-  testWidgets('AC-15: a failed write moves the switch, reverts it, '
+  testWidgets('AC-15, #203 AC-16: a failed write moves the switch, reverts it, '
       'and shows the card', (tester) async {
     final store = InMemoryPreferenceStore()..failWrites = true;
     final setting = SampleSetting(store);
@@ -105,9 +112,8 @@ void main() {
     expect(find.text(_errorText), findsOneWidget);
   });
 
-  testWidgets('a working write keeps the new value and shows no card', (
-    tester,
-  ) async {
+  testWidgets('#203 AC-15: a working write keeps the new value and shows '
+      'no card', (tester) async {
     final setting = SampleSetting(InMemoryPreferenceStore());
     addTearDown(setting.dispose);
     await pumpSettingsScreen(tester, [_sampleSection], setting: setting);
