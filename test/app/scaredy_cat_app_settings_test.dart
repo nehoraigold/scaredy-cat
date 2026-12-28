@@ -24,6 +24,7 @@ ScaredyCatApp _withDefaults(ScaredyCatApp built) => ScaredyCatApp(
   createAppVisibility: built.createAppVisibility,
   createAutoEndTimer: built.createAutoEndTimer,
   preferenceStore: built.preferenceStore,
+  screenWakeLock: built.screenWakeLock,
 );
 
 void main() {

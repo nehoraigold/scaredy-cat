@@ -15,6 +15,7 @@ import '../fakes/in_memory_preference_store.dart';
 import '../fakes/recording_background_warning_scheduler.dart';
 import '../fakes/recording_haptic_device.dart';
 import '../fakes/recording_jump_scare_alert.dart';
+import '../fakes/recording_screen_wake_lock.dart';
 import '../fakes/recording_tap_feedback.dart';
 
 /// [ScaredyCatApp] built over fakes, so tests control time and observe alerts.
@@ -31,6 +32,7 @@ class AppHarness {
   final backgroundWarningScheduler = RecordingBackgroundWarningScheduler();
 
   final preferenceStore = InMemoryPreferenceStore();
+  final screenWakeLock = RecordingScreenWakeLock();
 
   /// Shown on About. Set it before [pump].
   BuildInfo buildInfo = BuildInfo.unknown;
@@ -80,6 +82,7 @@ class AppHarness {
       return timer;
     },
     preferenceStore: preferenceStore,
+    screenWakeLock: screenWakeLock,
     buildInfo: buildInfo,
     settingsMenu: settingsMenu,
   );

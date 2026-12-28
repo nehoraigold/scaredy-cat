@@ -40,11 +40,14 @@ void main() {
     await watchMovie(tester);
     app.visibility.hide();
 
+    final firstMount = app.createdVisibilities.toList();
+
     await app.remount(tester);
 
-    expect(app.createdVisibilities.first.isDisposed, isTrue);
-    expect(app.createdVisibilities, hasLength(2));
-    expect(app.visibility.isDisposed, isFalse);
+    final secondMount = app.createdVisibilities.skip(firstMount.length);
+    expect(firstMount.every((visibility) => visibility.isDisposed), isTrue);
+    expect(secondMount, hasLength(firstMount.length));
+    expect(secondMount.any((visibility) => visibility.isDisposed), isFalse);
     expect(app.backgroundWarningScheduler.pending, isEmpty);
   });
 }

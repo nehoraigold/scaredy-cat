@@ -21,7 +21,7 @@ Duration _sheetDuration(WidgetTester tester, Finder finder) =>
     AppMotion.duration(tester.element(finder.first), AppMotion.sheet);
 
 Future<void> _choose(WidgetTester tester, {required bool reduced}) async {
-  await preferenceOf(tester).choose(reduced: reduced);
+  await preferenceOf(tester).choose(value: reduced);
   await tester.pump();
 }
 

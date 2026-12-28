@@ -61,8 +61,14 @@ Future<void> tapReduceMotion(WidgetTester tester) async {
   await tester.pumpAndSettle();
 }
 
-bool switchValue(WidgetTester tester) =>
-    tester.widget<SettingsSwitch>(find.byType(SettingsSwitch)).value;
+/// [matching] inside the Reduce motion row, apart from the area's other rows.
+Finder inReduceMotionRow(Finder matching) =>
+    find.descendant(of: find.byType(ReduceMotionRow), matching: matching);
+
+/// The Reduce motion switch's value.
+bool switchValue(WidgetTester tester) => tester
+    .widget<SettingsSwitch>(inReduceMotionRow(find.byType(SettingsSwitch)))
+    .value;
 
 /// What `AppMotion` says at the first widget [finder] matches.
 bool isReducedAt(WidgetTester tester, Finder finder) =>

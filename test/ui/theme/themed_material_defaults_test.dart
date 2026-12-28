@@ -16,6 +16,7 @@ import '../../fakes/in_memory_preference_store.dart';
 import '../../fakes/recording_background_warning_scheduler.dart';
 import '../../fakes/recording_haptic_device.dart';
 import '../../fakes/recording_jump_scare_alert.dart';
+import '../../fakes/recording_screen_wake_lock.dart';
 import '../../fakes/recording_tap_feedback.dart';
 import 'contrast_ratio.dart';
 
@@ -85,6 +86,7 @@ void main() {
         createAppVisibility: FakeAppVisibility.new,
         createAutoEndTimer: FakeOneShotTimer.new,
         preferenceStore: InMemoryPreferenceStore(),
+        screenWakeLock: RecordingScreenWakeLock(),
       ),
     );
     await tester.pump();
