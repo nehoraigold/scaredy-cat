@@ -12,6 +12,7 @@ import 'package:scaredy_cat/ui/components/now_playing_toggle.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
+import '../pressed_fill_probe.dart';
 import '../record_platform_messages.dart';
 import 'component_harness.dart';
 import 'now_playing_bar_harness.dart';
@@ -113,10 +114,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(calls, isEmpty);
-    final ink = tester.widget<InkResponse>(
-      find.descendant(of: _toggle, matching: find.byType(InkResponse)),
-    );
-    expect(ink.enableFeedback, isFalse);
+    expect(silentInkIn(tester, _toggle).enableFeedback, isFalse);
   });
 
   testWidgets('E-8: with a long title at 2x text the toggle stays 48 dp and '
