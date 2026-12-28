@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 
+import '../../fakes/scare_at.dart';
 import '../navigation/now_playing_slot_motion_harness.dart';
 import 'movie_fade_harness.dart';
 
@@ -37,7 +38,9 @@ void main() {
   testWidgets('#294 AC-13: the fade follows the bar out and back in, '
       'frame by frame', (tester) async {
     usePhone(tester, _phone);
-    final app = await openLongMovie(tester, barShowing: true);
+    // The short list keeps the fade at the bar area, so only the bar moves it.
+    final movie = movieWithScaresAt('Short Film', [seconds(60)]);
+    final app = await openLongMovie(tester, barShowing: true, movie: movie);
     final withBar = fadeRect(tester).height;
 
     await endSession(tester, app);

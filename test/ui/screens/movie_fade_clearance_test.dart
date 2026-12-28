@@ -89,18 +89,52 @@ void main() {
     });
   }
 
-  testWidgets('#294 AC-16: the fade stays pinned while scrolling', (
-    tester,
-  ) async {
+  testWidgets('#294 AC-16: the fade stays pinned to the bottom while '
+      'scrolling', (tester) async {
     usePhone(tester, _phone);
     await openLongMovie(tester, barShowing: true);
-    final before = fadeRect(tester);
 
     await tester.drag(movieScrollable, const Offset(0, -150));
     await tester.pumpAndSettle();
 
-    expect(fadeRect(tester), before);
-    expect(before.bottom, _phone.height);
+    expect(fadeRect(tester).bottom, _phone.height);
+  });
+
+  testWidgets('#294 review: the fade is full at the top of a long list', (
+    tester,
+  ) async {
+    usePhone(tester, _phone);
+    await openLongMovie(tester, barShowing: true);
+
+    expect(fadeRect(tester).height, AppSizes.bottomFadeHeight);
+  });
+
+  testWidgets('#294 review: the fade shrinks gradually near the end and '
+      'grows back when scrolling up', (tester) async {
+    usePhone(tester, _phone);
+    await openLongMovie(tester, barShowing: true);
+    await scrollToEnd(tester);
+    final barArea = bodyBottomPadding(tester);
+
+    await tester.drag(movieScrollable, const Offset(0, 60));
+    await tester.pumpAndSettle();
+    final partway = fadeRect(tester).height;
+    expect(partway, greaterThan(barArea));
+    expect(partway, lessThan(AppSizes.bottomFadeHeight));
+
+    await tester.drag(movieScrollable, const Offset(0, 400));
+    await tester.pumpAndSettle();
+    expect(fadeRect(tester).height, AppSizes.bottomFadeHeight);
+  });
+
+  testWidgets('#294 review: a list that fits has only the bar-area fade', (
+    tester,
+  ) async {
+    usePhone(tester, _phone);
+    final movie = movieWithScaresAt('Short Film', [seconds(60)]);
+    await openLongMovie(tester, barShowing: true, movie: movie);
+
+    expect(fadeRect(tester).height, bodyBottomPadding(tester));
   });
 
   testWidgets('#294 AC-18: the movie details still build', (tester) async {
