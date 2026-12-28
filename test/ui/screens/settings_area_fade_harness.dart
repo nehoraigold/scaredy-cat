@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/settings_section_view.dart';
@@ -5,6 +7,7 @@ import 'package:scaredy_cat/ui/screens/settings_area_screen.dart';
 import 'package:scaredy_cat/ui/screens/settings_screen.dart';
 import 'package:scaredy_cat/ui/settings/settings_area.dart';
 import 'package:scaredy_cat/ui/settings/settings_menu.dart';
+import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 
 import '../app_harness.dart';
 import '../navigation/now_playing_harness.dart';
@@ -63,6 +66,14 @@ Future<void> scrollAreaToEnd(WidgetTester tester) async {
 Rect areaFadeRect(WidgetTester tester) => fadeRectIn(tester, _areaScreen);
 
 double areaBarArea(WidgetTester tester) => barAreaIn(tester, _areaScreen);
+
+/// The fade height the rule gives for the current scroll offset: the bar
+/// area grown by the content below, up to full height.
+double expectedAreaFade(WidgetTester tester) {
+  final barArea = areaBarArea(tester);
+  final grown = barArea + areaPosition(tester).extentAfter;
+  return math.max(barArea, math.min(grown, AppSizes.bottomFadeHeight));
+}
 
 Rect lastCardRect(WidgetTester tester) => tester.getRect(
   find
