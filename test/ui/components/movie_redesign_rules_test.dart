@@ -11,6 +11,8 @@ const _redesigned = [
   'ui/components/bottom_fade.dart',
   'ui/components/jump_scare_tile.dart',
   'ui/components/jump_scare_type_style.dart',
+  'ui/components/now_playing_bar.dart',
+  'ui/components/now_playing_toggle.dart',
   'ui/components/scare_summary.dart',
   'ui/components/switch_movie_sheet.dart',
   'ui/navigation/floating_bottom_bar.dart',
