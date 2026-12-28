@@ -16,6 +16,20 @@ const barTitle = 'The Haunting';
 ScareCountdown secondsLeft(int value) =>
     ScareCountdown.until(seconds(value), elapsed: Duration.zero);
 
+/// The bar's semantics label while playing with 2:05 to the next scare.
+const playingLabel =
+    'Now playing: $barTitle. Next warning in, 2 minutes 5 seconds. '
+    'Opens the movie.';
+
+/// Every bar state, by name, for tests that must hold in all of them.
+final barStates = <String, (PlaybackStatus, ScareCountdown?)>{
+  'playing': (PlaybackStatus.playing, secondsLeft(125)),
+  'imminent': (PlaybackStatus.playing, secondsLeft(9)),
+  'paused': (PlaybackStatus.paused, secondsLeft(125)),
+  'no more warnings': (PlaybackStatus.playing, null),
+  'finished': (PlaybackStatus.finished, null),
+};
+
 /// Pumps a [NowPlayingBar] whose phase is derived from [status] and
 /// [countdown] the way the app derives it.
 Future<void> pumpBar(
