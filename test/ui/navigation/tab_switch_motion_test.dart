@@ -118,6 +118,8 @@ void main() {
     tester,
   ) async {
     await _pumpApp(tester);
+    // #229: let the list's fade-in from loading finish first.
+    await tester.pumpAndSettle();
 
     await startSwitchTo(tester, 'Movies');
 

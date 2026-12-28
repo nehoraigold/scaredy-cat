@@ -67,7 +67,8 @@ void main() {
       pending,
     ]);
     await tester.pumpWidget(MainScreenHarness(reader));
-    await tester.pump();
+    // #229: each state change cross-fades.
+    await tester.pumpAndSettle();
 
     await tester.tap(_retry);
     await tester.pump();
@@ -75,7 +76,7 @@ void main() {
     expect(reader.callCount, 2);
     expect(find.byType(MovieListLoadingView), findsOneWidget);
     pending.complete(SampleMovies.two);
-    await tester.pump();
+    await tester.pumpAndSettle();
     expect(find.text(SampleMovies.haunting.title), findsOneWidget);
     // #159 E-4: only the header's cat is left once the list loads.
     expect(findLogo(LogoExpression.frustrated), findsNothing);

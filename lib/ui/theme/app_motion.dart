@@ -12,8 +12,14 @@ abstract final class AppMotion {
   /// Pressed-state color and switches.
   static const Duration quick = Duration(milliseconds: 120);
 
-  /// Tab and route position changes, expand and collapse.
+  /// Tab position changes, expand and collapse.
   static const Duration move = Duration(milliseconds: 250);
+
+  /// A pushed screen entering.
+  static const Duration screenEnter = Duration(milliseconds: 350);
+
+  /// A pushed screen leaving.
+  static const Duration screenExit = Duration(milliseconds: 250);
 
   /// Modal sheet in and out.
   static const Duration sheet = Duration(milliseconds: 300);

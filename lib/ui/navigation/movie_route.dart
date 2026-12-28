@@ -1,10 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/domain/movie.dart';
+import 'package:scaredy_cat/ui/navigation/screen_slide_route.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 
 /// The page that shows one movie, pushed over the app shell. Opening it
 /// never changes playback: only Watch Movie does.
-class MovieRoute extends MaterialPageRoute<void> {
+class MovieRoute extends ScreenSlideRoute<void> {
   MovieRoute._(Movie movie) : super(builder: (_) => MovieScreen(movie));
 
   /// Pushes [movie]'s screen, unless this context's route is no longer on

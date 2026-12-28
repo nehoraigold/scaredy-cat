@@ -21,6 +21,10 @@ abstract final class AppSizes {
 
   /// The round glass back button in `ScreenHeader`.
   static const double backButton = 48;
+
+  /// The strip along a pushed screen's start edge where the iOS back swipe
+  /// begins, as wide as Cupertino's.
+  static const double backSwipeEdge = 20;
   static const double playbackControl = 88;
   static const double playbackControlIcon = 40;
   static const double statusCardIcon = 30;
