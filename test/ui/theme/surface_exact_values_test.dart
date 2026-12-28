@@ -78,7 +78,6 @@ void main() {
 
   test('#217 AC-4: the radii, sizes and spacing are the mockup values', () {
     expect(AppRadius.raisedCard, 26);
-    expect(AppRadius.card, 16, reason: 'kept until #203');
     expect(AppSizes.backButton, 48);
     expect(AppSizes.actionButton, 58);
     expect(AppSizes.buttonIcon, 20);

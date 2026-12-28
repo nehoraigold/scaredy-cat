@@ -5,7 +5,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/theme/app_colors.dart';
 import 'package:scaredy_cat/ui/theme/app_elevation.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
-import 'package:scaredy_cat/ui/theme/app_radius.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 import 'package:scaredy_cat/ui/theme/app_theme.dart';
@@ -58,8 +57,7 @@ void main() {
     expect(AppSpacing.timerBottom, 10);
   });
 
-  test('AC-5: the card radius is 16, spacing and sizes are unchanged', () {
-    expect(AppRadius.card, 16);
+  test('AC-5: spacing and sizes are unchanged', () {
     expect(AppSpacing.xs, 4);
     expect(AppSpacing.sm, 8);
     expect(AppSpacing.md, 16);

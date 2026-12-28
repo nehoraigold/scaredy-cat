@@ -61,6 +61,14 @@ abstract final class AppTypography {
     fontFeatures: _tabular,
   );
 
+  /// A tab screen's title, such as "Settings".
+  static final TextStyle tabTitle = _display(
+    40,
+    FontWeight.w700,
+    letterSpacing: -1,
+    height: 1.05,
+  );
+
   /// A loading, error or empty state's title.
   static final TextStyle statusTitle = _display(
     24,

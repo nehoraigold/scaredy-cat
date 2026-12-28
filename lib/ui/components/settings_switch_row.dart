@@ -1,7 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/settings_row.dart';
+import 'package:scaredy_cat/ui/components/settings_switch.dart';
 
-/// An on/off setting. A tap on the row or on the switch flips [value] once.
+/// An on/off setting. A tap anywhere on the row, the switch included, flips
+/// [value] once.
 class SettingsSwitchRow extends StatelessWidget {
   const SettingsSwitchRow({
     required this.title,
@@ -21,6 +23,6 @@ class SettingsSwitchRow extends StatelessWidget {
     title: title,
     helpText: helpText,
     onTap: () => onChanged(!value),
-    trailing: Switch(value: value, onChanged: onChanged),
+    trailing: SettingsSwitch(value: value),
   );
 }

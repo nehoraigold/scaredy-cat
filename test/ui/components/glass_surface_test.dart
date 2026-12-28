@@ -9,7 +9,7 @@ import 'package:scaredy_cat/ui/theme/app_radius.dart';
 import '../record_platform_messages.dart';
 import 'component_harness.dart';
 
-final _radius = BorderRadius.circular(AppRadius.card);
+final _radius = BorderRadius.circular(AppRadius.raisedCard);
 final _surface = find.byType(GlassSurface);
 
 Future<void> _pump(

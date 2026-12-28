@@ -29,6 +29,16 @@ abstract final class AppContentTypography {
     letterSpacing: 0,
   );
 
+  /// A Settings row's title and its help text.
+  static const TextStyle settingTitle = TextStyle(
+    fontSize: 17,
+    height: 20 / 17,
+    fontWeight: FontWeight.w600,
+    letterSpacing: 0,
+  );
+
+  static const TextStyle settingHelp = rowDetail;
+
   /// A jump scare row's time, with tabular figures so the times line up, and
   /// its type label.
   static const TextStyle scareTime = TextStyle(
