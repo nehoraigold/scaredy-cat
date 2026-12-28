@@ -62,6 +62,7 @@ The lint baseline is `flutter_lints` 6 (`lints` 6.x `recommended` plus the Flutt
 | Layers, `lib/` folders, file size, one-way imports | `test/architecture_test.dart` |
 | No `TODO` without an issue number | `test/architecture_test.dart` |
 | No hard-coded design values in widgets | `test/design_token_rules_test.dart` |
+| Reduce motion read only through `AppMotion` | `test/design_token_rules_test.dart` |
 | **Review only** | SOLID, function size, naming quality, *why*-not-*what* comments, no magic values, thin widgets |
 
 Rules left out on purpose:
@@ -138,6 +139,10 @@ The time to the next jump scare and whether it is imminent come only from `Scare
 The timer's phase comes only from PlaybackPhase.of and its label only from PlaybackPhaseLabel, so the countdown hero and the now-playing bar always agree (why: #70).
 
 Glass and its shadow are drawn only by GlassSurface: a grouped backdrop blur then saturation, or a solid fill when MediaQuery.highContrastOf is set; glass tints are the mockups' exact opacities, the text on them is checked by test against the brightest blurred content a tab can put behind them; every other shadow and top-edge highlight comes from an AppElevation SurfaceDepth drawn by RaisedSurface, and ColorScheme.shadow stays transparent (why: #70, #200, #201).
+
+Widgets learn about reduce motion only from AppMotion.duration and AppMotion.isReduced, the only callers of MediaQuery.disableAnimationsOf (checked by test/design_token_rules_test.dart), so an in-app setting overrides it once at the root (why: #227).
+
+Content that fades and rises in uses FadeRiseTransition; a leaving child only fades, takes no taps and leaves semantics at once (why: #227).
 
 The card look comes only from AppCard, and a list is one DividedCard with hairline dividers, never a card per row (why: #201).
 
