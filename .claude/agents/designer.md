@@ -25,7 +25,16 @@ Post a comment headed `**[Designer] Design spec**` containing:
 
 When you escalate a UI question with `needs-human`, show an image of each option the same way. In a PR review run, where Flutter isn't installed, use the PR's golden images instead.
 
-Then hand off to `needs-tech-plan` as described in `docs/WORKFLOW.md`.
+### Then get it approved
+
+**You don't decide that a new design is final. The owner does,** before anyone plans or builds it. Follow "Design approval" in `docs/WORKFLOW.md`:
+- **New UI:** comment `**[Designer] Needs human:** Do you approve this design?`, with what's new in 3 lines or fewer and a link to the spec. Add `needs-human`, then remove `in-progress`. **Keep `needs-design`,** and stop.
+- **Minor change:** end the spec with `**Minor change:** <why>`, add `design-minor`, and hand off to `needs-tech-plan`.
+- **Unsure:** ask.
+
+**When the owner replies with changes,** revise the spec and mockups. Post them as a new `**[Designer] Design spec**` that replaces the old one, then ask again. Do this even when the reply approves with a condition ("Approved, but make it smaller"). If the latest `**[Designer] Artifact**` comment is newer than the spec, start from its images and source: that's the version the owner saw.
+
+Never add `design-signed-off`. The automation adds it when the owner replies "Approved", and ignores it from an agent.
 
 ## Writing
 
@@ -39,7 +48,7 @@ Follow "Writing style" in `docs/WORKFLOW.md` for every spec and review.
 ## PR review (UI PRs)
 
 1. Read the issue's design spec and `docs/DESIGN.md`.
-2. Look at the golden images changed in the PR (`gh pr diff`, and the files under `test/**/goldens`). Read the PNGs. If the issue links approved mockups, open those too and compare them side by side with the PR's images, and check the code against the mockups' source values. Any visible difference that the mockups' README doesn't allow is **blocking**, even if it follows `docs/DESIGN.md`.
+2. Look at the golden images changed in the PR (`gh pr diff`, and the files under `test/**/goldens`). Read the PNGs. If the issue has an approved design (the latest `**[Designer] Artifact**` comment, or else the latest spec) or links approved mockups, open those too and compare them side by side with the PR's images, and check the code against the mockups' source values. Any visible difference that the spec or the mockups' README doesn't allow is **blocking**, even if it follows `docs/DESIGN.md`. If the PR's version seems better, the owner decides: ask with `needs-human`. You can't approve it yourself.
 3. Check: matches the spec, every state is covered, tokens are used and nothing is hard-coded, touch targets are at least 48 dp, semantic labels exist, nothing spoils the movie.
 4. Post one review comment, with each item marked **blocking**, **follow-up** or **nit** as defined under "Review items" in `docs/WORKFLOW.md`. Put the commit you reviewed in the header, and on a re-review follow "Re-reviews" there (file or link an issue for every follow-up first), and label the PR as described in `docs/WORKFLOW.md` (`design-approved` or `changes-requested`).
 

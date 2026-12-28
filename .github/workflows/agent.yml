@@ -102,9 +102,48 @@ jobs:
           echo "::warning::PR #$PR changes .github/ or .claude/, which only the platform engineer may change. Skipping $ROLE."
           echo "blocked=true" >> "$GITHUB_OUTPUT"
 
+      # New UI needs the owner's approval before anyone plans or builds it ("Design approval" in docs/WORKFLOW.md).
+      # An issue that went through needs-design passes only if it was cleared after that, either by the owner
+      # (design-signed-off, which counts only from the owner or agent-resume.yml) or as a minor change (design-minor).
+      # Inline on purpose: agents can't change this file, so they can't skip the owner.
+      - name: Check design approval
+        id: design
+        if: steps.claim.outputs.number != '' && inputs.queue_label != 'needs-triage'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ steps.claim.outputs.number }}
+          QUEUE_LABEL: ${{ inputs.queue_label }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          edit_issue() { gh issue edit "$ISSUE" --repo "$GITHUB_REPOSITORY" "$@"; }
+
+          # A new design run makes any earlier approval stale.
+          if [[ "$QUEUE_LABEL" == "needs-design" ]]; then
+            edit_issue --remove-label "design-signed-off,design-minor"
+            exit 0
+          fi
+
+          state=$(gh api "repos/$GITHUB_REPOSITORY/issues/$ISSUE/timeline" --paginate --jq '.[]
+            | select(.event == "labeled" or .event == "unlabeled")
+            | if .event == "labeled" and .label.name == "needs-design" then "waiting"
+              elif .label.name == "design-minor" then (if .event == "labeled" then "cleared" else "waiting" end)
+              elif .label.name == "design-signed-off" then
+                (if .event == "labeled" and (.actor.login | IN(env.OWNER, "github-actions[bot]")) then "cleared" else "waiting" end)
+              else empty end' | tail -n 1)
+          if [[ "$state" != "waiting" ]]; then
+            exit 0
+          fi
+
+          echo "::warning::Issue #$ISSUE reached $QUEUE_LABEL without the owner's design approval. Sending it back."
+          echo "blocked=true" >> "$GITHUB_OUTPUT"
+          edit_issue --add-label "needs-human,needs-design"
+          edit_issue --remove-label "$QUEUE_LABEL,in-progress"
+          gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body "**[Automation] Needs human:** Do you approve the latest design above? The issue reached \`$QUEUE_LABEL\` without your approval, so it's back in \`needs-design\`. Reply \"Approved\" to continue, or say what to change."
+
       - name: Decide whether to run
         id: gate
-        run: echo "go=${{ (inputs.queue_label == '' || steps.claim.outputs.number != '') && steps.protected.outputs.blocked != 'true' }}" >> "$GITHUB_OUTPUT"
+        run: echo "go=${{ (inputs.queue_label == '' || steps.claim.outputs.number != '') && steps.protected.outputs.blocked != 'true' && steps.design.outputs.blocked != 'true' }}" >> "$GITHUB_OUTPUT"
 
       # Role files and team rules always come from the default branch, so a branch under review
       # can't rewrite the instructions of the agents reviewing it.

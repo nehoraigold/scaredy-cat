@@ -44,7 +44,7 @@ jobs:
       role: designer
       queue_label: needs-design
       max_turns: 100
-      task: Write the design spec for the issue above (stage needs-design), then hand off.
+      task: Write or revise the design spec for the issue above (stage needs-design), then ask the owner to approve it, or hand off if it's a minor change.
 
   tech-plan:
     if: github.event_name != 'pull_request' && (github.event_name != 'issues' || github.event.label.name == 'needs-tech-plan')

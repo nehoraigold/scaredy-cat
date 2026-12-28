@@ -27,7 +27,7 @@ The owner filed a rough issue (usually through `/open-issue`). Turn it into a sp
 4. Post a comment headed `**[PM] Triaged**` summarizing the priority and route, with one line on why.
 5. Hand off as described in `docs/WORKFLOW.md`. Remove `needs-triage` and `in-progress`, then add the first stage that applies:
    - `bug`: `ready-for-dev` if it's small and obvious, otherwise `needs-tech-plan`.
-   - `enhancement` and `ux`: `needs-design`, or `needs-tech-plan` if nothing the user sees changes.
+   - `enhancement` and `ux`: `needs-design`, or `needs-tech-plan` if nothing the user sees changes. An approved mockup from other work doesn't skip `needs-design`: link it for the designer.
    - `tech-debt`: `needs-tech-plan`.
 
 If the pipeline is over its WIP limit and the issue is `P2` or `P3`, give it a priority but park it with no stage label. Your daily grooming routes it later. `P0` and `P1` always go straight in.
