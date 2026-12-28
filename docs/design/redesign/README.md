@@ -1,8 +1,8 @@
 # Redesign: Moonlit glass
 
-**Status:** approved by the owner as the target look. Not built yet.
+**Status:** approved by the owner as the target look. Movies, Movie, the Switch movie sheet, Ready, the timer, Settings and About have shipped, and their mockups are deleted (they stay in git history). What's left here is still open.
 
-`docs/DESIGN.md` still describes the app as it is today. Each PR that builds part of this redesign updates `docs/DESIGN.md` for that part, in the same PR. When everything here has shipped, delete this folder.
+`docs/DESIGN.md` describes the app as it is today. Each PR that builds part of this redesign updates `docs/DESIGN.md` for that part, and deletes the mockups and sources it shipped, in the same PR. The PR that ships the last open part deletes this folder.
 
 Where this file is silent, today's rules in `docs/DESIGN.md` still apply: behavior, copy, accessibility, silence, haptics, spoilers and reduced motion don't change. iOS and Android get the same look.
 
@@ -10,7 +10,7 @@ Where this file is silent, today's rules in `docs/DESIGN.md` still apply: behavi
 
 **The app must look the same as the mockups.** They are the spec, not inspiration. Sizes, spacing, radii, colors, opacities, icons, type and shadows all come from them, never from an existing token or a stock Material widget that is merely close. If a token or widget doesn't fit, add or replace it.
 
-- **Exact values** are in the HTML the images were rendered from, in [`source/`](source/). 1 CSS px is 1 dp. `source/render.sh` renders it again and reproduces the images. The bottom bars are also written out in [BOTTOM_BARS.md](BOTTOM_BARS.md).
+- **Exact values** are in the HTML the images were rendered from, in [`source/`](source/). 1 CSS px is 1 dp. `source/render.sh` renders it again and reproduces the images.
 - **Tech plans** list the exact values for the part they cover, copied from the source.
 - **Every PR** shows each screen it changes next to its mockup, at 390×844 with the same data and state, and lists every remaining difference with its reason.
 - **The design review** compares against the mockup image and the source values, not only `docs/DESIGN.md`. A visible difference that isn't allowed below is **blocking**.
@@ -20,12 +20,6 @@ The only differences allowed without asking: how each platform rasterizes text a
 
 | Source | Images |
 |---|---|
-| `Main.dc.html` | `movies`, `movies_search`, `movies_no_results` |
-| `AMovie.dc.html` | `movie`, `switch_movie_sheet` |
-| `AReady.dc.html` | `ready` |
-| `AStart`, `ATimer`, `AImminent` (`.dc.html`) | `timer_start`, `timer_playing`, `timer_imminent` |
-| `ASettings.dc.html` | `settings` |
-| `AAbout.dc.html` | `about` |
 | `ASettingsMenu.dc.html` | `settings_menu`, `settings_menu_about_tab` |
 | `AWarningTest`, `AWarningTestWaiting`, `AWarningTestQuestion`, `AWarningTestFelt` (`.dc.html`) | `warning_test`, `warning_test_waiting`, `warning_test_question`, `warning_test_felt` |
 | `AWarningTestNotFelt.dc.html` | `warning_test_not_felt`, `warning_test_not_felt_watch` |
@@ -34,25 +28,9 @@ The only differences allowed without asking: how each platform rasterizes text a
 
 ## Screens
 
-| Movies | Search | No results |
-|---|---|---|
-| ![Movies](movies.png) | ![Search](movies_search.png) | ![No results](movies_no_results.png) |
-
-| Movie | Switch movie | Ready |
-|---|---|---|
-| ![Movie](movie.png) | ![Switch movie sheet](switch_movie_sheet.png) | ![Ready](ready.png) |
-
-| Timer, start | Timer, playing | Timer, jump scare now |
-|---|---|---|
-| ![Timer at the start](timer_start.png) | ![Timer playing](timer_playing.png) | ![Timer, jump scare now](timer_imminent.png) |
-
-| Settings | About |
-|---|---|
-| ![Settings](settings.png) | ![About](about.png) |
-
 ### Settings areas
 
-Settings becomes a menu of areas, and each area opens its own screen. These replace the content of `settings.png`, whose two rows only show the style.
+Settings becomes a menu of areas, and each area opens its own screen. These replace the content of the shipped Settings screen, whose two mockup rows only showed the style.
 
 | Menu | Menu while About is still a tab | Warnings |
 |---|---|---|
@@ -79,7 +57,7 @@ Part of #188, not of the redesign PRs. It opens from Warnings, or from Ready the
 |---|---|---|
 | ![Felt](warning_test_felt.png) | ![Not felt](warning_test_not_felt.png) | ![Not felt, Apple Watch open](warning_test_not_felt_watch.png) |
 
-These replace `ready.png` once #188 ships. Until then Ready keeps its vibration test.
+These replace the shipped Ready screen once #188 ships. Until then Ready keeps its vibration test.
 
 | Ready, first time | Ready, offer to test | Ready, every later visit |
 |---|---|---|
@@ -124,7 +102,7 @@ Main colors (the source has the rest):
 - **Timer:** a progress ring around the label, the countdown and the elapsed time replaces the horizontal bar. The rules for what the progress shows don't change, and the ring has no scare markers.
 - **About:** the cat is centered at the top. The version, commit hash and build time are at the bottom.
 
-The two rows in `settings.png` are examples to show the style, not planned settings. For the planned ones, see [Settings areas](#settings-areas).
+The two rows in the shipped Settings mockup were examples to show the style, not planned settings. For the planned ones, see [Settings areas](#settings-areas).
 
 ## To settle while building
 
@@ -134,7 +112,7 @@ The two rows in `settings.png` are examples to show the style, not planned setti
 - **Small screens and 2x text:** the mockups show neither. The timer must still fit a 360×640 phone at 2x text, and a countdown over an hour (`h:mm:ss`) must fit inside the ring.
 - **Not drawn:** loading, error, paused, finished, "No more warnings", an expanded scare, an empty Settings, and the warning states on Ready.
 - **Fonts in golden tests:** the bundled font must load in them too (see "Golden fonts" in `docs/TESTING.md`).
-- **Build info:** the commit hash and build time have to be passed in when the app is built, which may need a change under `.github/`.
+- **Build info (resolved in #204):** the version, commit hash and build time are passed in with `--dart-define` when the app is built. Only `/deploy-ios` stamps them; other builds show "unknown".
 
 ## Rules this changes in `docs/DESIGN.md`
 

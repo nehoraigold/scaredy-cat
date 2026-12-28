@@ -1,9 +1,19 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
+import 'package:scaredy_cat/domain/build_info.dart';
 import 'package:scaredy_cat/ui/components/logo_expression.dart';
 import 'package:scaredy_cat/ui/components/scaredy_cat_logo.dart';
+import 'package:scaredy_cat/ui/components/tab_title.dart';
+import 'package:scaredy_cat/ui/formatting/build_info_lines.dart';
+import 'package:scaredy_cat/ui/theme/app_about_typography.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
+import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
 
+/// The About tab: the cat, the title, who made the app, and which build is
+/// running. The build info sits at the bottom when everything fits, and
+/// scrolls into view when it doesn't. It scrolls behind the floating bottom
+/// bar and ends clear of it.
 class AboutScreen extends StatelessWidget {
   const AboutScreen({super.key});
 
@@ -11,38 +21,80 @@ class AboutScreen extends StatelessWidget {
   static const String body =
       'This app was created by Ori Gold after being dragged kicking and screaming to countless scary movies by his partner.';
 
-  /// The tab's [Scaffold] has no app bar, so [SafeArea] keeps the heading out
-  /// from under the status bar and notch. The bottom is left to scroll behind
-  /// the floating bottom bar, with padding so the end still clears it.
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
+    final bottom = AppSpacing.screenEdge + MediaQuery.paddingOf(context).bottom;
     return SafeArea(
       bottom: false,
-      child: SingleChildScrollView(
-        padding: EdgeInsets.fromLTRB(
-          AppSpacing.screenEdge,
-          AppSpacing.xl,
-          AppSpacing.screenEdge,
-          AppSpacing.xl + MediaQuery.paddingOf(context).bottom,
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const ScaredyCatLogo(
-              LogoExpression.normal,
-              size: AppSizes.logoHero,
+      child: CustomScrollView(
+        slivers: [
+          // The bottom padding goes inside the filled box: a sliver's own
+          // trailing padding would sit below it, past the viewport.
+          SliverPadding(
+            padding: _padding,
+            sliver: SliverFillRemaining(
+              hasScrollBody: false,
+              child: Padding(
+                padding: EdgeInsets.only(bottom: bottom),
+                child: _content(context),
+              ),
             ),
-            const SizedBox(height: AppSpacing.stackGap),
-            Semantics(
-              header: true,
-              child: Text(heading, style: textTheme.headlineSmall),
-            ),
-            const SizedBox(height: AppSpacing.stackGap),
-            Text(body, style: textTheme.bodyLarge),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
+
+  Widget _content(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      const Padding(
+        padding: EdgeInsets.only(top: AppSpacing.aboutCatTop),
+        child: Center(
+          child: ScaredyCatLogo(LogoExpression.normal, size: AppSizes.logoHero),
+        ),
+      ),
+      const Padding(padding: _titlePadding, child: TabTitle(heading)),
+      Padding(
+        padding: _bodyPadding,
+        child: Text(
+          body,
+          style: AppAboutTypography.body.copyWith(
+            color: AppSurfaceColors.aboutBody,
+          ),
+        ),
+      ),
+      const Spacer(),
+      Padding(
+        padding: const EdgeInsets.only(top: AppSpacing.aboutBuildInfoTop),
+        child: _buildInfo(context),
+      ),
+    ],
+  );
+
+  Widget _buildInfo(BuildContext context) => Text(
+    BuildInfoLines.of(context.watch<BuildInfo>()),
+    textAlign: TextAlign.center,
+    style: AppAboutTypography.buildInfo.copyWith(
+      color: Theme.of(context).colorScheme.onSurfaceVariant,
+    ),
+  );
+
+  static const _padding = EdgeInsets.fromLTRB(
+    AppSpacing.screenEdge,
+    AppSpacing.headerTop,
+    AppSpacing.screenEdge,
+    AppSpacing.none,
+  );
+
+  static const _titlePadding = EdgeInsetsDirectional.fromSTEB(
+    AppSpacing.headingInset,
+    AppSpacing.aboutTitleTop,
+    AppSpacing.none,
+    AppSpacing.aboutTitleBottom,
+  );
+
+  static const _bodyPadding = EdgeInsets.symmetric(
+    horizontal: AppSpacing.headingInset,
+  );
 }

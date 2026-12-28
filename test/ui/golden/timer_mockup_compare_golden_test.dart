@@ -6,7 +6,7 @@ import '../watch_movie.dart';
 import 'golden_test_case.dart';
 import 'mockup_phone.dart';
 
-/// The Conjuring as `ATimer` and `AImminent` draw it: 1:52 long, with a
+/// The Conjuring as the timer mockups draw it: 1:52 long, with a
 /// scare at 0:37:06, so 0:36:24 reads 00:42 at 32.5% and 0:36:59 reads 00:07
 /// at 33%.
 final _conjuring = movieWithScaresAt('The Conjuring', [
@@ -23,16 +23,16 @@ Future<void> _playTo(WidgetTester tester, Movie movie, Duration at) async {
 
 void main() {
   testGolden(
-    '#202 AC-14, AC-51: Timer at start, beside '
-    'docs/design/redesign/timer_start.png',
+    '#202 AC-14, AC-51: Timer at start, beside the timer_start mockup '
+    '(deleted in #204)',
     goldenFile: 'goldens/mockup/timer_start.png',
     surface: mockupPhone,
     pumpState: (tester) => _playTo(tester, mockupHereditary, Duration.zero),
   );
 
   testGolden(
-    '#202 AC-15, AC-51: Timer playing, beside '
-    'docs/design/redesign/timer_playing.png',
+    '#202 AC-15, AC-51: Timer playing, beside the timer_playing mockup '
+    '(deleted in #204)',
     goldenFile: 'goldens/mockup/timer_playing.png',
     surface: mockupPhone,
     pumpState: (tester) =>
@@ -40,8 +40,8 @@ void main() {
   );
 
   testGolden(
-    '#202 AC-16, AC-51: Timer imminent, beside '
-    'docs/design/redesign/timer_imminent.png',
+    '#202 AC-16, AC-51: Timer imminent, beside the timer_imminent mockup '
+    '(deleted in #204)',
     goldenFile: 'goldens/mockup/timer_imminent.png',
     surface: mockupPhone,
     pumpState: (tester) =>

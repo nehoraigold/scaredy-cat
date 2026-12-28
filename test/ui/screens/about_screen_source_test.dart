@@ -8,7 +8,8 @@ final _aboutSource = File('lib/ui/screens/about_screen.dart')
 void main() {
   test('AC-8: the About screen hard-codes no color, font or number', () {
     expect(_aboutSource, isNot(contains('Color(')));
-    expect(_aboutSource, isNot(contains('Colors.')));
+    // A word boundary, so the AppSurfaceColors token class doesn't match.
+    expect(_aboutSource, isNot(matches(RegExp(r'\bColors\.'))));
     expect(_aboutSource, isNot(contains('fontFamily')));
     expect(_aboutSource, isNot(matches(RegExp(r'\b\d'))));
   });

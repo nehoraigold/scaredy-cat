@@ -29,7 +29,9 @@ abstract final class AppSizes {
   static const double playbackControlIcon = 40;
   static const double statusCardIcon = 30;
   static const double logoMark = 56;
-  static const double logoHero = 120;
+
+  /// The cat at the top of About.
+  static const double logoHero = 152;
 
   /// The cat in the Movies loading, error and empty states.
   static const double logoStatus = 128;

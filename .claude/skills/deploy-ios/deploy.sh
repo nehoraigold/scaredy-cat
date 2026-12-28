@@ -79,11 +79,15 @@ run_logged() {
 
 # xcodebuild does the build because, unlike `flutter build`, it can register the phone.
 build_app() {
-  local udid="$1" log="$2" pin='.github/actions/setup-flutter/action.yml' version
+  local udid="$1" log="$2" pin='.github/actions/setup-flutter/action.yml' version app_version
   version="$(sed -nE 's/.*flutter-version: *([0-9.]+).*/\1/p' "$pin")"
+  app_version="$(sed -nE 's/^version: *([^ ]+).*/\1/p' pubspec.yaml)"
   run_logged "$log" fvm install "$version"
   run_logged "$log" fvm spawn "$version" pub get --enforce-lockfile
-  run_logged "$log" fvm spawn "$version" build ios --release --config-only
+  run_logged "$log" fvm spawn "$version" build ios --release --config-only \
+    --dart-define=APP_VERSION="$app_version" \
+    --dart-define=GIT_COMMIT="$(git rev-parse --short=7 HEAD)" \
+    --dart-define=BUILD_TIME="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
   run_logged "$log" xcodebuild build -workspace ios/Runner.xcworkspace -scheme Runner \
     -configuration Release -destination "id=$udid" -derivedDataPath "$work_dir/derived" \
     -allowProvisioningUpdates -allowProvisioningDeviceRegistration

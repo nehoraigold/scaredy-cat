@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/app/scaredy_cat_app.dart';
+import 'package:scaredy_cat/domain/build_info.dart';
 import 'package:scaredy_cat/domain/movie.dart';
 import 'package:scaredy_cat/ui/components/movie_row.dart';
 
@@ -25,6 +26,9 @@ class AppHarness {
   final tapFeedback = RecordingTapFeedback();
   final backgroundWarningPermission = FakeBackgroundWarningPermission();
   final backgroundWarningScheduler = RecordingBackgroundWarningScheduler();
+
+  /// Shown on About. Set it before [pump].
+  BuildInfo buildInfo = BuildInfo.unknown;
 
   /// Every visibility the app has asked for, oldest first.
   final createdVisibilities = <FakeAppVisibility>[];
@@ -56,6 +60,7 @@ class AppHarness {
       createdVisibilities.add(visibility);
       return visibility;
     },
+    buildInfo: buildInfo,
   );
 
   Future<void> pump(WidgetTester tester) async {

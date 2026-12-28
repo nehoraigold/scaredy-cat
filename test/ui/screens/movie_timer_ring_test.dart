@@ -14,7 +14,7 @@ import '../../fakes/scare_at.dart';
 import '../find_glyph.dart';
 import 'timer_ring_harness.dart';
 
-/// 1:52 long with a scare at 0:37:06, like the ATimer mockup.
+/// 1:52 long with a scare at 0:37:06, like the timer mockup.
 final _conjuring = movieWithScaresAt('The Conjuring', [
   const Duration(minutes: 37, seconds: 6),
 ], runtime: const Duration(hours: 1, minutes: 52));

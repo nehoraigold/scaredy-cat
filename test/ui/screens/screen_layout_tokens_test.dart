@@ -15,27 +15,35 @@ import '../main_screen_harness.dart';
 import '../material_app_harness.dart';
 
 void main() {
-  testWidgets('#52 AC-6: AboutScreen pads with screenEdge and xl', (
-    tester,
-  ) async {
+  testWidgets('#52 AC-6, #204: AboutScreen keeps its 20 sides, starts 13 '
+      'below the safe area and ends 20 above the bottom inset', (tester) async {
     await pumpInMaterialApp(tester, const AboutScreen());
 
-    final scrollView = tester.widget<SingleChildScrollView>(
+    final padding = tester.widget<SliverPadding>(
       find.descendant(
         of: find.byType(AboutScreen),
-        matching: find.byType(SingleChildScrollView),
+        matching: find.byType(SliverPadding),
       ),
     );
 
     expect(
-      scrollView.padding,
+      padding.padding,
       const EdgeInsets.fromLTRB(
         AppSpacing.screenEdge,
-        AppSpacing.xl,
+        AppSpacing.headerTop,
         AppSpacing.screenEdge,
-        AppSpacing.xl,
+        AppSpacing.none,
       ),
     );
+    final end = tester.widget<Padding>(
+      find
+          .descendant(
+            of: find.byType(SliverFillRemaining),
+            matching: find.byType(Padding),
+          )
+          .first,
+    );
+    expect(end.padding, const EdgeInsets.only(bottom: AppSpacing.screenEdge));
   });
 
   testWidgets('AC-5b, #201: MovieScreen keeps its 20 sides, starts 13 below '

@@ -93,4 +93,7 @@ abstract final class AppColors {
   static const Color sheetShadow = Color(0x80000000);
   static const Color sheetBody = Color(0xFFCFC3DF);
   static const Color scrim = Color(0xA8040208);
+
+  /// About's body text.
+  static const Color aboutBody = Color(0xFFE6DDF0);
 }

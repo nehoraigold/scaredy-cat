@@ -6,6 +6,7 @@ import 'package:scaredy_cat/app/background_warnings_factory.dart';
 import 'package:scaredy_cat/app/movie_reader_factory.dart';
 import 'package:scaredy_cat/app/scaredy_cat_app.dart';
 import 'package:scaredy_cat/data/backend_uri.dart';
+import 'package:scaredy_cat/data/build_info_defines.dart';
 import 'package:scaredy_cat/data/haptic_jump_scare_alert.dart';
 import 'package:scaredy_cat/data/haptic_tap_feedback.dart';
 import 'package:scaredy_cat/data/lifecycle_app_visibility.dart';
@@ -37,6 +38,11 @@ void main() {
       backgroundWarningPermission: backgroundWarnings.permission,
       backgroundWarningScheduler: backgroundWarnings.scheduler,
       createAppVisibility: LifecycleAppVisibility.new,
+      buildInfo: BuildInfoDefines.parse(
+        version: const String.fromEnvironment(BuildInfoDefines.versionKey),
+        commit: const String.fromEnvironment(BuildInfoDefines.commitKey),
+        builtAt: const String.fromEnvironment(BuildInfoDefines.builtAtKey),
+      ),
     ),
   );
 }

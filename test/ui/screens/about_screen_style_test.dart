@@ -1,72 +1,72 @@
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/components/tab_title.dart';
 import 'package:scaredy_cat/ui/screens/about_screen.dart';
+import 'package:scaredy_cat/ui/theme/app_about_typography.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
+import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
+import 'package:scaredy_cat/ui/theme/app_typography.dart';
 
-import '../app_harness.dart';
+import 'about_screen_harness.dart';
 
 const _statusBarHeight = 40.0;
 
-Finder _inAbout(Finder matching) =>
-    find.descendant(of: find.byType(AboutScreen), matching: matching);
-
-final _heading = _inAbout(find.text(AboutScreen.heading));
-final _body = _inAbout(find.text(AboutScreen.body));
-
-Future<void> _openAbout(WidgetTester tester) async {
-  await AppHarness(const []).pump(tester);
-  await tester.tap(find.text('About'));
-  await tester.pumpAndSettle();
-}
-
-TextTheme _textTheme(WidgetTester tester) =>
-    Theme.of(tester.element(find.byType(AboutScreen))).textTheme;
+ColorScheme _colors(WidgetTester tester) =>
+    Theme.of(tester.element(find.byType(AboutScreen))).colorScheme;
 
 void main() {
-  testWidgets('AC-2: the heading uses the headline role', (tester) async {
-    await _openAbout(tester);
+  testWidgets('AC-2, #204: the heading is the tab title', (tester) async {
+    await openAbout(tester);
 
-    final heading = tester.widget<Text>(_heading);
-
-    expect(heading.style, _textTheme(tester).headlineSmall);
+    expect(
+      inAbout(find.widgetWithText(TabTitle, AboutScreen.heading)),
+      findsOne,
+    );
+    final heading = tester.widget<Text>(aboutHeading);
+    expect(heading.style?.fontSize, AppTypography.tabTitle.fontSize);
+    expect(heading.style?.fontFamily, AppTypography.tabTitle.fontFamily);
   });
 
-  testWidgets('AC-3: the body uses the body role', (tester) async {
-    await _openAbout(tester);
-
-    final body = tester.widget<Text>(_body);
-
-    expect(body.style, _textTheme(tester).bodyLarge);
-  });
-
-  testWidgets('AC-4: text inherits onSurface and never uses the accent', (
+  testWidgets('AC-3, #204: the body is 19 dp in the About body color', (
     tester,
   ) async {
-    await _openAbout(tester);
-    final colors = Theme.of(tester.element(find.byType(AboutScreen)))
-        .colorScheme;
+    await openAbout(tester);
 
-    for (final finder in [_heading, _body]) {
-      final text = tester.widget<Text>(finder);
-      final rendered = tester.renderObject<RenderParagraph>(finder);
-      expect(text.selectionColor, isNull);
-      expect(rendered.text.style?.color, colors.onSurface);
-      expect(rendered.text.style?.color, isNot(colors.primary));
+    final body = tester.widget<Text>(aboutBody);
+
+    expect(
+      body.style,
+      AppAboutTypography.body.copyWith(color: AppSurfaceColors.aboutBody),
+    );
+  });
+
+  testWidgets('AC-4: neither the heading nor the body uses the accent', (
+    tester,
+  ) async {
+    await openAbout(tester);
+    final colors = _colors(tester);
+
+    final heading = tester.renderObject<RenderParagraph>(aboutHeading);
+    final body = tester.renderObject<RenderParagraph>(aboutBody);
+    expect(heading.text.style?.color, colors.onSurface);
+    expect(body.text.style?.color, AppSurfaceColors.aboutBody);
+    for (final text in [heading, body]) {
+      expect(text.text.style?.color, isNot(colors.primary));
     }
   });
 
   testWidgets('AC-5: the heading is a header and the body is plain text', (
     tester,
   ) async {
-    await _openAbout(tester);
+    await openAbout(tester);
 
     expect(
-      tester.getSemantics(_heading),
+      tester.getSemantics(aboutHeading),
       matchesSemantics(label: AboutScreen.heading, isHeader: true),
     );
     expect(
-      tester.getSemantics(_body),
+      tester.getSemantics(aboutBody),
       matchesSemantics(label: AboutScreen.body),
     );
   });
@@ -77,11 +77,26 @@ void main() {
     tester.view.viewPadding = const FakeViewPadding(top: _statusBarHeight);
     addTearDown(tester.view.reset);
 
-    await _openAbout(tester);
+    await openAbout(tester);
 
     expect(
-      tester.getTopLeft(_heading).dy,
-      greaterThanOrEqualTo(_statusBarHeight + AppSpacing.xl),
+      tester.getTopLeft(aboutHeading).dy,
+      greaterThanOrEqualTo(_statusBarHeight + AppSpacing.headerTop),
+    );
+  });
+
+  testWidgets('#204 AC-11: the build info is 14 dp, centered, muted and '
+      'tabular', (tester) async {
+    await openAbout(tester, info: mockupBuildInfo);
+
+    final text = tester.widget<Text>(aboutBuildInfo(mockupBuildInfo));
+
+    expect(text.textAlign, TextAlign.center);
+    expect(
+      text.style,
+      AppAboutTypography.buildInfo.copyWith(
+        color: _colors(tester).onSurfaceVariant,
+      ),
     );
   });
 }

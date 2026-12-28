@@ -36,9 +36,8 @@ void main() {
     );
   });
 
-  testWidgets('#159 AC-2: About shows the normal cat a stackGap above', (
-    tester,
-  ) async {
+  testWidgets('#159 AC-2, #204: About shows the normal cat aboutTitleTop '
+      'above the heading', (tester) async {
     await pumpInMaterialApp(tester, const AboutScreen());
 
     final cat = findLogo(LogoExpression.normal, size: AppSizes.logoHero);
@@ -46,7 +45,7 @@ void main() {
     expect(cat, findsOneWidget);
     expect(
       tester.getTopLeft(heading).dy - tester.getBottomLeft(cat).dy,
-      AppSpacing.stackGap,
+      AppSpacing.aboutTitleTop,
     );
   });
 

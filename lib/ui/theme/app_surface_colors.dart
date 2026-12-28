@@ -26,6 +26,9 @@ abstract final class AppSurfaceColors {
   /// Ready's instruction: the same color as the sheet body.
   static const Color instruction = AppColors.sheetBody;
 
+  /// About's body text.
+  static const Color aboutBody = AppColors.aboutBody;
+
   /// The Material bottom sheet's own fill: none, so only the raised surface
   /// floating inside it draws.
   static const Color sheetFill = Colors.transparent;

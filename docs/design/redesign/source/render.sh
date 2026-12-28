@@ -13,17 +13,6 @@ shot() {
     --window-size=800,844 --virtual-time-budget=6000 --screenshot="$out/$1.png" "file://$PWD/$2.dc.html#$3" >/dev/null 2>&1
   sips -c 844 390 "$out/$1.png" >/dev/null
 }
-shot movies Main
-shot movies_search Main '%7B%22searching%22%3Atrue%2C%22query%22%3A%22the%22%7D'
-shot movies_no_results Main '%7B%22searching%22%3Atrue%2C%22query%22%3A%22zzz%22%7D'
-shot movie AMovie
-shot switch_movie_sheet AMovie '%7B%22asking%22%3Atrue%7D'
-shot ready AReady
-shot timer_start AStart
-shot timer_playing ATimer
-shot timer_imminent AImminent
-shot settings ASettings
-shot about AAbout
 shot settings_menu ASettingsMenu
 shot settings_menu_about_tab ASettingsMenu '%7B%22aboutTab%22%3Atrue%7D'
 shot settings_warnings ASettingsWarnings
