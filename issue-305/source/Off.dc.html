@@ -36,8 +36,10 @@ class Component extends DCLogic {
 renderVals() {
 const s = { ...{"choice": "off"}, ...(this.state ?? {}) };
 const sw = (key, start) => { const on = s[key] ?? start; return { on, flip: () => this.setState({ [key]: !on }), side: on ? 'flex-end' : 'flex-start', track: on ? '#9042F5' : '#2A1D3B', edge: on ? '#9042F5' : '#B3A6C6' }; };
-const pick = (key, start, all) => { const now = s[key] ?? start; return Object.fromEntries(all.map((v) => [v, { on: now === v, pick: () => this.setState({ [key]: v }), fill: now === v ? '#9042F5' : 'transparent', ink: now === v ? '#FFFFFF' : '#CFC3DF', tick: now === v ? 1 : 0 }])); };
-return { playing: this.props.playing ?? true, choice: pick('choice', 'auto', ['auto', 'on', 'off']), pillX: { auto: '0%', on: '100%', off: '200%' }[s.choice ?? 'auto'], pillTime: s.choice === 'on' ? '0ms' : '250ms', awake: sw('awake', false) };
+// The pill moves under the choice being left; the new one applies afterwards.
+const reduced = (choice) => choice === 'on' || (choice === 'auto' && matchMedia('(prefers-reduced-motion: reduce)').matches);
+const pick = (key, start, all) => { const now = s[key] ?? start; return Object.fromEntries(all.map((v) => [v, { on: now === v, pick: () => this.setState({ [key]: v, cut: reduced(now) }), fill: now === v ? '#9042F5' : 'transparent', ink: now === v ? '#FFFFFF' : '#CFC3DF', tick: now === v ? 1 : 0 }])); };
+return { playing: this.props.playing ?? true, choice: pick('choice', 'auto', ['auto', 'on', 'off']), pillX: { auto: '0%', on: '100%', off: '200%' }[s.choice ?? 'auto'], pillTime: s.cut ? '0ms' : '250ms', awake: sw('awake', false) };
 }
 }
 </script>
