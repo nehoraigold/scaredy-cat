@@ -2,10 +2,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 
+import '../../fakes/reduce_motion_settings.dart';
+
+typedef _Override = MediaQueryData Function(MediaQueryData);
+
 /// Pumps a widget that records what the helpers return in its context.
 Future<(Duration fade, Duration zero, bool reduced)> _read(
   WidgetTester tester, {
-  bool overrideReduced = false,
+  _Override? override,
 }) async {
   late (Duration, Duration, bool) result;
   Widget probe = Builder(
@@ -18,22 +22,26 @@ Future<(Duration fade, Duration zero, bool reduced)> _read(
       return const SizedBox.shrink();
     },
   );
-  if (overrideReduced) probe = _ReducedAbove(child: probe);
+  if (override != null) probe = _OverrideAbove(override, child: probe);
   await tester.pumpWidget(MediaQuery.fromView(view: tester.view, child: probe));
   return result;
 }
 
-class _ReducedAbove extends StatelessWidget {
-  const _ReducedAbove({required this.child});
+class _OverrideAbove extends StatelessWidget {
+  const _OverrideAbove(this.change, {required this.child});
 
+  final _Override change;
   final Widget child;
 
   @override
-  Widget build(BuildContext context) => MediaQuery(
-    data: MediaQuery.of(context).copyWith(disableAnimations: true),
-    child: child,
-  );
+  Widget build(BuildContext context) =>
+      MediaQuery(data: change(MediaQuery.of(context)), child: child);
 }
+
+final _rootOverrides = <String, _Override>{
+  'disableAnimations': (data) => data.copyWith(disableAnimations: true),
+  'reduceMotion': (data) => data.copyWith(reduceMotion: true),
+};
 
 void main() {
   test('rise is a third of slideOffset', () {
@@ -50,26 +58,27 @@ void main() {
     expect(reduced, isFalse);
   });
 
-  testWidgets('AC-2: with reduce motion on, every duration is zero', (
-    tester,
-  ) async {
-    tester.platformDispatcher.accessibilityFeaturesTestValue =
-        const FakeAccessibilityFeatures(disableAnimations: true);
-    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+  for (final MapEntry(key: name, value: setting)
+      in reduceMotionSettings.entries) {
+    testWidgets('AC-2: with $name on, every duration is zero', (tester) async {
+      useReduceMotionSetting(tester, setting);
 
-    final (fade, zero, reduced) = await _read(tester);
+      final (fade, zero, reduced) = await _read(tester);
 
-    expect(fade, Duration.zero);
-    expect(zero, Duration.zero);
-    expect(reduced, isTrue);
-  });
+      expect(fade, Duration.zero);
+      expect(zero, Duration.zero);
+      expect(reduced, isTrue);
+    });
+  }
 
-  testWidgets('AC-3: a MediaQuery override above a widget reduces motion', (
-    tester,
-  ) async {
-    final (fade, _, reduced) = await _read(tester, overrideReduced: true);
+  for (final MapEntry(key: name, value: override) in _rootOverrides.entries) {
+    testWidgets('AC-3: a $name override above a widget reduces motion', (
+      tester,
+    ) async {
+      final (fade, _, reduced) = await _read(tester, override: override);
 
-    expect(fade, Duration.zero);
-    expect(reduced, isTrue);
-  });
+      expect(fade, Duration.zero);
+      expect(reduced, isTrue);
+    });
+  }
 }

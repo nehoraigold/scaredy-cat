@@ -140,7 +140,7 @@ The timer's phase comes only from PlaybackPhase.of and its label only from Playb
 
 Glass and its shadow are drawn only by GlassSurface: a grouped backdrop blur then saturation, or a solid fill when MediaQuery.highContrastOf is set; glass tints are the mockups' exact opacities, the text on them is checked by test against the brightest blurred content a tab can put behind them; every other shadow and top-edge highlight comes from an AppElevation SurfaceDepth drawn by RaisedSurface, and ColorScheme.shadow stays transparent (why: #70, #200, #201).
 
-Widgets learn about reduce motion only from AppMotion.duration and AppMotion.isReduced, the only callers of MediaQuery.disableAnimationsOf (checked by test/design_token_rules_test.dart), so an in-app setting overrides it once at the root (why: #227).
+Widgets learn about reduce motion only from AppMotion.duration and AppMotion.isReduced, which count either MediaQuery.disableAnimationsOf (Android) or MediaQuery.reduceMotionOf (iOS) and are the only readers of both (checked by test/design_token_rules_test.dart), so an in-app setting overrides them once at the root by setting both flags (why: #227).
 
 Content that fades and rises in uses FadeRiseTransition; a leaving child only fades, takes no taps and leaves semantics at once (why: #227).
 

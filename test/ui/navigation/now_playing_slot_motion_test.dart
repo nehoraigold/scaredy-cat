@@ -3,6 +3,7 @@ import 'package:scaredy_cat/ui/components/movie_row.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 
+import '../../fakes/reduce_motion_settings.dart';
 import '../app_harness.dart';
 import 'now_playing_harness.dart';
 import 'now_playing_slot_motion_harness.dart';
@@ -87,22 +88,25 @@ void main() {
     expect(slotHeight(tester), 0);
   });
 
-  testWidgets('AC-16: with reduce motion, the bar comes and goes at once', (
-    tester,
-  ) async {
-    reduceMotion(tester);
-    final (app, restingTop, restingHeight) = await _endedSession(tester);
+  for (final MapEntry(key: name, value: setting)
+      in reduceMotionSettings.entries) {
+    testWidgets('AC-16: with $name, the bar comes and goes at once', (
+      tester,
+    ) async {
+      useReduceMotionSetting(tester, setting);
+      final (app, restingTop, restingHeight) = await _endedSession(tester);
 
-    await startSession(tester);
-    expect(barOpacity(tester), 1);
-    expect(barTop(tester), restingTop);
-    expect(slotHeight(tester), restingHeight);
-    expect(tester.hasRunningAnimations, isFalse);
+      await startSession(tester);
+      expect(barOpacity(tester), 1);
+      expect(barTop(tester), restingTop);
+      expect(slotHeight(tester), restingHeight);
+      expect(tester.hasRunningAnimations, isFalse);
 
-    await endSession(tester, app);
-    expect(nowPlayingBar, findsNothing);
-    expect(slotHeight(tester), 0);
-  });
+      await endSession(tester, app);
+      expect(nowPlayingBar, findsNothing);
+      expect(slotHeight(tester), 0);
+    });
+  }
 
   testWidgets('AC-17: a pushed movie screen shows the bar at rest', (
     tester,

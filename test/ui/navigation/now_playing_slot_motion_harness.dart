@@ -6,6 +6,7 @@ import 'package:scaredy_cat/ui/components/fade_rise_transition.dart';
 import 'package:scaredy_cat/ui/navigation/now_playing_slot.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 
+import '../../fakes/reduce_motion_settings.dart';
 import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
 import 'now_playing_harness.dart';
@@ -38,11 +39,10 @@ Animation<double> barAnimation(WidgetTester tester, [Finder? bar]) => tester
     )
     .animation;
 
-void reduceMotion(WidgetTester tester) {
-  tester.platformDispatcher.accessibilityFeaturesTestValue =
-      const FakeAccessibilityFeatures(disableAnimations: true);
-  addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
-}
+void reduceMotion(WidgetTester tester) => useReduceMotionSetting(
+  tester,
+  const FakeAccessibilityFeatures(disableAnimations: true),
+);
 
 /// Finishes the movie and dismisses it, so the bar starts leaving. Pumps
 /// one frame only.

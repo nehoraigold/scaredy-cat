@@ -30,10 +30,12 @@ abstract final class AppMotion {
   /// The rise of content that fades in.
   static const double rise = slideOffset / 3;
 
-  // Read from MediaQuery so an in-app setting can override it once, at the
-  // root, for these helpers and Material's own transitions alike.
+  // Android's "Remove animations" sets disableAnimations and iOS Reduce Motion
+  // sets reduceMotion, so either one counts. Read from MediaQuery so an in-app
+  // setting can override both once, at the root.
   static bool isReduced(BuildContext context) =>
-      MediaQuery.disableAnimationsOf(context);
+      MediaQuery.disableAnimationsOf(context) ||
+      MediaQuery.reduceMotionOf(context);
 
   /// [token], or [Duration.zero] when motion is reduced.
   static Duration duration(BuildContext context, Duration token) =>

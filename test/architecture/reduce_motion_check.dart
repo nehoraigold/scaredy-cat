@@ -9,11 +9,11 @@ final class ReduceMotionCheck {
 
   static const helperFile = 'ui/theme/app_motion.dart';
 
-  /// `MediaQuery.disableAnimationsOf(context)` or a read of the
-  /// `disableAnimations` field. Setting it, as in `copyWith(disableAnimations:
-  /// true)`, is allowed.
+  /// `MediaQuery.disableAnimationsOf(context)`, `MediaQuery.reduceMotionOf(
+  /// context)` or a read of either field. Setting them, as in
+  /// `copyWith(disableAnimations: true, reduceMotion: true)`, is allowed.
   static final _flagRead = RegExp(
-    r'disableAnimationsOf\b|\.disableAnimations\b',
+    r'(disableAnimations|reduceMotion)Of\b|\.(disableAnimations|reduceMotion)\b',
   );
 
   List<String> problemsIn(Iterable<SourceFile> files) => [

@@ -22,6 +22,9 @@ void main() {
       'MediaQuery.disableAnimationsOf(context)',
       'MediaQuery.of(context).disableAnimations',
       'MediaQuery.maybeOf(context)?.disableAnimations',
+      'MediaQuery.reduceMotionOf(context)',
+      'MediaQuery.of(context).reduceMotion',
+      'MediaQuery.maybeOf(context)?.reduceMotion',
     ]) {
       test('rejects $read outside AppMotion', () {
         final file = plant('ui/components/widget.dart', read);
@@ -41,13 +44,15 @@ void main() {
       expect(_check.problemsIn([file]), isEmpty);
     });
 
-    test('allows setting the flag, as an in-app setting would', () {
-      final file = plant(
-        'ui/app.dart',
-        'data.copyWith(disableAnimations: true)',
-      );
+    for (final write in [
+      'data.copyWith(disableAnimations: true)',
+      'data.copyWith(reduceMotion: true)',
+    ]) {
+      test('allows setting a flag, as an in-app setting would: $write', () {
+        final file = plant('ui/app.dart', write);
 
-      expect(_check.problemsIn([file]), isEmpty);
-    });
+        expect(_check.problemsIn([file]), isEmpty);
+      });
+    }
   });
 }
