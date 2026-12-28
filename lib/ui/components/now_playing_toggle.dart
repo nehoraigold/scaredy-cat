@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/app_glyph.dart';
+import 'package:scaredy_cat/ui/components/fade_switcher.dart';
 import 'package:scaredy_cat/ui/components/glyph_icon.dart';
 import 'package:scaredy_cat/ui/components/now_playing_progress_ring.dart';
 import 'package:scaredy_cat/ui/components/playback_control.dart';
 import 'package:scaredy_cat/ui/theme/app_glass_colors.dart';
-import 'package:scaredy_cat/ui/theme/app_motion.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 
 /// The now-playing bar's progress ring as a play/pause button: a 48 dp tap
@@ -65,10 +65,11 @@ class NowPlayingToggle extends StatelessWidget {
     ),
   );
 
+  // Keyed by the glyph, so play ⇄ pause cross-fades while the semantics
+  // label switches at once.
   Widget _glyph(BuildContext context) {
     final glyph = isPlaying ? AppGlyph.pause : AppGlyph.play;
-    return AnimatedSwitcher(
-      duration: AppMotion.duration(context, AppMotion.fade),
+    return FadeSwitcher(
       child: GlyphIcon(
         glyph,
         key: ValueKey(glyph),
