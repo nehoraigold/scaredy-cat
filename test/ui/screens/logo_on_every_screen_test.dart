@@ -14,6 +14,7 @@ import '../../architecture/source_file.dart';
 import '../../fakes/sample_movies.dart';
 import '../app_harness.dart';
 import '../golden/golden_frame.dart';
+import 'about_screen_harness.dart';
 import 'movies_screen_harness.dart';
 
 const _sizesFile = 'ui/theme/app_sizes.dart';
@@ -36,8 +37,7 @@ final _states = <String, Future<void> Function(WidgetTester)>{
   ),
   'About': (tester) async {
     await _pumpApp(tester);
-    await tester.tap(find.text('About'));
-    await tester.pumpAndSettle();
+    await openAboutFromSettings(tester);
   },
 };
 

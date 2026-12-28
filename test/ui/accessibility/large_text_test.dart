@@ -12,6 +12,7 @@ import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
 import '../large_text_phone.dart';
 import '../main_screen_harness.dart';
+import '../screens/about_screen_harness.dart';
 import '../watch_movie.dart';
 
 final _movie = movieWithScaresAt('The Haunting', [seconds(5), seconds(65)]);
@@ -73,13 +74,12 @@ void main() {
     expect(find.byTooltip(PlaybackControl.pauseLabel), findsOneWidget);
   });
 
-  testWidgets('AC-23 and #52 AC-10: the About tab fits at text scale 2.0', (
+  testWidgets('AC-23 and #52 AC-10: About fits at text scale 2.0', (
     tester,
   ) async {
     await _pumpApp(tester, [_movie]);
 
-    await tester.tap(find.text('About'));
-    await tester.pumpAndSettle();
+    await openAboutFromSettings(tester);
 
     expect(tester.takeException(), isNull);
     expect(find.textContaining('This app was created'), findsOneWidget);

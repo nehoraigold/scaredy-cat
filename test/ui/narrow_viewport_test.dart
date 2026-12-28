@@ -8,6 +8,7 @@ import '../fakes/pending_movie_reader.dart';
 import '../fakes/scare_at.dart';
 import 'app_harness.dart';
 import 'main_screen_harness.dart';
+import 'screens/about_screen_harness.dart';
 
 const _narrowSurface = Size(200, 640);
 final _longTitle = movieWithScaresAt('The Haunting of Hill House', [
@@ -42,12 +43,11 @@ void main() {
     expect(find.text(_longTitle.title), findsOneWidget);
   });
 
-  testWidgets('#52 AC-11: the About tab fits 200 px', (tester) async {
+  testWidgets('#52 AC-11: About fits 200 px', (tester) async {
     _useNarrowSurface(tester);
     await AppHarness([_longTitle]).pump(tester);
 
-    await tester.tap(find.text('About'));
-    await tester.pumpAndSettle();
+    await openAboutFromSettings(tester);
 
     expect(tester.takeException(), isNull);
     expect(find.textContaining('This app was created'), findsOneWidget);
