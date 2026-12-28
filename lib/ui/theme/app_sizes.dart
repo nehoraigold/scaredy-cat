@@ -71,6 +71,11 @@ abstract final class AppSizes {
   static const double switchEdge = 1;
   static const Size switchThumb = Size(36, 26);
 
+  /// One option of a `ChoiceSelector`, and the edge drawn inside its track.
+  /// The option height is a minimum: it grows with large text.
+  static const double selectorOption = 44;
+  static const double selectorEdge = 1;
+
   /// A minimum: the bar grows with large text.
   static const double nowPlayingBarHeight = 58;
 

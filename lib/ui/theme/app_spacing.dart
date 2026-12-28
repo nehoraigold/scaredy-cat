@@ -105,6 +105,12 @@ abstract final class AppSpacing {
   /// Between a Settings switch's track and its thumb.
   static const double switchPadding = 3;
 
+  /// In a Settings row with a `ChoiceSelector`: above and below its content,
+  /// between its text and the selector, and inside the selector's track.
+  static const double selectorRowVertical = md;
+  static const double selectorRowGap = rowGap;
+  static const double selectorTrackPadding = xs;
+
   /// In a jump scare row: between its glyphs and texts.
   static const double scareRowGap = 14;
 

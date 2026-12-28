@@ -32,9 +32,13 @@ Future<void> _openWhilePlaying(WidgetTester tester) async {
 
 void main() {
   for (final MapEntry(key: scaleName, value: scale) in _textScales.entries) {
-    for (final (name, stored) in [('off', false), ('on', true)]) {
+    for (final (name, stored) in [
+      ('auto', null),
+      ('on', true),
+      ('off', false),
+    ]) {
       testGolden(
-        '#225 AC-14: Display & Motion with the switch $name at text scale '
+        'AC-11: Display & Motion with Reduce motion $name at text scale '
         '$scaleName',
         goldenFile: 'goldens/display_motion_${name}_$scaleName.png',
         pumpState: (tester) async {
@@ -42,7 +46,9 @@ void main() {
           await pumpDisplayMotion(tester, stored: stored);
         },
       );
+    }
 
+    for (final (name, stored) in [('off', false), ('on', true)]) {
       testGolden(
         '#225 AC-14: the Settings menu with Reduce motion $name at text '
         'scale $scaleName',
@@ -77,14 +83,14 @@ void main() {
     );
 
     testGolden(
-      '#225 AC-14: Display & Motion with the save error card at text scale '
+      'AC-11: Display & Motion with the save error card at text scale '
       '$scaleName',
       goldenFile: 'goldens/display_motion_save_error_$scaleName.png',
       pumpState: (tester) async {
         _useTextScale(tester, scale);
         final app = await pumpDisplayMotion(tester);
         app.preferenceStore.failWrites = true;
-        await tapReduceMotion(tester);
+        await chooseReduceMotion(tester, onOption);
       },
     );
   }

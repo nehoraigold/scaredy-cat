@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/card_row_ink.dart';
-import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
+import 'package:scaredy_cat/ui/components/settings_row_text.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
 /// The shell of one setting, as a row in its section's card: a title,
@@ -34,35 +34,13 @@ class SettingsRow extends StatelessWidget {
         child: Row(
           spacing: AppSpacing.settingRowGap,
           children: [
-            Expanded(child: _text(Theme.of(context).colorScheme)),
+            Expanded(
+              child: SettingsRowText(title: title, helpText: helpText),
+            ),
             trailing,
           ],
         ),
       ),
     ),
   );
-
-  Widget _text(ColorScheme colors) {
-    final helpText = this.helpText;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
-      spacing: AppSpacing.rowTextGap,
-      children: [
-        Text(
-          title,
-          style: AppContentTypography.settingTitle.copyWith(
-            color: colors.onSurface,
-          ),
-        ),
-        if (helpText != null)
-          Text(
-            helpText,
-            style: AppContentTypography.settingHelp.copyWith(
-              color: colors.onSurfaceVariant,
-            ),
-          ),
-      ],
-    );
-  }
 }
