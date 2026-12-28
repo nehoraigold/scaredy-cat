@@ -26,6 +26,8 @@ The only differences allowed without asking: how each platform rasterizes text a
 | `AStart`, `ATimer`, `AImminent` (`.dc.html`) | `timer_start`, `timer_playing`, `timer_imminent` |
 | `ASettings.dc.html` | `settings` |
 | `AAbout.dc.html` | `about` |
+| `ASettingsMenu.dc.html` | `settings_menu`, `settings_menu_about_tab` |
+| `ASettingsWarnings`, `ASettingsSpoilers`, `ASettingsDisplay`, `ASettingsAbout` (`.dc.html`) | `settings_warnings`, `settings_spoilers`, `settings_display_motion`, `settings_about` |
 
 ## Screens
 
@@ -44,6 +46,23 @@ The only differences allowed without asking: how each platform rasterizes text a
 | Settings | About |
 |---|---|
 | ![Settings](settings.png) | ![About](about.png) |
+
+### Settings areas
+
+Settings becomes a menu of areas, and each area opens its own screen. These replace the content of `settings.png`, whose two rows only show the style.
+
+| Menu | Menu while About is still a tab | Warnings |
+|---|---|---|
+| ![Settings menu](settings_menu.png) | ![Settings menu with the About tab](settings_menu_about_tab.png) | ![Warnings](settings_warnings.png) |
+
+| Spoilers | Display & Motion | About |
+|---|---|---|
+| ![Spoilers](settings_spoilers.png) | ![Display & Motion](settings_display_motion.png) | ![About in Settings](settings_about.png) |
+
+- **Area screens** have the shared screen header and the now-playing bar, but no tab bar.
+- **Each setting ships with its own issue.** An area with no settings yet isn't shown, so the menu grows into the one drawn here.
+- **"Next scare in"** replaces "Next warning in" once warnings can come early: the countdown runs to the scare, not to the warning. The other mockups still show the old label.
+- **Spoilers is on hold** with the spoiler-free setting (#108), so that screen may change.
 
 ## Look
 
@@ -80,7 +99,7 @@ Main colors (the source has the rest):
 - **Timer:** a progress ring around the label, the countdown and the elapsed time replaces the horizontal bar. The rules for what the progress shows don't change, and the ring has no scare markers.
 - **About:** the cat is centered at the top. The version, commit hash and build time are at the bottom.
 
-The two rows on Settings are examples to show the style, not planned settings.
+The two rows in `settings.png` are examples to show the style, not planned settings. For the planned ones, see [Settings areas](#settings-areas).
 
 ## To settle while building
 
