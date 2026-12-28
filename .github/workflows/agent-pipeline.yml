@@ -80,6 +80,20 @@ jobs:
       timeout_minutes: 90
       task: Implement the issue above (stage ready-for-dev) and open a pull request.
 
+  # The next stage's label event fires while the leftover claim is still there, so that run skips the issue.
+  # Only a run that removed its stage label counts, so an agent that does nothing can't restart itself in a loop.
+  restart-stalled-handoff:
+    needs: [triage, design, tech-plan, test-plan]
+    if: ${{ !cancelled() && contains(needs.*.outputs.handoff_stalled, 'true') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - run: gh workflow run agent-pipeline.yml --repo "$GITHUB_REPOSITORY"
+
   # Inline on purpose: agents can't change this file, so they can't lift the cap.
   # A round is one addition of changes-requested. Removing needs-human (the owner's decision) starts a new count.
   review-round-cap:

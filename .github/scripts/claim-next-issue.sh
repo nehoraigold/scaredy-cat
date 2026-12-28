@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Picks the issue an agent stage should work on (the triggering issue, or the highest-priority
-# oldest ready one in the queue), labels it in-progress, and writes its number to $GITHUB_OUTPUT.
+# oldest ready one in the queue), labels it in-progress, and writes its number
+# and the claim time to $GITHUB_OUTPUT.
 # An issue is ready when it isn't claimed or escalated and every "Depends on: #N" issue is closed.
 # Prints nothing to the output when there is no work, so the caller skips the agent.
 set -euo pipefail
@@ -75,15 +76,16 @@ main() {
     return
   fi
 
-  local issue
+  local issue claimed_at
   issue=$(pick_issue || true)
   if [[ -z "$issue" ]]; then
     echo "Nothing ready in '$QUEUE_LABEL'."
     return
   fi
 
+  claimed_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)
   gh issue edit "$issue" --add-label in-progress
-  echo "number=$issue" >> "$GITHUB_OUTPUT"
+  printf '%s\n' "number=$issue" "claimed_at=$claimed_at" >> "$GITHUB_OUTPUT"
   echo "Claimed issue #$issue from '$QUEUE_LABEL'."
 }
 
