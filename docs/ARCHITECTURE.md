@@ -104,6 +104,8 @@ Widgets in lib/ui/components/ take data and callbacks through their constructors
 
 Settings are entries in settingsSections (lib/ui/settings/), each row watching its own state holder; values persist only through the PreferenceStore port, a failed read means the default, and a failed write reverts the value and is reported only through SettingsSaveStatus (why: #71).
 
+A Settings row is a SettingsRow inside its section's DividedCard, the whole row is its only tap target, and an on/off setting draws SettingsSwitch, never Material's Switch (why: #203).
+
 The now-playing bar appears only through NowPlayingSlot, which AppShell shows above the navigation bar and another movie's Movie screen shows at its bottom; the playing movie's screen never shows it (why: #70, #164).
 
 Movie search state lives only in MovieSearch; while it is open MovieSearchDock replaces AppShell's whole bottom bar, now-playing included, Back closes it, and closing clears the query (why: #200).
