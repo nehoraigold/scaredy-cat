@@ -21,19 +21,26 @@ Future<void> pumpBar(
   ScareCountdown? countdown, {
   String title = barTitle,
   VoidCallback? onTap,
+  VoidCallback? onToggle,
   double textScale = 1.0,
   double progress = 0.5,
-}) => pumpComponent(
-  tester,
-  NowPlayingBar(
-    title: title,
-    phase: PlaybackPhase.of(status, countdown),
-    countdown: countdown,
-    progress: progress,
-    onTap: onTap ?? () {},
-  ),
-  textScale: textScale,
-);
+}) {
+  final phase = PlaybackPhase.of(status, countdown);
+  return pumpComponent(
+    tester,
+    NowPlayingBar(
+      title: title,
+      phase: phase,
+      countdown: countdown,
+      progress: progress,
+      onTap: onTap ?? () {},
+      onTogglePlayback: phase == PlaybackPhase.finished
+          ? null
+          : onToggle ?? () {},
+    ),
+    textScale: textScale,
+  );
+}
 
 Color? textColor(WidgetTester tester, String text) =>
     tester.widget<Text>(find.text(text)).style?.color ??

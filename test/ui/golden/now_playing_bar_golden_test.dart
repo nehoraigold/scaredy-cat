@@ -55,6 +55,7 @@ void main() {
               countdown: countdown,
               progress: _progress,
               onTap: () {},
+              onTogglePlayback: phase == PlaybackPhase.finished ? null : () {},
             ),
           ),
           textScale: scale,

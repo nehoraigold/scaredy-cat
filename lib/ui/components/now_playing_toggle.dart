@@ -1,0 +1,80 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/components/app_glyph.dart';
+import 'package:scaredy_cat/ui/components/glyph_icon.dart';
+import 'package:scaredy_cat/ui/components/now_playing_progress_ring.dart';
+import 'package:scaredy_cat/ui/components/playback_control.dart';
+import 'package:scaredy_cat/ui/theme/app_glass_colors.dart';
+import 'package:scaredy_cat/ui/theme/app_motion.dart';
+import 'package:scaredy_cat/ui/theme/app_sizes.dart';
+
+/// The now-playing bar's progress ring as a play/pause button: a 48 dp tap
+/// box centered on the ring, with the glyph inside it. It draws what
+/// [isPlaying] says and keeps no state of its own.
+class NowPlayingToggle extends StatelessWidget {
+  const NowPlayingToggle({
+    required this.progress,
+    required this.isPlaying,
+    required this.onPressed,
+    super.key,
+  });
+
+  static const resumeLabel = 'Resume movie';
+
+  /// See [NowPlayingProgressRing.progress].
+  final double progress;
+  final bool isPlaying;
+
+  /// Null once the movie has finished: a bare ring, with no glyph, no tap and
+  /// no semantics node, so the bar's own tap covers it.
+  final VoidCallback? onPressed;
+
+  // The box keeps its size without a button, so finishing shifts nothing.
+  @override
+  Widget build(BuildContext context) {
+    final onPressed = this.onPressed;
+    return SizedBox.square(
+      dimension: AppSizes.nowPlayingToggle,
+      child: onPressed == null
+          ? Center(child: NowPlayingProgressRing(progress: progress))
+          : _button(context, onPressed),
+    );
+  }
+
+  Widget _button(BuildContext context, VoidCallback onPressed) => Semantics(
+    container: true,
+    button: true,
+    label: isPlaying ? PlaybackControl.pauseLabel : resumeLabel,
+    onTap: onPressed,
+    excludeSemantics: true,
+    // Silent: mid-movie, a vibration would feel like a false scare.
+    child: InkResponse(
+      onTap: onPressed,
+      highlightShape: BoxShape.circle,
+      radius: AppSizes.nowPlayingRing / 2,
+      highlightColor: AppGlassColors.ringTrack,
+      splashFactory: NoSplash.splashFactory,
+      enableFeedback: false,
+      excludeFromSemantics: true,
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          NowPlayingProgressRing(progress: progress),
+          _glyph(context),
+        ],
+      ),
+    ),
+  );
+
+  Widget _glyph(BuildContext context) {
+    final glyph = isPlaying ? AppGlyph.pause : AppGlyph.play;
+    return AnimatedSwitcher(
+      duration: AppMotion.duration(context, AppMotion.fade),
+      child: GlyphIcon(
+        glyph,
+        key: ValueKey(glyph),
+        color: Theme.of(context).colorScheme.onSurface,
+        size: const Size.square(AppSizes.nowPlayingToggleIcon),
+      ),
+    );
+  }
+}

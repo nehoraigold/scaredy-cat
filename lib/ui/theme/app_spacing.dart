@@ -32,12 +32,14 @@ abstract final class AppSpacing {
   static const double tabBarPadding = xs;
   static const double tabIconGap = 2;
 
-  /// Inside the now-playing bar: before the ring, after the time, above and
-  /// below, and between the ring, the text and the time.
-  static const double nowPlayingStart = 12;
+  /// Inside the now-playing bar: before the ring's tap box, after the time,
+  /// above and below the text, and between the box, the text and the time.
+  /// The 48 dp box adds 6 on each side of the 36 dp ring, so the ring and
+  /// the text sit where they would with 12 before and after the ring.
+  static const double nowPlayingStart = 6;
   static const double nowPlayingEnd = 20;
   static const double nowPlayingVertical = 6;
-  static const double nowPlayingGap = 12;
+  static const double nowPlayingGap = 6;
 
   /// Between the now-playing bar's label and its title.
   static const double nowPlayingLabelGap = 1;

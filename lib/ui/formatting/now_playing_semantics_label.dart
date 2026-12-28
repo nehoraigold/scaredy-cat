@@ -1,0 +1,23 @@
+import 'package:scaredy_cat/application/playback_phase.dart';
+import 'package:scaredy_cat/domain/scare_countdown.dart';
+import 'package:scaredy_cat/ui/formatting/describe_duration.dart';
+import 'package:scaredy_cat/ui/formatting/playback_phase_label.dart';
+
+/// What screen readers hear for the now-playing bar: the title, the phase
+/// and, while counting down, the time to the next jump scare in words.
+abstract final class NowPlayingSemanticsLabel {
+  static String of({
+    required String title,
+    required PlaybackPhase phase,
+    required ScareCountdown? countdown,
+  }) {
+    final label = PlaybackPhaseLabel.of(phase);
+    final showsTime =
+        countdown != null &&
+        (phase == PlaybackPhase.counting || phase == PlaybackPhase.imminent);
+    final state = showsTime
+        ? '$label, ${describeDuration(countdown.remaining)}'
+        : label;
+    return 'Now playing: $title. $state. Opens the movie.';
+  }
+}

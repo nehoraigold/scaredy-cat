@@ -49,6 +49,10 @@ abstract final class AppSizes {
   static const double nowPlayingRingRadius = 15;
   static const double nowPlayingRingStroke = 4;
 
+  /// The play/pause tap box centered on the now-playing ring, and its glyph.
+  static const double nowPlayingToggle = 48;
+  static const double nowPlayingToggleIcon = 20;
+
   /// The height of the floating tab bar and the round glass buttons beside
   /// it, which are this wide too. A minimum: the tab bar grows with text.
   static const double dock = 64;
