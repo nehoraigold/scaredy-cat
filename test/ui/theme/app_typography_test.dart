@@ -47,6 +47,10 @@ void main() {
         fontFamily: AppTypography.displayFamily,
         fontSize: 24,
         fontWeight: FontWeight.w700,
+        fontVariations: [
+          FontVariation.opticalSize(24),
+          FontVariation.weight(700),
+        ],
       ),
     );
     expect(
@@ -116,11 +120,11 @@ void main() {
     expect(style.color, theme.colorScheme.onSurface);
   });
 
-  test('#202 AC-15, AC-23: the countdown is 100/w700, h:mm:ss is 76, both '
-      'at -1 spacing, 1.12 high, with tabular figures', () {
+  test('#202 AC-15, AC-23, #245 AC-5: the countdown is 100/w700, h:mm:ss is '
+      '80, both at -1 spacing, 1.12 high, with tabular figures', () {
     for (final (style, size) in [
       (AppTypography.countdown, 100.0),
-      (AppTypography.countdownLong, 76.0),
+      (AppTypography.countdownLong, 80.0),
     ]) {
       expect(style.fontFamily, AppTypography.displayFamily);
       expect(style.fontSize, size);
