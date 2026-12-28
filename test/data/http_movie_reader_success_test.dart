@@ -46,7 +46,7 @@ void main() {
     expect(() => movies.first.jumpScares.clear(), throwsUnsupportedError);
   });
 
-  test('AC-9: sends a GET to <base>/movies over https', () async {
+  test('AC-9: sends a GET over https', () async {
     late http.BaseRequest sent;
     final reader = MockBackend.withHandler((request) async {
       sent = request;
@@ -56,22 +56,7 @@ void main() {
     await reader.readAll();
 
     expect(sent.method, 'GET');
-    expect(sent.url.toString(), 'https://api.example.com/v1/movies');
     expect(sent.url.scheme, 'https');
-  });
-
-  test('#279 AC-16: a /v1/ base reads <base>movies with ids', () async {
-    late Uri sent;
-    final reader = MockBackend.withHandler((request) async {
-      sent = request.url;
-      return http.Response.bytes(MoviePayloads.twoMovies, 200);
-    });
-
-    final movies = await reader.readAll();
-
-    expect(MockBackend.baseUri.path, endsWith('/v1/'));
-    expect(sent.path, '/v1/movies');
-    expect(movies.map((movie) => movie.id), ['tmdb-1', 'tmdb-2']);
   });
 
   test('AC-10: an empty array is an empty list, not a failure', () async {

@@ -20,7 +20,7 @@ flutter run -d chrome                # run the web build locally with the bundle
 flutter run -d chrome --dart-define=BACKEND_URL=https://<host>/   # run the web build against a backend (HTTPS required)
 ```
 
-`BACKEND_URL` is optional. When it's not set, the app reads the bundled `assets/movies.json`. When it is set, it must be an absolute `https` URL with a host and no query or fragment, and the app fails at startup if it's invalid. The same flags work on other devices (`flutter run -d <device>`).
+`BACKEND_URL` is optional. When it's not set, the app reads the bundled `assets/movies.json`. When it is set, it must be just the backend's address: an absolute `https` URL with a host, no query or fragment, and no version path (the app adds `/v1/` itself). The app fails at startup if it's invalid. The same flags work on other devices (`flutter run -d <device>`).
 
 ## Development
 

@@ -7,14 +7,15 @@ import 'package:scaredy_cat/data/http_movie_reader.dart';
 /// Builds [HttpMovieReader]s over a [MockClient], so no test touches the
 /// network.
 abstract final class MockBackend {
-  static final baseUri = Uri.parse('https://api.example.com/v1/');
+  static final baseUri = Uri.parse('https://api.example.com/');
 
   static HttpMovieReader withHandler(
     MockClientHandler handler, {
     Duration timeout = const Duration(seconds: 10),
+    Uri? base,
   }) => HttpMovieReader(
     client: MockClient(handler),
-    baseUri: baseUri,
+    baseUri: base ?? baseUri,
     timeout: timeout,
   );
 

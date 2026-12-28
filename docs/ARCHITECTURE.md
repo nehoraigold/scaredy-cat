@@ -183,7 +183,7 @@ flowchart LR
 
     viewer -- picks a movie, starts the timer --> app
     app -- reads when BACKEND_URL is unset --> bundled
-    app -- GET /movies over HTTPS --> backend
+    app -- GET /v1/movies over HTTPS --> backend
     backend -- JSON: movies and jump scare times --> app
     app -- vibrates at each jump scare --> haptics
     app -- schedules warnings while hidden and playing --> notifications
@@ -198,7 +198,9 @@ Movie data source is chosen at build time in the composition root: a blank `BACK
 
 Movie data, bundled or from the backend, is an object whose "movies" key (defined only in MovieJsonDecoder.listKey) holds the films; every film has a required, opaque string id (tmdb-<TMDB id>, or sample-<slug> for bundled samples) that the app compares but never parses (why: #279).
 
-The backend URL is build-time configuration (`--dart-define=BACKEND_URL`), checked by `BackendUri.parse` at startup: HTTPS only, absolute, with a host, and no query or fragment. A set but invalid value fails fast (why: #4).
+The backend URL is build-time configuration (--dart-define=BACKEND_URL) holding only the backend's address, checked by BackendUri.parse at startup: HTTPS only, absolute, with a host, no query or fragment, and no version path segment. A set but invalid value fails fast (why: #4, #292).
+
+Each backend API version has one home in lib/data/ (MovieApiV1: its path and its decoder) and nothing outside lib/data/ names it; within a version only optional fields are added, the decoder ignores unknown keys, and a saved movie list keeps the version that wrote it and is read only through that version's decoder (why: #292).
 
 Build info (APP_VERSION, GIT_COMMIT, BUILD_TIME) is build-time configuration parsed only by BuildInfoDefines into one BuildInfo provided at the root; an unset or invalid value shows as unknown and never fails startup, and only BuildInfoLines words it (why: #204).
 

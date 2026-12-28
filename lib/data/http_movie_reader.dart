@@ -1,5 +1,5 @@
 import 'package:http/http.dart' as http;
-import 'package:scaredy_cat/data/movie_payload_decoder.dart';
+import 'package:scaredy_cat/data/movie_api_v1.dart';
 import 'package:scaredy_cat/domain/movie.dart';
 import 'package:scaredy_cat/domain/movie_load_failure.dart';
 import 'package:scaredy_cat/domain/movie_reader.dart';
@@ -9,10 +9,9 @@ class HttpMovieReader implements MovieReader {
     required this._client,
     required Uri baseUri,
     this._timeout = _defaultTimeout,
-  }) : _moviesUri = baseUri.resolve(_moviesPath);
+  }) : _moviesUri = baseUri.resolve(MovieApiV1.moviesPath);
 
   static const _defaultTimeout = Duration(seconds: 10);
-  static const _moviesPath = 'movies';
   static const _successStatus = 200;
 
   final http.Client _client;
@@ -25,7 +24,7 @@ class HttpMovieReader implements MovieReader {
     _ensureSuccess(response);
     // Decodes the raw bytes because `response.body` falls back to latin1 when
     // the server omits a charset, which garbles non-ASCII titles.
-    return MoviePayloadDecoder.decode(response.bodyBytes);
+    return MovieApiV1.decode(response.bodyBytes);
   }
 
   // Catches Exception only: an Error is a programming bug and must surface.

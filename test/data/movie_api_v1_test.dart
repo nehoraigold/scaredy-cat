@@ -1,13 +1,18 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/data/movie_payload_decoder.dart';
+import 'package:scaredy_cat/data/movie_api_v1.dart';
 import 'package:scaredy_cat/domain/jump_scare_type.dart';
 import 'package:scaredy_cat/domain/movie_load_failure.dart';
 
 import '../fakes/movie_payloads.dart';
 
 void main() {
+  test('AC-2c: the v1 version and movies path', () {
+    expect(MovieApiV1.version, 'v1');
+    expect(MovieApiV1.moviesPath, 'v1/movies');
+  });
+
   test('AC-10: valid bytes decode to movies', () {
-    final movies = MoviePayloadDecoder.decode(MoviePayloads.twoMovies);
+    final movies = MovieApiV1.decode(MoviePayloads.twoMovies);
 
     expect(movies.map((movie) => movie.title), ['The Haunting', 'Quiet Film']);
     expect(movies.first.jumpScares.map((scare) => scare.type), [
@@ -17,12 +22,12 @@ void main() {
   });
 
   group(
-    'AC-10: malformed bytes are a data failure, never a FormatException',
+    'AC-2e, AC-10: malformed bytes are a data failure, never a FormatException',
     () {
       MoviePayloads.malformed.forEach((name, bytes) {
         test(name, () {
           expect(
-            () => MoviePayloadDecoder.decode(bytes),
+            () => MovieApiV1.decode(bytes),
             throwsA(isA<MovieDataFailure>()),
           );
         });
@@ -31,9 +36,9 @@ void main() {
   );
 
   test(
-    'an unknown scare type decodes as unknown, as the backend path does',
+    'AC-6d: an unknown scare type decodes as unknown, as the backend path does',
     () {
-      final movies = MoviePayloadDecoder.decode(
+      final movies = MovieApiV1.decode(
         MoviePayloads.encodeMovies([
           {
             'title': 'Odd',
