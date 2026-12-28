@@ -40,6 +40,7 @@ Settings becomes a menu of areas, and each area opens its own screen. These repl
 |---|---|---|
 | ![Spoilers](settings_spoilers.png) | ![Display & Motion](settings_display_motion.png) | ![About in Settings](settings_about.png) |
 
+- **The menu and the shared area screen** shipped in #247 and are in `docs/DESIGN.md`. The areas themselves ship with their settings.
 - **Area screens** have the shared screen header and the now-playing bar, but no tab bar.
 - **Each setting ships with its own issue.** An area with no settings yet isn't shown, so the menu grows into the one drawn here.
 - **"Next scare in"** replaces "Next warning in" once warnings can come early: the countdown runs to the scare, not to the warning. The other mockups still show the old label.

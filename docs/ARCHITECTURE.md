@@ -88,8 +88,8 @@ lib/
     theme/               # design tokens and ThemeData. Owned by the designer.
     screens/             # one file per screen; a folder only when it has private widgets
     components/          # reusable widgets
-    navigation/          # tabs (AppDestination) and pushed routes (ScreenSlideRoute, MovieRoute)
-    settings/            # the Settings screen's sections, as data (settingsSections)
+    navigation/          # tabs (AppDestination) and pushed routes (ScreenSlideRoute, MovieRoute, SettingsAreaRoute)
+    settings/            # the Settings menu's areas, as data (SettingsArea, SettingsMenu, settingsAreaBuilders)
 ```
 
 **Dependency rule:** `ui → application → domain ← data`. Nothing imports from `ui`. `domain` imports nothing from the other layers. A violation is a blocking review comment.
@@ -103,13 +103,13 @@ Every bottom-navigation tab stays mounted in AppShell's IndexedStack with ticker
 
 State holders in `application/` are `ChangeNotifier`s exposed with `provider`, and get their dependencies through constructors (why: #2).
 
-Widgets in lib/ui/components/ take data and callbacks through their constructors and never read providers; only screens, NowPlayingSlot, MovieSearchDock, MovieSearchButton and the setting rows in lib/ui/settings/ read state holders (why: #51, #70, #71, #200).
+Widgets in lib/ui/components/ take data and callbacks through their constructors and never read providers; only screens, NowPlayingSlot, MovieSearchDock, MovieSearchButton, and the setting rows and area summaries in lib/ui/settings/ read state holders (why: #51, #70, #71, #200, #247).
 
-Settings are entries in settingsSections (lib/ui/settings/), each row watching its own state holder; values persist only through the PreferenceStore port, a failed read means the default, and a failed write reverts the value and is reported only through SettingsSaveStatus (why: #71).
+Settings is a menu of SettingsAreas built once at startup by SettingsMenu.of from settingsAreaBuilders and the SettingsPlatform, and each area opens the shared SettingsAreaScreen; an area or setting never changes the menu or that screen, values persist only through the PreferenceStore built in main.dart, a failed read means the default, and a failed write reverts the value and is reported only through SettingsSaveStatus (why: #71, #247).
 
 A Settings row is a SettingsRow inside its section's DividedCard, the whole row is its only tap target, and an on/off setting draws SettingsSwitch, never Material's Switch (why: #203).
 
-The now-playing bar appears only through NowPlayingSlot, which AppShell shows above the navigation bar and another movie's Movie screen shows at its bottom; the playing movie's screen never shows it (why: #70, #164).
+The now-playing bar appears only through NowPlayingSlot, which AppShell shows above the navigation bar and another movie's Movie screen and every Settings area screen show at their bottom; the playing movie's screen never shows it (why: #70, #164, #247).
 
 Movie search state lives only in MovieSearch; while it is open MovieSearchDock replaces AppShell's whole bottom bar, now-playing included, Back closes it, and closing clears the query (why: #200).
 
@@ -157,7 +157,7 @@ Pressed states are drawn by PressedFill (through SilentTapTarget or PressedButto
 
 The card look comes only from AppCard, and a list is one DividedCard with hairline dividers, never a card per row (why: #201).
 
-Movie, Ready and the timer start with ScreenHeader, the only back button, which pops with Navigator.maybePop (why: #201).
+Movie, Ready, the timer and Settings area screens start with ScreenHeader, the only back button, which pops with Navigator.maybePop (why: #201, #247).
 
 Redesigned widgets draw icons only as AppGlyph paths copied from the mockups, never Material icons, and the bottom bars are our own widgets (GlassTabBar, GlassTab), never Material's NavigationBar (why: #200, #201).
 
