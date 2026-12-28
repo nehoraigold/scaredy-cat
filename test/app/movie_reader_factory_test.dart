@@ -21,7 +21,7 @@ void main() {
     clientsCreated++;
     return MockClient((request) async {
       requested.add(request.url);
-      return http.Response('[]', 200);
+      return http.Response('{"movies": []}', 200);
     });
   }
 

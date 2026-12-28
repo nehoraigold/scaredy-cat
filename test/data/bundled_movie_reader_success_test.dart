@@ -41,7 +41,7 @@ void main() {
   test('AC-3: non-ASCII text comes back unchanged', () async {
     const description = 'Café — 👻 千と千尋';
     final movies = await readerOver(
-      MoviePayloads.encode([
+      MoviePayloads.encodeMovies([
         {
           'title': 'Amélie',
           'jumpScares': [
@@ -57,7 +57,7 @@ void main() {
 
   test('AC-7: reads the asset under a custom key', () async {
     final bundle = FakeAssetBundle({
-      'other.json': MoviePayloads.encode([
+      'other.json': MoviePayloads.encodeMovies([
         {'title': 'Other'},
       ]),
       key: MoviePayloads.twoMovies,
@@ -73,7 +73,9 @@ void main() {
   });
 
   test('AC-9: decodes only the bytes of a sliced ByteData view', () async {
-    final payload = utf8.encode('[{"title":"Sliced"}]');
+    final payload = utf8.encode(
+      '{"movies":[{"id":"sliced","title":"Sliced"}]}',
+    );
     final padded = Uint8List.fromList([0x7B, ...payload, 0x7B]);
     final view = ByteData.sublistView(padded, 1, padded.length - 1);
     final bundle = FakeAssetBundle()..putData(key, view);
@@ -88,7 +90,7 @@ void main() {
     final many = List.generate(1000, (index) => {'title': 'Movie $index'});
 
     expect(
-      await readerOver(MoviePayloads.encode(many)).readAll(),
+      await readerOver(MoviePayloads.encodeMovies(many)).readAll(),
       hasLength(1000),
     );
   });

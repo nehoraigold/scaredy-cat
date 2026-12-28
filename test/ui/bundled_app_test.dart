@@ -77,6 +77,18 @@ void main() {
     expect(find.text(MovieLoadErrorView.retryLabel), findsOneWidget);
   });
 
+  testWidgets('#279 AC-18: an old top-level array shows the data error', (
+    tester,
+  ) async {
+    final oldShape = MoviePayloads.encode(MoviePayloads.twoMoviesJson);
+    await tester.pumpWidget(_app(MockBackend.respondingBytes(oldShape)));
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+    expect(find.text(dataFailureMessage), findsOneWidget);
+    expect(find.text(MovieLoadErrorView.retryLabel), findsOneWidget);
+  });
+
   testWidgets('AC-23: Retry shows the movies once the file is there', (
     tester,
   ) async {

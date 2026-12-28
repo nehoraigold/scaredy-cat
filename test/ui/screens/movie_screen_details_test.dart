@@ -16,6 +16,7 @@ import 'movie_timer_harness.dart';
 const _runtime = Duration(hours: 1, minutes: 52);
 
 const _detailed = Movie(
+  id: 'test-the-haunting',
   title: 'The Haunting',
   year: '1963',
   runtime: _runtime,
@@ -62,7 +63,10 @@ void main() {
   testWidgets('AC-20: a movie with no details has no MovieDetails', (
     tester,
   ) async {
-    await _open(tester, const Movie(title: 'Plain', jumpScares: []));
+    await _open(
+      tester,
+      const Movie(id: 'test-plain', title: 'Plain', jumpScares: []),
+    );
 
     expect(_details, findsNothing);
   });
@@ -72,7 +76,12 @@ void main() {
   ) async {
     await _open(
       tester,
-      const Movie(title: 'Partial', year: '1963', jumpScares: []),
+      const Movie(
+        id: 'test-partial',
+        title: 'Partial',
+        year: '1963',
+        jumpScares: [],
+      ),
     );
 
     expect(_textsIn(tester, _details), ['1963']);
@@ -119,6 +128,7 @@ void main() {
     await _open(
       tester,
       const Movie(
+        id: 'test-short',
         title: 'Short',
         year: '1963',
         runtime: Duration(seconds: 30),

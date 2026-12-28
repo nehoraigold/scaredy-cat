@@ -34,7 +34,7 @@ void main() {
     'an unknown scare type decodes as unknown, as the backend path does',
     () {
       final movies = MoviePayloadDecoder.decode(
-        MoviePayloads.encode([
+        MoviePayloads.encodeMovies([
           {
             'title': 'Odd',
             'jumpScares': [

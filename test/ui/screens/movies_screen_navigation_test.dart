@@ -9,7 +9,7 @@ import '../../fakes/sample_movies.dart';
 import '../find_glyph.dart';
 import 'movies_screen_harness.dart';
 
-const _alien = Movie(title: 'Alien', jumpScares: []);
+const _alien = Movie(id: 'test-alien', title: 'Alien', jumpScares: []);
 const _three = [SampleMovies.haunting, _alien, SampleMovies.quietFilm];
 
 Finder _inCard(Movie movie, Finder part) =>
@@ -89,7 +89,7 @@ void main() {
   testWidgets('AC-6: every card is at least the minimum tap height', (
     tester,
   ) async {
-    const shortNoYear = Movie(title: 'It', jumpScares: []);
+    const shortNoYear = Movie(id: 'test-it', title: 'It', jumpScares: []);
     await pumpMoviesScreen(tester, const [..._three, shortNoYear]);
 
     for (final card in tester.widgetList(find.byType(MovieRow))) {

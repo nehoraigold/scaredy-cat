@@ -63,7 +63,7 @@ void main() {
     tester,
   ) async {
     final decoded = MoviePayloadDecoder.decode(
-      MoviePayloads.encode([
+      MoviePayloads.encodeMovies([
         {
           'title': 'From The Backend',
           'jumpScares': [

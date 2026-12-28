@@ -36,7 +36,9 @@ abstract final class MovieJsonDecoder {
 
   static String _decodeId(Object? json) => switch (json) {
     final String id when id.isNotEmpty => id,
-    _ => throw const FormatException('A movie must have a non-empty string "id"'),
+    _ => throw const FormatException(
+      'A movie must have a non-empty string "id"',
+    ),
   };
 
   static Duration? _decodeRuntime(String? text) {

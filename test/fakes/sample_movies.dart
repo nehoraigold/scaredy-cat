@@ -4,6 +4,7 @@ import 'package:scaredy_cat/domain/movie.dart';
 
 abstract final class SampleMovies {
   static const haunting = Movie(
+    id: 'test-the-haunting',
     title: 'The Haunting',
     director: 'Jane Doe',
     year: '1999',
@@ -17,7 +18,11 @@ abstract final class SampleMovies {
     ],
   );
 
-  static const quietFilm = Movie(title: 'Quiet Film', jumpScares: []);
+  static const quietFilm = Movie(
+    id: 'test-quiet-film',
+    title: 'Quiet Film',
+    jumpScares: [],
+  );
 
   static const two = [haunting, quietFilm];
 }

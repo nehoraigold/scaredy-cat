@@ -10,6 +10,7 @@ import '../large_text_phone.dart';
 import 'movies_screen_harness.dart';
 
 final _longTitle = Movie(
+  id: 'test-long-title',
   title: List.filled(10, 'Haunting').join(' '),
   year: '2001',
   jumpScares: SampleMovies.haunting.jumpScares,
@@ -17,7 +18,8 @@ final _longTitle = Movie(
 final _movies = [
   ...SampleMovies.two,
   _longTitle,
-  for (var i = 1; i <= 4; i++) Movie(title: 'Movie $i', jumpScares: const []),
+  for (var i = 1; i <= 4; i++)
+    Movie(id: 'test-movie-$i', title: 'Movie $i', jumpScares: const []),
 ];
 
 void main() {

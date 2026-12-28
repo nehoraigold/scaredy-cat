@@ -21,7 +21,7 @@ import '../navigation/now_playing_harness.dart';
 const _systemInset = 26.0;
 
 final _withScares = movieWithScaresAt('Scary', [seconds(10), seconds(20)]);
-const _noScares = Movie(title: 'Calm', jumpScares: []);
+const _noScares = Movie(id: 'test-calm', title: 'Calm', jumpScares: []);
 
 Future<void> _open(WidgetTester tester, Movie movie) async {
   tester.view.physicalSize = const Size(800, 2000);

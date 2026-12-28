@@ -12,8 +12,18 @@ import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
 import '../material_app_harness.dart';
 import 'movies_screen_harness.dart';
 
-const _alien = Movie(title: 'Alien', year: '1979', jumpScares: []);
-const _jaws = Movie(title: 'Jaws', year: '1975', jumpScares: []);
+const _alien = Movie(
+  id: 'test-alien',
+  title: 'Alien',
+  year: '1979',
+  jumpScares: [],
+);
+const _jaws = Movie(
+  id: 'test-jaws',
+  title: 'Jaws',
+  year: '1975',
+  jumpScares: [],
+);
 const _homeIndicator = 34.0;
 
 final _movieScreens = find.byType(MovieScreen, skipOffstage: false);
@@ -74,7 +84,8 @@ void main() {
     await pumpInMaterialApp(
       tester,
       MoviesScreen([
-        for (var i = 0; i < 20; i++) Movie(title: 'M $i', jumpScares: const []),
+        for (var i = 0; i < 20; i++)
+          Movie(id: 'test-m-$i', title: 'M $i', jumpScares: const []),
       ]),
     );
 

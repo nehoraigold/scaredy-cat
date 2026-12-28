@@ -15,6 +15,7 @@ import '../find_glyph.dart';
 import '../watch_movie.dart';
 
 const readyMovie = Movie(
+  id: 'test-the-haunting',
   title: 'The Haunting',
   jumpScares: [
     JumpScare(

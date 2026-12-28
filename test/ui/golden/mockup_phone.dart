@@ -40,6 +40,7 @@ const _nextScare = Duration(seconds: 1990);
 /// Hereditary as `AMovie.dc.html` draws it: its details and its 8 minor
 /// scares at the mockup's times.
 final Movie mockupHereditary = Movie(
+  id: 'test-hereditary',
   title: 'Hereditary',
   year: '2018',
   runtime: const Duration(hours: 2, minutes: 7),
@@ -64,6 +65,7 @@ Movie _movie((String, String, int) row) {
   if (title == mockupHereditary.title) return mockupHereditary;
   final first = title == 'The Conjuring' ? _nextScare : seconds(60);
   return Movie(
+    id: 'test-$title',
     title: title,
     year: year,
     runtime: _runtime,
