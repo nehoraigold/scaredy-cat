@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/app_glyph.dart';
 import 'package:scaredy_cat/ui/components/glass_icon_button.dart';
 import 'package:scaredy_cat/ui/components/movie_details.dart';
+import 'package:scaredy_cat/ui/components/shared_header_hero.dart';
 import 'package:scaredy_cat/ui/components/whole_word_text.dart';
 import 'package:scaredy_cat/ui/formatting/movie_detail_line.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
@@ -16,6 +17,7 @@ class ScreenHeader extends StatelessWidget {
     required this.title,
     this.details = const <MovieDetailLine>[],
     this.maxLines,
+    this.sharedTag,
     super.key,
   });
 
@@ -25,21 +27,34 @@ class ScreenHeader extends StatelessWidget {
   /// Null lets the title wrap freely. Otherwise it ellipsizes.
   final int? maxLines;
 
+  /// When set, the back button and title stay still across a push to or
+  /// from another route whose header has the same tag. Null shares nothing.
+  final Object? sharedTag;
+
   @override
   Widget build(BuildContext context) => Row(
     crossAxisAlignment: CrossAxisAlignment.start,
     spacing: AppSpacing.headerGap,
     children: [
-      _backButton(context),
+      _shared(_HeaderPart.back, _backButton(context)),
       Expanded(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [_title(context), ..._details()],
+          children: [
+            _shared(_HeaderPart.title, _title(context)),
+            ..._details(),
+          ],
         ),
       ),
     ],
   );
+
+  Widget _shared(_HeaderPart part, Widget child) {
+    final tag = sharedTag;
+    if (tag == null) return child;
+    return SharedHeaderHero(tag: (tag, part), child: child);
+  }
 
   Widget _backButton(BuildContext context) => GlassIconButton(
     glyph: AppGlyph.back,
@@ -73,3 +88,5 @@ class ScreenHeader extends StatelessWidget {
     ],
   ];
 }
+
+enum _HeaderPart { back, title }
