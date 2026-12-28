@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/glass_surface.dart';
 import 'package:scaredy_cat/ui/components/movie_row.dart';
 import 'package:scaredy_cat/ui/navigation/glass_tab_bar.dart';
+import 'package:scaredy_cat/ui/navigation/tab_cross_fade_stack.dart';
 
 import '../../fakes/sample_movies.dart';
 import '../app_harness.dart';
@@ -65,7 +66,7 @@ void main() {
     final barTop = tester.getTopLeft(nowPlayingBar).dy;
 
     expect(
-      tester.getBottomLeft(find.byType(IndexedStack)).dy,
+      tester.getBottomLeft(find.byType(TabCrossFadeStack)).dy,
       tester.getSize(find.byType(Scaffold)).height,
     );
     await tester.drag(find.byType(Scrollable).first, const Offset(0, -2000));

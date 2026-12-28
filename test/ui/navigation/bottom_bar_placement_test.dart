@@ -4,6 +4,7 @@ import 'package:scaredy_cat/ui/app_shell.dart';
 import 'package:scaredy_cat/ui/components/app_glyph.dart';
 import 'package:scaredy_cat/ui/navigation/app_destination.dart';
 import 'package:scaredy_cat/ui/navigation/glass_tab_bar.dart';
+import 'package:scaredy_cat/ui/navigation/tab_cross_fade_stack.dart';
 import 'package:scaredy_cat/ui/theme/app_gradients.dart';
 
 import '../fake_system_insets.dart';
@@ -82,7 +83,7 @@ void main() {
     );
     final stack = find.ancestor(of: _fade, matching: find.byType(Stack)).first;
     final layers = tester.widget<Stack>(stack).children;
-    expect(layers.first, isA<IndexedStack>(), reason: 'content under it');
+    expect(layers.first, isA<TabCrossFadeStack>(), reason: 'content under it');
   });
 
   test('#200: the fade runs from clear to 78% of the background', () {

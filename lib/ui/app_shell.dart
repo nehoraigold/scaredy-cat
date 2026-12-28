@@ -4,6 +4,7 @@ import 'package:scaredy_cat/ui/components/screen_background.dart';
 import 'package:scaredy_cat/ui/navigation/app_destination.dart';
 import 'package:scaredy_cat/ui/navigation/floating_bottom_bar.dart';
 import 'package:scaredy_cat/ui/navigation/home_tab.dart';
+import 'package:scaredy_cat/ui/navigation/tab_cross_fade_stack.dart';
 import 'package:scaredy_cat/ui/navigation/tab_dock.dart';
 
 /// The root page: the selected tab's screen, scrolling behind a floating
@@ -76,17 +77,11 @@ class _AppShellState extends State<AppShell> {
 
   void _select(int index) => setState(() => _selectedIndex = index);
 
-  Widget _body(BuildContext context) {
-    final destinations = widget.destinations;
-    return IndexedStack(
-      index: _selectedIndex,
-      children: [
-        for (var index = 0; index < destinations.length; index++)
-          TickerMode(
-            enabled: index == _selectedIndex,
-            child: destinations[index].builder(context),
-          ),
-      ],
-    );
-  }
+  Widget _body(BuildContext context) => TabCrossFadeStack(
+    selectedIndex: _selectedIndex,
+    children: [
+      for (final destination in widget.destinations)
+        destination.builder(context),
+    ],
+  );
 }

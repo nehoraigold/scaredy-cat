@@ -44,12 +44,12 @@ void main() {
     await tester.pumpWidget(_app());
 
     await tester.tap(find.text('About'));
-    await tester.pump();
+    await tester.pumpAndSettle();
     expect(find.byType(AboutScreen), findsOneWidget);
     expect(find.byType(MainScreen), findsNothing);
 
     await tester.tap(find.text('Movies'));
-    await tester.pump();
+    await tester.pumpAndSettle();
     expect(find.byType(MainScreen), findsOneWidget);
     expect(find.byType(AboutScreen), findsNothing);
   });

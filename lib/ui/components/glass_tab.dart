@@ -1,14 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/app_glyph.dart';
-import 'package:scaredy_cat/ui/components/glyph_icon.dart';
-import 'package:scaredy_cat/ui/theme/app_glass_colors.dart';
-import 'package:scaredy_cat/ui/theme/app_glass_typography.dart';
+import 'package:scaredy_cat/ui/components/glass_tab_content.dart';
 import 'package:scaredy_cat/ui/theme/app_radius.dart';
-import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
-/// One cell of the glass tab bar: its glyph over its label. The selected tab
-/// fills its whole cell with a pill and has a heavier label, so selection
-/// never shows by color alone. Tapping it is silent.
+/// One cell of the glass tab bar: its glyph over its label. The bar draws
+/// the selected pill behind the cells, so it can slide between them. Tapping
+/// a tab is silent, and screen readers learn of a selection at once.
 class GlassTab extends StatelessWidget {
   const GlassTab({
     required this.label,
@@ -49,41 +46,13 @@ class GlassTab extends StatelessWidget {
           borderRadius: _pill,
           enableFeedback: false,
           splashFactory: NoSplash.splashFactory,
-          child: Ink(
-            decoration: BoxDecoration(
-              color: isSelected ? AppGlassColors.tabPill : null,
-              borderRadius: _pill,
-            ),
-            child: _content(context),
+          child: GlassTabContent(
+            label: label,
+            glyph: glyph,
+            isSelected: isSelected,
           ),
         ),
       ),
-    );
-  }
-
-  Widget _content(BuildContext context) {
-    final color = isSelected
-        ? AppGlassColors.tabSelected
-        : AppGlassColors.tabUnselected;
-    final style = isSelected
-        ? AppGlassTypography.tabLabelSelected
-        : AppGlassTypography.tabLabel;
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      spacing: AppSpacing.tabIconGap,
-      children: [
-        GlyphIcon(glyph, color: color),
-        MediaQuery.withClampedTextScaling(
-          maxScaleFactor: AppGlassTypography.tabLabelMaxTextScale,
-          child: Text(
-            label,
-            maxLines: 1,
-            softWrap: false,
-            overflow: TextOverflow.visible,
-            style: style.copyWith(color: color),
-          ),
-        ),
-      ],
     );
   }
 }
