@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/app_glyph.dart';
 import 'package:scaredy_cat/ui/components/glass_tab_content.dart';
+import 'package:scaredy_cat/ui/components/silent_tap_target.dart';
 import 'package:scaredy_cat/ui/theme/app_radius.dart';
 
 /// One cell of the glass tab bar: its glyph over its label. The bar draws
@@ -37,19 +38,12 @@ class GlassTab extends StatelessWidget {
       label: '$label\n$place',
       onTap: onTap,
       excludeSemantics: true,
-      child: Material(
-        type: MaterialType.transparency,
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: AppRadius.tabPillCorners,
-          enableFeedback: false,
-          splashFactory: NoSplash.splashFactory,
-          child: GlassTabContent(
-            label: label,
-            glyph: glyph,
-            isSelected: isSelected,
-          ),
-        ),
+      child: SilentTapTarget(
+        onTap: onTap,
+        borderRadius: AppRadius.tabPillCorners,
+        // The sliding pill is the tab's only feedback, so no pressed fill.
+        builder: (context, _) =>
+            GlassTabContent(label: label, glyph: glyph, isSelected: isSelected),
       ),
     );
   }

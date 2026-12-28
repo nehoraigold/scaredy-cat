@@ -3,13 +3,14 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../architecture/source_file.dart';
 
 /// Pressed states are drawn by `PressedFill`, so Material's own highlight,
-/// whose fade is fixed and ignores reduce motion, is set in one place only.
+/// whose fade is fixed and ignores reduce motion, is set in one place only:
+/// `InkWell` is built only by SilentTapTarget, which turns that highlight off.
 const _home = 'ui/components/silent_tap_target.dart';
-const _forbidden = ['highlightColor:', 'InkResponse('];
+const _forbidden = ['highlightColor:', 'InkResponse(', 'InkWell('];
 
 void main() {
-  test('AC-2h: highlightColor and InkResponse appear in lib/ui/ only in '
-      'SilentTapTarget', () {
+  test('AC-2h, #283 AC-3: highlightColor, InkResponse and InkWell appear in '
+      'lib/ui/ only in SilentTapTarget', () {
     final offenders = [
       for (final file in SourceFile.allUnder('lib'))
         if (file.libPath.startsWith('ui/') && file.libPath != _home)

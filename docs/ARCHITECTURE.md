@@ -65,7 +65,7 @@ The lint baseline is `flutter_lints` 6 (`lints` 6.x `recommended` plus the Flutt
 | No `TODO` without an issue number | `test/architecture_test.dart` |
 | No hard-coded design values in widgets | `test/design_token_rules_test.dart` |
 | Reduce motion read only through `AppMotion` | `test/design_token_rules_test.dart` |
-| No ink highlight outside `SilentTapTarget` | `test/ui/components/pressed_state_rules_test.dart` |
+| No InkWell or ink highlight outside `SilentTapTarget` | `test/ui/components/pressed_state_rules_test.dart` |
 | **Review only** | SOLID, function size, naming quality, *why*-not-*what* comments, no magic values, thin widgets |
 
 Rules left out on purpose:
@@ -151,7 +151,7 @@ Widgets learn about reduce motion only from AppMotion.duration and AppMotion.isR
 
 Content that fades and rises in uses FadeRiseTransition, and a state swap that only fades uses FadeSwitcher; a leaving child only fades, takes no taps and leaves semantics at once (why: #227, #229).
 
-Pressed states are drawn by PressedFill (through SilentTapTarget or PressedButtonStyle), never by InkWell's highlight or a button's pressed overlay, whose fade is fixed at 200 ms and ignores reduce motion (why: #220).
+Pressed states are drawn by PressedFill (through SilentTapTarget or PressedButtonStyle), never by InkWell's highlight or a button's pressed overlay, whose fade is fixed at 200 ms and ignores reduce motion; only SilentTapTarget builds an InkWell (why: #220, #283).
 
 The card look comes only from AppCard, and a list is one DividedCard with hairline dividers, never a card per row (why: #201).
 
