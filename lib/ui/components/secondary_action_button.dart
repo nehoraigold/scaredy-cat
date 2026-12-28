@@ -1,11 +1,15 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/components/app_glyph.dart';
+import 'package:scaredy_cat/ui/components/button_label.dart';
+import 'package:scaredy_cat/ui/components/secondary_action_size.dart';
 import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
 import 'package:scaredy_cat/ui/theme/app_radius.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
 
-/// A full-width capsule action that sits below the primary one, such as
-/// Stop and watch this one: a faint lilac fill with a thin lilac edge.
+/// A full-width capsule action that sits below the primary one or on its
+/// own, such as Stop and watch this one or Test vibration: a faint lilac
+/// fill with a thin lilac edge, and an optional [glyph] before the label.
 ///
 /// The height is a minimum, so large text grows the button instead of
 /// clipping the label.
@@ -13,7 +17,8 @@ class SecondaryActionButton extends StatelessWidget {
   const SecondaryActionButton({
     required this.label,
     required this.onPressed,
-    this.icon,
+    this.glyph,
+    this.size = SecondaryActionSize.regular,
     super.key,
   });
 
@@ -21,34 +26,28 @@ class SecondaryActionButton extends StatelessWidget {
 
   /// Null renders the button disabled.
   final VoidCallback? onPressed;
-
-  /// Only Ready's Test vibration uses one, until its redesign (#203).
-  final IconData? icon;
+  final AppGlyph? glyph;
+  final SecondaryActionSize size;
 
   @override
-  Widget build(BuildContext context) {
-    final style = _style(Theme.of(context));
-    final text = Text(label, textAlign: TextAlign.center);
-    final iconData = icon;
-    if (iconData == null) {
-      return OutlinedButton(onPressed: onPressed, style: style, child: text);
-    }
-    return OutlinedButton.icon(
-      onPressed: onPressed,
-      style: style,
-      icon: Icon(iconData),
-      label: text,
-    );
-  }
+  Widget build(BuildContext context) => OutlinedButton(
+    onPressed: onPressed,
+    style: _style(Theme.of(context)),
+    child: ButtonLabel(
+      label: label,
+      glyph: glyph,
+      glyphSize: AppSizes.secondaryButtonIcon,
+    ),
+  );
 
   ButtonStyle _style(ThemeData theme) => OutlinedButton.styleFrom(
     backgroundColor: AppSurfaceColors.secondaryFill,
     foregroundColor: theme.colorScheme.onSurface,
     side: const BorderSide(color: AppSurfaceColors.secondaryEdge),
-    minimumSize: const Size.fromHeight(AppSizes.actionButton),
+    minimumSize: Size.fromHeight(size.minHeight),
     shape: RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(AppRadius.capsule),
     ),
-    textStyle: AppContentTypography.buttonLabel(theme),
+    textStyle: AppContentTypography.buttonLabel(theme, size.labelStyle),
   );
 }

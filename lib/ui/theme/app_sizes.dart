@@ -7,8 +7,14 @@ abstract final class AppSizes {
   /// Minimums: the primary and secondary buttons grow with large text.
   static const double actionButton = 58;
 
-  /// The glyph beside a button's label.
+  /// The other secondary button heights: standalone, as Ready's Test
+  /// vibration, and inside a status card. Minimums too.
+  static const double secondaryActionStandalone = 54;
+  static const double secondaryActionInCard = 48;
+
+  /// The glyph beside a primary button's label, and a secondary button's.
   static const double buttonIcon = 20;
+  static const double secondaryButtonIcon = 22;
 
   /// The line between a card's rows or cells.
   static const double hairline = 1;
@@ -17,7 +23,7 @@ abstract final class AppSizes {
   static const double backButton = 48;
   static const double playbackControl = 88;
   static const double playbackControlIcon = 40;
-  static const double statusCardIcon = 32;
+  static const double statusCardIcon = 30;
   static const double logoMark = 56;
   static const double logoHero = 120;
 
