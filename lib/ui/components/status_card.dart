@@ -21,7 +21,6 @@ class StatusCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final reduceMotion = MediaQuery.disableAnimationsOf(context);
     return DecoratedBox(
       decoration: BoxDecoration(
         color: Theme.of(context).colorScheme.surfaceContainer,
@@ -32,7 +31,7 @@ class StatusCard extends StatelessWidget {
         child: Semantics(
           liveRegion: true,
           child: AnimatedSwitcher(
-            duration: reduceMotion ? Duration.zero : AppMotion.fade,
+            duration: AppMotion.duration(context, AppMotion.fade),
             child: _content(),
           ),
         ),

@@ -20,9 +20,8 @@ class SettingsSaveErrorCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final hasFailed = context.watch<SettingsSaveStatus>().hasFailed;
-    final reduceMotion = MediaQuery.disableAnimationsOf(context);
     return AnimatedSwitcher(
-      duration: reduceMotion ? Duration.zero : AppMotion.fade,
+      duration: AppMotion.duration(context, AppMotion.fade),
       child: hasFailed ? _card() : const SizedBox.shrink(),
     );
   }

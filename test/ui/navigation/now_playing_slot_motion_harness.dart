@@ -1,0 +1,71 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
+import 'package:scaredy_cat/application/movie_selection.dart';
+import 'package:scaredy_cat/ui/components/fade_rise_transition.dart';
+import 'package:scaredy_cat/ui/navigation/now_playing_slot.dart';
+import 'package:scaredy_cat/ui/theme/app_motion.dart';
+
+import '../../fakes/reduce_motion_settings.dart';
+import '../../fakes/scare_at.dart';
+import '../app_harness.dart';
+import 'now_playing_harness.dart';
+
+final halfFade = AppMotion.fade ~/ 2;
+
+final barSemantics = find.semantics.byLabel(RegExp('^Now playing:'));
+
+/// The first bar in the tree, which is the leaving one while two show.
+final firstBar = nowPlayingBar.first;
+
+double slotHeight(WidgetTester tester) =>
+    tester.getSize(find.byType(NowPlayingSlot).first).height;
+
+double barTop(WidgetTester tester, [Finder? bar]) =>
+    tester.getTopLeft(bar ?? firstBar).dy;
+
+double barOpacity(WidgetTester tester, [Finder? bar]) => tester
+    .widget<Opacity>(
+      find.ancestor(of: bar ?? firstBar, matching: find.byType(Opacity)).first,
+    )
+    .opacity;
+
+Animation<double> barAnimation(WidgetTester tester, [Finder? bar]) => tester
+    .widget<FadeRiseTransition>(
+      find.ancestor(
+        of: bar ?? firstBar,
+        matching: find.byType(FadeRiseTransition),
+      ),
+    )
+    .animation;
+
+void reduceMotion(WidgetTester tester) => useReduceMotionSetting(
+  tester,
+  const FakeAccessibilityFeatures(disableAnimations: true),
+);
+
+/// Finishes the movie and dismisses it, so the bar starts leaving. Pumps
+/// one frame only.
+Future<void> endSession(WidgetTester tester, AppHarness app) async {
+  app.clock.tickAt(seconds(5000));
+  await tester.pumpAndSettle();
+  playbackOf(tester).dismissFinished();
+  await tester.pump();
+}
+
+/// Starts the selected movie again, so the bar starts entering.
+Future<void> startSession(WidgetTester tester) async {
+  playbackOf(tester).start();
+  await tester.pump();
+}
+
+/// Selects [otherMovie], which resets playback so the bar starts leaving,
+/// then a frame later starts it, so its bar enters.
+Future<void> switchToOther(WidgetTester tester) async {
+  tester
+      .element(find.byType(MaterialApp))
+      .read<MovieSelection>()
+      .select(otherMovie);
+  await tester.pump();
+  await startSession(tester);
+}
