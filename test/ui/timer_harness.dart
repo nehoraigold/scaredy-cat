@@ -5,12 +5,14 @@ import 'package:scaredy_cat/ui/components/playback_control.dart';
 import 'app_harness.dart';
 import 'watch_movie.dart';
 
-/// Opens [movie] in a fresh app, starts the timer, and returns the harness.
+/// Opens [movie] in a fresh app, starts the timer, and returns the harness
+/// with its tap count back at zero, so tests count only timer-control taps.
 Future<AppHarness> startWatching(WidgetTester tester, Movie movie) async {
   final app = AppHarness([movie]);
   await app.pump(tester);
   await app.openMovie(tester, movie.title);
   await watchMovie(tester);
+  app.tapFeedback.reset();
   return app;
 }
 

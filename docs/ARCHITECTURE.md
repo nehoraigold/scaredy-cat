@@ -131,7 +131,7 @@ Platform side effects (time, haptics, network, storage) always sit behind a doma
 
 Background jump scare warnings go only through BackgroundWarningScheduler, which receives times and never scare data, and are pending only while the app is hidden and playing, so the foreground gets exactly one warning per scare; only LocalNotificationBackgroundWarnings uses the notification plugin (why: #141).
 
-Taps never play a system sound: `AppTheme` turns off `enableFeedback` for every button, list tile and tooltip, widgets whose default overrides the theme set it off themselves, and Android's `MainActivity` mutes view sound effects; only play/pause and adjust-time confirm a tap, through `TapFeedback`, which is lighter than `JumpScareAlert` (why: #111).
+Taps never play a system sound: `AppTheme` turns off `enableFeedback` for every button, list tile and tooltip, widgets whose default overrides the theme set it off themselves, and Android's `MainActivity` mutes view sound effects; only play/pause, adjust-time and Watch Movie confirm a tap, through `TapFeedback`, which is lighter than `JumpScareAlert` (why: #111, #122).
 
 Every jump scare vibration (the alert and the haptic test) goes through the HapticDevice port, which alone knows the pattern and which platforms can't vibrate, so a haptic test feels exactly like a real alert (why: #110).
 

@@ -6,6 +6,7 @@ import 'package:scaredy_cat/application/movie_selection.dart';
 import 'package:scaredy_cat/application/playback_controller.dart';
 import 'package:scaredy_cat/application/session_ownership.dart';
 import 'package:scaredy_cat/domain/movie.dart';
+import 'package:scaredy_cat/domain/tap_feedback.dart';
 import 'package:scaredy_cat/ui/components/bottom_fade.dart';
 import 'package:scaredy_cat/ui/components/now_playing_bar.dart';
 import 'package:scaredy_cat/ui/components/screen_background.dart';
@@ -72,6 +73,7 @@ class MovieScreen extends StatelessWidget {
     Movie? playing,
   ) async {
     if (ModalRoute.isCurrentOf(context) != true) return;
+    context.read<TapFeedback>().confirmTap();
     if (ownership == SessionOwnership.taken && playing != null) {
       final confirmed = await SwitchMovieSheet.show(
         context,

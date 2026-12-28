@@ -21,7 +21,7 @@ PlaybackController playbackOf(WidgetTester tester) =>
     tester.element(find.byType(MaterialApp)).read<PlaybackController>();
 
 /// Starts [movie] (by default [nowPlayingMovie]) at [elapsed] and goes back
-/// to the movie list, where the bar shows.
+/// to the movie list, where the bar shows. The tap count starts back at zero.
 Future<AppHarness> playThenLeave(
   WidgetTester tester, {
   Movie? movie,
@@ -32,6 +32,7 @@ Future<AppHarness> playThenLeave(
   await app.pump(tester);
   await app.openMovie(tester, watched.title);
   await watchMovie(tester);
+  app.tapFeedback.reset();
   app.clock.tickAt(elapsed);
   await tester.pump();
   await app.systemBack(tester);
