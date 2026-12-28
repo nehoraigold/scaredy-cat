@@ -81,14 +81,9 @@ abstract final class AppColors {
   static const Color secondaryFill = Color(0x17D4B5F7);
   static const Color secondaryEdge = Color(0x47D4B5F7);
 
-  /// A pressed button: `textPrimary` at exactly 10%, the pressed overlay
-  /// Material derives from a white label.
-  static const Color buttonPressed = Color.from(
-    alpha: 0.1,
-    red: 1,
-    green: 1,
-    blue: 1,
-  );
+  /// A pressed button: `textPrimary` at 10%, the pressed overlay Material
+  /// derives from a white label.
+  static const Color buttonPressed = Color(0x1AFFFFFF);
 
   /// The Switch movie sheet: its fill top to bottom, its top-edge light, its
   /// upward shadow, its body text, and the scrim over the screen behind it.
