@@ -42,60 +42,88 @@ void _expectSliding(WidgetTester tester, String from, String to) {
 void _expectAt(WidgetTester tester, String label) =>
     expect(pillRect(tester), optionRect(tester, label));
 
+/// Pumps the rest of a move that [_startMoveTo] started, checking that it is
+/// between [from] and [to] halfway and at [to] after the move duration.
+Future<void> _expectSlide(WidgetTester tester, String from, String to) async {
+  await tester.pump(_halfMove);
+  _expectSliding(tester, from, to);
+  await tester.pump(AppMotion.move - _halfMove);
+  _expectAt(tester, to);
+}
+
 void main() {
-  testWidgets('AC-12: Off to On slides over the move duration', (tester) async {
+  testWidgets('AC-12: Off to On cuts to On in one frame', (tester) async {
     await _pumpLoaded(tester, stored: false);
 
     await _startMoveTo(tester, onOption);
-    await tester.pump(_halfMove);
-    _expectSliding(tester, offOption, onOption);
-    await tester.pump(AppMotion.move - _halfMove);
 
     _expectAt(tester, onOption);
   });
 
-  testWidgets('AC-13: On to Off cuts to Off in one frame', (tester) async {
+  testWidgets('AC-13: On to Off slides over the move duration', (tester) async {
     await _pumpLoaded(tester, stored: true);
 
     await _startMoveTo(tester, offOption);
 
-    _expectAt(tester, offOption);
+    await _expectSlide(tester, onOption, offOption);
   });
 
-  testWidgets('AC-14: with the phone on, Auto to On cuts', (tester) async {
-    useReduceMotionSetting(tester, reduceMotionSettings.values.first);
+  for (final MapEntry(key: name, value: setting)
+      in reduceMotionSettings.entries) {
+    testWidgets('AC-14: with $name on, Auto to On cuts', (tester) async {
+      useReduceMotionSetting(tester, setting);
+      await _pumpLoaded(tester);
+
+      await _startMoveTo(tester, onOption);
+
+      _expectAt(tester, onOption);
+    });
+  }
+
+  // Only iOS: with Android's Remove animations, Flutter's AnimationController
+  // itself runs every animation at 5% of its duration, whatever the app says.
+  testWidgets('AC-14: with Reduce Motion (iOS) on, Auto to Off slides', (
+    tester,
+  ) async {
+    useReduceMotionSetting(
+      tester,
+      const FakeAccessibilityFeatures(reduceMotion: true),
+    );
     await _pumpLoaded(tester);
 
-    await _startMoveTo(tester, onOption);
+    await _startMoveTo(tester, offOption);
 
-    _expectAt(tester, onOption);
+    await _expectSlide(tester, autoOption, offOption);
   });
 
   testWidgets('AC-14: with the phone off, Auto to Off slides', (tester) async {
     await _pumpLoaded(tester);
 
     await _startMoveTo(tester, offOption);
-    await tester.pump(_halfMove);
 
-    _expectSliding(tester, autoOption, offOption);
+    await _expectSlide(tester, autoOption, offOption);
   });
 
-  testWidgets('AC-15: a started slide is not cut short when the new value '
-      'arrives, and the next tap moves under the value now in force', (
-    tester,
-  ) async {
-    await _pumpLoaded(tester, stored: false);
+  testWidgets('AC-14: with the phone off, Auto to On cuts', (tester) async {
+    await _pumpLoaded(tester);
+
+    await _startMoveTo(tester, onOption);
+
+    _expectAt(tester, onOption);
+  });
+
+  testWidgets('AC-15: tapping On during a slide cuts straight to On, and '
+      'tapping Off next slides', (tester) async {
+    await _pumpLoaded(tester);
+    await _startMoveTo(tester, offOption);
+    await tester.pump(_halfMove);
+    _expectSliding(tester, autoOption, offOption);
 
     await _startMoveTo(tester, onOption);
     expect(preferenceOf(tester).choice, isTrue);
-    await tester.pump(const Duration(milliseconds: 1));
-    final early = pillRect(tester).center.dx;
-    await tester.pump(_halfMove);
-    _expectSliding(tester, offOption, onOption);
-    expect(pillRect(tester).center.dx, isNot(early));
+    _expectAt(tester, onOption);
 
-    await _startMoveTo(tester, autoOption);
-
-    _expectAt(tester, autoOption);
+    await _startMoveTo(tester, offOption);
+    await _expectSlide(tester, onOption, offOption);
   });
 }

@@ -5,11 +5,10 @@ import 'package:scaredy_cat/ui/theme/app_motion.dart';
 /// cells and moves to the cell at [selectedIndex], retargeting from wherever
 /// it is.
 ///
-/// Each move slides or cuts by the reduce-motion value in force before the
-/// selection changed, and keeps that until the next change. So a choice that
-/// itself changes reduce motion moves the pill under the setting being left,
-/// and a slide that has started is never cut short.
-class SlidingPill extends StatefulWidget {
+/// Each move slides or cuts by the reduce-motion value in force after the
+/// selection changed, so a choice that itself changes reduce motion moves
+/// the pill under the setting being chosen.
+class SlidingPill extends StatelessWidget {
   const SlidingPill({
     required this.selectedIndex,
     required this.count,
@@ -21,40 +20,18 @@ class SlidingPill extends StatefulWidget {
   final int count;
   final BoxDecoration decoration;
 
-  @override
-  State<SlidingPill> createState() => _SlidingPillState();
-}
-
-class _SlidingPillState extends State<SlidingPill> {
-  // A new pill starts at its cell, so its first duration is never used.
-  Duration _slide = Duration.zero;
-  bool _wasReduced = false;
-
-  // Flutter runs didUpdateWidget before the didChangeDependencies of the
-  // same frame, so when one choice changes both the selection and reduce
-  // motion, _slide still sees the value from before.
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    _wasReduced = AppMotion.isReduced(context);
-  }
-
-  @override
-  void didUpdateWidget(SlidingPill oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (widget.selectedIndex == oldWidget.selectedIndex) return;
-    _slide = _wasReduced ? Duration.zero : AppMotion.move;
-  }
-
+  // A choice applies before the frame that rebuilds the pill, so this reads
+  // the value being chosen. A move takes its duration when it starts, so a
+  // later change of reduce motion never alters a slide under way.
   @override
   Widget build(BuildContext context) => TweenAnimationBuilder<double>(
-    tween: Tween(end: widget.selectedIndex.toDouble()),
-    duration: _slide,
+    tween: Tween(end: selectedIndex.toDouble()),
+    duration: AppMotion.duration(context, AppMotion.move),
     curve: AppMotion.standard,
     builder: (_, cell, pill) => CustomSingleChildLayout(
       delegate: _CellLayout(
         cell: cell,
-        count: widget.count,
+        count: count,
         textDirection: Directionality.of(context),
       ),
       child: pill,
@@ -63,7 +40,7 @@ class _SlidingPillState extends State<SlidingPill> {
     // match the pill each tab used to paint for itself.
     child: ClipRect(
       clipBehavior: Clip.antiAlias,
-      child: DecoratedBox(decoration: widget.decoration),
+      child: DecoratedBox(decoration: decoration),
     ),
   );
 }

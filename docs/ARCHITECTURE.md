@@ -164,7 +164,7 @@ Widgets learn about reduce motion only from AppMotion.duration and AppMotion.isR
 
 The in-app Reduce motion choice lives only in ReduceMotionPreference (null means Auto: follow the phone) and reaches widgets only through ReduceMotionOverride in MaterialApp.builder, which always wraps the app in one MediaQuery, either setting both flags to the choice or passing the platform's values through, so a change never remounts the Navigator (why: #225).
 
-A selection pill (SlidingPill) moves under the reduce-motion value in force before its selection changed, and keeps that duration until its next change, so a choice that changes reduce motion never cuts or starts its own move (why: #305).
+A selection pill (SlidingPill) moves under the reduce-motion value in force after its selection changed, so a choice that changes reduce motion moves the pill under the setting being chosen (why: #305).
 
 Content that fades and rises in uses FadeRiseTransition, and a state swap that only fades uses FadeSwitcher; a leaving child only fades, takes no taps and leaves semantics at once (why: #227, #229).
 
