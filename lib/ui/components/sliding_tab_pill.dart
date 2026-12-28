@@ -12,8 +12,6 @@ class SlidingTabPill extends StatelessWidget {
     super.key,
   });
 
-  static final _pill = BorderRadius.circular(AppRadius.tabPill);
-
   final int selectedIndex;
   final int count;
 
@@ -32,12 +30,12 @@ class SlidingTabPill extends StatelessWidget {
     ),
     // Clipped to its box as Material clips Ink, so its antialiased edges
     // match the pill each tab used to paint for itself.
-    child: ClipRect(
+    child: const ClipRect(
       clipBehavior: Clip.antiAlias,
       child: DecoratedBox(
         decoration: BoxDecoration(
           color: AppGlassColors.tabPill,
-          borderRadius: _pill,
+          borderRadius: AppRadius.tabPillCorners,
         ),
       ),
     ),
