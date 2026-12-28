@@ -96,6 +96,7 @@ void main() {
             ),
             progress: 0.3,
             onTap: () {},
+            onTogglePlayback: () {},
           ),
         ),
         textScale: 2,

@@ -4,8 +4,9 @@ import 'package:scaredy_cat/domain/scare_countdown.dart';
 import 'package:scaredy_cat/ui/formatting/format_duration.dart';
 import 'package:scaredy_cat/ui/theme/app_typography.dart';
 
-/// The now-playing bar's trailing value: the time to the next jump scare, a
-/// pause icon, a finished check, or nothing once no warning is left.
+/// The now-playing bar's trailing value: the time to the next jump scare
+/// (frozen while paused), a finished check, or nothing once no warning is
+/// left.
 ///
 /// Decoration only: the bar's own semantics label says all of it.
 class NowPlayingValue extends StatelessWidget {
@@ -25,16 +26,13 @@ class NowPlayingValue extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final countdown = this.countdown;
     return switch (phase) {
-      PlaybackPhase.paused => Icon(
-        Icons.pause_rounded,
-        color: scheme.onSurface,
-      ),
       PlaybackPhase.finished => Icon(
         Icons.check_circle_outline_rounded,
         color: scheme.secondary,
       ),
       PlaybackPhase.counting ||
-      PlaybackPhase.imminent when countdown != null => _time(countdown, scheme),
+      PlaybackPhase.imminent ||
+      PlaybackPhase.paused when countdown != null => _time(countdown, scheme),
       _ => const SizedBox.shrink(),
     };
   }

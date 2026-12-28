@@ -1,10 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/components/app_glyph.dart';
 import 'package:scaredy_cat/ui/components/now_playing_bar.dart';
 import 'package:scaredy_cat/ui/components/now_playing_progress_ring.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 
 import '../../fakes/scare_at.dart';
+import '../components/now_playing_bar_harness.dart';
 import '../screens/movies_screen_harness.dart';
 import 'now_playing_harness.dart';
 
@@ -66,7 +67,7 @@ void main() {
     playbackOf(tester).pause();
     await tester.pumpAndSettle();
 
-    expect(find.byIcon(Icons.pause_rounded), findsOneWidget);
+    expect(toggleGlyph(AppGlyph.play), findsOneWidget);
     expect(find.text('Paused'), findsOneWidget);
   });
 }

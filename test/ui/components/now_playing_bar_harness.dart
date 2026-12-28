@@ -3,7 +3,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/application/playback_phase.dart';
 import 'package:scaredy_cat/application/playback_status.dart';
 import 'package:scaredy_cat/domain/scare_countdown.dart';
+import 'package:scaredy_cat/ui/components/app_glyph.dart';
+import 'package:scaredy_cat/ui/components/glyph_icon.dart';
 import 'package:scaredy_cat/ui/components/now_playing_bar.dart';
+import 'package:scaredy_cat/ui/components/now_playing_toggle.dart';
 
 import '../../fakes/scare_at.dart';
 import 'component_harness.dart';
@@ -21,18 +24,33 @@ Future<void> pumpBar(
   ScareCountdown? countdown, {
   String title = barTitle,
   VoidCallback? onTap,
+  VoidCallback? onToggle,
   double textScale = 1.0,
   double progress = 0.5,
-}) => pumpComponent(
-  tester,
-  NowPlayingBar(
-    title: title,
-    phase: PlaybackPhase.of(status, countdown),
-    countdown: countdown,
-    progress: progress,
-    onTap: onTap ?? () {},
+}) {
+  final phase = PlaybackPhase.of(status, countdown);
+  return pumpComponent(
+    tester,
+    NowPlayingBar(
+      title: title,
+      phase: phase,
+      countdown: countdown,
+      progress: progress,
+      onTap: onTap ?? () {},
+      onTogglePlayback: phase == PlaybackPhase.finished
+          ? null
+          : onToggle ?? () {},
+    ),
+    textScale: textScale,
+  );
+}
+
+/// The [glyph] drawn inside the now-playing ring.
+Finder toggleGlyph(AppGlyph glyph) => find.descendant(
+  of: find.byType(NowPlayingToggle),
+  matching: find.byWidgetPredicate(
+    (widget) => widget is GlyphIcon && widget.glyph == glyph,
   ),
-  textScale: textScale,
 );
 
 Color? textColor(WidgetTester tester, String text) =>

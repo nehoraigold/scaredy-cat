@@ -6,17 +6,18 @@ import 'package:scaredy_cat/application/playback_phase.dart';
 import 'package:scaredy_cat/domain/scare_countdown.dart';
 import 'package:scaredy_cat/ui/components/glass_surface.dart';
 import 'package:scaredy_cat/ui/components/glass_tint.dart';
-import 'package:scaredy_cat/ui/components/now_playing_progress_ring.dart';
 import 'package:scaredy_cat/ui/components/now_playing_title_block.dart';
+import 'package:scaredy_cat/ui/components/now_playing_toggle.dart';
 import 'package:scaredy_cat/ui/components/now_playing_value.dart';
-import 'package:scaredy_cat/ui/formatting/describe_duration.dart';
+import 'package:scaredy_cat/ui/formatting/now_playing_semantics_label.dart';
 import 'package:scaredy_cat/ui/formatting/playback_phase_label.dart';
 import 'package:scaredy_cat/ui/theme/app_radius.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
 /// A glanceable bar for the movie that is playing: its title and the time to
-/// the next jump scare, opening the movie when tapped anywhere on it.
+/// the next jump scare. Its ring pauses and resumes the movie, and a tap
+/// anywhere else on it opens the movie.
 ///
 /// It takes no jump scares, so it can never show a description.
 class NowPlayingBar extends StatefulWidget {
@@ -26,6 +27,7 @@ class NowPlayingBar extends StatefulWidget {
     required this.countdown,
     required this.progress,
     required this.onTap,
+    required this.onTogglePlayback,
     this.gapBelow = AppSpacing.dockGap,
     super.key,
   });
@@ -39,6 +41,9 @@ class NowPlayingBar extends StatefulWidget {
   /// How far the movie is, from 0 to 1, for the ring.
   final double progress;
   final VoidCallback onTap;
+
+  /// Null once the movie has finished, which leaves the ring a decoration.
+  final VoidCallback? onTogglePlayback;
 
   /// The bar's margin below it: the gap to the tab bar, or none where it's
   /// the only bar.
@@ -54,6 +59,9 @@ class NowPlayingBar extends StatefulWidget {
 class _NowPlayingBarState extends State<NowPlayingBar> {
   static final _radius = BorderRadius.circular(AppRadius.capsule);
   static final _edge = GlassTint.accent.edge.width;
+  static const _textPadding = EdgeInsets.symmetric(
+    vertical: AppSpacing.nowPlayingVertical,
+  );
 
   String get _label => PlaybackPhaseLabel.of(widget.phase);
 
@@ -74,18 +82,6 @@ class _NowPlayingBarState extends State<NowPlayingBar> {
     );
   }
 
-  String get _semanticsLabel {
-    final countdown = widget.countdown;
-    final showsTime =
-        countdown != null &&
-        (widget.phase == PlaybackPhase.counting ||
-            widget.phase == PlaybackPhase.imminent);
-    final state = showsTime
-        ? '$_label, ${describeDuration(countdown.remaining)}'
-        : _label;
-    return 'Now playing: ${widget.title}. $state. Opens the movie.';
-  }
-
   // The bar owns its margin, so a hidden bar leaves no gap behind.
   @override
   Widget build(BuildContext context) => Padding(
@@ -96,10 +92,14 @@ class _NowPlayingBarState extends State<NowPlayingBar> {
       widget.gapBelow,
     ),
     child: Semantics(
+      container: true,
       button: true,
-      label: _semanticsLabel,
+      label: NowPlayingSemanticsLabel.of(
+        title: widget.title,
+        phase: widget.phase,
+        countdown: widget.countdown,
+      ),
       onTap: widget.onTap,
-      excludeSemantics: true,
       child: GlassSurface(
         borderRadius: _radius,
         tint: GlassTint.accent,
@@ -114,23 +114,37 @@ class _NowPlayingBarState extends State<NowPlayingBar> {
     ),
   );
 
-  // Padded inside the edge, as CSS pads inside a border.
+  // Padded inside the edge, as CSS pads inside a border. The toggle's box
+  // fills a 58 dp bar, so only the text and the value are padded vertically.
   Widget _content() => Padding(
     padding: EdgeInsetsDirectional.fromSTEB(
       AppSpacing.nowPlayingStart + _edge,
-      AppSpacing.nowPlayingVertical + _edge,
+      _edge,
       AppSpacing.nowPlayingEnd + _edge,
-      AppSpacing.nowPlayingVertical + _edge,
+      _edge,
     ),
     child: Row(
       spacing: AppSpacing.nowPlayingGap,
       children: [
-        NowPlayingProgressRing(progress: widget.progress),
-        Expanded(
-          child: NowPlayingTitleBlock(label: _label, title: widget.title),
+        NowPlayingToggle(
+          progress: widget.progress,
+          isPlaying: widget.phase != PlaybackPhase.paused,
+          onPressed: widget.onTogglePlayback,
         ),
-        NowPlayingValue(phase: widget.phase, countdown: widget.countdown),
+        Expanded(
+          child: _padded(
+            NowPlayingTitleBlock(label: _label, title: widget.title),
+          ),
+        ),
+        _padded(
+          NowPlayingValue(phase: widget.phase, countdown: widget.countdown),
+        ),
       ],
     ),
+  );
+
+  // The bar's own label already says what the text and the value show.
+  static Widget _padded(Widget child) => ExcludeSemantics(
+    child: Padding(padding: _textPadding, child: child),
   );
 }

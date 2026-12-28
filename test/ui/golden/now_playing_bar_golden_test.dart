@@ -1,7 +1,10 @@
+import 'package:flutter/gestures.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/application/playback_phase.dart';
 import 'package:scaredy_cat/domain/scare_countdown.dart';
 import 'package:scaredy_cat/ui/components/now_playing_bar.dart';
+import 'package:scaredy_cat/ui/components/now_playing_toggle.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
 import '../../fakes/scare_at.dart';
@@ -39,29 +42,52 @@ Widget _atBottom(Widget bar) => Padding(
   child: Align(alignment: Alignment.bottomCenter, child: bar),
 );
 
-void main() {
-  for (final MapEntry(key: name, value: (phase, countdown, title, scale))
-      in _cases.entries) {
-    testGolden(
-      'G-1, G-2: the now-playing bar, $name',
-      goldenFile: 'goldens/components/now_playing_bar_$name.png',
-      surface: _surfaceSize,
-      pumpState: (tester) => tester.pumpWidget(
-        GoldenFrame(
-          _atBottom(
-            NowPlayingBar(
-              title: title,
-              phase: phase,
-              countdown: countdown,
-              progress: _progress,
-              onTap: () {},
-            ),
-          ),
-          textScale: scale,
+Future<void> _pumpBar(
+  WidgetTester tester,
+  (PlaybackPhase, ScareCountdown?, String, double) state,
+) {
+  final (phase, countdown, title, scale) = state;
+  return tester.pumpWidget(
+    GoldenFrame(
+      _atBottom(
+        NowPlayingBar(
+          title: title,
+          phase: phase,
+          countdown: countdown,
+          progress: _progress,
+          onTap: () {},
+          onTogglePlayback: phase == PlaybackPhase.finished ? null : () {},
         ),
       ),
+      textScale: scale,
+    ),
+  );
+}
+
+void main() {
+  for (final MapEntry(key: name, value: state) in _cases.entries) {
+    testGolden(
+      'G-1, G-2, #252 AC-9: the now-playing bar, $name',
+      goldenFile: 'goldens/components/now_playing_bar_$name.png',
+      surface: _surfaceSize,
+      pumpState: (tester) => _pumpBar(tester, state),
     );
   }
+
+  testGolden(
+    '#252 AC-9: the now-playing bar with its toggle pressed',
+    goldenFile: 'goldens/components/now_playing_bar_pressed.png',
+    surface: _surfaceSize,
+    pumpState: (tester) async {
+      await _pumpBar(tester, _cases['playing']!);
+      final press = await tester.startGesture(
+        tester.getCenter(find.byType(NowPlayingToggle)),
+      );
+      addTearDown(press.up);
+      await tester.pump(kPressTimeout);
+      await tester.pumpAndSettle();
+    },
+  );
 
   testGolden(
     'G-3: the movie list with the bar above the nav bar',
