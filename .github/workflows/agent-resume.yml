@@ -3,6 +3,8 @@ name: Agent resume
 # When the owner replies to an issue labeled needs-human, clears the escalation and runs the pipeline,
 # so the reply alone resumes the work. The owner's delegate account (see "Trust boundary" in CLAUDE.md)
 # can do the same on issues, but not on PRs: clearing needs-human there resets the review-round cap.
+# If the issue is in needs-design and the whole reply is "Approved", the design is signed off and goes to the architect.
+# Any other reply leaves it in needs-design, so the designer revises it and asks again.
 
 on:
   issue_comment:
@@ -16,8 +18,10 @@ permissions:
 jobs:
   resume:
     # 373415601 is nehoraigold-agent. Matched by id because a login can be renamed and claimed by someone else.
+    # Local skills comment from the owner's account. Their comments start with a **[Role] header and aren't answers.
     if: >-
       contains(github.event.issue.labels.*.name, 'needs-human') &&
+      !startsWith(github.event.comment.body, '**[') &&
       (github.actor == github.repository_owner ||
       (github.event.comment.user.id == 373415601 && !github.event.issue.pull_request))
     runs-on: ubuntu-latest
@@ -25,6 +29,25 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       NUMBER: ${{ github.event.issue.number }}
     steps:
+      # Runs before the escalation is cleared, so that no stage can claim the issue halfway through.
+      # agent.yml looks for the event of adding design-signed-off, so a leftover label is removed first.
+      - name: Sign off an approved design
+        if: ${{ !github.event.issue.pull_request && contains(github.event.issue.labels.*.name, 'needs-design') }}
+        shell: bash
+        env:
+          REPLY: ${{ github.event.comment.body }}
+        run: |
+          answer=$(tr -d '[:space:].!' <<< "$REPLY" | tr '[:upper:]' '[:lower:]')
+          if [[ "$answer" != "approved" ]]; then
+            echo "Not a plain approval, so the designer reads the reply."
+            exit 0
+          fi
+          edit_issue() { gh issue edit "$NUMBER" --repo "$GITHUB_REPOSITORY" "$@"; }
+          edit_issue --remove-label design-signed-off
+          edit_issue --add-label design-signed-off
+          edit_issue --remove-label needs-design
+          edit_issue --add-label needs-tech-plan
+
       - name: Clear escalation
         run: gh issue edit "$NUMBER" --repo "$GITHUB_REPOSITORY" --remove-label "needs-human,in-progress"
 
