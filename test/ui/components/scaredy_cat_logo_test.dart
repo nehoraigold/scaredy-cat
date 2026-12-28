@@ -13,8 +13,10 @@ import 'component_harness.dart';
 const _logo = ScaredyCatLogo(LogoExpression.normal, size: AppSizes.logoHero);
 
 void main() {
-  test('#159 AC-8, #169 AC-4: four expressions, each a no-fur asset', () async {
-    expect(LogoExpression.values, hasLength(4));
+  test('#159 AC-8, #169 AC-4, #261 AC-4: five expressions, each a no-fur '
+      'asset', () async {
+    expect(LogoExpression.values, hasLength(5));
+    expect(LogoExpression.happy.assetPath, 'assets/logo/scaredycat_happy.svg');
     for (final expression in LogoExpression.values) {
       expect(
         expression.assetPath,
@@ -37,6 +39,19 @@ void main() {
     await pumpComponent(tester, _logo);
 
     expect(tester.getSize(find.byType(ScaredyCatLogo)), const Size(120, 120));
+  });
+
+  testWidgets('#261 E-4: the happy cat builds in a 48 by 48 box', (
+    tester,
+  ) async {
+    await pumpComponent(
+      tester,
+      const ScaredyCatLogo(LogoExpression.happy, size: 48),
+    );
+    await tester.pump();
+
+    expect(tester.takeException(), isNull);
+    expect(tester.getSize(find.byType(ScaredyCatLogo)), const Size(48, 48));
   });
 
   testWidgets('#159 AC-11: the logo adds no semantics node', (tester) async {

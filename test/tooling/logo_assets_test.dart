@@ -26,7 +26,7 @@ List<String> _fileNames(String folder) =>
       ..sort();
 
 void main() {
-  test('#159 AC-9, #169 AC-5: assets/logo/ bundles exactly the 4 no-fur '
+  test('#159 AC-9, #169 AC-5: assets/logo/ bundles exactly the 5 no-fur '
       'SVGs', () {
     final expected = [
       for (final expression in LogoExpression.values)
