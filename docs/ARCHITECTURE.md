@@ -87,7 +87,7 @@ lib/
     theme/               # design tokens and ThemeData. Owned by the designer.
     screens/             # one file per screen; a folder only when it has private widgets
     components/          # reusable widgets
-    navigation/          # tabs (AppDestination) and pushed routes (MovieRoute)
+    navigation/          # tabs (AppDestination) and pushed routes (ScreenSlideRoute, MovieRoute)
     settings/            # the Settings screen's sections, as data (settingsSections)
 ```
 
@@ -96,6 +96,7 @@ lib/
 test/architecture_test.dart enforces the dependency rule and a 150-line limit on every lib/ file; lib/ holds only domain/, data/, application/, ui/, app/ and main.dart, and only app/ and main.dart may import every layer (why: #18).
 
 Screens below the shell open as routes pushed on the root `Navigator`, never by swapping widgets in place, and bottom-navigation tabs are a list of `AppDestination`s, never a `switch` (why: #20).
+Screens are pushed only as ScreenSlideRoute, never MaterialPageRoute: it owns the push transition, its reduce-motion durations and the iOS edge swipe (EdgeSwipeBack), and a screen that hands over to the one below pops with ScreenSlideRoute.popInPlace (why: #229).
 Every bottom-navigation tab stays mounted in AppShell's IndexedStack with tickers off while hidden, so switching tabs never loses a tab's state and the content switches at once; a tab is built lazily only if its own plan needs it (why: #67, #228).
 
 State holders in `application/` are `ChangeNotifier`s exposed with `provider`, and get their dependencies through constructors (why: #2).
@@ -144,7 +145,7 @@ Glass and its shadow are drawn only by GlassSurface: a grouped backdrop blur the
 
 Widgets learn about reduce motion only from AppMotion.duration and AppMotion.isReduced, which count either MediaQuery.disableAnimationsOf (Android) or MediaQuery.reduceMotionOf (iOS) and are the only readers of both (checked by test/design_token_rules_test.dart), so an in-app setting overrides them once at the root by setting both flags (why: #227).
 
-Content that fades and rises in uses FadeRiseTransition; a leaving child only fades, takes no taps and leaves semantics at once (why: #227).
+Content that fades and rises in uses FadeRiseTransition, and a state swap that only fades uses FadeSwitcher; a leaving child only fades, takes no taps and leaves semantics at once (why: #227, #229).
 
 The card look comes only from AppCard, and a list is one DividedCard with hairline dividers, never a card per row (why: #201).
 
