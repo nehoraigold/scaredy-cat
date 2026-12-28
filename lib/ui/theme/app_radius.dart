@@ -1,3 +1,5 @@
+import 'package:material_ui/material_ui.dart';
+
 abstract final class AppRadius {
   static const double card = 16;
 
@@ -13,4 +15,10 @@ abstract final class AppRadius {
 
   /// The selected tab's pill, inside the tab bar's capsule.
   static const double tabPill = 28;
+
+  /// [tabPill] on all four corners, shared by the sliding pill and the tab's
+  /// ink so the two always match.
+  static const BorderRadius tabPillCorners = BorderRadius.all(
+    Radius.circular(tabPill),
+  );
 }

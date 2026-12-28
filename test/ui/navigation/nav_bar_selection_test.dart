@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/app_glyph.dart';
 import 'package:scaredy_cat/ui/components/glass_tab.dart';
+import 'package:scaredy_cat/ui/components/sliding_tab_pill.dart';
 import 'package:scaredy_cat/ui/navigation/app_destinations.dart';
 import 'package:scaredy_cat/ui/navigation/glass_tab_bar.dart';
 import 'package:scaredy_cat/ui/screens/about_screen.dart';
@@ -21,15 +22,20 @@ Finder _inBar(Finder finder) =>
 TextStyle _labelStyle(WidgetTester tester, String label) =>
     tester.renderObject<RenderParagraph>(_inBar(find.text(label))).text.style!;
 
-Color? _pillOf(WidgetTester tester, String label) {
-  final tab = find.ancestor(
-    of: find.text(label),
-    matching: find.byType(GlassTab),
-  );
-  final ink = tester.widget<Ink>(
-    find.descendant(of: tab, matching: find.byType(Ink)),
-  );
-  return (ink.decoration! as BoxDecoration).color;
+Rect _cellOf(WidgetTester tester, String label) => tester.getRect(
+  find.ancestor(of: find.text(label), matching: find.byType(GlassTab)),
+);
+
+final _pill = find.descendant(
+  of: find.byType(SlidingTabPill),
+  matching: find.byType(DecoratedBox),
+);
+
+void _expectPillOn(WidgetTester tester, String label) {
+  expect(find.byType(SlidingTabPill), findsOneWidget);
+  expect(tester.getRect(_pill), _cellOf(tester, label));
+  final pill = tester.widget<DecoratedBox>(_pill);
+  expect((pill.decoration as BoxDecoration).color, AppGlassColors.tabPill);
 }
 
 Future<void> _pumpApp(WidgetTester tester) =>
@@ -63,8 +69,7 @@ void main() {
   ) async {
     await _pumpApp(tester);
 
-    expect(_pillOf(tester, _movies.label), AppGlassColors.tabPill);
-    expect(_pillOf(tester, _about.label), isNull);
+    _expectPillOn(tester, _movies.label);
   });
 
   testWidgets('AC-13: tapping a tab moves the pill and the heavier label', (
@@ -76,8 +81,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(AboutScreen), findsOneWidget);
-    expect(_pillOf(tester, _about.label), AppGlassColors.tabPill);
-    expect(_pillOf(tester, _movies.label), isNull);
+    _expectPillOn(tester, _about.label);
     final selected = _labelStyle(tester, _about.label);
     final unselected = _labelStyle(tester, _movies.label);
     expect(selected.fontWeight, FontWeight.w700);
