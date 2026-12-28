@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/domain/movie.dart';
 import 'package:scaredy_cat/ui/components/app_glyph.dart';
 import 'package:scaredy_cat/ui/components/divided_card.dart';
 import 'package:scaredy_cat/ui/components/glyph_icon.dart';
@@ -9,23 +8,14 @@ import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
 
+import '../../fakes/movie_builder.dart';
 import 'golden_frame.dart';
 import 'golden_test_case.dart';
 
 const _surfaceSize = Size(360, 240);
 
-const _alien = Movie(
-  id: 'test-alien',
-  title: 'Alien',
-  year: '1979',
-  jumpScares: [],
-);
-const _jaws = Movie(
-  id: 'test-jaws',
-  title: 'Jaws',
-  year: '1975',
-  jumpScares: [],
-);
+final _alien = buildMovie(title: 'Alien', year: '1979');
+final _jaws = buildMovie(title: 'Jaws', year: '1975');
 
 final _cases = <String, Widget>{
   'movie_rows': DividedCard(

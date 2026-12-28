@@ -1,0 +1,20 @@
+import 'package:scaredy_cat/domain/jump_scare.dart';
+import 'package:scaredy_cat/domain/movie.dart';
+
+/// A movie with only the fields a test names; the rest are the minimum a
+/// valid Movie needs. The id follows the title, so distinct titles never clash.
+Movie buildMovie({
+  String title = 'Test Movie',
+  String? id,
+  List<JumpScare> jumpScares = const [],
+  String? director,
+  String? year,
+  Duration? runtime,
+}) => Movie(
+  id: id ?? 'test-$title',
+  title: title,
+  jumpScares: jumpScares,
+  director: director,
+  year: year,
+  runtime: runtime,
+);

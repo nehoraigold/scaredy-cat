@@ -13,6 +13,7 @@ import 'package:scaredy_cat/ui/navigation/glass_tab_bar.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 import 'package:scaredy_cat/ui/screens/ready_screen.dart';
 
+import '../../fakes/movie_builder.dart';
 import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
 import '../fake_system_insets.dart';
@@ -21,7 +22,7 @@ import '../navigation/now_playing_harness.dart';
 const _systemInset = 26.0;
 
 final _withScares = movieWithScaresAt('Scary', [seconds(10), seconds(20)]);
-const _noScares = Movie(id: 'test-calm', title: 'Calm', jumpScares: []);
+final _noScares = buildMovie(title: 'Calm');
 
 Future<void> _open(WidgetTester tester, Movie movie) async {
   tester.view.physicalSize = const Size(800, 2000);

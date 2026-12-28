@@ -1,16 +1,16 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/domain/movie.dart';
 import 'package:scaredy_cat/ui/navigation/glass_tab_bar.dart';
 
+import '../../fakes/movie_builder.dart';
 import '../screens/movies_screen_harness.dart';
 
 /// Enough movies that the Movies list scrolls, half of them matching "night",
 /// so a query still leaves a list that scrolls.
 final scrollableMovies = [
   for (var i = 1; i <= 20; i++) ...[
-    Movie(id: 'test-night-$i', title: 'Night $i', jumpScares: const []),
-    Movie(id: 'test-day-$i', title: 'Day $i', jumpScares: const []),
+    buildMovie(title: 'Night $i'),
+    buildMovie(title: 'Day $i'),
   ],
 ];
 

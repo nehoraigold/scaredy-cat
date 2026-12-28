@@ -34,7 +34,7 @@ void main() {
   testWidgets('AC-6d: the Movie screen with a scare expanding meets the tap '
       'target guidelines', (tester) async {
     final semantics = tester.ensureSemantics();
-    await pumpInMaterialApp(tester, const MovieScreen(testMovie));
+    await pumpInMaterialApp(tester, MovieScreen(testMovie));
     await tester.tap(find.byType(JumpScareTile).first);
     await tester.pump(const Duration(milliseconds: 125));
 

@@ -20,7 +20,7 @@ import 'component_harness.dart';
 void main() {
   testWidgets('#218: the row draws no card of its own: white title, muted '
       'detail and the chevron glyph', (tester) async {
-    const movie = SampleMovies.haunting;
+    final movie = SampleMovies.haunting;
     await pumpComponent(tester, MovieRow(movie: movie, onTap: () {}));
     final colors = appTheme(tester, find.byType(MovieRow)).colorScheme;
 

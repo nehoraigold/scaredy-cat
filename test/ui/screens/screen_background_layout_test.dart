@@ -15,7 +15,7 @@ import '../../fakes/sample_movies.dart';
 import '../app_harness.dart';
 import '../watch_movie.dart';
 
-const _movie = SampleMovies.haunting;
+final _movie = SampleMovies.haunting;
 
 /// The [ScreenBackground] that is the nearest ancestor of [content].
 ScreenBackground _backgroundOf(WidgetTester tester, Finder content) =>

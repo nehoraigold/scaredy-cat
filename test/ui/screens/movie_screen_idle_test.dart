@@ -9,6 +9,7 @@ import 'package:scaredy_cat/ui/components/scare_countdown_hero.dart';
 import 'package:scaredy_cat/ui/components/scare_summary.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 
+import '../../fakes/movie_builder.dart';
 import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
 import '../watch_movie.dart';
@@ -19,8 +20,7 @@ JumpScare _scare(int second, JumpScareType type) => JumpScare(
   type: type,
 );
 
-final _mixed = Movie(
-  id: 'test-mixed-film',
+final _mixed = buildMovie(
   title: 'Mixed Film',
   jumpScares: [
     _scare(90, JumpScareType.minor),

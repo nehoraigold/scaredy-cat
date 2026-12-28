@@ -1,7 +1,6 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/domain/movie.dart';
 import 'package:scaredy_cat/ui/components/app_card.dart';
 import 'package:scaredy_cat/ui/components/card_row_ink.dart';
 import 'package:scaredy_cat/ui/components/movie_row.dart';
@@ -10,22 +9,13 @@ import 'package:scaredy_cat/ui/screens/movies_screen.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
 
+import '../../fakes/movie_builder.dart';
 import '../material_app_harness.dart';
 import '../pressed_fill_probe.dart';
 import 'movies_screen_harness.dart';
 
-const _alien = Movie(
-  id: 'test-alien',
-  title: 'Alien',
-  year: '1979',
-  jumpScares: [],
-);
-const _jaws = Movie(
-  id: 'test-jaws',
-  title: 'Jaws',
-  year: '1975',
-  jumpScares: [],
-);
+final _alien = buildMovie(title: 'Alien', year: '1979');
+final _jaws = buildMovie(title: 'Jaws', year: '1975');
 const _homeIndicator = 34.0;
 
 final _movieScreens = find.byType(MovieScreen, skipOffstage: false);
@@ -33,7 +23,7 @@ final _movieScreens = find.byType(MovieScreen, skipOffstage: false);
 void main() {
   testWidgets('AC-13: a row tap opens that movie once, and a rapid double '
       'tap opens one Movie screen', (tester) async {
-    await pumpMoviesScreen(tester, const [_alien, _jaws]);
+    await pumpMoviesScreen(tester, [_alien, _jaws]);
 
     final row = movieCardFor(_jaws.title);
     await tester.tap(row);
@@ -47,7 +37,7 @@ void main() {
   testWidgets('AC-14: a row is one button node with the title, year and '
       'count, and the chevron is not read', (tester) async {
     final handle = tester.ensureSemantics();
-    await pumpMoviesScreen(tester, const [_alien]);
+    await pumpMoviesScreen(tester, [_alien]);
 
     final node = tester.getSemantics(find.byType(MovieRow));
     expect(
@@ -64,7 +54,7 @@ void main() {
 
   testWidgets('AC-15: the row ink is silent, splashless and pressed in '
       'rowPressed', (tester) async {
-    await pumpMoviesScreen(tester, const [_alien]);
+    await pumpMoviesScreen(tester, [_alien]);
 
     final row = find.byType(CardRowInk);
     final ink = silentInkIn(tester, row);
@@ -90,10 +80,7 @@ void main() {
     addTearDown(tester.view.reset);
     await pumpInMaterialApp(
       tester,
-      MoviesScreen([
-        for (var i = 0; i < 20; i++)
-          Movie(id: 'test-m-$i', title: 'M $i', jumpScares: const []),
-      ]),
+      MoviesScreen([for (var i = 0; i < 20; i++) buildMovie(title: 'M $i')]),
     );
 
     await tester.drag(find.byType(CustomScrollView), const Offset(0, -5000));

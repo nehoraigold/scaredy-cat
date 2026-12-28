@@ -6,15 +6,15 @@ import 'package:scaredy_cat/domain/movie.dart';
 import 'package:scaredy_cat/ui/components/jump_scare_tile.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 
+import '../../fakes/movie_builder.dart';
 import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
 import 'golden_test_case.dart';
 
 /// Both types, so the images show both icons and both labels.
-const _movie = Movie(
-  id: 'test-the-haunting',
+final _movie = buildMovie(
   title: 'The Haunting',
-  jumpScares: [
+  jumpScares: const [
     JumpScare(
       time: Duration(seconds: 5),
       description: 'A door slams behind her',
@@ -30,13 +30,11 @@ const _movie = Movie(
 
 final _screen = find.byType(MovieScreen);
 
-Future<AppHarness> _openMovie(
-  WidgetTester tester, [
-  Movie movie = _movie,
-]) async {
-  final app = AppHarness([movie]);
+Future<AppHarness> _openMovie(WidgetTester tester, [Movie? movie]) async {
+  final shown = movie ?? _movie;
+  final app = AppHarness([shown]);
   await app.pump(tester);
-  await app.openMovie(tester, movie.title);
+  await app.openMovie(tester, shown.title);
   return app;
 }
 
