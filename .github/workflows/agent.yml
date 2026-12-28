@@ -36,6 +36,10 @@ on:
     secrets:
       CLAUDE_CODE_OAUTH_TOKEN:
         required: true
+    outputs:
+      handoff_stalled:
+        description: "'true' if the agent handed the issue on but left its claim, so the next stage may have skipped it."
+        value: ${{ jobs.run.outputs.handoff_stalled }}
 
 permissions:
   contents: write
@@ -54,6 +58,8 @@ jobs:
       (github.actor == 'github-actions[bot]' && github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     timeout-minutes: ${{ inputs.timeout_minutes }}
+    outputs:
+      handoff_stalled: ${{ steps.release.outputs.handoff_stalled }}
     concurrency:
       group: agent-${{ inputs.role }}-${{ github.event.issue.number || github.event.pull_request.number || github.run_id }}
       cancel-in-progress: ${{ inputs.cancel_in_progress }}
@@ -146,9 +152,39 @@ jobs:
             --add-dir ${{ runner.temp }}/trusted
             --allowedTools "Read,Edit,Write,Glob,Grep,Bash(gh:*),Bash(git:*),Bash(flutter:*),Bash(dart:*),Bash(ls:*),Bash(mkdir:*)"
 
-      - name: Release claim on failure
-        if: ${{ !success() && steps.claim.outputs.number != '' }}
+      # Agents should release their claim when they hand off, but sometimes forget. A developer that succeeds keeps
+      # its claim until the PR merges.
+      # Inline on purpose: the agent may have left the checkout on another branch, or changed its scripts.
+      - name: Release claim
+        id: release
+        if: ${{ steps.claim.outputs.number != '' && (!success() || inputs.role != 'developer') }}
+        shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
           ISSUE: ${{ steps.claim.outputs.number }}
-        run: gh issue edit "$ISSUE" --remove-label in-progress
+          CLAIMED_AT: ${{ steps.claim.outputs.claimed_at }}
+          QUEUE_LABEL: ${{ inputs.queue_label }}
+        run: |
+          has_label() {
+            LABEL="$1" gh issue view "$ISSUE" --repo "$GITHUB_REPOSITORY" --json labels \
+              --jq 'any(.labels[]; .name == env.LABEL)'
+          }
+
+          claimed=$(has_label in-progress)
+          if [[ "$claimed" != "true" ]]; then
+            echo "Issue #$ISSUE is already released."
+            exit 0
+          fi
+          # If this run's claim was removed, the label now there is the next stage's claim.
+          removals=$(gh api "repos/$GITHUB_REPOSITORY/issues/$ISSUE/timeline" --paginate --jq '.[]
+            | select(.event == "unlabeled" and .label.name == "in-progress" and .created_at >= env.CLAIMED_AT) | .id')
+          if [[ -n "$removals" ]]; then
+            echo "Issue #$ISSUE has been claimed again since; leaving that claim alone."
+            exit 0
+          fi
+
+          gh issue edit "$ISSUE" --repo "$GITHUB_REPOSITORY" --remove-label in-progress
+          in_stage=$(has_label "$QUEUE_LABEL")
+          if [[ "$in_stage" == "false" ]]; then
+            echo "handoff_stalled=true" >> "$GITHUB_OUTPUT"
+          fi
