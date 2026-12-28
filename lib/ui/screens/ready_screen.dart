@@ -29,7 +29,7 @@ class ReadyScreen extends StatelessWidget {
     body: ScreenBackground(
       child: Stack(
         fit: StackFit.expand,
-        children: [ReadyLayout(movie.title), const BottomFade()],
+        children: [ReadyLayout(movie), const BottomFade()],
       ),
     ),
     bottomNavigationBar: FloatingBottomBar(
