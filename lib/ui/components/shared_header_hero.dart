@@ -15,22 +15,9 @@ class SharedHeaderHero extends StatelessWidget {
   Widget build(BuildContext context) => Hero(
     tag: tag,
     transitionOnUserGestures: true,
-    createRectTween: _verticalOnly,
     flightShuttleBuilder: _shuttle,
     child: child,
   );
-
-  // The flight measures the incoming copy inside its route's sideways slide
-  // on every frame. Screen transitions only move sideways and both headers
-  // rest at the same x, so keeping the start x stops the shuttle following
-  // the slide.
-  static RectTween _verticalOnly(Rect? begin, Rect? end) {
-    if (begin == null || end == null) return RectTween(begin: begin, end: end);
-    return RectTween(
-      begin: begin,
-      end: end.shift(Offset(begin.left - end.left, 0)),
-    );
-  }
 
   // The shuttle draws in the navigator's overlay, above any Material, so it
   // takes the destination's themes along to keep the title's text style.
