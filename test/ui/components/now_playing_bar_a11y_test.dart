@@ -205,6 +205,20 @@ void main() {
     });
   }
 
+  for (final MapEntry(key: name, value: (status, countdown))
+      in _states.entries) {
+    testWidgets('#282 AC-1, AC-2: the $name state meets the tap target size '
+        'and label guidelines', (tester) async {
+      final semantics = tester.ensureSemantics();
+      await pumpBar(tester, status, countdown);
+      await tester.pumpAndSettle();
+
+      await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+      semantics.dispose();
+    });
+  }
+
   testWidgets('AC-14: pressing shows surfaceHigh and tapping is silent', (
     tester,
   ) async {
