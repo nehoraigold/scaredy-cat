@@ -3,7 +3,6 @@ import 'package:scaredy_cat/ui/app_name.dart';
 import 'package:scaredy_cat/ui/components/app_header.dart';
 import 'package:scaredy_cat/ui/components/logo_expression.dart';
 import 'package:scaredy_cat/ui/components/movie_row.dart';
-import 'package:scaredy_cat/ui/components/screen_header.dart';
 import 'package:scaredy_cat/ui/screens/about_screen.dart';
 import 'package:scaredy_cat/ui/screens/movies_screen.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
@@ -37,16 +36,16 @@ void main() {
     );
   });
 
-  testWidgets('#159 AC-2, #204, #248: About shows the normal cat aboutCatTop '
-      'below the header', (tester) async {
+  testWidgets('#159 AC-2, #204, #248: About shows the happy cat '
+      'aboutBodyBottom below the body', (tester) async {
     await pumpInMaterialApp(tester, const AboutScreen());
 
-    final cat = findLogo(LogoExpression.normal, size: AppSizes.logoHero);
+    final cat = findLogo(LogoExpression.happy, size: AppSizes.logoHero);
     expect(cat, findsOneWidget);
     expect(
       tester.getTopLeft(cat).dy -
-          tester.getBottomLeft(find.byType(ScreenHeader)).dy,
-      AppSpacing.aboutCatTop,
+          tester.getBottomLeft(find.text(AboutScreen.body)).dy,
+      AppSpacing.aboutBodyBottom,
     );
   });
 

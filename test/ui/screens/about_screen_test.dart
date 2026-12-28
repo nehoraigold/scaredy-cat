@@ -34,10 +34,8 @@ void main() {
     expect(find.text(_copy), findsOneWidget);
   });
 
-  testWidgets('#204 AC-14, #248: the cat is aboutCatTop below the header and '
-      'aboutCatBottom above the body, which is in by headingInset', (
-    tester,
-  ) async {
+  testWidgets('#204 AC-14, #248: the body is aboutBodyTop below the header, '
+      'in by headingInset, and aboutBodyBottom above the cat', (tester) async {
     await pumpInMaterialApp(tester, const AboutScreen());
 
     final header = tester.getRect(find.byType(ScreenHeader));
@@ -45,8 +43,8 @@ void main() {
     final body = tester.getRect(aboutBody);
     final screen = tester.getRect(find.byType(AboutScreen));
 
-    expect(cat.top - header.bottom, AppSpacing.aboutCatTop);
-    expect(body.top - cat.bottom, AppSpacing.aboutCatBottom);
+    expect(body.top - header.bottom, AppSpacing.aboutBodyTop);
+    expect(cat.top - body.bottom, AppSpacing.aboutBodyBottom);
     const inset = AppSpacing.screenEdge + AppSpacing.headingInset;
     expect(body.left - screen.left, inset);
     expect(screen.right - body.right, inset);

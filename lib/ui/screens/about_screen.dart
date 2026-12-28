@@ -11,8 +11,8 @@ import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
 
-/// The About screen Settings opens: the header, the cat, who made the app,
-/// and which build is running. The build info sits at the bottom when
+/// The About screen Settings opens: the header, who made the app, the happy
+/// cat, and which build is running. The build info sits at the bottom when
 /// everything fits, and scrolls into view when it doesn't. It scrolls behind
 /// the floating bottom bar and ends clear of it.
 class AboutScreen extends StatelessWidget {
@@ -58,12 +58,6 @@ class AboutScreen extends StatelessWidget {
   static Widget _content(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      const Padding(
-        padding: _catPadding,
-        child: Center(
-          child: ScaredyCatLogo(LogoExpression.normal, size: AppSizes.logoHero),
-        ),
-      ),
       Padding(
         padding: _bodyPadding,
         child: Text(
@@ -72,6 +66,9 @@ class AboutScreen extends StatelessWidget {
             color: AppSurfaceColors.aboutBody,
           ),
         ),
+      ),
+      const Center(
+        child: ScaredyCatLogo(LogoExpression.happy, size: AppSizes.logoHero),
       ),
       const Spacer(),
       Padding(
@@ -98,12 +95,10 @@ class AboutScreen extends StatelessWidget {
 
   static const _sides = EdgeInsets.symmetric(horizontal: AppSpacing.screenEdge);
 
-  static const _catPadding = EdgeInsets.only(
-    top: AppSpacing.aboutCatTop,
-    bottom: AppSpacing.aboutCatBottom,
-  );
-
-  static const _bodyPadding = EdgeInsets.symmetric(
-    horizontal: AppSpacing.headingInset,
+  static const _bodyPadding = EdgeInsets.fromLTRB(
+    AppSpacing.headingInset,
+    AppSpacing.aboutBodyTop,
+    AppSpacing.headingInset,
+    AppSpacing.aboutBodyBottom,
   );
 }
