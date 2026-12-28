@@ -9,7 +9,7 @@ import '../fakes/in_memory_preference_store.dart';
 const _key = 'sample_choice';
 
 final class _SampleChoice extends StoredChoice {
-  _SampleChoice(PreferenceStore store) : super(store, key: _key);
+  _SampleChoice(super.store) : super(key: _key);
 }
 
 _SampleChoice _choice(PreferenceStore store) {

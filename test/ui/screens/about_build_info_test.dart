@@ -49,6 +49,7 @@ void main() {
       createAppVisibility: built.createAppVisibility,
       createAutoEndTimer: built.createAutoEndTimer,
       preferenceStore: built.preferenceStore,
+      screenWakeLock: built.screenWakeLock,
     );
 
     expect(bare.buildInfo, BuildInfo.unknown);

@@ -6,7 +6,7 @@ import 'package:scaredy_cat/domain/preference_store_failure.dart';
 /// applies a choice at once and saves it after, so the UI never waits on
 /// storage.
 abstract class StoredChoice extends ChangeNotifier {
-  StoredChoice(this._store, {required String key}) : _key = key;
+  StoredChoice(this._store, {required this._key});
 
   final PreferenceStore _store;
   final String _key;

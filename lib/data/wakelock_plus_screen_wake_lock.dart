@@ -11,9 +11,7 @@ import 'package:wakelock_plus/wakelock_plus.dart';
 /// A screen that sleeps anyway is the same as the setting being off, so a
 /// failure is reported and never reaches the viewer.
 class WakelockPlusScreenWakeLock implements ScreenWakeLock {
-  const WakelockPlusScreenWakeLock({
-    Future<void> Function({required bool enable}) toggle = WakelockPlus.toggle,
-  }) : _toggle = toggle;
+  const WakelockPlusScreenWakeLock({this._toggle = WakelockPlus.toggle});
 
   final Future<void> Function({required bool enable}) _toggle;
 

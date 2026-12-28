@@ -50,13 +50,16 @@ void main() {
     expect(preference.choice, isNull);
   });
 
-  test('E-9 (#250): a choice saved under reduce_motion before StoredChoice still '
-      'loads', () async {
-    await store.writeBool('reduce_motion', value: true);
-    final preference = _preference(store);
+  test(
+    'E-9 (#250): a choice saved under reduce_motion before StoredChoice still '
+    'loads',
+    () async {
+      await store.writeBool('reduce_motion', value: true);
+      final preference = _preference(store);
 
-    await preference.load();
+      await preference.load();
 
-    expect(preference.choice, isTrue);
-  });
+      expect(preference.choice, isTrue);
+    },
+  );
 }

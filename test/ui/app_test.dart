@@ -15,6 +15,7 @@ import '../fakes/pending_movie_reader.dart';
 import '../fakes/recording_background_warning_scheduler.dart';
 import '../fakes/recording_haptic_device.dart';
 import '../fakes/recording_jump_scare_alert.dart';
+import '../fakes/recording_screen_wake_lock.dart';
 import '../fakes/recording_tap_feedback.dart';
 
 ScaredyCatApp _app() => ScaredyCatApp(
@@ -28,6 +29,7 @@ ScaredyCatApp _app() => ScaredyCatApp(
   createAppVisibility: FakeAppVisibility.new,
   createAutoEndTimer: FakeOneShotTimer.new,
   preferenceStore: InMemoryPreferenceStore(),
+  screenWakeLock: RecordingScreenWakeLock(),
 );
 
 void main() {
