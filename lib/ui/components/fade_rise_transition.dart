@@ -3,7 +3,7 @@ import 'package:scaredy_cat/ui/theme/app_motion.dart';
 
 /// Content entering fades in while rising [AppMotion.rise]; content leaving
 /// only fades, takes no taps and leaves semantics at once.
-class FadeRiseTransition extends StatelessWidget {
+class FadeRiseTransition extends StatefulWidget {
   const FadeRiseTransition({
     required this.animation,
     required this.child,
@@ -18,37 +18,71 @@ class FadeRiseTransition extends StatelessWidget {
   static Widget builder(Widget child, Animation<double> animation) =>
       FadeRiseTransition(animation: animation, child: child);
 
-  // The curves are applied here rather than through a CurvedAnimation, which
-  // would add a listener to the caller's animation on every build. The tree
-  // keeps one shape in both directions so the child keeps its state.
   @override
-  Widget build(BuildContext context) => AnimatedBuilder(
-    animation: animation,
-    builder: (_, child) {
-      final leaving = animation.status == AnimationStatus.reverse;
-      return IgnorePointer(
-        ignoring: leaving,
-        child: ExcludeSemantics(
-          excluding: leaving,
-          child: Transform.translate(
-            offset: leaving ? Offset.zero : Offset.zero.translate(0, _riseLeft),
-            child: Opacity(
-              opacity: leaving ? _leavingOpacity : _enteringOpacity,
-              alwaysIncludeSemantics: true,
-              child: child,
-            ),
-          ),
+  State<FadeRiseTransition> createState() => _FadeRiseTransitionState();
+}
+
+// Listens to the status as well as the value: a leave starts with the value
+// unchanged, and the child must stop taking taps in that first frame.
+class _FadeRiseTransitionState extends State<FadeRiseTransition> {
+  bool get _isLeaving => widget.animation.status == AnimationStatus.reverse;
+
+  @override
+  void initState() {
+    super.initState();
+    widget.animation.addStatusListener(_onStatus);
+  }
+
+  @override
+  void didUpdateWidget(FadeRiseTransition oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.animation == widget.animation) return;
+    oldWidget.animation.removeStatusListener(_onStatus);
+    widget.animation.addStatusListener(_onStatus);
+  }
+
+  @override
+  void dispose() {
+    widget.animation.removeStatusListener(_onStatus);
+    super.dispose();
+  }
+
+  void _onStatus(AnimationStatus _) => setState(() {});
+
+  // The tree keeps one shape in both directions so the child keeps its
+  // state, and the child is passed through so frames don't rebuild it.
+  @override
+  Widget build(BuildContext context) {
+    final leaving = _isLeaving;
+    return IgnorePointer(
+      ignoring: leaving,
+      child: ExcludeSemantics(
+        excluding: leaving,
+        child: AnimatedBuilder(
+          animation: widget.animation,
+          builder: (_, child) => _frame(child!, leaving: leaving),
+          child: widget.child,
         ),
-      );
-    },
-    child: child,
-  );
+      ),
+    );
+  }
 
-  double get _enteringOpacity => AppMotion.standard.transform(animation.value);
-
-  double get _riseLeft => (1 - _enteringOpacity) * AppMotion.rise;
-
-  // Flipped, so the leave starts slow and speeds up as the value falls.
-  double get _leavingOpacity =>
-      AppMotion.exit.flipped.transform(animation.value);
+  // The curves are applied here rather than through a CurvedAnimation, which
+  // would add a listener to the caller's animation on every build. The leave
+  // curve is flipped so it starts slow and speeds up as the value falls.
+  Widget _frame(Widget child, {required bool leaving}) {
+    final t = widget.animation.value;
+    final opacity = leaving
+        ? AppMotion.exit.flipped.transform(t)
+        : AppMotion.standard.transform(t);
+    final rise = leaving ? 0.0 : (1 - opacity) * AppMotion.rise;
+    return Transform.translate(
+      offset: Offset.zero.translate(0, rise),
+      child: Opacity(
+        opacity: opacity,
+        alwaysIncludeSemantics: true,
+        child: child,
+      ),
+    );
+  }
 }

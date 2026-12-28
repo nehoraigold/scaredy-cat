@@ -17,21 +17,27 @@ class NowPlayingSlot extends StatelessWidget {
   /// See [NowPlayingBar.gapBelow].
   final double gapBelow;
 
-  // The bar owns its margin, so the margin grows and collapses with it.
   @override
-  Widget build(BuildContext context) {
-    final duration = AppMotion.duration(context, AppMotion.fade);
+  Widget build(BuildContext context) => _resizing(
+    context,
+    AnimatedSwitcher(
+      duration: AppMotion.duration(context, AppMotion.fade),
+      transitionBuilder: FadeRiseTransition.builder,
+      layoutBuilder: _sizedToIncoming,
+      child: _content(context),
+    ),
+  );
+
+  // The bar owns its margin, so the margin grows and collapses with it.
+  // AnimatedSize asserts with a zero duration, so reduced motion skips it.
+  static Widget _resizing(BuildContext context, Widget child) {
+    if (AppMotion.isReduced(context)) return child;
     return AnimatedSize(
-      duration: duration,
+      duration: AppMotion.fade,
       curve: AppMotion.standard,
       alignment: Alignment.bottomCenter,
       clipBehavior: Clip.none,
-      child: AnimatedSwitcher(
-        duration: duration,
-        transitionBuilder: FadeRiseTransition.builder,
-        layoutBuilder: _sizedToIncoming,
-        child: _content(context),
-      ),
+      child: child,
     );
   }
 
