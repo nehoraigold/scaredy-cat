@@ -59,6 +59,9 @@ class NowPlayingBar extends StatefulWidget {
 class _NowPlayingBarState extends State<NowPlayingBar> {
   static final _radius = BorderRadius.circular(AppRadius.capsule);
   static final _edge = GlassTint.accent.edge.width;
+  static const _textPadding = EdgeInsets.symmetric(
+    vertical: AppSpacing.nowPlayingVertical,
+  );
 
   String get _label => PlaybackPhaseLabel.of(widget.phase);
 
@@ -111,9 +114,8 @@ class _NowPlayingBarState extends State<NowPlayingBar> {
     ),
   );
 
-  // Padded inside the edge, as CSS pads inside a border. The toggle's box is
-  // taller than a 58 dp bar leaves room for with the vertical padding, so
-  // only the text and the value get it.
+  // Padded inside the edge, as CSS pads inside a border. The toggle's box
+  // fills a 58 dp bar, so only the text and the value are padded vertically.
   Widget _content() => Padding(
     padding: EdgeInsetsDirectional.fromSTEB(
       AppSpacing.nowPlayingStart + _edge,
@@ -143,11 +145,6 @@ class _NowPlayingBarState extends State<NowPlayingBar> {
 
   // The bar's own label already says what the text and the value show.
   static Widget _padded(Widget child) => ExcludeSemantics(
-    child: Padding(
-      padding: const EdgeInsets.symmetric(
-        vertical: AppSpacing.nowPlayingVertical,
-      ),
-      child: child,
-    ),
+    child: Padding(padding: _textPadding, child: child),
   );
 }

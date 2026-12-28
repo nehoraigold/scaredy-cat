@@ -50,10 +50,18 @@ void main() {
 
   test('#200: the now-playing bar is the mockup values', () {
     expect(AppSizes.nowPlayingBarHeight, 58);
-    expect(AppSpacing.nowPlayingStart, 12);
+    // #252: the toggle's 48 dp box supplies 6 of the mockup's 12 on each
+    // side of the ring.
+    const toggleMargin =
+        (AppSizes.nowPlayingToggle - AppSizes.nowPlayingRing) / 2;
+    expect(AppSpacing.nowPlayingStart, 6);
+    expect(AppSpacing.nowPlayingStart + toggleMargin, 12);
     expect(AppSpacing.nowPlayingEnd, 20);
     expect(AppSpacing.nowPlayingVertical, 6);
-    expect(AppSpacing.nowPlayingGap, 12);
+    expect(AppSpacing.nowPlayingGap, 6);
+    expect(AppSpacing.nowPlayingGap + toggleMargin, 12);
+    expect(AppSizes.nowPlayingToggle, 48);
+    expect(AppSizes.nowPlayingToggleIcon, 20);
     expect(AppSpacing.nowPlayingLabelGap, 1);
     expect(AppSizes.nowPlayingRing, 36);
     expect(AppSizes.nowPlayingRingRadius, 15);
