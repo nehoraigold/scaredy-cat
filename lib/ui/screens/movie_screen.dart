@@ -7,9 +7,9 @@ import 'package:scaredy_cat/application/playback_controller.dart';
 import 'package:scaredy_cat/application/session_ownership.dart';
 import 'package:scaredy_cat/domain/movie.dart';
 import 'package:scaredy_cat/domain/tap_feedback.dart';
-import 'package:scaredy_cat/ui/components/bottom_fade.dart';
 import 'package:scaredy_cat/ui/components/now_playing_bar.dart';
 import 'package:scaredy_cat/ui/components/screen_background.dart';
+import 'package:scaredy_cat/ui/components/scroll_aware_bottom_fade.dart';
 import 'package:scaredy_cat/ui/components/switch_movie_sheet.dart';
 import 'package:scaredy_cat/ui/navigation/floating_bottom_bar.dart';
 import 'package:scaredy_cat/ui/navigation/now_playing_slot.dart';
@@ -47,15 +47,11 @@ class MovieScreen extends StatelessWidget {
     return Scaffold(
       extendBody: true,
       body: ScreenBackground(
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            MovieIdleLayout(
-              movie,
-              onWatch: () => unawaited(_watch(context, ownership, playing)),
-            ),
-            const BottomFade(),
-          ],
+        child: ScrollAwareBottomFade(
+          child: MovieIdleLayout(
+            movie,
+            onWatch: () => unawaited(_watch(context, ownership, playing)),
+          ),
         ),
       ),
       // Movie has no tab bar, so the now-playing bar sits where it would.
