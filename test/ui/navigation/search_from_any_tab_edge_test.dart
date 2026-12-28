@@ -51,12 +51,12 @@ void main() {
     ('failed', const MovieServerFailure(500)),
     ('offline', const MovieNetworkFailure()),
   ]) {
-    testWidgets('AC-10: with a $name load, search from About opens on '
+    testWidgets('AC-10: with a $name load, search from Settings opens on '
         'Movies over the error', (tester) async {
       final app = AppHarness(const []);
       app.reader.failNext(failure);
       await app.pump(tester);
-      await tapTab(tester, 'About');
+      await tapTab(tester, 'Settings');
 
       await _expectSearchOpensOnMovies(tester);
       expect(find.text(MovieLoadErrorView.retryLabel), findsOneWidget);
@@ -111,10 +111,8 @@ void main() {
     tester,
   ) async {
     await AppHarness(SampleMovies.two).pump(tester);
-    await tapTab(tester, 'Settings');
-
     await tester.tap(searchButton);
-    await tester.tap(find.text('About'), warnIfMissed: false);
+    await tester.tap(find.text('Settings'), warnIfMissed: false);
     await tester.pumpAndSettle();
 
     expect(tester.takeException(), isNull);

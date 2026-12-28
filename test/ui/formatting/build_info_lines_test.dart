@@ -53,4 +53,31 @@ void main() {
       expect(BuildInfoLines.of(info).split('\n'), hasLength(3));
     }
   });
+
+  test('#248 E-9: the version name alone is "Version X" or unknown', () {
+    final cases = {
+      const BuildInfo(versionName: '0.0.1', buildNumber: 1): 'Version 0.0.1',
+      const BuildInfo(versionName: '0.0.1'): 'Version 0.0.1',
+      const BuildInfo(buildNumber: 1): 'Version unknown',
+      BuildInfo.unknown: 'Version unknown',
+    };
+
+    for (final MapEntry(key: info, value: name) in cases.entries) {
+      expect(BuildInfoLines.versionName(info), name);
+    }
+  });
+
+  test('#248 E-9: the build number shows only with a known version name', () {
+    final cases = {
+      const BuildInfo(versionName: '0.0.1', buildNumber: 1):
+          'Version 0.0.1 (1)',
+      const BuildInfo(versionName: '0.0.1'): 'Version 0.0.1',
+      const BuildInfo(buildNumber: 1): 'Version unknown',
+      BuildInfo.unknown: 'Version unknown',
+    };
+
+    for (final MapEntry(key: info, value: line) in cases.entries) {
+      expect(BuildInfoLines.of(info).split('\n').first, line);
+    }
+  });
 }

@@ -5,8 +5,8 @@ import 'package:scaredy_cat/ui/components/app_glyph.dart';
 import 'package:scaredy_cat/ui/components/glass_tab.dart';
 import 'package:scaredy_cat/ui/navigation/app_destination.dart';
 import 'package:scaredy_cat/ui/navigation/glass_tab_bar.dart';
-import 'package:scaredy_cat/ui/screens/about_screen.dart';
 import 'package:scaredy_cat/ui/screens/movies_screen.dart';
+import 'package:scaredy_cat/ui/screens/settings_screen.dart';
 
 import '../fakes/sample_movies.dart';
 import 'app_harness.dart';
@@ -30,17 +30,19 @@ Future<void> _tapTab(WidgetTester tester, String label) async {
 }
 
 void main() {
-  testWidgets('AC-5: tapping About then Movies switches tabs', (tester) async {
+  testWidgets('AC-5: tapping Settings then Movies switches tabs', (
+    tester,
+  ) async {
     await AppHarness(SampleMovies.two).pump(tester);
 
-    await _tapTab(tester, 'About');
-    expect(find.byType(AboutScreen), findsOneWidget);
+    await _tapTab(tester, 'Settings');
+    expect(find.byType(SettingsScreen), findsOneWidget);
     expect(find.byType(MoviesScreen), findsNothing);
-    expect(_selectedIndex(tester), 2);
+    expect(_selectedIndex(tester), 1);
 
     await _tapTab(tester, 'Movies');
     expect(find.byType(MoviesScreen), findsOneWidget);
-    expect(find.byType(AboutScreen), findsNothing);
+    expect(find.byType(SettingsScreen), findsNothing);
     expect(_selectedIndex(tester), 0);
   });
 

@@ -4,6 +4,7 @@ import 'package:scaredy_cat/ui/screens/about_screen.dart';
 
 import '../app_harness.dart';
 import '../large_text_phone.dart';
+import 'about_screen_harness.dart';
 
 const _shortSurface = Size(360, 200);
 
@@ -18,8 +19,7 @@ final _body = find.descendant(
 
 Future<void> _openAbout(WidgetTester tester) async {
   await AppHarness(const []).pump(tester);
-  await tester.tap(find.text('About'));
-  await tester.pumpAndSettle();
+  await openAboutFromSettings(tester);
 }
 
 Future<void> _scrollToEnd(WidgetTester tester) async {

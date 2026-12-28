@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/app/scaredy_cat_app.dart';
 import 'package:scaredy_cat/domain/build_info.dart';
 import 'package:scaredy_cat/ui/screens/about_screen.dart';
-import 'package:scaredy_cat/ui/screens/movies_screen.dart';
+import 'package:scaredy_cat/ui/screens/settings_screen.dart';
 
 import '../app_harness.dart';
 import 'about_screen_harness.dart';
@@ -53,14 +53,13 @@ void main() {
 
     expect(bare.buildInfo, BuildInfo.unknown);
     await tester.pumpWidget(bare);
-    await tester.tap(find.text(AboutScreen.heading));
-    await tester.pumpAndSettle();
+    await openAboutFromSettings(tester);
     expect(tester.takeException(), isNull);
     expect(inAbout(find.text(_unknownLines)), findsOneWidget);
   });
 
   testWidgets('#204 AC-17: a screen reader hears the version, commit and '
-      'build time, and the tab bar still leaves About', (tester) async {
+      'build time, and Back leaves About for Settings', (tester) async {
     final semantics = tester.ensureSemantics();
     await openAbout(tester, info: mockupBuildInfo);
 
@@ -69,10 +68,10 @@ void main() {
     expect(label, contains('Commit c42f7e4'));
     expect(label, contains('Built 27 Dec 2026, 08:00 UTC'));
 
-    await tester.tap(find.text('Movies'));
+    await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
     expect(find.byType(AboutScreen), findsNothing);
-    expect(find.byType(MoviesScreen), findsOneWidget);
+    expect(find.byType(SettingsScreen), findsOneWidget);
     semantics.dispose();
   });
 

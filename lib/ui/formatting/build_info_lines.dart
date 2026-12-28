@@ -9,11 +9,16 @@ abstract final class BuildInfoLines {
   static String of(BuildInfo info) =>
       [_version(info), _commit(info), _builtAt(info)].join('\n');
 
-  static String _version(BuildInfo info) {
+  /// The version alone, as the About row on Settings shows it.
+  static String versionName(BuildInfo info) {
     final name = info.versionName;
-    if (name == null) return 'Version unknown';
+    return name == null ? 'Version unknown' : 'Version $name';
+  }
+
+  static String _version(BuildInfo info) {
     final number = info.buildNumber;
-    return number == null ? 'Version $name' : 'Version $name ($number)';
+    final isKnown = info.versionName != null && number != null;
+    return isKnown ? '${versionName(info)} ($number)' : versionName(info);
   }
 
   static String _commit(BuildInfo info) {

@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:scaredy_cat/application/playback_controller.dart';
 import 'package:scaredy_cat/ui/components/playback_control.dart';
-import 'package:scaredy_cat/ui/screens/about_screen.dart';
+import 'package:scaredy_cat/ui/screens/settings_screen.dart';
 
 import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
@@ -31,9 +31,9 @@ Future<AppHarness> _watchUntil(WidgetTester tester, Duration time) async {
   return app;
 }
 
-Future<void> _backToAbout(WidgetTester tester, AppHarness app) async {
+Future<void> _backToSettings(WidgetTester tester, AppHarness app) async {
   await app.systemBack(tester);
-  await _tapAndSettle(tester, 'About');
+  await _tapAndSettle(tester, 'Settings');
 }
 
 Future<void> _tick(WidgetTester tester, AppHarness app, Duration time) async {
@@ -42,12 +42,12 @@ Future<void> _tick(WidgetTester tester, AppHarness app, Duration time) async {
 }
 
 void main() {
-  testWidgets('AC-1: the timer keeps running through Back and About', (
+  testWidgets('AC-1: the timer keeps running through Back and Settings', (
     tester,
   ) async {
     final app = await _watchUntil(tester, seconds(30));
 
-    await _backToAbout(tester, app);
+    await _backToSettings(tester, app);
     await _tick(tester, app, seconds(45));
     await _tapAndSettle(tester, 'Movies');
     await app.openMovie(tester, _movie.title);
@@ -56,16 +56,16 @@ void main() {
     expect(_playback(tester).isPlaying, isTrue);
   });
 
-  testWidgets('AC-2: a scare reached while About shows alerts once', (
+  testWidgets('AC-2: a scare reached while Settings shows alerts once', (
     tester,
   ) async {
     final app = await _watchUntil(tester, seconds(30));
-    await _backToAbout(tester, app);
+    await _backToSettings(tester, app);
 
     await _tick(tester, app, seconds(60));
     await _tick(tester, app, seconds(61));
 
-    expect(find.byType(AboutScreen), findsOneWidget);
+    expect(find.byType(SettingsScreen), findsOneWidget);
     expect(app.alert.warned, [_movie.jumpScares.single]);
   });
 
@@ -76,7 +76,7 @@ void main() {
     await tester.tap(find.byTooltip(PlaybackControl.pauseLabel));
     await tester.pump();
 
-    await _backToAbout(tester, app);
+    await _backToSettings(tester, app);
     await _tick(tester, app, seconds(50));
     await _tapAndSettle(tester, 'Movies');
     await app.openMovie(tester, _movie.title);
@@ -95,11 +95,11 @@ void main() {
 
     await tester.binding.handlePopRoute();
     await tester.pump();
-    await tester.tap(find.text('About'));
+    await tester.tap(find.text('Settings'));
     await tester.pump();
     await _tick(tester, app, seconds(60));
     // Until Back's transition ends the shell is shifted left, which puts the
-    // first of three tabs off screen.
+    // first tab off screen.
     await tester.pumpAndSettle();
     await tester.tap(find.text('Movies'));
     await tester.pumpAndSettle();
@@ -115,7 +115,7 @@ void main() {
     tester,
   ) async {
     final app = await _watchUntil(tester, seconds(30));
-    await _backToAbout(tester, app);
+    await _backToSettings(tester, app);
     await _tapAndSettle(tester, 'Movies');
 
     await app.openMovie(tester, _other.title);

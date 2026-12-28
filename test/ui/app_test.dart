@@ -2,8 +2,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/app/scaredy_cat_app.dart';
 import 'package:scaredy_cat/ui/navigation/glass_tab_bar.dart';
-import 'package:scaredy_cat/ui/screens/about_screen.dart';
 import 'package:scaredy_cat/ui/screens/main_screen.dart';
+import 'package:scaredy_cat/ui/screens/settings_screen.dart';
 import 'package:scaredy_cat/ui/theme/app_theme.dart';
 
 import '../fakes/fake_app_visibility.dart';
@@ -39,23 +39,24 @@ void main() {
     expect(tester.takeException(), isNull);
     expect(find.byType(GlassTabBar), findsOneWidget);
     expect(find.text('Movies'), findsOneWidget);
-    expect(find.text('About'), findsOneWidget);
+    expect(find.text('Settings'), findsOneWidget);
+    expect(find.text('About'), findsNothing);
   });
 
-  testWidgets('the navigation bar switches between Movies and About', (
+  testWidgets('the navigation bar switches between Movies and Settings', (
     tester,
   ) async {
     await tester.pumpWidget(_app());
 
-    await tester.tap(find.text('About'));
+    await tester.tap(find.text('Settings'));
     await tester.pump();
-    expect(find.byType(AboutScreen), findsOneWidget);
+    expect(find.byType(SettingsScreen), findsOneWidget);
     expect(find.byType(MainScreen), findsNothing);
 
     await tester.tap(find.text('Movies'));
     await tester.pump();
     expect(find.byType(MainScreen), findsOneWidget);
-    expect(find.byType(AboutScreen), findsNothing);
+    expect(find.byType(SettingsScreen), findsNothing);
   });
 
   testWidgets('AC-8: the theme below MaterialApp is AppTheme', (tester) async {

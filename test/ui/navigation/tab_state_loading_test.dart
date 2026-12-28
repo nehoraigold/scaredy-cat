@@ -56,13 +56,13 @@ void main() {
   });
 
   testWidgets(
-    'E-6: a load that finishes while About shows is shown on return',
+    'E-6: a load that finishes while Settings shows is shown on return',
     (tester) async {
       final reader = PendingMovieReader();
       await _pumpApp(tester, reader);
       expect(find.text(MovieListLoadingView.message), findsOneWidget);
 
-      await tapTab(tester, 'About');
+      await tapTab(tester, 'Settings');
       reader.complete(SampleMovies.two);
       await tester.pump();
       await tapTab(tester, 'Movies');
@@ -72,7 +72,7 @@ void main() {
     },
   );
 
-  testWidgets('E-7: a load that fails while About shows can be retried', (
+  testWidgets('E-7: a load that fails while Settings shows can be retried', (
     tester,
   ) async {
     final pending = PendingMovieReader();
@@ -82,7 +82,7 @@ void main() {
     ]);
     await _pumpApp(tester, reader);
 
-    await tapTab(tester, 'About');
+    await tapTab(tester, 'Settings');
     pending.fail(const MovieNetworkFailure());
     await tester.pump();
     await tapTab(tester, 'Movies');

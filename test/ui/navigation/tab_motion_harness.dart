@@ -3,7 +3,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/glass_tab.dart';
 import 'package:scaredy_cat/ui/components/sliding_tab_pill.dart';
 import 'package:scaredy_cat/ui/navigation/glass_tab_bar.dart';
-import 'package:scaredy_cat/ui/screens/about_screen.dart';
 import 'package:scaredy_cat/ui/screens/movies_screen.dart';
 import 'package:scaredy_cat/ui/screens/settings_screen.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
@@ -11,11 +10,7 @@ import 'package:scaredy_cat/ui/theme/app_motion.dart';
 final halfMove = AppMotion.move ~/ 2;
 
 /// Each tab's label and the screen it shows, in bar order.
-const tabScreens = {
-  'Movies': MoviesScreen,
-  'Settings': SettingsScreen,
-  'About': AboutScreen,
-};
+const tabScreens = {'Movies': MoviesScreen, 'Settings': SettingsScreen};
 
 Finder inBar(Finder finder) =>
     find.descendant(of: find.byType(GlassTabBar), matching: finder);

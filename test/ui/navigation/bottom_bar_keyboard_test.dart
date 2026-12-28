@@ -86,7 +86,7 @@ void main() {
     addTearDown(tester.view.reset);
     await AppHarness(SampleMovies.two).pump(tester);
 
-    for (final tab in ['Movies', 'Settings', 'About']) {
+    for (final tab in ['Movies', 'Settings']) {
       await tapTab(tester, tab);
       expect(640 - tester.getBottomLeft(find.byType(GlassTabBar)).dy, 12);
     }

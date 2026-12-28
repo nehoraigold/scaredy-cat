@@ -6,6 +6,7 @@ import 'package:scaredy_cat/ui/screens/ready_screen.dart';
 import 'package:scaredy_cat/ui/screens/settings_screen.dart';
 
 import '../navigation/tab_state_harness.dart';
+import '../screens/about_screen_harness.dart';
 import '../screens/movies_screen_harness.dart';
 import '../screens/settings_mockup_menu.dart';
 import '../screens/settings_screen_harness.dart';
@@ -73,15 +74,16 @@ void main() {
   );
 
   testGolden(
-    '#247 AC-14: the Settings menu, beside '
-    'docs/design/redesign/settings_menu_about_tab.png',
-    goldenFile: 'goldens/mockup/settings_menu_about_tab.png',
+    '#247 AC-14, #248 AC-12: the Settings menu, beside '
+    'docs/design/redesign/settings_menu.png',
+    goldenFile: 'goldens/mockup/settings_menu.png',
     surface: mockupPhone,
     pumpState: (tester) async {
       // The app ships no areas yet, so copies of the mockup's stand in.
       final app = await pumpMockupPhone(
         tester,
         settingsMenu: mockupSettingsMenu,
+        buildInfo: mockupBuildInfo,
       );
       await playConjuringThenLeave(tester, app);
       await tapTab(tester, SettingsScreen.heading);
@@ -97,6 +99,7 @@ void main() {
       final app = await pumpMockupPhone(
         tester,
         settingsMenu: mockupSettingsMenu,
+        buildInfo: mockupBuildInfo,
       );
       await playConjuringThenLeave(tester, app);
       await tapTab(tester, SettingsScreen.heading);

@@ -78,9 +78,9 @@ void main() {
           'SurfaceDepth drawn by RaisedSurface',
       'The card look comes only from AppCard, and a list is one DividedCard '
           'with hairline dividers, never a card per row (why: #201).',
-      'Movie, Ready, the timer and Settings area screens start with '
+      'Movie, Ready, the timer, Settings area screens and About start with '
           'ScreenHeader, the only back button, which pops with '
-          'Navigator.maybePop (why: #201, #247).',
+          'Navigator.maybePop (why: #201, #247, #248).',
       'Redesigned widgets draw icons only as AppGlyph paths copied from the '
           'mockups, never Material icons',
     ]) {

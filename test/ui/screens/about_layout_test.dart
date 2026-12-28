@@ -2,7 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/logo_expression.dart';
 import 'package:scaredy_cat/ui/components/scaredy_cat_logo.dart';
-import 'package:scaredy_cat/ui/navigation/glass_tab_bar.dart';
+import 'package:scaredy_cat/ui/components/screen_header.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
@@ -10,7 +10,7 @@ import '../find_logo.dart';
 import '../golden/mockup_phone.dart';
 import 'about_screen_harness.dart';
 
-final _cat = inAbout(findLogo(LogoExpression.normal, size: AppSizes.logoHero));
+final _cat = inAbout(findLogo(LogoExpression.happy, size: AppSizes.logoHero));
 
 void _useViewport(WidgetTester tester, Size size) {
   tester.view.physicalSize = size;
@@ -19,47 +19,49 @@ void _useViewport(WidgetTester tester, Size size) {
 }
 
 void main() {
-  testWidgets('#204 AC-13: the cat is the normal one, 152 dp, centered and '
-      'decorative', (tester) async {
-    final semantics = tester.ensureSemantics();
-    _useViewport(tester, mockupPhone);
-    await openAbout(tester);
+  testWidgets(
+    '#204 AC-13, #248: the cat is the happy one, 152 dp, centered and '
+    'decorative',
+    (tester) async {
+      final semantics = tester.ensureSemantics();
+      _useViewport(tester, mockupPhone);
+      await openAbout(tester);
 
-    expect(_cat, findsOneWidget);
-    expect(AppSizes.logoHero, 152);
-    final cat = tester.getRect(_cat);
-    expect(cat.size, const Size.square(152));
-    expect(cat.center.dx, mockupPhone.width / 2);
-    final logo = tester.widget<ScaredyCatLogo>(_cat);
-    expect(logo.expression, LogoExpression.normal);
-    expect(
-      find.descendant(
-        of: _cat,
-        matching: find.byWidgetPredicate(
-          (widget) => widget is ExcludeSemantics && widget.excluding,
+      expect(_cat, findsOneWidget);
+      expect(AppSizes.logoHero, 152);
+      final cat = tester.getRect(_cat);
+      expect(cat.size, const Size.square(152));
+      expect(cat.center.dx, mockupPhone.width / 2);
+      final logo = tester.widget<ScaredyCatLogo>(_cat);
+      expect(logo.expression, LogoExpression.happy);
+      expect(
+        find.descendant(
+          of: _cat,
+          matching: find.byWidgetPredicate(
+            (widget) => widget is ExcludeSemantics && widget.excluding,
+          ),
         ),
-      ),
-      findsOneWidget,
-    );
-    semantics.dispose();
-  });
+        findsOneWidget,
+      );
+      semantics.dispose();
+    },
+  );
 
-  testWidgets('#204 AC-14: cat, title, body, then build info, which is '
-      'centered and above the bottom bars', (tester) async {
+  testWidgets('#204 AC-14, #248 AC-4: header, body, cat, then build info, '
+      'which is centered and on screen', (tester) async {
     _useViewport(tester, mockupPhone);
     await openAbout(tester, info: mockupBuildInfo);
 
+    final header = tester.getRect(inAbout(find.byType(ScreenHeader)));
     final cat = tester.getRect(_cat);
-    final heading = tester.getRect(aboutHeading);
     final body = tester.getRect(aboutBody);
     final buildInfo = tester.getRect(aboutBuildInfo(mockupBuildInfo));
-    final bars = tester.getRect(find.byType(GlassTabBar));
 
-    expect(heading.top - cat.bottom, AppSpacing.aboutTitleTop);
-    expect(body.top, greaterThan(heading.bottom));
-    expect(buildInfo.top - body.bottom, greaterThan(AppSpacing.xl));
+    expect(body.top - header.bottom, AppSpacing.aboutBodyTop);
+    expect(cat.top - body.bottom, AppSpacing.aboutBodyBottom);
+    expect(buildInfo.top - cat.bottom, greaterThan(AppSpacing.xl));
     expect(buildInfo.center.dx, mockupPhone.width / 2);
-    expect(buildInfo.bottom, lessThan(bars.top));
+    expect(buildInfo.bottom, lessThan(mockupPhone.height));
   });
 
   testWidgets('#204 AC-15: at 2x text on a small phone it scrolls to the '
