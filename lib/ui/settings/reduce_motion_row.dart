@@ -24,7 +24,7 @@ class ReduceMotionRow extends StatelessWidget {
       helpText: helpText,
       value: AppMotion.isReduced(context),
       onChanged: (value) =>
-          unawaited(saveStatus.save(() => preference.choose(reduced: value))),
+          unawaited(saveStatus.save(() => preference.choose(value: value))),
     );
   }
 }
