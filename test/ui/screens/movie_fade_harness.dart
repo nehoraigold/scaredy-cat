@@ -1,7 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/domain/movie.dart';
-import 'package:scaredy_cat/ui/components/bottom_fade.dart';
 import 'package:scaredy_cat/ui/components/jump_scare_tile.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 
@@ -9,6 +8,9 @@ import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
 import '../navigation/now_playing_harness.dart';
 import '../watch_movie.dart';
+import 'bottom_fade_harness.dart';
+
+export 'bottom_fade_harness.dart' show usePhone;
 
 /// Enough scares that the list scrolls on any phone.
 final longMovie = movieWithScaresAt('Long Film', [
@@ -47,27 +49,14 @@ final movieScrollable = find
     .descendant(of: find.byType(MovieScreen), matching: find.byType(Scrollable))
     .first;
 
-final movieFade = find.descendant(
-  of: find.byType(MovieScreen),
-  matching: find.byType(BottomFade),
-);
+final _movieScreen = find.byType(MovieScreen);
 
 /// The painted fade itself, not the full-screen [Align] around it.
-Rect fadeRect(WidgetTester tester) => tester.getRect(
-  find.descendant(of: movieFade, matching: find.byType(DecoratedBox)),
-);
+Rect fadeRect(WidgetTester tester) => fadeRectIn(tester, _movieScreen);
 
 Rect lastRowRect(WidgetTester tester) =>
     tester.getRect(find.byType(JumpScareTile).last);
 
 /// The body's bottom padding under `extendBody`: the bar area.
 double bodyBottomPadding(WidgetTester tester) =>
-    MediaQuery.paddingOf(tester.element(movieFade)).bottom;
-
-void usePhone(WidgetTester tester, Size size, {double textScale = 1}) {
-  tester.view.physicalSize = size;
-  tester.view.devicePixelRatio = 1;
-  tester.platformDispatcher.textScaleFactorTestValue = textScale;
-  addTearDown(tester.view.reset);
-  addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-}
+    barAreaIn(tester, _movieScreen);
