@@ -94,7 +94,7 @@ lib/
 test/architecture_test.dart enforces the dependency rule and a 150-line limit on every lib/ file; lib/ holds only domain/, data/, application/, ui/, app/ and main.dart, and only app/ and main.dart may import every layer (why: #18).
 
 Screens below the shell open as routes pushed on the root `Navigator`, never by swapping widgets in place, and bottom-navigation tabs are a list of `AppDestination`s, never a `switch` (why: #20).
-Every bottom-navigation tab stays mounted in AppShell's IndexedStack with tickers off while hidden, so switching tabs never loses a tab's state; a tab is built lazily only if its own plan needs it (why: #67).
+Every bottom-navigation tab stays mounted in AppShell's TabCrossFadeStack, Offstage with tickers off while hidden and cross-fading through FadeRiseTransition when selected, so switching tabs never loses a tab's state; a tab is built lazily only if its own plan needs it (why: #67, #228).
 
 State holders in `application/` are `ChangeNotifier`s exposed with `provider`, and get their dependencies through constructors (why: #2).
 
@@ -149,6 +149,8 @@ The card look comes only from AppCard, and a list is one DividedCard with hairli
 Movie, Ready and the timer start with ScreenHeader, the only back button, which pops with Navigator.maybePop (why: #201).
 
 Redesigned widgets draw icons only as AppGlyph paths copied from the mockups, never Material icons, and the bottom bars are our own widgets (GlassTabBar, GlassTab), never Material's NavigationBar (why: #200, #201).
+
+The selected-tab pill is one SlidingTabPill behind GlassTabBar's tabs, never drawn by each GlassTab, so it slides between tabs (why: #228).
 
 Whether a movie is over comes only from `MovieEnd`: its optional runtime, never earlier than the last jump scare, and a movie with no runtime never finishes on its own (why: #106).
 

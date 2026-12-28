@@ -54,12 +54,5 @@ Future<void> startSwitchTo(WidgetTester tester, String label) async {
   await tester.pump();
 }
 
-/// Pumps the frame after [duration] has passed, so an animation that lasts
-/// exactly [duration] reports itself finished.
-Future<void> pumpPast(WidgetTester tester, Duration duration) async {
-  await tester.pump(duration);
-  await tester.pump();
-}
-
 bool isBetween(double value, double a, double b) =>
     value > (a < b ? a : b) && value < (a < b ? b : a);
