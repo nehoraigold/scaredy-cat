@@ -88,6 +88,24 @@ void main() {
     expect(cardTop, const Color(0xFF27173C));
   });
 
+  test('#202 AC-45: the timer label, number and elapsed line reach 4.5:1 on '
+      "the timer background's lightest stop", () {
+    final glow = AppGradients.timerBackground.colors.first;
+    for (final MapEntry(key: name, value: text) in {
+      'onSurface': _scheme.onSurface,
+      'onSurfaceVariant': _scheme.onSurfaceVariant,
+      'error': _scheme.error,
+    }.entries) {
+      final ratio = contrastRatio(text, glow);
+
+      expect(
+        ratio,
+        greaterThanOrEqualTo(_textMinimum),
+        reason: '$name is ${ratio.toStringAsFixed(2)}:1',
+      );
+    }
+  });
+
   test('#217 AC-42: the secondary button label reaches 4.5:1 on its fill '
       'over the background gradient top', () {
     final fill = Color.alphaBlend(AppSurfaceColors.secondaryFill, _gradientTop);

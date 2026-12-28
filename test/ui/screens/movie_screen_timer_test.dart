@@ -1,21 +1,23 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/domain/movie.dart';
+import 'package:scaredy_cat/ui/components/app_glyph.dart';
 import 'package:scaredy_cat/ui/components/jump_scare_tile.dart';
 import 'package:scaredy_cat/ui/components/playback_control.dart';
-import 'package:scaredy_cat/ui/components/playback_progress.dart';
 import 'package:scaredy_cat/ui/components/scare_countdown_hero.dart';
+import 'package:scaredy_cat/ui/components/timer_ring.dart';
+import 'package:scaredy_cat/ui/formatting/playback_phase_label.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
 import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
+import '../find_glyph.dart';
 import '../watch_movie.dart';
 
 final _movie = movieWithScaresAt('Two Scares', [seconds(60), seconds(120)]);
 
-const _next = 'NEXT WARNING IN';
-const _noMore = 'NO MORE WARNINGS';
+const _next = PlaybackPhaseLabel.next;
+const _noMore = PlaybackPhaseLabel.noMore;
 
 Future<AppHarness> _watch(WidgetTester tester, [Movie? movie]) async {
   final opened = movie ?? _movie;
@@ -74,21 +76,21 @@ void main() {
 
     final screenBottom = tester.getBottomLeft(find.byType(MovieScreen)).dy;
     final controlRect = tester.getRect(control);
-    expect(screenBottom - controlRect.bottom, AppSpacing.screenEdge);
+    expect(screenBottom - controlRect.bottom, AppSpacing.timerBottom);
     expect(
       controlRect.top,
-      greaterThan(tester.getRect(find.byType(PlaybackProgress)).bottom),
+      greaterThan(tester.getRect(find.byType(TimerRing)).bottom),
     );
 
     await tester.tap(find.byTooltip(PlaybackControl.pauseLabel));
     await tester.pump();
     expect(app.clock.isRunning, isFalse);
-    expect(find.byIcon(Icons.play_arrow_rounded), findsOneWidget);
+    expect(findGlyph(AppGlyph.play), findsOneWidget);
 
     await tester.tap(find.byTooltip(PlaybackControl.playLabel));
     await tester.pump();
     expect(app.clock.isRunning, isTrue);
-    expect(find.byIcon(Icons.pause_rounded), findsOneWidget);
+    expect(findGlyph(AppGlyph.pause), findsOneWidget);
   });
 
   testWidgets('AC-25: the scare list is hidden while the timer runs', (

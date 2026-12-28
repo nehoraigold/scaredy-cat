@@ -1,52 +1,47 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/application/playback_phase.dart';
 import 'package:scaredy_cat/application/playback_status.dart';
-import 'package:scaredy_cat/domain/scare_countdown.dart';
-import 'package:scaredy_cat/ui/components/scare_countdown_hero.dart';
+import 'package:scaredy_cat/ui/components/app_glyph.dart';
+import 'package:scaredy_cat/ui/components/glyph_icon.dart';
 import 'package:scaredy_cat/ui/formatting/playback_phase_label.dart';
+import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 
-import '../../fakes/scare_at.dart';
+import '../find_glyph.dart';
 import 'component_harness.dart';
+import 'scare_countdown_hero_harness.dart';
 
-final _left42 = ScareCountdown.until(seconds(42), elapsed: Duration.zero);
-final _checkIcon = find.byIcon(Icons.check_circle_outline_rounded);
-
-Future<void> _pumpHero(
-  WidgetTester tester,
-  PlaybackStatus status,
-  ScareCountdown? countdown,
-) => pumpComponent(
-  tester,
-  ScareCountdownHero(
-    phase: PlaybackPhase.of(status, countdown),
-    countdown: countdown,
-  ),
-);
+final _left42 = secondsToScare(42);
+final _checkIcon = findGlyph(AppGlyph.checkCircle);
 
 void main() {
   testWidgets('AC-4: paused holds the number, or shows none if no scare', (
     tester,
   ) async {
-    await _pumpHero(tester, PlaybackStatus.paused, _left42);
-    expect(find.text('PAUSED'), findsOneWidget);
+    await pumpHero(tester, PlaybackStatus.paused, _left42);
+    expect(find.text(PlaybackPhaseLabel.paused), findsOneWidget);
     expect(find.text('00:42'), findsOneWidget);
 
-    await _pumpHero(tester, PlaybackStatus.paused, null);
-    expect(find.text('PAUSED'), findsOneWidget);
+    await pumpHero(tester, PlaybackStatus.paused, null);
+    expect(find.text(PlaybackPhaseLabel.paused), findsOneWidget);
     expect(find.text('00:42'), findsNothing);
   });
 
-  testWidgets('AC-5, #199 AC-11: finished shows the label and a check only', (
-    tester,
-  ) async {
-    await _pumpHero(tester, PlaybackStatus.finished, _left42);
+  testWidgets('AC-5, #202 AC-18: finished shows the label, the check glyph '
+      'at 48 and the elapsed time', (tester) async {
+    await pumpHero(
+      tester,
+      PlaybackStatus.finished,
+      _left42,
+      elapsed: const Duration(minutes: 90),
+    );
 
-    expect(find.text('THE MOVIE IS OVER'), findsOneWidget);
+    expect(find.text(PlaybackPhaseLabel.finished), findsOneWidget);
     expect(find.text('00:42'), findsNothing);
-    final icon = tester.widget<Icon>(_checkIcon);
+    expect(find.text('Elapsed 1:30:00'), findsOneWidget);
+    final icon = tester.widget<GlyphIcon>(_checkIcon);
     final scheme = appTheme(tester, _checkIcon).colorScheme;
     expect(icon.color, scheme.secondary);
+    expect(icon.size, const Size.square(AppSizes.statusIcon));
   });
 
   testWidgets('AC-8: the labels are live regions; the check is hidden', (
@@ -57,7 +52,7 @@ void main() {
       (PlaybackStatus.paused, PlaybackPhaseLabel.paused),
       (PlaybackStatus.finished, PlaybackPhaseLabel.finished),
     ]) {
-      await _pumpHero(tester, status, null);
+      await pumpHero(tester, status, null);
       expect(
         tester.getSemantics(find.bySemanticsLabel(label)),
         isSemantics(isLiveRegion: true),

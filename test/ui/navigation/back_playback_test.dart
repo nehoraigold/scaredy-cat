@@ -57,7 +57,7 @@ void main() {
 
     await app.openMovie(tester, _movieA.title);
 
-    expect(find.text('0:00:03'), findsOneWidget);
+    expect(find.text('Elapsed 0:00:03'), findsOneWidget);
     expect(find.text('Watch Movie'), findsNothing);
     expect(_playback(tester).isPlaying, isTrue);
   });

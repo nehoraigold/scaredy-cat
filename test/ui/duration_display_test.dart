@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/components/elapsed_line.dart';
 import 'package:scaredy_cat/ui/components/jump_scare_tile.dart';
-import 'package:scaredy_cat/ui/components/playback_progress.dart';
 
 import '../fakes/sample_movies.dart';
 
@@ -23,14 +23,11 @@ void main() {
     await tester.pumpWidget(
       const MaterialApp(
         home: Scaffold(
-          body: PlaybackProgress(
-            progress: 0.5,
-            elapsed: Duration(hours: 1, minutes: 2, seconds: 3),
-          ),
+          body: ElapsedLine(Duration(hours: 1, minutes: 2, seconds: 3)),
         ),
       ),
     );
 
-    expect(find.text('1:02:03'), findsOneWidget);
+    expect(find.text('Elapsed 1:02:03'), findsOneWidget);
   });
 }

@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/components/playback_control.dart';
 import 'package:scaredy_cat/ui/components/scare_countdown_hero.dart';
 import 'package:scaredy_cat/ui/screens/ready_screen.dart';
 
@@ -9,7 +9,7 @@ import 'find_back_button.dart';
 import 'watch_movie.dart';
 
 const _watchMovie = 'Watch Movie';
-const _start = '0:00:00';
+const _start = 'Elapsed 0:00:00';
 
 final _movieA = movieWithScaresAt('Movie A', [seconds(5)]);
 final _movieB = movieWithScaresAt('Movie B', [seconds(8)]);
@@ -41,11 +41,11 @@ void main() {
     expect(find.text(_start), findsOneWidget);
     expect(app.clock.isRunning, isTrue);
 
-    await tester.tap(find.byIcon(Icons.pause_rounded));
+    await tester.tap(find.byTooltip(PlaybackControl.pauseLabel));
     await tester.pump();
     expect(app.clock.isRunning, isFalse);
 
-    await tester.tap(find.byIcon(Icons.play_arrow_rounded));
+    await tester.tap(find.byTooltip(PlaybackControl.playLabel));
     await tester.pump();
     expect(app.clock.isRunning, isTrue);
   });
@@ -60,7 +60,7 @@ void main() {
     await tester.pump();
 
     expect(app.alert.warned, [_movieA.jumpScares.single]);
-    expect(find.text('0:00:06'), findsOneWidget);
+    expect(find.text('Elapsed 0:00:06'), findsOneWidget);
   });
 
   testWidgets('AC-37: another movie starts fresh after Back and a confirm', (
@@ -76,7 +76,7 @@ void main() {
     await app.openMovie(tester, _movieB.title);
 
     expect(find.text(_watchMovie), findsOneWidget);
-    expect(find.text('0:00:07'), findsNothing);
+    expect(find.textContaining('0:00:07'), findsNothing);
     await openSwitchSheet(tester);
     await chooseOnSwitchSheet(tester);
     await tester.tap(find.text(ReadyScreen.startLabel));

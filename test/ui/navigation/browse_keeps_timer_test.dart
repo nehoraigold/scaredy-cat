@@ -88,7 +88,10 @@ void main() {
       await app.openMovie(tester, nowPlayingMovie.title);
 
       expect(find.byType(MovieTimerLayout), findsOneWidget);
-      expect(find.text(paused ? '0:00:05' : '0:00:09'), findsOneWidget);
+      expect(
+        find.text(paused ? 'Elapsed 0:00:05' : 'Elapsed 0:00:09'),
+        findsOneWidget,
+      );
     });
   }
 
@@ -98,7 +101,7 @@ void main() {
 
     await tapBar(tester);
     expect(shownMovie(tester), same(nowPlayingMovie));
-    expect(find.text('0:00:07'), findsOneWidget);
+    expect(find.text('Elapsed 0:00:07'), findsOneWidget);
 
     await app.systemBack(tester);
     expect(find.byType(MoviesScreen), findsOneWidget);

@@ -1,10 +1,13 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/domain/movie.dart';
+import 'package:scaredy_cat/ui/components/timer_ring.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/movie_timer_controls.dart';
+import 'package:scaredy_cat/ui/screens/movie_screen/movie_timer_dial.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/movie_timer_layout.dart';
 import 'package:scaredy_cat/ui/screens/ready_screen.dart';
+import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 
 import '../app_harness.dart';
 
@@ -62,11 +65,27 @@ Future<AppHarness> startTimerThenResize(
   return app;
 }
 
-/// The timer's scrollable top block: title, hero and progress.
+/// The space between the pinned header and the pinned controls, which
+/// scrolls only when the ring would be smaller than `AppSizes.timerRingMin`.
 final topBlock = find.descendant(
-  of: find.byType(MovieTimerLayout),
+  of: find.byType(MovieTimerDial),
   matching: find.byType(Scrollable),
 );
+
+/// The ring is at least its minimum, so nothing on the timer scrolls.
+void expectNothingScrolls(WidgetTester tester) {
+  expect(
+    find.descendant(
+      of: find.byType(MovieTimerLayout),
+      matching: find.byType(Scrollable),
+    ),
+    findsNothing,
+  );
+  expect(
+    tester.getSize(find.byType(TimerRing)).shortestSide,
+    greaterThanOrEqualTo(AppSizes.timerRingMin),
+  );
+}
 
 /// The timer's pinned bottom block: the adjust row and play/pause.
 final bottomBlock = find.byType(MovieTimerControls);

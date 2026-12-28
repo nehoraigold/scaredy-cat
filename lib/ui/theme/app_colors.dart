@@ -25,7 +25,6 @@ abstract final class AppColors {
   /// The one orange: the dot at the tip of the timer ring.
   static const Color timerDot = Color(0xFFFFC857);
 
-  /// Unused until the timer ring lands in #202.
   static const Color ringTrack = outline;
 
   static const Color backgroundGlow = Color(0xFF2B1252);

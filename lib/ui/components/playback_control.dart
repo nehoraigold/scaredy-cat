@@ -1,8 +1,16 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/components/app_glyph.dart';
+import 'package:scaredy_cat/ui/components/glyph_icon.dart';
+import 'package:scaredy_cat/ui/components/raised_surface.dart';
+import 'package:scaredy_cat/ui/theme/app_elevation.dart';
+import 'package:scaredy_cat/ui/theme/app_gradients.dart';
+import 'package:scaredy_cat/ui/theme/app_radius.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
+import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
 
-/// The round play/pause toggle. It draws what [isPlaying] says and keeps no
-/// state of its own, so the screen's state holder stays the only truth.
+/// The round play/pause toggle: a raised violet circle with a white glyph.
+/// It draws what [isPlaying] says and keeps no state of its own, so the
+/// screen's state holder stays the only truth.
 class PlaybackControl extends StatelessWidget {
   const PlaybackControl({
     required this.isPlaying,
@@ -13,20 +21,36 @@ class PlaybackControl extends StatelessWidget {
   static const playLabel = 'Play movie';
   static const pauseLabel = 'Pause movie';
 
+  static final _round = BorderRadius.circular(AppRadius.capsule);
+
   final bool isPlaying;
 
   /// Null renders the control disabled.
   final VoidCallback? onPressed;
 
+  // The button's own fill is clear, so its press overlay paints over the
+  // raised surface's gradient, as on `PrimaryActionButton`.
   @override
-  Widget build(BuildContext context) => SizedBox.square(
-    dimension: AppSizes.playbackControl,
-    child: IconButton.filled(
-      onPressed: onPressed,
-      tooltip: isPlaying ? pauseLabel : playLabel,
-      iconSize: AppSizes.playbackControlIcon,
-      style: IconButton.styleFrom(shape: const CircleBorder()),
-      icon: Icon(isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded),
+  Widget build(BuildContext context) => RaisedSurface(
+    gradient: AppGradients.primaryButton,
+    depth: AppElevation.button,
+    borderRadius: _round,
+    child: SizedBox.square(
+      dimension: AppSizes.playbackControl,
+      child: IconButton.filled(
+        onPressed: onPressed,
+        tooltip: isPlaying ? pauseLabel : playLabel,
+        iconSize: AppSizes.playbackControlIcon,
+        style: IconButton.styleFrom(
+          shape: const CircleBorder(),
+          backgroundColor: AppSurfaceColors.raisedButtonFill,
+        ),
+        icon: GlyphIcon(
+          isPlaying ? AppGlyph.pause : AppGlyph.play,
+          color: Theme.of(context).colorScheme.onPrimary,
+          size: const Size.square(AppSizes.playbackControlIcon),
+        ),
+      ),
     ),
   );
 }

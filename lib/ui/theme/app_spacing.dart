@@ -102,4 +102,8 @@ abstract final class AppSpacing {
   static const double sheetGap = 14;
   static const double sheetTextInset = 4;
   static const double sheetBodyBottom = 8;
+
+  /// Below the timer's play/pause control, above the bottom safe area: the
+  /// mockups' 44 minus their 34 dp home indicator.
+  static const double timerBottom = 10;
 }

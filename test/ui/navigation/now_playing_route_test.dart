@@ -21,7 +21,7 @@ void main() {
     await tapBar(tester);
 
     expect(find.byType(MovieScreen), findsOneWidget);
-    expect(find.text('0:00:05'), findsOneWidget);
+    expect(find.text('Elapsed 0:00:05'), findsOneWidget);
     expect(playbackOf(tester).isPlaying, isTrue);
     expect(app.clock.resetCount, 1, reason: 'only the first selection');
   });

@@ -1,6 +1,5 @@
 abstract final class AppRadius {
   static const double card = 16;
-  static const double button = 12;
 
   /// The redesign's raised cards.
   static const double raisedCard = 26;

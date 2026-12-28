@@ -67,11 +67,17 @@ void main() {
     );
   });
 
-  testWidgets('#199 AC-17: the timer countdown is display', (tester) async {
+  testWidgets('#199 AC-17: the timer countdown is display, the label and '
+      'elapsed line are not', (tester) async {
     await _openMovie(tester);
     await watchMovie(tester);
 
-    final countdown = _in(ScareCountdownHero, find.textContaining(':'));
+    final countdown = _in(
+      ScareCountdownHero,
+      find.textContaining(RegExp(r'^\d\d:\d\d$')),
+    );
     expect(_family(tester, countdown), _display);
+    final elapsed = _in(ScareCountdownHero, find.textContaining('Elapsed'));
+    expect(_family(tester, elapsed), isNot(_display));
   });
 }

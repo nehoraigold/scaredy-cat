@@ -1,0 +1,12 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/theme/app_colors.dart';
+
+/// The colors drawn on the timer ring that have no `ColorScheme` role, from
+/// the redesign's exact values. Its arc is `AppGradients.timerRing`.
+abstract final class AppTimerColors {
+  static const Color track = AppColors.ringTrack;
+
+  /// The dot at the ring's tip, and the same dot when a scare is imminent.
+  static const Color dot = AppColors.timerDot;
+  static const Color dotImminent = AppColors.accent;
+}
