@@ -10,11 +10,13 @@ import 'package:scaredy_cat/ui/formatting/playback_phase_label.dart';
 import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
+import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 import 'package:scaredy_cat/ui/theme/app_typography.dart';
 
 /// The timer's readout inside its ring: a label, the time to the next jump
-/// scare or the finished check, and the elapsed time, with no gaps. It needs
-/// a bounded height: the number gives up height first when space is short.
+/// scare or the finished check, and the elapsed time. Only the check has gaps
+/// around it. It needs a bounded height: the number and the gaps give up
+/// height first when space is short.
 class ScareCountdownHero extends StatelessWidget {
   const ScareCountdownHero({
     required this.phase,
@@ -30,6 +32,10 @@ class ScareCountdownHero extends StatelessWidget {
 
   final Duration elapsed;
 
+  /// Flexible, so on a small ring or at large text it shrinks before the
+  /// text or the check does.
+  static const _finishedGap = Flexible(child: SizedBox(height: AppSpacing.md));
+
   @override
   Widget build(BuildContext context) {
     final countdown = this.countdown;
@@ -38,7 +44,7 @@ class ScareCountdownHero extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         _HeroLabel(phase),
-        if (isFinished) const _FinishedIcon(),
+        if (isFinished) ...const [_finishedGap, _FinishedIcon(), _finishedGap],
         if (!isFinished && countdown != null)
           Flexible(child: _CountdownNumber(countdown)),
         ElapsedLine(elapsed),
