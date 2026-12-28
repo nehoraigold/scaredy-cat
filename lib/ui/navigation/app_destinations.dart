@@ -3,7 +3,6 @@ import 'package:scaredy_cat/ui/navigation/app_destination.dart';
 import 'package:scaredy_cat/ui/screens/about_screen.dart';
 import 'package:scaredy_cat/ui/screens/main_screen.dart';
 import 'package:scaredy_cat/ui/screens/settings_screen.dart';
-import 'package:scaredy_cat/ui/settings/settings_sections.dart';
 
 /// The app's bottom-navigation tabs, in display order.
 final List<AppDestination> appDestinations = [
@@ -15,7 +14,7 @@ final List<AppDestination> appDestinations = [
   AppDestination(
     label: 'Settings',
     glyph: AppGlyph.settings,
-    builder: (_) => SettingsScreen(sections: settingsSections),
+    builder: (_) => const SettingsScreen(),
   ),
   AppDestination(
     label: 'About',

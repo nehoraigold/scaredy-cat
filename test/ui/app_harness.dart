@@ -4,9 +4,11 @@ import 'package:scaredy_cat/app/scaredy_cat_app.dart';
 import 'package:scaredy_cat/domain/build_info.dart';
 import 'package:scaredy_cat/domain/movie.dart';
 import 'package:scaredy_cat/ui/components/movie_row.dart';
+import 'package:scaredy_cat/ui/settings/settings_menu.dart';
 
 import '../fakes/fake_app_visibility.dart';
 import '../fakes/fake_background_warning_permission.dart';
+import '../fakes/in_memory_preference_store.dart';
 import '../fakes/fake_movie_reader.dart';
 import '../fakes/fake_playback_clock.dart';
 import '../fakes/recording_background_warning_scheduler.dart';
@@ -27,8 +29,13 @@ class AppHarness {
   final backgroundWarningPermission = FakeBackgroundWarningPermission();
   final backgroundWarningScheduler = RecordingBackgroundWarningScheduler();
 
+  final preferenceStore = InMemoryPreferenceStore();
+
   /// Shown on About. Set it before [pump].
   BuildInfo buildInfo = BuildInfo.unknown;
+
+  /// The Settings areas. Set it before [pump].
+  SettingsMenu settingsMenu = SettingsMenu.empty;
 
   /// Every visibility the app has asked for, oldest first.
   final createdVisibilities = <FakeAppVisibility>[];
@@ -60,7 +67,9 @@ class AppHarness {
       createdVisibilities.add(visibility);
       return visibility;
     },
+    preferenceStore: preferenceStore,
     buildInfo: buildInfo,
+    settingsMenu: settingsMenu,
   );
 
   Future<void> pump(WidgetTester tester) async {

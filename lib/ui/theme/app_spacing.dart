@@ -69,6 +69,10 @@ abstract final class AppSpacing {
   static const double headingBottom = 12;
   static const double headingInset = 4;
 
+  /// Above a Settings card with no heading: the space a heading has above
+  /// it, so each card sits as far below what comes before it.
+  static const double sectionGap = headingTop;
+
   /// In a Movies row: in from the card's start and end edges, between the
   /// text and the chevron, and between the title and its detail.
   static const double rowStart = 18;

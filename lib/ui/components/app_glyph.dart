@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:scaredy_cat/ui/components/glyph_paths.dart';
 import 'package:scaredy_cat/ui/components/ready_glyph_paths.dart';
+import 'package:scaredy_cat/ui/components/settings_glyph_paths.dart';
 
 /// The redesign's own icons, drawn from the mockups' SVG paths on each
 /// glyph's [viewBox]: filled when [strokeWidth] is null, otherwise stroked
@@ -21,7 +22,9 @@ enum AppGlyph {
   collapse(GlyphPaths.collapse, strokeWidth: 2.4),
   scareWarning(GlyphPaths.scareWarning, strokeWidth: 1.9),
   bell(ReadyGlyphPaths.bell, strokeWidth: 1.8),
-  vibrate(ReadyGlyphPaths.vibrate, strokeWidth: 2);
+  vibrate(ReadyGlyphPaths.vibrate, strokeWidth: 2),
+  eyeOff(SettingsGlyphPaths.eyeOff, strokeWidth: 1.9),
+  moon(SettingsGlyphPaths.moon, strokeWidth: 1.9);
 
   const AppGlyph(this._build, {this.strokeWidth, this.viewBox = _square});
 

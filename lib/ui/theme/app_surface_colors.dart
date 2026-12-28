@@ -15,6 +15,9 @@ abstract final class AppSurfaceColors {
   /// selected tab's fill.
   static const Color rowPressed = AppColors.tabPill;
 
+  /// The tile behind a Settings menu row's glyph.
+  static const Color glyphTile = AppColors.glyphTile;
+
   /// The secondary button's fill and its 1 dp edge.
   static const Color secondaryFill = AppColors.secondaryFill;
   static const Color secondaryEdge = AppColors.secondaryEdge;

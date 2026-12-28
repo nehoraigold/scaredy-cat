@@ -16,6 +16,7 @@ import 'package:scaredy_cat/domain/haptic_device.dart';
 import 'package:scaredy_cat/domain/jump_scare_alert.dart';
 import 'package:scaredy_cat/domain/movie_reader.dart';
 import 'package:scaredy_cat/domain/playback_clock.dart';
+import 'package:scaredy_cat/domain/preference_store.dart';
 import 'package:scaredy_cat/domain/tap_feedback.dart';
 import 'package:scaredy_cat/ui/app_name.dart';
 import 'package:scaredy_cat/ui/app_shell.dart';
@@ -23,6 +24,7 @@ import 'package:scaredy_cat/ui/navigation/app_destinations.dart';
 import 'package:scaredy_cat/ui/navigation/movie_search_button.dart';
 import 'package:scaredy_cat/ui/navigation/movie_search_dock.dart';
 import 'package:scaredy_cat/ui/navigation/now_playing_slot.dart';
+import 'package:scaredy_cat/ui/settings/settings_menu.dart';
 import 'package:scaredy_cat/ui/theme/app_theme.dart';
 
 class ScaredyCatApp extends StatelessWidget {
@@ -35,7 +37,9 @@ class ScaredyCatApp extends StatelessWidget {
     required this.backgroundWarningPermission,
     required this.backgroundWarningScheduler,
     required this.createAppVisibility,
+    required this.preferenceStore,
     this.buildInfo = BuildInfo.unknown,
+    this.settingsMenu = SettingsMenu.empty,
     super.key,
   });
 
@@ -53,14 +57,22 @@ class ScaredyCatApp extends StatelessWidget {
   /// A factory, like [createPlaybackClock]: [BackgroundWarnings] disposes it.
   final AppVisibility Function() createAppVisibility;
 
+  /// Where settings persist. Each setting's state holder is built from it
+  /// here, so the one store created at startup is the only one.
+  final PreferenceStore preferenceStore;
+
   /// Which build is running, shown on About.
   final BuildInfo buildInfo;
+
+  /// The Settings areas for this platform, built once at startup.
+  final SettingsMenu settingsMenu;
 
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
         Provider<BuildInfo>.value(value: buildInfo),
+        Provider<SettingsMenu>.value(value: settingsMenu),
         Provider<HapticDevice>.value(value: hapticDevice),
         Provider<TapFeedback>.value(value: tapFeedback),
         Provider<BackgroundWarningPermission>.value(

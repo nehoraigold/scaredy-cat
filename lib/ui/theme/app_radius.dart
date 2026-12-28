@@ -4,6 +4,9 @@ abstract final class AppRadius {
   /// The redesign's raised cards.
   static const double raisedCard = 26;
 
+  /// The tile behind a Settings menu row's glyph.
+  static const double glyphTile = 12;
+
   /// The Switch movie sheet, on all four corners.
   static const double sheet = 38;
 

@@ -54,6 +54,10 @@ abstract final class AppSizes {
   /// border-box rows do. A minimum: it grows with large text.
   static const double settingRowHeight = 78;
 
+  /// The tile at the start of a Settings menu row, and the glyph in it.
+  static const double glyphTile = 40;
+  static const double glyphTileIcon = 24;
+
   /// The on/off switch in a Settings row: its track, its edge drawn inside
   /// the track, and its thumb. Fixed: they don't grow with large text.
   static const Size switchTrack = Size(60, 32);
