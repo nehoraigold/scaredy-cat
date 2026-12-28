@@ -44,7 +44,4 @@ flutter:
   fonts:
     - family: BricolageGrotesque
       fonts:
-        - asset: assets/fonts/bricolage_grotesque/BricolageGrotesque-SemiBold.ttf
-          weight: 600
-        - asset: assets/fonts/bricolage_grotesque/BricolageGrotesque-Bold.ttf
-          weight: 700
+        - asset: assets/fonts/bricolage_grotesque/BricolageGrotesque-Variable.ttf

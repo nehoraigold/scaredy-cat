@@ -21,6 +21,11 @@ final _noRuntime = movieWithScaresAt('The Haunting', [seconds(5), seconds(65)]);
 
 final _runtime = seconds(90);
 
+/// A scare more than an hour in, so the countdown reads h:mm:ss.
+final _long = movieWithScaresAt('The Haunting', [
+  const Duration(hours: 1, minutes: 23, seconds: 45),
+]);
+
 final _screen = find.byType(MovieScreen);
 
 /// Plays to [elapsed] at 2x text, with the controls pinned at the bottom.
@@ -72,6 +77,13 @@ void main() {
     goldenFile: 'goldens/movie_screen_adjust_at_end_2x_text.png',
     subject: _screen,
     pumpState: (tester) => _playTo(tester, seconds(65), movie: _noRuntime),
+  );
+
+  testGolden(
+    '#245 AC-12: an h:mm:ss countdown at 2x text scales down inside the ring',
+    goldenFile: 'goldens/movie_screen_countdown_hours_2x_text.png',
+    subject: _screen,
+    pumpState: (tester) => _playTo(tester, Duration.zero, movie: _long),
   );
 
   testGolden(
