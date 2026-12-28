@@ -9,6 +9,7 @@ import 'package:scaredy_cat/ui/settings/settings_menu.dart';
 import '../fakes/fake_app_visibility.dart';
 import '../fakes/fake_background_warning_permission.dart';
 import '../fakes/fake_movie_reader.dart';
+import '../fakes/fake_one_shot_timer.dart';
 import '../fakes/fake_playback_clock.dart';
 import '../fakes/in_memory_preference_store.dart';
 import '../fakes/recording_background_warning_scheduler.dart';
@@ -48,6 +49,12 @@ class AppHarness {
   /// The clock the current mount's controller owns.
   FakePlaybackClock get clock => createdClocks.last;
 
+  /// Every auto-end timer the app has asked for, oldest first.
+  final createdAutoEndTimers = <FakeOneShotTimer>[];
+
+  /// The auto-end timer the current mount owns.
+  FakeOneShotTimer get autoEndTimer => createdAutoEndTimers.last;
+
   FakePlaybackClock createClock() {
     final clock = FakePlaybackClock();
     createdClocks.add(clock);
@@ -66,6 +73,11 @@ class AppHarness {
       final visibility = FakeAppVisibility();
       createdVisibilities.add(visibility);
       return visibility;
+    },
+    createAutoEndTimer: () {
+      final timer = FakeOneShotTimer();
+      createdAutoEndTimers.add(timer);
+      return timer;
     },
     preferenceStore: preferenceStore,
     buildInfo: buildInfo,

@@ -120,6 +120,8 @@ Tab screens and pushed screens with no tab bar scroll behind a floating bottom b
 
 Opening a movie's screen never changes playback: only Watch Movie selects a movie (ReadyRoute.open), it asks first through SwitchMovieSheet while another movie plays or is paused, and a Movie screen's layout comes only from SessionOwnership (why: #164).
 
+A session ends only through MovieSelection.clear(), which PlaybackController follows by resetting: End movie (after EndMovieSheet) and Back to movies call it through SessionExit after the route's exit transition, and SessionAutoEnd calls it SessionAutoEnd.delay after playback finishes (why: #191).
+
 Section headings are sentence case through SectionHeading; other upper-case text uses CapsText, the one place that upper-cases visible text and keeps the written text as the semantics label (why: #115, #199).
 
 Full-screen loading, error and empty states are built with StatusView, and movie-load failure copy lives only in MovieLoadFailureMessage (why: #107).

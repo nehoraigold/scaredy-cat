@@ -22,6 +22,7 @@ ScaredyCatApp _withDefaults(ScaredyCatApp built) => ScaredyCatApp(
   backgroundWarningPermission: built.backgroundWarningPermission,
   backgroundWarningScheduler: built.backgroundWarningScheduler,
   createAppVisibility: built.createAppVisibility,
+  createAutoEndTimer: built.createAutoEndTimer,
   preferenceStore: built.preferenceStore,
 );
 

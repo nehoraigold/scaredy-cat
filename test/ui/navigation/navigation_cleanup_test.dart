@@ -38,10 +38,4 @@ void main() {
     expect(shell, isNot(contains('switch')));
     expect(shell, isNot(contains(RegExp(r'=>\s*\{'))));
   });
-
-  test('AC-10: MovieSelection has no clear()', () {
-    final selection = _read('lib/application/movie_selection.dart');
-
-    expect(selection, isNot(contains('clear(')));
-  });
 }

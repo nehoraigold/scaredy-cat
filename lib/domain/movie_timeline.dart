@@ -1,0 +1,34 @@
+import 'package:scaredy_cat/domain/jump_scare_schedule.dart';
+import 'package:scaredy_cat/domain/movie.dart';
+import 'package:scaredy_cat/domain/movie_end.dart';
+import 'package:scaredy_cat/domain/playback_range.dart';
+import 'package:scaredy_cat/domain/progress_span.dart';
+
+/// Everything playback derives from one movie.
+final class MovieTimeline {
+  const MovieTimeline({
+    required this.schedule,
+    required this.end,
+    required this.progressSpan,
+    required this.range,
+  });
+
+  MovieTimeline.of(Movie movie)
+    : schedule = JumpScareSchedule(movie.jumpScares),
+      end = MovieEnd(movie),
+      progressSpan = ProgressSpan.of(movie),
+      range = PlaybackRange.of(movie);
+
+  /// No movie: nothing alerts, nothing finishes and nothing can be moved.
+  static final empty = MovieTimeline(
+    schedule: JumpScareSchedule.empty,
+    end: MovieEnd.unknown,
+    progressSpan: ProgressSpan.empty,
+    range: PlaybackRange.empty,
+  );
+
+  final JumpScareSchedule schedule;
+  final MovieEnd end;
+  final ProgressSpan progressSpan;
+  final PlaybackRange range;
+}
