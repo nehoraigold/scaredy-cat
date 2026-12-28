@@ -89,10 +89,9 @@ class PlaybackController extends ChangeNotifier {
   bool get canMoveForward => _canAdjust && _range.canMoveForward(elapsed);
   bool get _canAdjust => _hasStarted && !_isFinished;
 
-  /// Moves playback by [offset], clamped to the movie, keeping [isPlaying].
-  /// Scares at or before the new position never alert; scares after it alert
-  /// once when reached. A move onto the movie's end finishes it (a seek emits
-  /// no tick). Does nothing if that direction isn't allowed.
+  /// Moves playback by [offset] if allowed, clamped to the range, keeping
+  /// [isPlaying]; landing on the movie's end finishes it. Scares up to the new
+  /// position never alert; scares after it alert once when reached.
   void adjustBy(Duration offset) {
     if (!(offset.isNegative ? canMoveBack : canMoveForward)) return;
     final target = _range.shift(_clock.elapsed, offset);
