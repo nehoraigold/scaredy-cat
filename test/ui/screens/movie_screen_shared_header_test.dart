@@ -14,6 +14,7 @@ import 'movie_timer_harness.dart';
 const _runtime = Duration(hours: 2, minutes: 7);
 
 final _movie = Movie(
+  id: 'test-hereditary',
   title: 'Hereditary',
   year: '2018',
   runtime: _runtime,

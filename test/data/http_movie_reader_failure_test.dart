@@ -7,6 +7,7 @@ import 'package:scaredy_cat/domain/movie_load_failure.dart';
 import 'package:scaredy_cat/domain/movie_reader.dart';
 
 import '../fakes/mock_backend.dart';
+import '../fakes/movie_payloads.dart';
 
 void main() {
   Future<void> expectFailure<T extends MovieLoadFailure>(
@@ -78,10 +79,14 @@ void main() {
     }
   });
 
+  test('#279 AC-17: the old top-level array is a data failure', () async {
+    await expectFailure<MovieDataFailure>(
+      MockBackend.respondingJson(MoviePayloads.twoMoviesJson),
+    );
+  });
+
   test('AC-19: JSON of the wrong shape is a data failure', () async {
-    final wrongShapes = <Object?>[
-      {'title': 'Not a list'},
-      ['not an object'],
+    final wrongFilms = <List<Map<String, Object?>>>[
       [
         {'director': 'No title'},
       ],
@@ -103,6 +108,11 @@ void main() {
       [
         {'title': 'Bad scares', 'jumpScares': 'none'},
       ],
+    ];
+    final wrongShapes = <Object?>[
+      {'title': 'Not a list'},
+      MoviePayloads.wrap(['not an object']),
+      for (final films in wrongFilms) MoviePayloads.withIds(films),
     ];
     for (final json in wrongShapes) {
       await expectFailure<MovieDataFailure>(

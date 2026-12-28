@@ -20,6 +20,7 @@ const _longDescription =
     'The lights flicker, a door slams somewhere down the hall, and a figure '
     'appears in the mirror behind the main character for a split second.';
 const _longMovie = Movie(
+  id: 'test-the-haunting-of-the-very-long-title-at-hill-house-manor',
   title: 'The Haunting of the Very Long Title at Hill House Manor',
   jumpScares: [
     JumpScare(

@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../../tool/movie_data/movie_catalog.dart';
 import '../../../tool/movie_data/movie_draft.dart';
 import '../../../tool/movie_data/movie_listing.dart';
 import '../../../tool/movie_data/movie_page.dart';
@@ -12,11 +13,17 @@ Map<String, Object?> _scare(String description, {String time = '0:10:00'}) => {
   'sourceDescription': 'A cat jumps out.',
 };
 
-MovieDraft _draft(List<Map<String, Object?>> scares) =>
-    MovieDraft({'title': 'Film', 'year': '1999', 'jumpScares': scares});
+MovieDraft _draft(List<Map<String, Object?>> scares, {Object? id = 'tmdb-1'}) =>
+    MovieDraft({
+      'id': ?id,
+      'title': 'Film',
+      'year': '1999',
+      'jumpScares': scares,
+    });
 
 void main() {
-  test('a new draft has the facts and still needs descriptions', () {
+  test('AC-24: a new draft has the facts and still needs an id and '
+      'descriptions', () {
     final draft = MovieDraft.of(
       MovieListing(
         title: 'Film',
@@ -36,7 +43,9 @@ void main() {
       ),
     );
 
+    expect(draft.json.keys.first, 'id');
     expect(draft.json, {
+      'id': '',
       'title': 'Film',
       'director': 'Jane Doe',
       'year': '1999',
@@ -45,7 +54,21 @@ void main() {
         {..._scare(''), 'type': 'major'},
       ],
     });
-    expect(draft.problems, ['0:10:00: write a description']);
+    expect(draft.problems, ['0:10:00: write a description', contains('"id"')]);
+  });
+
+  test('AC-24: an empty id, or an old draft with none, is a problem', () {
+    final scares = [_scare('Cat leaps from hiding')];
+
+    expect(_draft(scares, id: '').problems, [contains('"id"')]);
+    expect(_draft(scares, id: null).problems, [contains('"id"')]);
+  });
+
+  test('AC-25: a finished draft lands in the catalog with its id', () {
+    final movie = _draft([_scare('Cat leaps from hiding')]).toMovie();
+    final rendered = const MovieCatalog([]).add(movie).render();
+
+    expect(MovieCatalog.parse(rendered).movies.single['id'], 'tmdb-1');
   });
 
   test('a finished draft becomes a movie without the site text', () {

@@ -20,6 +20,7 @@ JumpScare _scare(int second, JumpScareType type) => JumpScare(
 );
 
 final _mixed = Movie(
+  id: 'test-mixed-film',
   title: 'Mixed Film',
   jumpScares: [
     _scare(90, JumpScareType.minor),

@@ -72,6 +72,7 @@ void main() {
       'every frame', (tester) async {
     useLargeTextOnPhone(tester);
     const long = Movie(
+      id: 'test-hill-house',
       title: 'The Haunting of Hill House Returns',
       jumpScares: [],
     );

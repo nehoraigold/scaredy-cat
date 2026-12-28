@@ -15,6 +15,7 @@ Movie movieWithScaresAt(
   List<Duration> times, {
   Duration? runtime,
 }) => Movie(
+  id: 'test-$title',
   title: title,
   jumpScares: times.map(scareAt).toList(),
   runtime: runtime,

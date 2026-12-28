@@ -13,8 +13,12 @@ import '../../fakes/sample_movies.dart';
 import '../material_app_harness.dart';
 import 'movies_screen_harness.dart';
 
-const _alien = Movie(title: 'Alien', jumpScares: []);
-const _hauntedHill = Movie(title: 'Haunted Hill', jumpScares: []);
+const _alien = Movie(id: 'test-alien', title: 'Alien', jumpScares: []);
+const _hauntedHill = Movie(
+  id: 'test-haunted-hill',
+  title: 'Haunted Hill',
+  jumpScares: [],
+);
 const _three = [...SampleMovies.two, _alien];
 
 void main() {

@@ -30,7 +30,7 @@ const _scare = JumpScare(
 /// Each card row, by the type its pressed fill is found under.
 final _cardRows = <Type, Widget>{
   MovieRow: MovieRow(
-    movie: const Movie(title: 'Alien', jumpScares: [_scare]),
+    movie: const Movie(id: 'test-alien', title: 'Alien', jumpScares: [_scare]),
     onTap: () {},
   ),
   SettingsRow: SettingsRow(

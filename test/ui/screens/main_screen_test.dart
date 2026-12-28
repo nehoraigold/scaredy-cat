@@ -62,7 +62,7 @@ void main() {
   testWidgets('E-1: a movie without year or director still renders', (
     tester,
   ) async {
-    const bare = Movie(title: 'Bare', jumpScares: []);
+    const bare = Movie(id: 'test-bare', title: 'Bare', jumpScares: []);
     await tester.pumpWidget(
       MainScreenHarness(FakeMovieReader.returning([bare])),
     );
