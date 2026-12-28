@@ -40,12 +40,7 @@ abstract final class AppContentTypography {
   static const TextStyle settingHelp = rowDetail;
 
   /// An option's label in a `ChoiceSelector`, such as "Auto".
-  static const TextStyle selectorLabel = TextStyle(
-    fontSize: 15,
-    height: 18 / 15,
-    fontWeight: FontWeight.w600,
-    letterSpacing: 0,
-  );
+  static final selectorLabel = rowDetail.copyWith(fontWeight: FontWeight.w600);
 
   /// A jump scare row's time, with tabular figures so the times line up, and
   /// its type label.
