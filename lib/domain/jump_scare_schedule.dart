@@ -38,9 +38,9 @@ final class JumpScareSchedule {
       .map((scare) => scare.time - elapsed)
       .toList(growable: false);
 
-  /// The last jump scare's time, or zero when there are none. Adjusting time
-  /// stops here; `MovieEnd` decides when a movie is over, and `ProgressSpan`
-  /// where the progress bar ends.
+  /// The last jump scare's time, or zero when there are none. `MovieEnd`
+  /// decides when a movie is over, `PlaybackRange` where adjusting stops, and
+  /// `ProgressSpan` where the progress bar ends.
   Duration get end =>
       _jumpScares.isEmpty ? Duration.zero : _jumpScares.last.time;
 }

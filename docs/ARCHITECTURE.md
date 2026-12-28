@@ -133,9 +133,9 @@ Jump scare order is known only to JumpScareSchedule; UI lists scares through Jum
 
 Elapsed playback time comes from a monotonic clock behind PlaybackClock, plus wall-clock time the device slept or the app was suspended while running. Ticks only trigger re-evaluation, and PlaybackController warns once for the scares crossed since its last check, but never for one more than DueJumpScare.lateLimit in the past (why: #5, #69).
 
-Moving playback goes only through `PlaybackController.adjustBy`, clamped by `PlaybackRange` to 0..`JumpScareSchedule.end`; it sets the alert boundary to the new position, so scares at or before it never alert and scares after it alert once when reached (why: #109).
+Moving playback goes only through `PlaybackController.adjustBy`, clamped by `PlaybackRange` to 0..`MovieEnd.timelineEnd` (the movie's end when known, otherwise the last jump scare), and a move onto `MovieEnd.time` finishes the movie; it sets the alert boundary to the new position, so scares at or before it never alert and scares after it alert once when reached (why: #109, #251).
 
-The time to the next jump scare and whether it is imminent come only from `ScareCountdown`, and timer progress only from `ProgressSpan`, which runs to `MovieEnd.time` when known and otherwise to the last jump scare; widgets never subtract scare times or compare against the threshold (why: #105, #132).
+The time to the next jump scare and whether it is imminent come only from `ScareCountdown`, and timer progress only from `ProgressSpan`, which runs to `MovieEnd.timelineEnd`; widgets never subtract scare times or compare against the threshold (why: #105, #132).
 
 The timer's phase comes only from PlaybackPhase.of and its label only from PlaybackPhaseLabel, so the countdown hero and the now-playing bar always agree (why: #70).
 

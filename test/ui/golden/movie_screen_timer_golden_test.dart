@@ -66,8 +66,8 @@ void main() {
   );
 
   testGolden(
-    '#132 AC-13, #202 AC-19: no more warnings with a runtime, the ring is '
-    'not full',
+    '#132 AC-13, #202 AC-19, #251 AC-9: no more warnings with a runtime, the '
+    'ring is not full and the plus buttons are enabled',
     goldenFile: 'goldens/movie_screen_after_last_scare.png',
     surface: mockupPhone,
     subject: _screen,
@@ -75,7 +75,8 @@ void main() {
   );
 
   testGolden(
-    '#132 AC-13: after the last scare with no runtime, the ring is full',
+    '#132 AC-13, #251 AC-9: after the last scare with no runtime, the ring is '
+    'full and the plus buttons are disabled',
     goldenFile: 'goldens/movie_screen_after_last_scare_no_runtime.png',
     surface: mockupPhone,
     subject: _screen,

@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:scaredy_cat/domain/movie.dart';
 import 'package:scaredy_cat/ui/components/playback_control.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 
@@ -14,17 +15,26 @@ final _movie = movieWithScaresAt('The Haunting', [
   seconds(65),
 ], runtime: _runtime);
 
+/// The same scares with no runtime: since #251 only such a movie disables
+/// the plus buttons, at its last scare.
+final _noRuntime = movieWithScaresAt('The Haunting', [seconds(5), seconds(65)]);
+
 final _runtime = seconds(90);
 
 final _screen = find.byType(MovieScreen);
 
 /// Plays to [elapsed] at 2x text, with the controls pinned at the bottom.
-Future<void> _playTo(WidgetTester tester, Duration elapsed) async {
+Future<void> _playTo(
+  WidgetTester tester,
+  Duration elapsed, {
+  Movie? movie,
+}) async {
+  final shown = movie ?? _movie;
   tester.platformDispatcher.textScaleFactorTestValue = 2;
   addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-  final app = AppHarness([_movie]);
+  final app = AppHarness([shown]);
   await app.pump(tester);
-  await app.openMovie(tester, _movie.title);
+  await app.openMovie(tester, shown.title);
   await watchMovie(tester);
   app.clock.tickAt(elapsed);
   await tester.pumpAndSettle();
@@ -57,10 +67,11 @@ void main() {
   );
 
   testGolden(
-    'AC-18: at the end and 2x text, the plus buttons are disabled',
+    'AC-18, #251 AC-9: at the last scare of a movie with no runtime and 2x '
+    'text, the plus buttons are disabled',
     goldenFile: 'goldens/movie_screen_adjust_at_end_2x_text.png',
     subject: _screen,
-    pumpState: (tester) => _playTo(tester, seconds(65)),
+    pumpState: (tester) => _playTo(tester, seconds(65), movie: _noRuntime),
   );
 
   testGolden(

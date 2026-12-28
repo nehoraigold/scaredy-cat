@@ -5,16 +5,18 @@ import 'package:scaredy_cat/ui/theme/ellipse_gradient_transform.dart';
 /// The gradients, built only from [AppColors]. Widgets read gradients only
 /// from here, the way they read colors only through the `ColorScheme`.
 abstract final class AppGradients {
-  /// A violet light at the top of the screen that fades to near-black.
+  /// A violet light that fades to near-black: an ellipse 120% of the width
+  /// by 46% of the height, centered at the top.
   static const Gradient background = RadialGradient(
     center: Alignment.topCenter,
-    radius: 1.2,
+    radius: 1,
     colors: [
       AppColors.backgroundGlow,
       AppColors.backgroundMid,
       AppColors.background,
     ],
-    stops: [0, 0.5, 1],
+    stops: [0, 0.55, 1],
+    transform: EllipseGradientTransform(Alignment.topCenter, 1.2, 0.46),
   );
 
   /// Much fainter than [background], so the timer stays about as dark as
