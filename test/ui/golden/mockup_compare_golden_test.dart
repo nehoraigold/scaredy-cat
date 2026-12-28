@@ -3,8 +3,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/application/haptic_check_controller.dart';
 import 'package:scaredy_cat/domain/background_warning_access.dart';
 import 'package:scaredy_cat/ui/screens/ready_screen.dart';
+import 'package:scaredy_cat/ui/screens/settings_screen.dart';
+import 'package:scaredy_cat/ui/settings/settings_sections.dart';
 
+import '../navigation/tab_state_harness.dart';
 import '../screens/movies_screen_harness.dart';
+import '../screens/settings_screen_harness.dart';
 import '../watch_movie.dart';
 import 'golden_test_case.dart';
 import 'mockup_phone.dart';
@@ -65,6 +69,20 @@ void main() {
       await playConjuringThenLeave(tester, app);
       await app.openMovie(tester, mockupHereditary.title);
       await openSwitchSheet(tester);
+    },
+  );
+
+  testGolden(
+    '#203 AC-1: Settings, beside docs/design/redesign/settings.png',
+    goldenFile: 'goldens/mockup/settings.png',
+    surface: mockupPhone,
+    pumpState: (tester) async {
+      // The app ships no settings yet, so the mockup's example rows stand in.
+      settingsSections.addAll(mockupSettingsSections);
+      addTearDown(settingsSections.clear);
+      final app = await pumpMockupPhone(tester);
+      await playConjuringThenLeave(tester, app);
+      await tapTab(tester, SettingsScreen.heading);
     },
   );
 
