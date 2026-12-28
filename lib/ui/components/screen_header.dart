@@ -19,6 +19,7 @@ class ScreenHeader extends StatelessWidget {
     this.maxLines,
     this.sharedTag,
     this.trailing,
+    this.wrapTitle,
     super.key,
   });
 
@@ -35,6 +36,9 @@ class ScreenHeader extends StatelessWidget {
   /// Shown after the title, at the row's end; it fades in and out as it
   /// comes and goes. It is never shared by [sharedTag].
   final Widget? trailing;
+
+  /// Wraps the title, for example in a mask. Null shows it as is.
+  final Widget Function(Widget title)? wrapTitle;
 
   static const _trailingGap = EdgeInsetsDirectional.only(
     start: AppSpacing.headerGap,
@@ -94,7 +98,12 @@ class ScreenHeader extends StatelessWidget {
     unawaited(Navigator.maybePop(context));
   }
 
-  Widget _title(BuildContext context) => Padding(
+  Widget _title(BuildContext context) {
+    final title = _plainTitle(context);
+    return wrapTitle?.call(title) ?? title;
+  }
+
+  Widget _plainTitle(BuildContext context) => Padding(
     padding: const EdgeInsets.symmetric(vertical: AppSpacing.titleVertical),
     child: Semantics(
       header: true,

@@ -33,7 +33,7 @@ void main() {
 
     await tickTo(tester, app, endRuntime);
     expect(app.autoEndTimer.delays, [SessionAutoEnd.delay]);
-    expect(endButton, findsNothing);
+    expect(endMenu, findsNothing);
     expect(endSheet, findsNothing);
     expect(app.hapticDevice.vibrations, 0);
     expect(find.byType(MovieScreen), findsOneWidget);
@@ -156,13 +156,13 @@ void main() {
   ) async {
     final app = AppHarness([endMovie]);
     await app.pump(tester);
-    expect(endButton, findsNothing);
+    expect(endMenu, findsNothing);
 
     await app.openMovie(tester, endMovie.title);
     selectionOf(tester).clear();
     await tester.pumpAndSettle();
 
-    expect(endButton, findsNothing);
+    expect(endMenu, findsNothing);
     expect(find.text(MovieScreen.watchLabel), findsOneWidget);
   });
 }

@@ -22,9 +22,12 @@ abstract final class AppSizes {
   /// The round glass back button in `ScreenHeader`.
   static const double backButton = 48;
 
-  /// The widest the timer header's End capsule gets at any text size; its
-  /// label scales down instead, so the title keeps its room.
-  static const double endButtonMaxWidth = 96;
+  /// The timer header's "…" button opened into its End movie capsule. Its
+  /// label scales down to fit at any text size.
+  static const double endMovieMenuWidth = 124;
+
+  /// How far the title fades out just before the opened End movie capsule.
+  static const double menuTitleFade = 28;
 
   /// The strip along a pushed screen's start edge where the iOS back swipe
   /// begins, as wide as Cupertino's.

@@ -120,6 +120,15 @@ abstract final class GlyphPaths {
         Offset(3.5, 19),
       ], true);
 
+  /// Three filled circles, r 2, at x 5.5, 12 and 18.5 on y 12.
+  static Path more() {
+    final path = Path();
+    for (final x in const [5.5, 12.0, 18.5]) {
+      path.addOval(Rect.fromCircle(center: Offset(x, 12), radius: 2));
+    }
+    return path;
+  }
+
   static Path _lines(List<(Offset, Offset)> segments) {
     final path = Path();
     for (final (from, to) in segments) {

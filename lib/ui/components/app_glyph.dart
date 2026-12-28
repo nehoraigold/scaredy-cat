@@ -14,6 +14,7 @@ enum AppGlyph {
   search(GlyphPaths.search, strokeWidth: 2.2),
   close(GlyphPaths.close, strokeWidth: 2.2),
   back(GlyphPaths.back, strokeWidth: 2.4),
+  more(GlyphPaths.more),
   play(GlyphPaths.play, viewBox: _square),
   pause(GlyphPaths.pause),
   checkCircle(GlyphPaths.checkCircle, strokeWidth: 1.8),

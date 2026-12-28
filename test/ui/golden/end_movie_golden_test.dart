@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/domain/movie.dart';
-import 'package:scaredy_cat/ui/components/end_movie_button.dart';
+import 'package:scaredy_cat/ui/components/end_movie_menu_button.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 
 import '../../fakes/scare_at.dart';
@@ -37,7 +37,13 @@ Future<void> _play(
 
 Future<void> _openSheet(WidgetTester tester, {double textScale = 1}) async {
   await _play(tester, _movie, textScale: textScale);
-  await tester.tap(find.byType(EndMovieButton));
+  await _openMenu(tester);
+  await tester.tap(find.byType(EndMovieMenuButton));
+  await tester.pumpAndSettle();
+}
+
+Future<void> _openMenu(WidgetTester tester) async {
+  await tester.tap(find.byType(EndMovieMenuButton));
   await tester.pumpAndSettle();
 }
 
@@ -50,7 +56,34 @@ void main() {
   );
 
   testGolden(
-    '#191 AC-37: the End sheet over the timer',
+    '#312 AC-13: the timer with the menu closed',
+    goldenFile: 'goldens/movie_screen_menu_closed.png',
+    subject: find.byType(MovieScreen),
+    pumpState: (tester) => _play(tester, _movie),
+  );
+
+  testGolden(
+    '#312 AC-13: the timer with the menu open',
+    goldenFile: 'goldens/movie_screen_menu_open.png',
+    subject: find.byType(MovieScreen),
+    pumpState: (tester) async {
+      await _play(tester, _movie);
+      await _openMenu(tester);
+    },
+  );
+
+  testGolden(
+    '#312 AC-13: a long title with the menu open',
+    goldenFile: 'goldens/movie_screen_menu_open_long_title.png',
+    subject: find.byType(MovieScreen),
+    pumpState: (tester) async {
+      await _play(tester, _longTitle);
+      await _openMenu(tester);
+    },
+  );
+
+  testGolden(
+    '#191 AC-37, #312 AC-13: the End sheet over an open menu',
     goldenFile: 'goldens/movie_screen_end_sheet.png',
     pumpState: _openSheet,
   );
