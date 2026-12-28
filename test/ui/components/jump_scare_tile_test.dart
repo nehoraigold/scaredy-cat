@@ -49,8 +49,8 @@ Finder _glyph(AppGlyph glyph) => find.byWidgetPredicate(
 );
 
 void _expectChevron({required bool isExpanded}) {
-  final up = _glyph(JumpScareTile.expandedGlyph);
-  final down = _glyph(JumpScareTile.collapsedGlyph);
+  final up = _glyph(AppGlyph.collapse);
+  final down = _glyph(AppGlyph.expand);
   expect(up, isExpanded ? findsOneWidget : findsNothing);
   expect(down, isExpanded ? findsNothing : findsOneWidget);
 }
