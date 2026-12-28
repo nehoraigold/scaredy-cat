@@ -1,8 +1,5 @@
-import 'dart:convert';
-
-import 'package:scaredy_cat/data/movie_json_decoder.dart';
-import 'package:scaredy_cat/ui/formatting/format_duration.dart';
-
+import 'movie_check.dart';
+import 'movie_facts.dart';
 import 'movie_listing.dart';
 import 'movie_page.dart';
 import 'page_jump_scare.dart';
@@ -15,10 +12,7 @@ class MovieDraft {
 
   factory MovieDraft.of(MovieListing listing, MoviePage page) => MovieDraft({
     'id': '',
-    'title': listing.title,
-    'director': listing.director,
-    'year': listing.year,
-    if (page.runtime case final runtime?) 'runtime': formatDuration(runtime),
+    ...MovieFacts.of(listing, page),
     'jumpScares': page.jumpScares.map(_scareDraft).toList(),
   });
 
@@ -29,7 +23,7 @@ class MovieDraft {
   /// Why this draft can't be added yet, or an empty list when it's finished.
   List<String> get problems => [
     for (final scare in _scares) ?_descriptionProblem(scare),
-    ..._formatProblems,
+    ...MovieCheck.problems(json),
   ];
 
   /// The movie without the site's text, ready for the app.
@@ -43,12 +37,16 @@ class MovieDraft {
   List<Map<String, Object?>> get _scares =>
       (json['jumpScares']! as List<Object?>).cast<Map<String, Object?>>();
 
-  static Map<String, Object?> _scareDraft(PageJumpScare scare) => {
-    'time': scare.time,
-    'description': '',
-    'type': scare.isMajor ? 'major' : 'minor',
-    _sourceKey: scare.sourceDescription,
-  };
+  // The description sits right after the time, as in the app's data.
+  static Map<String, Object?> _scareDraft(PageJumpScare scare) {
+    final facts = MovieFacts.scare(scare);
+    return {
+      'time': facts['time'],
+      'description': '',
+      ...facts,
+      _sourceKey: scare.sourceDescription,
+    };
+  }
 
   static String? _descriptionProblem(Map<String, Object?> scare) {
     final description = _words(scare['description']);
@@ -60,23 +58,4 @@ class MovieDraft {
   }
 
   static String _words(Object? text) => TitleText.words('${text ?? ''}');
-
-  // Checked with the app's own decoder, so both always accept the same data.
-  List<String> get _formatProblems {
-    try {
-      final movie = MovieJsonDecoder.decodeList(
-        jsonEncode({
-          MovieJsonDecoder.listKey: [json],
-        }),
-      ).single;
-      final times = [for (final scare in movie.jumpScares) scare.time];
-      return [
-        for (var i = 1; i < times.length; i++)
-          if (times[i] < times[i - 1])
-            '${formatDuration(times[i])}: earlier than the scare before it',
-      ];
-    } on FormatException catch (error) {
-      return [error.message];
-    }
-  }
 }

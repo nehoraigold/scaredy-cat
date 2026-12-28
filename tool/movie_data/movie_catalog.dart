@@ -18,15 +18,21 @@ class MovieCatalog {
     ),
   };
 
+  /// [movies] in the app's order: by title, ignoring a leading article.
+  factory MovieCatalog.sorted(List<Map<String, Object?>> movies) =>
+      MovieCatalog(
+        [...movies]..sort((a, b) => _sortKey(a).compareTo(_sortKey(b))),
+      );
+
   final List<Map<String, Object?>> movies;
 
   static const _encoder = JsonEncoder.withIndent('  ');
 
   /// Adds [movie], replacing an entry with the same id.
-  MovieCatalog add(Map<String, Object?> movie) => MovieCatalog(
-    [...movies.where((it) => it['id'] != movie['id']), movie]
-      ..sort((a, b) => _sortKey(a).compareTo(_sortKey(b))),
-  );
+  MovieCatalog add(Map<String, Object?> movie) => MovieCatalog.sorted([
+    ...movies.where((it) => it['id'] != movie['id']),
+    movie,
+  ]);
 
   String render() =>
       '${_encoder.convert({MovieJsonDecoder.listKey: movies})}\n';
