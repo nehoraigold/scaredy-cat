@@ -1,8 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
 abstract final class AppRadius {
-  static const double card = 16;
-
   /// The redesign's raised cards.
   static const double raisedCard = 26;
 

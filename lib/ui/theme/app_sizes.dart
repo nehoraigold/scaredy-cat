@@ -44,7 +44,15 @@ abstract final class AppSizes {
   /// The chevron at the end of a Movies row, at its view box size.
   static const Size rowChevron = Size(9, 15);
 
-  static const double settingsRowHeight = 72;
+  /// A Settings row, counting the hairline above it as the mockup's
+  /// border-box rows do. A minimum: it grows with large text.
+  static const double settingRowHeight = 78;
+
+  /// The on/off switch in a Settings row: its track, its edge drawn inside
+  /// the track, and its thumb. Fixed: they don't grow with large text.
+  static const Size switchTrack = Size(60, 32);
+  static const double switchEdge = 1;
+  static const Size switchThumb = Size(36, 26);
 
   /// A minimum: the bar grows with large text.
   static const double nowPlayingBarHeight = 58;

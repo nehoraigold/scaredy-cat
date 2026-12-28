@@ -49,6 +49,30 @@ SettingsSection sampleSection(String title, {int rowCount = 1}) =>
       ],
     );
 
+const mockupDimTitle = 'Dim screen';
+
+/// Test-only: `ASettings.dc.html`'s section, whose two rows are style
+/// examples and not real settings.
+final mockupSettingsSections = [
+  SettingsSection(
+    title: 'During the movie',
+    rows: [
+      (_) => SettingsSwitchRow(
+        title: mockupDimTitle,
+        helpText: 'Lower the brightness while the timer runs',
+        value: false,
+        onChanged: (_) {},
+      ),
+      (_) => SettingsSwitchRow(
+        title: 'Haptic alerts',
+        helpText: 'Vibrate at each jump scare',
+        value: true,
+        onChanged: (_) {},
+      ),
+    ],
+  ),
+];
+
 /// Pumps [SettingsScreen] over [sections] with the app's theme and the given
 /// [status] (a fresh one by default), plus [setting] when a row needs it.
 Future<void> pumpSettingsScreen(

@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/components/settings_switch.dart';
 import 'package:scaredy_cat/ui/components/settings_switch_row.dart';
 
 import '../../fakes/platform_call_recorder.dart';
@@ -18,7 +19,7 @@ void main() {
     );
 
     await tester.tap(find.text(_title));
-    await tester.tap(find.byType(Switch));
+    await tester.tap(find.byType(SettingsSwitch));
     await tester.pumpAndSettle();
 
     expect(calls.sounds, 0);

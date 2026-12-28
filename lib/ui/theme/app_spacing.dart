@@ -91,6 +91,16 @@ abstract final class AppSpacing {
   static const double statVertical = 16;
   static const double statGap = 2;
 
+  /// On Settings: above the tab title, inside a row above and below and in
+  /// from its sides, and between its text and its control.
+  static const double settingsTitleTop = sm;
+  static const double settingRowVertical = 12;
+  static const double settingRowSide = 18;
+  static const double settingRowGap = 14;
+
+  /// Between a Settings switch's track and its thumb.
+  static const double switchPadding = 3;
+
   /// In a jump scare row: between its glyphs and texts.
   static const double scareRowGap = 14;
 

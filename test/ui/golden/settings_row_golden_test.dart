@@ -1,4 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/components/divided_card.dart';
+import 'package:scaredy_cat/ui/components/settings_switch.dart';
 import 'package:scaredy_cat/ui/components/settings_switch_row.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
@@ -9,18 +11,24 @@ const _surfaceSize = Size(360, 160);
 
 // Tall enough for the long title at 2x, which wraps to several lines.
 const _tallSurfaceSize = Size(360, 400);
+const _switchSurfaceSize = Size(120, 72);
 const _title = 'Example setting';
 const _help = 'One line of muted help text';
 
-SettingsSwitchRow _row({
+/// A switch row in a one-row card, as a section draws it.
+Widget _row({
   required bool value,
   String title = _title,
   String? helpText = _help,
-}) => SettingsSwitchRow(
-  title: title,
-  helpText: helpText,
-  value: value,
-  onChanged: (_) {},
+}) => DividedCard(
+  children: [
+    SettingsSwitchRow(
+      title: title,
+      helpText: helpText,
+      value: value,
+      onChanged: (_) {},
+    ),
+  ],
 );
 
 final _cases = <String, (Widget, double, Size)>{
@@ -44,6 +52,16 @@ final _cases = <String, (Widget, double, Size)>{
     2.0,
     _tallSurfaceSize,
   ),
+  'settings_switch_on': (
+    const SettingsSwitch(value: true),
+    1.0,
+    _switchSurfaceSize,
+  ),
+  'settings_switch_off': (
+    const SettingsSwitch(value: false),
+    1.0,
+    _switchSurfaceSize,
+  ),
 };
 
 Widget _padded(Widget component) => Padding(
@@ -55,7 +73,7 @@ void main() {
   for (final MapEntry(key: name, value: (component, scale, surface))
       in _cases.entries) {
     testGolden(
-      'AC-17: $name',
+      '${name.startsWith('settings_switch') ? 'AC-6' : 'AC-1'}: $name',
       goldenFile: 'goldens/components/$name.png',
       surface: surface,
       pumpState: (tester) =>

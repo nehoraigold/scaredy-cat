@@ -7,8 +7,9 @@ import 'package:scaredy_cat/ui/components/status_message.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
-/// Above the sections while the last settings change failed to save. It
-/// fades in and out, instantly with reduce-motion.
+/// Above the sections while the last settings change failed to save, with a
+/// section heading's space above it. It fades in and out, instantly with
+/// reduce-motion.
 class SettingsSaveErrorCard extends StatelessWidget {
   const SettingsSaveErrorCard({super.key});
 
@@ -31,7 +32,7 @@ class SettingsSaveErrorCard extends StatelessWidget {
   // one, so without its own key the card would vanish instead of fading.
   Widget _card() => const Padding(
     key: ValueKey(message),
-    padding: EdgeInsets.only(bottom: AppSpacing.stackGap),
+    padding: EdgeInsets.only(top: AppSpacing.headingTop),
     child: StatusCard(message: message, stateKey: message),
   );
 }
