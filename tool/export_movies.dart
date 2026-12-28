@@ -41,31 +41,53 @@ Future<int> exportMovies(
 }) async {
   final token = environment[_tokenVariable]?.trim() ?? '';
   if (arguments.isNotEmpty || token.isEmpty) return _fail(_usage);
-  final TmdbChoices choices;
-  try {
-    choices = TmdbChoices.parse(File(choicesPath).readAsStringSync());
-  } on FormatException catch (error) {
-    return _fail('$choicesPath: ${error.message}');
-  } on IOException catch (error) {
-    return _fail('$choicesPath: $error');
-  }
+  final choices = _readChoices(choicesPath);
+  if (choices == null) return 1;
   final client = newClient();
   try {
-    final export = _compose(client, token, choices, workFolder);
-    _write(await export.run(), workFolder);
-    return 0;
-  } on TmdbFailure catch (error) {
-    return _fail('Export stopped: ${error.message}');
-  } on FormatException catch (error) {
-    return _fail('Export stopped: ${error.message}');
-  } on IOException catch (error) {
-    return _fail('Export stopped: $error');
-  } on http.ClientException catch (error) {
-    return _fail('Export stopped: ${error.message}');
+    return await _export(client, token, choices, workFolder);
   } finally {
     client.close();
   }
 }
+
+/// Null, with the reason already printed, when the choices can't be read.
+TmdbChoices? _readChoices(String path) {
+  try {
+    return TmdbChoices.parse(File(path).readAsStringSync());
+  } on Exception catch (error) {
+    final reason = _reasonFor(error);
+    if (reason == null) rethrow;
+    _fail('$path: $reason');
+    return null;
+  }
+}
+
+Future<int> _export(
+  http.Client client,
+  String token,
+  TmdbChoices choices,
+  String workFolder,
+) async {
+  try {
+    final export = _compose(client, token, choices, workFolder);
+    _write(await export.run(), workFolder);
+    return 0;
+  } on Exception catch (error) {
+    final reason = _reasonFor(error);
+    if (reason == null) rethrow;
+    return _fail('Export stopped: $reason');
+  }
+}
+
+/// Why the export stopped, or null for an error it doesn't expect.
+String? _reasonFor(Exception error) => switch (error) {
+  TmdbFailure(:final message) => message,
+  FormatException(:final message) => message,
+  http.ClientException(:final message) => message,
+  IOException() => '$error',
+  _ => null,
+};
 
 SeedExport _compose(
   http.Client client,

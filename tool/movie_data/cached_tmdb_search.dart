@@ -30,10 +30,12 @@ class CachedTmdbSearch implements TmdbSearch {
       throw FormatException('Not a TMDB answers file', _cache.path);
     }
     return json.map(
-      (key, answer) => MapEntry(key, [
-        for (final candidate in answer! as List<Object?>)
-          TmdbCandidate.fromJson(candidate),
-      ]),
+      (key, answer) => switch (answer) {
+        final List<Object?> candidates => MapEntry(key, [
+          for (final candidate in candidates) TmdbCandidate.fromJson(candidate),
+        ]),
+        _ => throw FormatException('Not a TMDB answer list', key),
+      },
     );
   }
 }

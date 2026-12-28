@@ -56,4 +56,13 @@ void main() {
     expect(cache.existsSync(), isTrue);
     expect(File('${cache.path}.tmp').existsSync(), isFalse);
   });
+
+  test('a cached answer that is not a list is a FormatException', () {
+    cache.writeAsStringSync('{"[\\"Alien\\",null]": 348}');
+
+    expect(
+      CachedTmdbSearch(inner, cache).search('Alien'),
+      throwsFormatException,
+    );
+  });
 }

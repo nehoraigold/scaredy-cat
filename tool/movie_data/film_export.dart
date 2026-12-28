@@ -28,20 +28,16 @@ class FilmExport {
     final lookup = await _resolver.lookUp(listing);
     final id = lookup.id;
     if (id == null) {
-      report.unclearMatches.add(
-        UnclearMatch(listing, lookup.candidates, noClearMatch),
-      );
+      report.addUnclear(UnclearMatch(listing, lookup.candidates, noClearMatch));
       return;
     }
     final movie = {'id': 'tmdb-$id', ...MovieFacts.of(listing, page)};
     final problems = MovieCheck.problems(movie);
     if (problems.isNotEmpty) {
-      report.unreadablePages.add(
-        UnreadablePage(listing.url, problems.join('; ')),
-      );
+      report.addUnreadable(UnreadablePage(listing.url, problems.join('; ')));
       return;
     }
-    report.exported.add((listing: listing, tmdbId: id, movie: movie));
+    report.addExported((listing: listing, tmdbId: id, movie: movie));
   }
 
   /// Null, with the reason in the report, when the page can't be read.
@@ -59,7 +55,7 @@ class FilmExport {
     } on http.ClientException catch (error) {
       reason = error.message;
     }
-    report.unreadablePages.add(UnreadablePage(listing.url, reason));
+    report.addUnreadable(UnreadablePage(listing.url, reason));
     return null;
   }
 }

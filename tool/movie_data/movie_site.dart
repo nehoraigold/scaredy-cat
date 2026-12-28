@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:http/http.dart' as http;
 
 import 'atomic_file.dart';
+import 'page_name.dart';
 import 'page_source.dart';
 
 /// Downloads pages from wheresthejump.com at the pace its robots.txt asks for.
@@ -34,7 +35,7 @@ class MovieSite implements PageSource {
   @override
   Future<String> read(Uri url) async {
     _checkIsSitePage(url);
-    final cached = File('${_cache.path}/${url.pathSegments.first}.html');
+    final cached = File('${_cache.path}/${url.pageName}.html');
     if (_isFresh(cached)) return cached.readAsStringSync();
     final body = await _download(url);
     AtomicFile.write(cached, body, modified: _now());
@@ -67,7 +68,7 @@ class MovieSite implements PageSource {
         url.isScheme('https') &&
         url.host == movieList.host &&
         url.pathSegments.isNotEmpty &&
-        _pageName.hasMatch(url.pathSegments.first);
+        _pageName.hasMatch(url.pageName);
     if (!isSitePage) {
       throw FormatException('Not an HTTPS page on ${movieList.host}', '$url');
     }

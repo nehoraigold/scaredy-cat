@@ -59,7 +59,7 @@ void main() {
       SeedFile([for (final title in titles) _movie(title)]).render(),
     ) as Map<String, Object?>;
     final report = ExportReport()
-      ..unclearMatches.add(
+      ..addUnclear(
         UnclearMatch(ExportSamples.listing('rec', title: titles.first), const [
           TmdbCandidate(id: 1, title: '呪怨', year: null),
         ], 'no clear TMDB match'),

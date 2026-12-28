@@ -1,3 +1,5 @@
+import 'page_name.dart';
+
 /// One row of the site's full movie list.
 class MovieListing {
   const MovieListing({
@@ -13,7 +15,7 @@ class MovieListing {
   final Uri url;
 
   /// The page's name, such as `alien-1979`, which the owner's choices use.
-  String get page => url.pathSegments.firstOrNull ?? '$url';
+  String get page => url.pageName;
 
   @override
   String toString() => '$title ($year), $director';
