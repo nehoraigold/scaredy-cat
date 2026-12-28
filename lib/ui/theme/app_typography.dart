@@ -65,14 +65,7 @@ abstract final class AppTypography {
 
   /// [countdown] from an hour up: `h:mm:ss` is about a third wider than
   /// `mm:ss`, so it's smaller to fit inside the timer ring unscaled.
-  static const TextStyle countdownLong = TextStyle(
-    fontFamily: displayFamily,
-    fontSize: 76,
-    fontWeight: FontWeight.w700,
-    letterSpacing: -1,
-    height: 1.12,
-    fontFeatures: [FontFeature.tabularFigures()],
-  );
+  static final TextStyle countdownLong = countdown.copyWith(fontSize: 76);
 
   /// The now-playing bar's time, with tabular figures like [countdown].
   static const TextStyle countdownCompact = TextStyle(
