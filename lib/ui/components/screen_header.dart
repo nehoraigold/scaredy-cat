@@ -41,13 +41,20 @@ class ScreenHeader extends StatelessWidget {
     ],
   );
 
-  // maybePop, as system Back does, so a route that can't pop stays put.
   Widget _backButton(BuildContext context) => GlassIconButton(
     glyph: AppGlyph.back,
     dimension: AppSizes.backButton,
     semanticLabel: MaterialLocalizations.of(context).backButtonTooltip,
-    onPressed: () => unawaited(Navigator.maybePop(context)),
+    onPressed: () => _back(context),
   );
+
+  // maybePop, as system Back does, so a route that can't pop stays put. Once
+  // this route has popped, a second tap in the same frame would otherwise
+  // pop the screen beneath it too.
+  static void _back(BuildContext context) {
+    if (ModalRoute.isCurrentOf(context) == false) return;
+    unawaited(Navigator.maybePop(context));
+  }
 
   Widget _title(BuildContext context) => Padding(
     padding: const EdgeInsets.symmetric(vertical: AppSpacing.titleVertical),

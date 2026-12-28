@@ -136,6 +136,8 @@ void main() {
         AppGlyph.expand: 2.4,
         AppGlyph.collapse: 2.4,
         AppGlyph.scareWarning: 1.9,
+        AppGlyph.bell: 1.8,
+        AppGlyph.vibrate: 2,
       },
     );
     for (final glyph in AppGlyph.values) {

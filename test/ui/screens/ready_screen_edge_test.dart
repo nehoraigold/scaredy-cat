@@ -8,7 +8,9 @@ import 'package:scaredy_cat/ui/components/haptic_status_message.dart';
 import 'package:scaredy_cat/ui/components/scare_countdown_hero.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 import 'package:scaredy_cat/ui/screens/ready_screen.dart';
+import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
+import '../find_back_button.dart';
 import '../large_text_phone.dart';
 import 'ready_screen_harness.dart';
 
@@ -18,7 +20,7 @@ const _longTitle = Movie(
 );
 
 bool _isTestEnabled(WidgetTester tester) =>
-    tester.widget<OutlinedButton>(find.bySubtype<OutlinedButton>()).enabled;
+    tester.widget<OutlinedButton>(testOutlinedButton).enabled;
 
 void main() {
   testWidgets('AC-2: a long title wraps, untruncated, at 200% text', (
@@ -42,17 +44,20 @@ void main() {
     await openReady(tester);
     await tapAndSettle(tester, testButton);
 
-    for (final target in [
-      find.byType(BackButton),
+    final targets = [
+      screenBackButton,
       find.bySubtype<OutlinedButton>(),
       find.bySubtype<FilledButton>(),
-      ...find.bySubtype<TextButton>().evaluate().map(
-        (element) => find.byWidget(element.widget),
-      ),
-    ]) {
-      final size = tester.getSize(target);
-      expect(size.width, greaterThanOrEqualTo(48), reason: '$target');
-      expect(size.height, greaterThanOrEqualTo(48), reason: '$target');
+    ].expand((finder) => finder.evaluate());
+    expect(targets.length, 5);
+    for (final element in targets) {
+      final size = element.size!;
+      expect(size.width, greaterThanOrEqualTo(48), reason: '${element.widget}');
+      expect(
+        size.height,
+        greaterThanOrEqualTo(48),
+        reason: '${element.widget}',
+      );
     }
   });
 
@@ -65,8 +70,26 @@ void main() {
     expect(tester.takeException(), isNull);
     final screenBottom = tester.view.physicalSize.height;
     final startBottom = tester.getBottomLeft(find.bySubtype<FilledButton>()).dy;
-    expect(startBottom, closeTo(screenBottom - 20, 1));
+    expect(startBottom, closeTo(screenBottom - AppSpacing.floatingBarGap, 1));
     expect(find.byType(SingleChildScrollView), findsOneWidget);
+  });
+
+  testWidgets('#254 E-3: at 360×640 and 200% text, Test vibration scrolls '
+      'fully above Start', (tester) async {
+    useLargeTextOnPhone(tester);
+    await openReady(tester);
+    await tapAndSettle(tester, testButton);
+
+    await tester.drag(
+      find.byType(SingleChildScrollView),
+      const Offset(0, -3000),
+    );
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+    final testBottom = tester.getBottomLeft(testOutlinedButton).dy;
+    final startTop = tester.getTopLeft(find.bySubtype<FilledButton>()).dy;
+    expect(testBottom, lessThanOrEqualTo(startTop));
   });
 
   testWidgets('E-1: Test vibration is disabled for the cooldown', (
@@ -112,7 +135,7 @@ void main() {
     await openReady(tester);
 
     await tester.tap(startButton);
-    await tester.tap(find.byType(BackButton), warnIfMissed: false);
+    await tester.tap(screenBackButton, warnIfMissed: false);
     await tester.pumpAndSettle();
 
     expect(tester.takeException(), isNull);
@@ -120,12 +143,26 @@ void main() {
     expect(playbackOf(tester).isPlaying, isTrue);
   });
 
+  testWidgets('#254 E-4: Back tapped twice in one frame pops only once', (
+    tester,
+  ) async {
+    await openReady(tester);
+
+    await tester.tap(screenBackButton);
+    await tester.tap(screenBackButton, warnIfMissed: false);
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+    expect(find.byType(ReadyScreen), findsNothing);
+    expect(find.text(MovieScreen.watchLabel), findsOneWidget);
+  });
+
   testWidgets('E-5: a new visit starts the check again', (tester) async {
     await openReady(tester);
     await tapAndSettle(tester, testButton);
     await tapAndSettle(tester, find.text(HapticStatusCard.notFeltLabel));
 
-    await tapAndSettle(tester, find.byType(BackButton));
+    await tapAndSettle(tester, screenBackButton);
     await tapAndSettle(tester, find.text(MovieScreen.watchLabel));
 
     expectCardShows(HapticStatusMessage.notTested);

@@ -1,7 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/application/haptic_check_status.dart';
 import 'package:scaredy_cat/ui/components/haptic_status_message.dart';
+import 'package:scaredy_cat/ui/components/secondary_action_button.dart';
+import 'package:scaredy_cat/ui/components/secondary_action_size.dart';
 import 'package:scaredy_cat/ui/components/status_card.dart';
+import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
 /// Says in words whether the phone can vibrate, and after a test asks the
 /// user whether they felt it.
@@ -27,11 +30,17 @@ class HapticStatusCard extends StatelessWidget {
     action: status == HapticCheckStatus.sent ? _answers() : null,
   );
 
-  Widget _answers() => Wrap(
-    alignment: WrapAlignment.end,
-    children: [
-      TextButton(onPressed: onFelt, child: const Text(feltLabel)),
-      TextButton(onPressed: onNotFelt, child: const Text(notFeltLabel)),
-    ],
+  Widget _answers() => Row(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    spacing: AppSpacing.statusAnswerGap,
+    children: [_answer(feltLabel, onFelt), _answer(notFeltLabel, onNotFelt)],
+  );
+
+  static Widget _answer(String label, VoidCallback onPressed) => Expanded(
+    child: SecondaryActionButton(
+      label: label,
+      onPressed: onPressed,
+      size: SecondaryActionSize.inCard,
+    ),
   );
 }

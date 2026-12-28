@@ -42,6 +42,7 @@ Every piece of knowledge has one home. Formatting, parsing, constants, theme val
   - A data adapter decides which caught errors become its port's failures only through PlatformErrorFilter: any Exception, and on web any thrown value that isn't a Dart Error, since browser errors don't implement Exception (why: #180).
 - **Widgets are thin.** A widget renders state and forwards user intent. Logic lives in plain Dart classes that can be unit-tested without Flutter.
   - Layout that must not move when the keyboard opens reads MediaQuery.viewPaddingOf, never paddingOf, and the bottom bar's inset is one continuous max of the keyboard and resting gaps, never a switch on keyboard visibility (why: #231).
+  - A tap that pushes or pops a route acts only when ModalRoute.isCurrentOf is true, so two taps in one frame act once (why: #254).
 
 ### Enforcement
 

@@ -1,11 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/components/app_glyph.dart';
 import 'package:scaredy_cat/ui/components/haptic_status_card.dart';
 import 'package:scaredy_cat/ui/components/haptic_status_message.dart';
 import 'package:scaredy_cat/ui/components/scare_countdown_hero.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 import 'package:scaredy_cat/ui/screens/ready_screen.dart';
 
+import '../find_back_button.dart';
 import 'ready_screen_harness.dart';
 
 Finder _onReady(Finder matching) =>
@@ -54,7 +55,7 @@ void main() {
     final app = await openReady(tester, isUnavailable: true);
 
     expectCardShows(HapticStatusMessage.unavailable);
-    expect(HapticStatusMessage.unavailable.icon, Icons.warning_amber_rounded);
+    expect(HapticStatusMessage.unavailable.glyph, AppGlyph.scareWarning);
     expect(app.hapticDevice.vibrations, 0);
   });
 
@@ -67,7 +68,7 @@ void main() {
     await tapAndSettle(tester, find.text(HapticStatusCard.notFeltLabel));
 
     expectCardShows(HapticStatusMessage.notFelt);
-    expect(HapticStatusMessage.notFelt.icon, Icons.warning_amber_rounded);
+    expect(HapticStatusMessage.notFelt.glyph, AppGlyph.scareWarning);
   });
 
   testWidgets('AC-8: Start runs the timer and returns to the Movie screen', (
@@ -85,7 +86,7 @@ void main() {
 
   final backs = <String, Future<void> Function(WidgetTester)>{
     'system Back': (tester) => tester.binding.handlePopRoute(),
-    'the on-screen button': (tester) => tester.tap(find.byType(BackButton)),
+    'the on-screen button': (tester) => tester.tap(screenBackButton),
   };
   for (final MapEntry(key: name, value: goBack) in backs.entries) {
     testWidgets('AC-9: $name returns to the Movie screen, not started', (

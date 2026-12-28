@@ -60,6 +60,8 @@ void main() {
       'ui/screens/movie_screen/movie_timer_layout.dart',
       'ui/screens/movies_screen.dart',
       'ui/screens/ready_screen.dart',
+      'ui/screens/ready_screen/ready_checks.dart',
+      'ui/screens/ready_screen/ready_layout.dart',
       'ui/screens/settings_screen.dart',
     };
     final importers = _sources
