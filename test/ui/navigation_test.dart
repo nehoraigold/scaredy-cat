@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/application/movie_selection.dart';
+import 'package:scaredy_cat/ui/components/playback_control.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 import 'package:scaredy_cat/ui/screens/movies_screen.dart';
 
@@ -45,7 +46,7 @@ void main() {
       await tester.pumpAndSettle();
 
       await watchMovie(tester);
-      expect(find.byIcon(Icons.pause_rounded), findsOneWidget);
+      expect(find.byTooltip(PlaybackControl.pauseLabel), findsOneWidget);
       await tester.tap(screenBackButton);
       await tester.pumpAndSettle();
 

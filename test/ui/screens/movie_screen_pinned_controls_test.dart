@@ -65,8 +65,8 @@ void main() {
 
     await tester.tap(find.text('+15 s'));
     await tester.pump();
-    expect(find.text('0:00:57'), findsOneWidget);
-    expect(topBlockPosition(tester).pixels, 0);
+    expect(find.text('Elapsed 0:00:57'), findsOneWidget);
+    expectNothingScrolls(tester);
   });
 
   testWidgets('AC-6: on a short screen only the top block scrolls', (
@@ -124,10 +124,7 @@ void main() {
     useSurface(tester, phone);
     await startTimer(tester, _movie, elapsed: seconds(55));
 
-    expect(
-      find.text(PlaybackPhaseLabel.imminent.toUpperCase()),
-      findsOneWidget,
-    );
+    expect(find.text(PlaybackPhaseLabel.imminent), findsOneWidget);
     _expectControlsOnScreen(tester);
   });
 }

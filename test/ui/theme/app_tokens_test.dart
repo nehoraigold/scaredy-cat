@@ -57,7 +57,6 @@ void main() {
     expect(AppSpacing.screenEdge, 20);
     expect(AppSpacing.stackGap, 16);
     expect(AppSizes.statusIcon, 48);
-    expect(AppSizes.progressBar, 6);
     expect(AppMotion.fade, const Duration(milliseconds: 150));
   });
 

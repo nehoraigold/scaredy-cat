@@ -34,7 +34,9 @@ class MovieTimerDial extends StatelessWidget {
       }
       return SingleChildScrollView(
         padding: _padding,
-        child: Center(child: _ring(AppSizes.timerRingMin)),
+        child: Center(
+          child: _ring(min(AppSizes.timerRingMin, constraints.maxWidth)),
+        ),
       );
     },
   );

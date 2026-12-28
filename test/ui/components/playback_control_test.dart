@@ -1,13 +1,19 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/components/app_glyph.dart';
+import 'package:scaredy_cat/ui/components/glyph_icon.dart';
 import 'package:scaredy_cat/ui/components/playback_control.dart';
+import 'package:scaredy_cat/ui/components/raised_surface.dart';
+import 'package:scaredy_cat/ui/theme/app_elevation.dart';
+import 'package:scaredy_cat/ui/theme/app_gradients.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 
+import '../find_glyph.dart';
 import 'component_harness.dart';
 
 final _control = find.byType(PlaybackControl);
-final _play = find.byIcon(Icons.play_arrow_rounded);
-final _pause = find.byIcon(Icons.pause_rounded);
+final _play = findGlyph(AppGlyph.play);
+final _pause = findGlyph(AppGlyph.pause);
 
 Future<void> _pumpControl(
   WidgetTester tester, {
@@ -30,7 +36,7 @@ void _expectShowsPlay({required bool play}) {
 void _expectSizes(WidgetTester tester) {
   expect(tester.getSize(_control), const Size.square(AppSizes.playbackControl));
   expect(
-    tester.getSize(find.byType(Icon)),
+    tester.getSize(find.byType(GlyphIcon)),
     const Size.square(AppSizes.playbackControlIcon),
   );
   final button = tester.widget<IconButton>(find.byType(IconButton));
@@ -75,15 +81,30 @@ void main() {
     expect(shown, [true, false, true]);
   });
 
-  testWidgets('AC-12: a 72 dp circle with a 40 dp icon', (tester) async {
+  testWidgets('AC-12, #202 AC-35: an 88 dp circle with a 40 dp glyph', (
+    tester,
+  ) async {
     await _pumpControl(tester, isPlaying: false, onPressed: () {});
 
     _expectSizes(tester);
+    expect(AppSizes.playbackControl, 88);
   });
 
   testWidgets('AC-12: keeps its size at 2x text', (tester) async {
     await _pumpControl(tester, isPlaying: true, onPressed: () {}, textScale: 2);
 
     _expectSizes(tester);
+  });
+
+  testWidgets('#202 AC-35: a raised primaryButton circle with a white glyph', (
+    tester,
+  ) async {
+    await _pumpControl(tester, isPlaying: true, onPressed: () {});
+
+    final surface = tester.widget<RaisedSurface>(find.byType(RaisedSurface));
+    expect(surface.gradient, AppGradients.primaryButton);
+    expect(surface.depth, AppElevation.button);
+    final glyph = tester.widget<GlyphIcon>(_pause);
+    expect(glyph.color, appTheme(tester, _control).colorScheme.onPrimary);
   });
 }

@@ -136,7 +136,7 @@ void main() {
     expect(tester.getRect(bottomBlock), before);
     expect(app.clock.isRunning, isFalse);
     expect(_play, findsOneWidget);
-    expect(find.text('0:01:57'), findsOneWidget);
+    expect(find.text('Elapsed 0:01:57'), findsOneWidget);
   });
 
   testWidgets('AC-15: the controls never move while the timer ticks', (

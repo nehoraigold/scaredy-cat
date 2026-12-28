@@ -1,14 +1,16 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/app_shell.dart';
 import 'package:scaredy_cat/ui/components/adjust_time_row.dart';
+import 'package:scaredy_cat/ui/components/app_glyph.dart';
 import 'package:scaredy_cat/ui/components/playback_control.dart';
 import 'package:scaredy_cat/ui/components/primary_action_button.dart';
+import 'package:scaredy_cat/ui/formatting/playback_phase_label.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/movie_timer_layout.dart';
 import 'package:scaredy_cat/ui/screens/movies_screen.dart';
 
 import '../../fakes/scare_at.dart';
+import '../find_glyph.dart';
 import '../timer_harness.dart';
 
 final _runtime = seconds(180);
@@ -17,8 +19,8 @@ final _movie = movieWithScaresAt('Two Scares', [
   seconds(120),
 ], runtime: _runtime);
 
-const _over = 'THE MOVIE IS OVER';
-const _noMore = 'NO MORE WARNINGS';
+const _over = PlaybackPhaseLabel.finished;
+const _noMore = PlaybackPhaseLabel.noMore;
 final _backToMovies = find.widgetWithText(
   PrimaryActionButton,
   MovieTimerLayout.backToMoviesLabel,
@@ -31,7 +33,7 @@ void main() {
     await tickTo(tester, app, _runtime);
 
     expect(find.text(_over), findsOneWidget);
-    expect(find.byIcon(Icons.check_circle_outline_rounded), findsOneWidget);
+    expect(findGlyph(AppGlyph.checkCircle), findsOneWidget);
     expect(find.textContaining(RegExp(r'^\d\d:\d\d$')), findsNothing);
     expect(find.byType(PlaybackControl), findsNothing);
     expect(find.byType(AdjustTimeRow), findsNothing);

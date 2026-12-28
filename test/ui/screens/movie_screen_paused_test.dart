@@ -1,13 +1,14 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/ui/components/playback_control.dart';
+import 'package:scaredy_cat/ui/formatting/playback_phase_label.dart';
 
 import '../../fakes/scare_at.dart';
 import '../timer_harness.dart';
 
 final _movie = movieWithScaresAt('Two Scares', [seconds(60), seconds(120)]);
 
-const _paused = 'PAUSED';
-const _next = 'NEXT WARNING IN';
+const _paused = PlaybackPhaseLabel.paused;
+const _next = PlaybackPhaseLabel.next;
 final _anyCountdown = find.textContaining(RegExp(r'^\d\d:\d\d$'));
 
 void main() {

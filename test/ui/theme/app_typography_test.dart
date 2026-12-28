@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
 import 'package:scaredy_cat/ui/theme/app_theme.dart';
 import 'package:scaredy_cat/ui/theme/app_typography.dart';
 
@@ -115,13 +116,36 @@ void main() {
     expect(style.color, theme.colorScheme.onSurface);
   });
 
-  test('#105: the countdown is 72/w600 with tabular figures', () {
-    const style = AppTypography.countdown;
+  test('#202 AC-15, AC-23: the countdown is 100/w700, h:mm:ss is 80, both '
+      'at -1 spacing, 1.12 high, with tabular figures', () {
+    for (final (style, size) in [
+      (AppTypography.countdown, 100.0),
+      (AppTypography.countdownLong, 80.0),
+    ]) {
+      expect(style.fontFamily, AppTypography.displayFamily);
+      expect(style.fontSize, size);
+      expect(style.fontWeight, FontWeight.w700);
+      expect(style.letterSpacing, -1);
+      expect(style.height, 1.12);
+      expect(style.fontFeatures, [const FontFeature.tabularFigures()]);
+      expect(style.color, isNull, reason: 'the hero picks the color');
+    }
+  });
 
-    expect(style.fontSize, 72);
-    expect(style.fontWeight, FontWeight.w600);
-    expect(style.fontFeatures, [const FontFeature.tabularFigures()]);
-    expect(style.color, isNull, reason: 'the hero picks the color');
+  test('#202 AC-15, AC-31: the timer label, elapsed and adjust labels', () {
+    const label = AppContentTypography.timerLabel;
+    expect((label.fontSize, label.fontWeight), (18, FontWeight.w400));
+    expect(label.height, 21 / 18);
+    const elapsed = AppContentTypography.elapsed;
+    expect((elapsed.fontSize, elapsed.fontWeight), (17, FontWeight.w400));
+    expect(elapsed.height, 20 / 17);
+    const adjust = AppContentTypography.adjustLabel;
+    expect((adjust.fontSize, adjust.fontWeight), (17, FontWeight.w600));
+    expect(adjust.height, 20 / 17);
+    for (final style in [label, elapsed, adjust]) {
+      expect(style.fontFamily, isNull, reason: 'the system font');
+      expect(style.color, isNull);
+    }
   });
 
   test('the label style is labelLarge in onSurfaceVariant', () {

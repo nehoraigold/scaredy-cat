@@ -4,9 +4,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/adjust_time_button.dart';
 import 'package:scaredy_cat/ui/components/adjust_time_row.dart';
 
+import 'adjust_time_row_finders.dart';
 import 'component_harness.dart';
 
-const _labels = ['-30 s', '-15 s', '+15 s', '+30 s'];
+const _labels = adjustLabels;
 const _spoken = [
   'Back 30 seconds',
   'Back 15 seconds',
@@ -32,12 +33,6 @@ Future<List<Duration>> _pumpRow(
   );
   return adjusted;
 }
-
-bool _isEnabled(WidgetTester tester, String label) => tester
-    .widget<FilledButton>(
-      find.ancestor(of: find.text(label), matching: find.byType(FilledButton)),
-    )
-    .enabled;
 
 void main() {
   testWidgets('AC-1: four buttons in order, one call per tap', (tester) async {
@@ -78,19 +73,11 @@ void main() {
       await tester.tap(find.text(label));
     }
 
-    // Since #111 the app theme, not each button, turns feedback off.
-    for (final button in tester.widgetList<FilledButton>(
-      find.byType(FilledButton),
-    )) {
-      expect(button.style?.enableFeedback, isNull);
+    final inks = tester.widgetList<InkWell>(find.byType(InkWell));
+    expect(inks, hasLength(_labels.length));
+    for (final ink in inks) {
+      expect(ink.enableFeedback, isFalse);
     }
-    expect(
-      appTheme(
-        tester,
-        find.byType(FilledButton).first,
-      ).filledButtonTheme.style?.enableFeedback,
-      isFalse,
-    );
     expect(
       calls.map((call) => call.method),
       isNot(contains('SystemSound.play')),
@@ -101,9 +88,8 @@ void main() {
     );
   });
 
-  testWidgets('AC-11: semantics labels, disabled state and 48 dp targets', (
-    tester,
-  ) async {
+  testWidgets('AC-11, #202 AC-32: semantics labels, disabled state and '
+      '48 dp targets', (tester) async {
     final handle = tester.ensureSemantics();
     await _pumpRow(tester, canMoveBack: false);
 
@@ -112,14 +98,16 @@ void main() {
       expect(node, findsOneWidget);
       expect(
         tester.getSemantics(node),
-        isSemantics(label: spoken, isButton: true, isEnabled: index >= 2),
-      );
-      final size = tester.getSize(
-        find.ancestor(
-          of: find.text(_labels[index]),
-          matching: find.byType(FilledButton),
+        isSemantics(
+          label: spoken,
+          isButton: true,
+          hasEnabledState: true,
+          isEnabled: index >= 2,
+          hasTapAction: index >= 2,
         ),
       );
+      expect(find.bySemanticsLabel(_labels[index]), findsNothing);
+      final size = tester.getSize(adjustButton(_labels[index]));
       expect(size.width, greaterThanOrEqualTo(48));
       expect(size.height, greaterThanOrEqualTo(48));
     }
@@ -130,7 +118,7 @@ void main() {
     tester,
   ) async {
     await _pumpRow(tester, canMoveBack: false);
-    expect(_labels.map((l) => _isEnabled(tester, l)), [
+    expect(_labels.map((l) => isAdjustEnabled(tester, l)), [
       false,
       false,
       true,
@@ -138,7 +126,7 @@ void main() {
     ]);
 
     await _pumpRow(tester, canMoveForward: false);
-    expect(_labels.map((l) => _isEnabled(tester, l)), [
+    expect(_labels.map((l) => isAdjustEnabled(tester, l)), [
       true,
       true,
       false,
@@ -157,13 +145,12 @@ void main() {
       AdjustTimeRow.movedTo(const Duration(minutes: 12, seconds: 5)),
       'Moved to 0:12:05',
     );
-    expect(
-      const AdjustTimeButton(
-        offset: Duration(seconds: -30),
-        onPressed: null,
-      ).semanticsLabel,
-      'Back 30 seconds',
+    const back = AdjustTimeButton(
+      offset: Duration(seconds: -30),
+      onPressed: null,
     );
+    expect(back.semanticsLabel, 'Back 30 seconds');
+    expect(back.label, '−30 s');
   });
 
   testWidgets('E-9: at 200% text the row wraps to two rows of two', (
@@ -172,8 +159,8 @@ void main() {
     await _pumpRow(tester, textScale: 2);
 
     expect(tester.takeException(), isNull);
-    final first = tester.getCenter(find.text('-30 s'));
-    expect(tester.getCenter(find.text('-15 s')).dy, first.dy);
+    final first = tester.getCenter(find.text(_labels[0]));
+    expect(tester.getCenter(find.text(_labels[1])).dy, first.dy);
     expect(tester.getCenter(find.text('+15 s')).dy, greaterThan(first.dy));
     expect(tester.getCenter(find.text('+15 s')).dx, first.dx);
   });

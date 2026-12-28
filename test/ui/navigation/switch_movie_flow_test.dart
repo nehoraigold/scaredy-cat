@@ -84,7 +84,7 @@ void main() {
 
     await tester.tap(find.text(ReadyScreen.startLabel));
     await tester.pumpAndSettle();
-    expect(find.text('0:00:00'), findsOneWidget);
+    expect(find.text('Elapsed 0:00:00'), findsOneWidget);
     app.clock.tickAt(seconds(9));
     await tester.pump();
 

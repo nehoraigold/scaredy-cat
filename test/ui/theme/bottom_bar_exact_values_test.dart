@@ -122,6 +122,8 @@ void main() {
         AppGlyph.close: 2.2,
         AppGlyph.back: 2.4,
         AppGlyph.play: null,
+        AppGlyph.pause: null,
+        AppGlyph.checkCircle: 1.8,
         AppGlyph.rowChevron: 2.2,
         AppGlyph.expand: 2.4,
         AppGlyph.collapse: 2.4,
