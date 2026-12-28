@@ -108,9 +108,11 @@ Widgets in lib/ui/components/ take data and callbacks through their constructors
 
 Settings is a menu of SettingsAreas built once at startup by SettingsMenu.of from settingsAreaBuilders and the SettingsPlatform, and each area opens the shared SettingsAreaScreen; an area or setting never changes the menu or that screen, values persist only through the PreferenceStore built in main.dart, a failed read means the default, and a failed write reverts the value and is reported only through SettingsSaveStatus (why: #71, #247).
 
+An on/off setting's state holder extends StoredChoice, the one implementation of the save contract and its load and save races (why: #250).
+
 A Settings row is a SettingsRow inside its section's DividedCard, the whole row is its only tap target, and an on/off setting draws SettingsSwitch, never Material's Switch (why: #203).
 
-The now-playing bar appears only through NowPlayingSlot, which AppShell shows above the navigation bar and another movie's Movie screen, every Settings area screen and About show at their bottom (Settings areas and About through NowPlayingScreenFrame); the playing movie's screen never shows it (why: #70, #164, #247, #248).
+The now-playing bar appears only through NowPlayingSlot, which AppShell shows above the navigation bar, and NowPlayingScreenFrame shows at the bottom of every pushed screen with no tab bar (another movie's Movie screen, every Settings area screen and About); the playing movie's screen never shows it (why: #70, #164, #247, #248, #298).
 
 Movie search state lives only in MovieSearch; while it is open MovieSearchDock replaces AppShell's whole bottom bar, now-playing included, Back closes it, and closing clears the query (why: #200).
 
@@ -134,6 +136,8 @@ Platform side effects (time, haptics, network, storage) always sit behind a doma
 
 Background jump scare warnings go only through BackgroundWarningScheduler, which receives times and never scare data, and are pending only while the app is hidden and playing, so the foreground gets exactly one warning per scare; only LocalNotificationBackgroundWarnings uses the notification plugin (why: #141).
 
+The screen is kept on only through the ScreenWakeLock port, held by ScreenWakeKeeper exactly while Keep screen on is on, the app is visible and playback is playing; only WakelockPlusScreenWakeLock imports wakelock_plus (why: #250).
+
 Taps never play a system sound: `AppTheme` turns off `enableFeedback` for every button, list tile and tooltip, widgets whose default overrides the theme set it off themselves, and Android's `MainActivity` mutes view sound effects; only play/pause, adjust-time and Watch Movie confirm a tap, through `TapFeedback`, which is lighter than `JumpScareAlert` (why: #111, #122).
 
 Every jump scare vibration (the alert and the haptic test) goes through the HapticDevice port, which alone knows the pattern and which platforms can't vibrate, so a haptic test feels exactly like a real alert (why: #110).
@@ -152,6 +156,8 @@ Glass and its shadow are drawn only by GlassSurface: a grouped backdrop blur the
 
 A tappable GlassSurface adds no semantics of its own: its caller wraps it in a labeled Semantics with the same onTap (why: #282).
 
+A control that closes on an outside tap uses TapRegion(consumeOutsideTaps: true), not a full-screen barrier, so the tap does nothing else; a control that must still act on that tap joins the region's groupId (why: #312).
+
 Widgets learn about reduce motion only from AppMotion.duration and AppMotion.isReduced, which count either MediaQuery.disableAnimationsOf (Android) or MediaQuery.reduceMotionOf (iOS) and are the only readers of both (checked by test/design_token_rules_test.dart), so an in-app setting overrides them once at the root by setting both flags (why: #227).
 
 The in-app Reduce motion choice lives only in ReduceMotionPreference (null until the user chooses) and reaches widgets only through ReduceMotionOverride in MaterialApp.builder, which always wraps the app in one MediaQuery, either setting both flags to the choice or passing the platform's values through, so a change never remounts the Navigator (why: #225).
@@ -162,7 +168,7 @@ Pressed states are drawn by PressedFill (through SilentTapTarget or PressedButto
 
 The card look comes only from AppCard, and a list is one DividedCard with hairline dividers, never a card per row (why: #201).
 
-Movie, Ready, the timer, Settings area screens and About start with ScreenHeader, the only back button, which pops with Navigator.maybePop (why: #201, #247, #248).
+Movie, Ready, the timer, Settings area screens and About start with ScreenHeader, the only back button, which pops with Navigator.maybePop (why: #201, #247, #248). Only the timer replaces that through ScreenHeader.onBack, with Navigator.pop while its "…" menu is open, so "<" leaves in one tap while system Back closes the menu first (why: #312).
 
 Redesigned widgets draw icons only as AppGlyph paths copied from the mockups, never Material icons, and the bottom bars are our own widgets (GlassTabBar, GlassTab), never Material's NavigationBar (why: #200, #201).
 

@@ -28,7 +28,7 @@ void main() {
   ) async {
     await startWatching(tester, endMovie);
     await tapPlaybackControl(tester);
-    expect(endButton, findsOneWidget);
+    expect(endMenu, findsOneWidget);
 
     await openEndSheet(tester);
 
@@ -43,7 +43,7 @@ void main() {
 
     await tickTo(tester, app, endRuntime);
 
-    expect(endButton, findsNothing);
+    expect(endMenu, findsNothing);
     expect(backToMovies, findsOneWidget);
   });
 

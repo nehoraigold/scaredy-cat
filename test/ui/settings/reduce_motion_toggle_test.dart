@@ -13,7 +13,7 @@ import 'display_motion_harness.dart';
 
 final _header = find.byType(ScreenHeader);
 final _menuScreen = find.byType(SettingsScreen, skipOffstage: false);
-final _row = find.byType(SettingsRow);
+final _row = inReduceMotionRow(find.byType(SettingsRow));
 
 void main() {
   testWidgets('AC-4: with the phone off, a tap anywhere on the row turns it '

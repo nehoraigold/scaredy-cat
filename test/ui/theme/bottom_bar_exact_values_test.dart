@@ -129,6 +129,7 @@ void main() {
         AppGlyph.search: 2.2,
         AppGlyph.close: 2.2,
         AppGlyph.back: 2.4,
+        AppGlyph.more: null,
         AppGlyph.play: null,
         AppGlyph.pause: null,
         AppGlyph.checkCircle: 1.8,

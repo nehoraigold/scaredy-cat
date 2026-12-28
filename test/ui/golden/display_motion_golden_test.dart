@@ -6,6 +6,7 @@ import '../app_harness.dart';
 import '../navigation/now_playing_harness.dart';
 import '../screens/settings_screen_harness.dart';
 import '../settings/display_motion_harness.dart';
+import '../settings/keep_screen_on_harness.dart';
 import '../watch_movie.dart';
 import 'golden_test_case.dart';
 
@@ -61,6 +62,17 @@ void main() {
       pumpState: (tester) async {
         _useTextScale(tester, scale);
         await _openWhilePlaying(tester);
+      },
+    );
+
+    testGolden(
+      '#250 E-11: Display & Motion with Keep screen on at text scale '
+      '$scaleName',
+      goldenFile: 'goldens/display_motion_keep_screen_on_$scaleName.png',
+      pumpState: (tester) async {
+        _useTextScale(tester, scale);
+        await pumpDisplayMotion(tester);
+        await tapKeepScreenOn(tester);
       },
     );
 

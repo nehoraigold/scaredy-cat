@@ -2,7 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/application/playback_status.dart';
 import 'package:scaredy_cat/ui/app_shell.dart';
-import 'package:scaredy_cat/ui/components/end_movie_button.dart';
+import 'package:scaredy_cat/ui/components/end_movie_menu_button.dart';
 import 'package:scaredy_cat/ui/components/playback_control.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 import 'package:scaredy_cat/ui/screens/movies_screen.dart';
@@ -41,29 +41,36 @@ void main() {
     });
   }
 
-  testWidgets('AC-9: End is a 48 dp button named End movie, after the title, '
+  testWidgets('AC-9: the menu is a 48 dp button after the title, '
       'and gives no feedback', (tester) async {
     final handle = tester.ensureSemantics();
     final app = await startWatching(tester, endMovie);
     final calls = recordPlatformCalls(tester);
 
-    final size = tester.getSize(endButton);
+    final size = tester.getSize(endMenu);
     expect(size.width, greaterThanOrEqualTo(kMinInteractiveDimension));
     expect(size.height, greaterThanOrEqualTo(kMinInteractiveDimension));
-    expect(
-      tester.getSemantics(find.bySemanticsLabel(EndMovieButton.semanticsLabel)),
-      isSemantics(label: EndMovieButton.semanticsLabel, isButton: true),
-    );
-    final labels = [
-      for (final node in tester.semantics.simulatedAccessibilityTraversal())
-        node.label,
-    ];
-    expect(
-      labels.indexOf(EndMovieButton.semanticsLabel),
-      greaterThan(labels.indexOf(endMovie.title)),
-    );
+    for (final label in [
+      EndMovieMenuButton.moreLabel,
+      EndMovieMenuButton.endLabel,
+    ]) {
+      if (label == EndMovieMenuButton.endLabel) await openEndMenu(tester);
+      expect(
+        tester.getSemantics(find.bySemanticsLabel(label)),
+        isSemantics(label: label, isButton: true),
+      );
+      final labels = [
+        for (final node in tester.semantics.simulatedAccessibilityTraversal())
+          node.label,
+      ];
+      expect(
+        labels.indexOf(label),
+        greaterThan(labels.indexOf(endMovie.title)),
+      );
+    }
 
-    await openEndSheet(tester);
+    await tester.tap(endMenu);
+    await tester.pumpAndSettle();
     await tester.tap(confirmEnd);
     await tester.pumpAndSettle();
     expect(app.tapFeedback.tapCount, 0);
@@ -87,7 +94,7 @@ void main() {
 
     expect(endSheet, findsNothing);
     expect(
-      tester.getRect(endButton).bottom,
+      tester.getRect(endMenu).bottom,
       lessThan(tester.getRect(find.text('+15 s')).top),
     );
   });
@@ -121,11 +128,14 @@ void main() {
     expect(selectionOf(tester).value, isNull);
   });
 
-  testWidgets('AC-29: a double tap on End opens one sheet', (tester) async {
+  testWidgets('AC-29, #312 E-2: a double tap on End movie opens one sheet', (
+    tester,
+  ) async {
     await startWatching(tester, endMovie);
+    await openEndMenu(tester);
 
-    await tester.tap(endButton);
-    await tester.tap(endButton, warnIfMissed: false);
+    await tester.tap(endMenu);
+    await tester.tap(endMenu, warnIfMissed: false);
     await tester.pumpAndSettle();
 
     expect(endSheet, findsOneWidget);

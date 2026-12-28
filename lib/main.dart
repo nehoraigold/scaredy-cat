@@ -14,6 +14,7 @@ import 'package:scaredy_cat/data/lifecycle_app_visibility.dart';
 import 'package:scaredy_cat/data/platform_haptic_device.dart';
 import 'package:scaredy_cat/data/shared_preferences_store.dart';
 import 'package:scaredy_cat/data/timer_playback_clock.dart';
+import 'package:scaredy_cat/data/wakelock_plus_screen_wake_lock.dart';
 import 'package:scaredy_cat/ui/settings/settings_area_builders.dart';
 import 'package:scaredy_cat/ui/settings/settings_menu.dart';
 import 'package:scaredy_cat/ui/settings/settings_platform.dart';
@@ -54,6 +55,7 @@ void main() {
       createAppVisibility: LifecycleAppVisibility.new,
       createAutoEndTimer: AsyncOneShotTimer.new,
       preferenceStore: preferenceStore,
+      screenWakeLock: const WakelockPlusScreenWakeLock(),
       settingsMenu: settingsMenu,
       buildInfo: BuildInfoDefines.parse(
         version: const String.fromEnvironment(BuildInfoDefines.versionKey),

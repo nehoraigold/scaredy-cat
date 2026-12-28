@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/components/glass_capsule_label.dart';
 import 'package:scaredy_cat/ui/components/glass_surface.dart';
-import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
 import 'package:scaredy_cat/ui/theme/app_radius.dart';
 
 /// A plain glass capsule with a one-line [label] that scales down rather
@@ -37,20 +37,12 @@ class GlassCapsuleButton extends StatelessWidget {
       onTap: onPressed,
       child: ConstrainedBox(
         constraints: constraints,
-        child: Center(child: _label(Theme.of(context).colorScheme)),
-      ),
-    ),
-  );
-
-  Widget _label(ColorScheme colors) => Padding(
-    padding: labelPadding,
-    child: FittedBox(
-      fit: BoxFit.scaleDown,
-      child: Text(
-        label,
-        maxLines: 1,
-        style: AppContentTypography.adjustLabel.copyWith(
-          color: onPressed == null ? colors.onSurfaceVariant : colors.onSurface,
+        child: Center(
+          child: GlassCapsuleLabel(
+            label,
+            padding: labelPadding,
+            isEnabled: onPressed != null,
+          ),
         ),
       ),
     ),

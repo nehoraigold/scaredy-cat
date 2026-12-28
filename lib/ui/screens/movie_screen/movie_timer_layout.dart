@@ -3,14 +3,13 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/application/playback_controller.dart';
 import 'package:scaredy_cat/application/playback_status.dart';
-import 'package:scaredy_cat/ui/components/end_movie_button.dart';
 import 'package:scaredy_cat/ui/components/end_movie_sheet.dart';
 import 'package:scaredy_cat/ui/components/fade_switcher.dart';
 import 'package:scaredy_cat/ui/components/primary_action_button.dart';
-import 'package:scaredy_cat/ui/components/screen_header.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/movie_timer_controls.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/movie_timer_dial.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/session_exit.dart';
+import 'package:scaredy_cat/ui/screens/movie_screen/timer_header.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 import 'package:scaredy_cat/ui/theme/app_typography.dart';
 
@@ -38,10 +37,10 @@ class MovieTimerLayout extends StatelessWidget {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        ScreenHeader(
+        TimerHeader(
           title: title,
           maxLines: _isLargeText(context) ? 1 : 2,
-          trailing: _endButton(context),
+          onEndMovie: _onEndMovie(context),
         ),
         Expanded(child: MovieTimerDial(playback)),
         FadeSwitcher(child: _bottomBlock(context)),
@@ -64,11 +63,11 @@ class MovieTimerLayout extends StatelessWidget {
     return MovieTimerControls(playback);
   }
 
-  /// End while playing or paused. A finished movie ends with "Back to
-  /// movies" instead, so End leaves together with the bottom block.
-  Widget? _endButton(BuildContext context) {
+  /// End movie while playing or paused. A finished movie ends with "Back to
+  /// movies" instead, so the menu leaves together with the bottom block.
+  VoidCallback? _onEndMovie(BuildContext context) {
     if (playback.status == PlaybackStatus.finished) return null;
-    return EndMovieButton(onPressed: () => unawaited(_endMovie(context)));
+    return () => unawaited(_endMovie(context));
   }
 
   // Asks first, since ending can't be undone; the timer keeps running behind
