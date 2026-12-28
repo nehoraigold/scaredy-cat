@@ -5,7 +5,8 @@ enum LogoExpression {
   normal,
   peeking,
   frustrated,
-  confused;
+  confused,
+  happy;
 
   String get assetPath => 'assets/logo/scaredycat_$name.svg';
 }
