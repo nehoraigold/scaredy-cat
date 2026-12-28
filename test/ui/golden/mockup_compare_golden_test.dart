@@ -15,7 +15,7 @@ import 'mockup_phone.dart';
 
 void main() {
   testGolden(
-    '#200: Movies, beside docs/design/redesign/movies.png',
+    '#200: Movies, beside the movies mockup (deleted in #204)',
     goldenFile: 'goldens/mockup/movies.png',
     surface: mockupPhone,
     pumpState: (tester) async {
@@ -25,7 +25,7 @@ void main() {
   );
 
   testGolden(
-    '#200: Search, beside docs/design/redesign/movies_search.png',
+    '#200: Search, beside the movies_search mockup (deleted in #204)',
     goldenFile: 'goldens/mockup/movies_search.png',
     surface: mockupPhone,
     pumpState: (tester) async {
@@ -37,7 +37,7 @@ void main() {
   );
 
   testGolden(
-    '#218: No results, beside docs/design/redesign/movies_no_results.png',
+    '#218: No results, beside the movies_no_results mockup (deleted in #204)',
     goldenFile: 'goldens/mockup/movies_no_results.png',
     surface: mockupPhone,
     pumpState: (tester) async {
@@ -49,7 +49,7 @@ void main() {
   );
 
   testGolden(
-    '#201 AC-1: Movie, beside docs/design/redesign/movie.png',
+    '#201 AC-1: Movie, beside the movie mockup (deleted in #204)',
     goldenFile: 'goldens/mockup/movie.png',
     surface: mockupPhone,
     pumpState: (tester) async {
@@ -60,8 +60,8 @@ void main() {
   );
 
   testGolden(
-    '#201 AC-1: the Switch movie sheet, beside '
-    'docs/design/redesign/switch_movie_sheet.png',
+    '#201 AC-1: the Switch movie sheet, beside the switch_movie_sheet mockup '
+    '(deleted in #204)',
     goldenFile: 'goldens/mockup/switch_movie_sheet.png',
     surface: mockupPhone,
     pumpState: (tester) async {
@@ -73,7 +73,7 @@ void main() {
   );
 
   testGolden(
-    '#203 AC-1: Settings, beside docs/design/redesign/settings.png',
+    '#203 AC-1: Settings, beside the settings mockup (deleted in #204)',
     goldenFile: 'goldens/mockup/settings.png',
     surface: mockupPhone,
     pumpState: (tester) async {
@@ -87,7 +87,7 @@ void main() {
   );
 
   testGolden(
-    '#254 AC-1: Ready, beside docs/design/redesign/ready.png',
+    '#254 AC-1: Ready, beside the ready mockup (deleted in #204)',
     goldenFile: 'goldens/mockup/ready.png',
     surface: mockupPhone,
     pumpState: (tester) async {

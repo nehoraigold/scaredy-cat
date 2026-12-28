@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/domain/build_info.dart';
 import 'package:scaredy_cat/domain/jump_scare.dart';
 import 'package:scaredy_cat/domain/movie.dart';
 
@@ -78,9 +79,11 @@ Movie _movie((String, String, int) row) {
 Future<AppHarness> pumpMockupPhone(
   WidgetTester tester, {
   List<Movie>? movies,
+  BuildInfo buildInfo = BuildInfo.unknown,
 }) async {
   fakeSystemInsets(tester, top: _statusBar, homeIndicator: _bottomInset);
-  final app = AppHarness(movies ?? [for (final row in _rows) _movie(row)]);
+  final app = AppHarness(movies ?? [for (final row in _rows) _movie(row)])
+    ..buildInfo = buildInfo;
   await app.pump(tester);
   await tester.pumpAndSettle();
   return app;
