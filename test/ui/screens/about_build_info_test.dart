@@ -47,6 +47,7 @@ void main() {
       backgroundWarningPermission: built.backgroundWarningPermission,
       backgroundWarningScheduler: built.backgroundWarningScheduler,
       createAppVisibility: built.createAppVisibility,
+      createAutoEndTimer: built.createAutoEndTimer,
       preferenceStore: built.preferenceStore,
     );
 

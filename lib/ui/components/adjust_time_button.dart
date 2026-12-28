@@ -1,7 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/glass_surface.dart';
-import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
-import 'package:scaredy_cat/ui/theme/app_radius.dart';
+import 'package:scaredy_cat/ui/components/glass_capsule_button.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
@@ -14,8 +12,6 @@ class AdjustTimeButton extends StatelessWidget {
     required this.onPressed,
     super.key,
   });
-
-  static final _capsule = BorderRadius.circular(AppRadius.capsule);
 
   /// The mockups' minus sign, U+2212, which is as wide as the plus.
   static const _minus = '−';
@@ -33,35 +29,13 @@ class AdjustTimeButton extends StatelessWidget {
       '${offset.isNegative ? 'Back' : 'Forward'} $_seconds seconds';
 
   @override
-  Widget build(BuildContext context) => Semantics(
-    button: true,
-    enabled: onPressed != null,
-    label: semanticsLabel,
-    onTap: onPressed,
-    excludeSemantics: true,
-    child: GlassSurface(
-      borderRadius: _capsule,
-      onTap: onPressed,
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(
-          minHeight: AppSizes.adjustTimeButtonHeight,
-        ),
-        child: Center(child: _label(Theme.of(context).colorScheme)),
-      ),
+  Widget build(BuildContext context) => GlassCapsuleButton(
+    label: label,
+    semanticsLabel: semanticsLabel,
+    onPressed: onPressed,
+    constraints: const BoxConstraints(
+      minHeight: AppSizes.adjustTimeButtonHeight,
     ),
-  );
-
-  Widget _label(ColorScheme colors) => Padding(
-    padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
-    child: FittedBox(
-      fit: BoxFit.scaleDown,
-      child: Text(
-        label,
-        maxLines: 1,
-        style: AppContentTypography.adjustLabel.copyWith(
-          color: onPressed == null ? colors.onSurfaceVariant : colors.onSurface,
-        ),
-      ),
-    ),
+    labelPadding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
   );
 }

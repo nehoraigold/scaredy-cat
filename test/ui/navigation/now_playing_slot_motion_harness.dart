@@ -44,17 +44,23 @@ void reduceMotion(WidgetTester tester) => useReduceMotionSetting(
   const FakeAccessibilityFeatures(disableAnimations: true),
 );
 
-/// Finishes the movie and dismisses it, so the bar starts leaving. Pumps
+MovieSelection _selectionOf(WidgetTester tester) =>
+    tester.element(find.byType(MaterialApp)).read<MovieSelection>();
+
+/// Finishes the movie and ends the session, so the bar starts leaving. Pumps
 /// one frame only.
 Future<void> endSession(WidgetTester tester, AppHarness app) async {
   app.clock.tickAt(seconds(5000));
   await tester.pumpAndSettle();
-  playbackOf(tester).dismissFinished();
+  _selectionOf(tester).clear();
   await tester.pump();
 }
 
-/// Starts the selected movie again, so the bar starts entering.
+/// Starts the selected movie again, choosing [nowPlayingMovie] first if the
+/// session ended, so the bar starts entering.
 Future<void> startSession(WidgetTester tester) async {
+  final selection = _selectionOf(tester);
+  if (selection.value == null) selection.select(nowPlayingMovie);
   playbackOf(tester).start();
   await tester.pump();
 }
@@ -62,10 +68,7 @@ Future<void> startSession(WidgetTester tester) async {
 /// Selects [otherMovie], which resets playback so the bar starts leaving,
 /// then a frame later starts it, so its bar enters.
 Future<void> switchToOther(WidgetTester tester) async {
-  tester
-      .element(find.byType(MaterialApp))
-      .read<MovieSelection>()
-      .select(otherMovie);
+  _selectionOf(tester).select(otherMovie);
   await tester.pump();
   await startSession(tester);
 }
