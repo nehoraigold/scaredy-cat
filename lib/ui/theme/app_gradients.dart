@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/theme/app_colors.dart';
+import 'package:scaredy_cat/ui/theme/ellipse_gradient_transform.dart';
 
 /// The gradients, built only from [AppColors]. Widgets read gradients only
 /// from here, the way they read colors only through the `ColorScheme`.
@@ -17,11 +18,14 @@ abstract final class AppGradients {
   );
 
   /// Much fainter than [background], so the timer stays about as dark as
-  /// a movie theater needs.
-  static const Gradient timerBackground = LinearGradient(
-    begin: Alignment.topCenter,
-    end: Alignment.bottomCenter,
+  /// a movie theater needs: an ellipse 110% of the width by 40% of the
+  /// height, centered at the top.
+  static const Gradient timerBackground = RadialGradient(
+    center: Alignment.topCenter,
+    radius: 1,
     colors: [AppColors.timerGlow, AppColors.background],
+    stops: [0, 1],
+    transform: EllipseGradientTransform(Alignment.topCenter, 1.1, 0.4),
   );
 
   static const Gradient card = LinearGradient(
