@@ -211,6 +211,8 @@ Movie data source is chosen at build time in the composition root: a blank `BACK
 
 `assets/movies.json` is edited only through `tool/draft_movie.dart` and `tool/add_movie.dart`, which check it with the app's own decoder and keep it sorted by title. Facts (title, director, year, runtime, scare times and types) may come from wheresthejump.com, but its descriptions are copyrighted, so the app ships its own (why: #155).
 
+The backend seed file is written only by `tool/export_movies.dart` into the gitignored `movie_export/`: facts only and never descriptions, every film checked with the app's decoder and given a `tmdb-<id>` from a clear TMDB match or from `tool/movie_data/tmdb_choices.json` (the owner's choice always wins), and the TMDB token read only from `TMDB_API_KEY` and sent only in a header (why: #268).
+
 Movie data, bundled or from the backend, is an object whose "movies" key (defined only in MovieJsonDecoder.listKey) holds the films; every film has a required, opaque string id (tmdb-<TMDB id>, or sample-<slug> for bundled samples) that the app compares but never parses (why: #279).
 
 The backend URL is build-time configuration (--dart-define=BACKEND_URL) holding only the backend's address, checked by BackendUri.parse at startup: HTTPS only, absolute, with a host, no query or fragment, and no version path segment. A set but invalid value fails fast (why: #4, #292).

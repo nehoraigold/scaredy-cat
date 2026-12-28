@@ -23,7 +23,10 @@ void main() {
   });
   tearDown(() => cache.deleteSync(recursive: true));
 
-  MovieSite site({int status = 200}) => MovieSite(
+  MovieSite site({
+    int status = 200,
+    Duration? cacheLifetime = MovieSite.defaultCacheLifetime,
+  }) => MovieSite(
     client: MockClient((request) async {
       requests.add(request.url);
       return http.Response.bytes(utf8.encode('Balagueró'), status);
@@ -31,7 +34,35 @@ void main() {
     cache: cache,
     wait: (delay) async => waits.add(delay),
     now: () => now,
+    cacheLifetime: cacheLifetime,
   );
+
+  test('AC-1: without a cache lifetime, a cached page never expires', () async {
+    await site(cacheLifetime: null).read(_page('one'));
+    now = now.add(const Duration(days: 1));
+    await site(cacheLifetime: null).read(_page('one'));
+    now = now.add(const Duration(days: 365));
+    await site(cacheLifetime: null).read(_page('one'));
+
+    expect(requests, [_page('one')]);
+  });
+
+  test('AC-2: the second download waits 20 s, a cache hit never', () async {
+    await site().read(_page('one'));
+    await site().read(_page('two'));
+    await site().read(_page('one'));
+
+    expect(requests, [_page('one'), _page('two')]);
+    expect(waits, [MovieSite.crawlDelay]);
+  });
+
+  test('AC-4: ignores a page whose write was interrupted', () async {
+    File('${cache.path}/one.html.tmp').writeAsStringSync('half a pa');
+
+    expect(await site().read(_page('one')), 'Balagueró');
+    expect(requests, [_page('one')]);
+    expect(File('${cache.path}/one.html.tmp').existsSync(), isFalse);
+  });
 
   test('waits out the rest of the crawl delay, across runs', () async {
     await site().read(_page('one'));
