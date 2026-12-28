@@ -1,5 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/components/scaredy_cat_logo.dart';
+import 'package:scaredy_cat/ui/components/screen_header.dart';
 import 'package:scaredy_cat/ui/screens/about_screen.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
@@ -32,17 +34,20 @@ void main() {
     expect(find.text(_copy), findsOneWidget);
   });
 
-  testWidgets('#204 AC-14: the title is aboutTitleBottom above the body, and '
-      'both are in by headingInset', (tester) async {
+  testWidgets('#204 AC-14, #248: the cat is aboutCatTop below the header and '
+      'aboutCatBottom above the body, which is in by headingInset', (
+    tester,
+  ) async {
     await pumpInMaterialApp(tester, const AboutScreen());
 
-    final heading = tester.getRect(aboutHeading);
+    final header = tester.getRect(find.byType(ScreenHeader));
+    final cat = tester.getRect(find.byType(ScaredyCatLogo));
     final body = tester.getRect(aboutBody);
     final screen = tester.getRect(find.byType(AboutScreen));
 
-    expect(body.top - heading.bottom, AppSpacing.aboutTitleBottom);
+    expect(cat.top - header.bottom, AppSpacing.aboutCatTop);
+    expect(body.top - cat.bottom, AppSpacing.aboutCatBottom);
     const inset = AppSpacing.screenEdge + AppSpacing.headingInset;
-    expect(heading.left - screen.left, inset);
     expect(body.left - screen.left, inset);
     expect(screen.right - body.right, inset);
   });

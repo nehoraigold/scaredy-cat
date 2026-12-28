@@ -1,7 +1,7 @@
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/tab_title.dart';
+import 'package:scaredy_cat/ui/components/screen_header.dart';
 import 'package:scaredy_cat/ui/screens/about_screen.dart';
 import 'package:scaredy_cat/ui/theme/app_about_typography.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
@@ -16,16 +16,19 @@ ColorScheme _colors(WidgetTester tester) =>
     Theme.of(tester.element(find.byType(AboutScreen))).colorScheme;
 
 void main() {
-  testWidgets('AC-2, #204: the heading is the tab title', (tester) async {
+  testWidgets('AC-2, #248 AC-4: the heading is the shared screen header', (
+    tester,
+  ) async {
     await openAbout(tester);
 
-    expect(
-      inAbout(find.widgetWithText(TabTitle, AboutScreen.heading)),
-      findsOne,
+    final header = tester.widget<ScreenHeader>(
+      inAbout(find.byType(ScreenHeader)),
     );
+    expect(header.title, AboutScreen.heading);
     final heading = tester.widget<Text>(aboutHeading);
-    expect(heading.style?.fontSize, AppTypography.tabTitle.fontSize);
-    expect(heading.style?.fontFamily, AppTypography.tabTitle.fontFamily);
+    final headline = Theme.of(tester.element(aboutHeading)).textTheme;
+    expect(heading.style?.fontSize, headline.headlineLarge?.fontSize);
+    expect(heading.style?.fontFamily, headline.headlineLarge?.fontFamily);
   });
 
   testWidgets('AC-3, #204: the body is 19 dp in the About body color', (

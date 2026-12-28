@@ -45,12 +45,12 @@ Future<void> _systemBack(WidgetTester tester) async {
 }
 
 void main() {
-  testWidgets('AC-7: Movies stays selected after About, a movie and Back', (
+  testWidgets('AC-7: Movies stays selected after Settings, a movie and Back', (
     tester,
   ) async {
     final app = AppHarness(SampleMovies.two);
     await app.pump(tester);
-    await _tapAndSettle(tester, find.text('About'));
+    await _tapAndSettle(tester, find.text('Settings'));
     await _tapAndSettle(tester, find.text('Movies'));
 
     await app.openMovie(tester, SampleMovies.haunting.title);
@@ -83,7 +83,7 @@ void main() {
     await AppHarness(const []).pump(tester);
     expect(find.text(MoviesScreen.emptyTitle), findsOneWidget);
 
-    await _tapAndSettle(tester, find.text('About'));
+    await _tapAndSettle(tester, find.text('Settings'));
     await _tapAndSettle(tester, find.text('Movies'));
 
     expect(find.text(MoviesScreen.emptyTitle), findsOneWidget);
@@ -97,7 +97,7 @@ void main() {
       app.reader.failNext(const MovieNetworkFailure());
       await app.pump(tester);
 
-      await _tapAndSettle(tester, find.text('About'));
+      await _tapAndSettle(tester, find.text('Settings'));
       await _tapAndSettle(tester, find.text('Movies'));
       expect(find.text(MovieLoadErrorView.retryLabel), findsOneWidget);
 

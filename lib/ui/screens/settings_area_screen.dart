@@ -24,7 +24,7 @@ class SettingsAreaScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) =>
-      NowPlayingScreenFrame(child: _content(context));
+      NowPlayingScreenFrame(builder: _content);
 
   Widget _content(BuildContext context) {
     final bottom = AppSpacing.screenEdge + MediaQuery.paddingOf(context).bottom;

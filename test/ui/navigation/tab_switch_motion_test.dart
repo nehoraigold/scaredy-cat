@@ -73,45 +73,43 @@ void main() {
     await tester.pump(halfMove);
     final halfway = pillRect(tester);
 
-    await startSwitchTo(tester, 'About');
+    await startSwitchTo(tester, 'Movies');
     expect(pillRect(tester), halfway);
     await tester.pump(AppMotion.move);
 
-    expect(pillRect(tester), cellRect(tester, 'About'));
-    expect(isShown('About'), isTrue);
+    expect(pillRect(tester), cellRect(tester, 'Movies'));
+    expect(isShown('Movies'), isTrue);
     expect(isShown('Settings'), isFalse);
     expect(await tester.pumpAndSettle(), 1, reason: 'nothing queued');
   });
 
-  testWidgets('AC-6: rapid Settings, About, Movies taps end on Movies', (
-    tester,
-  ) async {
-    await _pumpApp(tester);
+  testWidgets(
+    'AC-6: rapid Settings, Movies, Settings, Movies taps end on Movies',
+    (tester) async {
+      await _pumpApp(tester);
 
-    for (final tab in ['Settings', 'About', 'Movies']) {
-      await startSwitchTo(tester, tab);
-    }
-    await tester.pumpAndSettle();
+      for (final tab in ['Settings', 'Movies', 'Settings', 'Movies']) {
+        await startSwitchTo(tester, tab);
+      }
+      await tester.pumpAndSettle();
 
-    expect(selectedTab(tester), 0);
-    expect(pillRect(tester), cellRect(tester, 'Movies'));
-    expect(
-      [for (final tab in tabScreens.keys) isShown(tab)],
-      [true, false, false],
-    );
-  });
+      expect(selectedTab(tester), 0);
+      expect(pillRect(tester), cellRect(tester, 'Movies'));
+      expect([for (final tab in tabScreens.keys) isShown(tab)], [true, false]);
+    },
+  );
 
   testWidgets('AC-12: a tab tapped mid-transition is selected', (tester) async {
     await _pumpApp(tester);
-    await startSwitchTo(tester, 'About');
+    await startSwitchTo(tester, 'Settings');
     await tester.pump(halfMove);
 
-    await startSwitchTo(tester, 'Settings');
+    await startSwitchTo(tester, 'Movies');
 
-    expect(selectedTab(tester), 1);
+    expect(selectedTab(tester), 0);
     await tester.pumpAndSettle();
-    expect(isShown('Settings'), isTrue);
-    expect(isShown('About'), isFalse);
+    expect(isShown('Movies'), isTrue);
+    expect(isShown('Settings'), isFalse);
   });
 
   testWidgets('E-2: tapping the selected tab starts no animation', (

@@ -6,7 +6,7 @@ import 'package:scaredy_cat/ui/components/glass_tab.dart';
 import 'package:scaredy_cat/ui/components/sliding_tab_pill.dart';
 import 'package:scaredy_cat/ui/navigation/app_destinations.dart';
 import 'package:scaredy_cat/ui/navigation/glass_tab_bar.dart';
-import 'package:scaredy_cat/ui/screens/about_screen.dart';
+import 'package:scaredy_cat/ui/screens/settings_screen.dart';
 import 'package:scaredy_cat/ui/theme/app_glass_colors.dart';
 
 import '../../fakes/sample_movies.dart';
@@ -14,7 +14,7 @@ import '../app_harness.dart';
 import '../find_glyph.dart';
 
 final _movies = appDestinations[0];
-final _about = appDestinations.last;
+final _settings = appDestinations.last;
 
 Finder _inBar(Finder finder) =>
     find.descendant(of: find.byType(GlassTabBar), matching: finder);
@@ -46,7 +46,6 @@ void main() {
     expect(appDestinations.map((tab) => tab.glyph), [
       AppGlyph.movies,
       AppGlyph.settings,
-      AppGlyph.about,
     ]);
     for (final destination in appDestinations) {
       expect(destination.label, isNotEmpty);
@@ -77,12 +76,12 @@ void main() {
   ) async {
     await _pumpApp(tester);
 
-    await tester.tap(_inBar(find.text(_about.label)));
+    await tester.tap(_inBar(find.text(_settings.label)));
     await tester.pumpAndSettle();
 
-    expect(find.byType(AboutScreen), findsOneWidget);
-    _expectPillOn(tester, _about.label);
-    final selected = _labelStyle(tester, _about.label);
+    expect(find.byType(SettingsScreen), findsOneWidget);
+    _expectPillOn(tester, _settings.label);
+    final selected = _labelStyle(tester, _settings.label);
     final unselected = _labelStyle(tester, _movies.label);
     expect(selected.fontWeight, FontWeight.w700);
     expect(unselected.fontWeight, FontWeight.w500);
@@ -98,7 +97,7 @@ void main() {
 
     for (final (destination, isSelected) in [
       (_movies, true),
-      (_about, false),
+      (_settings, false),
     ]) {
       final node = tester.getSemantics(_inBar(find.text(destination.label)));
       expect(node, isSemantics(isSelected: isSelected, isButton: true));

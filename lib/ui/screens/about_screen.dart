@@ -24,18 +24,24 @@ class AboutScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) =>
-      NowPlayingScreenFrame(child: _scrollView(context));
+      const NowPlayingScreenFrame(builder: _scrollView);
 
-  Widget _scrollView(BuildContext context) {
+  static Widget _scrollView(BuildContext context) {
     final bottom = AppSpacing.screenEdge + MediaQuery.paddingOf(context).bottom;
     return SafeArea(
       bottom: false,
       child: CustomScrollView(
         slivers: [
+          // The header is its own sliver: the filled box below measures its
+          // content's intrinsic height, which the header's title can't give.
+          const SliverPadding(
+            padding: _headerPadding,
+            sliver: SliverToBoxAdapter(child: ScreenHeader(title: heading)),
+          ),
           // The bottom padding goes inside the filled box: a sliver's own
           // trailing padding would sit below it, past the viewport.
           SliverPadding(
-            padding: _padding,
+            padding: _sides,
             sliver: SliverFillRemaining(
               hasScrollBody: false,
               child: Padding(
@@ -49,10 +55,9 @@ class AboutScreen extends StatelessWidget {
     );
   }
 
-  Widget _content(BuildContext context) => Column(
+  static Widget _content(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      const ScreenHeader(title: heading),
       const Padding(
         padding: _catPadding,
         child: Center(
@@ -76,7 +81,7 @@ class AboutScreen extends StatelessWidget {
     ],
   );
 
-  Widget _buildInfo(BuildContext context) => Text(
+  static Widget _buildInfo(BuildContext context) => Text(
     BuildInfoLines.of(context.watch<BuildInfo>()),
     textAlign: TextAlign.center,
     style: AppAboutTypography.buildInfo.copyWith(
@@ -84,12 +89,14 @@ class AboutScreen extends StatelessWidget {
     ),
   );
 
-  static const _padding = EdgeInsets.fromLTRB(
+  static const _headerPadding = EdgeInsets.fromLTRB(
     AppSpacing.screenEdge,
     AppSpacing.headerTop,
     AppSpacing.screenEdge,
     AppSpacing.none,
   );
+
+  static const _sides = EdgeInsets.symmetric(horizontal: AppSpacing.screenEdge);
 
   static const _catPadding = EdgeInsets.only(
     top: AppSpacing.aboutCatTop,

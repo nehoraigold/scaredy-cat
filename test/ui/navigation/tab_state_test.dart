@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/ui/components/movie_row.dart';
 import 'package:scaredy_cat/ui/navigation/glass_tab_bar.dart';
-import 'package:scaredy_cat/ui/screens/about_screen.dart';
+import 'package:scaredy_cat/ui/screens/settings_screen.dart';
 import 'package:scaredy_cat/ui/screens/movies_screen.dart';
 
 import '../../fakes/sample_movies.dart';
@@ -23,7 +23,7 @@ void main() {
     expect(shownTitles(tester), [SampleMovies.haunting.title]);
 
     await closeSearch(tester);
-    await roundTripThroughAbout(tester);
+    await roundTripThroughSettings(tester);
 
     expect(shownTitles(tester), _allTwoTitles);
   });
@@ -36,7 +36,7 @@ void main() {
     final offset = moviesScrollOffset(tester);
     expect(offset, greaterThan(0));
 
-    await roundTripThroughAbout(tester);
+    await roundTripThroughSettings(tester);
 
     expect(moviesScrollOffset(tester), offset);
     expect(find.text(scrollableMovies.first.title).hitTestable(), findsNothing);
@@ -60,14 +60,14 @@ void main() {
     expect(searchFieldText(tester), 'night');
   });
 
-  testWidgets('E-1: while About shows, Movies content is not onstage', (
+  testWidgets('E-1: while Settings shows, Movies content is not onstage', (
     tester,
   ) async {
     await AppHarness(SampleMovies.two).pump(tester);
 
-    await tapTab(tester, 'About');
+    await tapTab(tester, 'Settings');
 
-    expect(find.byType(AboutScreen), findsOneWidget);
+    expect(find.byType(SettingsScreen), findsOneWidget);
     expect(find.byType(MoviesScreen), findsNothing);
     expect(find.text(SampleMovies.haunting.title), findsNothing);
   });
@@ -79,7 +79,7 @@ void main() {
     await searchMovies(tester, 'haunt');
     await closeSearch(tester);
 
-    await roundTripThroughAbout(tester);
+    await roundTripThroughSettings(tester);
     await searchMovies(tester, '');
 
     expect(searchFieldText(tester), isEmpty);
@@ -105,7 +105,7 @@ void main() {
     final offset = moviesScrollOffset(tester);
 
     for (var i = 0; i < 10; i++) {
-      await tester.tap(find.text('About'));
+      await tester.tap(find.text('Settings'));
       await tester.pump();
       await tester.tap(find.text('Movies'));
       await tester.pump();
@@ -121,9 +121,9 @@ void main() {
   ) async {
     await AppHarness(SampleMovies.two).pump(tester);
 
-    await tapTab(tester, 'About');
-    expect(selectedTab(tester), 2);
-    expect(find.byType(AboutScreen), findsOneWidget);
+    await tapTab(tester, 'Settings');
+    expect(selectedTab(tester), 1);
+    expect(find.byType(SettingsScreen), findsOneWidget);
 
     await tapTab(tester, 'Movies');
     expect(selectedTab(tester), 0);

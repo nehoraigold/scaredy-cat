@@ -15,13 +15,13 @@ import 'tab_motion_harness.dart';
 import 'tab_state_harness.dart';
 
 /// Leaves Movies for Settings, comes back before the pill arrives, then makes
-/// a full round trip through About.
+/// a full round trip through Settings.
 Future<void> _switchAwayAndBack(WidgetTester tester) async {
   await startSwitchTo(tester, 'Settings');
   await tester.pump(halfMove);
   await startSwitchTo(tester, 'Movies');
   await tester.pumpAndSettle();
-  await roundTripThroughAbout(tester);
+  await roundTripThroughSettings(tester);
 }
 
 void main() {
@@ -75,7 +75,7 @@ void main() {
         .element(find.byType(MaterialApp))
         .read<PlaybackController>();
 
-    await startSwitchTo(tester, 'About');
+    await startSwitchTo(tester, 'Settings');
     app.clock.tickAt(seconds(31));
     await tester.pump(halfMove);
     await tester.pumpAndSettle();

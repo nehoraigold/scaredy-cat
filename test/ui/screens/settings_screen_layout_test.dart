@@ -4,10 +4,10 @@ import 'package:scaredy_cat/ui/components/divided_card.dart';
 import 'package:scaredy_cat/ui/components/screen_header.dart';
 import 'package:scaredy_cat/ui/components/section_heading.dart';
 import 'package:scaredy_cat/ui/components/status_card.dart';
-import 'package:scaredy_cat/ui/components/status_view.dart';
 import 'package:scaredy_cat/ui/components/tab_title.dart';
 import 'package:scaredy_cat/ui/screens/settings_area_screen.dart';
 import 'package:scaredy_cat/ui/screens/settings_screen.dart';
+import 'package:scaredy_cat/ui/screens/settings_screen/about_menu_card.dart';
 import 'package:scaredy_cat/ui/settings/settings_menu.dart';
 import 'package:scaredy_cat/ui/theme/app_typography.dart';
 
@@ -19,6 +19,11 @@ const _top = 13.0 + 8.0;
 final _title = find.descendant(
   of: find.byType(SettingsScreen),
   matching: find.text(SettingsScreen.heading),
+);
+
+final _aboutCard = find.descendant(
+  of: find.byType(AboutMenuCard),
+  matching: find.byType(DividedCard),
 );
 
 Finder _inArea(Finder finder) =>
@@ -43,7 +48,7 @@ void main() {
       'each side, with no heading', (tester) async {
     await pumpSettings(tester, mockupSettingsMenu);
 
-    final card = tester.getRect(find.byType(DividedCard));
+    final card = tester.getRect(find.byType(DividedCard).first);
     expect(card.top - tester.getBottomLeft(_title).dy, 26);
     expect(card.left, 20);
     expect(tester.getSize(find.byType(SettingsScreen)).width - card.right, 20);
@@ -55,21 +60,31 @@ void main() {
   ) async {
     await pumpSettings(tester, mockupSettingsMenu);
 
-    expect(tester.getSize(find.byType(DividedCard)).height, 78 + 2 * 78);
+    expect(tester.getSize(find.byType(DividedCard).first).height, 78 + 2 * 78);
   });
 
-  testWidgets('#71 AC-9: the empty menu keeps the title, then the copy at the '
-      'top with 20 dp sides and no cat', (tester) async {
+  testWidgets('#248 AC-2: the About card is the last, 26 below the areas card, '
+      '20 in from each side, with one 78 dp row', (tester) async {
+    await pumpSettings(tester, mockupSettingsMenu);
+
+    final areas = tester.getRect(find.byType(DividedCard).first);
+    final about = tester.getRect(_aboutCard);
+    expect(about.top - areas.bottom, 26);
+    expect(about.left, 20);
+    expect(tester.getSize(find.byType(SettingsScreen)).width - about.right, 20);
+    expect(about.height, 78);
+    expect(tester.getRect(find.byType(DividedCard).last), about);
+  });
+
+  testWidgets('#71 AC-9, #248 AC-1: with no areas the title is followed by '
+      'the About card, 26 below it', (tester) async {
     await pumpSettings(tester, SettingsMenu.empty);
 
     expect(tester.getTopLeft(_title), const Offset(20 + 4, _top));
-    final view = tester.widget<StatusView>(find.byType(StatusView));
-    expect(view.leading, isNull);
-    expect(view.alignment, Alignment.topCenter);
-    final padding = view.padding.resolve(TextDirection.ltr);
-    expect(padding.left, 20);
-    expect(padding.right, 20);
-    expect(padding.top, 110);
+    final about = tester.getRect(_aboutCard);
+    expect(about.top - tester.getBottomLeft(_title).dy, 26);
+    expect(about.left, 20);
+    expect(find.byType(DividedCard), findsOneWidget);
   });
 
   testWidgets('AC-7: the area header is 13 below the top, the untitled card '
