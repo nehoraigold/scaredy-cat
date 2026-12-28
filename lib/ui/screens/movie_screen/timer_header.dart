@@ -73,13 +73,10 @@ class _TimerHeaderState extends State<TimerHeader>
       if (!didPop) _setOpen(isOpen: false);
     },
     child: Stack(
+      alignment: AlignmentDirectional.topEnd,
       children: [
         _header(),
-        PositionedDirectional(
-          top: 0,
-          end: 0,
-          child: FadeSwitcher(child: _menu()),
-        ),
+        FadeSwitcher(child: _menu()),
       ],
     ),
   );

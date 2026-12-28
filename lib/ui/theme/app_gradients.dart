@@ -85,4 +85,16 @@ abstract final class AppGradients {
     end: Alignment.bottomRight,
     colors: [AppColors.ringStart, AppColors.ringEnd],
   );
+
+  /// A `BlendMode.dstIn` mask that keeps content up to [opaqueUntil] and
+  /// hides it from [clearFrom], both fractions from the start to the end.
+  static LinearGradient endFade({
+    required double opaqueUntil,
+    required double clearFrom,
+  }) => LinearGradient(
+    begin: AlignmentDirectional.centerStart,
+    end: AlignmentDirectional.centerEnd,
+    colors: const [Colors.black, Colors.transparent],
+    stops: [opaqueUntil, clearFrom],
+  );
 }

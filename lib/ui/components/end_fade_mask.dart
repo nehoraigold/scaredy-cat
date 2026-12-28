@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/theme/app_gradients.dart';
 
 /// Fades out the end of [child] as [progress] goes from 0 to 1, like a mask
 /// sliding in from the end: at 1, [child] is hidden for the last [inset] and
@@ -41,11 +42,9 @@ class EndFadeMask extends StatelessWidget {
   LinearGradient gradientAt({required double width, required double progress}) {
     double stop(double fromEnd) =>
         width <= 0 ? 0 : ((width - progress * fromEnd) / width).clamp(0, 1);
-    return LinearGradient(
-      begin: AlignmentDirectional.centerStart,
-      end: AlignmentDirectional.centerEnd,
-      colors: const [Color(0xFF000000), Color(0x00000000)],
-      stops: [stop(inset + fadeWidth), stop(inset)],
+    return AppGradients.endFade(
+      opaqueUntil: stop(inset + fadeWidth),
+      clearFrom: stop(inset),
     );
   }
 }
