@@ -4,7 +4,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/app_glyph.dart';
 import 'package:scaredy_cat/ui/components/glass_icon_button.dart';
 import 'package:scaredy_cat/ui/components/movie_details.dart';
-import 'package:scaredy_cat/ui/components/shared_header_hero.dart';
 import 'package:scaredy_cat/ui/components/whole_word_text.dart';
 import 'package:scaredy_cat/ui/formatting/movie_detail_line.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
@@ -50,10 +49,12 @@ class ScreenHeader extends StatelessWidget {
     ],
   );
 
+  // One copy flies on top, still and opaque, while the rest of the incoming
+  // screen slides and fades; it also follows the iOS back swipe.
   Widget _shared(_HeaderPart part, Widget child) {
     final tag = sharedTag;
     if (tag == null) return child;
-    return SharedHeaderHero(tag: (tag, part), child: child);
+    return Hero(tag: (tag, part), transitionOnUserGestures: true, child: child);
   }
 
   Widget _backButton(BuildContext context) => GlassIconButton(
