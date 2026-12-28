@@ -1,15 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:provider/provider.dart';
-import 'package:scaredy_cat/application/settings_save_status.dart';
-import 'package:scaredy_cat/ui/app_shell.dart';
-import 'package:scaredy_cat/ui/components/app_glyph.dart';
 import 'package:scaredy_cat/ui/components/movie_row.dart';
-import 'package:scaredy_cat/ui/navigation/app_destination.dart';
+import 'package:scaredy_cat/ui/components/settings_area_row.dart';
 import 'package:scaredy_cat/ui/navigation/tab_dock.dart';
 import 'package:scaredy_cat/ui/screens/about_screen.dart';
-import 'package:scaredy_cat/ui/screens/settings_screen.dart';
-import 'package:scaredy_cat/ui/theme/app_theme.dart';
+import 'package:scaredy_cat/ui/screens/settings_area_screen.dart';
+import 'package:scaredy_cat/ui/settings/settings_menu.dart';
 
 import '../app_harness.dart';
 import '../fake_system_insets.dart';
@@ -68,33 +64,39 @@ void main() {
     );
   });
 
-  testWidgets('AC-10: the last setting scrolls clear of the bar', (
-    tester,
-  ) async {
+  testWidgets('AC-10, #247 E-7: the last of many Settings areas scrolls clear '
+      'of the bar', (tester) async {
     _usePhoneWithHomeIndicator(tester);
-    final saveStatus = SettingsSaveStatus();
-    addTearDown(saveStatus.dispose);
-    final settings = AppDestination(
-      label: 'Settings',
-      glyph: AppGlyph.about,
-      builder: (_) =>
-          SettingsScreen(sections: [sampleSection('Long', rowCount: 12)]),
-    );
-    await tester.pumpWidget(
-      ChangeNotifierProvider.value(
-        value: saveStatus,
-        child: MaterialApp(
-          theme: AppTheme.build(),
-          home: AppShell(destinations: [settings, settings]),
-        ),
-      ),
+    await pumpSettings(
+      tester,
+      SettingsMenu([for (var i = 1; i <= 12; i++) sampleArea('Area $i')]),
     );
 
     await _scrollToEnd(tester);
 
     expect(
-      tester.getBottomLeft(find.text('Long row 12')).dy,
+      tester.getBottomLeft(find.widgetWithText(SettingsAreaRow, 'Area 12')).dy,
       lessThanOrEqualTo(_barTop(tester)),
+    );
+  });
+
+  testWidgets('AC-10, #247 E-6: the last setting on an area screen scrolls '
+      'clear of the now-playing bar\'s place', (tester) async {
+    _usePhoneWithHomeIndicator(tester);
+    await pumpSettings(
+      tester,
+      SettingsMenu([
+        sampleArea('Many', sections: [sampleSection('Long', rowCount: 12)]),
+      ]),
+    );
+    await openArea(tester, 'Many');
+
+    await _scrollToEnd(tester);
+
+    final screen = tester.getSize(find.byType(SettingsAreaScreen)).height;
+    expect(
+      tester.getBottomLeft(find.text('Long row 12')).dy,
+      lessThanOrEqualTo(screen - _homeIndicator),
     );
   });
 }

@@ -4,10 +4,10 @@ import 'package:scaredy_cat/application/haptic_check_controller.dart';
 import 'package:scaredy_cat/domain/background_warning_access.dart';
 import 'package:scaredy_cat/ui/screens/ready_screen.dart';
 import 'package:scaredy_cat/ui/screens/settings_screen.dart';
-import 'package:scaredy_cat/ui/settings/settings_sections.dart';
 
 import '../navigation/tab_state_harness.dart';
 import '../screens/movies_screen_harness.dart';
+import '../screens/settings_mockup_menu.dart';
 import '../screens/settings_screen_harness.dart';
 import '../watch_movie.dart';
 import 'golden_test_case.dart';
@@ -73,16 +73,34 @@ void main() {
   );
 
   testGolden(
-    '#203 AC-1: Settings, beside the settings mockup (deleted in #204)',
-    goldenFile: 'goldens/mockup/settings.png',
+    '#247 AC-14: the Settings menu, beside '
+    'docs/design/redesign/settings_menu_about_tab.png',
+    goldenFile: 'goldens/mockup/settings_menu_about_tab.png',
     surface: mockupPhone,
     pumpState: (tester) async {
-      // The app ships no settings yet, so the mockup's example rows stand in.
-      settingsSections.addAll(mockupSettingsSections);
-      addTearDown(settingsSections.clear);
-      final app = await pumpMockupPhone(tester);
+      // The app ships no areas yet, so copies of the mockup's stand in.
+      final app = await pumpMockupPhone(
+        tester,
+        settingsMenu: mockupSettingsMenu,
+      );
       await playConjuringThenLeave(tester, app);
       await tapTab(tester, SettingsScreen.heading);
+    },
+  );
+
+  testGolden(
+    '#247 AC-14: Display & Motion, beside '
+    'docs/design/redesign/settings_display_motion.png',
+    goldenFile: 'goldens/mockup/settings_display_motion.png',
+    surface: mockupPhone,
+    pumpState: (tester) async {
+      final app = await pumpMockupPhone(
+        tester,
+        settingsMenu: mockupSettingsMenu,
+      );
+      await playConjuringThenLeave(tester, app);
+      await tapTab(tester, SettingsScreen.heading);
+      await openArea(tester, mockupDisplayTitle);
     },
   );
 

@@ -11,7 +11,12 @@ import 'package:scaredy_cat/data/haptic_jump_scare_alert.dart';
 import 'package:scaredy_cat/data/haptic_tap_feedback.dart';
 import 'package:scaredy_cat/data/lifecycle_app_visibility.dart';
 import 'package:scaredy_cat/data/platform_haptic_device.dart';
+import 'package:scaredy_cat/data/shared_preferences_store.dart';
 import 'package:scaredy_cat/data/timer_playback_clock.dart';
+import 'package:scaredy_cat/ui/settings/settings_area_builders.dart';
+import 'package:scaredy_cat/ui/settings/settings_menu.dart';
+import 'package:scaredy_cat/ui/settings/settings_platform.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -28,6 +33,14 @@ void main() {
     platform: defaultTargetPlatform,
     isWeb: kIsWeb,
   );
+  final preferenceStore = SharedPreferencesStore(
+    SharedPreferencesAsync(),
+    isWeb: kIsWeb,
+  );
+  final settingsMenu = SettingsMenu.of(
+    settingsAreaBuilders,
+    SettingsPlatform(platform: defaultTargetPlatform, isWeb: kIsWeb),
+  );
   runApp(
     ScaredyCatApp(
       movieReader: movieReader,
@@ -38,6 +51,8 @@ void main() {
       backgroundWarningPermission: backgroundWarnings.permission,
       backgroundWarningScheduler: backgroundWarnings.scheduler,
       createAppVisibility: LifecycleAppVisibility.new,
+      preferenceStore: preferenceStore,
+      settingsMenu: settingsMenu,
       buildInfo: BuildInfoDefines.parse(
         version: const String.fromEnvironment(BuildInfoDefines.versionKey),
         commit: const String.fromEnvironment(BuildInfoDefines.commitKey),

@@ -19,6 +19,10 @@ class SettingsSaveStatus extends ChangeNotifier {
     }
   }
 
+  /// Forgets an earlier failure, so a newly opened area screen doesn't show
+  /// a stale error. Notifies only if a failure was recorded.
+  void clear() => _setHasFailed(false);
+
   void _setHasFailed(bool hasFailed) {
     if (_hasFailed == hasFailed) return;
     _hasFailed = hasFailed;

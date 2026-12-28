@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/app_card.dart';
 import 'package:scaredy_cat/ui/components/divided_card.dart';
 import 'package:scaredy_cat/ui/components/pressed_fill.dart';
+import 'package:scaredy_cat/ui/components/section_heading.dart';
 import 'package:scaredy_cat/ui/components/settings_row.dart';
 import 'package:scaredy_cat/ui/components/settings_section_view.dart';
 import 'package:scaredy_cat/ui/components/settings_switch.dart';
@@ -151,6 +152,21 @@ void main() {
       matching: find.byType(Text),
     );
     expect(texts, findsOneWidget);
+  });
+
+  testWidgets('#247 E-11: with no title, no heading text or header node, '
+      'only 26 above the card', (tester) async {
+    await pumpComponent(tester, SettingsSectionView(rows: [_switchRow(1)]));
+
+    expect(find.byType(SectionHeading), findsNothing);
+    expect(
+      find.byWidgetPredicate(
+        (widget) => widget is Semantics && widget.properties.header == true,
+      ),
+      findsNothing,
+    );
+    final section = tester.getRect(find.byType(SettingsSectionView));
+    expect(tester.getTopLeft(find.byType(DividedCard)).dy - section.top, 26);
   });
 
   testWidgets('E-3: a single row has no line and is 78 high', (tester) async {

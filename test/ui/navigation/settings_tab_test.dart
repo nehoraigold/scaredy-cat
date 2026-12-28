@@ -1,16 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:provider/provider.dart';
-import 'package:scaredy_cat/application/settings_save_status.dart';
-import 'package:scaredy_cat/domain/build_info.dart';
-import 'package:scaredy_cat/ui/app_shell.dart';
 import 'package:scaredy_cat/ui/components/app_glyph.dart';
-import 'package:scaredy_cat/ui/navigation/app_destination.dart';
 import 'package:scaredy_cat/ui/navigation/app_destinations.dart';
 import 'package:scaredy_cat/ui/navigation/glass_tab_bar.dart';
-import 'package:scaredy_cat/ui/screens/about_screen.dart';
 import 'package:scaredy_cat/ui/screens/movies_screen.dart';
 import 'package:scaredy_cat/ui/screens/settings_screen.dart';
+import 'package:scaredy_cat/ui/settings/settings_menu.dart';
 
 import '../../fakes/sample_movies.dart';
 import '../app_harness.dart';
@@ -25,46 +20,16 @@ final _screenHeading = find.descendant(
   matching: find.text(SettingsScreen.heading),
 );
 
-AppDestination get _settings =>
-    appDestinations.singleWhere((tab) => tab.label == 'Settings');
-
 Future<void> _tapTab(WidgetTester tester, String label) async {
   await tester.tap(_inBar(find.text(label)));
   await tester.pumpAndSettle();
 }
 
-/// A shell whose Settings tab has enough test sections to scroll.
-Future<void> _pumpScrollingSettings(WidgetTester tester) async {
-  final status = SettingsSaveStatus();
-  addTearDown(status.dispose);
-  final sections = [
-    for (var i = 1; i <= 6; i++) sampleSection('Section $i', rowCount: 3),
-  ];
-  await tester.pumpWidget(
-    MultiProvider(
-      providers: [
-        ChangeNotifierProvider.value(value: status),
-        Provider<BuildInfo>.value(value: BuildInfo.unknown),
-      ],
-      child: MaterialApp(
-        home: AppShell(
-          destinations: [
-            AppDestination(
-              label: 'Settings',
-              glyph: _settings.glyph,
-              builder: (_) => SettingsScreen(sections: sections),
-            ),
-            AppDestination(
-              label: 'About',
-              glyph: AppGlyph.about,
-              builder: (_) => const AboutScreen(),
-            ),
-          ],
-        ),
-      ),
-    ),
-  );
-}
+/// The app with a Settings menu of enough test areas to scroll, on Settings.
+Future<void> _pumpScrollingSettings(WidgetTester tester) => pumpSettings(
+  tester,
+  SettingsMenu([for (var i = 1; i <= 12; i++) sampleArea('Area $i')]),
+);
 
 double _settingsScrollOffset(WidgetTester tester) => tester
     .state<ScrollableState>(

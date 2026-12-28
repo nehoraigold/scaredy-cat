@@ -62,6 +62,7 @@ void main() {
       'ui/screens/ready_screen.dart',
       'ui/screens/ready_screen/ready_checks.dart',
       'ui/screens/ready_screen/ready_layout.dart',
+      'ui/screens/settings_area_screen.dart',
       'ui/screens/settings_screen.dart',
     };
     final importers = _sources

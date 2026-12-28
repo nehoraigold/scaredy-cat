@@ -11,13 +11,10 @@ import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 /// rows follow a hairline: the mockup's rows count the line above them in
 /// their height, as border-box CSS does.
 class SettingsSectionView extends StatelessWidget {
-  const SettingsSectionView({
-    required this.title,
-    required this.rows,
-    super.key,
-  });
+  const SettingsSectionView({required this.rows, this.title, super.key});
 
-  final String title;
+  /// Null shows no heading, only the space one would take above the card.
+  final String? title;
   final List<Widget> rows;
 
   static const _headingPadding = EdgeInsetsDirectional.only(
@@ -30,7 +27,7 @@ class SettingsSectionView extends StatelessWidget {
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      Padding(padding: _headingPadding, child: SectionHeading(title)),
+      _heading(),
       if (rows.isNotEmpty)
         DividedCard(
           children: [
@@ -39,6 +36,12 @@ class SettingsSectionView extends StatelessWidget {
         ),
     ],
   );
+
+  Widget _heading() {
+    final title = this.title;
+    if (title == null) return const SizedBox(height: AppSpacing.sectionGap);
+    return Padding(padding: _headingPadding, child: SectionHeading(title));
+  }
 
   static Widget _sized(int index, Widget row) => ConstrainedBox(
     constraints: BoxConstraints(

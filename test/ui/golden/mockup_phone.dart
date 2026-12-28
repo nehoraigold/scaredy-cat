@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/domain/build_info.dart';
 import 'package:scaredy_cat/domain/jump_scare.dart';
 import 'package:scaredy_cat/domain/movie.dart';
+import 'package:scaredy_cat/ui/settings/settings_menu.dart';
 
 import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
@@ -82,10 +83,12 @@ Future<AppHarness> pumpMockupPhone(
   WidgetTester tester, {
   List<Movie>? movies,
   BuildInfo buildInfo = BuildInfo.unknown,
+  SettingsMenu settingsMenu = SettingsMenu.empty,
 }) async {
   fakeSystemInsets(tester, top: _statusBar, homeIndicator: _bottomInset);
   final app = AppHarness(movies ?? [for (final row in _rows) _movie(row)])
-    ..buildInfo = buildInfo;
+    ..buildInfo = buildInfo
+    ..settingsMenu = settingsMenu;
   await app.pump(tester);
   await tester.pumpAndSettle();
   return app;

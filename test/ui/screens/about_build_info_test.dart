@@ -47,6 +47,7 @@ void main() {
       backgroundWarningPermission: built.backgroundWarningPermission,
       backgroundWarningScheduler: built.backgroundWarningScheduler,
       createAppVisibility: built.createAppVisibility,
+      preferenceStore: built.preferenceStore,
     );
 
     expect(bare.buildInfo, BuildInfo.unknown);

@@ -77,6 +77,9 @@ abstract final class AppColors {
   /// The chevron at the end of a list row.
   static const Color chevron = Color(0xFF9A8BB0);
 
+  /// The tile behind a Settings menu row's glyph: [accent] at 12%.
+  static const Color glyphTile = Color(0x1FD4B5F7);
+
   /// The secondary button's fill and edge.
   static const Color secondaryFill = Color(0x17D4B5F7);
   static const Color secondaryEdge = Color(0x47D4B5F7);
