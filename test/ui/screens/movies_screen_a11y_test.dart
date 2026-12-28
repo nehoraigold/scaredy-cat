@@ -1,16 +1,15 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/domain/movie.dart';
 import 'package:scaredy_cat/ui/app_name.dart';
 import 'package:scaredy_cat/ui/components/movie_search_field.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 import 'package:scaredy_cat/ui/screens/movies_screen.dart';
 
+import '../../fakes/movie_builder.dart';
 import '../../fakes/sample_movies.dart';
 import '../large_text_phone.dart';
 import 'movies_screen_harness.dart';
 
-final _longTitle = Movie(
-  id: 'test-long-title',
+final _longTitle = buildMovie(
   title: List.filled(10, 'Haunting').join(' '),
   year: '2001',
   jumpScares: SampleMovies.haunting.jumpScares,
@@ -18,8 +17,7 @@ final _longTitle = Movie(
 final _movies = [
   ...SampleMovies.two,
   _longTitle,
-  for (var i = 1; i <= 4; i++)
-    Movie(id: 'test-movie-$i', title: 'Movie $i', jumpScares: const []),
+  for (var i = 1; i <= 4; i++) buildMovie(title: 'Movie $i'),
 ];
 
 void main() {

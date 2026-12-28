@@ -10,14 +10,14 @@ import 'package:scaredy_cat/ui/components/haptic_status_card.dart';
 import 'package:scaredy_cat/ui/components/status_message.dart';
 import 'package:scaredy_cat/ui/screens/ready_screen.dart';
 
+import '../../fakes/movie_builder.dart';
 import '../app_harness.dart';
 import '../find_glyph.dart';
 import '../watch_movie.dart';
 
-const readyMovie = Movie(
-  id: 'test-the-haunting',
+final readyMovie = buildMovie(
   title: 'The Haunting',
-  jumpScares: [
+  jumpScares: const [
     JumpScare(
       time: Duration(seconds: 5),
       description: 'A door slams behind her',
@@ -32,15 +32,16 @@ const readyMovie = Movie(
 Future<AppHarness> openReady(
   WidgetTester tester, {
   bool isUnavailable = false,
-  Movie movie = readyMovie,
+  Movie? movie,
   BackgroundWarningAccess backgroundAccess =
       BackgroundWarningAccess.unsupported,
 }) async {
-  final app = AppHarness([movie]);
+  final shown = movie ?? readyMovie;
+  final app = AppHarness([shown]);
   app.hapticDevice.isUnavailable = isUnavailable;
   app.backgroundWarningPermission.access = backgroundAccess;
   await app.pump(tester);
-  await app.openMovie(tester, movie.title);
+  await app.openMovie(tester, shown.title);
   await openReadyScreen(tester);
   return app;
 }

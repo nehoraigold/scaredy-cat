@@ -3,28 +3,23 @@ import 'package:scaredy_cat/domain/movie.dart';
 import 'package:scaredy_cat/ui/components/app_glyph.dart';
 import 'package:scaredy_cat/ui/components/movie_row.dart';
 
+import '../../fakes/movie_builder.dart';
 import '../../fakes/scare_at.dart';
 import '../find_glyph.dart';
 import '../material_app_harness.dart';
 import 'component_harness.dart';
 
 final _threeScares = [for (var i = 1; i <= 3; i++) scareAt(seconds(i))];
-final _withYear = Movie(
-  id: 'test-alien',
+final _withYear = buildMovie(
   title: 'Alien',
   year: '1999',
   jumpScares: _threeScares,
 );
-final _noYear = Movie(
-  id: 'test-alien',
-  title: 'Alien',
-  jumpScares: _threeScares,
-);
+final _noYear = buildMovie(title: 'Alien', jumpScares: _threeScares);
 final _oneScare = movieWithScaresAt('Alien', [seconds(1)]);
-const _noScares = Movie(id: 'test-alien', title: 'Alien', jumpScares: []);
+final _noScares = buildMovie(title: 'Alien');
 const _subtitle = '1999 · 3 jump scares';
-final _longTitle = Movie(
-  id: 'test-long-title',
+final _longTitle = buildMovie(
   title: List.filled(16, 'Title').join(' '),
   year: '1999',
   jumpScares: _threeScares,

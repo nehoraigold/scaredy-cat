@@ -1,7 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/application/movie_search.dart';
-import 'package:scaredy_cat/domain/movie.dart';
 import 'package:scaredy_cat/domain/movies_matching_title.dart';
 import 'package:scaredy_cat/ui/components/app_header.dart';
 import 'package:scaredy_cat/ui/components/movie_row.dart';
@@ -9,17 +8,14 @@ import 'package:scaredy_cat/ui/components/movie_search_field.dart';
 import 'package:scaredy_cat/ui/components/section_heading.dart';
 import 'package:scaredy_cat/ui/screens/movies_screen.dart';
 
+import '../../fakes/movie_builder.dart';
 import '../../fakes/sample_movies.dart';
 import '../material_app_harness.dart';
 import 'movies_screen_harness.dart';
 
-const _alien = Movie(id: 'test-alien', title: 'Alien', jumpScares: []);
-const _hauntedHill = Movie(
-  id: 'test-haunted-hill',
-  title: 'Haunted Hill',
-  jumpScares: [],
-);
-const _three = [...SampleMovies.two, _alien];
+final _alien = buildMovie(title: 'Alien');
+final _hauntedHill = buildMovie(title: 'Haunted Hill');
+final _three = [...SampleMovies.two, _alien];
 
 void main() {
   testWidgets('AC-1: one MovieRow per movie, in input order', (tester) async {
@@ -90,14 +86,14 @@ void main() {
     addTearDown(search.dispose);
     await pumpInMaterialApp(
       tester,
-      const MoviesScreen(SampleMovies.two),
+      MoviesScreen(SampleMovies.two),
       movieSearch: search,
     );
     expect(shownTitles(tester), [SampleMovies.haunting.title]);
 
     await pumpInMaterialApp(
       tester,
-      const MoviesScreen([_alien, _hauntedHill]),
+      MoviesScreen([_alien, _hauntedHill]),
       movieSearch: search,
     );
 
@@ -107,7 +103,7 @@ void main() {
   testWidgets('AC-9: MoviesScreen', (tester) async {
     await expectRendersCleanly(
       tester,
-      const MoviesScreen([testMovie]),
+      MoviesScreen([testMovie]),
       find.text(testMovie.title),
     );
   });

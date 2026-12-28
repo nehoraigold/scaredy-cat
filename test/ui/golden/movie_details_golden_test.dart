@@ -4,6 +4,7 @@ import 'package:scaredy_cat/ui/components/movie_details.dart';
 import 'package:scaredy_cat/ui/formatting/movie_detail_lines.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
+import '../../fakes/movie_builder.dart';
 import 'golden_frame.dart';
 import 'golden_test_case.dart';
 
@@ -11,25 +12,16 @@ import 'golden_test_case.dart';
 const _surfaceSize = Size(360, 240);
 const _runtime = Duration(hours: 1, minutes: 52);
 
-Movie _movie({String? year, Duration? runtime, String? director}) => Movie(
-  id: 'test-the-haunting',
-  title: 'The Haunting',
-  jumpScares: const [],
-  year: year,
-  runtime: runtime,
-  director: director,
-);
-
 final _cases = <String, (Movie, double)>{
   'all': (
-    _movie(year: '1963', runtime: _runtime, director: 'Robert Wise'),
+    buildMovie(year: '1963', runtime: _runtime, director: 'Robert Wise'),
     1.0,
   ),
-  'year_only': (_movie(year: '1963'), 1.0),
-  'runtime_only': (_movie(runtime: _runtime), 1.0),
-  'director_only': (_movie(director: 'Robert Wise'), 1.0),
+  'year_only': (buildMovie(year: '1963'), 1.0),
+  'runtime_only': (buildMovie(runtime: _runtime), 1.0),
+  'director_only': (buildMovie(director: 'Robert Wise'), 1.0),
   'long_director_2x': (
-    _movie(director: 'Apichatpong Weerasethakul and Guillermo del Toro'),
+    buildMovie(director: 'Apichatpong Weerasethakul and Guillermo del Toro'),
     2.0,
   ),
 };

@@ -9,19 +9,18 @@ import 'package:scaredy_cat/domain/build_info.dart';
 import 'package:scaredy_cat/domain/haptic_device.dart';
 import 'package:scaredy_cat/domain/jump_scare.dart';
 import 'package:scaredy_cat/domain/jump_scare_type.dart';
-import 'package:scaredy_cat/domain/movie.dart';
 import 'package:scaredy_cat/domain/tap_feedback.dart';
 
 import '../fakes/fake_background_warning_permission.dart';
 import '../fakes/fake_playback_clock.dart';
+import '../fakes/movie_builder.dart';
 import '../fakes/recording_haptic_device.dart';
 import '../fakes/recording_jump_scare_alert.dart';
 import '../fakes/recording_tap_feedback.dart';
 
-const testMovie = Movie(
-  id: 'test-the-haunting',
+final testMovie = buildMovie(
   title: 'The Haunting',
-  jumpScares: [
+  jumpScares: const [
     JumpScare(
       time: Duration(seconds: 5),
       description: 'Door slams',

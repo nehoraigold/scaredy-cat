@@ -2,15 +2,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/domain/jump_scare.dart';
 import 'package:scaredy_cat/domain/jump_scare_type.dart';
-import 'package:scaredy_cat/domain/movie.dart';
 
+import '../../fakes/movie_builder.dart';
 import '../../fakes/scare_at.dart';
 import 'now_playing_harness.dart';
 
 const _description = 'The ghost bursts out of the wardrobe';
 
-final _movie = Movie(
-  id: 'test-spoiler-test',
+final _movie = buildMovie(
   title: 'Spoiler Test',
   jumpScares: [
     JumpScare(

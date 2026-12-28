@@ -8,6 +8,7 @@ import 'package:scaredy_cat/ui/components/scare_summary.dart';
 import 'package:scaredy_cat/ui/screens/movies_screen.dart';
 
 import '../../fakes/fake_movie_reader.dart';
+import '../../fakes/movie_builder.dart';
 import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
 import '../large_text_phone.dart';
@@ -19,10 +20,9 @@ final _movie = movieWithScaresAt('The Haunting', [seconds(5), seconds(65)]);
 const _longDescription =
     'The lights flicker, a door slams somewhere down the hall, and a figure '
     'appears in the mirror behind the main character for a split second.';
-const _longMovie = Movie(
-  id: 'test-the-haunting-of-the-very-long-title-at-hill-house-manor',
+final _longMovie = buildMovie(
   title: 'The Haunting of the Very Long Title at Hill House Manor',
-  jumpScares: [
+  jumpScares: const [
     JumpScare(
       time: Duration(minutes: 42),
       description: _longDescription,

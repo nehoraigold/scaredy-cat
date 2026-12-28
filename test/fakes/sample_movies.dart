@@ -2,14 +2,15 @@ import 'package:scaredy_cat/domain/jump_scare.dart';
 import 'package:scaredy_cat/domain/jump_scare_type.dart';
 import 'package:scaredy_cat/domain/movie.dart';
 
+import 'movie_builder.dart';
+
 abstract final class SampleMovies {
-  static const haunting = Movie(
-    id: 'test-the-haunting',
+  static final haunting = buildMovie(
     title: 'The Haunting',
     director: 'Jane Doe',
     year: '1999',
-    runtime: Duration(minutes: 90),
-    jumpScares: [
+    runtime: const Duration(minutes: 90),
+    jumpScares: const [
       JumpScare(
         time: Duration(minutes: 10),
         description: 'Door slams',
@@ -18,11 +19,7 @@ abstract final class SampleMovies {
     ],
   );
 
-  static const quietFilm = Movie(
-    id: 'test-quiet-film',
-    title: 'Quiet Film',
-    jumpScares: [],
-  );
+  static final quietFilm = buildMovie(title: 'Quiet Film');
 
-  static const two = [haunting, quietFilm];
+  static final List<Movie> two = [haunting, quietFilm];
 }

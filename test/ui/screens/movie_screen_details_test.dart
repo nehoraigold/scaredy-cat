@@ -9,19 +9,19 @@ import 'package:scaredy_cat/ui/components/scare_summary.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 import 'package:scaredy_cat/ui/screens/ready_screen.dart';
 
+import '../../fakes/movie_builder.dart';
 import '../app_harness.dart';
 import '../watch_movie.dart';
 import 'movie_timer_harness.dart';
 
 const _runtime = Duration(hours: 1, minutes: 52);
 
-const _detailed = Movie(
-  id: 'test-the-haunting',
+final _detailed = buildMovie(
   title: 'The Haunting',
   year: '1963',
   runtime: _runtime,
   director: 'Robert Wise',
-  jumpScares: [
+  jumpScares: const [
     JumpScare(
       time: Duration(minutes: 10),
       description: 'A door slams',
@@ -63,10 +63,7 @@ void main() {
   testWidgets('AC-20: a movie with no details has no MovieDetails', (
     tester,
   ) async {
-    await _open(
-      tester,
-      const Movie(id: 'test-plain', title: 'Plain', jumpScares: []),
-    );
+    await _open(tester, buildMovie(title: 'Plain'));
 
     expect(_details, findsNothing);
   });
@@ -74,15 +71,7 @@ void main() {
   testWidgets('AC-21: some details show with no placeholder text', (
     tester,
   ) async {
-    await _open(
-      tester,
-      const Movie(
-        id: 'test-partial',
-        title: 'Partial',
-        year: '1963',
-        jumpScares: [],
-      ),
-    );
+    await _open(tester, buildMovie(title: 'Partial', year: '1963'));
 
     expect(_textsIn(tester, _details), ['1963']);
     for (final placeholder in ['Unknown', 'N/A', 'Directed by']) {
@@ -127,12 +116,10 @@ void main() {
   ) async {
     await _open(
       tester,
-      const Movie(
-        id: 'test-short',
+      buildMovie(
         title: 'Short',
         year: '1963',
-        runtime: Duration(seconds: 30),
-        jumpScares: [],
+        runtime: const Duration(seconds: 30),
       ),
     );
 

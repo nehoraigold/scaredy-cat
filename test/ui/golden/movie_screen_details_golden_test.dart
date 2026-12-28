@@ -4,6 +4,7 @@ import 'package:scaredy_cat/domain/jump_scare_type.dart';
 import 'package:scaredy_cat/domain/movie.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 
+import '../../fakes/movie_builder.dart';
 import '../app_harness.dart';
 import 'golden_test_case.dart';
 
@@ -20,16 +21,11 @@ const _jumpScares = [
   ),
 ];
 
-Movie _movie({String? year, Duration? runtime, String? director}) => Movie(
-  id: 'test-the-haunting',
-  title: 'The Haunting',
-  jumpScares: _jumpScares,
-  year: year,
-  runtime: runtime,
-  director: director,
-);
+const _title = 'The Haunting';
 
-final _all = _movie(
+final _all = buildMovie(
+  title: _title,
+  jumpScares: _jumpScares,
   year: '1963',
   runtime: const Duration(hours: 1, minutes: 52),
   director: 'Robert Wise',
@@ -55,8 +51,15 @@ void main() {
     'AC-24: idle with year and director only',
     goldenFile: 'goldens/movie_screen_details_some.png',
     subject: _screen,
-    pumpState: (tester) =>
-        _openMovie(tester, _movie(year: '1963', director: 'Robert Wise')),
+    pumpState: (tester) => _openMovie(
+      tester,
+      buildMovie(
+        title: _title,
+        jumpScares: _jumpScares,
+        year: '1963',
+        director: 'Robert Wise',
+      ),
+    ),
   );
 
   testGolden(
@@ -74,6 +77,7 @@ void main() {
     'AC-20: idle with no details matches the existing idle image',
     goldenFile: 'goldens/movie_screen_idle.png',
     subject: _screen,
-    pumpState: (tester) => _openMovie(tester, _movie()),
+    pumpState: (tester) =>
+        _openMovie(tester, buildMovie(title: _title, jumpScares: _jumpScares)),
   );
 }

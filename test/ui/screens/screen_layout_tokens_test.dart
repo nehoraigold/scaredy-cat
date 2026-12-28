@@ -48,7 +48,7 @@ void main() {
 
   testWidgets('AC-5b, #201: MovieScreen keeps its 20 sides, starts 13 below '
       'the safe area and ends clear of the bottom bar', (tester) async {
-    await pumpInMaterialApp(tester, const MovieScreen(testMovie));
+    await pumpInMaterialApp(tester, MovieScreen(testMovie));
 
     final scrollView = find.descendant(
       of: find.byType(MovieScreen),

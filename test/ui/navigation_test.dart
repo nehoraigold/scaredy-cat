@@ -20,7 +20,7 @@ void main() {
       final selection = MovieSelection();
       await pumpInMaterialApp(
         tester,
-        const MoviesScreen([testMovie]),
+        MoviesScreen([testMovie]),
         selection: selection,
       );
 
@@ -39,7 +39,7 @@ void main() {
       final selection = MovieSelection();
       final playback = await pumpInMaterialApp(
         tester,
-        const MoviesScreen([testMovie]),
+        MoviesScreen([testMovie]),
         selection: selection,
       );
       await tester.tap(find.text(testMovie.title));
@@ -63,7 +63,7 @@ void main() {
     final selection = MovieSelection();
     await pumpInMaterialApp(
       tester,
-      const MoviesScreen([testMovie]),
+      MoviesScreen([testMovie]),
       selection: selection,
     );
 
