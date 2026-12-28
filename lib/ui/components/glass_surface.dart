@@ -38,7 +38,8 @@ class GlassSurface extends StatelessWidget {
   final GlassTint tint;
 
   /// When set, the whole shape is one silent tap target with its pressed
-  /// state clipped to the shape.
+  /// state clipped to the shape. The surface adds no semantics for it: the
+  /// caller wraps the surface in a labeled `Semantics` with the same [onTap].
   final VoidCallback? onTap;
 
   @override
@@ -78,6 +79,9 @@ class GlassSurface extends StatelessWidget {
   Widget _tappable(BuildContext context) => SilentTapTarget(
     onTap: onTap,
     borderRadius: borderRadius,
+    // The caller's Semantics owns the label and the tap; a second tap node
+    // here would be unlabeled.
+    excludeFromSemantics: true,
     builder: (context, isPressed) => PressedFill(
       isPressed: isPressed,
       color: Theme.of(context).colorScheme.surfaceContainerHighest,
