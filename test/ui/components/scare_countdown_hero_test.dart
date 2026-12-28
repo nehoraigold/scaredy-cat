@@ -1,32 +1,22 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/application/playback_phase.dart';
 import 'package:scaredy_cat/application/playback_status.dart';
 import 'package:scaredy_cat/domain/scare_countdown.dart';
 import 'package:scaredy_cat/ui/components/scare_countdown_hero.dart';
 import 'package:scaredy_cat/ui/formatting/playback_phase_label.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 
-import '../../fakes/scare_at.dart';
 import '../material_app_harness.dart';
 import 'component_harness.dart';
+import 'scare_countdown_hero_harness.dart';
 
-const _next = 'NEXT WARNING IN';
-const _now = 'JUMP SCARE NOW';
-const _noMore = 'NO MORE WARNINGS';
+const _next = PlaybackPhaseLabel.next;
+const _now = PlaybackPhaseLabel.imminent;
+const _noMore = PlaybackPhaseLabel.noMore;
 const _heroLabel = '42 seconds to the next warning';
 
-ScareCountdown _left(int value) =>
-    ScareCountdown.until(seconds(value), elapsed: Duration.zero);
-
 Future<void> _pumpHero(WidgetTester tester, ScareCountdown? countdown) =>
-    pumpComponent(
-      tester,
-      ScareCountdownHero(
-        phase: PlaybackPhase.of(PlaybackStatus.playing, countdown),
-        countdown: countdown,
-      ),
-    );
+    pumpHero(tester, PlaybackStatus.playing, countdown);
 
 Color? _colorOf(WidgetTester tester, String text) =>
     DefaultTextStyle.of(tester.element(find.text(text))).style.color;
@@ -54,7 +44,7 @@ void main() {
     tester,
   ) async {
     final semantics = tester.ensureSemantics();
-    await _pumpHero(tester, _left(42));
+    await _pumpHero(tester, secondsToScare(42));
 
     expect(find.text('00:42'), findsOneWidget);
     expect(find.bySemanticsLabel('00:42'), findsNothing);
@@ -69,13 +59,13 @@ void main() {
     tester,
   ) async {
     for (final seconds in [11, 10]) {
-      await _pumpHero(tester, _left(seconds));
+      await _pumpHero(tester, secondsToScare(seconds));
       await tester.pumpAndSettle();
       expect(find.text(_next), findsOneWidget);
       expect(_colorOf(tester, '00:$seconds'), _scheme(tester).onSurface);
     }
 
-    await _pumpHero(tester, _left(9));
+    await _pumpHero(tester, secondsToScare(9));
     await tester.pumpAndSettle();
 
     expect(find.text(_now), findsOneWidget);
@@ -85,10 +75,10 @@ void main() {
   testWidgets('AC-11: the colour fades over 150 ms and then stops', (
     tester,
   ) async {
-    await _pumpHero(tester, _left(10));
+    await _pumpHero(tester, secondsToScare(10));
     expect(_numberStyle(tester).duration, AppMotion.fade);
 
-    await _pumpHero(tester, _left(9));
+    await _pumpHero(tester, secondsToScare(9));
     await tester.pump(const Duration(milliseconds: 75));
     expect(_colorOf(tester, '00:09'), isNot(_scheme(tester).error));
 
@@ -103,9 +93,9 @@ void main() {
     tester.platformDispatcher.accessibilityFeaturesTestValue =
         const FakeAccessibilityFeatures(disableAnimations: true);
     addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
-    await _pumpHero(tester, _left(10));
+    await _pumpHero(tester, secondsToScare(10));
 
-    await _pumpHero(tester, _left(9));
+    await _pumpHero(tester, secondsToScare(9));
     await tester.pump();
 
     expect(_numberStyle(tester).duration, Duration.zero);
@@ -115,7 +105,7 @@ void main() {
   testWidgets('AC-12: only the label line is a live region', (tester) async {
     final semantics = tester.ensureSemantics();
     for (final (countdown, label) in [
-      (_left(9), PlaybackPhaseLabel.imminent),
+      (secondsToScare(9), PlaybackPhaseLabel.imminent),
       (null, PlaybackPhaseLabel.noMore),
     ]) {
       await _pumpHero(tester, countdown);
@@ -130,11 +120,8 @@ void main() {
   testWidgets('AC-9: ScareCountdownHero', (tester) async {
     await expectRendersCleanly(
       tester,
-      const ScareCountdownHero(
-        phase: PlaybackPhase.noMoreWarnings,
-        countdown: null,
-      ),
-      find.text(PlaybackPhaseLabel.noMore.toUpperCase()),
+      heroInReadout(PlaybackStatus.playing, null),
+      find.text(PlaybackPhaseLabel.noMore),
     );
   });
 }

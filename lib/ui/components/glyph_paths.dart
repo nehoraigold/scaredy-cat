@@ -74,6 +74,23 @@ abstract final class GlyphPaths {
     ..arcToPoint(const Offset(7, 4.8), radius: _playCorner, clockwise: false)
     ..close();
 
+  /// Two `rect`s: x 6 and 13.6, y 5, 4.4 × 14, rx 1.6.
+  static Path pause() => Path()
+    ..addRRect(_pauseBar(6))
+    ..addRRect(_pauseBar(13.6));
+
+  static RRect _pauseBar(double left) => RRect.fromRectAndRadius(
+    Rect.fromLTWH(left, 5, 4.4, 14),
+    const Radius.circular(1.6),
+  );
+
+  /// `circle(12, 12, r 9)` and `M8 12.3l2.8 2.8L16 9.6`.
+  static Path checkCircle() => Path()
+    ..addOval(Rect.fromCircle(center: const Offset(12, 12), radius: 9))
+    ..moveTo(8, 12.3)
+    ..lineTo(10.8, 15.1)
+    ..lineTo(16, 9.6);
+
   /// `M1.5 1.5l6 6-6 6`, on a 9×15 view box.
   static Path rowChevron() => Path()
     ..moveTo(1.5, 1.5)

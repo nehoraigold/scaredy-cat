@@ -15,9 +15,8 @@ abstract final class AppSizes {
 
   /// The round glass back button in `ScreenHeader`.
   static const double backButton = 48;
-  static const double playbackControl = 72;
+  static const double playbackControl = 88;
   static const double playbackControlIcon = 40;
-  static const double progressBar = 6;
   static const double statusCardIcon = 32;
   static const double logoMark = 56;
   static const double logoHero = 120;
@@ -63,4 +62,19 @@ abstract final class AppSizes {
   /// Below this width, scaled with the text, the adjust-time buttons wrap to
   /// two rows of two.
   static const double adjustTimeButtonMinWidth = 64;
+
+  /// The timer ring on a 390-wide phone: its square box, the radius to the
+  /// middle of its stroke, the stroke, and the dot at its tip. A smaller box
+  /// scales all of them, and [timerReadout], like an SVG view box.
+  static const double timerRing = 350;
+  static const double timerRingRadius = 163;
+  static const double timerRingStroke = 12;
+  static const double timerDotRadius = 10;
+
+  /// The box for the label, countdown and elapsed time, centered in the
+  /// ring: the largest rectangle of the readout's shape inside the stroke.
+  static const Size timerReadout = Size(270, 160);
+
+  /// Below this, the timer ring stops shrinking and the space scrolls.
+  static const double timerRingMin = 240;
 }

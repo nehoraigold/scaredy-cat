@@ -1,10 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/adjust_time_row.dart';
+import 'package:scaredy_cat/ui/components/elapsed_line.dart';
 import 'package:scaredy_cat/ui/components/playback_control.dart';
 
 import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
+import '../components/adjust_time_row_finders.dart';
 import '../record_platform_messages.dart';
 import '../watch_movie.dart';
 
@@ -24,16 +25,11 @@ Future<void> _tickAt(WidgetTester tester, AppHarness app, int second) async {
   await tester.pumpAndSettle();
 }
 
-bool _isEnabled(WidgetTester tester, String label) => tester
-    .widget<FilledButton>(
-      find.ancestor(of: find.text(label), matching: find.byType(FilledButton)),
-    )
-    .enabled;
-
 List<bool> _states(WidgetTester tester) => [
-  for (final label in ['-30 s', '-15 s', '+15 s', '+30 s'])
-    _isEnabled(tester, label),
+  for (final label in adjustLabels) isAdjustEnabled(tester, label),
 ];
+
+Finder _elapsed(String time) => find.text('${ElapsedLine.label} $time');
 
 void main() {
   testWidgets('AC-3: a tap updates the time and countdown on the next frame', (
@@ -41,13 +37,13 @@ void main() {
   ) async {
     final app = await _watch(tester);
     await _tickAt(tester, app, 18);
-    expect(find.text('0:00:18'), findsOneWidget);
+    expect(_elapsed('0:00:18'), findsOneWidget);
     expect(find.text('00:42'), findsOneWidget);
 
     await tester.tap(find.text('+15 s'));
     await tester.pump();
 
-    expect(find.text('0:00:33'), findsOneWidget);
+    expect(_elapsed('0:00:33'), findsOneWidget);
     expect(find.text('00:27'), findsOneWidget);
     expect(app.clock.isRunning, isTrue);
   });
@@ -58,10 +54,10 @@ void main() {
     await tester.tap(find.byTooltip(PlaybackControl.pauseLabel));
     await tester.pump();
 
-    await tester.tap(find.text('-15 s'));
+    await tester.tap(find.text(adjustLabels[1]));
     await tester.pump();
 
-    expect(find.text('0:00:03'), findsOneWidget);
+    expect(_elapsed('0:00:03'), findsOneWidget);
     expect(app.clock.isRunning, isFalse);
     expect(find.byTooltip(PlaybackControl.playLabel), findsOneWidget);
   });

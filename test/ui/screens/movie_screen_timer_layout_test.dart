@@ -1,6 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/playback_control.dart';
+import 'package:scaredy_cat/ui/components/scare_countdown_hero.dart';
+import 'package:scaredy_cat/ui/components/timer_ring.dart';
 import 'package:scaredy_cat/ui/formatting/playback_phase_label.dart';
 
 import '../../fakes/scare_at.dart';
@@ -37,7 +39,7 @@ void _expectCountdownScaledDown(WidgetTester tester) {
 
 void _expectUnscrolledWithControlOnScreen(WidgetTester tester) {
   expect(tester.takeException(), isNull);
-  expect(topBlockPosition(tester).pixels, 0);
+  expectNothingScrolls(tester);
   expect(find.byType(PlaybackControl), findsOneWidget);
   expectFullyOnScreen(tester, find.byType(PlaybackControl));
 }
@@ -91,23 +93,27 @@ void main() {
     expect(find.byTooltip(PlaybackControl.playLabel), findsOneWidget);
   });
 
-  testWidgets('AC-5: at 2x text the whole top block fits unscrolled', (
+  testWidgets('AC-5, #202 AC-24, AC-27: at 2x text on 360×640 the header, '
+      'ring and h:mm:ss readout fit unscrolled, inside the readout box', (
     tester,
   ) async {
     useSurface(tester, phone);
 
     await _playAt42Seconds(tester);
 
-    expect(topBlockPosition(tester).pixels, 0);
-    expect(topBlockPosition(tester).maxScrollExtent, 0);
+    expectNothingScrolls(tester);
     expectFullyOnScreen(tester, find.text(_movie.title));
-    expectFullyOnScreen(
-      tester,
-      find.text(PlaybackPhaseLabel.next.toUpperCase()),
-    );
-    expectFullyOnScreen(tester, find.text(_countdown));
-    expectFullyOnScreen(tester, find.byType(LinearProgressIndicator));
-    expectFullyOnScreen(tester, find.text('0:00:42'));
+    expectFullyOnScreen(tester, find.byType(TimerRing));
+    final readout = tester.getRect(find.byType(ScareCountdownHero));
+    for (final text in [
+      find.text(PlaybackPhaseLabel.next),
+      find.text(_countdown),
+      find.text('Elapsed 0:00:42'),
+    ]) {
+      final rect = tester.getRect(text);
+      expect(readout.intersect(rect), rect, reason: '$text');
+    }
+    expectFullyOnScreen(tester, bottomBlock);
   });
 
   for (final scale in [1.0, 1.5, 2.0]) {

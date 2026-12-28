@@ -3,6 +3,7 @@ import 'package:scaredy_cat/ui/components/playback_control.dart';
 
 import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
+import '../components/adjust_time_row_finders.dart';
 import '../watch_movie.dart';
 
 /// The movie "ends" at its last scare, 2:00.
@@ -46,7 +47,12 @@ void main() {
     (tester) async {
       final app = await _watch(tester);
       await _tickAt(tester, app, 60);
-      const steps = {'-30 s': 30, '-15 s': 15, '+15 s': 30, '+30 s': 60};
+      final steps = {
+        adjustLabels[0]: 30,
+        adjustLabels[1]: 15,
+        adjustLabels[2]: 30,
+        adjustLabels[3]: 60,
+      };
 
       for (final (index, MapEntry(key: label, value: second))
           in steps.entries.indexed) {
@@ -61,7 +67,7 @@ void main() {
   testWidgets('AC-7: a disabled adjust button gives no haptic', (tester) async {
     final app = await _watch(tester);
 
-    await _tap(tester, find.text('-30 s'));
+    await _tap(tester, find.text(adjustLabels[0]));
 
     expect(app.tapFeedback.tapCount, 0);
     expect(app.clock.elapsed, Duration.zero);
@@ -105,7 +111,7 @@ void main() {
       await _tickAt(tester, app, 120);
       expect(app.alert.warned, hasLength(2));
 
-      await _tap(tester, find.text('-15 s'));
+      await _tap(tester, find.text(adjustLabels[1]));
 
       expect(app.tapFeedback.tapCount, 1);
       expect(app.alert.warned, hasLength(2));

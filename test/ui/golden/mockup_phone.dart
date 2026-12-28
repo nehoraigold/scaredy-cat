@@ -73,10 +73,14 @@ Movie _movie((String, String, int) row) {
   );
 }
 
-/// Pumps the app at [mockupPhone] size with the mockups' movies and insets.
-Future<AppHarness> pumpMockupPhone(WidgetTester tester) async {
+/// Pumps the app at [mockupPhone] size with the mockups' insets, and the
+/// mockups' movies unless [movies] is given.
+Future<AppHarness> pumpMockupPhone(
+  WidgetTester tester, {
+  List<Movie>? movies,
+}) async {
   fakeSystemInsets(tester, top: _statusBar, homeIndicator: _bottomInset);
-  final app = AppHarness([for (final row in _rows) _movie(row)]);
+  final app = AppHarness(movies ?? [for (final row in _rows) _movie(row)]);
   await app.pump(tester);
   await tester.pumpAndSettle();
   return app;

@@ -52,7 +52,7 @@ void main() {
     await _tapAndSettle(tester, 'Movies');
     await app.openMovie(tester, _movie.title);
 
-    expect(find.text('0:00:45'), findsOneWidget);
+    expect(find.text('Elapsed 0:00:45'), findsOneWidget);
     expect(_playback(tester).isPlaying, isTrue);
   });
 
@@ -80,12 +80,12 @@ void main() {
     await _tick(tester, app, seconds(50));
     await _tapAndSettle(tester, 'Movies');
     await app.openMovie(tester, _movie.title);
-    expect(find.text('0:00:30'), findsOneWidget);
+    expect(find.text('Elapsed 0:00:30'), findsOneWidget);
     expect(_playback(tester).isPlaying, isFalse);
 
     await tester.tap(find.byTooltip(PlaybackControl.playLabel));
     await _tick(tester, app, seconds(31));
-    expect(find.text('0:00:31'), findsOneWidget);
+    expect(find.text('Elapsed 0:00:31'), findsOneWidget);
   });
 
   testWidgets('AC-12: rapid Back, tab switches and reopen keep playback', (

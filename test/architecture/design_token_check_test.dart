@@ -45,7 +45,7 @@ const _forbiddenLines = [
 
 const _allowedLines = [
   'padding: const EdgeInsets.all(AppSpacing.md),',
-  'minHeight: AppSizes.progressBar,',
+  'minHeight: AppSizes.adjustTimeButtonHeight,',
   'width: double.infinity,',
   'color: Theme.of(context).colorScheme.primary,',
   'colorScheme: AppColorScheme.dark,',

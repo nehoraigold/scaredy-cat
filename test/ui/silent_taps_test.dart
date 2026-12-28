@@ -9,6 +9,7 @@ import 'package:scaredy_cat/ui/components/playback_control.dart';
 import '../fakes/platform_call_recorder.dart';
 import '../fakes/scare_at.dart';
 import 'app_harness.dart';
+import 'components/adjust_time_row_finders.dart';
 import 'find_back_button.dart';
 import 'watch_movie.dart';
 
@@ -35,7 +36,7 @@ Future<void> _tapThroughTheApp(WidgetTester tester, AppHarness app) async {
   await _tap(tester, find.byType(JumpScareTile).first);
   await watchMovie(tester);
   await _tap(tester, find.byTooltip(PlaybackControl.pauseLabel));
-  for (final label in ['+15 s', '+30 s', '-15 s', '-30 s']) {
+  for (final label in adjustLabels.reversed) {
     await _tap(tester, find.text(label));
   }
   await _tap(tester, screenBackButton);

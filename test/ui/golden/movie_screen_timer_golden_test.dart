@@ -7,16 +7,22 @@ import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
 import '../watch_movie.dart';
 import 'golden_test_case.dart';
+import 'mockup_phone.dart';
 
-/// The second scare is past a third of the way, so the bar shows clearly.
+/// The second scare is past a third of the way, so the ring shows clearly.
 final _scares = [seconds(5), seconds(65)];
 
 final _movie = movieWithScaresAt('The Haunting', _scares, runtime: _runtime);
 
-/// The same scares with no runtime: the bar runs to the last scare.
+/// The same scares with no runtime: the ring runs to the last scare.
 final _noRuntime = movieWithScaresAt('The Haunting', _scares);
 
-/// Past the last scare, so the bar is still short of full after it.
+/// A scare more than an hour in, so the countdown reads h:mm:ss.
+final _long = movieWithScaresAt('The Haunting', [
+  const Duration(hours: 1, minutes: 23, seconds: 45),
+]);
+
+/// Past the last scare, so the ring is still short of full after it.
 final _runtime = seconds(90);
 
 final _afterLastScare = seconds(75);
@@ -39,38 +45,48 @@ Future<void> _playTo(
   await tester.pumpAndSettle();
 }
 
+/// The timer states at the mockups' size and 1x text (#202 AC-47). The
+/// drawn ones, with the mockups' content, are in
+/// `timer_mockup_compare_golden_test.dart`.
 void main() {
   testGolden(
-    '#105 AC-6, #132 AC-13: playing, the bar runs to the runtime',
+    '#105 AC-6, #202 AC-15: playing, the ring runs to the runtime',
     goldenFile: 'goldens/movie_screen_playing.png',
+    surface: mockupPhone,
     subject: _screen,
     pumpState: (tester) => _playTo(tester, seconds(23)),
   );
 
   testGolden(
-    '#105 AC-6: imminent, the countdown is red and says Jump scare now',
+    '#105 AC-6, #202 AC-16: imminent, red countdown and label, lilac dot',
     goldenFile: 'goldens/movie_screen_imminent.png',
+    surface: mockupPhone,
     subject: _screen,
     pumpState: (tester) => _playTo(tester, seconds(58)),
   );
 
   testGolden(
-    '#132 AC-13: after the last scare with a runtime, the bar is not full',
+    '#132 AC-13, #202 AC-19: no more warnings with a runtime, the ring is '
+    'not full',
     goldenFile: 'goldens/movie_screen_after_last_scare.png',
+    surface: mockupPhone,
     subject: _screen,
     pumpState: (tester) => _playTo(tester, _afterLastScare),
   );
 
   testGolden(
-    '#132 AC-13: after the last scare with no runtime, the bar is full',
+    '#132 AC-13: after the last scare with no runtime, the ring is full',
     goldenFile: 'goldens/movie_screen_after_last_scare_no_runtime.png',
+    surface: mockupPhone,
     subject: _screen,
     pumpState: (tester) => _playTo(tester, _afterLastScare, movie: _noRuntime),
   );
 
   testGolden(
-    '#106 AC-9: paused, the label says Paused and the control shows play',
+    '#106 AC-9, #202 AC-17: paused, the label says Paused and the control '
+    'shows play',
     goldenFile: 'goldens/movie_screen_paused.png',
+    surface: mockupPhone,
     subject: _screen,
     pumpState: (tester) async {
       await _playTo(tester, seconds(23));
@@ -80,9 +96,18 @@ void main() {
   );
 
   testGolden(
-    '#106 AC-9, #132 AC-13: finished, a check, Back to movies, a full bar',
+    '#106 AC-9, #202 AC-18: finished, a check, Back to movies, a full ring',
     goldenFile: 'goldens/movie_screen_finished.png',
+    surface: mockupPhone,
     subject: _screen,
     pumpState: (tester) => _playTo(tester, _runtime),
+  );
+
+  testGolden(
+    '#202 AC-23: an h:mm:ss countdown fits inside the ring',
+    goldenFile: 'goldens/movie_screen_countdown_hours.png',
+    surface: mockupPhone,
+    subject: _screen,
+    pumpState: (tester) => _playTo(tester, Duration.zero, movie: _long),
   );
 }

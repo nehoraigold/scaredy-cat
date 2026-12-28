@@ -51,7 +51,7 @@ void main() {
 
       await tapPlaybackControl(tester);
       await tickTo(tester, app, _runtime);
-      expect(find.text('THE MOVIE IS OVER'), findsOneWidget);
+      expect(find.text('The movie is over'), findsOneWidget);
       expect(_visibleLogo, findsNothing);
     });
   });

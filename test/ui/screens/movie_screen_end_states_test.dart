@@ -49,7 +49,7 @@ void main() {
 
     useLargeTextOnPhone(tester);
     await tester.pumpAndSettle();
-    expect(find.text('PAUSED'), findsOneWidget);
+    expect(find.text('Paused'), findsOneWidget);
     expect(tester.takeException(), isNull);
 
     // At 2x text the control can sit below the fold, out of a tap's reach.

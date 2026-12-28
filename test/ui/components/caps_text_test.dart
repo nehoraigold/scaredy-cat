@@ -1,10 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/application/playback_phase.dart';
+import 'package:scaredy_cat/application/playback_status.dart';
 import 'package:scaredy_cat/ui/components/caps_text.dart';
 import 'package:scaredy_cat/ui/components/scare_countdown_hero.dart';
+import 'package:scaredy_cat/ui/formatting/playback_phase_label.dart';
 
 import 'component_harness.dart';
+import 'scare_countdown_hero_harness.dart';
 
 void main() {
   testWidgets('shows upper case and is read as written', (tester) async {
@@ -39,21 +41,18 @@ void main() {
     semantics.dispose();
   });
 
-  testWidgets('the countdown hero label uses CapsText', (tester) async {
-    await pumpComponent(
-      tester,
-      const ScareCountdownHero(
-        phase: PlaybackPhase.noMoreWarnings,
-        countdown: null,
-      ),
-    );
+  testWidgets('#202 AC-21: the countdown hero label is sentence case, not '
+      'CapsText', (tester) async {
+    await pumpHero(tester, PlaybackStatus.playing, null);
 
+    expect(find.text(PlaybackPhaseLabel.noMore), findsOneWidget);
+    expect(find.text(PlaybackPhaseLabel.noMore.toUpperCase()), findsNothing);
     expect(
       find.descendant(
         of: find.byType(ScareCountdownHero),
         matching: find.byType(CapsText),
       ),
-      findsOneWidget,
+      findsNothing,
     );
   });
 }

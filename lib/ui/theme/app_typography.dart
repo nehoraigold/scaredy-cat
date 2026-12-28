@@ -56,10 +56,16 @@ abstract final class AppTypography {
   /// doesn't jitter as it ticks.
   static const TextStyle countdown = TextStyle(
     fontFamily: displayFamily,
-    fontSize: 72,
-    fontWeight: FontWeight.w600,
+    fontSize: 100,
+    fontWeight: FontWeight.w700,
+    letterSpacing: -1,
+    height: 1.12,
     fontFeatures: [FontFeature.tabularFigures()],
   );
+
+  /// [countdown] from an hour up: `h:mm:ss` is about a third wider than
+  /// `mm:ss`, so it's smaller to fit inside the timer ring unscaled.
+  static final TextStyle countdownLong = countdown.copyWith(fontSize: 76);
 
   /// The now-playing bar's time, with tabular figures like [countdown].
   static const TextStyle countdownCompact = TextStyle(
