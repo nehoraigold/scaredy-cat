@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/glass_tab.dart';
-import 'package:scaredy_cat/ui/components/sliding_tab_pill.dart';
+import 'package:scaredy_cat/ui/components/sliding_pill.dart';
 import 'package:scaredy_cat/ui/navigation/glass_tab_bar.dart';
 import 'package:scaredy_cat/ui/screens/movies_screen.dart';
 import 'package:scaredy_cat/ui/screens/settings_screen.dart';
@@ -24,7 +24,7 @@ bool isShown(String tab) => find.byType(tabScreens[tab]!).evaluate().isNotEmpty;
 
 Rect pillRect(WidgetTester tester) => tester.getRect(
   find.descendant(
-    of: find.byType(SlidingTabPill),
+    of: find.byType(SlidingPill),
     matching: find.byType(DecoratedBox),
   ),
 );
