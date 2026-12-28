@@ -79,6 +79,24 @@ abstract final class AppTypography {
     letterSpacing: 0,
   );
 
+  /// A stats cell's number on Movie.
+  static const TextStyle statNumber = TextStyle(
+    fontFamily: displayFamily,
+    fontSize: 32,
+    height: 1.1,
+    fontWeight: FontWeight.w700,
+    letterSpacing: 0,
+  );
+
+  /// The Switch movie sheet's heading.
+  static const TextStyle sheetHeading = TextStyle(
+    fontFamily: displayFamily,
+    fontSize: 25,
+    height: _displayLineBox,
+    fontWeight: FontWeight.w700,
+    letterSpacing: -0.4,
+  );
+
   /// From this text scale, layouts switch to their compact large-text variant.
   static const double largeTextScale = 1.5;
 

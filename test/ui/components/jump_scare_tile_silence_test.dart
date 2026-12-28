@@ -7,8 +7,7 @@ import '../../fakes/scare_at.dart';
 import '../material_app_harness.dart';
 
 void main() {
-  // No app theme here: ExpansionTile's own default would beat it anyway, so
-  // the tile must turn feedback off itself.
+  // No app theme here, so the tile must turn feedback off itself.
   testWidgets('AC-4: a scare tile turns feedback off and taps silently', (
     tester,
   ) async {
@@ -19,7 +18,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(
-      tester.widget<ExpansionTile>(find.byType(ExpansionTile)).enableFeedback,
+      tester.widget<InkWell>(find.byType(InkWell)).enableFeedback,
       isFalse,
     );
     expect(calls.sounds, 0);

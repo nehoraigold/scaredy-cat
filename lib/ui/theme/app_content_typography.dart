@@ -29,6 +29,43 @@ abstract final class AppContentTypography {
     letterSpacing: 0,
   );
 
+  /// A jump scare row's time, with tabular figures so the times line up, and
+  /// its type label.
+  static const TextStyle scareTime = TextStyle(
+    fontSize: 18,
+    height: 21 / 18,
+    fontWeight: FontWeight.w600,
+    letterSpacing: 0,
+    fontFeatures: [FontFeature.tabularFigures()],
+  );
+
+  static const TextStyle scareType = TextStyle(
+    fontSize: 16,
+    height: 19 / 16,
+    fontWeight: FontWeight.w400,
+    letterSpacing: 0,
+  );
+
+  /// The label under a stats cell's number on Movie: the same type as a
+  /// row's detail.
+  static const TextStyle statLabel = rowDetail;
+
+  /// The hint under Watch Movie.
+  static const TextStyle hint = TextStyle(
+    fontSize: 15,
+    height: 1.4,
+    fontWeight: FontWeight.w400,
+    letterSpacing: 0,
+  );
+
+  /// The Switch movie sheet's body.
+  static const TextStyle sheetBody = TextStyle(
+    fontSize: 17,
+    height: 1.45,
+    fontWeight: FontWeight.w400,
+    letterSpacing: 0,
+  );
+
   /// A loading, error or empty state's detail, under
   /// `AppTypography.statusTitle`.
   static const TextStyle statusDetail = TextStyle(

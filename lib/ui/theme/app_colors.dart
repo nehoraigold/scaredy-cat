@@ -81,4 +81,13 @@ abstract final class AppColors {
   /// The secondary button's fill and edge.
   static const Color secondaryFill = Color(0x17D4B5F7);
   static const Color secondaryEdge = Color(0x47D4B5F7);
+
+  /// The Switch movie sheet: its fill top to bottom, its top-edge light, its
+  /// upward shadow, its body text, and the scrim over the screen behind it.
+  static const Color sheetTop = Color(0xFF321D4D);
+  static const Color sheetBottom = Color(0xFF1D1130);
+  static const Color sheetHighlight = Color(0x2EEBDBF9);
+  static const Color sheetShadow = Color(0x80000000);
+  static const Color sheetBody = Color(0xFFCFC3DF);
+  static const Color scrim = Color(0xA8040208);
 }

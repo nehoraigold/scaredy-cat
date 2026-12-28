@@ -98,6 +98,16 @@ void main() {
     );
   });
 
+  test("#201 AC-42: the sheet's body and heading reach 4.5:1 on its "
+      'lightest stop', () {
+    final sheetTop = AppGradients.sheet.colors.first;
+
+    for (final text in [AppSurfaceColors.sheetBody, _scheme.onSurface]) {
+      expect(contrastRatio(text, sheetTop), greaterThanOrEqualTo(_textMinimum));
+    }
+    expect(sheetTop, const Color(0xFF321D4D));
+  });
+
   test('#199 AC-21: the violet fill is a fill only, at 3:1 on surface', () {
     final ratio = contrastRatio(_scheme.primary, _scheme.surface);
 

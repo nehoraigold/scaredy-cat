@@ -123,6 +123,9 @@ void main() {
         AppGlyph.back: 2.4,
         AppGlyph.play: null,
         AppGlyph.rowChevron: 2.2,
+        AppGlyph.expand: 2.4,
+        AppGlyph.collapse: 2.4,
+        AppGlyph.scareWarning: 1.9,
       },
     );
     for (final glyph in AppGlyph.values) {

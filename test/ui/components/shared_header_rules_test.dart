@@ -19,7 +19,7 @@ const _redesigned = [
 
 /// The screens that start with `ScreenHeader` so far; Ready joins in #203.
 const _headerScreens = [
-  'ui/screens/movie_screen.dart',
+  'ui/screens/movie_screen/movie_idle_layout.dart',
   'ui/screens/movie_screen/movie_timer_layout.dart',
 ];
 
@@ -60,7 +60,7 @@ void main() {
 
   test('#217 AC-6: the Watch Movie and Start buttons draw the Play glyph', () {
     for (final path in [
-      'ui/screens/movie_screen.dart',
+      'ui/screens/movie_screen/movie_idle_layout.dart',
       'ui/screens/ready_screen.dart',
     ]) {
       expect(_sources[path], contains('glyph: AppGlyph.play'), reason: path);

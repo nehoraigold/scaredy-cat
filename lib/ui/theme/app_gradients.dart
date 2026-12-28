@@ -30,6 +30,13 @@ abstract final class AppGradients {
     colors: [AppColors.surfaceHigh, AppColors.surface],
   );
 
+  /// The Switch movie sheet.
+  static const Gradient sheet = LinearGradient(
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    colors: [AppColors.sheetTop, AppColors.sheetBottom],
+  );
+
   static const Gradient primaryButton = LinearGradient(
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,

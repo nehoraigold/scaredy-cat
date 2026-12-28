@@ -1,6 +1,7 @@
 /// Spacing tokens: the spacing scale and the layout roles built on it. The
 /// values live only here: `docs/DESIGN.md` describes what each role is for.
 abstract final class AppSpacing {
+  static const double none = 0;
   static const double xs = 4;
   static const double sm = 8;
   static const double md = 16;
@@ -78,4 +79,27 @@ abstract final class AppSpacing {
   static const double statusTop = 110;
   static const double statusGap = 16;
   static const double statusDetailGap = 8;
+
+  /// On Movie: from the header to the stats card, from Watch Movie to its
+  /// hint and in from the hint's sides, and inside a stats cell above and
+  /// below and between its number and label.
+  static const double headerBottom = 22;
+  static const double hintTop = 12;
+  static const double hintInset = 24;
+  static const double statVertical = 16;
+  static const double statGap = 2;
+
+  /// In a jump scare row: between its glyphs and texts.
+  static const double scareRowGap = 14;
+
+  /// The Switch movie sheet: from the screen's sides and bottom, inside its
+  /// top, sides and bottom, between its blocks, in from the text's sides,
+  /// and extra below the body.
+  static const double sheetEdge = 8;
+  static const double sheetTop = 28;
+  static const double sheetSide = 20;
+  static const double sheetBottom = 24;
+  static const double sheetGap = 14;
+  static const double sheetTextInset = 4;
+  static const double sheetBodyBottom = 8;
 }

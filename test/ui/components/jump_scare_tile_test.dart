@@ -2,6 +2,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/domain/jump_scare.dart';
 import 'package:scaredy_cat/domain/jump_scare_type.dart';
+import 'package:scaredy_cat/ui/components/app_glyph.dart';
+import 'package:scaredy_cat/ui/components/glyph_icon.dart';
 import 'package:scaredy_cat/ui/components/jump_scare_tile.dart';
 import 'package:scaredy_cat/ui/formatting/format_duration.dart';
 
@@ -42,26 +44,27 @@ void _expectHidden(String description) {
   expect(find.bySemanticsLabel(description), findsNothing);
 }
 
+Finder _glyph(AppGlyph glyph) => find.byWidgetPredicate(
+  (widget) => widget is GlyphIcon && widget.glyph == glyph,
+);
+
 void _expectChevron({required bool isExpanded}) {
-  final up = find.byIcon(JumpScareTile.expandedIcon);
-  final down = find.byIcon(JumpScareTile.collapsedIcon);
+  final up = _glyph(JumpScareTile.expandedGlyph);
+  final down = _glyph(JumpScareTile.collapsedGlyph);
   expect(up, isExpanded ? findsOneWidget : findsNothing);
   expect(down, isExpanded ? findsNothing : findsOneWidget);
 }
 
 void main() {
-  testWidgets('#104 AC-16: time and type are separate texts with an icon', (
-    tester,
-  ) async {
+  testWidgets('#104 AC-16, #201: time and type are separate texts with the '
+      'scare glyph', (tester) async {
     await _pumpTiles(tester, [_doorSlam, _mirror, _silent]);
 
     expect(find.text('0:01:05'), findsOneWidget);
     expect(find.text('Major'), findsOneWidget);
-    expect(find.byIcon(Icons.bolt_rounded), findsOneWidget);
     expect(find.text('Minor'), findsOneWidget);
-    expect(find.byIcon(Icons.warning_amber_rounded), findsOneWidget);
     expect(find.text('Unknown'), findsOneWidget);
-    expect(find.byIcon(Icons.help_outline_rounded), findsOneWidget);
+    expect(_glyph(AppGlyph.scareWarning), findsNWidgets(3));
   });
 
   testWidgets('#104 AC-17 and AC-2: a fresh tile hides its description', (
@@ -110,11 +113,6 @@ void main() {
     final semantics = tester.ensureSemantics();
     await _pumpTiles(tester, [_doorSlam]);
 
-    final icon = find.byIcon(Icons.bolt_rounded);
-    expect(
-      find.ancestor(of: icon, matching: find.byType(ExcludeSemantics)),
-      findsOneWidget,
-    );
     expect(find.bySemanticsLabel(RegExp('Major')), findsOneWidget);
     semantics.dispose();
   });

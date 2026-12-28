@@ -74,7 +74,7 @@ void main() {
 
     final tiles = find.descendant(
       of: find.byType(ScareSummary),
-      matching: find.byType(DecoratedBox),
+      matching: find.byType(MergeSemantics),
     );
     expect(tiles, findsNWidgets(3));
     final heights = tiles
