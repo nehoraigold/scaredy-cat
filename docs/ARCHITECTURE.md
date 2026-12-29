@@ -108,7 +108,7 @@ Widgets in lib/ui/components/ take data and callbacks through their constructors
 
 Settings is a menu of SettingsAreas built once at startup by SettingsMenu.of from settingsAreaBuilders and the SettingsPlatform, and each area opens the shared SettingsAreaScreen; an area or setting never changes the menu or that screen, values persist only through the PreferenceStore built in main.dart, a failed read means the default, and a failed write reverts the value and is reported only through SettingsSaveStatus (why: #71, #247).
 
-An on/off setting's state holder extends StoredChoice, the one implementation of the save contract and its load and save races (why: #250).
+A setting's state holder extends StoredChoice with its PreferenceFormat, the one implementation of the save contract and its load and save races (why: #250, #72).
 
 A setting's "follow the default" option (such as Auto) is stored as no value, through StoredChoice.choose(value: null) and PreferenceStore.remove, never as a third stored value, so earlier choices load unchanged (why: #305).
 
@@ -148,7 +148,9 @@ Jump scare order is known only to JumpScareSchedule; UI lists scares through Jum
 
 Elapsed playback time comes from a monotonic clock behind PlaybackClock, plus wall-clock time the device slept or the app was suspended while running. Ticks only trigger re-evaluation, and PlaybackController warns once for the scares crossed since its last check, but never for one more than DueJumpScare.lateLimit in the past (why: #5, #69).
 
-Moving playback goes only through `PlaybackController.adjustBy`, clamped by `PlaybackRange` to 0..`MovieEnd.timelineEnd` (the movie's end when known, otherwise the last jump scare), and a move onto `MovieEnd.time` finishes the movie; it sets the alert boundary to the new position, so scares at or before it never alert and scares after it alert once when reached (why: #109, #251).
+A jump scare warns WarningLeadTime before it: only WarnedScares decides which scares are due, from the lead PlaybackController reads at each check, so a warned scare never warns again, a scare whose lead window has started warns at once, DueJumpScare.lateLimit counts from the scare, and the countdown still runs to the scare (why: #72).
+
+Moving playback goes only through `PlaybackController.adjustBy`, clamped by `PlaybackRange` to 0..`MovieEnd.timelineEnd` (the movie's end when known, otherwise the last jump scare), and a move onto `MovieEnd.time` finishes the movie; it moves WarnedScares: forward to the new position and warns at once for unwarned scares within the lead after it, back to the new position plus the lead, so scares at or before it never alert and scares after it alert once when reached (why: #109, #251, #72).
 
 The time to the next jump scare and whether it is imminent come only from `ScareCountdown`, and timer progress only from `ProgressSpan`, which runs to `MovieEnd.timelineEnd`; widgets never subtract scare times or compare against the threshold (why: #105, #132).
 
