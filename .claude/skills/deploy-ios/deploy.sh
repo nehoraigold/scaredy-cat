@@ -1,10 +1,16 @@
 #!/usr/bin/env bash
 # Builds ScaredyCat for iOS and installs it on the owner's iPhone.
-# Usage: deploy.sh [PR number]   (default: the latest origin/main)
+# Usage: deploy.sh [PR number] [--backend-url <url>]
+#   PR number      default: the latest origin/main
+#   --backend-url  default: `git config scaredycat.backendUrl`, or the bundled movie data if that isn't set.
+#                  Pass '' to use the bundled movie data anyway.
 set -euo pipefail
 
 readonly BUNDLE_ID='com.nehoraigold.scaredycat'
+readonly BACKEND_URL_SETTING='scaredycat.backendUrl'
 work_dir=''
+pr=''
+backend_url=''
 
 fail() {
   echo "ERROR [$1]: $2" >&2
@@ -15,6 +21,31 @@ clean_up() {
   [[ -n "$work_dir" ]] || return 0
   git worktree remove --force "$work_dir/app" 2>/dev/null || true
   rm -rf "$work_dir"
+}
+
+parse_arguments() {
+  backend_url="$(git config --get "$BACKEND_URL_SETTING" || true)"
+  while [[ $# -gt 0 ]]; do
+    case "$1" in
+      --backend-url)
+        [[ $# -ge 2 ]] || fail usage '--backend-url needs a value'
+        backend_url="$2"
+        shift 2
+        ;;
+      *)
+        [[ -z "$pr" && "$1" =~ ^[0-9]+$ ]] || fail usage 'expected [PR number] [--backend-url <url>]'
+        pr="$1"
+        shift
+        ;;
+    esac
+  done
+}
+
+# The app refuses to start with an invalid URL (see BackendUri), so catch that before the long build.
+check_backend_url() {
+  [[ -n "$backend_url" ]] || return 0
+  [[ "$backend_url" =~ ^https://[^/?#[:space:]]+(/[^?#[:space:]]*)?$ && ! "$backend_url" =~ /v[0-9]+/*$ ]] ||
+    fail backend-url 'expected only the backend address: https://<host>/, with no query, fragment or /v1'
 }
 
 check_tools() {
@@ -54,13 +85,12 @@ find_iphone() {
 # Prints the commit to build. A fork's PR would run an outsider's code on this Mac, so it's refused.
 # Bash drops `set -e` inside $(...), so each fetch needs its own check.
 resolve_commit() {
-  local pr="$1" head is_fork
+  local head is_fork
   if [[ -z "$pr" ]]; then
     git fetch -q origin main || fail fetch "can't fetch main"
     git rev-parse origin/main
     return
   fi
-  [[ "$pr" =~ ^[0-9]+$ ]] || fail usage 'expected a PR number'
   read -r head is_fork < <(gh pr view "$pr" --json headRefOid,isCrossRepository \
     --jq '"\(.headRefOid) \(.isCrossRepository)"') || fail pr "can't read PR #$pr"
   [[ "$is_fork" == false ]] || fail fork-pr "PR #$pr comes from a fork"
@@ -85,6 +115,7 @@ build_app() {
   run_logged "$log" fvm install "$version"
   run_logged "$log" fvm spawn "$version" pub get --enforce-lockfile
   run_logged "$log" fvm spawn "$version" build ios --release --config-only \
+    --dart-define=BACKEND_URL="$backend_url" \
     --dart-define=APP_VERSION="$app_version" \
     --dart-define=GIT_COMMIT="$(git rev-parse --short=7 HEAD)" \
     --dart-define=BUILD_TIME="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
@@ -121,16 +152,19 @@ launch_app() {
 main() {
   local udid commit log
   cd "$(git rev-parse --show-toplevel)"
+  parse_arguments "$@"
+  check_backend_url
   check_tools
   check_ios_platform
   check_certificate
   work_dir="$(mktemp -d)"
   trap clean_up EXIT
   udid="$(find_iphone)"
-  commit="$(resolve_commit "${1:-}")"
+  commit="$(resolve_commit)"
   log="$(mktemp -t deploy-ios)"
   git worktree add -q --detach "$work_dir/app" "$commit"
   echo "BUILDING: $(git log -1 --format='%h %s' "$commit")"
+  echo "MOVIE DATA: ${backend_url:-bundled}"
   (cd "$work_dir/app" && build_app "$udid" "$log")
   install_app "$udid" "$work_dir/derived/Build/Products/Release-iphoneos/Runner.app" "$log"
   launch_app "$udid"
