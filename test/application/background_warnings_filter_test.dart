@@ -15,8 +15,8 @@ BackgroundWarningsRig _hiddenRig(ScareFilter filter) {
       90: JumpScareType.unknown,
     }),
   );
-  rig.playback.scareFilter.value = filter;
-  rig.playback.controller.start();
+  rig.playback.scareFilter = filter;
+  rig.playback.play();
   rig.visibility.hide();
   return rig;
 }
@@ -32,7 +32,7 @@ void main() {
     final rig = _hiddenRig(ScareFilter.all);
     expect(rig.scheduler.pending, hasLength(3));
 
-    rig.playback.scareFilter.value = ScareFilter.majorOnly;
+    rig.playback.scareFilter = ScareFilter.majorOnly;
 
     expect(rig.scheduler.scheduled, hasLength(2));
     expect(rig.scheduler.pending, rig.momentsOf([seconds(30), seconds(90)]));
@@ -41,7 +41,7 @@ void main() {
   test('AC-16: switching back to All scares reschedules the minor one', () {
     final rig = _hiddenRig(ScareFilter.majorOnly);
 
-    rig.playback.scareFilter.value = ScareFilter.all;
+    rig.playback.scareFilter = ScareFilter.all;
 
     expect(rig.scheduler.scheduled, hasLength(2));
     expect(
@@ -53,7 +53,7 @@ void main() {
   test('AC-16: no filter change means no extra reschedule', () {
     final rig = _hiddenRig(ScareFilter.majorOnly);
 
-    rig.playback.scareFilter.value = ScareFilter.majorOnly;
+    rig.playback.scareFilter = ScareFilter.majorOnly;
     for (var second = 1; second <= 20; second++) {
       rig.tickAt(seconds(second));
     }

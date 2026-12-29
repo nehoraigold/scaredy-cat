@@ -16,7 +16,7 @@ void main() {
     expect(app.backgroundWarningScheduler.calls, [null]);
   });
 
-  testWidgets('a playing movie is scheduled when the app hides', (
+  testWidgets('AC-6: a playing movie is scheduled when the app hides', (
     tester,
   ) async {
     final app = AppHarness([_movie]);
