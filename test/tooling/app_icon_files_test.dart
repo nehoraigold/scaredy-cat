@@ -2,13 +2,20 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:scaredy_cat/ui/theme/app_colors.dart';
 
 import 'png_image.dart';
 
-/// AppColors.background as opaque 0xRRGGBBAA.
-const _background = 0x08090DFF;
-const _backgroundHex = '#08090D';
+final _argb = AppColors.background.toARGB32();
+
+/// AppColors.background as 0xRRGGBBAA, the order [PngImage.rgbaAt] returns.
+final _background = (_argb << 8 | _argb >>> 24) & 0xFFFFFFFF;
+
+/// AppColors.background as the `#RRGGBB` the native files use.
+final _backgroundHex =
+    '#${(_argb & 0xFFFFFF).toRadixString(16).padLeft(6, '0').toUpperCase()}';
 const _source = 'tool/app_icon';
+const _config = '$_source/flutter_launcher_icons.yaml';
 const _androidRes = 'android/app/src/main/res';
 const _iosIcons = 'ios/Runner/Assets.xcassets/AppIcon.appiconset';
 const _densities = ['mdpi', 'hdpi', 'xhdpi', 'xxhdpi', 'xxxhdpi'];
@@ -62,34 +69,59 @@ bool _paintsOutsideMaskableCircle(PngImage png) {
 }
 
 void main() {
-  testWidgets('#159 AC-16: the icon sources are 1024 px, opaque and safe', (
-    tester,
-  ) async {
+  test('#376 AC-1: the expected colour comes from AppColors.background', () {
+    expect(_background, 0x08060CFF);
+    expect(_backgroundHex, '#08060C');
+  });
+
+  test('#376 AC-3: the icon config uses only the background colour', () {
+    final config = _read(_config)
+        .split('\n')
+        .where((line) => !line.trimLeft().startsWith('#'))
+        .join('\n');
+    final hexes = RegExp(r'#[0-9A-Fa-f]{6}\b').allMatches(config);
+
+    expect(hexes.map((match) => match[0]), [
+      _backgroundHex,
+      _backgroundHex,
+      _backgroundHex,
+    ], reason: _config);
+    for (final key in [
+      'adaptive_icon_background',
+      'background_color',
+      'theme_color',
+    ]) {
+      expect(config, contains('$key: "$_backgroundHex"'), reason: key);
+    }
+  });
+
+  testWidgets('#159 AC-16, #376 AC-2: the icon sources are 1024 px, '
+      'opaque and safe', (tester) async {
     await tester.runAsync(() async {
       final icon = await PngImage.read('$_source/icon.png');
       final foreground = await PngImage.read('$_source/icon_foreground.png');
 
       expect([icon.width, icon.height], [1024, 1024]);
-      expect(_corners(icon), everyElement(_background));
+      expect(_corners(icon), everyElement(_background), reason: 'icon.png');
       expect([foreground.width, foreground.height], [1024, 1024]);
       expect(_corners(foreground).map((pixel) => pixel & 0xFF), [0, 0, 0, 0]);
       expect(_paintsOutsideSafeZone(foreground), isFalse);
     });
   });
 
-  testWidgets('the web icon source keeps the cat in the maskable circle', (
-    tester,
-  ) async {
+  testWidgets('#376 AC-2: the web icon source keeps the cat in the maskable '
+      'circle', (tester) async {
     await tester.runAsync(() async {
       final web = await PngImage.read('$_source/icon_web.png');
 
       expect([web.width, web.height], [1024, 1024]);
-      expect(_corners(web), everyElement(_background));
+      expect(_corners(web), everyElement(_background), reason: 'icon_web.png');
       expect(_paintsOutsideMaskableCircle(web), isFalse);
     });
   });
 
-  test('#159 AC-17: Android has the adaptive icon and every density', () {
+  test('#159 AC-17, #376 AC-4, AC-8: Android has the adaptive icon and '
+      'every density', () {
     final adaptive = _read('$_androidRes/mipmap-anydpi-v26/ic_launcher.xml');
     expect(adaptive, contains('@color/ic_launcher_background'));
     expect(adaptive, contains('@drawable/ic_launcher_foreground'));
@@ -106,9 +138,20 @@ void main() {
     }
   });
 
-  testWidgets('#159 AC-18: every iOS icon exists and has no alpha', (
+  testWidgets('#376 AC-8: the legacy Android icons use the background colour', (
     tester,
   ) async {
+    await tester.runAsync(() async {
+      for (final density in _densities) {
+        final legacy = '$_androidRes/mipmap-$density/ic_launcher.png';
+        final png = await PngImage.read(legacy);
+        expect(_corners(png), everyElement(_background), reason: legacy);
+      }
+    });
+  });
+
+  testWidgets('#159 AC-18, #376 AC-7: every iOS icon exists, has no alpha '
+      'and uses the background colour', (tester) async {
     final contents =
         jsonDecode(_read('$_iosIcons/Contents.json')) as Map<String, Object?>;
     final images = (contents['images']! as List<Object?>)
@@ -126,9 +169,8 @@ void main() {
     });
   });
 
-  testWidgets('#159 AC-19: the web icons and manifest use #08090D', (
-    tester,
-  ) async {
+  testWidgets('#159 AC-19, #376 AC-5, AC-6: the web icons and manifest use '
+      'the background colour', (tester) async {
     final manifest =
         jsonDecode(_read('web/manifest.json')) as Map<String, Object?>;
     expect(manifest['background_color'], _backgroundHex);
