@@ -194,7 +194,7 @@ Whether a movie is over comes only from `MovieEnd`: its optional runtime, never 
 
 ## System
 
-The app is a client only. Movie data comes from `assets/movies.json`, bundled with the app, or from a separate backend when the build sets `BACKEND_URL` (why: #37). Everything that touches the platform (network, assets, time, haptics, notifications) sits behind a domain interface.
+The app is a client only. Movie data comes from `assets/movies.json`, bundled with the app, or from a separate backend when the build sets `BACKEND_URL` (why: #37). Everything that touches the platform (network, assets, storage, time, haptics, notifications) sits behind a domain interface.
 
 ```mermaid
 flowchart LR
@@ -204,6 +204,7 @@ flowchart LR
         bundled[(assets/movies.json<br/>bundled in the app)]
         haptics[[Vibration motor]]
         notifications[[OS notifications]]
+        saved[(Last good movie list<br/>app support file, or browser storage on web)]
     end
     backend[(Movie backend<br/>separate repo)]
     config{{"BACKEND_URL (optional)<br/>--dart-define at build time"}}
@@ -212,6 +213,7 @@ flowchart LR
     app -- reads when BACKEND_URL is unset --> bundled
     app -- GET /v1/movies over HTTPS --> backend
     backend -- JSON: movies and jump scare times --> app
+    app -- saves each good download, shows it at launch --> saved
     app -- vibrates at each jump scare --> haptics
     app -- schedules warnings while hidden and playing --> notifications
     haptics -. feels it .-> viewer
@@ -230,6 +232,8 @@ Movie data, bundled or from the backend, is an object whose "movies" key (define
 The backend URL is build-time configuration (--dart-define=BACKEND_URL) holding only the backend's address, checked by BackendUri.parse at startup: HTTPS only, absolute, with a host, no query or fragment, and no version path segment. A set but invalid value fails fast (why: #4, #292).
 
 Each backend API version has one home in lib/data/ (MovieApiV1: its path and its decoder) and nothing outside lib/data/ names it; within a version only optional fields are added, the decoder ignores unknown keys, and a saved movie list keeps the version that wrote it and is read only through that version's decoder (why: #292).
+
+In backend builds the movie list on screen changes only through MovieListController.load (launch, Try again) and showLatest (reopen, via MovieListReopenRefresh); a download is saved, through MoviePayloadStore, only by SavingMovieListDecoder after it decodes, an automatic download is held until the next reopen, and the bundled list is never a fallback (why: #327).
 
 Build info (APP_VERSION, GIT_COMMIT, BUILD_TIME) is build-time configuration parsed only by BuildInfoDefines into one BuildInfo provided at the root; an unset or invalid value shows as unknown and never fails startup, and only BuildInfoLines words it (why: #204).
 

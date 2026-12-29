@@ -55,4 +55,28 @@ void main() {
       });
     }
   });
+
+  group('guard', () {
+    const filter = PlatformErrorFilter(isWeb: false);
+    const failure = FormatException('port failure');
+
+    test('passes a result through', () async {
+      expect(await filter.guard(() async => 7, failure), 7);
+    });
+
+    test('replaces an expected error with the failure', () async {
+      await expectLater(
+        filter.guard<void>(() async => throw Exception('broken'), failure),
+        throwsA(same(failure)),
+      );
+    });
+
+    test('lets a bug through unchanged', () async {
+      final bug = StateError('bug');
+      await expectLater(
+        filter.guard<void>(() async => throw bug, failure),
+        throwsA(same(bug)),
+      );
+    });
+  });
 }
