@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:scaredy_cat/application/preference_format.dart';
 import 'package:scaredy_cat/application/stored_choice.dart';
 import 'package:scaredy_cat/domain/preference_store.dart';
 import 'package:scaredy_cat/domain/preference_store_failure.dart';
@@ -8,8 +9,8 @@ import '../fakes/in_memory_preference_store.dart';
 
 const _key = 'sample_choice';
 
-final class _SampleChoice extends StoredChoice {
-  _SampleChoice(super.store) : super(key: _key);
+final class _SampleChoice extends StoredChoice<bool> {
+  _SampleChoice(super.store) : super(key: _key, format: PreferenceFormat.onOff);
 }
 
 _SampleChoice _choice(PreferenceStore store) {

@@ -26,6 +26,14 @@ void main() {
     },
   );
 
+  test('ints round-trip, and an unwritten key is null', () async {
+    expect(await store.readInt('n'), isNull);
+
+    await store.writeInt('n', value: 10);
+
+    expect(await store.readInt('n'), 10);
+  });
+
   test(
     'AC-25: remove forgets a key, and removing a missing key succeeds',
     () async {
@@ -59,6 +67,14 @@ void main() {
     );
     await expectLater(
       store.writeBool('k', value: true),
+      throwsA(isA<PreferenceWriteFailure>()),
+    );
+    await expectLater(
+      store.readInt('k'),
+      throwsA(isA<PreferenceReadFailure>()),
+    );
+    await expectLater(
+      store.writeInt('k', value: 3),
       throwsA(isA<PreferenceWriteFailure>()),
     );
   });
