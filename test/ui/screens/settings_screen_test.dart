@@ -11,9 +11,9 @@ import 'package:scaredy_cat/ui/screens/settings_screen.dart';
 import 'package:scaredy_cat/ui/screens/settings_screen/about_menu_card.dart';
 import 'package:scaredy_cat/ui/settings/settings_area.dart';
 import 'package:scaredy_cat/ui/settings/settings_menu.dart';
-import 'package:scaredy_cat/ui/settings/settings_platform.dart';
 import 'package:scaredy_cat/ui/settings/settings_section.dart';
 
+import '../../fakes/settings_platforms.dart';
 import '../find_glyph.dart';
 import 'settings_mockup_menu.dart';
 import 'settings_screen_harness.dart';
@@ -129,7 +129,7 @@ void main() {
       'About', (tester) async {
     final menu = SettingsMenu.of([
       (_) => sampleArea('Gone', sections: [sampleSection('S', rowCount: 0)]),
-    ], const SettingsPlatform(platform: TargetPlatform.iOS, isWeb: false));
+    ], SettingsPlatforms.iOS);
     await pumpSettings(tester, menu);
 
     expect(find.byType(StatusView), findsNothing);

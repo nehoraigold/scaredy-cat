@@ -16,16 +16,16 @@ import 'package:scaredy_cat/ui/settings/reduce_motion_override.dart';
 import 'package:scaredy_cat/ui/settings/reduce_motion_selector_row.dart';
 import 'package:scaredy_cat/ui/settings/settings_area_builders.dart';
 import 'package:scaredy_cat/ui/settings/settings_menu.dart';
-import 'package:scaredy_cat/ui/settings/settings_platform.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 
+import '../../fakes/settings_platforms.dart';
 import '../app_harness.dart';
 import '../screens/settings_screen_harness.dart';
 
 /// The menu the app ships, as built on Android.
 final shippedMenu = SettingsMenu.of(
   settingsAreaBuilders,
-  const SettingsPlatform(platform: TargetPlatform.android, isWeb: false),
+  SettingsPlatforms.android,
 );
 
 /// The Reduce motion options, in order.
