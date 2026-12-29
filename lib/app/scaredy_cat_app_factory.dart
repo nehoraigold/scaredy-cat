@@ -1,0 +1,73 @@
+import 'package:scaredy_cat/app/background_warnings_factory.dart';
+import 'package:scaredy_cat/app/movie_list_sources.dart';
+import 'package:scaredy_cat/app/movie_list_sources_factory.dart';
+import 'package:scaredy_cat/app/movie_payload_store_factory.dart';
+import 'package:scaredy_cat/app/scaredy_cat_app.dart';
+import 'package:scaredy_cat/app/startup_inputs.dart';
+import 'package:scaredy_cat/data/async_one_shot_timer.dart';
+import 'package:scaredy_cat/data/build_info_defines.dart';
+import 'package:scaredy_cat/data/haptic_jump_scare_alert.dart';
+import 'package:scaredy_cat/data/haptic_tap_feedback.dart';
+import 'package:scaredy_cat/data/lifecycle_app_visibility.dart';
+import 'package:scaredy_cat/data/platform_haptic_device.dart';
+import 'package:scaredy_cat/data/shared_preferences_store.dart';
+import 'package:scaredy_cat/data/wakelock_plus_screen_wake_lock.dart';
+import 'package:scaredy_cat/domain/build_info.dart';
+import 'package:scaredy_cat/ui/settings/settings_area_builders.dart';
+import 'package:scaredy_cat/ui/settings/settings_menu.dart';
+import 'package:scaredy_cat/ui/settings/settings_platform.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+/// Connects the real platform pieces to [ScaredyCatApp]. It returns the
+/// widget instead of running it, so a test can build the app main() runs.
+abstract final class ScaredyCatAppFactory {
+  static ScaredyCatApp create(StartupInputs inputs) {
+    final hapticDevice = PlatformHapticDevice(
+      platform: inputs.platform,
+      isWeb: inputs.isWeb,
+    );
+    final backgroundWarnings = BackgroundWarningsFactory.create(
+      platform: inputs.platform,
+      isWeb: inputs.isWeb,
+    );
+    return ScaredyCatApp(
+      movieListSources: _movieListSources(inputs),
+      createPlaybackClock: inputs.createPlaybackClock,
+      jumpScareAlert: HapticJumpScareAlert(hapticDevice),
+      hapticDevice: hapticDevice,
+      tapFeedback: const HapticTapFeedback(),
+      backgroundWarningPermission: backgroundWarnings.permission,
+      backgroundWarningScheduler: backgroundWarnings.scheduler,
+      createAppVisibility: LifecycleAppVisibility.new,
+      createAutoEndTimer: AsyncOneShotTimer.new,
+      preferenceStore: SharedPreferencesStore(
+        SharedPreferencesAsync(),
+        isWeb: inputs.isWeb,
+      ),
+      screenWakeLock: const WakelockPlusScreenWakeLock(),
+      settingsMenu: _settingsMenu(inputs),
+      buildInfo: _buildInfo(inputs),
+    );
+  }
+
+  static MovieListSources _movieListSources(StartupInputs inputs) =>
+      MovieListSourcesFactory.create(
+        backendUrl: inputs.backendUrl,
+        bundle: inputs.bundle,
+        createHttpClient: inputs.createHttpClient,
+        decoder: inputs.decoder,
+        createStore: () => MoviePayloadStoreFactory.create(isWeb: inputs.isWeb),
+        now: DateTime.now,
+      );
+
+  static SettingsMenu _settingsMenu(StartupInputs inputs) => SettingsMenu.of(
+    settingsAreaBuilders,
+    SettingsPlatform(platform: inputs.platform, isWeb: inputs.isWeb),
+  );
+
+  static BuildInfo _buildInfo(StartupInputs inputs) => BuildInfoDefines.parse(
+    version: inputs.version,
+    commit: inputs.commit,
+    builtAt: inputs.builtAt,
+  );
+}
