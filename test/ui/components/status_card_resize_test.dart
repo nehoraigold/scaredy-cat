@@ -116,6 +116,19 @@ void main() {
     }
   });
 
+  testWidgets('#243 AC-8: the card resizes over move, top-aligned, clipped', (
+    tester,
+  ) async {
+    await _pump(tester, notTested);
+
+    final size = tester.widget<AnimatedSize>(
+      find.descendant(of: _card, matching: find.byType(AnimatedSize)),
+    );
+    expect(size.duration, AppMotion.move);
+    expect(size.alignment, Alignment.topCenter);
+    expect(size.clipBehavior, Clip.hardEdge);
+  });
+
   testWidgets('with reduce motion the height cuts in one frame', (
     tester,
   ) async {
