@@ -22,14 +22,15 @@ SemanticsNode? _actionNode(WidgetTester tester) {
     return found == null;
   }
 
-  tester.binding.pipelineOwner.semanticsOwner!.rootSemanticsNode!.visitChildren(
-    visit,
-  );
+  _semanticsOwner(tester).rootSemanticsNode!.visitChildren(visit);
   return found;
 }
 
+SemanticsOwner _semanticsOwner(WidgetTester tester) =>
+    tester.binding.renderViews.first.owner!.semanticsOwner!;
+
 Future<void> _runAction(WidgetTester tester) async {
-  tester.binding.pipelineOwner.semanticsOwner!.performAction(
+  _semanticsOwner(tester).performAction(
     _actionNode(tester)!.id,
     SemanticsAction.customAction,
     CustomSemanticsAction.getIdentifier(_action),

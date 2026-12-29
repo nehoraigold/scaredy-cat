@@ -32,9 +32,11 @@ class _PullRefreshSliverState extends State<PullRefreshSliver>
   late final _hold = AnimationController(vsync: this);
   PullRefreshPhase _phase = PullRefreshPhase.idle;
   bool _isRefreshing = false;
+  Timer? _minimumHold;
 
   @override
   void dispose() {
+    _minimumHold?.cancel();
     _hold.dispose();
     super.dispose();
   }
@@ -85,10 +87,9 @@ class _PullRefreshSliverState extends State<PullRefreshSliver>
       });
 
   Future<void> _refresh() async {
-    await Future.wait([
-      widget.onRefresh(),
-      Future<void>.delayed(AppMotion.refreshTurn),
-    ]);
+    final minimumHold = Completer<void>();
+    _minimumHold = Timer(AppMotion.refreshTurn, minimumHold.complete);
+    await Future.wait([widget.onRefresh(), minimumHold.future]);
     if (!mounted) return;
     _isRefreshing = false;
     unawaited(

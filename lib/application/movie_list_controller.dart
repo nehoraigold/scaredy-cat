@@ -56,10 +56,8 @@ class MovieListController extends ChangeNotifier {
   /// shows the result at once. Completes with true when the list on screen
   /// was updated. Never throws. Does nothing and completes false unless
   /// [canRefresh] and a list is loaded.
-  Future<bool> refresh() async {
-    if (!canRefresh || _state is! MovieListLoaded) return false;
-    return _attend(isPull: true);
-  }
+  Future<bool> refresh() async =>
+      canRefresh && _state is MovieListLoaded && await _attend(isPull: true);
 
   /// Shows the list an automatic download is holding, if any.
   void showLatest() {
@@ -117,14 +115,12 @@ class MovieListController extends ChangeNotifier {
   // A failed pull shows any held list first, so the notice's date matches
   // the list on screen.
   void _reportFailure(MovieLoadFailure failure, {required bool isPull}) {
-    final savedAt = _download.lastGoodAt;
+    final (savedAt, now) = (_download.lastGoodAt, _now());
     if (savedAt == null) return;
+    if (!isPull && !MovieListAge.isStale(savedAt: savedAt, now: now)) return;
     if (isPull) showLatest();
-    if (!isPull && !MovieListAge.isStale(savedAt: savedAt, now: _now())) {
-      return;
-    }
     _failures.report(
-      MovieRefreshNotice(failure, savedAt: savedAt, reportedAt: _now()),
+      MovieRefreshNotice(failure, savedAt: savedAt, reportedAt: now),
     );
   }
 
