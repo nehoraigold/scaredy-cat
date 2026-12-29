@@ -53,7 +53,10 @@ void main() {
     );
     expect(
       tester.getSemantics(_text),
-      matchesSemantics(label: NoJumpScaresCard.message.text),
+      matchesSemantics(
+        label: NoJumpScaresCard.message.text,
+        isLiveRegion: true,
+      ),
     );
     semantics.dispose();
   });

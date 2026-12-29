@@ -97,10 +97,16 @@ void main() {
 
   testWidgets('E-3: an empty list shows the card, one scare at 0 shows '
       'Watch Movie', (tester) async {
-    await _open(tester, movieWithScaresAt('Empty', const []));
-    expect(_card, findsOneWidget);
+    final empty = movieWithScaresAt('Empty', const []);
+    final atZero = movieWithScaresAt('At zero', [seconds(0)]);
+    final app = AppHarness([empty, atZero]);
+    await app.pump(tester);
 
-    await _open(tester, movieWithScaresAt('At zero', [seconds(0)]));
+    await app.openMovie(tester, empty.title);
+    expect(_card, findsOneWidget);
+    await app.systemBack(tester);
+
+    await app.openMovie(tester, atZero.title);
     expect(_card, findsNothing);
     expect(find.text(MovieScreen.watchLabel), findsOneWidget);
   });
