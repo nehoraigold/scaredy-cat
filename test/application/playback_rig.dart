@@ -5,17 +5,21 @@ import 'package:scaredy_cat/domain/movie.dart';
 import '../fakes/fake_playback_clock.dart';
 import '../fakes/recording_jump_scare_alert.dart';
 
-/// A [PlaybackController] wired to fakes, counting its notifications.
+/// A [PlaybackController] wired to fakes, counting its notifications. The
+/// lead time is zero unless a test sets [leadTime], so warnings come at the
+/// scare as before #72.
 class PlaybackRig {
   PlaybackRig([Movie? movie]) : selection = ValueNotifier(movie) {
     controller = PlaybackController(
       selection: selection,
       clock: clock,
       alert: alert,
+      leadTime: leadTime,
     )..addListener(() => notifications++);
   }
 
   final ValueNotifier<Movie?> selection;
+  final leadTime = ValueNotifier(Duration.zero);
   final clock = FakePlaybackClock();
   final alert = RecordingJumpScareAlert();
   late final PlaybackController controller;

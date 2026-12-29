@@ -1,3 +1,4 @@
+import 'package:flutter/animation.dart';
 import 'package:scaredy_cat/application/movie_selection.dart';
 import 'package:scaredy_cat/application/playback_controller.dart';
 import 'package:scaredy_cat/application/session_auto_end.dart';
@@ -16,6 +17,7 @@ class SessionAutoEndRig {
       selection: selection,
       clock: clock,
       alert: RecordingJumpScareAlert(),
+      leadTime: const AlwaysStoppedAnimation(Duration.zero),
     );
     autoEnd = SessionAutoEnd(
       playback: playback,
