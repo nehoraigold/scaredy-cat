@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:scaredy_cat/application/lead_time_scare_warnings.dart';
 import 'package:scaredy_cat/application/playback_controller.dart';
 import 'package:scaredy_cat/domain/movie.dart';
 
@@ -13,8 +14,7 @@ class PlaybackRig {
     controller = PlaybackController(
       selection: selection,
       clock: clock,
-      alert: alert,
-      leadTime: leadTime,
+      warnings: LeadTimeScareWarnings(alert: alert, leadTime: leadTime),
     )..addListener(() => notifications++);
   }
 

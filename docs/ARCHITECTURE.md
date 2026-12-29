@@ -153,9 +153,9 @@ Every jump scare vibration (the alert and the haptic test) goes through the Hapt
 
 Jump scare order is known only to JumpScareSchedule; UI lists scares through JumpScareSchedule.inTimeOrder, never in payload order (why: #23).
 
-Elapsed playback time comes from a monotonic clock behind PlaybackClock, plus wall-clock time the device slept or the app was suspended while running. Ticks only trigger re-evaluation, and PlaybackController warns once for the scares crossed since its last check, but never for one more than DueJumpScare.lateLimit in the past (why: #5, #69).
+Elapsed playback time comes from a monotonic clock behind PlaybackClock, plus wall-clock time the device slept or the app was suspended while running. Ticks only trigger re-evaluation, and ScareWarnings warns once for the scares crossed since its last check, but never for one more than DueJumpScare.lateLimit in the past (why: #5, #69).
 
-A jump scare warns WarningLeadTime before it: only WarnedScares decides which scares are due, from the lead PlaybackController reads at each check, so a warned scare never warns again, a scare whose lead window has started warns at once, DueJumpScare.lateLimit counts from the scare, and the countdown still runs to the scare (why: #72).
+A jump scare warns WarningLeadTime before it: only ScareWarnings holds WarnedScares, reads the lead at each check and calls JumpScareAlert, while PlaybackController only decides when to check, so a warned scare never warns again, a scare whose lead window has started warns at once, DueJumpScare.lateLimit counts from the scare, and the countdown still runs to the scare (why: #72, #331).
 
 Moving playback goes only through `PlaybackController.adjustBy`, clamped by `PlaybackRange` to 0..`MovieEnd.timelineEnd` (the movie's end when known, otherwise the last jump scare), and a move onto `MovieEnd.time` finishes the movie; it moves WarnedScares: forward to the new position and warns at once for unwarned scares within the lead after it, back to the new position plus the lead, so scares at or before it never alert and scares after it alert once when reached (why: #109, #251, #72).
 

@@ -1,0 +1,63 @@
+import 'package:flutter/widgets.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:provider/provider.dart';
+import 'package:scaredy_cat/app/playback_providers.dart';
+import 'package:scaredy_cat/application/movie_selection.dart';
+import 'package:scaredy_cat/application/playback_controller.dart';
+import 'package:scaredy_cat/application/warning_lead_time_preference.dart';
+import 'package:scaredy_cat/domain/warning_lead_time.dart';
+import 'package:scaredy_cat/ui/app_shell.dart';
+
+import '../fakes/fake_playback_clock.dart';
+import '../fakes/in_memory_preference_store.dart';
+import '../fakes/recording_jump_scare_alert.dart';
+import '../ui/app_harness.dart';
+
+PlaybackController _readPlayback(WidgetTester tester) =>
+    tester.element(find.byType(AppShell)).read<PlaybackController>();
+
+void main() {
+  testWidgets('AC-25: the app provides a controller whose lead follows the '
+      'Settings preference', (tester) async {
+    await AppHarness(const []).pump(tester);
+    final playback = _readPlayback(tester);
+    final preference = tester
+        .element(find.byType(AppShell))
+        .read<WarningLeadTimePreference>();
+
+    await preference.chooseLeadTime(WarningLeadTime.tenSeconds);
+
+    expect(playback.leadTime, WarningLeadTime.tenSeconds.duration);
+  });
+
+  testWidgets('AC-26: builds below the preference and disposes the '
+      'controller with the provider', (tester) async {
+    final clock = FakePlaybackClock();
+    late PlaybackController playback;
+    await tester.pumpWidget(
+      MultiProvider(
+        providers: [
+          ChangeNotifierProvider(create: (_) => MovieSelection()),
+          ChangeNotifierProvider(
+            create: (_) => WarningLeadTimePreference(InMemoryPreferenceStore()),
+          ),
+          ...PlaybackProviders.build(
+            createClock: () => clock,
+            alert: RecordingJumpScareAlert(),
+          ),
+        ],
+        child: Builder(
+          builder: (context) {
+            playback = context.read<PlaybackController>();
+            return const SizedBox();
+          },
+        ),
+      ),
+    );
+    expect(playback.leadTime, WarningLeadTime.standard.duration);
+
+    await tester.pumpWidget(const SizedBox());
+
+    expect(clock.isDisposed, isTrue);
+  });
+}

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:scaredy_cat/app/keep_screen_on_providers.dart';
+import 'package:scaredy_cat/app/playback_providers.dart';
 import 'package:scaredy_cat/app/settings_providers.dart';
 import 'package:scaredy_cat/application/background_warnings.dart';
 import 'package:scaredy_cat/application/movie_list_controller.dart';
@@ -10,7 +11,6 @@ import 'package:scaredy_cat/application/movie_search.dart';
 import 'package:scaredy_cat/application/movie_selection.dart';
 import 'package:scaredy_cat/application/playback_controller.dart';
 import 'package:scaredy_cat/application/session_auto_end.dart';
-import 'package:scaredy_cat/application/warning_lead_time_preference.dart';
 import 'package:scaredy_cat/domain/app_visibility.dart';
 import 'package:scaredy_cat/domain/background_warning_permission.dart';
 import 'package:scaredy_cat/domain/background_warning_scheduler.dart';
@@ -93,13 +93,9 @@ class ScaredyCatApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => MovieSelection()),
         ...SettingsProviders.build(preferenceStore),
         ChangeNotifierProvider(create: (_) => MovieSearch()),
-        ChangeNotifierProvider(
-          create: (context) => PlaybackController(
-            selection: context.read<MovieSelection>(),
-            clock: createPlaybackClock(),
-            alert: jumpScareAlert,
-            leadTime: context.read<WarningLeadTimePreference>(),
-          ),
+        ...PlaybackProviders.build(
+          createClock: createPlaybackClock,
+          alert: jumpScareAlert,
         ),
         ...KeepScreenOnProviders.build(
           preferenceStore: preferenceStore,
