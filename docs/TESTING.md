@@ -99,3 +99,5 @@ dart run tool/generate_coverage_imports.dart && flutter test --coverage && dart 
 ## Release (CD)
 
 *Not set up yet.* QA owns the plan. Signing credentials and store uploads stay behind a manual approval step and are never available to agents.
+
+The version lives only in version: in pubspec.yaml (name+build). Before each store upload, a PR raises the build number by 1. The same PR raises the version name (semver) when user-visible changes ship since the last release. The owner asks for it, and it merges before the upload. Builds never pass --build-name or --build-number.
