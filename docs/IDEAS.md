@@ -14,8 +14,8 @@ Owner: **human**. Write rough ideas, feedback or annoyances here, one bullet eac
 - Find another source of jump scare data for new movies, soon enough to be useful while they're still in theaters (research to do later, separate from the first backend version). wheresthejump.com is unreliable for new films (6 from 2023, none later), and with 0 users we can't rely on crowdsourcing yet. Leads: WhenJumpScare and NotScare list 2026 films, but WhenJumpScare's terms restrict republishing its data and NotScare's robots.txt disallows its API; BooMeter bans scraping without permission. Includes how to treat unverified times. → #308 (waiting on owner answer)
 - Extract the agent team's tooling (workflows, agent roles, skills) from this repo so I can reuse it across my repos instead of copying it, for example in scaredy-cat-backend. Do it after the backend MVP. → #309
 - Disable haptics for other apps so the user can be certain that buzzing during the movie is a jump scare warning and not something else (is this possible?) declined: iOS and Android give apps no way to silence another app's haptics, so we can't build it.
-- Progress bar and/or controls on the lock screen so you can see the next jump scare time without needing to go to the app itself
-- Release on app store with proper versioning and continuous delivery (should be split up into multiple tasks)
-- watchOS support (at least for playback movie controls)
-- sorting/filtering the movie list (alphabetical, default, or by number of scares, year, director, etc)
-- movie description on the movie page
+- Progress bar and/or controls on the lock screen so you can see the next jump scare time without needing to go to the app itself → #361
+- Release on app store with proper versioning and continuous delivery (should be split up into multiple tasks) → #362 (waiting on owner answer)
+- watchOS support (at least for playback movie controls) → #363
+- sorting/filtering the movie list (alphabetical, default, or by number of scares, year, director, etc) → #364
+- movie description on the movie page → #365
