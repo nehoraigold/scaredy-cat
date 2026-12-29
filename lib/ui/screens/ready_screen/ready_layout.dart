@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/domain/movie.dart';
 import 'package:scaredy_cat/ui/components/screen_header.dart';
+import 'package:scaredy_cat/ui/components/scroll_end_clearance.dart';
 import 'package:scaredy_cat/ui/screens/ready_screen/ready_checks.dart';
 import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
@@ -18,11 +19,10 @@ class ReadyLayout extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bottom = AppSpacing.screenEdge + MediaQuery.paddingOf(context).bottom;
     return SafeArea(
       bottom: false,
       child: SingleChildScrollView(
-        padding: _padding.copyWith(bottom: bottom),
+        padding: _padding.copyWith(bottom: scrollEndClearance(context)),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [

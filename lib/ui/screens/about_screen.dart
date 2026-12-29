@@ -4,6 +4,7 @@ import 'package:scaredy_cat/domain/build_info.dart';
 import 'package:scaredy_cat/ui/components/logo_expression.dart';
 import 'package:scaredy_cat/ui/components/scaredy_cat_logo.dart';
 import 'package:scaredy_cat/ui/components/screen_header.dart';
+import 'package:scaredy_cat/ui/components/scroll_end_clearance.dart';
 import 'package:scaredy_cat/ui/formatting/build_info_lines.dart';
 import 'package:scaredy_cat/ui/navigation/now_playing_screen_frame.dart';
 import 'package:scaredy_cat/ui/theme/app_about_typography.dart';
@@ -27,7 +28,6 @@ class AboutScreen extends StatelessWidget {
       const NowPlayingScreenFrame(builder: _scrollView);
 
   static Widget _scrollView(BuildContext context) {
-    final bottom = AppSpacing.screenEdge + MediaQuery.paddingOf(context).bottom;
     return SafeArea(
       bottom: false,
       child: CustomScrollView(
@@ -45,7 +45,7 @@ class AboutScreen extends StatelessWidget {
             sliver: SliverFillRemaining(
               hasScrollBody: false,
               child: Padding(
-                padding: EdgeInsets.only(bottom: bottom),
+                padding: EdgeInsets.only(bottom: scrollEndClearance(context)),
                 child: _content(context),
               ),
             ),

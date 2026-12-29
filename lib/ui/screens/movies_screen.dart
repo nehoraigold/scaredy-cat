@@ -8,6 +8,7 @@ import 'package:scaredy_cat/ui/components/divided_sliver_card.dart';
 import 'package:scaredy_cat/ui/components/logo_expression.dart';
 import 'package:scaredy_cat/ui/components/movie_row.dart';
 import 'package:scaredy_cat/ui/components/scaredy_cat_logo.dart';
+import 'package:scaredy_cat/ui/components/scroll_end_clearance.dart';
 import 'package:scaredy_cat/ui/components/section_heading.dart';
 import 'package:scaredy_cat/ui/components/status_view.dart';
 import 'package:scaredy_cat/ui/navigation/movie_route.dart';
@@ -29,7 +30,7 @@ class MoviesScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final query = context.select<MovieSearch, String>((search) => search.query);
     final movies = moviesMatchingTitle(allMovies, query);
-    final bottom = AppSpacing.screenEdge + MediaQuery.paddingOf(context).bottom;
+    final bottom = scrollEndClearance(context);
     return SafeArea(
       bottom: false,
       child: CustomScrollView(

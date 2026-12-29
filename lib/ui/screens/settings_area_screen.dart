@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/screen_header.dart';
+import 'package:scaredy_cat/ui/components/scroll_end_clearance.dart';
 import 'package:scaredy_cat/ui/components/settings_section_view.dart';
 import 'package:scaredy_cat/ui/navigation/now_playing_screen_frame.dart';
 import 'package:scaredy_cat/ui/screens/settings_area_screen/settings_save_error_card.dart';
@@ -27,11 +28,10 @@ class SettingsAreaScreen extends StatelessWidget {
       NowPlayingScreenFrame.scrollAwareFade(builder: _content);
 
   Widget _content(BuildContext context) {
-    final bottom = AppSpacing.screenEdge + MediaQuery.paddingOf(context).bottom;
     return SafeArea(
       bottom: false,
       child: SingleChildScrollView(
-        padding: _padding.copyWith(bottom: bottom),
+        padding: _padding.copyWith(bottom: scrollEndClearance(context)),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
