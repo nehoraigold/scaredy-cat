@@ -16,3 +16,4 @@ Owner: **human**. Write rough ideas, feedback or annoyances here, one bullet eac
 - Disable haptics for other apps so the user can be certain that buzzing during the movie is a jump scare warning and not something else (is this possible?) declined: iOS and Android give apps no way to silence another app's haptics, so we can't build it.
 - Progress bar and/or controls on the lock screen so you can see the next jump scare time without needing to go to the app itself
 - Release on app store with proper versioning and continuous delivery (should be split up into multiple tasks)
+- watchOS support (at least for playback movie controls)
