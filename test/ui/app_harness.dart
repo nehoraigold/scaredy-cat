@@ -127,6 +127,19 @@ class AppHarness {
     await tester.pumpAndSettle();
   }
 
+  /// Hides the app for [away] on the movie list's wall clock, then shows it
+  /// again, telling every visibility the app asked for.
+  Future<void> reopenAfter(WidgetTester tester, Duration away) async {
+    for (final visibility in createdVisibilities) {
+      visibility.hide();
+    }
+    wallClock.advance(away);
+    for (final visibility in createdVisibilities) {
+      visibility.show();
+    }
+    await tester.pump();
+  }
+
   /// Replaces the app with an empty tree, so its providers dispose.
   Future<void> unmount(WidgetTester tester) =>
       tester.pumpWidget(const SizedBox());
