@@ -29,5 +29,18 @@ Movie movieWithScaresAt(
   runtime: runtime,
 );
 
+/// A movie with a scare of the given type at each whole second in [types].
+Movie movieWithTypedScares(
+  Map<int, JumpScareType> types, {
+  Duration? runtime,
+}) => buildMovie(
+  title: 'Typed',
+  runtime: runtime,
+  jumpScares: [
+    for (final MapEntry(key: second, value: type) in types.entries)
+      scareOfTypeAt(seconds(second), type),
+  ],
+);
+
 /// Shorthand for a duration in whole seconds.
 Duration seconds(int value) => Duration(seconds: value);

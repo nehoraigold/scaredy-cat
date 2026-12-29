@@ -1,15 +1,16 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:scaredy_cat/application/lead_time_scare_warnings.dart';
 import 'package:scaredy_cat/application/movie_search.dart';
 import 'package:scaredy_cat/application/movie_selection.dart';
 import 'package:scaredy_cat/application/playback_controller.dart';
+import 'package:scaredy_cat/application/preferred_scare_warnings.dart';
 import 'package:scaredy_cat/domain/background_warning_permission.dart';
 import 'package:scaredy_cat/domain/build_info.dart';
 import 'package:scaredy_cat/domain/haptic_device.dart';
 import 'package:scaredy_cat/domain/jump_scare.dart';
 import 'package:scaredy_cat/domain/jump_scare_type.dart';
+import 'package:scaredy_cat/domain/scare_filter.dart';
 import 'package:scaredy_cat/domain/tap_feedback.dart';
 
 import '../fakes/fake_background_warning_permission.dart';
@@ -48,9 +49,10 @@ Future<PlaybackController> pumpInMaterialApp(
   final playback = PlaybackController(
     selection: movieSelection,
     clock: FakePlaybackClock(),
-    warnings: LeadTimeScareWarnings(
+    warnings: PreferredScareWarnings(
       alert: RecordingJumpScareAlert(),
       leadTime: const AlwaysStoppedAnimation(Duration.zero),
+      scareFilter: const AlwaysStoppedAnimation(ScareFilter.all),
     ),
   );
   addTearDown(playback.dispose);

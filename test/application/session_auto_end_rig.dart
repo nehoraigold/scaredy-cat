@@ -1,9 +1,10 @@
 import 'package:flutter/animation.dart';
-import 'package:scaredy_cat/application/lead_time_scare_warnings.dart';
 import 'package:scaredy_cat/application/movie_selection.dart';
 import 'package:scaredy_cat/application/playback_controller.dart';
+import 'package:scaredy_cat/application/preferred_scare_warnings.dart';
 import 'package:scaredy_cat/application/session_auto_end.dart';
 import 'package:scaredy_cat/domain/movie.dart';
+import 'package:scaredy_cat/domain/scare_filter.dart';
 
 import '../fakes/fake_one_shot_timer.dart';
 import '../fakes/fake_playback_clock.dart';
@@ -17,9 +18,10 @@ class SessionAutoEndRig {
     playback = PlaybackController(
       selection: selection,
       clock: clock,
-      warnings: LeadTimeScareWarnings(
+      warnings: PreferredScareWarnings(
         alert: RecordingJumpScareAlert(),
         leadTime: const AlwaysStoppedAnimation(Duration.zero),
+        scareFilter: const AlwaysStoppedAnimation(ScareFilter.all),
       ),
     );
     autoEnd = SessionAutoEnd(

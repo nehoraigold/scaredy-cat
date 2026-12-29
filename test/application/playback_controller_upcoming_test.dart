@@ -37,9 +37,9 @@ void main() {
   test('schedule is the selected movie in time order', () {
     final rig = PlaybackRig(movieWithScaresAt('A', [seconds(30), seconds(5)]));
 
-    expect(rig.controller.schedule.inTimeOrder.map((scare) => scare.time), [
-      seconds(5),
-      seconds(30),
-    ]);
+    expect(
+      rig.controller.warningSchedule.inTimeOrder.map((scare) => scare.time),
+      [seconds(5), seconds(30)],
+    );
   });
 }

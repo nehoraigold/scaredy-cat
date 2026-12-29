@@ -2,20 +2,30 @@ import 'package:flutter/foundation.dart';
 import 'package:scaredy_cat/application/scare_warnings.dart';
 import 'package:scaredy_cat/domain/jump_scare_alert.dart';
 import 'package:scaredy_cat/domain/jump_scare_schedule.dart';
+import 'package:scaredy_cat/domain/scare_filter.dart';
 import 'package:scaredy_cat/domain/warned_scares.dart';
 
-/// Warns [leadTime] before each scare, reading the lead at every check so a
-/// change in Settings applies at once.
-class LeadTimeScareWarnings implements ScareWarnings {
-  LeadTimeScareWarnings({required this._alert, required this._leadTime});
+/// Warns [leadTime] before each scare that [scareFilter] lets through,
+/// reading both preferences at every check so a change in Settings applies
+/// at once.
+class PreferredScareWarnings implements ScareWarnings {
+  PreferredScareWarnings({
+    required this._alert,
+    required this._leadTime,
+    required this._scareFilter,
+  });
 
   final JumpScareAlert _alert;
   final ValueListenable<Duration> _leadTime;
+  final ValueListenable<ScareFilter> _scareFilter;
 
   WarnedScares _warned = WarnedScares.none;
 
   @override
   Duration get leadTime => _leadTime.value;
+
+  @override
+  ScareFilter get scareFilter => _scareFilter.value;
 
   @override
   WarnedScares get warned => _warned;
@@ -40,9 +50,14 @@ class LeadTimeScareWarnings implements ScareWarnings {
   void reset() => _warned = WarnedScares.none;
 
   @override
-  void addListener(VoidCallback listener) => _leadTime.addListener(listener);
+  void addListener(VoidCallback listener) {
+    _leadTime.addListener(listener);
+    _scareFilter.addListener(listener);
+  }
 
   @override
-  void removeListener(VoidCallback listener) =>
-      _leadTime.removeListener(listener);
+  void removeListener(VoidCallback listener) {
+    _leadTime.removeListener(listener);
+    _scareFilter.removeListener(listener);
+  }
 }
