@@ -15,12 +15,10 @@ List<DateTime> _times(int count) => [
   for (var i = 1; i <= count; i++) _inMinutes(i),
 ];
 
-Map<Object?, Object?> _arguments(NotificationRig rig, int id) =>
-    rig.platform
-            .callsTo('zonedSchedule')
-            .map((call) => call.arguments as Map<Object?, Object?>)
-            .lastWhere((arguments) => arguments['id'] == id)
-        as Map<Object?, Object?>;
+Map<Object?, Object?> _arguments(NotificationRig rig, int id) => rig.platform
+    .callsTo('zonedSchedule')
+    .map((call) => call.arguments as Map<Object?, Object?>)
+    .lastWhere((arguments) => arguments['id'] == id);
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
