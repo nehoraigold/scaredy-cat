@@ -1,6 +1,6 @@
 // Ratchet: raise this to the new floor in any PR that raises coverage. Never
 // lower it without the owner's approval (`needs-human`).
-const int minimumLineCoveragePercent = 98;
+const int minimumLineCoveragePercent = 99;
 
 // Paths relative to `lib/`. Only generated code belongs here, with the reason
 // in the PR that adds it.
