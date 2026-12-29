@@ -4,7 +4,7 @@ import 'package:scaredy_cat/application/movie_search.dart';
 import 'package:scaredy_cat/domain/movie.dart';
 import 'package:scaredy_cat/domain/movies_matching_title.dart';
 import 'package:scaredy_cat/ui/components/app_header.dart';
-import 'package:scaredy_cat/ui/components/divided_card.dart';
+import 'package:scaredy_cat/ui/components/divided_sliver_card.dart';
 import 'package:scaredy_cat/ui/components/logo_expression.dart';
 import 'package:scaredy_cat/ui/components/movie_row.dart';
 import 'package:scaredy_cat/ui/components/scaredy_cat_logo.dart';
@@ -43,7 +43,7 @@ class MoviesScreen extends StatelessWidget {
           else
             SliverPadding(
               padding: _sides.copyWith(bottom: bottom),
-              sliver: SliverToBoxAdapter(child: _results(context, movies)),
+              sliver: _results(movies),
             ),
         ],
       ),
@@ -65,16 +65,18 @@ class MoviesScreen extends StatelessWidget {
     bottom: AppSpacing.headingBottom,
   );
 
-  Widget _results(BuildContext context, List<Movie> movies) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      const Padding(
-        padding: _headingPadding,
-        child: SectionHeading(MoviesScreen.listHeading),
+  Widget _results(List<Movie> movies) => SliverMainAxisGroup(
+    slivers: [
+      const SliverToBoxAdapter(
+        child: Padding(
+          padding: _headingPadding,
+          child: SectionHeading(MoviesScreen.listHeading),
+        ),
       ),
-      DividedCard(
+      DividedSliverCard(
         dividerIndent: AppSpacing.rowStart,
-        children: [for (final movie in movies) _row(context, movie)],
+        itemCount: movies.length,
+        itemBuilder: (context, index) => _row(context, movies[index]),
       ),
     ],
   );

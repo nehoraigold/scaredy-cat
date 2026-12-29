@@ -7,6 +7,10 @@ import 'package:scaredy_cat/data/http_movie_reader.dart';
 import 'package:scaredy_cat/domain/movie_reader.dart';
 
 import '../fakes/fake_asset_bundle.dart';
+import '../fakes/inline_movie_list_decoder.dart';
+import '../fakes/movie_payloads.dart';
+import '../fakes/recording_movie_list_decoder.dart';
+import '../fakes/sample_movies.dart';
 
 void main() {
   late List<Uri> requested;
@@ -29,6 +33,7 @@ void main() {
     backendUrl: backendUrl,
     bundle: FakeAssetBundle(),
     createHttpClient: createClient,
+    decoder: const InlineMovieListDecoder(),
   );
 
   test('AC-15: a blank URL selects the bundled data and builds no client', () {
@@ -51,6 +56,23 @@ void main() {
       expect(requested, [Uri.parse('https://example.com/v1/movies')]);
     },
   );
+
+  test('#326 AC-17: both readers decode through the given decoder', () async {
+    for (final backendUrl in ['', 'https://example.com/']) {
+      final decoder = RecordingMovieListDecoder(movies: SampleMovies.two);
+      final reader = MovieReaderFactory.create(
+        backendUrl: backendUrl,
+        bundle: FakeAssetBundle({
+          BundledMovieReader.defaultAssetKey: MoviePayloads.twoMovies,
+        }),
+        createHttpClient: createClient,
+        decoder: decoder,
+      );
+
+      expect(await reader.readAll(), SampleMovies.two, reason: backendUrl);
+      expect(decoder.decoded, hasLength(1), reason: backendUrl);
+    }
+  });
 
   test('AC-1e: a URL that carries a version fails fast', () {
     expect(() => create('https://example.com/v1/'), throwsArgumentError);

@@ -24,6 +24,10 @@ abstract final class AppMotion {
   /// Modal sheet in and out.
   static const Duration sheet = Duration(milliseconds: 300);
 
+  /// One step of the loading dots. The app's one continuous motion, used only
+  /// while waiting for the network.
+  static const Duration dotStep = Duration(seconds: 1);
+
   /// Everything entering or moving.
   static const Curve standard = Curves.easeOutCubic;
 

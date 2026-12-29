@@ -68,7 +68,10 @@ void main() {
     expect(find.byType(CircularProgressIndicator), findsNothing);
     final texts = tester.widgetList<Text>(find.byType(Text)).toList();
     expect(texts, hasLength(1));
-    expect(texts.single.data, MovieListLoadingView.message);
+    expect(
+      texts.single.textSpan?.toPlainText(),
+      '${MovieListLoadingView.message}...',
+    );
     expect(texts.single.style?.color, colors.onSurfaceVariant);
     expect(find.byType(PrimaryActionButton), findsNothing);
   });
@@ -80,7 +83,7 @@ void main() {
     await tester.pumpWidget(MainScreenHarness(PendingMovieReader()));
 
     expect(
-      tester.getSemantics(find.text(MovieListLoadingView.message)),
+      tester.getSemantics(find.textContaining(MovieListLoadingView.message)),
       isSemantics(label: MovieListLoadingView.message, isLiveRegion: true),
     );
     final cat = findLogo(LogoExpression.peeking);

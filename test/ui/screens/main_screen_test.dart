@@ -89,6 +89,6 @@ void main() {
 
     expect(tester.takeException(), isNull);
     expect(find.byType(MainScreen), findsOneWidget);
-    expect(find.text(MovieListLoadingView.message), findsOneWidget);
+    expect(find.textContaining(MovieListLoadingView.message), findsOneWidget);
   });
 }

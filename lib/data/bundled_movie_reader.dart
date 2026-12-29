@@ -1,20 +1,25 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
-import 'package:scaredy_cat/data/movie_api_v1.dart';
+import 'package:scaredy_cat/data/movie_list_decoder.dart';
 import 'package:scaredy_cat/domain/movie.dart';
 import 'package:scaredy_cat/domain/movie_load_failure.dart';
 import 'package:scaredy_cat/domain/movie_reader.dart';
 
 class BundledMovieReader implements MovieReader {
-  BundledMovieReader({required this._bundle, this._assetKey = defaultAssetKey});
+  BundledMovieReader({
+    required this._bundle,
+    required this._decoder,
+    this._assetKey = defaultAssetKey,
+  });
 
   static const defaultAssetKey = 'assets/movies.json';
 
   final AssetBundle _bundle;
+  final MovieListDecoder _decoder;
   final String _assetKey;
 
   @override
-  Future<List<Movie>> readAll() async => MovieApiV1.decode(await _loadBytes());
+  Future<List<Movie>> readAll() async => _decoder.decode(await _loadBytes());
 
   // Also catches FlutterError, because that is how a missing asset is
   // reported: an expected data problem here, not a programming bug.

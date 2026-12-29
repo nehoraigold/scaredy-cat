@@ -5,6 +5,7 @@ import 'package:scaredy_cat/domain/movie_load_failure.dart';
 import 'package:scaredy_cat/domain/movie_reader.dart';
 
 import '../fakes/fake_asset_bundle.dart';
+import '../fakes/inline_movie_list_decoder.dart';
 import '../fakes/mock_backend.dart';
 import '../fakes/movie_payloads.dart';
 
@@ -12,6 +13,7 @@ List<MovieReader> _bothReadersOver(List<int> bytes) => [
   MockBackend.respondingBytes(bytes),
   BundledMovieReader(
     bundle: FakeAssetBundle({BundledMovieReader.defaultAssetKey: bytes}),
+    decoder: const InlineMovieListDecoder(),
   ),
 ];
 

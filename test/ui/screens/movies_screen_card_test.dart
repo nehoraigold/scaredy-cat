@@ -1,8 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/domain/movie.dart';
-import 'package:scaredy_cat/ui/components/app_card.dart';
-import 'package:scaredy_cat/ui/components/divided_card.dart';
+import 'package:scaredy_cat/ui/components/divided_sliver_card.dart';
 import 'package:scaredy_cat/ui/components/movie_row.dart';
 import 'package:scaredy_cat/ui/screens/movies_screen.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
@@ -26,20 +25,19 @@ Rect _rowRect(WidgetTester tester, int index) =>
     tester.getRect(find.byType(MovieRow).at(index));
 
 void main() {
-  testWidgets('AC-2: one DividedCard holds every row, with N−1 hairlines '
-      'from rowStart to the right edge', (tester) async {
+  testWidgets('AC-2: one DividedSliverCard holds every row, with N−1 '
+      'hairlines from rowStart to the right edge', (tester) async {
     await pumpMoviesScreen(tester, _movies(4));
 
-    expect(find.byType(DividedCard), findsOneWidget);
-    expect(find.byType(AppCard), findsOneWidget);
+    expect(find.byType(DividedSliverCard), findsOneWidget);
     expect(
       find.descendant(
-        of: find.byType(DividedCard),
+        of: find.byType(DividedSliverCard),
         matching: find.byType(MovieRow),
       ),
       findsNWidgets(4),
     );
-    final card = tester.getRect(find.byType(AppCard));
+    final card = _rowRect(tester, 0);
     expect(_hairlines, findsNWidgets(3));
     for (var i = 0; i < 3; i++) {
       final rect = tester.getRect(_hairlines.at(i));
@@ -58,7 +56,7 @@ void main() {
     expect(_rowRect(tester, 1).top - _rowRect(tester, 0).top, 71);
     expect(_rowRect(tester, 2).top - _rowRect(tester, 1).top, 71);
     expect(
-      tester.getSize(find.byType(DividedCard)).height,
+      _rowRect(tester, 2).bottom - _rowRect(tester, 0).top,
       3 * 70 + 2,
       reason: 'the lines add to the card, never taken from a row',
     );
@@ -71,7 +69,7 @@ void main() {
     expect(_hairlines, findsNothing);
 
     await pumpMoviesScreen(tester, const []);
-    expect(find.byType(DividedCard), findsNothing);
+    expect(find.byType(DividedSliverCard), findsNothing);
     expect(find.text(MoviesScreen.emptyTitle), findsOneWidget);
   });
 

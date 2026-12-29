@@ -15,6 +15,8 @@ Rules:
 - **Test behavior, not implementation.** Assert on outcomes through public interfaces.
 - **Use fakes, not mocks.** Hand-written fakes implement the domain interfaces. They are reused across tests, live in `test/fakes/`, and follow the same code standards as `lib/`.
 - **No real time, network or platform calls in tests.** Inject a fake clock, a fake movie source and fake haptics.
+- A `testWidgets` that builds a real movie reader passes `InlineMovieListDecoder` (`test/fakes/`), because the app's `BackgroundMovieListDecoder` uses `compute`, whose isolate never completes under `testWidgets`' fake async. Plain `test()` cases may run the background decoder for real (why: #326).
+- While the Movies loading view shows, its dots tick, so `pumpAndSettle` times out: pump a fixed duration instead, and never turn on reduce motion just to settle (why: #326).
 - Test names state the behavior: `'vibrates when playback reaches a jump scare'`.
 - Every bug fix comes with a test that fails without the fix.
 - CI splits test files across shards, so every test file must pass when run on its own (why: #232).
