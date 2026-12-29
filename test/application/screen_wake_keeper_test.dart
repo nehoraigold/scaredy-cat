@@ -1,6 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import '../fakes/scare_at.dart';
 import 'screen_wake_keeper_rig.dart';
 
 void main() {
@@ -8,76 +7,88 @@ void main() {
 
   setUp(() => rig = ScreenWakeKeeperRig());
 
-  group('AC-4: on, visible and playing holds the lock once', () {
-    test('when the keeper starts during playback', () async {
-      rig.playback.controller.start();
-
+  group('AC-14: on, visible and playing holds the lock once', () {
+    test('when playback starts (old AC-4)', () async {
       await rig.startOn();
+
+      rig.playback.play();
 
       expect(rig.wakeLock.calls, [true]);
     });
 
-    test('when playback starts', () async {
+    test('E-2: playing twice in a row holds once', () async {
       await rig.startOn();
 
-      rig.playback.controller.start();
+      rig.playback
+        ..play()
+        ..play();
 
       expect(rig.wakeLock.calls, [true]);
     });
   });
 
-  group('AC-5: leaving playing releases the lock once', () {
+  group('AC-14: leaving playing releases the lock once (old AC-5)', () {
     setUp(() async {
       await rig.startOn();
-      rig.playback.playThrough([seconds(5)]);
+      rig.playback.play();
     });
 
     test('on pause', () {
-      rig.playback.controller.pause();
+      rig.playback.pause();
 
       expect(rig.wakeLock.calls, [true, false]);
     });
 
     test('on finish', () {
-      rig.playback.clock.tickAt(ScreenWakeKeeperRig.runtime);
+      rig.playback.finish();
 
       expect(rig.wakeLock.calls, [true, false]);
     });
 
-    test('when the session ends by itself (#191)', () {
-      rig.playback.clock.tickAt(ScreenWakeKeeperRig.runtime);
-      rig.playback.selection.value = null;
+    test('on a new session', () {
+      rig.playback.reset();
 
       expect(rig.wakeLock.calls, [true, false]);
     });
 
-    test('when a new movie is picked', () {
-      rig.playback.selection.value = movieWithScaresAt('Other', [seconds(3)]);
+    test('when the session ends after finishing (#191)', () {
+      rig.playback
+        ..finish()
+        ..reset();
 
       expect(rig.wakeLock.calls, [true, false]);
     });
   });
 
-  test('AC-5: idle or paused never holds the lock', () async {
+  test('AC-14: idle or paused never holds the lock (old AC-5)', () async {
     await rig.startOn();
-    rig.playback.clock.tickAt(seconds(4));
+    rig.playback.tick();
     expect(rig.wakeLock.calls, isEmpty, reason: 'idle');
-    rig.playback.playThrough([seconds(5)]);
-    rig.playback.controller.pause();
+    rig.playback
+      ..play()
+      ..pause();
     rig.wakeLock.calls.clear();
 
-    rig.playback.clock.tickAt(seconds(9));
+    rig.playback.tick();
     await rig.preference.choose(value: false);
     await rig.preference.choose(value: true);
 
     expect(rig.wakeLock.calls, isEmpty, reason: 'paused');
   });
 
-  group('AC-6: a change during playback applies at once', () {
+  test('AC-15: the keeper started during playback holds at once', () async {
+    rig.playback.play();
+
+    await rig.startOn();
+
+    expect(rig.wakeLock.calls, [true]);
+  });
+
+  group('AC-15: a change during playback applies at once (old AC-6)', () {
     setUp(() {
       rig
         ..start()
-        ..playback.controller.start();
+        ..playback.play();
     });
 
     test('turning it on holds the lock', () async {
