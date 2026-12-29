@@ -238,7 +238,9 @@ The backend URL is build-time configuration (--dart-define=BACKEND_URL) holding 
 
 Each backend API version has one home in lib/data/ (MovieApiV1: its path and its decoder) and nothing outside lib/data/ names it; within a version only optional fields are added, the decoder ignores unknown keys, and a saved movie list keeps the version that wrote it and is read only through that version's decoder (why: #292).
 
-In backend builds the movie list on screen changes only through MovieListController.load (launch, Try again), refresh (pull to refresh, Update movie list) and showLatest (reopen, via MovieListReopenRefresh); a download is saved, through MoviePayloadStore, only by SavingMovieListDecoder after it decodes, an automatic download is held until the next reopen, a failed download reaches the user only as one MovieRefreshNotice through RefreshFailureReporter, shown once by the Movies tab, and the bundled list is never a fallback (why: #327, #266).
+In backend builds the movie list on screen changes only through MovieListController.load (launch, Try again), refresh (pull to refresh, Update movie list) and showLatest (reopen, via MovieListReopenRefresh); a download is saved, through MoviePayloadStore, only by StoredMovieDownloadCache after it decodes, an automatic download is held until the next reopen, a failed download reaches the user only as one MovieRefreshNotice through RefreshFailureReporter, shown once by the Movies tab, and the bundled list is never a fallback (why: #327, #266).
+
+The movie list GET is conditional only through HttpMovieReader: it sends the saved payload's ETag (stored only after EntityTag.parse accepts it) as If-None-Match, and a 304 counts as a good download that keeps the saved bytes and ETag and re-dates the saved list (why: #293).
 
 Build info (APP_VERSION, GIT_COMMIT, BUILD_TIME) is build-time configuration parsed only by BuildInfoDefines into one BuildInfo provided at the root; an unset or invalid value shows as unknown and never fails startup, and only BuildInfoLines words it (why: #204).
 

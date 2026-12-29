@@ -3,23 +3,27 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:scaredy_cat/data/http_movie_reader.dart';
+import 'package:scaredy_cat/data/movie_download_cache.dart';
 import 'package:scaredy_cat/data/movie_list_decoder.dart';
 
 import 'inline_movie_list_decoder.dart';
+import 'unsaved_movie_download_cache.dart';
 
 /// Builds [HttpMovieReader]s over a [MockClient], so no test touches the
 /// network.
 abstract final class MockBackend {
   static final baseUri = Uri.parse('https://api.example.com/');
 
+  /// [cache] wins over [decoder]. Without it nothing is saved.
   static HttpMovieReader withHandler(
     MockClientHandler handler, {
     Duration timeout = const Duration(seconds: 10),
     Uri? base,
     MovieListDecoder decoder = const InlineMovieListDecoder(),
+    MovieDownloadCache? cache,
   }) => HttpMovieReader(
     client: MockClient(handler),
-    decoder: decoder,
+    cache: cache ?? UnsavedMovieDownloadCache(decoder),
     baseUri: base ?? baseUri,
     timeout: timeout,
   );

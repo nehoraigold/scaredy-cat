@@ -102,6 +102,34 @@ void main() {
     expect((await sources.saved.read())?.movies, hasLength(2));
   });
 
+  test('E-14 (#293): the reader saves the ETag into the store the saved '
+      'reader reads, and sends it back on the next download', () async {
+    final sentTags = <String?>[];
+    final sources = MovieListSourcesFactory.create(
+      backendUrl: 'https://example.com/',
+      bundle: FakeAssetBundle(const {}),
+      createHttpClient: () => MockClient((request) async {
+        sentTags.add(request.headers['If-None-Match']);
+        return http.Response.bytes(
+          MoviePayloads.twoMovies,
+          200,
+          headers: {'etag': '"v1"'},
+        );
+      }),
+      decoder: const InlineMovieListDecoder(),
+      createStore: () => store,
+      now: clock.call,
+    );
+
+    await sources.reader.readAll();
+    await sources.reader.readAll();
+
+    expect(sources.canRefresh, isTrue);
+    expect(store.payload?.entityTag, '"v1"');
+    expect((await sources.saved.read())?.movies, hasLength(2));
+    expect(sentTags, [null, '"v1"']);
+  });
+
   test('#326 AC-17: both readers decode through the given decoder', () async {
     for (final backendUrl in ['', 'https://example.com/']) {
       final decoder = RecordingMovieListDecoder(movies: SampleMovies.two);

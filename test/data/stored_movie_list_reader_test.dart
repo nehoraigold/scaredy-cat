@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:scaredy_cat/data/current_movie_payload.dart';
 import 'package:scaredy_cat/data/movie_api_v1.dart';
 import 'package:scaredy_cat/data/stored_movie_list_reader.dart';
 import 'package:scaredy_cat/domain/movie_load_failure.dart';
@@ -25,7 +26,7 @@ void main() {
   late InMemoryMoviePayloadStore store;
 
   StoredMovieListReader reader() => StoredMovieListReader(
-    store: store,
+    current: CurrentMoviePayload(store: store),
     decoder: const InlineMovieListDecoder(),
   );
 
@@ -75,7 +76,7 @@ void main() {
     final decoder = RecordingMovieListDecoder();
 
     final saved = await StoredMovieListReader(
-      store: store,
+      current: CurrentMoviePayload(store: store),
       decoder: decoder,
     ).read();
 
