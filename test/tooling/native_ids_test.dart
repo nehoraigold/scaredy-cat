@@ -18,13 +18,15 @@ String _read(String path) => File(path).readAsStringSync();
 
 const _platformFolders = ['android', 'ios', 'macos', 'linux', 'windows', 'web'];
 
+const _binaryExtensions = ['.png', '.ico', '.wav'];
+
 // Tracked files only, because generated build files can hold stale names.
 Iterable<String> _trackedTextFiles() {
   final listing = Process.runSync('git', ['ls-files', ..._platformFolders]);
   return (listing.stdout as String)
       .split('\n')
       .where((path) => path.isNotEmpty)
-      .where((path) => !path.endsWith('.png') && !path.endsWith('.ico'));
+      .where((path) => !_binaryExtensions.any(path.endsWith));
 }
 
 void main() {
