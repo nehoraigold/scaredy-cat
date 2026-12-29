@@ -105,6 +105,8 @@ Every bottom-navigation tab stays mounted in AppShell's IndexedStack with ticker
 
 State holders in `application/` are `ChangeNotifier`s exposed with `provider`, and get their dependencies through constructors (why: #2).
 
+An application class that reads another state holder takes a narrow Listenable interface that lives beside it in application/, never the concrete class; when the concrete class can't implement it, an adapter in lib/app/ does (why: #338).
+
 Widgets in lib/ui/components/ take data and callbacks through their constructors and never read providers; only screens, NowPlayingSlot, MovieSearchDock, MovieSearchButton, ReduceMotionOverride, and the setting rows and area summaries in lib/ui/settings/ read state holders (why: #51, #70, #71, #200, #225, #247).
 
 Settings is a menu of SettingsAreas built once at startup by SettingsMenu.of from settingsAreaBuilders and the SettingsPlatform, and each area opens the shared SettingsAreaScreen; an area or setting never changes the menu or that screen, values persist only through the PreferenceStore built in main.dart, a failed read means the default, and a failed write reverts the value and is reported only through SettingsSaveStatus (why: #71, #247).
