@@ -88,7 +88,7 @@ void main() {
   });
 
   test(
-    'AC-13: exactly an hour does not download; a second more does',
+    'AC-44, AC-13: exactly an hour does not download; a second more does',
     () async {
       final exactly = await _Reopen.launched();
       await exactly.reopenAfter(_interval);

@@ -67,8 +67,8 @@ void main() {
     expect(clientsCreated, 0);
   });
 
-  test('AC-17 (#327): a blank URL saves nothing and never refreshes on '
-      'reopen, and never builds a store', () async {
+  test('AC-41, AC-17 (#327): a blank URL saves nothing, can never refresh, '
+      'and never builds a store', () async {
     final sources = create('');
 
     expect(sources.saved, isA<NoSavedMovieList>());
@@ -88,7 +88,8 @@ void main() {
     },
   );
 
-  test('a set URL saves each good download and reads it back', () async {
+  test('AC-41: a set URL can refresh, saves each good download and reads it '
+      'back', () async {
     final sources = create('https://example.com/');
 
     expect(sources.saved, isA<StoredMovieListReader>());
@@ -116,7 +117,8 @@ void main() {
     expect(clientsCreated, 0);
   });
 
-  test('AC-16 (#327): an invalid URL fails fast instead of using bundled '
+  test('AC-41, AC-16 (#327): an invalid URL fails fast instead of using '
+      'bundled '
       'data, and builds no store', () {
     for (final invalid in ['http://example.com', 'http://x', 'not a url']) {
       expect(() => create(invalid), throwsArgumentError, reason: invalid);
