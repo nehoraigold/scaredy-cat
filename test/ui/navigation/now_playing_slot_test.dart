@@ -109,10 +109,12 @@ void main() {
     expect(find.text('Paused'), findsNothing);
   });
 
-  testWidgets('E-3: a movie with no scares says no more warnings', (
+  // A movie with no scares can't be started (#307), so the bar's empty case
+  // is a movie whose only scare has passed.
+  testWidgets('E-3: with every scare passed the bar says no more warnings', (
     tester,
   ) async {
-    await playThenLeave(tester, movie: movieWithScaresAt('Calm', []));
+    await playThenLeave(tester, movie: movieWithScaresAt('Calm', [seconds(0)]));
 
     expect(tester.takeException(), isNull);
     expect(find.text('No more warnings'), findsOneWidget);

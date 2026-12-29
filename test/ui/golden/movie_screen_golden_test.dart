@@ -7,7 +7,6 @@ import 'package:scaredy_cat/ui/components/jump_scare_tile.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 
 import '../../fakes/movie_builder.dart';
-import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
 import 'golden_test_case.dart';
 
@@ -26,6 +25,14 @@ final _movie = buildMovie(
       type: JumpScareType.minor,
     ),
   ],
+);
+
+/// The bundled data's movie with no scares, so the header has every line.
+final _noScares = buildMovie(
+  title: 'The Blair Witch Project',
+  year: '1999',
+  runtime: const Duration(minutes: 81),
+  director: 'Daniel Myrick & Eduardo Sánchez',
 );
 
 final _screen = find.byType(MovieScreen);
@@ -76,10 +83,21 @@ void main() {
   );
 
   testGolden(
-    '#104 AC-27: a movie with no scares has no summary and no list',
+    '#307 AC-7: a movie with no scares shows the no-scares card under its '
+    'details',
     goldenFile: 'goldens/movie_screen_no_scares.png',
     subject: _screen,
-    pumpState: (tester) =>
-        _openMovie(tester, movieWithScaresAt('Quiet Film', const [])),
+    pumpState: (tester) => _openMovie(tester, _noScares),
+  );
+
+  testGolden(
+    '#307 AC-8: a movie with no scares at 2x text',
+    goldenFile: 'goldens/movie_screen_no_scares_2x_text.png',
+    subject: _screen,
+    pumpState: (tester) async {
+      tester.platformDispatcher.textScaleFactorTestValue = 2;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      await _openMovie(tester, _noScares);
+    },
   );
 }

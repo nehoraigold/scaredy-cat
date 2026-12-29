@@ -58,6 +58,7 @@ void main() {
       'ui/screens/movie_screen/movie_idle_layout.dart',
       'ui/screens/movie_screen/movie_timer_controls.dart',
       'ui/screens/movie_screen/movie_timer_layout.dart',
+      'ui/screens/movie_screen/movie_watch_action.dart',
       'ui/screens/movies_screen.dart',
       'ui/screens/ready_screen.dart',
       'ui/screens/ready_screen/ready_checks.dart',
