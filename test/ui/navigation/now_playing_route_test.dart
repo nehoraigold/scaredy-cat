@@ -84,7 +84,7 @@ void main() {
     final app = await playThenLeave(tester);
 
     await tester.tap(nowPlayingBar);
-    await tester.tap(nowPlayingBar);
+    await tester.tap(nowPlayingBar, warnIfMissed: false);
     await tester.pumpAndSettle();
     await app.systemBack(tester);
 

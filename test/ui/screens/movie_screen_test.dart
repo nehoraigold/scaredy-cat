@@ -111,7 +111,7 @@ void main() {
       final app = await _open(tester, _outOfOrder);
 
       await tester.tap(find.text(_watchMovie));
-      await tester.tap(find.text(_watchMovie));
+      await tester.tap(find.text(_watchMovie), warnIfMissed: false);
       await tester.pumpAndSettle();
       expect(find.byType(ReadyScreen), findsOneWidget);
       await tester.tap(find.text(ReadyScreen.startLabel));
