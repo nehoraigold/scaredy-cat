@@ -1,5 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/movie_row.dart';
+import 'package:scaredy_cat/ui/navigation/now_playing_slot.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 
@@ -86,6 +88,23 @@ void main() {
     expect(slotHeight(tester), inExclusiveRange(0, barHeight));
     await tester.pump(halfFade);
     expect(slotHeight(tester), 0);
+  });
+
+  testWidgets('#243 AC-7: the slot resizes over fade, bottom-aligned, '
+      'unclipped', (tester) async {
+    await playThenLeave(tester);
+
+    final size = tester.widget<AnimatedSize>(
+      find
+          .descendant(
+            of: find.byType(NowPlayingSlot).first,
+            matching: find.byType(AnimatedSize),
+          )
+          .first,
+    );
+    expect(size.duration, AppMotion.fade);
+    expect(size.alignment, Alignment.bottomCenter);
+    expect(size.clipBehavior, Clip.none);
   });
 
   for (final MapEntry(key: name, value: setting)

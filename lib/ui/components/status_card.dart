@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/app_card.dart';
 import 'package:scaredy_cat/ui/components/glyph_icon.dart';
+import 'package:scaredy_cat/ui/components/reducible_animated_size.dart';
 import 'package:scaredy_cat/ui/components/sized_to_incoming_layout.dart';
 import 'package:scaredy_cat/ui/components/status_message.dart';
 import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
@@ -30,9 +31,11 @@ class StatusCard extends StatelessWidget {
       padding: const EdgeInsets.all(AppSpacing.statusCardPadding),
       child: Semantics(
         liveRegion: true,
-        child: _resizing(
-          context,
-          Column(
+        // It clips, so a leaving action fades inside the shrinking card.
+        child: ReducibleAnimatedSize(
+          duration: AppMotion.move,
+          alignment: Alignment.topCenter,
+          child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -59,18 +62,6 @@ class StatusCard extends StatelessWidget {
     layoutBuilder: SizedToIncomingLayout.top,
     child: child,
   );
-
-  // AnimatedSize asserts with a zero duration, so reduced motion skips it.
-  // It clips, so a leaving action fades inside the shrinking card.
-  static Widget _resizing(BuildContext context, Widget child) {
-    if (AppMotion.isReduced(context)) return child;
-    return AnimatedSize(
-      duration: AppMotion.move,
-      curve: AppMotion.standard,
-      alignment: Alignment.topCenter,
-      child: child,
-    );
-  }
 }
 
 class _MessageRow extends StatelessWidget {
