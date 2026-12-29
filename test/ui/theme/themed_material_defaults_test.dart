@@ -18,6 +18,7 @@ import '../../fakes/recording_haptic_device.dart';
 import '../../fakes/recording_jump_scare_alert.dart';
 import '../../fakes/recording_screen_wake_lock.dart';
 import '../../fakes/recording_tap_feedback.dart';
+import '../../fakes/test_movie_list_sources.dart';
 import 'contrast_ratio.dart';
 
 final _networkMessage = MovieLoadFailureMessage.of(const MovieNetworkFailure());
@@ -76,7 +77,9 @@ void main() {
   ) async {
     await tester.pumpWidget(
       ScaredyCatApp(
-        movieReader: FakeMovieReader.failing(const MovieNetworkFailure()),
+        movieListSources: TestMovieListSources.bundled(
+          FakeMovieReader.failing(const MovieNetworkFailure()),
+        ),
         createPlaybackClock: FakePlaybackClock.new,
         jumpScareAlert: RecordingJumpScareAlert(),
         hapticDevice: RecordingHapticDevice(),

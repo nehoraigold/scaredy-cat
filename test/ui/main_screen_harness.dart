@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import 'package:scaredy_cat/application/movie_list_controller.dart';
 import 'package:scaredy_cat/application/movie_search.dart';
 import 'package:scaredy_cat/application/movie_selection.dart';
+import 'package:scaredy_cat/data/no_saved_movie_list.dart';
 import 'package:scaredy_cat/domain/movie_reader.dart';
 import 'package:scaredy_cat/ui/screens/main_screen.dart';
 
@@ -23,7 +24,10 @@ class MainScreenHarness extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => MovieSearch()),
         ChangeNotifierProvider(
           create: (_) {
-            final controller = MovieListController(reader);
+            final controller = MovieListController(
+              reader,
+              saved: const NoSavedMovieList(),
+            );
             unawaited(controller.load());
             return controller;
           },

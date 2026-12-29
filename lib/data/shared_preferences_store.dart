@@ -42,12 +42,5 @@ class SharedPreferencesStore implements PreferenceStore {
   Future<T> _guard<T>(
     Future<T> Function() call,
     PreferenceStoreFailure failure,
-  ) async {
-    try {
-      return await call();
-    } on Object catch (error) {
-      if (!_errorFilter.isExpected(error)) rethrow;
-      throw failure;
-    }
-  }
+  ) => _errorFilter.guard(call, failure);
 }

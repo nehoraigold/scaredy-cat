@@ -9,12 +9,14 @@ import 'package:scaredy_cat/ui/screens/main_screen.dart';
 import 'package:scaredy_cat/ui/screens/movies_screen.dart';
 
 import '../../fakes/fake_movie_reader.dart';
+import '../../fakes/fake_saved_movie_list_reader.dart';
 import '../../fakes/sample_movies.dart';
 
 /// A movie list whose state the test sets, for changes the real
 /// controller doesn't make yet, such as a refresh.
 class _ScriptedMovieList extends MovieListController {
-  _ScriptedMovieList(this._shown) : super(FakeMovieReader.returning([]));
+  _ScriptedMovieList(this._shown)
+    : super(FakeMovieReader.returning([]), saved: FakeSavedMovieListReader());
 
   MovieListState _shown;
 

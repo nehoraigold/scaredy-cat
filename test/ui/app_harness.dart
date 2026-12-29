@@ -1,8 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/app/movie_list_sources.dart';
 import 'package:scaredy_cat/app/scaredy_cat_app.dart';
 import 'package:scaredy_cat/domain/build_info.dart';
 import 'package:scaredy_cat/domain/movie.dart';
+import 'package:scaredy_cat/domain/saved_movie_list_reader.dart';
 import 'package:scaredy_cat/ui/components/movie_row.dart';
 import 'package:scaredy_cat/ui/settings/settings_menu.dart';
 
@@ -11,12 +13,14 @@ import '../fakes/fake_background_warning_permission.dart';
 import '../fakes/fake_movie_reader.dart';
 import '../fakes/fake_one_shot_timer.dart';
 import '../fakes/fake_playback_clock.dart';
+import '../fakes/fake_wall_clock.dart';
 import '../fakes/in_memory_preference_store.dart';
 import '../fakes/recording_background_warning_scheduler.dart';
 import '../fakes/recording_haptic_device.dart';
 import '../fakes/recording_jump_scare_alert.dart';
 import '../fakes/recording_screen_wake_lock.dart';
 import '../fakes/recording_tap_feedback.dart';
+import '../fakes/test_movie_list_sources.dart';
 
 /// [ScaredyCatApp] built over fakes, so tests control time and observe alerts.
 class AppHarness {
@@ -39,6 +43,13 @@ class AppHarness {
 
   /// The Settings areas. Set it before [pump].
   SettingsMenu settingsMenu = SettingsMenu.empty;
+
+  /// Set it before [pump] to build a backend build that reads this saved
+  /// list and refreshes on reopen. Null builds a bundled build.
+  SavedMovieListReader? saved;
+
+  /// The movie list's wall clock.
+  final wallClock = FakeWallClock();
 
   /// Every visibility the app has asked for, oldest first.
   final createdVisibilities = <FakeAppVisibility>[];
@@ -64,7 +75,7 @@ class AppHarness {
   }
 
   ScaredyCatApp build() => ScaredyCatApp(
-    movieReader: reader,
+    movieListSources: _sources(),
     createPlaybackClock: createClock,
     jumpScareAlert: alert,
     hapticDevice: hapticDevice,
@@ -85,7 +96,15 @@ class AppHarness {
     screenWakeLock: screenWakeLock,
     buildInfo: buildInfo,
     settingsMenu: settingsMenu,
+    now: wallClock.call,
   );
+
+  MovieListSources _sources() {
+    final saved = this.saved;
+    return saved == null
+        ? TestMovieListSources.bundled(reader)
+        : TestMovieListSources.backend(reader, saved);
+  }
 
   Future<void> pump(WidgetTester tester) async {
     await tester.pumpWidget(build());
@@ -106,6 +125,19 @@ class AppHarness {
   Future<void> systemBack(WidgetTester tester) async {
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
+  }
+
+  /// Hides the app for [away] on the movie list's wall clock, then shows it
+  /// again, telling every visibility the app asked for.
+  Future<void> reopenAfter(WidgetTester tester, Duration away) async {
+    for (final visibility in createdVisibilities) {
+      visibility.hide();
+    }
+    wallClock.advance(away);
+    for (final visibility in createdVisibilities) {
+      visibility.show();
+    }
+    await tester.pump();
   }
 
   /// Replaces the app with an empty tree, so its providers dispose.

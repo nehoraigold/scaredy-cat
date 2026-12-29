@@ -19,6 +19,7 @@ import '../fakes/recording_jump_scare_alert.dart';
 import '../fakes/recording_screen_wake_lock.dart';
 import '../fakes/recording_tap_feedback.dart';
 import '../fakes/scare_at.dart';
+import '../fakes/test_movie_list_sources.dart';
 import '../ui/app_harness.dart';
 import '../ui/watch_movie.dart';
 
@@ -32,7 +33,7 @@ Future<void> _watch(WidgetTester tester) async {
 
 Future<void> _remountReading(WidgetTester tester, MovieReader reader) async {
   ScaredyCatApp app() => ScaredyCatApp(
-    movieReader: reader,
+    movieListSources: TestMovieListSources.bundled(reader),
     createPlaybackClock: FakePlaybackClock.new,
     jumpScareAlert: RecordingJumpScareAlert(),
     hapticDevice: RecordingHapticDevice(),

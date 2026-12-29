@@ -1,12 +1,11 @@
-import 'dart:async';
-
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:scaredy_cat/app/keep_screen_on_providers.dart';
+import 'package:scaredy_cat/app/movie_list_providers.dart';
+import 'package:scaredy_cat/app/movie_list_sources.dart';
 import 'package:scaredy_cat/app/playback_providers.dart';
 import 'package:scaredy_cat/app/settings_providers.dart';
 import 'package:scaredy_cat/application/background_warnings.dart';
-import 'package:scaredy_cat/application/movie_list_controller.dart';
 import 'package:scaredy_cat/application/movie_search.dart';
 import 'package:scaredy_cat/application/movie_selection.dart';
 import 'package:scaredy_cat/application/playback_controller.dart';
@@ -17,7 +16,6 @@ import 'package:scaredy_cat/domain/background_warning_scheduler.dart';
 import 'package:scaredy_cat/domain/build_info.dart';
 import 'package:scaredy_cat/domain/haptic_device.dart';
 import 'package:scaredy_cat/domain/jump_scare_alert.dart';
-import 'package:scaredy_cat/domain/movie_reader.dart';
 import 'package:scaredy_cat/domain/one_shot_timer.dart';
 import 'package:scaredy_cat/domain/playback_clock.dart';
 import 'package:scaredy_cat/domain/preference_store.dart';
@@ -35,7 +33,7 @@ import 'package:scaredy_cat/ui/theme/app_theme.dart';
 
 class ScaredyCatApp extends StatelessWidget {
   const ScaredyCatApp({
-    required this.movieReader,
+    required this.movieListSources,
     required this.createPlaybackClock,
     required this.jumpScareAlert,
     required this.hapticDevice,
@@ -48,10 +46,11 @@ class ScaredyCatApp extends StatelessWidget {
     required this.screenWakeLock,
     this.buildInfo = BuildInfo.unknown,
     this.settingsMenu = SettingsMenu.empty,
+    this.now = DateTime.now,
     super.key,
   });
 
-  final MovieReader movieReader;
+  final MovieListSources movieListSources;
 
   /// A factory rather than an instance: [PlaybackController] disposes the
   /// clock it owns, so a remounted app must hand it a fresh one.
@@ -78,6 +77,9 @@ class ScaredyCatApp extends StatelessWidget {
 
   /// The Settings areas for this platform, built once at startup.
   final SettingsMenu settingsMenu;
+
+  /// Wall-clock time, for when the movie list last downloaded.
+  final DateTime Function() now;
 
   @override
   Widget build(BuildContext context) {
@@ -121,12 +123,10 @@ class ScaredyCatApp extends StatelessWidget {
           ),
           dispose: (_, SessionAutoEnd autoEnd) => autoEnd.dispose(),
         ),
-        ChangeNotifierProvider(
-          create: (_) {
-            final controller = MovieListController(movieReader);
-            unawaited(controller.load());
-            return controller;
-          },
+        ...MovieListProviders.build(
+          sources: movieListSources,
+          createAppVisibility: createAppVisibility,
+          now: now,
         ),
       ],
       child: MaterialApp(

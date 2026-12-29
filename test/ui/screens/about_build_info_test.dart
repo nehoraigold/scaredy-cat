@@ -39,7 +39,7 @@ void main() {
     final app = AppHarness(const []);
     final built = app.build();
     final bare = ScaredyCatApp(
-      movieReader: built.movieReader,
+      movieListSources: built.movieListSources,
       createPlaybackClock: built.createPlaybackClock,
       jumpScareAlert: built.jumpScareAlert,
       hapticDevice: built.hapticDevice,
