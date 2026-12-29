@@ -83,7 +83,10 @@ void main() {
       for (final text in tester.widgetList<Text>(find.byType(Text)))
         text.data ?? text.textSpan!.toPlainText(),
     ];
-    for (final text in texts) {
+    // Since #72 the countdown's label names "scare", but no count or time.
+    final shown = texts.where((text) => text != PlaybackPhaseLabel.next);
+    expect(shown.length, texts.length - 1);
+    for (final text in shown) {
       expect(text, isNot(contains('scare')), reason: text);
       expect(text, isNot(contains('0:16:40')), reason: 'the runtime');
       expect(text, isNot(contains('0:01:00')), reason: 'a scare time');

@@ -18,7 +18,10 @@ void main() {
     final heights = <double>[];
 
     for (final step in const <double>[40, 40, 200, -200, -40, -40]) {
-      await tester.drag(areaScrollable, Offset(0, step));
+      // From a fixed point near the top, like scrollAreaToEnd, so each drag
+      // starts on the same row whatever the bar's height.
+      final start = tester.getRect(areaScrollable).topCenter;
+      await tester.dragFrom(start + const Offset(0, 120), Offset(0, step));
       await tester.pumpAndSettle();
       heights.add(areaFadeRect(tester).height);
       expect(areaFadeRect(tester).height, expectedAreaFade(tester));

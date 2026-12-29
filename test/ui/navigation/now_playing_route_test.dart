@@ -108,6 +108,6 @@ void main() {
     app.clock.tickAt(seconds(3995));
     await tester.pumpAndSettle();
 
-    expect(announced, ['Jump scare now', 'Next warning in']);
+    expect(announced, ['Jump scare now', 'Next scare in']);
   });
 }
