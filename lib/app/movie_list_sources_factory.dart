@@ -4,10 +4,11 @@ import 'package:http/http.dart' as http;
 import 'package:scaredy_cat/app/movie_list_sources.dart';
 import 'package:scaredy_cat/data/backend_uri.dart';
 import 'package:scaredy_cat/data/bundled_movie_reader.dart';
+import 'package:scaredy_cat/data/current_movie_payload.dart';
 import 'package:scaredy_cat/data/http_movie_reader.dart';
 import 'package:scaredy_cat/data/movie_list_decoder.dart';
 import 'package:scaredy_cat/data/no_saved_movie_list.dart';
-import 'package:scaredy_cat/data/saving_movie_list_decoder.dart';
+import 'package:scaredy_cat/data/stored_movie_download_cache.dart';
 import 'package:scaredy_cat/data/stored_movie_list_reader.dart';
 import 'package:scaredy_cat/domain/movie_payload_store.dart';
 
@@ -33,13 +34,19 @@ abstract final class MovieListSourcesFactory {
     }
     final baseUri = BackendUri.parse(backendUrl);
     final store = createStore();
+    final current = CurrentMoviePayload(store: store);
     return MovieListSources(
       reader: HttpMovieReader(
         client: createHttpClient(),
-        decoder: SavingMovieListDecoder(inner: decoder, store: store, now: now),
+        cache: StoredMovieDownloadCache(
+          current: current,
+          store: store,
+          decoder: decoder,
+          now: now,
+        ),
         baseUri: baseUri,
       ),
-      saved: StoredMovieListReader(store: store, decoder: decoder),
+      saved: StoredMovieListReader(current: current, decoder: decoder),
       canRefresh: true,
     );
   }

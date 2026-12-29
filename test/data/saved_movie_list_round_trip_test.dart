@@ -3,8 +3,9 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:scaredy_cat/data/current_movie_payload.dart';
 import 'package:scaredy_cat/data/file_movie_payload_store.dart';
-import 'package:scaredy_cat/data/saving_movie_list_decoder.dart';
+import 'package:scaredy_cat/data/stored_movie_download_cache.dart';
 import 'package:scaredy_cat/data/stored_movie_list_reader.dart';
 import 'package:scaredy_cat/domain/movie.dart';
 
@@ -21,6 +22,7 @@ void main() {
     final folder = Directory.systemTemp.createTempSync('saved_movie_list');
     addTearDown(() => folder.deleteSync(recursive: true));
     final store = FileMoviePayloadStore(directory: () async => folder);
+    final current = CurrentMoviePayload(store: store);
     final clock = FakeWallClock();
     final payload = Uint8List.fromList(
       utf8.encode(
@@ -33,18 +35,20 @@ void main() {
       ),
     );
 
-    final downloaded = await SavingMovieListDecoder(
-      inner: const InlineMovieListDecoder(),
+    final downloaded = await StoredMovieDownloadCache(
+      current: current,
       store: store,
+      decoder: const InlineMovieListDecoder(),
       now: clock.call,
-    ).decode(payload);
+    ).accept(payload, entityTag: '"v1"');
     final saved = await StoredMovieListReader(
-      store: store,
+      current: current,
       decoder: const InlineMovieListDecoder(),
     ).read();
 
     expect(saved?.movies, hasLength(1000));
     expect(_facts(saved!.movies), _facts(downloaded));
     expect(saved.savedAt, clock.current);
+    expect((await current.read())?.entityTag, '"v1"');
   });
 }

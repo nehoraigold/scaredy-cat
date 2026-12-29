@@ -8,10 +8,10 @@ import 'package:scaredy_cat/domain/movie_load_failure.dart';
 
 import '../fakes/fake_movie_reader.dart';
 import '../fakes/fake_saved_movie_list_reader.dart';
-import '../fakes/inline_movie_list_decoder.dart';
 import '../fakes/mock_backend.dart';
 import '../fakes/sample_movies.dart';
 import '../fakes/sequenced_movie_reader.dart';
+import '../fakes/unsaved_movie_download_cache.dart';
 import '../ui/main_screen_harness.dart';
 import '../ui/pull_to_refresh_driver.dart';
 import '../ui/refresh_notice_driver.dart';
@@ -21,7 +21,7 @@ final _quiet = SampleMovies.quietFilm.title;
 /// A backend that never answers, so only the reader's timeout ends a call.
 HttpMovieReader _silentBackend() => HttpMovieReader(
   client: MockClient((_) => Completer<http.Response>().future),
-  decoder: const InlineMovieListDecoder(),
+  cache: const UnsavedMovieDownloadCache(),
   baseUri: MockBackend.baseUri,
 );
 
