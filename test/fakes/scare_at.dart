@@ -11,6 +11,13 @@ JumpScare scareAt(Duration time) => JumpScare(
   type: JumpScareType.minor,
 );
 
+/// A jump scare of [type] at [time], described by its time and type.
+JumpScare scareOfTypeAt(Duration time, JumpScareType type) => JumpScare(
+  time: time,
+  description: '${type.name} scare at $time',
+  type: type,
+);
+
 /// A movie with one jump scare at each of [times].
 Movie movieWithScaresAt(
   String title,
