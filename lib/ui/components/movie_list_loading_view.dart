@@ -12,7 +12,7 @@ class MovieListLoadingView extends StatelessWidget {
   const MovieListLoadingView({super.key});
 
   static const message = 'Loading movies';
-  static const dot = '.';
+  static const _dot = '.';
 
   @override
   Widget build(BuildContext context) => SteppingDots(
@@ -34,7 +34,7 @@ class MovieListLoadingView extends StatelessWidget {
     return [
       for (var index = 0; index < LoadingDotsCycle.dotCount; index++)
         TextSpan(
-          text: dot,
+          text: _dot,
           style: index < visibleDots ? null : TextStyle(color: hidden),
         ),
     ];

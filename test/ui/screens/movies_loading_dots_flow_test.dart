@@ -9,7 +9,7 @@ import '../../fakes/fake_movie_reader.dart';
 import '../../fakes/pending_movie_reader.dart';
 import '../../fakes/sample_movies.dart';
 import '../../fakes/sequenced_movie_reader.dart';
-import '../loading_dots_probe.dart';
+import '../loading_dots_finders.dart';
 import '../main_screen_harness.dart';
 
 const _step = AppMotion.dotStep;
