@@ -24,6 +24,14 @@ void _inFakeTime(
 }
 
 void main() {
+  test('the default clock starts stopped at zero', () async {
+    final playbackClock = TimerPlaybackClock();
+
+    expect(playbackClock.elapsed, Duration.zero);
+    expect(playbackClock.isRunning, isFalse);
+    await playbackClock.dispose();
+  });
+
   test('AC-27: elapsed follows running time', () {
     _inFakeTime((async, playbackClock) {
       playbackClock.start();

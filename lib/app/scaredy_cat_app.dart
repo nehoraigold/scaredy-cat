@@ -5,7 +5,6 @@ import 'package:scaredy_cat/app/movie_list_providers.dart';
 import 'package:scaredy_cat/app/movie_list_sources.dart';
 import 'package:scaredy_cat/app/playback_providers.dart';
 import 'package:scaredy_cat/app/settings_providers.dart';
-import 'package:scaredy_cat/app/warning_playback_adapter.dart';
 import 'package:scaredy_cat/application/background_warnings.dart';
 import 'package:scaredy_cat/application/movie_search.dart';
 import 'package:scaredy_cat/application/movie_selection.dart';
@@ -109,9 +108,7 @@ class ScaredyCatApp extends StatelessWidget {
         Provider(
           lazy: false,
           create: (context) => BackgroundWarnings(
-            playback: WarningPlaybackAdapter(
-              context.read<PlaybackController>(),
-            ),
+            playback: context.read<PlaybackController>(),
             scheduler: backgroundWarningScheduler,
             visibility: createAppVisibility(),
           ),

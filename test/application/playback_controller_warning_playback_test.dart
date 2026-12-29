@@ -1,36 +1,36 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/app/warning_playback_adapter.dart';
+import 'package:scaredy_cat/application/warning_playback.dart';
 import 'package:scaredy_cat/domain/jump_scare_type.dart';
 import 'package:scaredy_cat/domain/scare_filter.dart';
 
-import '../application/playback_rig.dart';
 import '../fakes/scare_at.dart';
+import 'playback_rig.dart';
 
 void main() {
   late PlaybackRig rig;
-  late WarningPlaybackAdapter adapter;
+  late WarningPlayback playback;
 
   setUp(() {
     rig = PlaybackRig(
       movieWithTypedScares({30: JumpScareType.major, 60: JumpScareType.minor}),
     );
-    adapter = WarningPlaybackAdapter(rig.controller);
+    playback = rig.controller;
   });
 
   void expectSameAsController() {
     final controller = rig.controller;
-    expect(adapter.status, controller.status);
-    expect(adapter.exactElapsed, controller.exactElapsed);
-    expect(adapter.leadTime, controller.leadTime);
-    expect(adapter.scareFilter, controller.scareFilter);
-    expect(adapter.warned.through, controller.warned.through);
+    expect(playback.status, controller.status);
+    expect(playback.exactElapsed, controller.exactElapsed);
+    expect(playback.leadTime, controller.leadTime);
+    expect(playback.scareFilter, controller.scareFilter);
+    expect(playback.warned.through, controller.warned.through);
     expect(
-      adapter.warningSchedule.inTimeOrder,
+      playback.warningSchedule.inTimeOrder,
       controller.warningSchedule.inTimeOrder,
     );
   }
 
-  test('AC-4: each getter matches the controller before and after changes', () {
+  test('AC-3: as WarningPlayback, each getter matches the controller', () {
     expectSameAsController();
 
     rig.leadTime.value = seconds(5);
@@ -42,20 +42,20 @@ void main() {
     rig.scareFilter.value = ScareFilter.majorOnly;
     rig.controller.pause();
     expectSameAsController();
-    expect(adapter.leadTime, seconds(5));
-    expect(adapter.scareFilter, ScareFilter.majorOnly);
-    expect(adapter.exactElapsed, seconds(36));
+    expect(playback.leadTime, seconds(5));
+    expect(playback.scareFilter, ScareFilter.majorOnly);
+    expect(playback.exactElapsed, seconds(36));
   });
 
-  test('AC-5: a listener hears the controller until it is removed', () {
+  test('AC-4: a WarningPlayback listener hears changes until removed', () {
     var calls = 0;
     void listener() => calls++;
 
-    adapter.addListener(listener);
+    playback.addListener(listener);
     rig.controller.start();
     expect(calls, 1);
 
-    adapter.removeListener(listener);
+    playback.removeListener(listener);
     rig.controller.pause();
     expect(calls, 1);
   });
