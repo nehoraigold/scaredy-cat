@@ -6,7 +6,7 @@ import 'tmdb_candidate.dart';
 abstract final class TmdbMatcher {
   /// The id of the only result, when its title matches (ignoring case,
   /// punctuation and a leading article) and its year equals the site's.
-  /// Null otherwise, so the owner decides instead of the tool guessing.
+  /// Null otherwise, so the director or the owner decides.
   static int? clearMatch(
     MovieListing listing,
     List<TmdbCandidate> candidates,
@@ -14,11 +14,12 @@ abstract final class TmdbMatcher {
     [final only]
         when int.tryParse(listing.year) != null &&
             only.year == listing.year &&
-            _sameTitle(only.title, listing.title) =>
+            sameTitle(only.title, listing.title) =>
       only.id,
     _ => null,
   };
 
-  static bool _sameTitle(String a, String b) =>
+  /// Ignores case, punctuation and a leading article.
+  static bool sameTitle(String a, String b) =>
       TitleText.withoutArticle(a) == TitleText.withoutArticle(b);
 }

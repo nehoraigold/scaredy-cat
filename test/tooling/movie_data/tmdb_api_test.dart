@@ -88,4 +88,29 @@ void main() {
       });
     }
   });
+
+  test('reads only the directors from the credits', () async {
+    http.Request? sent;
+    final directors = await _api((request) async {
+      sent = request;
+      return ExportSamples.response(
+        '{"id":348,"cast":[],"crew":[{"job":"Director","name":"Ridley Scott"},'
+        '{"job":"Producer","name":"Walter Hill"}]}',
+      );
+    }).directorsOf(348);
+
+    expect(directors, ['Ridley Scott']);
+    expect(sent!.url.path, '/3/movie/348/credits');
+    expect(sent!.headers['authorization'], 'Bearer $_token');
+    expect('${sent!.url}', isNot(contains(_token)));
+  });
+
+  test('credits that fail or have no crew are a TmdbFailure', () async {
+    for (final api in [
+      _answering('{}', status: 404),
+      _answering('{"id":348}'),
+    ]) {
+      await expectLater(api.directorsOf(348), throwsA(isA<TmdbFailure>()));
+    }
+  });
 }

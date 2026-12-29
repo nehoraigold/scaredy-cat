@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/data/movie_json_decoder.dart';
 
+import '../../../tool/movie_data/director_matcher.dart';
 import '../../../tool/movie_data/export_report.dart';
 import '../../../tool/movie_data/film_export.dart';
 import '../../../tool/movie_data/movie_listing.dart';
@@ -28,6 +29,7 @@ Future<ExportReport> _export(
               film.title: [ExportSamples.candidate(348, title: film.title)],
             },
           ),
+      DirectorMatcher(FakeTmdbDirectors()),
       const TmdbChoices({}),
     ),
   ).run(film, report);

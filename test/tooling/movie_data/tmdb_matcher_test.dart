@@ -30,6 +30,14 @@ void main() {
     );
   });
 
+  test('a superscript sequel number equals a plain one', () {
+    expect(_match('Alien 3', '1992', [_result('Alien³', '1992')]), 1);
+    expect(
+      _match('[REC] 3: Genesis', '2012', [_result('[REC]³ Genesis', '2012')]),
+      1,
+    );
+  });
+
   group('AC-13: unclear', () {
     final cases = {
       'no results': _match('Alien', '1979', []),

@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 
+import '../../../tool/movie_data/director_matcher.dart';
 import '../../../tool/movie_data/export_report.dart';
 import '../../../tool/movie_data/film_export.dart';
 import '../../../tool/movie_data/movie_site.dart';
@@ -55,7 +56,10 @@ void main() {
       cacheLifetime: null,
     );
     final choices = TmdbChoices.parse('{}');
-    final film = FilmExport(site, TmdbResolver(_tmdb, choices));
+    final film = FilmExport(
+      site,
+      TmdbResolver(_tmdb, DirectorMatcher(FakeTmdbDirectors()), choices),
+    );
     return SeedExport(site, film, choices, (_) {}).run();
   }
 

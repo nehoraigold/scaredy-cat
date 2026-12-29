@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../../tool/movie_data/director_matcher.dart';
 import '../../../tool/movie_data/tmdb_choices.dart';
 import '../../../tool/movie_data/tmdb_lookup.dart';
 import '../../../tool/movie_data/tmdb_resolver.dart';
@@ -11,8 +12,10 @@ Future<TmdbLookup> _lookUp(
   FakeTmdbSearch search, {
   String choices = '{}',
   String year = '1979',
+  FakeTmdbDirectors? directors,
 }) => TmdbResolver(
   search,
+  DirectorMatcher(directors ?? FakeTmdbDirectors()),
   TmdbChoices.parse(choices),
 ).lookUp(ExportSamples.listing('alien-1979', year: year));
 
@@ -85,5 +88,48 @@ void main() {
     expect(lookup.id, isNull);
     expect(_ids(lookup), [348]);
     expect(search.calls, [('Alien', null)]);
+  });
+
+  test('the director settles several results', () async {
+    final search = FakeTmdbSearch(
+      byTitle: {
+        'Alien': [
+          ExportSamples.candidate(1, title: 'Alien Portrait'),
+          ExportSamples.candidate(348),
+        ],
+      },
+    );
+    final directors = FakeTmdbDirectors({
+      348: ['Ridley Scott'],
+    });
+
+    expect((await _lookUp(search, directors: directors)).id, 348);
+  });
+
+  test('the director settles a result found only without the year', () async {
+    final search = FakeTmdbSearch(
+      byTitle: {
+        'Alien': [ExportSamples.candidate(348, year: '1980')],
+      },
+      byYear: {'Alien 1979': []},
+    );
+    final directors = FakeTmdbDirectors({
+      348: ['Ridley Scott'],
+    });
+
+    expect((await _lookUp(search, directors: directors)).id, 348);
+  });
+
+  test('a clear match never asks for directors', () async {
+    final search = FakeTmdbSearch(
+      byTitle: {
+        'Alien': [ExportSamples.candidate(348)],
+      },
+    );
+    final directors = FakeTmdbDirectors();
+
+    await _lookUp(search, directors: directors);
+
+    expect(directors.calls, isEmpty);
   });
 }

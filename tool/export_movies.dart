@@ -3,7 +3,9 @@ import 'dart:io';
 import 'package:http/http.dart' as http;
 
 import 'movie_data/atomic_file.dart';
+import 'movie_data/cached_tmdb_directors.dart';
 import 'movie_data/cached_tmdb_search.dart';
+import 'movie_data/director_matcher.dart';
 import 'movie_data/export_report.dart';
 import 'movie_data/film_export.dart';
 import 'movie_data/movie_site.dart';
@@ -100,11 +102,15 @@ SeedExport _compose(
     cache: Directory('$workFolder/pages'),
     cacheLifetime: null,
   );
-  final tmdb = CachedTmdbSearch(
-    TmdbApi(client, token),
-    File('$workFolder/tmdb_answers.json'),
+  final tmdb = TmdbApi(client, token);
+  final resolver = TmdbResolver(
+    CachedTmdbSearch(tmdb, File('$workFolder/tmdb_answers.json')),
+    DirectorMatcher(
+      CachedTmdbDirectors(tmdb, File('$workFolder/tmdb_directors.json')),
+    ),
+    choices,
   );
-  final film = FilmExport(site, TmdbResolver(tmdb, choices));
+  final film = FilmExport(site, resolver);
   return SeedExport(site, film, choices, stdout.writeln);
 }
 

@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../../tool/movie_data/director_matcher.dart';
 import '../../../tool/movie_data/export_report.dart';
 import '../../../tool/movie_data/film_export.dart';
 import '../../../tool/movie_data/movie_listing.dart';
@@ -35,7 +36,10 @@ Future<ExportReport> _run(
   TmdbSearch? tmdb,
 }) {
   final parsed = TmdbChoices.parse(choices);
-  final film = FilmExport(site, TmdbResolver(tmdb ?? _tmdb, parsed));
+  final film = FilmExport(
+    site,
+    TmdbResolver(tmdb ?? _tmdb, DirectorMatcher(FakeTmdbDirectors()), parsed),
+  );
   return SeedExport(site, film, parsed, (_) {}).run();
 }
 
@@ -44,7 +48,10 @@ void main() {
     final logs = <String>[];
     final site = FakePageSource(_pages(_films));
     final parsed = TmdbChoices.parse('{}');
-    final film = FilmExport(site, TmdbResolver(_tmdb, parsed));
+    final film = FilmExport(
+      site,
+      TmdbResolver(_tmdb, DirectorMatcher(FakeTmdbDirectors()), parsed),
+    );
     final report = await SeedExport(site, film, parsed, logs.add).run();
 
     expect(report.movies, hasLength(5));

@@ -6,6 +6,7 @@ import 'package:http/http.dart' as http;
 import '../../../tool/movie_data/movie_listing.dart';
 import '../../../tool/movie_data/page_source.dart';
 import '../../../tool/movie_data/tmdb_candidate.dart';
+import '../../../tool/movie_data/tmdb_directors.dart';
 import '../../../tool/movie_data/tmdb_search.dart';
 
 /// Saved-style samples of the site's pages and TMDB's answers, and fakes
@@ -17,9 +18,10 @@ abstract final class ExportSamples {
     String page, {
     String title = 'Alien',
     String year = '1979',
+    String director = 'Ridley Scott',
   }) => MovieListing(
     title: title,
-    director: 'Ridley Scott',
+    director: director,
     year: year,
     url: pageUrl(page),
   );
@@ -55,8 +57,11 @@ abstract final class ExportSamples {
   static http.Response response(String body, {int status = 200}) =>
       http.Response.bytes(utf8.encode(body), status);
 
-  static TmdbCandidate candidate(int id, {String title = 'Alien'}) =>
-      TmdbCandidate(id: id, title: title, year: '1979');
+  static TmdbCandidate candidate(
+    int id, {
+    String title = 'Alien',
+    String? year = '1979',
+  }) => TmdbCandidate(id: id, title: title, year: year);
 
   static String _row(MovieListing listing) =>
       '<tr><td><a href="${listing.url}">${listing.title}</a></td>'
@@ -90,5 +95,19 @@ class FakeTmdbSearch implements TmdbSearch {
     calls.add((title, year));
     if (year != null) return byYear['$title $year'] ?? byTitle[title] ?? [];
     return byTitle[title] ?? [];
+  }
+}
+
+/// Directors by TMDB id. An unlisted film has none.
+class FakeTmdbDirectors implements TmdbDirectors {
+  FakeTmdbDirectors([this.byId = const {}]);
+
+  final Map<int, List<String>> byId;
+  final calls = <int>[];
+
+  @override
+  Future<List<String>> directorsOf(int id) async {
+    calls.add(id);
+    return byId[id] ?? [];
   }
 }
