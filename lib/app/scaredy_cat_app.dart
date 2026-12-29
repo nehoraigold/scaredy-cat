@@ -10,6 +10,7 @@ import 'package:scaredy_cat/application/movie_search.dart';
 import 'package:scaredy_cat/application/movie_selection.dart';
 import 'package:scaredy_cat/application/playback_controller.dart';
 import 'package:scaredy_cat/application/session_auto_end.dart';
+import 'package:scaredy_cat/application/warning_lead_time_preference.dart';
 import 'package:scaredy_cat/domain/app_visibility.dart';
 import 'package:scaredy_cat/domain/background_warning_permission.dart';
 import 'package:scaredy_cat/domain/background_warning_scheduler.dart';
@@ -97,6 +98,7 @@ class ScaredyCatApp extends StatelessWidget {
             selection: context.read<MovieSelection>(),
             clock: createPlaybackClock(),
             alert: jumpScareAlert,
+            leadTime: context.read<WarningLeadTimePreference>(),
           ),
         ),
         ...KeepScreenOnProviders.build(

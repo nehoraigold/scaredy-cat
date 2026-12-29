@@ -27,8 +27,8 @@ RenderParagraph _paragraph(WidgetTester tester, String text) =>
 
 final _readingOrder = [
   _movie.title,
-  'Next warning in',
-  'to the next warning',
+  'Next scare in',
+  'to the next scare',
   'Elapsed',
   'Back 30 seconds',
   'Back 15 seconds',

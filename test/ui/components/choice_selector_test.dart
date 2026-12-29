@@ -1,3 +1,4 @@
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/choice_selector.dart';
@@ -14,6 +15,7 @@ Future<List<int>> _pump(
   WidgetTester tester, {
   int selected = 0,
   List<String> labels = _labels,
+  double textScale = 1.0,
 }) async {
   final chosen = <int>[];
   await pumpComponent(
@@ -27,6 +29,7 @@ Future<List<int>> _pump(
         onSelected: chosen.add,
       ),
     ),
+    textScale: textScale,
   );
   return chosen;
 }
@@ -97,5 +100,27 @@ void main() {
     expect(_pill(tester), tester.getRect(_option('B')));
     await tester.tap(find.text('A'));
     expect(chosen, [0]);
+  });
+
+  testWidgets('#330: at 2x text a label wraps between words, never inside '
+      'one', (tester) async {
+    const label = 'At scare';
+    await _pump(
+      tester,
+      labels: const [label, '3 s', '5 s', '10 s'],
+      textScale: 2,
+    );
+
+    final paragraph = tester.renderObject<RenderParagraph>(find.text(label));
+    double lineTop(int index) => paragraph
+        .getBoxesForSelection(
+          TextSelection(baseOffset: index, extentOffset: index + 1),
+        )
+        .single
+        .top;
+    const scareStart = 'At '.length;
+    expect(lineTop(scareStart), greaterThan(lineTop(0)));
+    expect(lineTop(label.length - 1), lineTop(scareStart));
+    expect(tester.takeException(), isNull);
   });
 }

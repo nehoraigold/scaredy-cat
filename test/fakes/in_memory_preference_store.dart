@@ -4,21 +4,22 @@ import 'package:scaredy_cat/domain/preference_store_failure.dart';
 /// Keeps preferences in a map. [failReads] and [failWrites] make the matching
 /// calls throw, as a broken device store would.
 class InMemoryPreferenceStore implements PreferenceStore {
-  final _values = <String, bool>{};
+  final _values = <String, Object>{};
   bool failReads = false;
   bool failWrites = false;
 
   @override
-  Future<bool?> readBool(String key) async {
-    if (failReads) throw const PreferenceReadFailure();
-    return _values[key];
-  }
+  Future<bool?> readBool(String key) => _read<bool>(key);
 
   @override
-  Future<void> writeBool(String key, {required bool value}) async {
-    if (failWrites) throw const PreferenceWriteFailure();
-    _values[key] = value;
-  }
+  Future<void> writeBool(String key, {required bool value}) =>
+      _write(key, value);
+
+  @override
+  Future<int?> readInt(String key) => _read<int>(key);
+
+  @override
+  Future<void> writeInt(String key, {required int value}) => _write(key, value);
 
   @override
   Future<void> remove(String key) async {
@@ -28,4 +29,14 @@ class InMemoryPreferenceStore implements PreferenceStore {
 
   /// Whether [key] holds a value, as distinct from holding none.
   bool containsKey(String key) => _values.containsKey(key);
+
+  Future<T?> _read<T>(String key) async {
+    if (failReads) throw const PreferenceReadFailure();
+    return _values[key] as T?;
+  }
+
+  Future<void> _write(String key, Object value) async {
+    if (failWrites) throw const PreferenceWriteFailure();
+    _values[key] = value;
+  }
 }

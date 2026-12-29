@@ -164,7 +164,7 @@ void main() {
     );
     expect(find.text(PlaybackPhaseLabel.next.toUpperCase()), findsNothing);
     expect(
-      find.bySemanticsLabel('42 seconds to the next warning'),
+      find.bySemanticsLabel('42 seconds to the next scare'),
       findsOneWidget,
     );
     expect(find.bySemanticsLabel('00:42'), findsNothing);

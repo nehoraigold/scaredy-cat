@@ -1,16 +1,19 @@
 import 'package:flutter/foundation.dart';
+import 'package:scaredy_cat/application/preference_format.dart';
 import 'package:scaredy_cat/domain/preference_store.dart';
 import 'package:scaredy_cat/domain/preference_store_failure.dart';
 
-/// A setting saved through [PreferenceStore] under its key: on, off, or no
-/// choice, which is stored as no value. It applies a choice at once and
-/// saves it after, so the UI never waits on storage.
-abstract class StoredChoice extends ChangeNotifier {
-  StoredChoice(this._store, {required this._key});
+/// A setting saved through [PreferenceStore] under its key, in its
+/// [PreferenceFormat]: a value, or no choice, which is stored as no value. It
+/// applies a choice at once and saves it after, so the UI never waits on
+/// storage.
+abstract class StoredChoice<T extends Object> extends ChangeNotifier {
+  StoredChoice(this._store, {required this._key, required this._format});
 
   final PreferenceStore _store;
   final String _key;
-  bool? _choice;
+  final PreferenceFormat<T> _format;
+  T? _choice;
 
   // Counts calls to choose, so a load or a failed save that finishes late
   // can tell that a newer choice was made and leave it alone.
@@ -18,24 +21,24 @@ abstract class StoredChoice extends ChangeNotifier {
 
   /// The user's saved choice. Null when they haven't chosen, when they chose
   /// to follow the default, or when the read failed.
-  bool? get choice => _choice;
+  T? get choice => _choice;
 
   /// Reads the stored choice. A [PreferenceReadFailure] or no value keeps
   /// null, and a choice made while reading wins over the stored one.
   Future<void> load() async {
     final countAtStart = _choiceCount;
     try {
-      final stored = await _store.readBool(_key);
+      final stored = await _format.read(_store, _key);
       if (_choiceCount == countAtStart) _apply(stored);
     } on PreferenceReadFailure {
       return;
     }
   }
 
-  /// Applies and notifies, then saves: true and false are written, and null
-  /// removes the key. On a [PreferenceWriteFailure] it reverts, unless a
-  /// newer choice has started, notifies and rethrows.
-  Future<void> choose({required bool? value}) async {
+  /// Applies and notifies, then saves: a value is written, and null removes
+  /// the key. On a [PreferenceWriteFailure] it reverts, unless a newer choice
+  /// has started, notifies and rethrows.
+  Future<void> choose({required T? value}) async {
     final previous = _choice;
     final count = ++_choiceCount;
     _apply(value);
@@ -47,11 +50,10 @@ abstract class StoredChoice extends ChangeNotifier {
     }
   }
 
-  Future<void> _save(bool? value) => value == null
-      ? _store.remove(_key)
-      : _store.writeBool(_key, value: value);
+  Future<void> _save(T? value) =>
+      value == null ? _store.remove(_key) : _format.write(_store, _key, value);
 
-  void _apply(bool? choice) {
+  void _apply(T? choice) {
     if (_choice == choice) return;
     _choice = choice;
     notifyListeners();

@@ -9,6 +9,7 @@ import 'package:scaredy_cat/ui/settings/display_motion_area.dart';
 import 'package:scaredy_cat/ui/settings/settings_area_builders.dart';
 import 'package:scaredy_cat/ui/settings/settings_menu.dart';
 import 'package:scaredy_cat/ui/settings/settings_platform.dart';
+import 'package:scaredy_cat/ui/settings/warnings_area.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 
 import '../../fakes/scare_at.dart';
@@ -72,10 +73,14 @@ void main() {
   });
 
   for (final MapEntry(key: name, value: platform) in _platforms.entries) {
-    test('AC-10: Display & Motion is listed on $name', () {
+    test('AC-10, #72 AC-35: Warnings and Display & Motion are listed on '
+        '$name', () {
       final menu = SettingsMenu.of(settingsAreaBuilders, platform);
 
-      expect(menu.areas.map((area) => area.title), [DisplayMotionArea.title]);
+      expect(menu.areas.map((area) => area.title), [
+        WarningsArea.title,
+        DisplayMotionArea.title,
+      ]);
     });
   }
 

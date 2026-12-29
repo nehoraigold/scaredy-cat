@@ -26,6 +26,16 @@ class SharedPreferencesStore implements PreferenceStore {
   );
 
   @override
+  Future<int?> readInt(String key) =>
+      _guard(() => _preferences.getInt(key), const PreferenceReadFailure());
+
+  @override
+  Future<void> writeInt(String key, {required int value}) => _guard(
+    () => _preferences.setInt(key, value),
+    const PreferenceWriteFailure(),
+  );
+
+  @override
   Future<void> remove(String key) =>
       _guard(() => _preferences.remove(key), const PreferenceWriteFailure());
 

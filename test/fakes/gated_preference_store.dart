@@ -8,25 +8,34 @@ import 'package:scaredy_cat/domain/preference_store_failure.dart';
 /// [pendingWrites] until the test completes it. A remove counts as a write,
 /// recorded in [written] as null.
 class GatedPreferenceStore implements PreferenceStore {
-  final pendingReads = <Completer<bool?>>[];
+  final pendingReads = <Completer<Object?>>[];
   final pendingWrites = <Completer<void>>[];
-  final written = <bool?>[];
+  final written = <Object?>[];
 
   @override
-  Future<bool?> readBool(String key) {
-    final read = Completer<bool?>();
-    pendingReads.add(read);
-    return read.future;
-  }
+  Future<bool?> readBool(String key) => _pendingRead<bool>();
 
   @override
   Future<void> writeBool(String key, {required bool value}) =>
       _pendingWrite(value);
 
   @override
+  Future<int?> readInt(String key) => _pendingRead<int>();
+
+  @override
+  Future<void> writeInt(String key, {required int value}) =>
+      _pendingWrite(value);
+
+  @override
   Future<void> remove(String key) => _pendingWrite(null);
 
-  Future<void> _pendingWrite(bool? value) {
+  Future<T?> _pendingRead<T>() async {
+    final read = Completer<Object?>();
+    pendingReads.add(read);
+    return await read.future as T?;
+  }
+
+  Future<void> _pendingWrite(Object? value) {
     written.add(value);
     final write = Completer<void>();
     pendingWrites.add(write);

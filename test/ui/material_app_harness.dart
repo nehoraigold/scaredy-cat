@@ -48,6 +48,7 @@ Future<PlaybackController> pumpInMaterialApp(
     selection: movieSelection,
     clock: FakePlaybackClock(),
     alert: RecordingJumpScareAlert(),
+    leadTime: const AlwaysStoppedAnimation(Duration.zero),
   );
   addTearDown(playback.dispose);
   final search = movieSearch ?? _ownedSearch();

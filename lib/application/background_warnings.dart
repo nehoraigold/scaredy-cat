@@ -32,21 +32,29 @@ class BackgroundWarnings {
   /// When the movie started by the wall clock, for the pending warnings.
   /// Null while none are pending.
   DateTime? _scheduledStart;
+  Duration? _scheduledLead;
   bool _isDisposed = false;
 
   bool get _shouldSchedule =>
       !_visibility.isVisible && _playback.status == PlaybackStatus.playing;
 
   // Playback notifies every second, so this acts only when warnings should
-  // start, stop, or move because the viewer moved playback.
+  // start, stop, or move because the viewer moved playback or changed the
+  // lead time.
   void _update() {
     if (!_shouldSchedule) return _cancel();
     final now = _now();
     final elapsed = _playback.exactElapsed;
     final start = now.subtract(elapsed);
-    if (_isScheduledFrom(start)) return;
+    final lead = _playback.leadTime;
+    if (_isScheduledFrom(start) && lead == _scheduledLead) return;
     _scheduledStart = start;
-    final timesUntil = _playback.schedule.timesUntilUpcoming(elapsed);
+    _scheduledLead = lead;
+    final timesUntil = _playback.warned.timesUntilWarnings(
+      _playback.schedule,
+      elapsed: elapsed,
+      lead: lead,
+    );
     _scheduler.scheduleAt(BackgroundWarningPlan.times(timesUntil, now: now));
   }
 

@@ -13,7 +13,7 @@ import 'scare_countdown_hero_harness.dart';
 const _next = PlaybackPhaseLabel.next;
 const _now = PlaybackPhaseLabel.imminent;
 const _noMore = PlaybackPhaseLabel.noMore;
-const _heroLabel = '42 seconds to the next warning';
+const _heroLabel = '42 seconds to the next scare';
 
 Future<void> _pumpHero(WidgetTester tester, ScareCountdown? countdown) =>
     pumpHero(tester, PlaybackStatus.playing, countdown);

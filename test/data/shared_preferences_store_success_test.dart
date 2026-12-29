@@ -30,6 +30,19 @@ void main() {
         expect(await newStore().readBool('missing'), isNull);
       });
 
+      test(
+        'AC-8 (#72): an int written by one store is read by a new one',
+        () async {
+          await newStore().writeInt('n', value: 5);
+
+          expect(await newStore().readInt('n'), 5);
+        },
+      );
+
+      test('AC-8 (#72): an unwritten int key reads as null', () async {
+        expect(await newStore().readInt('missing'), isNull);
+      });
+
       test('AC-25: a removed key reads as null in a new store', () async {
         await newStore().writeBool('k', value: true);
 

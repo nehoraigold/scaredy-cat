@@ -7,6 +7,7 @@ import 'package:scaredy_cat/ui/settings/settings_area_builders.dart';
 import 'package:scaredy_cat/ui/settings/settings_menu.dart';
 import 'package:scaredy_cat/ui/settings/settings_platform.dart';
 import 'package:scaredy_cat/ui/settings/settings_section.dart';
+import 'package:scaredy_cat/ui/settings/warnings_area.dart';
 
 import '../screens/settings_screen_harness.dart';
 
@@ -110,8 +111,9 @@ void main() {
     expect(SettingsMenu.empty.areas, isEmpty);
   });
 
-  test('#225 E-9: the app ships exactly the Display & Motion area', () {
-    expect(settingsAreaBuilders, [DisplayMotionArea.build]);
+  test('#225 E-9, #72 AC-35: the app ships Warnings, then Display & '
+      'Motion', () {
+    expect(settingsAreaBuilders, [WarningsArea.build, DisplayMotionArea.build]);
   });
 
   test('E-9: building the menu leaves the builders list unchanged', () {

@@ -19,6 +19,17 @@ final class ThrowingSharedPreferences extends InMemorySharedPreferencesAsync {
     SharedPreferencesOptions options,
   ) => Future.error(error);
 
+  @override
+  Future<int?> getInt(String key, SharedPreferencesOptions options) =>
+      Future.error(error);
+
+  @override
+  Future<bool> setInt(
+    String key,
+    int value,
+    SharedPreferencesOptions options,
+  ) => Future.error(error);
+
   // SharedPreferencesAsync.remove clears the one key through this.
   @override
   Future<bool> clear(

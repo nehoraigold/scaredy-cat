@@ -7,7 +7,12 @@ import '../fakes/scare_at.dart';
 final _scareAt10 = JumpScareSchedule([scareAt(seconds(10))]);
 
 Duration? _foundAt(JumpScareSchedule schedule, Duration upTo) =>
-    DueJumpScare.find(schedule, after: Duration.zero, upTo: upTo)?.time;
+    DueJumpScare.find(
+      schedule,
+      after: Duration.zero,
+      upTo: upTo,
+      position: upTo,
+    )?.time;
 
 void main() {
   test('AC-6: a scare 5 s in the past gets no warning', () {
@@ -31,7 +36,12 @@ void main() {
 
   test('a scare at or before after, or still ahead, is not returned', () {
     expect(
-      DueJumpScare.find(_scareAt10, after: seconds(10), upTo: seconds(11)),
+      DueJumpScare.find(
+        _scareAt10,
+        after: seconds(10),
+        upTo: seconds(11),
+        position: seconds(11),
+      ),
       isNull,
     );
     expect(_foundAt(_scareAt10, seconds(9)), isNull);
@@ -48,5 +58,29 @@ void main() {
 
   test('an empty schedule returns nothing', () {
     expect(_foundAt(JumpScareSchedule.empty, seconds(60)), isNull);
+  });
+
+  group('AC-45 (#72): lateLimit counts from the scare', () {
+    test('a late warning that still comes before the scare is returned', () {
+      final due = DueJumpScare.find(
+        _scareAt10,
+        after: Duration.zero,
+        upTo: seconds(18),
+        position: seconds(8),
+      );
+
+      expect(due?.time, seconds(10));
+    });
+
+    test('a scare more than 1 s before position is dropped', () {
+      final due = DueJumpScare.find(
+        _scareAt10,
+        after: Duration.zero,
+        upTo: seconds(21),
+        position: const Duration(milliseconds: 11001),
+      );
+
+      expect(due, isNull);
+    });
   });
 }
