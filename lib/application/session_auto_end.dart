@@ -1,6 +1,6 @@
 import 'package:scaredy_cat/application/movie_selection.dart';
-import 'package:scaredy_cat/application/playback_controller.dart';
 import 'package:scaredy_cat/application/playback_status.dart';
+import 'package:scaredy_cat/application/playback_status_source.dart';
 import 'package:scaredy_cat/domain/one_shot_timer.dart';
 
 /// Ends the session [delay] after playback finishes, so a finished movie
@@ -17,7 +17,7 @@ class SessionAutoEnd {
 
   static const delay = Duration(minutes: 1);
 
-  final PlaybackController _playback;
+  final PlaybackStatusSource _playback;
   final MovieSelection _selection;
   final OneShotTimer _timer;
   bool _wasFinished = false;
