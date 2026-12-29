@@ -1,9 +1,8 @@
-import 'dart:async';
-
-import 'package:flutter/semantics.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/application/playback_phase.dart';
 import 'package:scaredy_cat/domain/scare_countdown.dart';
+import 'package:scaredy_cat/domain/scare_filter.dart';
+import 'package:scaredy_cat/ui/components/announce_if_current.dart';
 import 'package:scaredy_cat/ui/components/glass_surface.dart';
 import 'package:scaredy_cat/ui/components/glass_tint.dart';
 import 'package:scaredy_cat/ui/components/now_playing_title_block.dart';
@@ -25,6 +24,7 @@ class NowPlayingBar extends StatefulWidget {
     required this.title,
     required this.phase,
     required this.countdown,
+    required this.scareFilter,
     required this.progress,
     required this.onTap,
     required this.onTogglePlayback,
@@ -37,6 +37,9 @@ class NowPlayingBar extends StatefulWidget {
 
   /// Null when no jump scare is left.
   final ScareCountdown? countdown;
+
+  /// Which scares the countdown runs to, so the label can say so.
+  final ScareFilter scareFilter;
 
   /// How far the movie is, from 0 to 1, for the ring.
   final double progress;
@@ -63,23 +66,17 @@ class _NowPlayingBarState extends State<NowPlayingBar> {
     vertical: AppSpacing.nowPlayingVertical,
   );
 
-  String get _label => PlaybackPhaseLabel.of(widget.phase);
+  String get _label => _labelOf(widget);
+
+  static String _labelOf(NowPlayingBar bar) =>
+      PlaybackPhaseLabel.of(bar.phase, scareFilter: bar.scareFilter);
 
   // Announced by hand rather than as a live region, which would read the
-  // whole bar every second. Not while another route covers the bar, where
-  // the timer's own live region already says it.
+  // whole bar every second.
   @override
   void didUpdateWidget(NowPlayingBar oldWidget) {
     super.didUpdateWidget(oldWidget);
-    final isNewLabel = PlaybackPhaseLabel.of(oldWidget.phase) != _label;
-    if (!isNewLabel || ModalRoute.isCurrentOf(context) == false) return;
-    unawaited(
-      SemanticsService.sendAnnouncement(
-        View.of(context),
-        _label,
-        Directionality.of(context),
-      ),
-    );
+    if (_labelOf(oldWidget) != _label) announceIfCurrent(context, _label);
   }
 
   // The bar owns its margin, so a hidden bar leaves no gap behind.
@@ -98,6 +95,7 @@ class _NowPlayingBarState extends State<NowPlayingBar> {
         title: widget.title,
         phase: widget.phase,
         countdown: widget.countdown,
+        scareFilter: widget.scareFilter,
       ),
       onTap: widget.onTap,
       child: GlassSurface(

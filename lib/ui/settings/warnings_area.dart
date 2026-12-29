@@ -1,10 +1,12 @@
 import 'package:provider/provider.dart';
+import 'package:scaredy_cat/application/scare_filter_preference.dart';
 import 'package:scaredy_cat/application/warning_lead_time_preference.dart';
 import 'package:scaredy_cat/ui/components/app_glyph.dart';
-import 'package:scaredy_cat/ui/formatting/warning_lead_time_label.dart';
+import 'package:scaredy_cat/ui/formatting/warnings_summary.dart';
 import 'package:scaredy_cat/ui/settings/settings_area.dart';
 import 'package:scaredy_cat/ui/settings/settings_platform.dart';
 import 'package:scaredy_cat/ui/settings/settings_section.dart';
+import 'package:scaredy_cat/ui/settings/warn_about_selector_row.dart';
 import 'package:scaredy_cat/ui/settings/warn_me_selector_row.dart';
 
 /// The Warnings area of Settings: when and how each jump scare is warned
@@ -17,10 +19,16 @@ abstract final class WarningsArea {
     title: title,
     glyph: AppGlyph.vibrate,
     sections: [
-      SettingsSection(rows: [(_) => const WarnMeSelectorRow()]),
+      SettingsSection(
+        rows: [
+          (_) => const WarnMeSelectorRow(),
+          (_) => const WarnAboutSelectorRow(),
+        ],
+      ),
     ],
-    summary: (context) => WarningLeadTimeLabel.summary(
+    summary: (context) => WarningsSummary.of(
       context.watch<WarningLeadTimePreference>().leadTime,
+      context.watch<ScareFilterPreference>().value,
     ),
   );
 }

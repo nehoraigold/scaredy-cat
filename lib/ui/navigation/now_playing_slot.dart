@@ -47,6 +47,7 @@ class NowPlayingSlot extends StatelessWidget {
       title: movie.title,
       phase: phase,
       countdown: countdown,
+      scareFilter: playback.scareFilter,
       progress: playback.progress,
       onTap: () => MovieRoute.resume(context, movie),
       onTogglePlayback: phase == PlaybackPhase.finished

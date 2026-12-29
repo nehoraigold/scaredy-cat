@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/application/playback_phase.dart';
 import 'package:scaredy_cat/domain/scare_countdown.dart';
+import 'package:scaredy_cat/domain/scare_filter.dart';
 import 'package:scaredy_cat/ui/components/now_playing_bar.dart';
 import 'package:scaredy_cat/ui/components/now_playing_toggle.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
@@ -44,8 +45,9 @@ Widget _atBottom(Widget bar) => Padding(
 
 Future<void> _pumpBar(
   WidgetTester tester,
-  (PlaybackPhase, ScareCountdown?, String, double) state,
-) {
+  (PlaybackPhase, ScareCountdown?, String, double) state, {
+  ScareFilter scareFilter = ScareFilter.all,
+}) {
   final (phase, countdown, title, scale) = state;
   return tester.pumpWidget(
     GoldenFrame(
@@ -54,6 +56,7 @@ Future<void> _pumpBar(
           title: title,
           phase: phase,
           countdown: countdown,
+          scareFilter: scareFilter,
           progress: _progress,
           onTap: () {},
           onTogglePlayback: phase == PlaybackPhase.finished ? null : () {},
@@ -73,6 +76,17 @@ void main() {
       pumpState: (tester) => _pumpBar(tester, state),
     );
   }
+
+  testGolden(
+    '#249 AC-21: the now-playing bar counting to the next major scare',
+    goldenFile: 'goldens/components/now_playing_bar_playing_major.png',
+    surface: _surfaceSize,
+    pumpState: (tester) => _pumpBar(
+      tester,
+      _cases['playing']!,
+      scareFilter: ScareFilter.majorOnly,
+    ),
+  );
 
   testGolden(
     '#252 AC-9: the now-playing bar with its toggle pressed',

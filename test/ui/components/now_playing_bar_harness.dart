@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/application/playback_phase.dart';
 import 'package:scaredy_cat/application/playback_status.dart';
 import 'package:scaredy_cat/domain/scare_countdown.dart';
+import 'package:scaredy_cat/domain/scare_filter.dart';
 import 'package:scaredy_cat/ui/components/app_glyph.dart';
 import 'package:scaredy_cat/ui/components/glyph_icon.dart';
 import 'package:scaredy_cat/ui/components/now_playing_bar.dart';
@@ -41,6 +42,7 @@ Future<void> pumpBar(
   VoidCallback? onToggle,
   double textScale = 1.0,
   double progress = 0.5,
+  ScareFilter scareFilter = ScareFilter.all,
 }) {
   final phase = PlaybackPhase.of(status, countdown);
   return pumpComponent(
@@ -49,6 +51,7 @@ Future<void> pumpBar(
       title: title,
       phase: phase,
       countdown: countdown,
+      scareFilter: scareFilter,
       progress: progress,
       onTap: onTap ?? () {},
       onTogglePlayback: phase == PlaybackPhase.finished

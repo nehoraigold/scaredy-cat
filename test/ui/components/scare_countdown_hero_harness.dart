@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/application/playback_phase.dart';
 import 'package:scaredy_cat/application/playback_status.dart';
 import 'package:scaredy_cat/domain/scare_countdown.dart';
+import 'package:scaredy_cat/domain/scare_filter.dart';
 import 'package:scaredy_cat/ui/components/scare_countdown_hero.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 
@@ -18,12 +19,14 @@ Widget heroInReadout(
   PlaybackStatus status,
   ScareCountdown? countdown, {
   Duration elapsed = Duration.zero,
+  ScareFilter scareFilter = ScareFilter.all,
 }) => SizedBox.fromSize(
   size: AppSizes.timerReadout,
   child: ScareCountdownHero(
     phase: PlaybackPhase.of(status, countdown),
     countdown: countdown,
     elapsed: elapsed,
+    scareFilter: scareFilter,
   ),
 );
 
@@ -33,8 +36,9 @@ Future<void> pumpHero(
   ScareCountdown? countdown, {
   Duration elapsed = Duration.zero,
   double textScale = 1,
+  ScareFilter scareFilter = ScareFilter.all,
 }) => pumpComponent(
   tester,
-  heroInReadout(status, countdown, elapsed: elapsed),
+  heroInReadout(status, countdown, elapsed: elapsed, scareFilter: scareFilter),
   textScale: textScale,
 );
