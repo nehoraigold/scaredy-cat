@@ -8,16 +8,21 @@ import 'package:scaredy_cat/application/movie_search.dart';
 import 'package:scaredy_cat/application/movie_selection.dart';
 import 'package:scaredy_cat/data/no_saved_movie_list.dart';
 import 'package:scaredy_cat/domain/movie_reader.dart';
+import 'package:scaredy_cat/domain/saved_movie_list_reader.dart';
 import 'package:scaredy_cat/ui/screens/main_screen.dart';
 
-import '../fakes/recording_refresh_failure_reporter.dart';
-
 /// Hosts [MainScreen] over a controller that has started loading from
-/// [reader], the same way the composition root wires it.
+/// [reader], the same way the composition root wires it: a backend build
+/// that reads [saved] and reports failures to the notices.
 class MainScreenHarness extends StatelessWidget {
-  const MainScreenHarness(this.reader, {super.key});
+  const MainScreenHarness(
+    this.reader, {
+    this.saved = const NoSavedMovieList(),
+    super.key,
+  });
 
   final MovieReader reader;
+  final SavedMovieListReader saved;
 
   @override
   Widget build(BuildContext context) {
@@ -27,12 +32,12 @@ class MainScreenHarness extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => MovieSearch()),
         ChangeNotifierProvider(create: (_) => MovieRefreshNotices()),
         ChangeNotifierProvider(
-          create: (_) {
+          create: (context) {
             final controller = MovieListController(
               reader,
-              failures: RecordingRefreshFailureReporter(),
+              saved: saved,
+              failures: context.read<MovieRefreshNotices>(),
               canRefresh: true,
-              saved: const NoSavedMovieList(),
             );
             unawaited(controller.load());
             return controller;
