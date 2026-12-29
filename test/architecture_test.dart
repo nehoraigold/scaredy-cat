@@ -107,8 +107,8 @@ void main() {
     expect(rootBundleUsers, ['lib/app/startup_inputs.dart']);
   });
 
-  test('AC-36 (#141): one adapter, its details and the factory use the '
-      'notification plugin', () {
+  test('AC-36 (#141), AC-12 (#355): the two adapters, their queue, details '
+      'and the factory use the notification plugin', () {
     final pluginUsers = SourceFile.allUnder('lib')
         .where(
           (file) => file.importedPackages.any(
@@ -121,6 +121,7 @@ void main() {
 
     expect(pluginUsers, {
       'data/local_notification_background_warnings.dart',
+      'data/notification_plugin_queue.dart',
       'data/local_notification_permissions.dart',
       'data/jump_scare_notification.dart',
       'app/background_warnings_factory.dart',

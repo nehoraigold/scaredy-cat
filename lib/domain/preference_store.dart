@@ -14,6 +14,12 @@ abstract interface class PreferenceStore {
   /// Throws [PreferenceWriteFailure].
   Future<void> writeInt(String key, {required int value});
 
+  /// Null when [key] was never written. Throws [PreferenceReadFailure].
+  Future<String?> readString(String key);
+
+  /// Throws [PreferenceWriteFailure].
+  Future<void> writeString(String key, {required String value});
+
   /// Forgets [key], so a read returns null. Removing a key that was never
   /// written succeeds. Throws [PreferenceWriteFailure].
   Future<void> remove(String key);

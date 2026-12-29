@@ -50,11 +50,45 @@ class FakeNotificationPlatform {
     'requestPermissions': granted,
   });
 
+  /// Ids scheduled and not yet cancelled or delivered.
+  final pending = <int>{};
+
+  /// Ids shown to the viewer and not yet cancelled.
+  final delivered = <int>{};
+
+  /// Pretends every pending notification came due and was shown.
+  void deliverAll() {
+    delivered.addAll(pending);
+    pending.clear();
+  }
+
   Future<Object?> _handle(MethodCall call) async {
     calls.add(call);
     if (failing.contains(call.method)) {
       throw PlatformException(code: 'failed', message: call.method);
     }
+    _track(call);
     return results[call.method];
   }
+
+  void _track(MethodCall call) {
+    switch (call.method) {
+      case 'zonedSchedule':
+        pending.add(_id(call.arguments));
+      case 'cancel':
+        final id = _id(call.arguments);
+        pending.remove(id);
+        delivered.remove(id);
+      case 'cancelAll':
+        pending.clear();
+        delivered.clear();
+    }
+  }
+
+  // iOS sends the bare id, Android a map with the id and a tag.
+  static int _id(Object? arguments) => switch (arguments) {
+    final int id => id,
+    final Map<Object?, Object?> map => map['id']! as int,
+    _ => throw ArgumentError.value(arguments, 'arguments'),
+  };
 }

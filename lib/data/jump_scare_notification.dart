@@ -1,4 +1,5 @@
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:timezone/timezone.dart' as tz;
 
 /// What the viewer sees and feels from a background warning, and the only
 /// place that knows it. It says a scare is coming, never which one, so it
@@ -39,6 +40,19 @@ abstract final class JumpScareNotification {
   );
 
   static const details = NotificationDetails(android: android, iOS: darwin);
+
+  /// Schedules one warning, real or test, so both look and buzz the same.
+  static Future<void> schedule(
+    FlutterLocalNotificationsPlugin plugin, {
+    required int id,
+    required DateTime time,
+  }) => plugin.zonedSchedule(
+    id: id,
+    scheduledDate: tz.TZDateTime.from(time.toUtc(), tz.UTC),
+    notificationDetails: details,
+    androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+    title: title,
+  );
 
   /// Asks for no permission: the viewer asks from the Ready screen.
   static const initialization = InitializationSettings(

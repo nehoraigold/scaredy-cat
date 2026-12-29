@@ -3,6 +3,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/data/local_notification_background_warnings.dart';
 import 'package:scaredy_cat/data/local_notification_permissions.dart';
+import 'package:scaredy_cat/data/notification_plugin_queue.dart';
 import 'package:scaredy_cat/domain/background_warning_access.dart';
 
 import '../fakes/fake_notification_platform.dart';
@@ -10,7 +11,7 @@ import '../fakes/fake_notification_platform.dart';
 LocalNotificationBackgroundWarnings _warnings() {
   final plugin = FlutterLocalNotificationsPlugin();
   return LocalNotificationBackgroundWarnings(
-    plugin: plugin,
+    queue: NotificationPluginQueue(plugin),
     permissions: LocalNotificationPermissions(plugin),
   );
 }

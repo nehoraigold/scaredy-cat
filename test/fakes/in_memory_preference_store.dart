@@ -22,6 +22,13 @@ class InMemoryPreferenceStore implements PreferenceStore {
   Future<void> writeInt(String key, {required int value}) => _write(key, value);
 
   @override
+  Future<String?> readString(String key) => _read<String>(key);
+
+  @override
+  Future<void> writeString(String key, {required String value}) =>
+      _write(key, value);
+
+  @override
   Future<void> remove(String key) async {
     if (failWrites) throw const PreferenceWriteFailure();
     _values.remove(key);
