@@ -5,6 +5,7 @@ name: Agent resume
 # can do the same on issues, but not on PRs: clearing needs-human there resets the review-round cap.
 # If the issue is in needs-design and the whole reply is "Approved", the design is signed off and goes to the architect.
 # Any other reply leaves it in needs-design, so the designer revises it and asks again.
+# An issue with no stage label goes to needs-triage, because the pipeline can't see an issue without one.
 
 on:
   issue_comment:
@@ -47,6 +48,21 @@ jobs:
           edit_issue --add-label design-signed-off
           edit_issue --remove-label needs-design
           edit_issue --add-label needs-tech-plan
+
+      # Also runs before the escalation is cleared. An issue with an open PR continues on the PR, not in a stage.
+      - name: Route an issue that has no stage
+        if: ${{ !github.event.issue.pull_request }}
+        shell: bash
+        run: |
+          has_stage=$(gh issue view "$NUMBER" --repo "$GITHUB_REPOSITORY" --json labels --jq '
+            any(.labels[].name; IN("needs-triage", "needs-design", "needs-tech-plan", "needs-test-plan", "ready-for-dev", "needs-platform"))')
+          has_open_pr=$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --limit 100 --json closingIssuesReferences --jq '
+            any(.[].closingIssuesReferences[].number; . == (env.NUMBER | tonumber))')
+          if [[ "$has_stage" == "true" || "$has_open_pr" == "true" ]]; then
+            exit 0
+          fi
+          echo "Issue #$NUMBER has no stage label, so the PM routes it."
+          gh issue edit "$NUMBER" --repo "$GITHUB_REPOSITORY" --add-label needs-triage
 
       - name: Clear escalation
         run: gh issue edit "$NUMBER" --repo "$GITHUB_REPOSITORY" --remove-label "needs-human,in-progress"
