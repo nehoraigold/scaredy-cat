@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import 'package:scaredy_cat/ui/components/scroll_end_clearance.dart';
 import 'package:scaredy_cat/ui/components/settings_area_row.dart';
 import 'package:scaredy_cat/ui/components/settings_section_view.dart';
 import 'package:scaredy_cat/ui/components/tab_title.dart';
@@ -29,7 +30,6 @@ class SettingsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final areas = context.read<SettingsMenu>().areas;
-    final bottom = AppSpacing.screenEdge + MediaQuery.paddingOf(context).bottom;
     return SafeArea(
       bottom: false,
       child: CustomScrollView(
@@ -39,7 +39,7 @@ class SettingsScreen extends StatelessWidget {
             sliver: SliverToBoxAdapter(child: TabTitle(heading)),
           ),
           SliverPadding(
-            padding: _sides.copyWith(bottom: bottom),
+            padding: _sides.copyWith(bottom: scrollEndClearance(context)),
             sliver: SliverToBoxAdapter(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
