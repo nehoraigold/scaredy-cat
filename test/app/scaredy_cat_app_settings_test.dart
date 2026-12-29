@@ -14,7 +14,7 @@ SettingsMenu _providedMenu(WidgetTester tester) => Provider.of<SettingsMenu>(
 );
 
 ScaredyCatApp _withDefaults(ScaredyCatApp built) => ScaredyCatApp(
-  movieReader: built.movieReader,
+  movieListSources: built.movieListSources,
   createPlaybackClock: built.createPlaybackClock,
   jumpScareAlert: built.jumpScareAlert,
   hapticDevice: built.hapticDevice,

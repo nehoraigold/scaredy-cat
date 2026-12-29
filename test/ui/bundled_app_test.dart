@@ -21,9 +21,10 @@ import '../fakes/recording_haptic_device.dart';
 import '../fakes/recording_jump_scare_alert.dart';
 import '../fakes/recording_screen_wake_lock.dart';
 import '../fakes/recording_tap_feedback.dart';
+import '../fakes/test_movie_list_sources.dart';
 
 ScaredyCatApp _app(MovieReader movieReader) => ScaredyCatApp(
-  movieReader: movieReader,
+  movieListSources: TestMovieListSources.bundled(movieReader),
   createPlaybackClock: FakePlaybackClock.new,
   jumpScareAlert: RecordingJumpScareAlert(),
   hapticDevice: RecordingHapticDevice(),

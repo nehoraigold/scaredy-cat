@@ -92,7 +92,10 @@ void main() {
     );
 
     expect(app.reader.callCount, 2);
-    expect(secondMount.movieReader, same(firstMount.movieReader));
+    expect(
+      secondMount.movieListSources.reader,
+      same(firstMount.movieListSources.reader),
+    );
     expect(secondMount.jumpScareAlert, same(firstMount.jumpScareAlert));
     expect(find.text(SampleMovies.haunting.title), findsOneWidget);
   });

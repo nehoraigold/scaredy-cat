@@ -22,12 +22,13 @@ import '../../fakes/recording_screen_wake_lock.dart';
 import '../../fakes/recording_tap_feedback.dart';
 import '../../fakes/sample_movies.dart';
 import '../../fakes/sequenced_movie_reader.dart';
+import '../../fakes/test_movie_list_sources.dart';
 import 'tab_state_harness.dart';
 
 Future<void> _pumpApp(WidgetTester tester, MovieReader reader) async {
   await tester.pumpWidget(
     ScaredyCatApp(
-      movieReader: reader,
+      movieListSources: TestMovieListSources.bundled(reader),
       createPlaybackClock: FakePlaybackClock.new,
       jumpScareAlert: RecordingJumpScareAlert(),
       hapticDevice: RecordingHapticDevice(),
