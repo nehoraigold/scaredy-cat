@@ -1,5 +1,5 @@
-import 'package:scaredy_cat/application/playback_controller.dart';
 import 'package:scaredy_cat/application/playback_status.dart';
+import 'package:scaredy_cat/application/warning_playback.dart';
 import 'package:scaredy_cat/domain/app_visibility.dart';
 import 'package:scaredy_cat/domain/background_warning_plan.dart';
 import 'package:scaredy_cat/domain/background_warning_scheduler.dart';
@@ -25,7 +25,7 @@ class BackgroundWarnings {
   /// drifting apart, not a seek, and is below a notification's precision.
   static const seekTolerance = Duration(seconds: 1);
 
-  final PlaybackController _playback;
+  final WarningPlayback _playback;
   final BackgroundWarningScheduler _scheduler;
   final AppVisibility _visibility;
   final DateTime Function() _now;
