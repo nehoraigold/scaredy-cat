@@ -7,6 +7,7 @@ import 'package:scaredy_cat/app/movie_reader_factory.dart';
 import 'package:scaredy_cat/app/scaredy_cat_app.dart';
 import 'package:scaredy_cat/data/async_one_shot_timer.dart';
 import 'package:scaredy_cat/data/backend_uri.dart';
+import 'package:scaredy_cat/data/background_movie_list_decoder.dart';
 import 'package:scaredy_cat/data/build_info_defines.dart';
 import 'package:scaredy_cat/data/haptic_jump_scare_alert.dart';
 import 'package:scaredy_cat/data/haptic_tap_feedback.dart';
@@ -26,6 +27,7 @@ void main() {
     backendUrl: const String.fromEnvironment(BackendUri.environmentKey),
     bundle: rootBundle,
     createHttpClient: http.Client.new,
+    decoder: const BackgroundMovieListDecoder(),
   );
   final hapticDevice = PlatformHapticDevice(
     platform: defaultTargetPlatform,

@@ -5,6 +5,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/data/bundled_movie_reader.dart';
 
+import '../fakes/inline_movie_list_decoder.dart';
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -40,7 +42,10 @@ void main() {
   });
 
   test('#279 AC-15: the bundled reader returns the films with ids', () async {
-    final movies = await BundledMovieReader(bundle: rootBundle).readAll();
+    final movies = await BundledMovieReader(
+      bundle: rootBundle,
+      decoder: const InlineMovieListDecoder(),
+    ).readAll();
 
     expect(movies.map((movie) => movie.id), [
       for (final film in shippedFilms()) film['id'],

@@ -13,6 +13,7 @@ import '../fakes/fake_background_warning_permission.dart';
 import '../fakes/fake_one_shot_timer.dart';
 import '../fakes/fake_playback_clock.dart';
 import '../fakes/in_memory_preference_store.dart';
+import '../fakes/inline_movie_list_decoder.dart';
 import '../fakes/mock_backend.dart';
 import '../fakes/movie_payloads.dart';
 import '../fakes/recording_background_warning_scheduler.dart';
@@ -43,7 +44,14 @@ void main() {
   ).title;
 
   Future<void> pumpBundledApp(WidgetTester tester, FakeAssetBundle bundle) =>
-      tester.pumpWidget(_app(BundledMovieReader(bundle: bundle)));
+      tester.pumpWidget(
+        _app(
+          BundledMovieReader(
+            bundle: bundle,
+            decoder: const InlineMovieListDecoder(),
+          ),
+        ),
+      );
 
   testWidgets('AC-20: the bundled app shows the bundled movies', (
     tester,

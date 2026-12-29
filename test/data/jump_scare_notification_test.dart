@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/data/bundled_movie_reader.dart';
 import 'package:scaredy_cat/data/jump_scare_notification.dart';
 
+import '../fakes/inline_movie_list_decoder.dart';
 import '../fakes/sample_movies.dart';
 
 void main() {
@@ -15,7 +16,10 @@ void main() {
       JumpScareNotification.channelName,
       JumpScareNotification.channelDescription,
     ];
-    final shipped = await BundledMovieReader(bundle: rootBundle).readAll();
+    final shipped = await BundledMovieReader(
+      bundle: rootBundle,
+      decoder: const InlineMovieListDecoder(),
+    ).readAll();
     for (final movie in [...SampleMovies.two, ...shipped]) {
       for (final scare in movie.jumpScares) {
         for (final text in shown) {

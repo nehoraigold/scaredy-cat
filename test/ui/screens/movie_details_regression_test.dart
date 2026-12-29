@@ -9,6 +9,7 @@ import 'package:scaredy_cat/ui/formatting/movie_detail_lines.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 
 import '../../fakes/fake_asset_bundle.dart';
+import '../../fakes/inline_movie_list_decoder.dart';
 import '../../fakes/sample_movies.dart';
 import '../app_harness.dart';
 
@@ -17,6 +18,7 @@ Future<List<Movie>> _bundledMovies() => BundledMovieReader(
     BundledMovieReader.defaultAssetKey: File('assets/movies.json')
         .readAsBytesSync(),
   }),
+  decoder: const InlineMovieListDecoder(),
 ).readAll();
 
 void main() {

@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:scaredy_cat/data/background_movie_list_decoder.dart';
 import 'package:scaredy_cat/data/bundled_movie_reader.dart';
 import 'package:scaredy_cat/domain/jump_scare_type.dart';
 import 'package:scaredy_cat/domain/movie.dart';
@@ -9,8 +10,10 @@ import 'package:scaredy_cat/domain/movie.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  Future<List<Movie>> readShippedMovies() =>
-      BundledMovieReader(bundle: rootBundle).readAll();
+  Future<List<Movie>> readShippedMovies() => BundledMovieReader(
+    bundle: rootBundle,
+    decoder: const BackgroundMovieListDecoder(),
+  ).readAll();
 
   test('AC-12: the shipped asset loads through the real bundle', () async {
     final movies = await readShippedMovies();

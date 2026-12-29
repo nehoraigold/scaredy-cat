@@ -3,6 +3,9 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:scaredy_cat/data/http_movie_reader.dart';
+import 'package:scaredy_cat/data/movie_list_decoder.dart';
+
+import 'inline_movie_list_decoder.dart';
 
 /// Builds [HttpMovieReader]s over a [MockClient], so no test touches the
 /// network.
@@ -13,8 +16,10 @@ abstract final class MockBackend {
     MockClientHandler handler, {
     Duration timeout = const Duration(seconds: 10),
     Uri? base,
+    MovieListDecoder decoder = const InlineMovieListDecoder(),
   }) => HttpMovieReader(
     client: MockClient(handler),
+    decoder: decoder,
     baseUri: base ?? baseUri,
     timeout: timeout,
   );

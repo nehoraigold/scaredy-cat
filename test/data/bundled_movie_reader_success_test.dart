@@ -6,13 +6,17 @@ import 'package:scaredy_cat/data/bundled_movie_reader.dart';
 import 'package:scaredy_cat/domain/jump_scare_type.dart';
 
 import '../fakes/fake_asset_bundle.dart';
+import '../fakes/inline_movie_list_decoder.dart';
 import '../fakes/movie_payloads.dart';
 
 void main() {
   const key = BundledMovieReader.defaultAssetKey;
+  const decoder = InlineMovieListDecoder();
 
-  BundledMovieReader readerOver(List<int> bytes) =>
-      BundledMovieReader(bundle: FakeAssetBundle({key: bytes}));
+  BundledMovieReader readerOver(List<int> bytes) => BundledMovieReader(
+    bundle: FakeAssetBundle({key: bytes}),
+    decoder: decoder,
+  );
 
   test('the default asset key is assets/movies.json', () {
     expect(key, 'assets/movies.json');
@@ -65,6 +69,7 @@ void main() {
 
     final movies = await BundledMovieReader(
       bundle: bundle,
+      decoder: decoder,
       assetKey: 'other.json',
     ).readAll();
 
@@ -80,7 +85,10 @@ void main() {
     final view = ByteData.sublistView(padded, 1, padded.length - 1);
     final bundle = FakeAssetBundle()..putData(key, view);
 
-    final movies = await BundledMovieReader(bundle: bundle).readAll();
+    final movies = await BundledMovieReader(
+      bundle: bundle,
+      decoder: decoder,
+    ).readAll();
 
     expect(view.offsetInBytes, 1);
     expect(movies.single.title, 'Sliced');
