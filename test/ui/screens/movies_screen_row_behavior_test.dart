@@ -1,7 +1,6 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/app_card.dart';
 import 'package:scaredy_cat/ui/components/card_row_ink.dart';
 import 'package:scaredy_cat/ui/components/movie_row.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
@@ -83,12 +82,16 @@ void main() {
       MoviesScreen([for (var i = 0; i < 20; i++) buildMovie(title: 'M $i')]),
     );
 
-    await tester.drag(find.byType(CustomScrollView), const Offset(0, -5000));
-    await tester.pumpAndSettle();
+    // Twice: the lazy list (#326) estimates its length until the last row is
+    // built, so the first drag can stop short of the true end.
+    for (var drag = 0; drag < 2; drag++) {
+      await tester.drag(find.byType(CustomScrollView), const Offset(0, -5000));
+      await tester.pumpAndSettle();
+    }
 
     final screenBottom = tester.getBottomLeft(find.byType(MoviesScreen)).dy;
     expect(
-      screenBottom - tester.getBottomLeft(find.byType(AppCard)).dy,
+      screenBottom - tester.getBottomLeft(find.byType(MovieRow).last).dy,
       AppSpacing.screenEdge + _homeIndicator,
     );
   });

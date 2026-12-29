@@ -38,10 +38,12 @@ void main() {
     expect(_sources['ui/components/movie_row.dart'], contains('rowChevron'));
   });
 
-  test('AC-2: Movies is one DividedCard of rows, never a card per row', () {
+  test('AC-2: Movies is one lazy DividedSliverCard of rows, never a card '
+      'per row (#326)', () {
     final screen = _sources['ui/screens/movies_screen.dart']!;
-    expect(screen, contains('DividedCard('));
-    expect(screen, isNot(contains('SliverList')));
+    expect(screen, contains('DividedSliverCard('));
+    expect(screen, isNot(contains('DividedCard(')));
+    expect(screen, isNot(contains('AppCard(')));
   });
 
   test('AC-45: DESIGN.md describes the Movies rows and status views', () {
