@@ -1,7 +1,9 @@
 import 'package:flutter/semantics.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/choice_selector_option.dart';
+import 'package:scaredy_cat/ui/components/longest_word_fit.dart';
 import 'package:scaredy_cat/ui/components/sliding_pill.dart';
+import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
 import 'package:scaredy_cat/ui/theme/app_radius.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
@@ -53,11 +55,33 @@ class ChoiceSelector extends StatelessWidget {
         ),
         borderRadius: _capsule,
       ),
-      child: IntrinsicHeight(child: _cells(context)),
+      // Measured out here because IntrinsicHeight can't hold a LayoutBuilder.
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final scaler = _labelScaler(context, constraints.maxWidth);
+          return IntrinsicHeight(child: _cells(context, scaler));
+        },
+      ),
     ),
   );
 
-  Widget _cells(BuildContext context) => Stack(
+  // The largest scale, up to the user's, at which every label's longest
+  // word fits its cell, so a label wraps only between words. All labels
+  // share it, so the options keep one text size.
+  TextScaler _labelScaler(BuildContext context, double width) {
+    final fit = LongestWordFit(
+      style: DefaultTextStyle.of(context).style
+          .merge(AppContentTypography.selectorLabel),
+      textDirection: Directionality.of(context),
+    );
+    final userScaler = MediaQuery.textScalerOf(context);
+    final cellWidth = width / labels.length;
+    return labels
+        .map((label) => fit.scalerFor(label, userScaler, cellWidth))
+        .reduce((a, b) => a.scale(1) <= b.scale(1) ? a : b);
+  }
+
+  Widget _cells(BuildContext context, TextScaler labelScaler) => Stack(
     children: [
       Positioned.fill(
         child: SlidingPill(
@@ -69,15 +93,20 @@ class ChoiceSelector extends StatelessWidget {
           ),
         ),
       ),
-      Row(children: [for (final index in labels.indexed) _option(index)]),
+      Row(
+        children: [
+          for (final option in labels.indexed) _option(option, labelScaler),
+        ],
+      ),
     ],
   );
 
-  Widget _option((int, String) option) {
+  Widget _option((int, String) option, TextScaler labelScaler) {
     final (index, label) = option;
     return Expanded(
       child: ChoiceSelectorOption(
         label: label,
+        labelScaler: labelScaler,
         isSelected: index == selectedIndex,
         onTap: () {
           if (index != selectedIndex) onSelected(index);

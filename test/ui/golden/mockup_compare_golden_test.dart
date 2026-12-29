@@ -4,12 +4,14 @@ import 'package:scaredy_cat/application/haptic_check_controller.dart';
 import 'package:scaredy_cat/domain/background_warning_access.dart';
 import 'package:scaredy_cat/ui/screens/ready_screen.dart';
 import 'package:scaredy_cat/ui/screens/settings_screen.dart';
+import 'package:scaredy_cat/ui/settings/warnings_area.dart';
 
 import '../navigation/tab_state_harness.dart';
 import '../screens/about_screen_harness.dart';
 import '../screens/movies_screen_harness.dart';
 import '../screens/settings_mockup_menu.dart';
 import '../screens/settings_screen_harness.dart';
+import '../settings/display_motion_harness.dart';
 import '../watch_movie.dart';
 import 'golden_test_case.dart';
 import 'mockup_phone.dart';
@@ -104,6 +106,19 @@ void main() {
       await playConjuringThenLeave(tester, app);
       await tapTab(tester, SettingsScreen.heading);
       await openArea(tester, mockupDisplayTitle);
+    },
+  );
+
+  testGolden(
+    '#72 AC-37: Warnings, beside docs/design/redesign/settings_warnings.png',
+    goldenFile: 'goldens/mockup/settings_warnings.png',
+    surface: mockupPhone,
+    pumpState: (tester) async {
+      // The shipped area: only Warn me, the one row #72 adds.
+      final app = await pumpMockupPhone(tester, settingsMenu: shippedMenu);
+      await playConjuringThenLeave(tester, app);
+      await tapTab(tester, SettingsScreen.heading);
+      await openArea(tester, WarningsArea.title);
     },
   );
 

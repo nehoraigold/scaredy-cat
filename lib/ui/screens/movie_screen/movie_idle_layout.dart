@@ -7,6 +7,7 @@ import 'package:scaredy_cat/ui/components/jump_scare_tile.dart';
 import 'package:scaredy_cat/ui/components/no_jump_scares_card.dart';
 import 'package:scaredy_cat/ui/components/scare_summary.dart';
 import 'package:scaredy_cat/ui/components/screen_header.dart';
+import 'package:scaredy_cat/ui/components/scroll_end_clearance.dart';
 import 'package:scaredy_cat/ui/components/section_heading.dart';
 import 'package:scaredy_cat/ui/formatting/movie_detail_lines.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/movie_watch_action.dart';
@@ -28,12 +29,11 @@ class MovieIdleLayout extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bottom = AppSpacing.screenEdge + MediaQuery.paddingOf(context).bottom;
     final tally = JumpScareTally(movie.jumpScares);
     return SafeArea(
       bottom: false,
       child: SingleChildScrollView(
-        padding: _padding.copyWith(bottom: bottom),
+        padding: _padding.copyWith(bottom: scrollEndClearance(context)),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [

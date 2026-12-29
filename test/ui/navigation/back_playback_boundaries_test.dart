@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:scaredy_cat/application/playback_controller.dart';
+import 'package:scaredy_cat/application/warning_lead_time_preference.dart';
 
 import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
@@ -12,8 +13,10 @@ final _movie = movieWithScaresAt('Movie A', [seconds(5), seconds(9)]);
 PlaybackController _playback(WidgetTester tester) =>
     tester.element(find.byType(MaterialApp)).read<PlaybackController>();
 
+// These cases are about warnings at the scare itself, so the lead is zero.
 Future<AppHarness> _open(WidgetTester tester) async {
   final app = AppHarness([_movie]);
+  await app.preferenceStore.writeInt(WarningLeadTimePreference.key, value: 0);
   await app.pump(tester);
   await app.openMovie(tester, _movie.title);
   return app;

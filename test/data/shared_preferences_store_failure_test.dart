@@ -34,6 +34,16 @@ void _expectMapped(Object error, {required bool isWeb}) {
     await expectLater(store.writeBool('k', value: true), _writeFailure);
   });
 
+  test('AC-8 (#72): an int read throws only PreferenceReadFailure', () async {
+    final store = _storeThrowing(error, isWeb: isWeb);
+    await expectLater(store.readInt('k'), _readFailure);
+  });
+
+  test('AC-8 (#72): an int write throws only PreferenceWriteFailure', () async {
+    final store = _storeThrowing(error, isWeb: isWeb);
+    await expectLater(store.writeInt('k', value: 3), _writeFailure);
+  });
+
   test('AC-25: a remove throws only PreferenceWriteFailure', () async {
     final store = _storeThrowing(error, isWeb: isWeb);
     await expectLater(store.remove('k'), _writeFailure);

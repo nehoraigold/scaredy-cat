@@ -29,7 +29,6 @@ People who are scared of horror movies can still watch them with friends, becaus
 
 - The bundled test data takes its movie facts and scare times from wheresthejump.com, with our own descriptions. Is that source licensed for a public release? Can users contribute data?
 - Which platforms are in scope: iOS, Android, or both? When is the first store release?
-- Should alerts come *before* a scare (a configurable lead time) rather than *at* it?
 - How will the app make money, if at all?
 
 ## Roadmap

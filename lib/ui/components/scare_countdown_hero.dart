@@ -124,7 +124,7 @@ class _CountdownNumber extends StatelessWidget {
         ? theme.colorScheme.error
         : theme.colorScheme.onSurface;
     return Semantics(
-      label: '${describeDuration(countdown.remaining)} to the next warning',
+      label: '${describeDuration(countdown.remaining)} to the next scare',
       child: ExcludeSemantics(
         child: FittedBox(
           fit: BoxFit.scaleDown,

@@ -50,7 +50,7 @@ void main() {
 
   testWidgets('AC-3: the time ticks with the clock', (tester) async {
     final app = await playThenLeave(tester);
-    expect(find.text('Next warning in'), findsOneWidget);
+    expect(find.text('Next scare in'), findsOneWidget);
     expect(find.text('02:05'), findsOneWidget);
 
     app.clock.tickAt(seconds(6));
@@ -105,7 +105,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(tester.takeException(), isNull);
-    expect(find.text('Next warning in'), findsOneWidget);
+    expect(find.text('Next scare in'), findsOneWidget);
     expect(find.text('Paused'), findsNothing);
   });
 

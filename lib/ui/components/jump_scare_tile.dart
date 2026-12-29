@@ -6,6 +6,7 @@ import 'package:scaredy_cat/ui/components/card_row_ink.dart';
 import 'package:scaredy_cat/ui/components/expand_chevron.dart';
 import 'package:scaredy_cat/ui/components/jump_scare_row.dart';
 import 'package:scaredy_cat/ui/components/jump_scare_type_style.dart';
+import 'package:scaredy_cat/ui/components/reveal_in_scroll_view.dart';
 import 'package:scaredy_cat/ui/components/reveal_transition.dart';
 import 'package:scaredy_cat/ui/formatting/format_duration.dart';
 import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
@@ -30,7 +31,8 @@ class JumpScareTile extends StatefulWidget {
 
 class _JumpScareTileState extends State<JumpScareTile>
     with SingleTickerProviderStateMixin {
-  late final AnimationController _expansion = AnimationController(vsync: this);
+  late final AnimationController _expansion = AnimationController(vsync: this)
+    ..addStatusListener(_onExpansionStatus);
   bool _isExpanded = false;
 
   // Reruns when reduce motion changes, so the next toggle follows it.
@@ -51,6 +53,15 @@ class _JumpScareTileState extends State<JumpScareTile>
   void _toggle() {
     setState(() => _isExpanded = !_isExpanded);
     unawaited(_isExpanded ? _expansion.forward() : _expansion.reverse());
+  }
+
+  // The status completes during the tick, before that frame lays out the
+  // full height, so the reveal waits for the frame to finish.
+  void _onExpansionStatus(AnimationStatus status) {
+    if (!status.isCompleted) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && _isExpanded) revealInScrollView(context);
+    });
   }
 
   @override

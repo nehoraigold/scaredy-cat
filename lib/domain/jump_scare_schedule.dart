@@ -31,13 +31,6 @@ final class JumpScareSchedule {
     return null;
   }
 
-  /// The time from [elapsed] to each jump scare after it, soonest first. A
-  /// scare exactly at [elapsed] is due, not upcoming, as in [nextAfter].
-  List<Duration> timesUntilUpcoming(Duration elapsed) => _jumpScares
-      .where((scare) => scare.time > elapsed)
-      .map((scare) => scare.time - elapsed)
-      .toList(growable: false);
-
   /// The last jump scare's time, or zero when there are none. `MovieEnd`
   /// decides when a movie is over, `PlaybackRange` where adjusting stops, and
   /// `ProgressSpan` where the progress bar ends.

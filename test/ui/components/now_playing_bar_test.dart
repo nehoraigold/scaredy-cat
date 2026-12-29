@@ -40,7 +40,7 @@ void main() {
     tester,
   ) async {
     await pumpBar(tester, PlaybackStatus.playing, secondsLeft(125));
-    expect(find.text('Next warning in'), findsOneWidget);
+    expect(find.text('Next scare in'), findsOneWidget);
     expect(find.text(barTitle), findsOneWidget);
     expect(find.text('02:05'), findsOneWidget);
 
@@ -53,7 +53,7 @@ void main() {
   ) async {
     await pumpBar(tester, PlaybackStatus.playing, secondsLeft(10));
     await tester.pumpAndSettle();
-    expect(find.text('Next warning in'), findsOneWidget);
+    expect(find.text('Next scare in'), findsOneWidget);
     expect(textColor(tester, '00:10'), barScheme(tester).onSurface);
 
     await pumpBar(tester, PlaybackStatus.playing, secondsLeft(9));

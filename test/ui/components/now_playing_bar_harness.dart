@@ -18,7 +18,7 @@ ScareCountdown secondsLeft(int value) =>
 
 /// The bar's semantics label while playing with 2:05 to the next scare.
 const playingLabel =
-    'Now playing: $barTitle. Next warning in, 2 minutes 5 seconds. '
+    'Now playing: $barTitle. Next scare in, 2 minutes 5 seconds. '
     'Opens the movie.';
 
 /// Every bar state, by name, for tests that must hold in all of them.

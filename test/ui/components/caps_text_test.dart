@@ -11,10 +11,10 @@ import 'scare_countdown_hero_harness.dart';
 void main() {
   testWidgets('shows upper case and is read as written', (tester) async {
     final semantics = tester.ensureSemantics();
-    await pumpComponent(tester, const CapsText('Next warning in'));
+    await pumpComponent(tester, const CapsText('Next scare in'));
 
-    expect(find.text('NEXT WARNING IN'), findsOneWidget);
-    expect(find.bySemanticsLabel('Next warning in'), findsOneWidget);
+    expect(find.text('NEXT SCARE IN'), findsOneWidget);
+    expect(find.bySemanticsLabel('Next scare in'), findsOneWidget);
     semantics.dispose();
   });
 

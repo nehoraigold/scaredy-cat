@@ -88,7 +88,7 @@ abstract final class AppContentTypography {
     letterSpacing: 0,
   );
 
-  /// The timer's label above the countdown, such as "Next warning in".
+  /// The timer's label above the countdown, such as "Next scare in".
   static const TextStyle timerLabel = TextStyle(
     fontSize: 18,
     height: 21 / 18,

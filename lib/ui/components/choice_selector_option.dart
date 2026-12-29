@@ -13,12 +13,16 @@ import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
 class ChoiceSelectorOption extends StatelessWidget {
   const ChoiceSelectorOption({
     required this.label,
+    required this.labelScaler,
     required this.isSelected,
     required this.onTap,
     super.key,
   });
 
   final String label;
+
+  /// Chosen by the selector so that no word of the label breaks.
+  final TextScaler labelScaler;
   final bool isSelected;
   final VoidCallback onTap;
 
@@ -59,6 +63,7 @@ class ChoiceSelectorOption extends StatelessWidget {
       builder: (_, color, _) => Text(
         label,
         textAlign: TextAlign.center,
+        textScaler: labelScaler,
         style: AppContentTypography.selectorLabel.copyWith(color: color),
       ),
     );
