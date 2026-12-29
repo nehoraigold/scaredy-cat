@@ -5,25 +5,36 @@ import 'package:scaredy_cat/application/movie_list_state.dart';
 import 'package:scaredy_cat/ui/components/fade_switcher.dart';
 import 'package:scaredy_cat/ui/components/movie_list_loading_view.dart';
 import 'package:scaredy_cat/ui/components/movie_load_error_view.dart';
+import 'package:scaredy_cat/ui/screens/main_screen/refresh_notice_host.dart';
 import 'package:scaredy_cat/ui/screens/movies_screen.dart';
 
 /// The Movies tab: the loading, failed or loaded view, which cross-fade as
-/// the state changes. A new list on the loaded view updates in place.
+/// the state changes, under the notice of a failed refresh. A new list on
+/// the loaded view updates in place.
 class MainScreen extends StatelessWidget {
   const MainScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     final movieList = context.watch<MovieListController>();
-    return FadeSwitcher(
-      child: switch (movieList.state) {
+    return Stack(
+      children: [
+        Positioned.fill(child: FadeSwitcher(child: _view(movieList))),
+        const Align(alignment: Alignment.topCenter, child: RefreshNoticeHost()),
+      ],
+    );
+  }
+
+  static Widget _view(MovieListController movieList) =>
+      switch (movieList.state) {
         MovieListLoading() => const MovieListLoadingView(),
-        MovieListLoaded(:final movies) => MoviesScreen(movies),
+        MovieListLoaded(:final movies) => MoviesScreen(
+          movies,
+          onRefresh: movieList.canRefresh ? movieList.refresh : null,
+        ),
         MovieListFailed(:final failure) => MovieLoadErrorView(
           failure,
           onRetry: movieList.load,
         ),
-      },
-    );
-  }
+      };
 }

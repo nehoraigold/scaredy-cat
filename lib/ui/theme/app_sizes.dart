@@ -117,4 +117,15 @@ abstract final class AppSizes {
 
   /// Below this, the timer ring stops shrinking and the space scrolls.
   static const double timerRingMin = 240;
+
+  /// The pull-to-refresh arrow, how far a pull arms it, and the space the
+  /// list stays pushed down by while it refreshes.
+  static const double refreshIcon = 28;
+  static const double refreshTrigger = 64;
+  static const double refreshHold = 48;
+
+  /// The failure notice at the top of Movies: its minimum height (it grows
+  /// with text) and how far up a swipe dismisses it.
+  static const double noticeMinHeight = 48;
+  static const double noticeSwipeDismiss = 32;
 }

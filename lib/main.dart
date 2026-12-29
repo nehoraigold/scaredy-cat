@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
+import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/app/background_warnings_factory.dart';
 import 'package:scaredy_cat/app/movie_list_sources_factory.dart';
@@ -22,8 +23,9 @@ import 'package:scaredy_cat/ui/settings/settings_menu.dart';
 import 'package:scaredy_cat/ui/settings/settings_platform.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await initializeDateFormatting();
   final movieListSources = MovieListSourcesFactory.create(
     backendUrl: const String.fromEnvironment(BackendUri.environmentKey),
     bundle: rootBundle,
