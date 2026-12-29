@@ -1,7 +1,7 @@
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/types.dart';
 
-/// A platform store whose bool reads, writes and removes throw [error], as a failing
+/// A platform store whose bool, int and string reads, writes and removes throw [error], as a failing
 /// native store or browser storage would.
 final class ThrowingSharedPreferences extends InMemorySharedPreferencesAsync {
   ThrowingSharedPreferences(this.error) : super.empty();
@@ -27,6 +27,17 @@ final class ThrowingSharedPreferences extends InMemorySharedPreferencesAsync {
   Future<bool> setInt(
     String key,
     int value,
+    SharedPreferencesOptions options,
+  ) => Future.error(error);
+
+  @override
+  Future<String?> getString(String key, SharedPreferencesOptions options) =>
+      Future.error(error);
+
+  @override
+  Future<bool> setString(
+    String key,
+    String value,
     SharedPreferencesOptions options,
   ) => Future.error(error);
 
