@@ -18,10 +18,11 @@ final _haunting = SampleMovies.haunting.title;
 PlaybackController _controller(WidgetTester tester) =>
     tester.element(find.byType(MaterialApp)).read<PlaybackController>();
 
-/// Opens the Ready screen too, because only Watch Movie selects a movie.
+/// Opens the Ready screen too, because only Watch Movie selects a movie. A
+/// movie with no scares has no Watch Movie, so this opens one with scares.
 Future<void> _mountAndOpen(WidgetTester tester, AppHarness app) async {
   await app.pump(tester);
-  await app.openMovie(tester, _quiet);
+  await app.openMovie(tester, _haunting);
   await openReadyScreen(tester);
 }
 

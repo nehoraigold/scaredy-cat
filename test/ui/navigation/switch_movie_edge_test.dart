@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/application/playback_status.dart';
 import 'package:scaredy_cat/ui/components/jump_scare_tile.dart';
+import 'package:scaredy_cat/ui/components/no_jump_scares_card.dart';
 import 'package:scaredy_cat/ui/components/switch_movie_sheet.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 import 'package:scaredy_cat/ui/screens/ready_screen.dart';
@@ -137,9 +138,8 @@ void main() {
     expect(selectionOf(tester).value, same(nowPlayingMovie));
   });
 
-  testWidgets('EC-10: a movie with no scares still gets the bar and sheet', (
-    tester,
-  ) async {
+  testWidgets('EC-10, #307 E-2: a movie with no scares keeps the bar but '
+      'offers no switch, and playback is untouched', (tester) async {
     final calm = movieWithScaresAt('Calm', []);
     final app = AppHarness([nowPlayingMovie, calm]);
     await app.pump(tester);
@@ -150,7 +150,13 @@ void main() {
 
     expect(find.byType(JumpScareTile), findsNothing);
     expect(nowPlayingBar, findsOneWidget);
-    await openSwitchSheet(tester);
-    expect(switchSheet, findsOneWidget);
+    expect(find.byType(NoJumpScaresCard), findsOneWidget);
+    expect(find.text(MovieScreen.watchLabel), findsNothing);
+    await tester.tap(find.byType(NoJumpScaresCard));
+    await tester.pumpAndSettle();
+    expect(switchSheet, findsNothing);
+    expect(find.byType(ReadyScreen), findsNothing);
+    expect(playbackOf(tester).status, PlaybackStatus.playing);
+    expect(selectionOf(tester).value, same(nowPlayingMovie));
   });
 }

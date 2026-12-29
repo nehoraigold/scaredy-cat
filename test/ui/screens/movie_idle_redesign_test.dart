@@ -5,6 +5,7 @@ import 'package:scaredy_cat/ui/components/bottom_fade.dart';
 import 'package:scaredy_cat/ui/components/divided_card.dart';
 import 'package:scaredy_cat/ui/components/glass_surface.dart';
 import 'package:scaredy_cat/ui/components/jump_scare_tile.dart';
+import 'package:scaredy_cat/ui/components/no_jump_scares_card.dart';
 import 'package:scaredy_cat/ui/components/primary_action_button.dart';
 import 'package:scaredy_cat/ui/components/scare_summary.dart';
 import 'package:scaredy_cat/ui/components/screen_header.dart';
@@ -60,17 +61,17 @@ void main() {
     );
   });
 
-  testWidgets('AC-21: with no scares, Watch Movie follows the header after '
-      '22 dp, and there is no stats card, heading or scare card', (
-    tester,
-  ) async {
+  testWidgets('AC-21, #307: with no scares, the no-scares card follows the '
+      'header after 22 dp, and there is no stats card, Watch Movie, heading '
+      'or scare card', (tester) async {
     await _open(tester, _noScares);
 
     expect(find.byType(ScareSummary), findsNothing);
+    expect(find.byType(PrimaryActionButton), findsNothing);
     expect(find.byType(SectionHeading), findsNothing);
     expect(find.byType(DividedCard), findsNothing);
     expect(
-      _top(tester, find.byType(PrimaryActionButton)) -
+      _top(tester, find.byType(NoJumpScaresCard)) -
           tester.getBottomLeft(find.byType(ScreenHeader)).dy,
       22,
     );

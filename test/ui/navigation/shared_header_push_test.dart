@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/screens/ready_screen.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 
-import '../../fakes/movie_builder.dart';
+import '../../fakes/scare_at.dart';
 import '../large_text_phone.dart';
 import 'screen_slide_harness.dart';
 import 'shared_header_harness.dart';
@@ -71,7 +71,9 @@ void main() {
   testWidgets('AC-11: a wrapped title at large text keeps Movie\'s rect in '
       'every frame', (tester) async {
     useLargeTextOnPhone(tester);
-    final long = buildMovie(title: 'The Haunting of Hill House Returns');
+    final long = movieWithScaresAt('The Haunting of Hill House Returns', [
+      seconds(60),
+    ]);
     await openMovieScreen(tester, movie: long);
     final rest = headerRects(tester);
     expect(rest.title.height, greaterThan(rest.back.height));

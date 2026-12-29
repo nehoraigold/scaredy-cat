@@ -10,6 +10,7 @@ import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 import 'package:scaredy_cat/ui/screens/ready_screen.dart';
 
 import '../../fakes/movie_builder.dart';
+import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
 
 /// A movie with enough scares that its Movie screen scrolls.
@@ -26,7 +27,10 @@ final sharedMovie = buildMovie(
   ],
 );
 
-final otherMovie = buildMovie(title: 'Quiet Film');
+final otherMovie = buildMovie(
+  title: 'Quiet Film',
+  jumpScares: [scareAt(const Duration(minutes: 1))],
+);
 
 /// The visible header back buttons, whether on a screen or flying.
 final headerBack = find.byWidgetPredicate(
