@@ -1,27 +1,33 @@
 ---
 name: deploy-ios
 description: Build the iOS app on the owner's Mac and install it on their iPhone, from the latest main or from a PR. Also use it when the installed app has expired and no longer opens.
-argument-hint: "[PR number]"
+argument-hint: "[PR number] [backend URL]"
 disable-model-invocation: true
 ---
 
 # Deploy to the owner's iPhone
 
-PR to build: $ARGUMENTS (if empty, build the latest `main`).
+Request: $ARGUMENTS
+
+It may name a PR to build (otherwise build the latest `main`), a backend URL, or both.
 
 ## 1. Run it
 
-The iPhone must be unlocked, and connected by USB or on the same network as the Mac. Run this with a 10-minute timeout, leaving out the number for `main`:
+The iPhone must be unlocked, and connected by USB or on the same network as the Mac. Run this with a 10-minute timeout, leaving out the number for `main`, and `--backend-url` unless the owner gave a URL:
 
 ```bash
-.claude/skills/deploy-ios/deploy.sh <PR number>
+.claude/skills/deploy-ios/deploy.sh <PR number> --backend-url <url>
 ```
 
-It checks the setup, builds a signed release in a temporary worktree, installs it and opens it. The owner's checkout isn't touched. The build uses the bundled movie data.
+It checks the setup, builds a signed release in a temporary worktree, installs it and opens it. The owner's checkout isn't touched.
+
+**Movie data:** without `--backend-url`, the build uses the URL saved in the owner's local git config, or the bundled movie data if none is saved. The `MOVIE DATA` line shows which one it used.
+- **Save a default,** only when the owner asks: `git config scaredycat.backendUrl <url>`. To remove it: `git config --unset scaredycat.backendUrl`.
+- **Use the bundled data once** despite a saved URL: `--backend-url ''`.
 
 ## 2. If it stops
 
-Each error starts with `ERROR [code]`. Fix what you can, then run it again. Never print the certificate name, the Apple ID or the phone's identifiers in an issue, PR or commit: this repo is public.
+Each error starts with `ERROR [code]`. Fix what you can, then run it again. Never print the certificate name, the Apple ID, the phone's identifiers or the backend URL in an issue, PR or commit: this repo is public.
 
 | Code | What to do |
 |---|---|
@@ -31,6 +37,7 @@ Each error starts with `ERROR [code]`. Fix what you can, then run it again. Neve
 | `no-iphone` | Ask the owner to unlock the phone and connect it by USB. Developer Mode must be on (Settings → Privacy & Security). |
 | `many-iphones` | Ask the owner to disconnect the others. |
 | `fork-pr` | Stop. An outsider's code must not run on the owner's Mac. |
+| `backend-url` | Give only the backend's address, such as `https://<host>/`: HTTPS, with no query, fragment or `/v1`. If the owner didn't pass a URL, the saved one is wrong. |
 | `usage`, `pr`, `fetch` | Check the PR number and the network connection. |
 | `build` | Read the log it names. If the code is at fault, report the error and stop: don't fix app code here. |
 
@@ -40,4 +47,4 @@ If it says `NOT LAUNCHED`, the app is installed but iOS refused to open it:
 
 ## 3. Report
 
-In two or three lines: the commit that was installed, whether it opened, and when the install expires. With a free Personal Team, a signing profile lasts 7 days. Xcode reuses it until it expires, so running this again earlier usually doesn't move the date. After it expires, running this again should create a new one.
+In two or three lines: the commit that was installed, the movie data it uses, whether it opened, and when the install expires. With a free Personal Team, a signing profile lasts 7 days. Xcode reuses it until it expires, so running this again earlier usually doesn't move the date. After it expires, running this again should create a new one.
