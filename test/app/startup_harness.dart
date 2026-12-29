@@ -36,8 +36,10 @@ class StartupHarness {
   final FakeAssetBundle bundle;
   final MockClientHandler _backend;
 
-  /// The `--dart-define` build stamp. Set it before [start].
-  String version = '';
+  /// The build stamp: the Flutter tool's version values and the
+  /// `--dart-define` commit and time. Set it before [start].
+  String? buildName;
+  String? buildNumber;
   String commit = '';
   String builtAt = '';
 
@@ -64,7 +66,8 @@ class StartupHarness {
       return clock;
     },
     backendUrl: backendUrl,
-    version: version,
+    buildName: buildName,
+    buildNumber: buildNumber,
     commit: commit,
     builtAt: builtAt,
   );
