@@ -65,6 +65,7 @@ The lint baseline is `flutter_lints` 6 (`lints` 6.x `recommended` plus the Flutt
 | No `TODO` without an issue number | `test/architecture_test.dart` |
 | No hard-coded design values in widgets | `test/design_token_rules_test.dart` |
 | Reduce motion read only through `AppMotion` | `test/design_token_rules_test.dart` |
+| `AnimatedSize` built only by `ReducibleAnimatedSize` | `test/design_token_rules_test.dart` |
 | No InkWell or ink highlight outside `SilentTapTarget` | `test/ui/components/pressed_state_rules_test.dart` |
 | Tests build movies only through `buildMovie` | `test/movie_builder_rules_test.dart` |
 | **Review only** | SOLID, function size, naming quality, *why*-not-*what* comments, no magic values, thin widgets |
@@ -161,6 +162,8 @@ A tappable GlassSurface adds no semantics of its own: its caller wraps it in a l
 A control that closes on an outside tap uses TapRegion(consumeOutsideTaps: true), not a full-screen barrier, so the tap does nothing else; a control that must still act on that tap joins the region's groupId (why: #312).
 
 Widgets learn about reduce motion only from AppMotion.duration and AppMotion.isReduced, which count either MediaQuery.disableAnimationsOf (Android) or MediaQuery.reduceMotionOf (iOS) and are the only readers of both (checked by test/design_token_rules_test.dart), so an in-app setting overrides them once at the root by setting both flags (why: #227).
+
+Only ReducibleAnimatedSize builds an AnimatedSize, because AnimatedSize asserts with a zero duration and reduce motion must skip it (why: #243).
 
 The in-app Reduce motion choice lives only in ReduceMotionPreference (null means Auto: follow the phone) and reaches widgets only through ReduceMotionOverride in MaterialApp.builder, which always wraps the app in one MediaQuery, either setting both flags to the choice or passing the platform's values through, so a change never remounts the Navigator (why: #225).
 
