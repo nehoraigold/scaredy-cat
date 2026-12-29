@@ -72,7 +72,7 @@ void main() {
     final sources = create('');
 
     expect(sources.saved, isA<NoSavedMovieList>());
-    expect(sources.refreshesOnReopen, isFalse);
+    expect(sources.canRefresh, isFalse);
     await sources.reader.readAll();
     expect(storesCreated, 0);
   });
@@ -92,7 +92,7 @@ void main() {
     final sources = create('https://example.com/');
 
     expect(sources.saved, isA<StoredMovieListReader>());
-    expect(sources.refreshesOnReopen, isTrue);
+    expect(sources.canRefresh, isTrue);
     await sources.reader.readAll();
 
     expect(storesCreated, 1);

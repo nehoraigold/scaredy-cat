@@ -9,6 +9,8 @@ import 'package:scaredy_cat/data/no_saved_movie_list.dart';
 import 'package:scaredy_cat/domain/movie_reader.dart';
 import 'package:scaredy_cat/ui/screens/main_screen.dart';
 
+import '../fakes/recording_refresh_failure_reporter.dart';
+
 /// Hosts [MainScreen] over a controller that has started loading from
 /// [reader], the same way the composition root wires it.
 class MainScreenHarness extends StatelessWidget {
@@ -26,6 +28,8 @@ class MainScreenHarness extends StatelessWidget {
           create: (_) {
             final controller = MovieListController(
               reader,
+              failures: RecordingRefreshFailureReporter(),
+              canRefresh: true,
               saved: const NoSavedMovieList(),
             );
             unawaited(controller.load());

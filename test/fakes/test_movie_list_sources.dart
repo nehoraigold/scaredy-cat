@@ -9,12 +9,12 @@ abstract final class TestMovieListSources {
   static MovieListSources bundled(MovieReader reader) => MovieListSources(
     reader: reader,
     saved: const NoSavedMovieList(),
-    refreshesOnReopen: false,
+    canRefresh: false,
   );
 
   /// A backend build that saves its list and refreshes on reopen.
   static MovieListSources backend(
     MovieReader reader,
     SavedMovieListReader saved,
-  ) => MovieListSources(reader: reader, saved: saved, refreshesOnReopen: true);
+  ) => MovieListSources(reader: reader, saved: saved, canRefresh: true);
 }

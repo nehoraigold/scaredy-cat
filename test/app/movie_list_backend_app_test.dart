@@ -69,7 +69,7 @@ void main() {
     expect(find.byType(MovieLoadErrorView), findsNothing);
     expect(find.byType(SnackBar), findsNothing);
     expect(find.byType(MaterialBanner), findsNothing);
-    expect(_movieList(tester).autoDownloadFailure, isA<MovieServerFailure>());
+    expect(app.reader.callCount, 1);
   });
 
   testWidgets('AC-10: the download appears when the app is reopened', (
