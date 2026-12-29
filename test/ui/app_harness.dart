@@ -5,6 +5,7 @@ import 'package:scaredy_cat/app/scaredy_cat_app.dart';
 import 'package:scaredy_cat/domain/build_info.dart';
 import 'package:scaredy_cat/domain/movie.dart';
 import 'package:scaredy_cat/domain/saved_movie_list_reader.dart';
+import 'package:scaredy_cat/domain/warning_destination.dart';
 import 'package:scaredy_cat/ui/components/movie_row.dart';
 import 'package:scaredy_cat/ui/settings/settings_menu.dart';
 
@@ -20,6 +21,7 @@ import '../fakes/recording_haptic_device.dart';
 import '../fakes/recording_jump_scare_alert.dart';
 import '../fakes/recording_screen_wake_lock.dart';
 import '../fakes/recording_tap_feedback.dart';
+import '../fakes/recording_warning_test_sender.dart';
 import '../fakes/test_movie_list_sources.dart';
 
 /// [ScaredyCatApp] built over fakes, so tests control time and observe alerts.
@@ -34,6 +36,10 @@ class AppHarness {
   final tapFeedback = RecordingTapFeedback();
   final backgroundWarningPermission = FakeBackgroundWarningPermission();
   final backgroundWarningScheduler = RecordingBackgroundWarningScheduler();
+  final warningTestSender = RecordingWarningTestSender();
+
+  /// Where background warnings arrive. Set it before [pump].
+  WarningDestination warningDestination = WarningDestination.phone;
 
   final preferenceStore = InMemoryPreferenceStore();
   final screenWakeLock = RecordingScreenWakeLock();
@@ -82,6 +88,8 @@ class AppHarness {
     tapFeedback: tapFeedback,
     backgroundWarningPermission: backgroundWarningPermission,
     backgroundWarningScheduler: backgroundWarningScheduler,
+    warningTestSender: warningTestSender,
+    warningDestination: warningDestination,
     createAppVisibility: () {
       final visibility = FakeAppVisibility();
       createdVisibilities.add(visibility);

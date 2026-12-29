@@ -38,6 +38,8 @@ abstract final class ScaredyCatAppFactory {
       tapFeedback: const HapticTapFeedback(),
       backgroundWarningPermission: backgroundWarnings.permission,
       backgroundWarningScheduler: backgroundWarnings.scheduler,
+      warningTestSender: backgroundWarnings.testSender,
+      warningDestination: backgroundWarnings.destination,
       createAppVisibility: LifecycleAppVisibility.new,
       createAutoEndTimer: AsyncOneShotTimer.new,
       preferenceStore: SharedPreferencesStore(
