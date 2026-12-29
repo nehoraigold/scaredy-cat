@@ -60,9 +60,9 @@ void main() {
     }
   });
 
-  test('AC-11: main.dart wires the light haptic', () {
+  test('AC-11: the app factory wires the light haptic', () {
     expect(
-      _source('lib/main.dart'),
+      _source('lib/app/scaredy_cat_app_factory.dart'),
       contains('tapFeedback: const HapticTapFeedback()'),
     );
   });

@@ -104,7 +104,7 @@ void main() {
     final rootBundleUsers = _dartFilesUnder('lib')
         .where((file) => file.readAsStringSync().contains('rootBundle'))
         .map((file) => file.path);
-    expect(rootBundleUsers, ['lib/main.dart']);
+    expect(rootBundleUsers, ['lib/app/startup_inputs.dart']);
   });
 
   test('AC-36 (#141): one adapter, its details and the factory use the '

@@ -101,7 +101,7 @@ void main() {
   });
 
   test('AC-26: main() hands ScaredyCatApp the real clock as a factory', () {
-    final source = File('lib/main.dart').readAsStringSync();
+    final source = File('lib/app/startup_inputs.dart').readAsStringSync();
 
     expect(source, contains('createPlaybackClock: TimerPlaybackClock.new'));
   });
@@ -112,10 +112,14 @@ void main() {
     await AppHarness(SampleMovies.two).pump(tester);
 
     final app = tester.widget<MaterialApp>(find.byType(MaterialApp));
-    final main = File('lib/main.dart').readAsStringSync();
-
     expect(app.theme, AppTheme.build());
-    expect(main, isNot(contains('ColorScheme.fromSeed')));
-    expect(main, isNot(contains('Colors.')));
+    for (final path in [
+      'lib/main.dart',
+      'lib/app/scaredy_cat_app_factory.dart',
+    ]) {
+      final source = File(path).readAsStringSync();
+      expect(source, isNot(contains('ColorScheme.fromSeed')), reason: path);
+      expect(source, isNot(contains('Colors.')), reason: path);
+    }
   });
 }
