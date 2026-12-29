@@ -1,6 +1,6 @@
 # Generates every app icon from the three PNGs in this folder (why: #159).
 # Run from the repo root:
-#   dart pub global activate flutter_launcher_icons
+#   dart pub global activate flutter_launcher_icons 0.14.4
 #   dart pub global run flutter_launcher_icons -f tool/app_icon/flutter_launcher_icons.yaml
 #   git checkout ios/Runner.xcodeproj/project.pbxproj
 # The tool (0.14.4) rewrites every ASSETCATALOG_* build setting to "AppIcon",
@@ -8,12 +8,14 @@
 # project.pbxproj change is always discarded. Never edit the generated icons
 # by hand.
 #
-# "#08090D" repeats AppColors.background, because native icon files can't read
-# the Dart token. Change both together.
+# "#08060C" repeats AppColors.background, because native icon files can't read
+# the Dart token. Change both together, and re-render the opaque sources
+# (icon.png, icon_web.png) on the new colour.
+# test/tooling/app_icon_files_test.dart checks they match.
 flutter_launcher_icons:
   image_path: "tool/app_icon/icon.png"
   android: true
-  adaptive_icon_background: "#08090D"
+  adaptive_icon_background: "#08060C"
   adaptive_icon_foreground: "tool/app_icon/icon_foreground.png"
   # icon_foreground.png already keeps the cat inside the central 66%.
   adaptive_icon_foreground_inset: 0
@@ -23,5 +25,5 @@ flutter_launcher_icons:
     generate: true
     # Smaller than icon.png, so a circular maskable icon never clips the cat.
     image_path: "tool/app_icon/icon_web.png"
-    background_color: "#08090D"
-    theme_color: "#08090D"
+    background_color: "#08060C"
+    theme_color: "#08060C"
