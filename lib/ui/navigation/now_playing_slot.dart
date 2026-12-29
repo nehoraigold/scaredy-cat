@@ -5,6 +5,7 @@ import 'package:scaredy_cat/application/playback_controller.dart';
 import 'package:scaredy_cat/application/playback_phase.dart';
 import 'package:scaredy_cat/ui/components/fade_rise_transition.dart';
 import 'package:scaredy_cat/ui/components/now_playing_bar.dart';
+import 'package:scaredy_cat/ui/components/reducible_animated_size.dart';
 import 'package:scaredy_cat/ui/components/sized_to_incoming_layout.dart';
 import 'package:scaredy_cat/ui/navigation/movie_route.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
@@ -18,29 +19,19 @@ class NowPlayingSlot extends StatelessWidget {
   /// See [NowPlayingBar.gapBelow].
   final double gapBelow;
 
+  // The bar owns its margin, so the margin grows and collapses with it.
   @override
-  Widget build(BuildContext context) => _resizing(
-    context,
-    AnimatedSwitcher(
+  Widget build(BuildContext context) => ReducibleAnimatedSize(
+    duration: AppMotion.fade,
+    alignment: Alignment.bottomCenter,
+    clipBehavior: Clip.none,
+    child: AnimatedSwitcher(
       duration: AppMotion.duration(context, AppMotion.fade),
       transitionBuilder: FadeRiseTransition.builder,
       layoutBuilder: SizedToIncomingLayout.bottom,
       child: _content(context),
     ),
   );
-
-  // The bar owns its margin, so the margin grows and collapses with it.
-  // AnimatedSize asserts with a zero duration, so reduced motion skips it.
-  static Widget _resizing(BuildContext context, Widget child) {
-    if (AppMotion.isReduced(context)) return child;
-    return AnimatedSize(
-      duration: AppMotion.fade,
-      curve: AppMotion.standard,
-      alignment: Alignment.bottomCenter,
-      clipBehavior: Clip.none,
-      child: child,
-    );
-  }
 
   // The selection is always the playing movie, because selecting another one
   // resets playback.

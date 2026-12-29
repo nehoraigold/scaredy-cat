@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/ui/theme/app_typography.dart';
 
+import 'architecture/animated_size_check.dart';
 import 'architecture/design_token_check.dart';
 import 'architecture/reduce_motion_check.dart';
 import 'architecture/source_file.dart';
@@ -26,6 +27,14 @@ void main() {
 
   test('#227 AC-1: only AppMotion reads the reduce-motion flag', () {
     final problems = const ReduceMotionCheck().problemsIn(
+      SourceFile.allUnder('lib'),
+    );
+
+    expect(problems, isEmpty, reason: problems.join('\n'));
+  });
+
+  test('#243 AC-11: only ReducibleAnimatedSize builds an AnimatedSize', () {
+    final problems = const AnimatedSizeCheck().problemsIn(
       SourceFile.allUnder('lib'),
     );
 
