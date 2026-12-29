@@ -25,6 +25,8 @@ final _foregrounds = <GlassTint, Map<String, (Color, double)>>{
     'tabUnselected': (AppGlassColors.tabUnselected, _minimum),
     'onSurface': (_scheme.onSurface, _minimum),
     'hint (onSurfaceVariant)': (_scheme.onSurfaceVariant, _minimum),
+    // #266 AC-50: the refresh failure notice's glyph and words.
+    'refresh notice (error)': (_scheme.error, _minimum),
   },
   GlassTint.accent: {
     'onSurface': (_scheme.onSurface, _minimum),
