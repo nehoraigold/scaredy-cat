@@ -66,7 +66,8 @@ abstract final class ScaredyCatAppFactory {
   );
 
   static BuildInfo _buildInfo(StartupInputs inputs) => BuildInfoDefines.parse(
-    version: inputs.version,
+    buildName: inputs.buildName,
+    buildNumber: inputs.buildNumber,
     commit: inputs.commit,
     builtAt: inputs.builtAt,
   );

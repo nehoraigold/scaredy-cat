@@ -8,8 +8,9 @@ import 'package:scaredy_cat/data/movie_list_decoder.dart';
 import 'package:scaredy_cat/data/timer_playback_clock.dart';
 import 'package:scaredy_cat/domain/playback_clock.dart';
 
-/// What the app is built from: the platform it runs on, the values passed
-/// with `--dart-define`, and the few resources tests can't use for real.
+/// What the app is built from: the platform it runs on, the values set by
+/// the Flutter tool or passed with `--dart-define`, and the few resources
+/// tests can't use for real.
 /// Everything else is built from these by `ScaredyCatAppFactory`.
 class StartupInputs {
   const StartupInputs({
@@ -20,7 +21,8 @@ class StartupInputs {
     required this.decoder,
     required this.createPlaybackClock,
     this.backendUrl = '',
-    this.version = '',
+    this.buildName,
+    this.buildNumber,
     this.commit = '',
     this.builtAt = '',
   });
@@ -34,7 +36,8 @@ class StartupInputs {
     decoder: const BackgroundMovieListDecoder(),
     createPlaybackClock: TimerPlaybackClock.new,
     backendUrl: const String.fromEnvironment(BackendUri.environmentKey),
-    version: const String.fromEnvironment(BuildInfoDefines.versionKey),
+    buildName: appBuildName,
+    buildNumber: appBuildNumber,
     commit: const String.fromEnvironment(BuildInfoDefines.commitKey),
     builtAt: const String.fromEnvironment(BuildInfoDefines.builtAtKey),
   );
@@ -48,7 +51,11 @@ class StartupInputs {
 
   /// Blank means no backend, so the bundled movie list is used.
   final String backendUrl;
-  final String version;
+
+  /// From `version:` in `pubspec.yaml`, such as `0.0.1` and `1`. Null when
+  /// the Flutter tool didn't set them.
+  final String? buildName;
+  final String? buildNumber;
   final String commit;
   final String builtAt;
 }

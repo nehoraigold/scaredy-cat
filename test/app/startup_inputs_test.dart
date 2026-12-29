@@ -24,13 +24,33 @@ void main() {
     expect(client, isA<http.Client>());
     expect(inputs.decoder, isA<BackgroundMovieListDecoder>());
     expect(clock, isA<TimerPlaybackClock>());
-    // Tests run with no --dart-define, so every define is blank.
+    // Tests run with no --dart-define, so every define of ours is blank.
     expect([
       inputs.backendUrl,
-      inputs.version,
       inputs.commit,
       inputs.builtAt,
     ], everyElement(isEmpty));
+  });
+
+  test('#367 AC-8: fromPlatform takes the version the Flutter tool set', () {
+    final inputs = StartupInputs.fromPlatform();
+
+    expect(inputs.buildName, appBuildName);
+    expect(inputs.buildNumber, appBuildNumber);
+  });
+
+  test('#367 AC-9: inputs built without build values have none', () {
+    final inputs = StartupInputs(
+      platform: TargetPlatform.android,
+      isWeb: false,
+      bundle: rootBundle,
+      createHttpClient: http.Client.new,
+      decoder: const BackgroundMovieListDecoder(),
+      createPlaybackClock: TimerPlaybackClock.new,
+    );
+
+    expect(inputs.buildName, isNull);
+    expect(inputs.buildNumber, isNull);
   });
 
   test('AC-7: main() only runs the app the factory builds from the '

@@ -27,7 +27,7 @@ ReduceMotionPreference _reduceMotion(WidgetTester tester) =>
 void main() {
   testWidgets('AC-4: the build stamp shows on About', (tester) async {
     final app = _app()
-      ..version = '1.2.3'
+      ..buildName = '1.2.3'
       ..commit = 'abc1234'
       ..builtAt = '2026-01-02T03:04:05Z';
 
@@ -55,7 +55,7 @@ void main() {
     tester,
   ) async {
     final app = _app()
-      ..version = '1.2.3'
+      ..buildName = '1.2.3'
       ..builtAt = 'yesterday';
 
     await app.start(tester);

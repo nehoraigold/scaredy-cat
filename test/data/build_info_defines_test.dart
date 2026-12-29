@@ -2,16 +2,20 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/data/build_info_defines.dart';
 import 'package:scaredy_cat/domain/build_info.dart';
 
-const _version = '0.0.1+1';
 const _commit = 'c42f7e4';
 const _builtAt = '2026-12-27T08:00:00Z';
 
 BuildInfo _parse({
-  String version = _version,
+  String? buildName = '0.0.1',
+  String? buildNumber = '1',
   String commit = _commit,
   String builtAt = _builtAt,
-}) =>
-    BuildInfoDefines.parse(version: version, commit: commit, builtAt: builtAt);
+}) => BuildInfoDefines.parse(
+  buildName: buildName,
+  buildNumber: buildNumber,
+  commit: commit,
+  builtAt: builtAt,
+);
 
 void main() {
   test('AC-1: parses a full, valid stamp', () {
@@ -25,24 +29,10 @@ void main() {
   });
 
   test('AC-2: an unset stamp is BuildInfo.unknown', () {
-    expect(_parse(version: '', commit: '', builtAt: ''), BuildInfo.unknown);
-  });
-
-  test('AC-3: a version with no build number', () {
-    final info = _parse(version: '0.0.1');
-
-    expect(info.versionName, '0.0.1');
-    expect(info.buildNumber, isNull);
-  });
-
-  test('AC-4: an invalid version is null and keeps the other fields', () {
-    for (final version in ['1.0', 'v1.0.0', '1.0.0+', '1.0.0+x', 'abc']) {
-      final info = _parse(version: version);
-      expect(info.versionName, isNull, reason: version);
-      expect(info.buildNumber, isNull, reason: version);
-      expect(info.commit, _commit, reason: version);
-      expect(info.builtAt, isNotNull, reason: version);
-    }
+    expect(
+      _parse(buildName: null, buildNumber: null, commit: '', builtAt: ''),
+      BuildInfo.unknown,
+    );
   });
 
   test('AC-4: an invalid commit is null and keeps the other fields', () {
@@ -85,7 +75,8 @@ void main() {
 
   test('AC-5: surrounding whitespace is rejected, not trimmed', () {
     final info = _parse(
-      version: ' 0.0.1+1 ',
+      buildName: ' 0.0.1 ',
+      buildNumber: ' 1\n',
       commit: ' c42f7e4\n',
       builtAt: ' 2026-12-27T08:00:00Z',
     );

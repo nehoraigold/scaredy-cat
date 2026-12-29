@@ -244,7 +244,7 @@ In backend builds the movie list on screen changes only through MovieListControl
 
 The movie list GET is conditional only through HttpMovieReader: it sends the saved payload's ETag (stored only after EntityTag.parse accepts it) as If-None-Match, and a 304 counts as a good download that keeps the saved bytes and ETag and re-dates the saved list (why: #293).
 
-Build info (APP_VERSION, GIT_COMMIT, BUILD_TIME) is build-time configuration parsed only by BuildInfoDefines into one BuildInfo provided at the root; an unset or invalid value shows as unknown and never fails startup, and only BuildInfoLines words it (why: #204).
+Build info is build-time configuration parsed only by BuildInfoDefines into one BuildInfo provided at the root: the version only from pubspec.yaml via Flutter's appBuildName/appBuildNumber (never --build-name, --build-number or a define of our own), the commit and time from GIT_COMMIT and BUILD_TIME; an unset or invalid value shows as unknown and never fails startup, and only BuildInfoLines words it (why: #204, #367).
 
 ### Target layers
 
