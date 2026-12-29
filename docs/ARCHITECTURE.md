@@ -154,6 +154,8 @@ The screen is kept on only through the ScreenWakeLock port, held by ScreenWakeKe
 
 Taps never play a system sound: `AppTheme` turns off `enableFeedback` for every button, list tile and tooltip, widgets whose default overrides the theme set it off themselves, and Android's `MainActivity` mutes view sound effects; only play/pause, adjust-time and Watch Movie confirm a tap, through `TapFeedback`, which is lighter than `JumpScareAlert` (why: #111, #122).
 
+The iOS background warning plays the bundled all-silent ios/Runner/silence.wav, never the default sound, because a soundless iOS notification doesn't vibrate; a test keeps the file silent and in the Runner bundle (why: #352).
+
 Every jump scare vibration (the alert and the haptic test) goes through the HapticDevice port, which alone knows the pattern and which platforms can't vibrate, so a haptic test feels exactly like a real alert (why: #110).
 
 Jump scare order is known only to JumpScareSchedule; UI lists scares through JumpScareSchedule.inTimeOrder, never in payload order (why: #23).
