@@ -2,6 +2,8 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
+const _deployScript = '.claude/skills/deploy-ios/deploy.sh';
+
 String _read(String path) => File(path).readAsStringSync();
 
 Iterable<File> _libFiles() =>
@@ -34,5 +36,29 @@ void main() {
 
     expect(versions, hasLength(1));
     expect(versions.single, matches(RegExp(r'^\d+\.\d+\.\d+\+\d+$')));
+  });
+
+  test('#371 AC-1: deploy-ios passes no version of its own', () {
+    final script = _read(_deployScript);
+
+    for (final flag in ['APP_VERSION', '--build-name', '--build-number']) {
+      expect(script, isNot(contains(flag)), reason: '$_deployScript: $flag');
+    }
+    final codeLines = script
+        .split('\n')
+        .where((line) => !line.trimLeft().startsWith('#'));
+    expect(
+      codeLines.where((line) => line.contains('pubspec.yaml')),
+      isEmpty,
+      reason: _deployScript,
+    );
+  });
+
+  test('#371 AC-2: deploy-ios keeps its other defines', () {
+    final script = _read(_deployScript);
+
+    for (final define in ['BACKEND_URL', 'GIT_COMMIT', 'BUILD_TIME']) {
+      expect(script, contains('--dart-define=$define='), reason: _deployScript);
+    }
   });
 }
