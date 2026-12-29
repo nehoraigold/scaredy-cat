@@ -21,6 +21,20 @@ void main() {
     expect(messages.map((message) => message.title).toSet(), hasLength(3));
   });
 
+  test('#326 AC-11: the network title is the new copy; the rest is as '
+      'before', () {
+    final network = MovieLoadFailureMessage.of(const MovieNetworkFailure());
+    final data = MovieLoadFailureMessage.of(const MovieDataFailure());
+    final server = MovieLoadFailureMessage.of(const MovieServerFailure(503));
+
+    expect(network.title, "Can't reach the server");
+    expect(network.detail, 'Check your connection and try again.');
+    expect(data.title, "We couldn't read the movie list");
+    expect(data.detail, 'Please try again later.');
+    expect(server.title, 'The movie server had a problem');
+    expect(server.detail, 'Error 503. Please try again later.');
+  });
+
   test('AC-4: a server failure names its status code', () {
     final message = MovieLoadFailureMessage.of(const MovieServerFailure(418));
 
