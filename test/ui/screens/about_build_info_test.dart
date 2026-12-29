@@ -46,6 +46,8 @@ void main() {
       tapFeedback: built.tapFeedback,
       backgroundWarningPermission: built.backgroundWarningPermission,
       backgroundWarningScheduler: built.backgroundWarningScheduler,
+      warningTestSender: built.warningTestSender,
+      warningDestination: built.warningDestination,
       createAppVisibility: built.createAppVisibility,
       createAutoEndTimer: built.createAutoEndTimer,
       preferenceStore: built.preferenceStore,

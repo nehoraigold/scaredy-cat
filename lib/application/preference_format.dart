@@ -18,6 +18,11 @@ final class PreferenceFormat<T extends Object> {
     _writeInt,
   );
 
+  static const PreferenceFormat<String> text = PreferenceFormat._(
+    _readString,
+    _writeString,
+  );
+
   static Future<bool?> _readBool(PreferenceStore store, String key) =>
       store.readBool(key);
 
@@ -32,4 +37,13 @@ final class PreferenceFormat<T extends Object> {
 
   static Future<void> _writeInt(PreferenceStore store, String key, int value) =>
       store.writeInt(key, value: value);
+
+  static Future<String?> _readString(PreferenceStore store, String key) =>
+      store.readString(key);
+
+  static Future<void> _writeString(
+    PreferenceStore store,
+    String key,
+    String value,
+  ) => store.writeString(key, value: value);
 }

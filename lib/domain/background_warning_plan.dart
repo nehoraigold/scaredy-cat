@@ -1,8 +1,9 @@
 /// Turns the time left until each upcoming jump scare into the wall-clock
 /// moments a background warning fires.
 abstract final class BackgroundWarningPlan {
-  /// iOS keeps at most 64 pending notifications for an app.
-  static const maxPending = 64;
+  /// iOS keeps at most 64 pending notifications for an app, and one slot is
+  /// kept for the background warning test.
+  static const maxPending = 63;
 
   /// `now + each` for the first [maxPending] positive entries of
   /// [timesUntil], which is soonest first. An entry of zero or less is

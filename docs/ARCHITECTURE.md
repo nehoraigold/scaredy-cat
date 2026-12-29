@@ -148,7 +148,9 @@ Platform side effects (time, haptics, network, storage) always sit behind a doma
 
 Movie payloads are decoded only through the MovieListDecoder injected into each reader; the app runs BackgroundMovieListDecoder, so decoding never blocks the UI thread on phones (why: #326).
 
-Background jump scare warnings go only through BackgroundWarningScheduler, which receives times and never scare data, and are pending only while the app is hidden and playing, so the foreground gets exactly one warning per scare; only LocalNotificationBackgroundWarnings uses the notification plugin (why: #141).
+Background jump scare warnings go only through BackgroundWarningScheduler, which receives times and never scare data, and are pending only while the app is hidden and playing, so the foreground gets exactly one warning per scare; only LocalNotificationBackgroundWarnings and LocalNotificationWarningTest use the notification plugin, through one shared NotificationPluginQueue, and the warning test has its own notification id that movie warnings never cancel (why: #141, #355).
+
+Where background warnings can arrive comes only from WarningRouting.destination, built once in the composition root; other code reads the injected WarningDestination and never checks the platform for it (why: #355).
 
 Which jump scares warn is decided only by ScareFilter, through PlaybackController.warningSchedule; the countdown, in-app and background warnings all read that schedule, never the movie's full one (why: #249).
 

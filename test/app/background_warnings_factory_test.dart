@@ -2,8 +2,10 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/app/background_warnings_factory.dart';
 import 'package:scaredy_cat/data/local_notification_background_warnings.dart';
+import 'package:scaredy_cat/data/local_notification_warning_test.dart';
 import 'package:scaredy_cat/data/no_background_warnings.dart';
 import 'package:scaredy_cat/domain/background_warning_access.dart';
+import 'package:scaredy_cat/domain/warning_destination.dart';
 
 void main() {
   group('AC-20: BackgroundWarningsFactory', () {
@@ -44,6 +46,45 @@ void main() {
         );
 
         expect(ports.permission, isA<NoBackgroundWarnings>());
+      });
+    }
+  });
+
+  group('#355: BackgroundWarningsFactory', () {
+    test('phones send the test as a local notification', () {
+      final ports = BackgroundWarningsFactory.create(
+        platform: TargetPlatform.android,
+        isWeb: false,
+      );
+
+      expect(ports.testSender, isA<LocalNotificationWarningTest>());
+    });
+
+    test('platforms with no notifications get no test', () {
+      final ports = BackgroundWarningsFactory.create(
+        platform: TargetPlatform.iOS,
+        isWeb: true,
+      );
+
+      expect(ports.testSender, isA<NoBackgroundWarnings>());
+    });
+
+    for (final (platform, isWeb, expected) in [
+      (TargetPlatform.iOS, true, WarningDestination.none),
+      (TargetPlatform.android, true, WarningDestination.none),
+      (TargetPlatform.android, false, WarningDestination.phone),
+      (TargetPlatform.iOS, false, WarningDestination.phoneOrWatch),
+      (TargetPlatform.macOS, false, WarningDestination.none),
+      (TargetPlatform.windows, false, WarningDestination.none),
+      (TargetPlatform.linux, false, WarningDestination.none),
+    ]) {
+      test('AC-11: $platform${isWeb ? ' on the web' : ''} → $expected', () {
+        final ports = BackgroundWarningsFactory.create(
+          platform: platform,
+          isWeb: isWeb,
+        );
+
+        expect(ports.destination, expected);
       });
     }
   });

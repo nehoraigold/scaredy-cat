@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import 'package:scaredy_cat/app/background_warning_providers.dart';
 import 'package:scaredy_cat/app/keep_screen_on_providers.dart';
 import 'package:scaredy_cat/app/movie_list_providers.dart';
 import 'package:scaredy_cat/app/movie_list_sources.dart';
@@ -21,6 +22,8 @@ import 'package:scaredy_cat/domain/playback_clock.dart';
 import 'package:scaredy_cat/domain/preference_store.dart';
 import 'package:scaredy_cat/domain/screen_wake_lock.dart';
 import 'package:scaredy_cat/domain/tap_feedback.dart';
+import 'package:scaredy_cat/domain/warning_destination.dart';
+import 'package:scaredy_cat/domain/warning_test_sender.dart';
 import 'package:scaredy_cat/ui/app_name.dart';
 import 'package:scaredy_cat/ui/app_shell.dart';
 import 'package:scaredy_cat/ui/navigation/app_destinations.dart';
@@ -40,6 +43,8 @@ class ScaredyCatApp extends StatelessWidget {
     required this.tapFeedback,
     required this.backgroundWarningPermission,
     required this.backgroundWarningScheduler,
+    required this.warningTestSender,
+    required this.warningDestination,
     required this.createAppVisibility,
     required this.createAutoEndTimer,
     required this.preferenceStore,
@@ -60,8 +65,11 @@ class ScaredyCatApp extends StatelessWidget {
   final TapFeedback tapFeedback;
   final BackgroundWarningPermission backgroundWarningPermission;
   final BackgroundWarningScheduler backgroundWarningScheduler;
+  final WarningTestSender warningTestSender;
+  final WarningDestination warningDestination;
 
-  /// A factory, like [createPlaybackClock]: [BackgroundWarnings] disposes it.
+  /// A factory, like [createPlaybackClock]: [BackgroundWarnings] and each
+  /// warning test dispose theirs.
   final AppVisibility Function() createAppVisibility;
 
   /// A factory, like [createPlaybackClock]: [SessionAutoEnd] cancels it.
@@ -78,7 +86,7 @@ class ScaredyCatApp extends StatelessWidget {
   /// The Settings areas for this platform, built once at startup.
   final SettingsMenu settingsMenu;
 
-  /// Wall-clock time, for when the movie list last downloaded.
+  /// Wall-clock time, for the movie list's age and the warning test.
   final DateTime Function() now;
 
   @override
@@ -89,9 +97,6 @@ class ScaredyCatApp extends StatelessWidget {
         Provider<SettingsMenu>.value(value: settingsMenu),
         Provider<HapticDevice>.value(value: hapticDevice),
         Provider<TapFeedback>.value(value: tapFeedback),
-        Provider<BackgroundWarningPermission>.value(
-          value: backgroundWarningPermission,
-        ),
         ChangeNotifierProvider(create: (_) => MovieSelection()),
         ...SettingsProviders.build(preferenceStore),
         ChangeNotifierProvider(create: (_) => MovieSearch()),
@@ -104,15 +109,14 @@ class ScaredyCatApp extends StatelessWidget {
           wakeLock: screenWakeLock,
           createAppVisibility: createAppVisibility,
         ),
-        // Read by nothing: it lives for its side effects and its lifetime.
-        Provider(
-          lazy: false,
-          create: (context) => BackgroundWarnings(
-            playback: context.read<PlaybackController>(),
-            scheduler: backgroundWarningScheduler,
-            visibility: createAppVisibility(),
-          ),
-          dispose: (_, BackgroundWarnings warnings) => warnings.dispose(),
+        ...BackgroundWarningProviders.build(
+          permission: backgroundWarningPermission,
+          scheduler: backgroundWarningScheduler,
+          testSender: warningTestSender,
+          destination: warningDestination,
+          preferenceStore: preferenceStore,
+          createAppVisibility: createAppVisibility,
+          now: now,
         ),
         Provider(
           lazy: false,

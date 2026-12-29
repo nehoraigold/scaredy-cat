@@ -27,6 +27,13 @@ class GatedPreferenceStore implements PreferenceStore {
       _pendingWrite(value);
 
   @override
+  Future<String?> readString(String key) => _pendingRead<String>();
+
+  @override
+  Future<void> writeString(String key, {required String value}) =>
+      _pendingWrite(value);
+
+  @override
   Future<void> remove(String key) => _pendingWrite(null);
 
   Future<T?> _pendingRead<T>() async {
