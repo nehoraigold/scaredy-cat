@@ -82,8 +82,8 @@ Rules left out on purpose:
 
 ```
 lib/
-  main.dart              # composition root: builds the object graph and calls runApp
-  app/                   # composition root helpers next to main.dart; may import every layer
+  main.dart              # entry point: runs the app ScaredyCatAppFactory builds from StartupInputs.fromPlatform()
+  app/                   # composition root: builds the object graph (ScaredyCatAppFactory); may import every layer
   domain/                # pure Dart: models, interfaces (ports), business rules. No Flutter, no http.
   data/                  # implements domain interfaces: HTTP, JSON mapping, storage
   application/           # state holders (ChangeNotifier) that orchestrate domain interfaces
@@ -110,7 +110,7 @@ An application class that reads another state holder takes a narrow Listenable i
 
 Widgets in lib/ui/components/ take data and callbacks through their constructors and never read providers; only screens, NowPlayingSlot, MovieSearchDock, MovieSearchButton, ReduceMotionOverride, and the setting rows and area summaries in lib/ui/settings/ read state holders (why: #51, #70, #71, #200, #225, #247).
 
-Settings is a menu of SettingsAreas built once at startup by SettingsMenu.of from settingsAreaBuilders and the SettingsPlatform, and each area opens the shared SettingsAreaScreen; an area or setting never changes the menu or that screen, values persist only through the PreferenceStore built in main.dart, a failed read means the default, and a failed write reverts the value and is reported only through SettingsSaveStatus (why: #71, #247).
+Settings is a menu of SettingsAreas built once at startup by SettingsMenu.of from settingsAreaBuilders and the SettingsPlatform, and each area opens the shared SettingsAreaScreen; an area or setting never changes the menu or that screen, values persist only through the PreferenceStore built in ScaredyCatAppFactory, a failed read means the default, and a failed write reverts the value and is reported only through SettingsSaveStatus (why: #71, #247).
 
 A setting's state holder extends StoredChoice with its PreferenceFormat, the one implementation of the save contract and its load and save races (why: #250, #72).
 
@@ -139,6 +139,8 @@ Full-screen loading, error and empty states are built with StatusView, and movie
 A list whose length comes from movie data is built lazily with slivers (DividedSliverCard), never as a Column of every row (why: #326).
 
 The logo is drawn only by ScaredyCatLogo, the only file that imports flutter_svg, from the bundled assets/logo/ SVG that LogoExpression names, and it is always decorative; app icons are generated from tool/app_icon/ with flutter_launcher_icons and never edited by hand (why: #159).
+
+main() only runs ScaredyCatAppFactory.create(StartupInputs.fromPlatform()): the platform, the --dart-define values and the resources tests can't use for real reach the object graph only through StartupInputs, so tests build the same app main() runs (why: #358).
 
 The composition root injects a factory for each collaborator a state holder owns and disposes, so a remounted provider never receives a disposed instance (why: #18).
 
