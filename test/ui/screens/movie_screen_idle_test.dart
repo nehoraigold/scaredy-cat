@@ -60,16 +60,15 @@ void main() {
     expect(find.byType(JumpScareTile), findsNWidgets(_mixed.jumpScares.length));
   });
 
-  testWidgets('#104 AC-11: no scares hides the summary, Watch still shows', (
-    tester,
-  ) async {
+  testWidgets('#104 AC-11, #307: no scares hides the summary, the list and '
+      'Watch Movie', (tester) async {
     await _open(tester, movieWithScaresAt('Quiet Film', const []));
 
     expect(tester.takeException(), isNull);
     expect(find.byType(ScareSummary), findsNothing);
     expect(find.byType(JumpScareTile), findsNothing);
-    expect(find.text(MovieScreen.watchLabel), findsOneWidget);
-    expect(find.text(MovieScreen.watchHint), findsOneWidget);
+    expect(find.text(MovieScreen.watchLabel), findsNothing);
+    expect(find.text(MovieScreen.watchHint), findsNothing);
   });
 
   testWidgets('#104 AC-12: Watch Movie is the primary action, with the hint', (

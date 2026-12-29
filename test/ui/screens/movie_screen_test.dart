@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/domain/movie.dart';
+import 'package:scaredy_cat/ui/components/no_jump_scares_card.dart';
 import 'package:scaredy_cat/ui/components/scare_countdown_hero.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 import 'package:scaredy_cat/ui/screens/ready_screen.dart';
@@ -93,17 +94,15 @@ void main() {
     }
   });
 
-  testWidgets('E-1: a movie with no scares can still be watched', (
-    tester,
-  ) async {
+  testWidgets('E-1, #307: a movie with no scares opens with nothing to '
+      'watch', (tester) async {
     final quiet = movieWithScaresAt('Quiet Film', const []);
     await _open(tester, quiet);
-    expect(find.text(quiet.title), findsOneWidget);
-
-    await watchMovie(tester);
 
     expect(tester.takeException(), isNull);
-    expect(find.byType(ScareCountdownHero), findsOneWidget);
+    expect(find.text(quiet.title), findsOneWidget);
+    expect(find.text(_watchMovie), findsNothing);
+    expect(find.byType(NoJumpScaresCard), findsOneWidget);
   });
 
   testWidgets(

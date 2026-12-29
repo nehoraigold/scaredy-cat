@@ -59,10 +59,13 @@ void main() {
     expect(find.textContaining(RegExp(r'^\d\d:\d\d$')), findsNothing);
   });
 
-  testWidgets('AC-4: a movie with no scares says no more warnings', (
+  // A movie with no scares can't be started (#307), so the first time the
+  // timer has nothing left to warn about is once its only scare has passed.
+  testWidgets('AC-4: with every scare passed it says no more warnings', (
     tester,
   ) async {
-    await _watch(tester, movieWithScaresAt('Quiet Film', const []));
+    final app = await _watch(tester, movieWithScaresAt('Quick', [seconds(0)]));
+    await _tickAt(tester, app, 1);
 
     expect(find.text(_noMore), findsOneWidget);
     expect(tester.takeException(), isNull);
