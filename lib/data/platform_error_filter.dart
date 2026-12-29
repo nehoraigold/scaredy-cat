@@ -11,4 +11,15 @@ final class PlatformErrorFilter {
   /// expected too (#180).
   bool isExpected(Object error) =>
       error is Exception || (isWeb && error is! Error);
+
+  /// Runs [call], replacing an expected error with [failure] and letting a
+  /// bug propagate unchanged.
+  Future<T> guard<T>(Future<T> Function() call, Exception failure) async {
+    try {
+      return await call();
+    } on Object catch (error) {
+      if (!isExpected(error)) rethrow;
+      throw failure;
+    }
+  }
 }
