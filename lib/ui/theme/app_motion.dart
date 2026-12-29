@@ -24,9 +24,16 @@ abstract final class AppMotion {
   /// Modal sheet in and out.
   static const Duration sheet = Duration(milliseconds: 300);
 
-  /// One step of the loading dots. The app's one continuous motion, used only
-  /// while waiting for the network.
+  /// One step of the loading dots. With [refreshTurn], the app's only
+  /// continuous motion, used only while waiting for the network.
   static const Duration dotStep = Duration(seconds: 1);
+
+  /// One full turn of the pull-to-refresh arrow, and the shortest time the
+  /// list stays pushed down while refreshing.
+  static const Duration refreshTurn = Duration(seconds: 1);
+
+  /// How long the failure notice at the top of Movies stays.
+  static const Duration noticeDuration = Duration(seconds: 8);
 
   /// Everything entering or moving.
   static const Curve standard = Curves.easeOutCubic;

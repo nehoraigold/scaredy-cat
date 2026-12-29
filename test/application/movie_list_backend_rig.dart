@@ -9,6 +9,7 @@ import '../fakes/in_memory_movie_payload_store.dart';
 import '../fakes/inline_movie_list_decoder.dart';
 import '../fakes/mock_backend.dart';
 import '../fakes/movie_payloads.dart';
+import '../fakes/recording_refresh_failure_reporter.dart';
 
 /// A backend build's movie list over the real save path (saving decoder,
 /// stored reader) and a scripted backend, so a test can launch the app
@@ -24,6 +25,7 @@ class MovieListBackendRig {
 
   final store = InMemoryMoviePayloadStore();
   final clock = FakeWallClock();
+  final failures = RecordingRefreshFailureReporter();
 
   /// What the backend answers next.
   List<int> payload = listA;
@@ -42,6 +44,8 @@ class MovieListBackendRig {
         now: clock.call,
       ),
     ),
+    failures: failures,
+    canRefresh: true,
     saved: StoredMovieListReader(
       store: store,
       decoder: const InlineMovieListDecoder(),

@@ -28,7 +28,7 @@ abstract final class MovieListSourcesFactory {
       return MovieListSources(
         reader: BundledMovieReader(bundle: bundle, decoder: decoder),
         saved: const NoSavedMovieList(),
-        refreshesOnReopen: false,
+        canRefresh: false,
       );
     }
     final baseUri = BackendUri.parse(backendUrl);
@@ -40,7 +40,7 @@ abstract final class MovieListSourcesFactory {
         baseUri: baseUri,
       ),
       saved: StoredMovieListReader(store: store, decoder: decoder),
-      refreshesOnReopen: true,
+      canRefresh: true,
     );
   }
 }

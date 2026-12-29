@@ -6,13 +6,13 @@ final class MovieListSources {
   const MovieListSources({
     required this.reader,
     required this.saved,
-    required this.refreshesOnReopen,
+    required this.canRefresh,
   });
 
   final MovieReader reader;
   final SavedMovieListReader saved;
 
-  /// Whether reopening the app may download again. Only a backend's list can
-  /// change after launch.
-  final bool refreshesOnReopen;
+  /// Whether the list can change after launch, so reopening and pulling may
+  /// download. Only a backend's list can.
+  final bool canRefresh;
 }

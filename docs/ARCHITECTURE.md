@@ -43,6 +43,7 @@ Every piece of knowledge has one home. Formatting, parsing, constants, theme val
 - **Widgets are thin.** A widget renders state and forwards user intent. Logic lives in plain Dart classes that can be unit-tested without Flutter.
   - Layout that must not move when the keyboard opens reads MediaQuery.viewPaddingOf, never paddingOf, and the bottom bar's inset is one continuous max of the keyboard and resting gaps, never a switch on keyboard visibility (why: #231).
   - A tap that pushes or pops a route acts only when ModalRoute.isCurrentOf is true, so two taps in one frame act once (why: #254).
+  - Pull to refresh is built only with PullToRefreshScrollView, whose own sliver never vibrates or plays a sound and also exposes the refresh as a custom semantics action; dates are formatted with intl only in lib/ui/formatting/, in the device locale (why: #266).
 
 ### Enforcement
 
@@ -237,7 +238,7 @@ The backend URL is build-time configuration (--dart-define=BACKEND_URL) holding 
 
 Each backend API version has one home in lib/data/ (MovieApiV1: its path and its decoder) and nothing outside lib/data/ names it; within a version only optional fields are added, the decoder ignores unknown keys, and a saved movie list keeps the version that wrote it and is read only through that version's decoder (why: #292).
 
-In backend builds the movie list on screen changes only through MovieListController.load (launch, Try again) and showLatest (reopen, via MovieListReopenRefresh); a download is saved, through MoviePayloadStore, only by SavingMovieListDecoder after it decodes, an automatic download is held until the next reopen, and the bundled list is never a fallback (why: #327).
+In backend builds the movie list on screen changes only through MovieListController.load (launch, Try again), refresh (pull to refresh, Update movie list) and showLatest (reopen, via MovieListReopenRefresh); a download is saved, through MoviePayloadStore, only by SavingMovieListDecoder after it decodes, an automatic download is held until the next reopen, a failed download reaches the user only as one MovieRefreshNotice through RefreshFailureReporter, shown once by the Movies tab, and the bundled list is never a fallback (why: #327, #266).
 
 Build info (APP_VERSION, GIT_COMMIT, BUILD_TIME) is build-time configuration parsed only by BuildInfoDefines into one BuildInfo provided at the root; an unset or invalid value shows as unknown and never fails startup, and only BuildInfoLines words it (why: #204).
 

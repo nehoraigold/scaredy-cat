@@ -12,6 +12,7 @@ import 'package:scaredy_cat/domain/movie_load_failure.dart';
 import '../fakes/fake_saved_movie_list_reader.dart';
 import '../fakes/inline_movie_list_decoder.dart';
 import '../fakes/mock_backend.dart';
+import '../fakes/recording_refresh_failure_reporter.dart';
 
 /// A reader at its default timeout over a backend that never answers.
 HttpMovieReader _silentBackend() => HttpMovieReader(
@@ -44,6 +45,8 @@ void main() {
     fakeAsync((async) {
       final controller = MovieListController(
         _silentBackend(),
+        failures: RecordingRefreshFailureReporter(),
+        canRefresh: true,
         saved: FakeSavedMovieListReader(),
       );
       unawaited(controller.load());

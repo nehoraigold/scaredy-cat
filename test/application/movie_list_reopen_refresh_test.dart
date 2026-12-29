@@ -8,6 +8,7 @@ import '../fakes/fake_app_visibility.dart';
 import '../fakes/fake_movie_reader.dart';
 import '../fakes/fake_saved_movie_list_reader.dart';
 import '../fakes/fake_wall_clock.dart';
+import '../fakes/recording_refresh_failure_reporter.dart';
 import '../fakes/sample_movies.dart';
 
 /// A launched backend build: saved list shown, launch download done.
@@ -24,6 +25,8 @@ class _Reopen {
     final clock = FakeWallClock();
     final controller = MovieListController(
       reader,
+      failures: RecordingRefreshFailureReporter(),
+      canRefresh: true,
       saved: FakeSavedMovieListReader.holding([SampleMovies.haunting]),
       now: clock.call,
     );
@@ -85,7 +88,7 @@ void main() {
   });
 
   test(
-    'AC-13: exactly an hour does not download; a second more does',
+    'AC-44, AC-13: exactly an hour does not download; a second more does',
     () async {
       final exactly = await _Reopen.launched();
       await exactly.reopenAfter(_interval);

@@ -5,6 +5,7 @@ import 'package:provider/single_child_widget.dart';
 import 'package:scaredy_cat/app/movie_list_sources.dart';
 import 'package:scaredy_cat/application/movie_list_controller.dart';
 import 'package:scaredy_cat/application/movie_list_reopen_refresh.dart';
+import 'package:scaredy_cat/application/movie_refresh_notices.dart';
 import 'package:scaredy_cat/domain/app_visibility.dart';
 
 /// The movie list, loaded at once, and in backend builds the refresh that
@@ -15,18 +16,21 @@ abstract final class MovieListProviders {
     required AppVisibility Function() createAppVisibility,
     required DateTime Function() now,
   }) => [
+    ChangeNotifierProvider(create: (_) => MovieRefreshNotices()),
     ChangeNotifierProvider(
-      create: (_) {
+      create: (context) {
         final controller = MovieListController(
           sources.reader,
           saved: sources.saved,
+          failures: context.read<MovieRefreshNotices>(),
+          canRefresh: sources.canRefresh,
           now: now,
         );
         unawaited(controller.load());
         return controller;
       },
     ),
-    if (sources.refreshesOnReopen)
+    if (sources.canRefresh)
       // Read by nothing: it lives for its side effects and its lifetime.
       Provider(
         lazy: false,

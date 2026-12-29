@@ -178,7 +178,7 @@ void main() {
 }
 
 final _topLevelDeclaration = RegExp(
-  r'^(class|enum|mixin|\w+ \w+\()',
+  r'^(class|enum|mixin|[\w<>]+ \w+\()',
   multiLine: true,
 );
 

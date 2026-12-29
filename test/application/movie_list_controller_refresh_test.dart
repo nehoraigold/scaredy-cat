@@ -9,6 +9,7 @@ import '../fakes/fake_movie_reader.dart';
 import '../fakes/fake_saved_movie_list_reader.dart';
 import '../fakes/fake_wall_clock.dart';
 import '../fakes/pending_movie_reader.dart';
+import '../fakes/recording_refresh_failure_reporter.dart';
 import '../fakes/sample_movies.dart';
 
 void main() {
@@ -17,6 +18,8 @@ void main() {
     final reader = PendingMovieReader();
     final controller = MovieListController(
       reader,
+      failures: RecordingRefreshFailureReporter(),
+      canRefresh: true,
       saved: FakeSavedMovieListReader(),
     );
     var finished = 0;
@@ -41,6 +44,8 @@ void main() {
     final reader = PendingMovieReader();
     final controller = MovieListController(
       reader,
+      failures: RecordingRefreshFailureReporter(),
+      canRefresh: true,
       saved: FakeSavedMovieListReader.holding(SampleMovies.two),
     );
     unawaited(controller.load());
@@ -60,6 +65,8 @@ void main() {
       final reader = FakeMovieReader.failing(const MovieNetworkFailure());
       final controller = MovieListController(
         reader,
+        failures: RecordingRefreshFailureReporter(),
+        canRefresh: true,
         saved: FakeSavedMovieListReader(),
       );
       await controller.load();
@@ -74,12 +81,15 @@ void main() {
     },
   );
 
-  test('EC-11: a failure keeps the last good time; a later success clears '
-      'it and moves both times', () async {
+  test('EC-11: a failure keeps the last good time and goes to the reporter; '
+      'a later success withdraws it and moves both times', () async {
     final reader = FakeMovieReader.failing(const MovieServerFailure(503));
     final clock = FakeWallClock();
+    final failures = RecordingRefreshFailureReporter();
     final controller = MovieListController(
       reader,
+      failures: failures,
+      canRefresh: true,
       saved: FakeSavedMovieListReader.holding(SampleMovies.two),
       now: clock.call,
     );
@@ -89,18 +99,18 @@ void main() {
 
     clock.advance(const Duration(hours: 2));
     await controller.refreshAutomatically();
-    expect(controller.autoDownloadFailure, isA<MovieServerFailure>());
+    expect(failures.reported.last.failure, isA<MovieServerFailure>());
     expect(controller.lastDownloadAttemptAt, clock.current);
     expect(
       controller.lastGoodDownloadAt,
       FakeSavedMovieListReader.defaultSavedAt,
     );
-    expect(notifications, 1);
+    expect(notifications, 0);
 
     clock.advance(const Duration(hours: 2));
     reader.returnNext(SampleMovies.two);
     await controller.refreshAutomatically();
-    expect(controller.autoDownloadFailure, isNull);
+    expect(failures.withdrawals, 1);
     expect(controller.lastGoodDownloadAt, clock.current);
     expect(controller.lastDownloadAttemptAt, clock.current);
   });
@@ -110,6 +120,8 @@ void main() {
     final reader = PendingMovieReader();
     final controller = MovieListController(
       reader,
+      failures: RecordingRefreshFailureReporter(),
+      canRefresh: true,
       saved: FakeSavedMovieListReader.holding(SampleMovies.two),
     );
     var notifications = 0;
@@ -126,6 +138,8 @@ void main() {
   test('showLatest with nothing held changes nothing', () async {
     final controller = MovieListController(
       FakeMovieReader.returning(SampleMovies.two),
+      failures: RecordingRefreshFailureReporter(),
+      canRefresh: true,
       saved: FakeSavedMovieListReader(),
     );
     await controller.load();

@@ -1,12 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/app_card.dart';
-import 'package:scaredy_cat/ui/components/glyph_icon.dart';
 import 'package:scaredy_cat/ui/components/reducible_animated_size.dart';
 import 'package:scaredy_cat/ui/components/sized_to_incoming_layout.dart';
 import 'package:scaredy_cat/ui/components/status_message.dart';
-import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
+import 'package:scaredy_cat/ui/components/status_message_row.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
-import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
 /// A card that says a status in words, with an optional action below. A
@@ -39,7 +37,10 @@ class StatusCard extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              _fading(context, _MessageRow(message, key: ValueKey(message))),
+              _fading(
+                context,
+                StatusMessageRow(message, key: ValueKey(message)),
+              ),
               _fading(context, _action()),
             ],
           ),
@@ -62,39 +63,4 @@ class StatusCard extends StatelessWidget {
     layoutBuilder: SizedToIncomingLayout.top,
     child: child,
   );
-}
-
-class _MessageRow extends StatelessWidget {
-  const _MessageRow(this.message, {super.key});
-
-  final StatusMessage message;
-
-  // A warning draws its words in the error color too, so the color is
-  // never the only signal.
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    final warning = message.isWarning;
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: AppSpacing.statusCardGap,
-      children: [
-        ExcludeSemantics(
-          child: GlyphIcon(
-            message.glyph,
-            color: warning ? scheme.error : scheme.secondary,
-            size: const Size.square(AppSizes.statusCardIcon),
-          ),
-        ),
-        Expanded(
-          child: Text(
-            message.text,
-            style: AppContentTypography.statusMessage.copyWith(
-              color: warning ? scheme.error : scheme.onSurface,
-            ),
-          ),
-        ),
-      ],
-    );
-  }
 }

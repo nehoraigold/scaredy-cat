@@ -9,11 +9,16 @@ import 'package:scaredy_cat/domain/movie_reader.dart';
 import '../fakes/fake_movie_reader.dart';
 import '../fakes/fake_saved_movie_list_reader.dart';
 import '../fakes/pending_movie_reader.dart';
+import '../fakes/recording_refresh_failure_reporter.dart';
 import '../fakes/sample_movies.dart';
 
 /// A controller with nothing saved, as in a bundled build.
-MovieListController _controller(MovieReader reader) =>
-    MovieListController(reader, saved: FakeSavedMovieListReader());
+MovieListController _controller(MovieReader reader) => MovieListController(
+  reader,
+  failures: RecordingRefreshFailureReporter(),
+  canRefresh: true,
+  saved: FakeSavedMovieListReader(),
+);
 
 void main() {
   test('AC-1: starts loading and does not read until load()', () {

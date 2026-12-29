@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/application/movie_list_controller.dart';
 import 'package:scaredy_cat/application/movie_list_state.dart';
+import 'package:scaredy_cat/domain/movie_list_age.dart';
 import 'package:scaredy_cat/domain/movie_load_failure.dart';
 
 import '../fakes/fake_movie_reader.dart';
@@ -10,6 +11,7 @@ import '../fakes/fake_saved_movie_list_reader.dart';
 import '../fakes/fake_wall_clock.dart';
 import '../fakes/movie_payloads.dart';
 import '../fakes/pending_movie_reader.dart';
+import '../fakes/recording_refresh_failure_reporter.dart';
 import '../fakes/report_capture.dart';
 import '../fakes/sample_movies.dart';
 import 'movie_list_backend_rig.dart';
@@ -25,6 +27,8 @@ void main() {
   test('AC-2: with a saved list, a failed download still shows it', () async {
     final controller = MovieListController(
       FakeMovieReader.failing(const MovieNetworkFailure()),
+      failures: RecordingRefreshFailureReporter(),
+      canRefresh: true,
       saved: FakeSavedMovieListReader.holding(SampleMovies.two),
     );
 
@@ -42,10 +46,11 @@ void main() {
     final saved = rig.store.payload;
 
     rig.payload = MoviePayloads.malformed['not JSON']!;
+    rig.clock.advance(MovieListAge.staleAfter);
     await controller.refreshAutomatically();
 
     expect(titlesOf(controller), _filmA);
-    expect(controller.autoDownloadFailure, isA<MovieDataFailure>());
+    expect(rig.failures.reported.single.failure, isA<MovieDataFailure>());
     expect(rig.store.payload, same(saved));
   });
 
@@ -56,6 +61,8 @@ void main() {
       final clock = FakeWallClock();
       final controller = MovieListController(
         reader,
+        failures: RecordingRefreshFailureReporter(),
+        canRefresh: true,
         saved: FakeSavedMovieListReader(),
         now: clock.call,
       );
@@ -76,6 +83,8 @@ void main() {
     final reader = PendingMovieReader();
     final controller = MovieListController(
       reader,
+      failures: RecordingRefreshFailureReporter(),
+      canRefresh: true,
       saved: FakeSavedMovieListReader.holding(SampleMovies.two),
     );
     final states = <MovieListState>[];

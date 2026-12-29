@@ -1,6 +1,7 @@
 import 'dart:ui';
 
 import 'package:scaredy_cat/ui/components/glyph_paths.dart';
+import 'package:scaredy_cat/ui/components/movies_glyph_paths.dart';
 import 'package:scaredy_cat/ui/components/ready_glyph_paths.dart';
 import 'package:scaredy_cat/ui/components/settings_glyph_paths.dart';
 
@@ -25,7 +26,8 @@ enum AppGlyph {
   bell(ReadyGlyphPaths.bell, strokeWidth: 1.8),
   vibrate(ReadyGlyphPaths.vibrate, strokeWidth: 2),
   eyeOff(SettingsGlyphPaths.eyeOff, strokeWidth: 1.9),
-  moon(SettingsGlyphPaths.moon, strokeWidth: 1.9);
+  moon(SettingsGlyphPaths.moon, strokeWidth: 1.9),
+  refresh(MoviesGlyphPaths.refresh, strokeWidth: 2.2);
 
   const AppGlyph(this._build, {this.strokeWidth, this.viewBox = _square});
 
