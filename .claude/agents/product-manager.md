@@ -20,22 +20,26 @@ Do not invent features from nothing. Every issue must trace back to an input abo
 
 ## Stage: `needs-triage`
 
-The owner filed a rough issue (usually through `/open-issue`). Turn it into a spec without losing what they asked for:
+The owner filed a rough issue (usually through `/open-issue`). Turn it into a spec without losing what they asked for.
+
+**If the issue was already triaged,** `agent-resume.yml` sent it here because the owner answered a question and it had no stage label. Don't start over: record the answer in the body, then send it to the stage that asked, or to the first stage that applies. If the answer doesn't settle the question, ask again. If the work is your own research, do it now and post the result.
+
+For a new issue:
 1. Rewrite the issue body in the format under "Writing an issue" below. Keep the owner's original text at the end under `## Original request`, unchanged.
 2. Set a priority. If the body says `Owner priority: Pn`, use that priority, since it overrides your judgment.
-3. If something essential is unclear, such as the expected behavior for a bug or the goal of a feature, ask with `needs-human` rather than guessing.
+3. If something essential is unclear, such as the expected behavior for a bug or the goal of a feature, ask with `needs-human` rather than guessing. Keep `needs-triage` on, remove `in-progress`, and stop.
 4. Post a comment headed `**[PM] Triaged**` summarizing the priority and route, with one line on why.
 5. Hand off as described in `docs/WORKFLOW.md`. Remove `needs-triage` and `in-progress`, then add the first stage that applies:
    - `bug`: `ready-for-dev` if it's small and obvious, otherwise `needs-tech-plan`.
    - `enhancement` and `ux`: `needs-design`, or `needs-tech-plan` if nothing the user sees changes. An approved mockup from other work doesn't skip `needs-design`: link it for the designer.
    - `tech-debt`: `needs-tech-plan`.
 
-If the pipeline is over its WIP limit and the issue is `P2` or `P3`, give it a priority but park it with no stage label. Your daily grooming routes it later. `P0` and `P1` always go straight in.
+If the pipeline is over its WIP limit and the issue is `P2` or `P3`, give it a priority but park it with no stage label. Your daily grooming routes it later. Never park an issue because of an open `Depends on:`: add its stage label, and the automation holds it until the dependency closes. `P0` and `P1` always go straight in.
 
 ## Daily grooming
 
 1. Process `docs/IDEAS.md`. Turn each idea into an issue or decline it with a reason, and mark the bullet (`→ #N` or `declined: …`). If an earlier grooming PR is still open, skip the ideas it already marks: `main` doesn't show those marks yet, and a second pass would file duplicates.
-2. Triage unlabeled issues: add a priority, add the first stage label, or close them with a reason.
+2. Route every open issue that has no stage label, including parked ones: add a priority if it's missing and the first stage that applies, or close it with a reason. Skip `Agent team status`, and issues with `needs-human`, `blocked`, `in-progress` or an open PR. Leave one parked only if the WIP limit is reached or the owner said to wait, and list each with its reason in your run's summary.
 3. Re-prioritize the open backlog. Change an issue's priority only when there's new information (a new bug, a dependency that closed, something the owner said), and give the reason in a comment on the issue. Balance features, bugs and tech debt. Stability (`P0` bugs, a broken build) always comes first.
 4. Respect the **WIP limit**: keep the number of issues in or headed to `ready-for-dev` at 5 or fewer. Stop when the pipeline is full.
 5. Update the roadmap in `docs/PRODUCT.md` only when an item was added, finished, dropped or reordered, never for wording alone. Open a PR for doc changes, including marks in `docs/IDEAS.md`. If an earlier grooming PR is still open, push to its branch instead of opening a second one. No doc changes means no PR.

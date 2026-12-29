@@ -71,7 +71,7 @@ If an issue can't start until other issues are done, its **body** gets a line:
 Depends on: #3, #4
 ```
 
-When a tech plan changes files that another open issue's plan or PR also changes, the architect adds `Depends on:` for that issue, unless that issue already depends on this one. The automation won't hand the issue to any stage until every listed issue is closed. Each merge runs the pipeline straight away, so dependent work starts as soon as it's unblocked. Whoever first notices a dependency (the PM, the architect, QA or the developer) adds or extends that line by editing the issue body. **Don't use `blocked` for dependencies.** `blocked` is only for things outside the repo (an account, a backend change), and a human removes it.
+When a tech plan changes files that another open issue's plan or PR also changes, the architect adds `Depends on:` for that issue, unless that issue already depends on this one. The automation won't hand the issue to any stage until every listed issue is closed. Each merge runs the pipeline straight away, so dependent work starts as soon as it's unblocked. This works only if the issue has a stage label, so add one even while it waits. Whoever first notices a dependency (the PM, the architect, QA or the developer) adds or extends that line by editing the issue body. **Don't use `blocked` for dependencies.** `blocked` is only for things outside the repo (an account, a backend change), and a human removes it.
 
 ### Splitting big issues
 
@@ -134,11 +134,11 @@ Add `needs-human` instead of guessing whenever:
 - you'd need a secret, an account or production access,
 - you've hit the same problem twice.
 
-Post a comment `**[Role] Needs human:**` with **one specific question** and the options you see, giving your recommendation first. Remove `in-progress`.
+Post a comment `**[Role] Needs human:**` with **one specific question** and the options you see, giving your recommendation first. Remove `in-progress`, but **keep the stage label**, so the same stage continues from the answer.
 
 A comment that starts with a `**[Role]` header is never the human's answer, even from their account: local skills such as `/platform` and `/design` comment from it.
 
-The human answers with a comment from their own account or, on issues only, their delegate account (see "Trust boundary" in `CLAUDE.md`), and that's all they need to do. `agent-resume.yml` removes `needs-human` and runs the pipeline, and the next agent continues from the answer. On a PR, the human adds `changes-requested` to send it back to the developer.
+The human answers with a comment from their own account or, on issues only, their delegate account (see "Trust boundary" in `CLAUDE.md`), and that's all they need to do. `agent-resume.yml` removes `needs-human` and runs the pipeline, and the next agent continues from the answer. If the issue has no stage label and no open PR, it also adds `needs-triage`, so the PM routes it. On a PR, the human adds `changes-requested` to send it back to the developer.
 
 ## Writing style
 
