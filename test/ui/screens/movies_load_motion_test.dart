@@ -6,6 +6,7 @@ import 'package:scaredy_cat/ui/components/movie_load_error_view.dart';
 import 'package:scaredy_cat/ui/components/movie_row.dart';
 import 'package:scaredy_cat/ui/components/scaredy_cat_logo.dart';
 import 'package:scaredy_cat/ui/screens/movies_screen.dart';
+import 'package:scaredy_cat/ui/theme/app_motion.dart';
 
 import '../../fakes/fake_movie_reader.dart';
 import '../../fakes/pending_movie_reader.dart';
@@ -81,7 +82,8 @@ void main() {
     await tester.tap(find.text(MovieLoadErrorView.retryLabel));
     await _toMidFade(tester);
     _expectCrossFading(tester, leaving: _failed, entering: _loading);
-    await tester.pumpAndSettle();
+    // Not pumpAndSettle: the loading dots keep ticking while the load waits.
+    await tester.pump(AppMotion.fade);
     expect(_failed, findsNothing);
   });
 

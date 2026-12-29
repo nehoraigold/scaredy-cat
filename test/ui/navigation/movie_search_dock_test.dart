@@ -26,7 +26,7 @@ Duration? _dockFade(WidgetTester tester) => tester
 void main() {
   testWidgets('AC-20: search opens while the list is loading', (tester) async {
     await tester.pumpWidget(AppHarness(SampleMovies.two).build());
-    expect(find.text(MovieListLoadingView.message), findsOneWidget);
+    expect(find.textContaining(MovieListLoadingView.message), findsOneWidget);
 
     await searchMovies(tester, 'haunt');
     await tester.pumpAndSettle();

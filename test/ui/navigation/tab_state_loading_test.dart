@@ -54,7 +54,7 @@ void main() {
     await tester.pump(AppMotion.fade);
 
     expect(find.byType(MovieSearchField), findsOneWidget);
-    expect(find.text(MovieListLoadingView.message), findsOneWidget);
+    expect(find.textContaining(MovieListLoadingView.message), findsOneWidget);
   });
 
   testWidgets(
@@ -62,14 +62,14 @@ void main() {
     (tester) async {
       final reader = PendingMovieReader();
       await _pumpApp(tester, reader);
-      expect(find.text(MovieListLoadingView.message), findsOneWidget);
+      expect(find.textContaining(MovieListLoadingView.message), findsOneWidget);
 
       await tapTab(tester, 'Settings');
       reader.complete(SampleMovies.two);
       await tester.pump();
       await tapTab(tester, 'Movies');
 
-      expect(find.text(MovieListLoadingView.message), findsNothing);
+      expect(find.textContaining(MovieListLoadingView.message), findsNothing);
       expect(find.text(SampleMovies.haunting.title), findsOneWidget);
     },
   );

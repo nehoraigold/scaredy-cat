@@ -14,6 +14,7 @@ class StatusView extends StatelessWidget {
     required this.detail,
     this.leading,
     this.title,
+    this.detailTrailing = const [],
     this.action,
     this.alignment = Alignment.center,
     this.padding = const EdgeInsets.all(AppSpacing.screenEdge),
@@ -23,6 +24,10 @@ class StatusView extends StatelessWidget {
   final Widget? leading;
   final String detail;
   final String? title;
+
+  /// Decoration after [detail], such as loading dots. Never read out, so the
+  /// live region's label stays [detail] while it changes.
+  final List<InlineSpan> detailTrailing;
   final Widget? action;
   final AlignmentGeometry alignment;
   final EdgeInsetsGeometry padding;
@@ -68,16 +73,25 @@ class StatusView extends StatelessWidget {
                   color: colors.onSurface,
                 ),
               ),
-            Text(
-              detail,
-              textAlign: TextAlign.center,
-              style: AppContentTypography.statusDetail.copyWith(
-                color: colors.onSurfaceVariant,
-              ),
-            ),
+            _detail(colors),
           ],
         ),
       ),
+    );
+  }
+
+  Widget _detail(ColorScheme colors) {
+    final style = AppContentTypography.statusDetail.copyWith(
+      color: colors.onSurfaceVariant,
+    );
+    if (detailTrailing.isEmpty) {
+      return Text(detail, textAlign: TextAlign.center, style: style);
+    }
+    return Text.rich(
+      TextSpan(text: detail, children: detailTrailing),
+      semanticsLabel: detail,
+      textAlign: TextAlign.center,
+      style: style,
     );
   }
 }

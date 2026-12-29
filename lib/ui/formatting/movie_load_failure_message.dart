@@ -13,7 +13,7 @@ final class MovieLoadFailureMessage {
       };
 
   static const _network = MovieLoadFailureMessage._(
-    title: "Can't reach the movie server",
+    title: "Can't reach the server",
     detail: 'Check your connection and try again.',
   );
 

@@ -59,7 +59,7 @@ void main() {
     await tester.pumpWidget(MainScreenHarness(PendingMovieReader()));
 
     expect(tester.takeException(), isNull);
-    expect(find.text(MovieListLoadingView.message), findsOneWidget);
+    expect(find.textContaining(MovieListLoadingView.message), findsOneWidget);
   });
 
   testWidgets('the load error view fits 200 px', (tester) async {
