@@ -78,7 +78,7 @@ void main() {
     await AppHarness([_movie]).pump(tester);
 
     await tester.tap(find.text(_movie.title));
-    await tester.tap(find.text(_movie.title));
+    await tester.tap(find.text(_movie.title), warnIfMissed: false);
     await tester.pumpAndSettle();
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();

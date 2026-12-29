@@ -68,7 +68,7 @@ void main() {
     );
 
     await tester.tap(find.text(testMovie.title));
-    await tester.tap(find.text(testMovie.title));
+    await tester.tap(find.text(testMovie.title), warnIfMissed: false);
     await tester.pumpAndSettle();
     _navigator(tester).pop();
     await tester.pumpAndSettle();

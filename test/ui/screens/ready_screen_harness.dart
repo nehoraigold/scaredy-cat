@@ -46,9 +46,20 @@ Future<AppHarness> openReady(
   return app;
 }
 
+/// Scrolls [target] into view, taps it and settles. A tap that would miss
+/// fails the test, so a test never checks a state the tap didn't reach.
 Future<void> tapAndSettle(WidgetTester tester, Finder target) async {
+  _failMissedTaps();
+  await tester.ensureVisible(target);
+  await tester.pumpAndSettle();
   await tester.tap(target);
   await tester.pumpAndSettle();
+}
+
+void _failMissedTaps() {
+  final wasFatal = WidgetController.hitTestWarningShouldBeFatal;
+  WidgetController.hitTestWarningShouldBeFatal = true;
+  addTearDown(() => WidgetController.hitTestWarningShouldBeFatal = wasFatal);
 }
 
 final testButton = find.text(ReadyScreen.testLabel);

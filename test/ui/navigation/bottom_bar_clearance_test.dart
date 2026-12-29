@@ -24,7 +24,7 @@ void _usePhoneWithHomeIndicator(WidgetTester tester) {
 /// Drags until the scroll view stops at its end. One drag may stop short,
 /// because a lazy list only learns its full length while it scrolls.
 Future<void> _scrollToEnd(WidgetTester tester) async {
-  final scrollable = find.byType(Scrollable).first;
+  final scrollable = find.byType(Scrollable).hitTestable().first;
   for (var attempt = 0; attempt < 5; attempt++) {
     await tester.drag(scrollable, const Offset(0, -5000));
     await tester.pumpAndSettle();
