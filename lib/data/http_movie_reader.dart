@@ -55,9 +55,15 @@ class HttpMovieReader implements MovieReader {
     }
     return _cache.accept(
       response.bodyBytes,
-      entityTag: EntityTag.parse(response.headers['etag']),
+      entityTag: EntityTag.parse(_entityTagHeader(response)),
     );
   }
+
+  // Header names are case-insensitive, and not every client lowercases them.
+  String? _entityTagHeader(http.Response response) => response.headers.entries
+      .where((header) => header.key.toLowerCase() == 'etag')
+      .firstOrNull
+      ?.value;
 
   // Catches Exception only: an Error is a programming bug and must surface.
   Future<http.Response> _fetch({String? entityTag}) async {
