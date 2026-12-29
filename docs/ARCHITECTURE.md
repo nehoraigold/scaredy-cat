@@ -121,7 +121,9 @@ Movie search state lives only in MovieSearch; while it is open MovieSearchDock r
 
 AppShell has one dockAction, shown beside the tab bar on every tab, and gives it a HomeTab (the first destination) to select; the search button selects Movies in the same frame as it opens search, and closing search never restores the earlier tab (why: #216).
 
-Tab screens and pushed screens with no tab bar scroll behind a floating bottom bar placed by FloatingBottomBar under BottomFade (Scaffold.extendBody): no bottom SafeArea, but the scroll view ends with MediaQuery.paddingOf(context).bottom of padding; Movie and Settings areas, whose lists end only the bar area above the edge, use the scroll-aware fade (ScrollAwareBottomFade, through NowPlayingScreenFrame.scrollAwareFade for frame users) so it never covers their last row (why: #200, #201, #294, #302).
+Tab screens and pushed screens with no tab bar scroll behind a floating bottom bar placed by FloatingBottomBar under BottomFade (Scaffold.extendBody): no bottom SafeArea, but the scroll view ends with scrollEndClearance(context) of padding; Movie and Settings areas, whose lists end only the bar area above the edge, use the scroll-aware fade (ScrollAwareBottomFade, through NowPlayingScreenFrame.scrollAwareFade for frame users) so it never covers their last row (why: #200, #201, #294, #302).
+
+Content that expands inside a scroll view under the floating bottom bar scrolls itself into view once fully open through revealInScrollView, which keeps it clear of the same scrollEndClearance the scroll view ends with (why: #328).
 
 Opening a movie's screen never changes playback: only Watch Movie selects a movie (ReadyRoute.open), it asks first through SwitchMovieSheet while another movie plays or is paused, and a Movie screen's layout comes only from SessionOwnership (why: #164).
 
