@@ -140,6 +140,8 @@ A list whose length comes from movie data is built lazily with slivers (DividedS
 
 The logo is drawn only by ScaredyCatLogo, the only file that imports flutter_svg, from the bundled assets/logo/ SVG that LogoExpression names, and it is always decorative; app icons are generated from tool/app_icon/ with flutter_launcher_icons and never edited by hand (why: #159).
 
+The launch splash is native only, generated from tool/splash/ with flutter_native_splash (never a runtime dependency, never edited by hand), and its colour is checked against AppColors.background by a test (why: #374).
+
 main() only runs ScaredyCatAppFactory.create(StartupInputs.fromPlatform()): the platform, the --dart-define values and the resources tests can't use for real reach the object graph only through StartupInputs, so tests build the same app main() runs (why: #358).
 
 The composition root injects a factory for each collaborator a state holder owns and disposes, so a remounted provider never receives a disposed instance (why: #18).

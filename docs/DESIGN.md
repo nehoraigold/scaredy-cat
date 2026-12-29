@@ -22,6 +22,7 @@ The artwork lives in `docs/design/logo/`: seven expressions, each in three versi
 - **Always decorative:** hidden from screen readers, because the text beside it says everything. An error is never shown by the cat alone.
 - **Dark theater:** static, never animated or glowing, no shadow, never on a light fill.
 - **App icon:** the no-fur normal cat, as large as each platform's icon mask allows without clipping it, on a solid `background` fill on Android (adaptive: a `background` layer, cat inside the central 66%), iOS (flat square, no transparency, no baked-in corners) and web (cat inside the maskable safe circle: favicon, icons, and the manifest's background and theme colors). The icons are generated from `tool/app_icon/` and never edited by hand.
+- **Launch splash:** native only, with no in-app splash screen, so it adds no delay. The no-fur normal cat, centered and 168 dp wide (smaller on Android 12+, where the OS sizes the icon), on solid `background`. It has no text, no animation and no fade, it looks the same in light and dark system themes, and it never shows white. The native files repeat the `background` value, so change them with it. They're generated from `tool/splash/` and never edited by hand. Web keeps its own loading state.
 
 ## Tokens
 
