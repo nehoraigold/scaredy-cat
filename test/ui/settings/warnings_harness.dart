@@ -1,7 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:scaredy_cat/application/scare_filter_preference.dart';
 import 'package:scaredy_cat/application/warning_lead_time_preference.dart';
 import 'package:scaredy_cat/ui/components/choice_selector.dart';
 import 'package:scaredy_cat/ui/components/settings_area_row.dart';
+import 'package:scaredy_cat/ui/settings/warn_about_selector_row.dart';
 import 'package:scaredy_cat/ui/settings/warn_me_selector_row.dart';
 import 'package:scaredy_cat/ui/settings/warnings_area.dart';
 
@@ -13,10 +15,12 @@ import 'display_motion_harness.dart';
 const warnMeOptions = ['At scare', '3 s', '5 s', '10 s'];
 
 /// Pumps the app with the shipped menu and, unless [storedSeconds] is null,
-/// that lead already saved, then opens the Settings tab.
+/// that lead already saved, and Major only saved when [majorOnly], then
+/// opens the Settings tab.
 Future<AppHarness> pumpWarningsMenu(
   WidgetTester tester, {
   int? storedSeconds,
+  bool majorOnly = false,
 }) async {
   final app = AppHarness(const [])..settingsMenu = shippedMenu;
   if (storedSeconds != null) {
@@ -24,6 +28,9 @@ Future<AppHarness> pumpWarningsMenu(
       WarningLeadTimePreference.key,
       value: storedSeconds,
     );
+  }
+  if (majorOnly) {
+    await app.preferenceStore.writeBool(ScareFilterPreference.key, value: true);
   }
   await app.pump(tester);
   await tapBarTab(tester, 'Settings');
@@ -34,10 +41,27 @@ Future<AppHarness> pumpWarningsMenu(
 Future<AppHarness> pumpWarnings(
   WidgetTester tester, {
   int? storedSeconds,
+  bool majorOnly = false,
 }) async {
-  final app = await pumpWarningsMenu(tester, storedSeconds: storedSeconds);
+  final app = await pumpWarningsMenu(
+    tester,
+    storedSeconds: storedSeconds,
+    majorOnly: majorOnly,
+  );
   await openArea(tester, WarningsArea.title);
   return app;
+}
+
+/// [matching] inside the Warn me about row.
+Finder inWarnAboutRow(Finder matching) =>
+    find.descendant(of: find.byType(WarnAboutSelectorRow), matching: matching);
+
+/// The label of the selected Warn me about option.
+String selectedWarnAbout(WidgetTester tester) {
+  final selector = tester.widget<ChoiceSelector>(
+    inWarnAboutRow(find.byType(ChoiceSelector)),
+  );
+  return selector.labels[selector.selectedIndex];
 }
 
 /// [matching] inside the Warn me row.

@@ -39,6 +39,7 @@ Settings becomes a menu of areas, and each area opens its own screen. These repl
 - **The menu, the shared area screen and the About card** shipped in #247 and #248 and are in `docs/DESIGN.md`. The areas themselves ship with their settings.
 - **Area screens** have the shared screen header and the now-playing bar, but no tab bar.
 - **Each setting ships with its own issue.** An area with no settings yet isn't shown, so the menu grows into the one drawn here.
+- **Warnings:** "Warn me" (#72) and "Warn me about" (#249) have shipped and are in `docs/DESIGN.md`. The mockup stays for #188's row.
 - **"Next scare in"** replaced "Next warning in" in #72, when warnings began to come early: the countdown runs to the scare, not to the warning. The other mockups still show the old label.
 - **Spoilers is on hold** with the spoiler-free setting (#108), so that screen may change.
 
