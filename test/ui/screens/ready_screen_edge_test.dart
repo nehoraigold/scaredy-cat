@@ -78,8 +78,10 @@ void main() {
   testWidgets('#254 E-3: at 360×640 and 200% text, Test vibration scrolls '
       'fully above Start', (tester) async {
     useLargeTextOnPhone(tester);
-    await openReady(tester);
+    final app = await openReady(tester);
     await tapAndSettle(tester, testButton);
+    expect(app.hapticDevice.vibrations, 1);
+    expect(_isTestEnabled(tester), isFalse);
 
     await tester.drag(
       find.byType(SingleChildScrollView),
@@ -88,6 +90,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(tester.takeException(), isNull);
+    expectCardShows(HapticStatusMessage.sent);
     final testBottom = tester.getBottomLeft(testOutlinedButton).dy;
     final startTop = tester.getTopLeft(find.bySubtype<FilledButton>()).dy;
     expect(testBottom, lessThanOrEqualTo(startTop));
