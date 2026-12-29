@@ -1,7 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/domain/preference_store_failure.dart';
 
-import '../fakes/scare_at.dart';
 import 'screen_wake_keeper_rig.dart';
 
 void main() {
@@ -9,17 +8,20 @@ void main() {
 
   setUp(() => rig = ScreenWakeKeeperRig());
 
-  test('E-1: ticks every second while held make no more calls', () async {
+  test('AC-16: ticks every second while held make no more calls', () async {
     await rig.startOn();
+    rig.playback.play();
 
-    rig.playback.playThrough([for (var s = 1; s < 30; s++) seconds(s)]);
+    for (var s = 1; s < 30; s++) {
+      rig.playback.tick();
+    }
 
     expect(rig.wakeLock.calls, [true]);
   });
 
-  test('E-2: hidden releases, shown while playing holds again', () async {
+  test('AC-17: hidden releases, shown while playing holds again', () async {
     await rig.startOn();
-    rig.playback.controller.start();
+    rig.playback.play();
 
     rig.visibility.hide();
     rig.visibility.show();
@@ -27,10 +29,11 @@ void main() {
     expect(rig.wakeLock.calls, [true, false, true]);
   });
 
-  test('E-2: hidden or shown while paused makes no call', () async {
+  test('AC-17: hidden or shown while paused makes no call', () async {
     await rig.startOn();
-    rig.playback.playThrough([seconds(5)]);
-    rig.playback.controller.pause();
+    rig.playback
+      ..play()
+      ..pause();
     rig.wakeLock.calls.clear();
 
     rig.visibility.hide();
@@ -39,30 +42,10 @@ void main() {
     expect(rig.wakeLock.calls, isEmpty);
   });
 
-  test('E-3: held from time 0, released when paused on a scare', () async {
-    await rig.startOn();
-    rig.playback.controller.start();
-    expect(rig.wakeLock.isHeld, isTrue);
-
-    rig.playback.clock.tickAt(ScreenWakeKeeperRig.scareTimes.first);
-    rig.playback.controller.pause();
-
-    expect(rig.wakeLock.calls, [true, false]);
-  });
-
-  test('E-3: released when the movie finishes at its last scare', () async {
-    final keeperRig = ScreenWakeKeeperRig.endingAtLastScare();
-    await keeperRig.startOn();
-
-    keeperRig.playback.playThrough([ScreenWakeKeeperRig.scareTimes.last]);
-
-    expect(keeperRig.wakeLock.calls, [true, false]);
-  });
-
-  test('E-4: a failed save while playing reverts and releases', () async {
+  test('AC-18: a failed save while playing reverts and releases', () async {
     rig
       ..start()
-      ..playback.controller.start()
+      ..playback.play()
       ..store.failWrites = true;
 
     await expectLater(
@@ -74,21 +57,21 @@ void main() {
     expect(rig.wakeLock.calls, [true, false]);
   });
 
-  test('E-5: a failed read never takes the lock', () async {
+  test('AC-18: a failed read never takes the lock', () async {
     rig.store.failReads = true;
     rig
       ..start()
-      ..playback.controller.start();
+      ..playback.play();
 
     await rig.preference.load();
 
     expect(rig.wakeLock.calls, isEmpty);
   });
 
-  test('E-6: rapid toggling alternates with no duplicates', () async {
+  test('AC-19: rapid toggling alternates with no duplicates', () async {
     rig
       ..start()
-      ..playback.controller.start();
+      ..playback.play();
 
     await rig.preference.choose(value: true);
     await rig.preference.choose(value: false);
@@ -98,22 +81,32 @@ void main() {
     expect(rig.wakeLock.calls, [true, false, true]);
   });
 
-  test('E-7: dispose releases a held lock and stops listening', () async {
+  test('AC-20: dispose releases a held lock and stops listening', () async {
     final keeper = await rig.startOn();
-    rig.playback.controller.start();
+    rig.playback.play();
 
     keeper
       ..dispose()
       ..dispose();
-    rig.playback.controller.pause();
-    rig.playback.controller.start();
 
     expect(rig.wakeLock.calls, [true, false]);
+    expect(rig.playback.isListenedTo, isFalse);
     expect(rig.visibility.isDisposed, isTrue);
   });
 
-  test('E-7: dispose with no lock held makes no call', () {
+  test('AC-20: dispose with no lock held makes no call', () {
     rig.start().dispose();
+
+    expect(rig.wakeLock.calls, isEmpty);
+  });
+
+  test('E-4: after dispose, playback changes make no call', () async {
+    (await rig.startOn()).dispose();
+
+    rig.playback
+      ..play()
+      ..finish()
+      ..tick();
 
     expect(rig.wakeLock.calls, isEmpty);
   });

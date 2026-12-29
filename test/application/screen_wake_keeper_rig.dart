@@ -3,30 +3,18 @@ import 'package:scaredy_cat/application/keep_screen_on_preference.dart';
 import 'package:scaredy_cat/application/screen_wake_keeper.dart';
 
 import '../fakes/fake_app_visibility.dart';
+import '../fakes/fake_playback_status_source.dart';
 import '../fakes/in_memory_preference_store.dart';
 import '../fakes/recording_screen_wake_lock.dart';
-import '../fakes/scare_at.dart';
-import 'playback_rig.dart';
 
-/// [ScreenWakeKeeper] over a [PlaybackRig] for a movie with scares at 10 s
-/// and 20 s that ends at 30 s, with a fake visibility and wake lock.
+/// [ScreenWakeKeeper] over a fake playback status, visibility and wake lock,
+/// with a real preference over an in-memory store.
 class ScreenWakeKeeperRig {
-  ScreenWakeKeeperRig() : this._ending(runtime);
-
-  /// A movie whose runtime is its last scare, so reaching it finishes.
-  ScreenWakeKeeperRig.endingAtLastScare() : this._ending(scareTimes.last);
-
-  ScreenWakeKeeperRig._ending(Duration end)
-    : playback = PlaybackRig(
-        movieWithScaresAt('Movie', scareTimes, runtime: end),
-      ) {
+  ScreenWakeKeeperRig() {
     addTearDown(preference.dispose);
   }
 
-  static const scareTimes = [Duration(seconds: 10), Duration(seconds: 20)];
-  static const runtime = Duration(seconds: 30);
-
-  final PlaybackRig playback;
+  final playback = FakePlaybackStatusSource();
   final store = InMemoryPreferenceStore();
   late final preference = KeepScreenOnPreference(store);
   final visibility = FakeAppVisibility();
@@ -35,7 +23,7 @@ class ScreenWakeKeeperRig {
   /// Builds the keeper, so tests can set the state it starts from first.
   ScreenWakeKeeper start() {
     final keeper = ScreenWakeKeeper(
-      playback: playback.controller,
+      playback: playback,
       preference: preference,
       wakeLock: wakeLock,
       visibility: visibility,

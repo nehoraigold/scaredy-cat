@@ -1,6 +1,6 @@
 import 'package:scaredy_cat/application/keep_screen_on_preference.dart';
-import 'package:scaredy_cat/application/playback_controller.dart';
 import 'package:scaredy_cat/application/playback_status.dart';
+import 'package:scaredy_cat/application/playback_status_source.dart';
 import 'package:scaredy_cat/domain/app_visibility.dart';
 import 'package:scaredy_cat/domain/screen_wake_lock.dart';
 
@@ -19,7 +19,7 @@ class ScreenWakeKeeper {
     _update();
   }
 
-  final PlaybackController _playback;
+  final PlaybackStatusSource _playback;
   final KeepScreenOnPreference _preference;
   final ScreenWakeLock _wakeLock;
   final AppVisibility _visibility;
