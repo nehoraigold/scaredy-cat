@@ -26,8 +26,7 @@ class StartupHarness {
     List<int>? bundledMovies,
     MockClientHandler? backend,
   }) : bundle = FakeAssetBundle({
-         if (bundledMovies != null)
-           BundledMovieReader.defaultAssetKey: bundledMovies,
+         BundledMovieReader.defaultAssetKey: ?bundledMovies,
        }),
        _backend = backend ?? _unreachable;
 
