@@ -1,10 +1,11 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+
 import 'package:scaredy_cat/application/playback_status.dart';
+import 'package:scaredy_cat/application/scare_warnings.dart';
 import 'package:scaredy_cat/domain/due_jump_scare.dart';
 import 'package:scaredy_cat/domain/jump_scare.dart';
-import 'package:scaredy_cat/domain/jump_scare_alert.dart';
 import 'package:scaredy_cat/domain/jump_scare_schedule.dart';
 import 'package:scaredy_cat/domain/movie.dart';
 import 'package:scaredy_cat/domain/movie_timeline.dart';
@@ -12,29 +13,27 @@ import 'package:scaredy_cat/domain/playback_clock.dart';
 import 'package:scaredy_cat/domain/scare_countdown.dart';
 import 'package:scaredy_cat/domain/warned_scares.dart';
 
-/// Plays the selected movie, warns before each scare, and owns its clock.
+/// Plays the selected movie, owns its clock, and decides when to warn.
 class PlaybackController extends ChangeNotifier {
   PlaybackController({
     required this._selection,
     required this._clock,
-    required this._alert,
-    required this._leadTime,
+    required this._warnings,
   }) {
     _selection.addListener(_onSelectionChanged);
-    _leadTime.addListener(notifyListeners);
+    _warnings.addListener(notifyListeners);
     _ticks = _clock.ticks.listen(_onTick);
     _onSelectionChanged();
   }
 
   final ValueListenable<Movie?> _selection;
   final PlaybackClock _clock;
-  final JumpScareAlert _alert;
-  final ValueListenable<Duration> _leadTime;
+  final ScareWarnings _warnings;
   late final StreamSubscription<Duration> _ticks;
+
   Movie? _movie;
   MovieTimeline _timeline = MovieTimeline.empty;
   Duration _checkedUntil = DueJumpScare.beforeStart;
-  WarnedScares _warned = WarnedScares.none;
   bool _hasStarted = false;
   bool _isFinished = false;
 
@@ -44,8 +43,9 @@ class PlaybackController extends ChangeNotifier {
   bool get isPlaying => _clock.isRunning;
   bool get hasStarted => _hasStarted;
   JumpScareSchedule get schedule => _timeline.schedule;
-  Duration get leadTime => _leadTime.value;
-  WarnedScares get warned => _warned;
+  Duration get leadTime => _warnings.leadTime;
+  WarnedScares get warned => _warnings.warned;
+
   PlaybackStatus get status {
     if (_isFinished) return PlaybackStatus.finished;
     if (!_hasStarted) return PlaybackStatus.notStarted;
@@ -89,15 +89,17 @@ class PlaybackController extends ChangeNotifier {
     final target = _timeline.range.shift(_clock.elapsed, offset);
     _clock.seekTo(target);
     _checkedUntil = target;
-    _warned = offset.isNegative
-        ? _warned.movedBackTo(target, lead: leadTime)
-        : _warned.movedForwardTo(target);
-    _warnDue(target);
+    offset.isNegative
+        ? _warnings.movedBackTo(target)
+        : _warnings.movedForwardTo(target);
+    _warnings.warnDueAt(target, schedule);
     _finishIfOver(target);
     notifyListeners();
   }
 
-  // Null: no movie yet, or it ended. Watch Movie asked before replacing one.
+  // Null means no movie has been watched yet, or the session ended. A new
+  // selection comes only from Watch Movie, which has already asked before
+  // replacing a running session.
   void _onSelectionChanged() {
     final movie = _selection.value;
     if (identical(movie, _movie)) return;
@@ -110,7 +112,7 @@ class PlaybackController extends ChangeNotifier {
   void _resetSession() {
     _clock.reset();
     _checkedUntil = DueJumpScare.beforeStart;
-    _warned = WarnedScares.none;
+    _warnings.reset();
     _hasStarted = false;
     _isFinished = false;
   }
@@ -121,16 +123,9 @@ class PlaybackController extends ChangeNotifier {
     final now = _clock.elapsed;
     final secondChanged = now.inSeconds != _checkedUntil.inSeconds;
     _checkedUntil = now;
-    final warned = _warnDue(now);
+    final warned = _warnings.warnDueAt(now, schedule);
     _finishIfOver(now);
     if (warned || secondChanged || _isFinished) notifyListeners();
-  }
-
-  bool _warnDue(Duration position) {
-    final check = _warned.check(schedule, position: position, lead: leadTime);
-    _warned = check.next;
-    if (check.due case final due?) _alert.warn(due);
-    return check.due != null;
   }
 
   void _finishIfOver(Duration position) {
@@ -142,7 +137,7 @@ class PlaybackController extends ChangeNotifier {
   @override
   void dispose() {
     _selection.removeListener(_onSelectionChanged);
-    _leadTime.removeListener(notifyListeners);
+    _warnings.removeListener(notifyListeners);
     unawaited(_ticks.cancel());
     unawaited(_clock.dispose());
     super.dispose();

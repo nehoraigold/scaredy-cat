@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import 'package:scaredy_cat/application/lead_time_scare_warnings.dart';
 import 'package:scaredy_cat/application/movie_search.dart';
 import 'package:scaredy_cat/application/movie_selection.dart';
 import 'package:scaredy_cat/application/playback_controller.dart';
@@ -47,8 +48,10 @@ Future<PlaybackController> pumpInMaterialApp(
   final playback = PlaybackController(
     selection: movieSelection,
     clock: FakePlaybackClock(),
-    alert: RecordingJumpScareAlert(),
-    leadTime: const AlwaysStoppedAnimation(Duration.zero),
+    warnings: LeadTimeScareWarnings(
+      alert: RecordingJumpScareAlert(),
+      leadTime: const AlwaysStoppedAnimation(Duration.zero),
+    ),
   );
   addTearDown(playback.dispose);
   final search = movieSearch ?? _ownedSearch();
