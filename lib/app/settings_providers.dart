@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
 import 'package:scaredy_cat/application/reduce_motion_preference.dart';
+import 'package:scaredy_cat/application/scare_filter_preference.dart';
 import 'package:scaredy_cat/application/settings_save_status.dart';
 import 'package:scaredy_cat/application/stored_choice.dart';
 import 'package:scaredy_cat/application/warning_lead_time_preference.dart';
@@ -17,6 +18,9 @@ abstract final class SettingsProviders {
     ),
     ChangeNotifierProvider(
       create: (_) => _loaded(WarningLeadTimePreference(preferenceStore)),
+    ),
+    ChangeNotifierProvider(
+      create: (_) => _loaded(ScareFilterPreference(preferenceStore)),
     ),
   ];
 

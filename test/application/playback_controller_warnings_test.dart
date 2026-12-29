@@ -22,7 +22,7 @@ void main() {
     seam.clock.tickAt(seconds(5) + const Duration(milliseconds: 300));
 
     expect(seam.warnings.calls, ['warnDueAt 0:00:05.300000']);
-    expect(seam.warnings.lastSchedule, same(seam.controller.schedule));
+    expect(seam.warnings.lastSchedule, same(seam.controller.warningSchedule));
     expect(seam.notifications, before + 1);
   });
 

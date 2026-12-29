@@ -3,6 +3,7 @@ import 'package:scaredy_cat/application/playback_status.dart';
 import 'package:scaredy_cat/domain/app_visibility.dart';
 import 'package:scaredy_cat/domain/background_warning_plan.dart';
 import 'package:scaredy_cat/domain/background_warning_scheduler.dart';
+import 'package:scaredy_cat/domain/scare_filter.dart';
 
 /// Keeps background warnings pending exactly while the app is hidden and the
 /// movie is playing. With the app on screen nothing is pending, so each scare
@@ -33,6 +34,7 @@ class BackgroundWarnings {
   /// Null while none are pending.
   DateTime? _scheduledStart;
   Duration? _scheduledLead;
+  ScareFilter? _scheduledFilter;
   bool _isDisposed = false;
 
   bool get _shouldSchedule =>
@@ -40,18 +42,20 @@ class BackgroundWarnings {
 
   // Playback notifies every second, so this acts only when warnings should
   // start, stop, or move because the viewer moved playback or changed the
-  // lead time.
+  // lead time or the scare filter.
   void _update() {
     if (!_shouldSchedule) return _cancel();
     final now = _now();
     final elapsed = _playback.exactElapsed;
     final start = now.subtract(elapsed);
     final lead = _playback.leadTime;
-    if (_isScheduledFrom(start) && lead == _scheduledLead) return;
+    final filter = _playback.scareFilter;
+    if (_isScheduledFrom(start) && _isScheduledWith(lead, filter)) return;
     _scheduledStart = start;
     _scheduledLead = lead;
+    _scheduledFilter = filter;
     final timesUntil = _playback.warned.timesUntilWarnings(
-      _playback.schedule,
+      _playback.warningSchedule,
       elapsed: elapsed,
       lead: lead,
     );
@@ -63,6 +67,9 @@ class BackgroundWarnings {
     if (scheduledStart == null) return false;
     return start.difference(scheduledStart).abs() < seekTolerance;
   }
+
+  bool _isScheduledWith(Duration lead, ScareFilter filter) =>
+      lead == _scheduledLead && filter == _scheduledFilter;
 
   void _cancel() {
     if (_scheduledStart == null) return;

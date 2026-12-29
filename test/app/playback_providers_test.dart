@@ -4,7 +4,9 @@ import 'package:provider/provider.dart';
 import 'package:scaredy_cat/app/playback_providers.dart';
 import 'package:scaredy_cat/application/movie_selection.dart';
 import 'package:scaredy_cat/application/playback_controller.dart';
+import 'package:scaredy_cat/application/scare_filter_preference.dart';
 import 'package:scaredy_cat/application/warning_lead_time_preference.dart';
+import 'package:scaredy_cat/domain/scare_filter.dart';
 import 'package:scaredy_cat/domain/warning_lead_time.dart';
 import 'package:scaredy_cat/ui/app_shell.dart';
 
@@ -30,6 +32,20 @@ void main() {
     expect(playback.leadTime, WarningLeadTime.tenSeconds.duration);
   });
 
+  testWidgets('the controller filter follows the Settings preference', (
+    tester,
+  ) async {
+    await AppHarness(const []).pump(tester);
+    final playback = _readPlayback(tester);
+    final preference = tester
+        .element(find.byType(AppShell))
+        .read<ScareFilterPreference>();
+
+    await preference.chooseFilter(ScareFilter.majorOnly);
+
+    expect(playback.scareFilter, ScareFilter.majorOnly);
+  });
+
   testWidgets('AC-26: builds below the preference and disposes the '
       'controller with the provider', (tester) async {
     final clock = FakePlaybackClock();
@@ -40,6 +56,9 @@ void main() {
           ChangeNotifierProvider(create: (_) => MovieSelection()),
           ChangeNotifierProvider(
             create: (_) => WarningLeadTimePreference(InMemoryPreferenceStore()),
+          ),
+          ChangeNotifierProvider(
+            create: (_) => ScareFilterPreference(InMemoryPreferenceStore()),
           ),
           ...PlaybackProviders.build(
             createClock: () => clock,

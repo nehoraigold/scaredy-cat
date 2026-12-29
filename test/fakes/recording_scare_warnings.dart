@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:scaredy_cat/application/scare_warnings.dart';
 import 'package:scaredy_cat/domain/jump_scare_schedule.dart';
+import 'package:scaredy_cat/domain/scare_filter.dart';
 import 'package:scaredy_cat/domain/warned_scares.dart';
 
 /// Records each call in order and answers what the test sets.
@@ -18,6 +19,9 @@ class RecordingScareWarnings extends ChangeNotifier implements ScareWarnings {
 
   @override
   Duration leadTime = Duration.zero;
+
+  @override
+  ScareFilter scareFilter = ScareFilter.all;
 
   @override
   WarnedScares warned = WarnedScares.none;

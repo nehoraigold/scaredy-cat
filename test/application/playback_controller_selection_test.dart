@@ -45,7 +45,7 @@ void main() {
     expect(rig.controller.elapsed, Duration.zero);
     expect(rig.controller.isPlaying, isFalse);
     expect(rig.controller.hasStarted, isFalse);
-    expect(rig.controller.schedule.inTimeOrder, isEmpty);
+    expect(rig.controller.warningSchedule.inTimeOrder, isEmpty);
     expect(rig.controller.nextJumpScare, isNull);
     rig.controller.start();
     rig.clock.tickAt(seconds(9));

@@ -1,5 +1,6 @@
 import 'package:scaredy_cat/application/playback_phase.dart';
 import 'package:scaredy_cat/domain/scare_countdown.dart';
+import 'package:scaredy_cat/domain/scare_filter.dart';
 import 'package:scaredy_cat/ui/formatting/describe_duration.dart';
 import 'package:scaredy_cat/ui/formatting/playback_phase_label.dart';
 
@@ -11,8 +12,9 @@ abstract final class NowPlayingSemanticsLabel {
     required String title,
     required PlaybackPhase phase,
     required ScareCountdown? countdown,
+    required ScareFilter scareFilter,
   }) {
-    final label = PlaybackPhaseLabel.of(phase);
+    final label = PlaybackPhaseLabel.of(phase, scareFilter: scareFilter);
     final showsTime =
         countdown != null &&
         (phase == PlaybackPhase.counting ||

@@ -11,6 +11,7 @@ import 'package:scaredy_cat/domain/movie.dart';
 import 'package:scaredy_cat/domain/movie_timeline.dart';
 import 'package:scaredy_cat/domain/playback_clock.dart';
 import 'package:scaredy_cat/domain/scare_countdown.dart';
+import 'package:scaredy_cat/domain/scare_filter.dart';
 import 'package:scaredy_cat/domain/warned_scares.dart';
 
 /// Plays the selected movie, owns its clock, and decides when to warn.
@@ -42,8 +43,12 @@ class PlaybackController extends ChangeNotifier {
   Duration get exactElapsed => _clock.elapsed;
   bool get isPlaying => _clock.isRunning;
   bool get hasStarted => _hasStarted;
-  JumpScareSchedule get schedule => _timeline.schedule;
   Duration get leadTime => _warnings.leadTime;
+  ScareFilter get scareFilter => _warnings.scareFilter;
+
+  /// The scares that warn. Finishing, adjusting and progress use every scare.
+  JumpScareSchedule get warningSchedule =>
+      scareFilter.applyTo(_timeline.schedule);
   WarnedScares get warned => _warnings.warned;
 
   PlaybackStatus get status {
@@ -52,7 +57,7 @@ class PlaybackController extends ChangeNotifier {
     return isPlaying ? PlaybackStatus.playing : PlaybackStatus.paused;
   }
 
-  JumpScare? get nextJumpScare => _timeline.schedule.nextAfter(_checkedUntil);
+  JumpScare? get nextJumpScare => warningSchedule.nextAfter(_checkedUntil);
   ScareCountdown? get countdown => switch (nextJumpScare) {
     final next? => ScareCountdown.until(next.time, elapsed: _clock.elapsed),
     null => null,
@@ -92,7 +97,7 @@ class PlaybackController extends ChangeNotifier {
     offset.isNegative
         ? _warnings.movedBackTo(target)
         : _warnings.movedForwardTo(target);
-    _warnings.warnDueAt(target, schedule);
+    _warnings.warnDueAt(target, warningSchedule);
     _finishIfOver(target);
     notifyListeners();
   }
@@ -123,7 +128,7 @@ class PlaybackController extends ChangeNotifier {
     final now = _clock.elapsed;
     final secondChanged = now.inSeconds != _checkedUntil.inSeconds;
     _checkedUntil = now;
-    final warned = _warnings.warnDueAt(now, schedule);
+    final warned = _warnings.warnDueAt(now, warningSchedule);
     _finishIfOver(now);
     if (warned || secondChanged || _isFinished) notifyListeners();
   }

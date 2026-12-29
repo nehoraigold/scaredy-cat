@@ -1,7 +1,8 @@
 import 'package:flutter/foundation.dart';
-import 'package:scaredy_cat/application/lead_time_scare_warnings.dart';
 import 'package:scaredy_cat/application/playback_controller.dart';
+import 'package:scaredy_cat/application/preferred_scare_warnings.dart';
 import 'package:scaredy_cat/domain/movie.dart';
+import 'package:scaredy_cat/domain/scare_filter.dart';
 
 import '../fakes/fake_playback_clock.dart';
 import '../fakes/recording_jump_scare_alert.dart';
@@ -14,12 +15,17 @@ class PlaybackRig {
     controller = PlaybackController(
       selection: selection,
       clock: clock,
-      warnings: LeadTimeScareWarnings(alert: alert, leadTime: leadTime),
+      warnings: PreferredScareWarnings(
+        alert: alert,
+        leadTime: leadTime,
+        scareFilter: scareFilter,
+      ),
     )..addListener(() => notifications++);
   }
 
   final ValueNotifier<Movie?> selection;
   final leadTime = ValueNotifier(Duration.zero);
+  final scareFilter = ValueNotifier(ScareFilter.all);
   final clock = FakePlaybackClock();
   final alert = RecordingJumpScareAlert();
   late final PlaybackController controller;

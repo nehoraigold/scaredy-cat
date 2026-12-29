@@ -114,7 +114,7 @@ void main() {
     goldenFile: 'goldens/mockup/settings_warnings.png',
     surface: mockupPhone,
     pumpState: (tester) async {
-      // The shipped area: only Warn me, the one row #72 adds.
+      // The shipped area: Warn me (#72) and Warn me about (#249).
       final app = await pumpMockupPhone(tester, settingsMenu: shippedMenu);
       await playConjuringThenLeave(tester, app);
       await tapTab(tester, SettingsScreen.heading);

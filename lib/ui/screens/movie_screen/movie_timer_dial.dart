@@ -52,6 +52,7 @@ class MovieTimerDial extends StatelessWidget {
           phase: PlaybackPhase.of(playback.status, countdown),
           countdown: countdown,
           elapsed: playback.elapsed,
+          scareFilter: playback.scareFilter,
         ),
       ),
     );

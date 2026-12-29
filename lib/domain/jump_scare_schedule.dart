@@ -8,12 +8,18 @@ final class JumpScareSchedule {
         jumpScares.toList()..sort((a, b) => a.time.compareTo(b.time)),
       );
 
+  const JumpScareSchedule._sorted(this._jumpScares);
+
   static final empty = JumpScareSchedule(const []);
 
   final List<JumpScare> _jumpScares;
 
   /// Every jump scare, in time order. The list can't be modified.
   List<JumpScare> get inTimeOrder => _jumpScares;
+
+  /// The scares that pass [test], still in time order.
+  JumpScareSchedule where(bool Function(JumpScare scare) test) =>
+      JumpScareSchedule._sorted(List.unmodifiable(_jumpScares.where(test)));
 
   /// Jump scares with `after < time <= upTo`, in time order.
   List<JumpScare> dueBetween({

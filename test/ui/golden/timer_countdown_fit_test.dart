@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/application/playback_phase.dart';
 import 'package:scaredy_cat/domain/scare_countdown.dart';
+import 'package:scaredy_cat/domain/scare_filter.dart';
 import 'package:scaredy_cat/ui/components/now_playing_bar.dart';
 import 'package:scaredy_cat/ui/components/timer_ring.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
@@ -94,6 +95,7 @@ void main() {
               const Duration(hours: 9, minutes: 59, seconds: 59),
               elapsed: Duration.zero,
             ),
+            scareFilter: ScareFilter.all,
             progress: 0.3,
             onTap: () {},
             onTogglePlayback: () {},

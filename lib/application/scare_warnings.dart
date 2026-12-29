@@ -1,11 +1,15 @@
 import 'package:flutter/foundation.dart';
 import 'package:scaredy_cat/domain/jump_scare_schedule.dart';
+import 'package:scaredy_cat/domain/scare_filter.dart';
 import 'package:scaredy_cat/domain/warned_scares.dart';
 
 /// Warns once before each jump scare of the current session.
-/// Notifies its listeners when the lead time changes.
+/// Notifies its listeners when the lead time or the scare filter changes.
 abstract interface class ScareWarnings implements Listenable {
   Duration get leadTime;
+
+  /// Which scares warn. The caller applies it to the schedule it passes in.
+  ScareFilter get scareFilter;
 
   WarnedScares get warned;
 
