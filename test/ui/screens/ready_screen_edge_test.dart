@@ -10,12 +10,14 @@ import 'package:scaredy_cat/ui/screens/ready_screen.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
 import '../../fakes/movie_builder.dart';
+import '../../fakes/scare_at.dart';
 import '../find_back_button.dart';
 import '../large_text_phone.dart';
 import 'ready_screen_harness.dart';
 
 final _longTitle = buildMovie(
   title: 'The Haunting of the Very Long Title at Hill House Manor',
+  jumpScares: [scareAt(const Duration(minutes: 1))],
 );
 
 bool _isTestEnabled(WidgetTester tester) =>

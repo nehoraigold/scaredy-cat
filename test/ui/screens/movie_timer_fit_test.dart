@@ -109,7 +109,7 @@ void main() {
   ) async {
     final app = await startOnMockupPhone(
       tester,
-      movieWithScaresAt('Endless', const []),
+      movieWithScaresAt('Endless', [seconds(0)]),
     );
     for (final (at, shown) in [
       (const Duration(hours: 10), 'Elapsed 10:00:00'),

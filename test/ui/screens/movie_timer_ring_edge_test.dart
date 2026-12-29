@@ -63,10 +63,15 @@ void main() {
     expect(ringPainter(tester).progress - before, closeTo(2 / 1000, 1e-9));
   });
 
-  testWidgets('AC-40: with no scares it says no more warnings, no number', (
-    tester,
-  ) async {
-    await startOnMockupPhone(tester, movieWithScaresAt('Quiet', const []));
+  // A movie with no scares can't be started (#307), so this starts past the
+  // only scare instead.
+  testWidgets('AC-40: with every scare passed it says no more warnings, no '
+      'number', (tester) async {
+    await startOnMockupPhone(
+      tester,
+      movieWithScaresAt('Quiet', [seconds(0)]),
+      elapsed: seconds(1),
+    );
 
     expect(find.text(PlaybackPhaseLabel.noMore), findsOneWidget);
     expect(_anyCountdown, findsNothing);
