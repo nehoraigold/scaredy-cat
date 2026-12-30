@@ -68,8 +68,8 @@ Future<AppHarness> startTimerThenResize(
 }
 
 /// The space between the pinned header and the pinned controls. It scrolls
-/// only when the ring at `AppSizes.timerRingMin`, or a long description under
-/// it, doesn't fit.
+/// only when the ring at `AppSizes.timerRingMin`, or the next scare's details
+/// under it, don't fit.
 final topBlock = find.descendant(
   of: find.byType(MovieTimerDial),
   matching: find.byType(Scrollable),
@@ -93,8 +93,8 @@ void expectNothingScrolls(WidgetTester tester) {
   );
 }
 
-/// The whole ring and the pinned controls show without scrolling, even if a
-/// description under the ring needs a scroll.
+/// The whole ring and the pinned controls show without scrolling, even if the
+/// details under the ring need a scroll.
 void expectRingAndControlsShow(WidgetTester tester) {
   expect(tester.takeException(), isNull);
   expect(topBlockPosition(tester).pixels, 0);

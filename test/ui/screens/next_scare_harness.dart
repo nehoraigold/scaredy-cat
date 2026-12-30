@@ -30,9 +30,10 @@ Movie threeScares({String first = doorSlams}) => movieOfScares([
   (90, somethingMoves, JumpScareType.unknown),
 ]);
 
-/// A 3:00 long movie with a scare at each second, described and typed.
+/// A 3:00 long movie with a scare at each second, described and typed. Its
+/// title is short, so it stays on one line in the wide test font.
 Movie movieOfScares(List<(int, String, JumpScareType)> scares) => buildMovie(
-  title: 'Three Scares',
+  title: 'Boo',
   runtime: seconds(180),
   jumpScares: [
     for (final (second, description, type) in scares)
@@ -78,8 +79,8 @@ Finder inDetails(Finder matching) =>
 final detailsIcon = inDetails(find.byType(GlyphIcon));
 
 /// Checks that exactly the given parts are under the ring: the icon of type
-/// [icon] in its own color, and [description]. Null means that part isn't
-/// built at all.
+/// [icon] in its own color with its word, and [description]. Null means that
+/// part isn't built at all.
 void expectDetails(
   WidgetTester tester, {
   required JumpScareType? icon,
@@ -98,5 +99,8 @@ void expectDetails(
     ],
   );
   final texts = tester.widgetList<Text>(inDetails(find.byType(Text)));
-  expect([for (final text in texts) text.data], [?description]);
+  expect(
+    [for (final text in texts) text.data],
+    [if (icon != null) JumpScareTypeStyle.of(icon).label, ?description],
+  );
 }

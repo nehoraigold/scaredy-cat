@@ -18,8 +18,8 @@ void main() {
     );
   });
 
-  test('#108 AC-2: major has its own glyph, and only the types whose glyph '
-      'means something alone have a standalone label', () {
+  test('#108 AC-2: major has its own glyph, and only minor and major have a '
+      'spoken label', () {
     const scheme = AppColorScheme.dark;
     for (final (type, glyph, color, label) in [
       (
@@ -44,15 +44,15 @@ void main() {
       final style = JumpScareTypeStyle.of(type);
       expect(style.glyph, glyph);
       expect(style.color(scheme), color);
-      expect(style.standaloneLabel, label);
+      expect(style.spokenLabel, label);
     }
   });
 
-  test('#108: no two types with a standalone label share a glyph', () {
+  test('#108: no two types with a spoken label share a glyph', () {
     final glyphs = [
       for (final type in JumpScareType.values)
         if (JumpScareTypeStyle.of(type) case JumpScareTypeStyle(
-          standaloneLabel: _?,
+          spokenLabel: _?,
           :final glyph,
         ))
           glyph,

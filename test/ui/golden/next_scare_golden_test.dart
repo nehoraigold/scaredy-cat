@@ -59,7 +59,7 @@ void main() {
   );
 
   testGolden(
-    '#108 AC-32: spoiler-free on, playing: the icon with no description',
+    '#108 AC-32: spoiler-free on, playing: the type with no description',
     goldenFile: 'goldens/movie_screen_playing_spoiler_free.png',
     surface: mockupPhone,
     subject: find.byType(MovieScreen),

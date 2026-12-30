@@ -58,7 +58,7 @@ Future<void> _playTo(
 void main() {
   testGolden(
     '#105 AC-6, #202 AC-15, #108 AC-32: playing, the ring runs to the '
-    'runtime, with the minor icon and the description under it',
+    'runtime, with the minor type and the description under it',
     goldenFile: 'goldens/movie_screen_playing.png',
     surface: mockupPhone,
     subject: _screen,

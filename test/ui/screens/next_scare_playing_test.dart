@@ -5,18 +5,17 @@ import 'package:scaredy_cat/ui/components/app_glyph.dart';
 import 'package:scaredy_cat/ui/components/glyph_icon.dart';
 import 'package:scaredy_cat/ui/components/timer_ring.dart';
 import 'package:scaredy_cat/ui/formatting/playback_phase_label.dart';
-import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
 import '../timer_harness.dart' show tapPlaybackControl;
 import 'movie_timer_harness.dart';
 import 'next_scare_harness.dart';
 import 'timer_ring_harness.dart' show mockupSize;
 
-final _typeLabel = RegExp(r'^(Minor|Major|Unknown) scare$');
+final _typeLabel = RegExp(r'^(Minor|Major|Unknown)( scare)?$');
 
 void main() {
-  testWidgets('#108 AC-5: off, the minor icon is centered under the ring, '
-      'with the description under it, untapped', (tester) async {
+  testWidgets('#108 AC-5: off, the minor icon and its word are under the '
+      'ring, with the description under them, untapped', (tester) async {
     await startTimerAt(tester, 0);
     useSurface(tester, mockupSize, textScale: 1);
     await tester.pumpAndSettle();
@@ -27,16 +26,16 @@ void main() {
     expect((icon.glyph, icon.color), (AppGlyph.scareWarning, colors.secondary));
     final ring = tester.getRect(find.byType(TimerRing));
     final iconRect = tester.getRect(detailsIcon);
+    final type = iconRect.expandToInclude(tester.getRect(find.text('Minor')));
     final description = tester.getRect(find.text(doorSlams));
     expect(iconRect.size, const Size.square(32));
-    expect(iconRect.top - ring.bottom, AppSpacing.md);
-    expect(iconRect.center.dx, ring.center.dx);
-    expect(description.top - iconRect.bottom, AppSpacing.sm);
-    expect(description.center.dx, ring.center.dx);
-    expect(find.textContaining(RegExp('Minor|Major')), findsNothing);
+    expect(type.top, greaterThan(ring.bottom));
+    expect(type.center.dx, moreOrLessEquals(ring.center.dx));
+    expect(description.top, greaterThan(type.bottom));
+    expect(description.center.dx, moreOrLessEquals(ring.center.dx));
   });
 
-  testWidgets('#108 AC-6: on, the countdown and the icon show, and the '
+  testWidgets('#108 AC-6: on, the countdown and the type show, and the '
       'description is nowhere', (tester) async {
     await startTimerAt(tester, 10, spoilerFree: true);
 
@@ -71,16 +70,10 @@ void main() {
       semantics.dispose();
     });
 
-    testWidgets('#108 AC-8: $mode, an unknown scare has no icon and no label', (
-      tester,
-    ) async {
+    testWidgets('#108 AC-8: $mode, an unknown scare has no icon, word or '
+        'label', (tester) async {
       final semantics = tester.ensureSemantics();
-      final app = await startTimerAt(tester, 10, spoilerFree: spoilerFree);
-      final underIcon = spoilerFree
-          ? null
-          : tester.getRect(find.text(doorSlams)).top;
-
-      await tickToSecond(tester, app, 65);
+      await startTimerAt(tester, 65, spoilerFree: spoilerFree);
 
       expectDetails(
         tester,
@@ -88,9 +81,6 @@ void main() {
         description: unlessHidden(somethingMoves),
       );
       expect(find.semantics.byLabel(_typeLabel), findsNothing);
-      if (underIcon != null) {
-        expect(tester.getRect(find.text(somethingMoves)).top, underIcon);
-      }
       semantics.dispose();
     });
 

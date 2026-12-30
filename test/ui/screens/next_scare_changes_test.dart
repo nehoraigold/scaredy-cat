@@ -18,7 +18,7 @@ import 'next_scare_harness.dart';
 import 'timer_ring_harness.dart' show mockupSize;
 
 final _anyDetail = RegExp(
-  '(Minor|Major) scare|$doorSlams|$ghostInMirror|$somethingMoves',
+  'Minor|Major|$doorSlams|$ghostInMirror|$somethingMoves',
 );
 
 void main() {
@@ -35,8 +35,8 @@ void main() {
     });
   }
 
-  testWidgets('#108 AC-15: finished, nothing is under the ring and it keeps '
-      'no room', (tester) async {
+  testWidgets('#108 AC-15: finished, nothing is under the ring, which is '
+      'centered', (tester) async {
     final app = await startTimerAt(tester, 0);
     useSurface(tester, mockupSize, textScale: 1);
     await tickToSecond(tester, app, 180);
