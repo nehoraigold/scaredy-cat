@@ -106,6 +106,7 @@ A class that only one screen uses, such as `AppWarningTestLayout`, is described 
   Each blur radius converts the mockup's CSS blur exactly.
 - `AppTypography`: the display-font styles, the bundled `displayFamily` and the Material text roles.
 - `AppContentTypography`: the system-font text of screens, cards and buttons.
+- `AppTimerTypography`: the system-font text on the timer.
 - `AppGlassTypography`: the system-font text on the glass bars.
 - The system-font classes set sizes, weights and the mockups' line heights only (never Material's inherited 1.43), and each widget adds its color.
 - `AppMotion`: durations, curves and distances.
