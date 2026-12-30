@@ -1,10 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/application/haptic_check_status.dart';
 import 'package:scaredy_cat/ui/components/app_card.dart';
 import 'package:scaredy_cat/ui/components/app_glyph.dart';
 import 'package:scaredy_cat/ui/components/glyph_icon.dart';
-import 'package:scaredy_cat/ui/components/haptic_status_card.dart';
 import 'package:scaredy_cat/ui/components/status_card.dart';
 import 'package:scaredy_cat/ui/components/status_message.dart';
 
@@ -124,12 +122,10 @@ void main() {
   });
 
   testWidgets('#254 E-2: a status change keeps the same card', (tester) async {
-    Widget card(HapticCheckStatus status) =>
-        HapticStatusCard(status: status, onFelt: () {}, onNotFelt: () {});
-    await pumpComponent(tester, card(HapticCheckStatus.notTested));
+    await _pump(tester, _normal);
     final before = tester.element(find.byType(AppCard));
 
-    await pumpComponent(tester, card(HapticCheckStatus.sent));
+    await _pump(tester, _warning);
     await tester.pump(const Duration(milliseconds: 50));
 
     expect(find.byType(AppCard), findsOneWidget);

@@ -16,7 +16,6 @@ const _rolloutComponents = {
   'ui/components/section_heading.dart',
   'ui/components/status_view.dart',
   'ui/components/secondary_action_button.dart',
-  'ui/components/haptic_status_card.dart',
 };
 
 final _sources = SourceFile.allUnder('lib');
@@ -63,6 +62,7 @@ void main() {
       'ui/screens/ready_screen.dart',
       'ui/screens/ready_screen/ready_checks.dart',
       'ui/screens/ready_screen/ready_layout.dart',
+      'ui/screens/ready_screen/warning_test_offer_card.dart',
       'ui/screens/settings_area_screen.dart',
       'ui/screens/settings_screen.dart',
       'ui/screens/warning_test_screen/things_to_check.dart',

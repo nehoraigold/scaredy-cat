@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/theme/app_colors.dart';
 import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 
@@ -22,8 +21,11 @@ class TextActionButton extends StatelessWidget {
   Widget build(BuildContext context) => TextButton(
     onPressed: onPressed,
     style: TextButton.styleFrom(
-      foregroundColor: AppColors.accent,
+      foregroundColor: Theme.of(context).colorScheme.secondary,
       minimumSize: const Size.fromHeight(AppSizes.textAction),
+      // The mockup's 44, which is iOS's minimum target, instead of
+      // Material's padding to 48, which would grow the card.
+      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
       textStyle: AppContentTypography.buttonLabel(
         Theme.of(context),
         AppContentTypography.textAction,

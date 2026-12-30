@@ -4,10 +4,9 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../architecture/source_file.dart';
 
-/// The files #254 brought into the redesign.
+/// The files #254 and #188 brought into the redesign.
 const _redesigned = [
   'ui/components/button_label.dart',
-  'ui/components/haptic_status_card.dart',
   'ui/components/haptic_status_message.dart',
   'ui/components/notification_status_card.dart',
   'ui/components/notification_status_message.dart',
@@ -19,6 +18,7 @@ const _redesigned = [
   'ui/screens/ready_screen.dart',
   'ui/screens/ready_screen/ready_checks.dart',
   'ui/screens/ready_screen/ready_layout.dart',
+  'ui/screens/ready_screen/warning_test_offer_card.dart',
   'ui/screens/settings_area_screen/settings_save_error_card.dart',
 ];
 
@@ -51,8 +51,9 @@ void main() {
 
     for (final name in [
       'StatusCard',
-      'HapticStatusCard',
       'NotificationStatusCard',
+      'WarningTestOfferCard',
+      'TextActionButton',
       'SecondaryActionSize',
       'readyStackGap',
     ]) {

@@ -21,9 +21,6 @@ The only differences allowed without asking: how each platform rasterizes text a
 | Source | Images |
 |---|---|
 | `ASettingsMenu.dc.html` | `settings_menu` |
-| `AWarningTest`, `AWarningTestWaiting`, `AWarningTestQuestion`, `AWarningTestFelt` (`.dc.html`) | `warning_test`, `warning_test_waiting`, `warning_test_question`, `warning_test_felt` |
-| `AWarningTestNotFelt.dc.html` | `warning_test_not_felt`, `warning_test_not_felt_watch` |
-| `AReadyFirst`, `AReadyOffer`, `AReadyLater` (`.dc.html`) | `ready_first_time`, `ready_offer_test`, `ready_later` |
 | `ASettingsWarnings`, `ASettingsSpoilers`, `ASettingsDisplay` (`.dc.html`) | `settings_warnings`, `settings_spoilers`, `settings_display_motion` |
 
 ## Screens
@@ -42,28 +39,6 @@ Settings becomes a menu of areas, and each area opens its own screen. These repl
 - **Warnings:** "Warn me" (#72), "Warn me about" (#249) and the "Test background warning" row (#356) have shipped and are in `docs/DESIGN.md`.
 - **"Next scare in"** replaced "Next warning in" in #72, when warnings began to come early: the countdown runs to the scare, not to the warning. The other mockups still show the old label.
 - **Spoilers is on hold** with the spoiler-free setting (#108), so that screen may change.
-
-### Background warning test
-
-Part of #188, not of the redesign PRs. The screen and its Warnings row shipped in #356 and are in `docs/DESIGN.md`, with the #262 help text in place of the Not felt mockup's rows. Opening it from Ready is still to come (#188).
-
-| Start | Waiting | Did you feel it? |
-|---|---|---|
-| ![Start](warning_test.png) | ![Waiting](warning_test_waiting.png) | ![Did you feel it?](warning_test_question.png) |
-
-| Felt | Not felt | Not felt, Apple Watch open |
-|---|---|---|
-| ![Felt](warning_test_felt.png) | ![Not felt](warning_test_not_felt.png) | ![Not felt, Apple Watch open](warning_test_not_felt_watch.png) |
-
-These replace the shipped Ready screen once #188 ships. Until then Ready keeps its vibration test.
-
-| Ready, first time | Ready, offer to test | Ready, every later visit |
-|---|---|---|
-| ![Ready, first time](ready_first_time.png) | ![Ready, offer to test](ready_offer_test.png) | ![Ready, every later visit](ready_later.png) |
-
-- **No now-playing bar** on the test screens: the action buttons take its place.
-- **The offer to test** shows only once background warnings are on, because the test can't work without them.
-- **Placeholders:** the advice under "Things to check", and the normal cat on Felt, which becomes a happy cat.
 
 ## Look
 

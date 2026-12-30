@@ -83,14 +83,10 @@ void main() {
   });
 
   for (final access in BackgroundWarningAccess.values) {
-    testWidgets('AC-26: Start and Test vibration work when ${access.name}', (
-      tester,
-    ) async {
+    testWidgets('AC-26, #188 AC-2: Start works with no test step when '
+        '${access.name}', (tester) async {
       final app = await openReady(tester, backgroundAccess: access);
 
-      await tester.ensureVisible(testButton);
-      await tapAndSettle(tester, testButton);
-      expect(app.hapticDevice.vibrations, 1);
       await tapAndSettle(tester, startButton);
 
       expect(app.clock.isRunning, isTrue);

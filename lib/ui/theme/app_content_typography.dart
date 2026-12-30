@@ -96,8 +96,7 @@ abstract final class AppContentTypography {
     letterSpacing: 0,
   );
 
-  /// The timer's "Elapsed" line under the countdown. The time in it adds
-  /// weight and tabular figures.
+  /// The timer's "Elapsed" line; its time adds weight and tabular figures.
   static const TextStyle elapsed = TextStyle(
     fontSize: 17,
     height: 20 / 17,
@@ -130,12 +129,7 @@ abstract final class AppContentTypography {
   );
 
   /// A text-weight action's label, such as Ready's "Not now".
-  static const TextStyle textAction = TextStyle(
-    fontSize: 16,
-    height: 19 / 16,
-    fontWeight: FontWeight.w600,
-    letterSpacing: 0,
-  );
+  static final textAction = scareType.copyWith(fontWeight: FontWeight.w600);
 
   /// Ready's instruction under its header: the same type as [sheetBody].
   static const TextStyle instruction = sheetBody;

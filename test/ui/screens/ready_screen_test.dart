@@ -1,6 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/ui/components/app_glyph.dart';
-import 'package:scaredy_cat/ui/components/haptic_status_card.dart';
 import 'package:scaredy_cat/ui/components/haptic_status_message.dart';
 import 'package:scaredy_cat/ui/components/scare_countdown_hero.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
@@ -40,15 +39,6 @@ void main() {
     );
   });
 
-  testWidgets('AC-4: Test vibration vibrates the phone once', (tester) async {
-    final app = await openReady(tester);
-
-    await tapAndSettle(tester, testButton);
-
-    expect(app.hapticDevice.vibrations, 1);
-    expectCardShows(HapticStatusMessage.sent);
-  });
-
   testWidgets('AC-6: an unavailable device says so before any test', (
     tester,
   ) async {
@@ -57,18 +47,6 @@ void main() {
     expectCardShows(HapticStatusMessage.unavailable);
     expect(HapticStatusMessage.unavailable.glyph, AppGlyph.scareWarning);
     expect(app.hapticDevice.vibrations, 0);
-  });
-
-  testWidgets("AC-7: I didn't shows the not-felt warning in words", (
-    tester,
-  ) async {
-    await openReady(tester);
-    await tapAndSettle(tester, testButton);
-
-    await tapAndSettle(tester, find.text(HapticStatusCard.notFeltLabel));
-
-    expectCardShows(HapticStatusMessage.notFelt);
-    expect(HapticStatusMessage.notFelt.glyph, AppGlyph.scareWarning);
   });
 
   testWidgets('AC-8: Start runs the timer and returns to the Movie screen', (

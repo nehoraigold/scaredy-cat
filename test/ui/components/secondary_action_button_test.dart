@@ -80,14 +80,14 @@ void main() {
     );
   });
 
-  testWidgets('#254 AC-7: standalone is 54 high with a 17/w700 label and a '
+  testWidgets('#254 AC-7: in a card it is 48 high with a 17/w700 label and a '
       '22 dp glyph 10 from it', (tester) async {
     await pumpComponent(
       tester,
       SecondaryActionButton(
         label: _label,
         glyph: AppGlyph.vibrate,
-        size: SecondaryActionSize.standalone,
+        size: SecondaryActionSize.inCard,
         onPressed: () {},
       ),
     );
@@ -96,7 +96,7 @@ void main() {
     final gap =
         tester.getTopLeft(find.text(_label)).dx - tester.getTopRight(glyph).dx;
 
-    expect(tester.getSize(_button).height, 54);
+    expect(tester.getSize(_button).height, 48);
     expect(label?.fontSize, 17);
     expect(label?.fontWeight, FontWeight.w700);
     expect(tester.getSize(glyph), const Size.square(22));
@@ -105,7 +105,6 @@ void main() {
 
   final heights = {
     SecondaryActionSize.regular: (58.0, 18.0),
-    SecondaryActionSize.standalone: (54.0, 17.0),
     SecondaryActionSize.inCard: (48.0, 17.0),
   };
   for (final MapEntry(key: size, value: (height, fontSize))
@@ -134,7 +133,7 @@ void main() {
       const SecondaryActionButton(
         label: _label,
         glyph: AppGlyph.vibrate,
-        size: SecondaryActionSize.standalone,
+        size: SecondaryActionSize.inCard,
         onPressed: null,
       ),
     );
