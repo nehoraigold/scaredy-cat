@@ -1,19 +1,13 @@
-import 'dart:io';
-
 import 'package:flutter_test/flutter_test.dart';
 
-String _nowPlayingEntry() {
-  final lines = File('docs/design/screens/navigation.md').readAsLinesSync();
-  final start = lines.indexWhere(
-    (line) => line.startsWith('- **Now-playing bar**'),
-  );
-  final rest = lines.skip(start + 1).takeWhile((line) => line.startsWith('  '));
-  return [lines[start], ...rest].join('\n');
-}
+import '../../tooling/design_docs.dart';
 
 void main() {
   test('AC-10: the design docs describe the toggle ring and its two nodes', () {
-    final entry = _nowPlayingEntry();
+    final entry = designDocEntry(
+      'docs/design/screens/navigation.md',
+      '**Now-playing bar**',
+    );
 
     for (final text in [
       'NowPlayingToggle',
