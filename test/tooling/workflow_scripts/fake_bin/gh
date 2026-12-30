@@ -59,7 +59,7 @@ case "${1-} ${2-}" in
     parse_options "${@:3}"
     pages_of "pr list" | only_fields | jq -rc "$filter" || exit 1
     ;;
-  "pr edit" | "pr comment") ;;
+  "pr edit" | "pr comment" | "issue edit" | "issue comment") ;;
   # A command in a `while read` loop that reads stdin swallows the lines the loop hasn't read yet.
   "run rerun") cat > /dev/null ;;
   *) fail "unknown command: $*" ;;
