@@ -51,11 +51,12 @@ What each screen should show once built (decided in #108):
 
 Maintained by the PM. The order reflects priority. Open [tech-debt](https://github.com/nehoraigold/scaredy-cat/issues?q=is%3Aissue+is%3Aopen+label%3Atech-debt) issues are balanced against it.
 
-1. **Warnings with the app closed:** keep warning when a playing movie's app is closed (#419), then save and restore the session (#420, #402).
-2. **Spoiler-free:** the setting and Movie page (#422), the timer (#108), then the Movies list (#121).
+1. **Warnings with the app closed:** save and restore the session (#420, #402).
+2. **Spoiler-free:** the timer (#108), then the Movies list (#121).
 3. **iOS release:** TestFlight, then the App Store (#362).
-4. **Know the movie:** posters (#73) and a description (#365).
+4. **Know the movie:** posters (#73) and a description (#365), then content labels such as gore (#394).
 5. **Staying in sync:** drag the timer dot (#404), then finer steps (#403) and scare marks on the ring (#405).
-6. **Later:** lock screen (#361), Apple Watch (#363) and local showings that auto-start the timer (#74).
+6. **Release checks:** end-to-end tests on a phone (#432), then in CI (#431).
+7. **Later:** lock screen (#361), Apple Watch (#363) and local showings that auto-start the timer (#74).
 
-Done: foundation (build, CI, tests, architecture), visual redesign (#198), a timer that persists (#69, #70) and Settings (#71, #72).
+Done: foundation (build, CI, tests, architecture), visual redesign (#198), a timer that persists (#69, #70), Settings (#71, #72), warnings that keep arriving after the app is closed (#419) and the spoiler-free setting with the Movie page (#422).
