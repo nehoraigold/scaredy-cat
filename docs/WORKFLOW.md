@@ -19,7 +19,7 @@ needs-triage ─▶ needs-design ─▶ needs-tech-plan ─▶ needs-test-plan �
 | `needs-test-plan` | qa-engineer | Numbered acceptance test cases (Given/When/Then) | → `ready-for-dev` |
 | `ready-for-dev` | developer | A PR that says `Closes #N` | label removed when the PR opens |
 
-The owner files rough issues with `/open-issue` (or the GitHub issue templates), which adds `needs-triage`. Ideas go to `docs/IDEAS.md` with `/add-idea`.
+The owner files rough issues with `/open-issue` (or the GitHub issue templates), which adds `needs-triage`. `/add-idea` files a rough idea as an issue labeled `idea`, one issue per idea. The PM turns that issue into a spec or closes it with a reason at its daily grooming.
 
 Bugs: QA or the PM files them with `bug` and a priority. A small, obvious fix goes straight to `ready-for-dev`. Anything that touches design or structure goes to `needs-tech-plan`.
 

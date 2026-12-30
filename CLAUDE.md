@@ -44,11 +44,10 @@ The full rules are in `docs/ARCHITECTURE.md`. In short:
 | `docs/ARCHITECTURE.md` | architect | Code standards, layers, target design (current rules only, no history) |
 | `docs/TESTING.md` | qa-engineer | Test strategy, coverage, CI/CD |
 | `docs/WORKFLOW.md` | coordinator | Labels, handoffs, escalation, WIP limits |
-| `docs/IDEAS.md` | human | Raw ideas inbox for the PM |
 
 If you change something a doc describes, update the doc in the same PR.
 
-Owner-only skills: `/add-idea` adds to `docs/IDEAS.md`, `/open-issue` files a rough issue for PM triage, `/add-movie-data` adds a real movie to the bundled data, `/design` turns designs waiting for approval into Claude Artifacts, `/deploy-ios` installs the app on the owner's iPhone, and `/status-report` shows what needs the owner (read-only). Agents don't use them.
+Owner-only skills: `/add-idea` files a rough idea as an issue labeled `idea`, `/open-issue` files a rough issue for PM triage, `/add-movie-data` adds a real movie to the bundled data, `/design` turns designs waiting for approval into Claude Artifacts, `/deploy-ios` installs the app on the owner's iPhone, and `/status-report` shows what needs the owner (read-only). Agents don't use them.
 
 ## Trust boundary
 
