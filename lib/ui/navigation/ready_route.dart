@@ -1,9 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:scaredy_cat/application/background_warning_check.dart';
-import 'package:scaredy_cat/application/haptic_check_controller.dart';
 import 'package:scaredy_cat/application/movie_selection.dart';
-import 'package:scaredy_cat/domain/haptic_device.dart';
 import 'package:scaredy_cat/domain/movie.dart';
 import 'package:scaredy_cat/ui/navigation/screen_slide_route.dart';
 import 'package:scaredy_cat/ui/navigation/start_background_warning_check.dart';
@@ -11,21 +9,14 @@ import 'package:scaredy_cat/ui/screens/ready_screen.dart';
 
 /// The page between a movie and its timer, pushed over the Movie screen.
 ///
-/// Each visit gets its own [HapticCheckController] and
-/// [BackgroundWarningCheck], disposed with the route, so a check never
-/// carries over from an earlier visit, and a permission changed in the phone
-/// settings shows on the next visit.
+/// Each visit gets its own [BackgroundWarningCheck], disposed with the
+/// route, so a permission changed in the phone settings shows on the next
+/// visit.
 class ReadyRoute extends ScreenSlideRoute<void> {
   ReadyRoute._(Movie movie)
     : super(
-        builder: (_) => MultiProvider(
-          providers: [
-            ChangeNotifierProvider(
-              create: (context) =>
-                  HapticCheckController(context.read<HapticDevice>()),
-            ),
-            ChangeNotifierProvider(create: startBackgroundWarningCheck),
-          ],
+        builder: (_) => ChangeNotifierProvider(
+          create: startBackgroundWarningCheck,
           child: ReadyScreen(movie),
         ),
       );

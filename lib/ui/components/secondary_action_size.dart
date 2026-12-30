@@ -8,12 +8,6 @@ enum SecondaryActionSize {
   /// Below a primary action, as on the Switch movie sheet.
   regular(AppSizes.actionButton, AppContentTypography.button),
 
-  /// On its own in a screen's content, as Ready's Test vibration.
-  standalone(
-    AppSizes.secondaryActionStandalone,
-    AppContentTypography.secondaryButton,
-  ),
-
   /// Inside a status card.
   inCard(AppSizes.secondaryActionInCard, AppContentTypography.secondaryButton);
 

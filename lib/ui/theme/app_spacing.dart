@@ -126,17 +126,16 @@ abstract final class AppSpacing {
   static const double sheetBodyBottom = 8;
 
   /// On Ready: above, beside and below the instruction, and between the
-  /// status cards and Test vibration.
+  /// status cards.
   static const double instructionTop = 16;
   static const double instructionInset = 4;
   static const double instructionBottom = 20;
   static const double readyStackGap = 14;
 
   /// In a status card: inside its edge, between its glyph and text and
-  /// between its message and action, and between its two answer buttons.
+  /// between its message and action.
   static const double statusCardPadding = md;
   static const double statusCardGap = 14;
-  static const double statusAnswerGap = sm;
 
   /// On About: between the header and the body, between the body and the
   /// cat, and above the build info.

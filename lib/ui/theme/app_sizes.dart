@@ -7,10 +7,11 @@ abstract final class AppSizes {
   /// Minimums: the primary and secondary buttons grow with large text.
   static const double actionButton = 58;
 
-  /// The other secondary button heights: standalone, as Ready's Test
-  /// vibration, and inside a status card. Minimums too.
-  static const double secondaryActionStandalone = 54;
+  /// The secondary button's height inside a status card. A minimum too.
   static const double secondaryActionInCard = 48;
+
+  /// A text-weight action's minimum height, such as Ready's "Not now".
+  static const double textAction = 44;
 
   /// The glyph beside a primary button's label, and a secondary button's.
   static const double buttonIcon = 20;

@@ -121,12 +121,19 @@ abstract final class AppContentTypography {
     letterSpacing: 0,
   );
 
-  /// The smaller secondary buttons' labels: Test vibration and the actions
-  /// in a status card.
+  /// The smaller secondary buttons' labels: the actions in a status card.
   static const TextStyle secondaryButton = TextStyle(
     fontSize: 17,
     height: 20 / 17,
     fontWeight: FontWeight.w700,
+    letterSpacing: 0,
+  );
+
+  /// A text-weight action's label, such as Ready's "Not now".
+  static const TextStyle textAction = TextStyle(
+    fontSize: 16,
+    height: 19 / 16,
+    fontWeight: FontWeight.w600,
     letterSpacing: 0,
   );
 
