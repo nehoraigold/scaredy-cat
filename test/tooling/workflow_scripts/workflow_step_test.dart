@@ -65,6 +65,23 @@ void main() {
     expect(() => _read('Use Python'), _failsNaming('shell "python"'));
   });
 
+  test('only a checkout before the step counts', () {
+    final withoutCheckout = _workflow.replaceFirst(
+      '      - uses: actions/checkout@v6\n',
+      '',
+    );
+
+    expect(_read('Say hello').hasCheckout, isTrue);
+    expect(
+      WorkflowStep.parse(
+        withoutCheckout,
+        job: 'greet',
+        name: 'Say hello',
+      ).hasCheckout,
+      isFalse,
+    );
+  });
+
   for (final (owner, workflow) in [
     ('The workflow', 'defaults: {}\n$_workflow'),
     (
