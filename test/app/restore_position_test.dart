@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:scaredy_cat/application/scare_filter_preference.dart';
+import 'package:scaredy_cat/domain/jump_scare_type.dart';
 import 'package:scaredy_cat/ui/components/next_scare_details.dart';
 import 'package:scaredy_cat/ui/formatting/playback_phase_label.dart';
 
@@ -112,6 +114,27 @@ void main() {
 
     expect(find.text(PlaybackPhaseLabel.imminent), findsOneWidget);
     expect(find.byType(NextScareDetails), findsOneWidget);
+  });
+
+  testWidgets('#402 AC-27: under Major only, a minor scare still ahead brings '
+      'a movie with no runtime back', (tester) async {
+    final movie = movieWithTypedScares({
+      firstScare.inSeconds: JumpScareType.major,
+      secondScare.inSeconds: JumpScareType.minor,
+    });
+    final app = RestoringApp(movies: [movie]);
+    await app.harness.preferenceStore.writeBool(
+      ScareFilterPreference.key,
+      value: true,
+    );
+    await app.save(movieId: movie.id, position: seconds(180));
+
+    await app.launch(tester);
+
+    expect(timer, findsOneWidget);
+    expect(elapsedLine(seconds(180)), findsOneWidget);
+    expect(playbackOf(tester).isPlaying, isTrue);
+    expect(find.text(PlaybackPhaseLabel.noMore), findsOneWidget);
   });
 
   for (final isPlaying in [true, false]) {
