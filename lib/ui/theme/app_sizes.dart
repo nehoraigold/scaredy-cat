@@ -137,4 +137,9 @@ abstract final class AppSizes {
   /// and how fast a release must be, in dp/s, to settle on the next tab.
   static const double tabSwipeCommit = 0.5;
   static const double tabSwipeFlingVelocity = 700;
+
+  /// How far a finger may stray sideways on the tab pages, in dp, and still
+  /// count as a still touch. Android's default touch slop: with Flutter's
+  /// larger one, a short fling there could pass for a still touch.
+  static const double tabSwipeSlop = 8;
 }

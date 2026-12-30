@@ -25,6 +25,7 @@ final _responses = {
     ],
   ],
   'issue view 2': [_issue(2, body: 'Why')],
+  'pr view 5': [_pullRequest(5)],
 };
 
 Future<StepResult> _run(String command, {bool hasCheckout = true}) =>
@@ -60,17 +61,20 @@ void main() {
     expect(result.log, '30\n');
   });
 
-  test('gh issue view shows --jq only the fields named in --json', () async {
-    final known = await _run('gh issue view 2 --json state --jq .');
-    final unknown = await _run('gh issue view 2 --json size --jq .');
+  for (final command in ['issue view 2', 'pr view 5']) {
+    test('gh $command shows --jq only the fields named in --json', () async {
+      final known = await _run('gh $command --json state --jq .');
+      final unknown = await _run('gh $command --json size --jq .');
 
-    expect(known.log, '{"state":"OPEN"}\n');
-    expect(unknown.exitCode, 1);
-    expect(unknown.errors, contains('no field: size'));
-  });
+      expect(known.log, '{"state":"OPEN"}\n');
+      expect(unknown.exitCode, 1);
+      expect(unknown.errors, contains('no field: size'));
+    });
+  }
 
   for (final (options, problem) in [
     ('issue view 404 --json state', 'no response for: issue view 404'),
+    ('pr view 404 --json state', 'no response for: pr view 404'),
     ('issue list --author me --json number', 'unknown option: --author'),
     ('issue list --state new --json number', 'unknown state: new'),
     (
@@ -86,7 +90,7 @@ void main() {
     });
   }
 
-  for (final command in ['issue list', 'issue view 2']) {
+  for (final command in ['issue list', 'issue view 2', 'pr view 5']) {
     test('gh $command needs --repo only without a checkout', () async {
       final withRepo = await _run(
         'gh $command --repo o/r --json number',
@@ -99,7 +103,10 @@ void main() {
 
       expect(withRepo.exitCode, 0);
       expect(without.exitCode, 1);
-      expect(without.errors, contains('no --repo: issue'));
+      expect(
+        without.errors,
+        contains('no --repo: ${command.split(' ').take(2).join(' ')}'),
+      );
     });
   }
 }

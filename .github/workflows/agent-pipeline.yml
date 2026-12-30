@@ -327,7 +327,7 @@ jobs:
                     elif $kind == "review" and .head_sha != $pr.headRefOid then "the PR has newer commits"
                     elif $kind == "review" and ($labels | index("changes-requested")) then "a reviewer requested changes"
                     elif $kind == "feedback" and ($labels | index("changes-requested") | not) then "the PR no longer has changes-requested"
-                    elif $kind == "feedback" and ($labels | index("needs-human")) then "the PR is waiting for the owner (needs-human)"
+                    elif $kind != "conflict" and ($labels | index("needs-human")) then "the PR is waiting for the owner (needs-human)"
                     elif $kind == "conflict" and $pr.mergeable != "CONFLICTING" then "the PR is not reported as conflicting (\($pr.mergeable))"
                     else "retry" end;
                 [.[].workflow_runs[] | select(.conclusion != "skipped") | .pr = pr_number]

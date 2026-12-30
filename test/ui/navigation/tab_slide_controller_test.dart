@@ -2,6 +2,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/ui/navigation/tab_slide_controller.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 
+extension on TabSlideController {
+  /// Drags pages 400 dp wide by [tabs] of their width.
+  void dragTabs(double tabs) => dragBy(tabs * 400, pageWidth: 400);
+}
+
 void main() {
   late Duration slideDuration;
   setUp(() => slideDuration = AppMotion.move);
@@ -46,7 +51,7 @@ void main() {
   testWidgets('a swipe selects only when it settles', (tester) async {
     final slide = create(tester)
       ..startDrag()
-      ..dragBy(0.6)
+      ..dragTabs(0.6)
       ..release(0);
 
     await run(tester, AppMotion.move ~/ 2);
@@ -92,7 +97,7 @@ void main() {
     final slide = create(tester)
       ..hold()
       ..resume()
-      ..dragBy(0.6)
+      ..dragTabs(0.6)
       ..release(1000)
       ..cancelDrag();
 
@@ -105,10 +110,10 @@ void main() {
   testWidgets('a drag never leaves the tabs', (tester) async {
     final slide = create(tester)
       ..startDrag()
-      ..dragBy(-0.5);
+      ..dragTabs(-0.5);
     expect(slide.position.value, 0);
 
-    slide.dragBy(1.5);
+    slide.dragTabs(1.5);
     expect(slide.position.value, 1);
   });
 
@@ -117,7 +122,7 @@ void main() {
     slideDuration = Duration.zero;
     final slide = create(tester)
       ..startDrag()
-      ..dragBy(0.6);
+      ..dragTabs(0.6);
     expect(slide.position.value, 0);
 
     slide.release(0);
@@ -132,7 +137,7 @@ void main() {
   ) async {
     final slide = create(tester)
       ..startDrag()
-      ..dragBy(0.1)
+      ..dragTabs(0.1)
       ..release(1000);
     await run(tester, AppMotion.move ~/ 10);
     expect(slide.position.value, lessThan(0.5));

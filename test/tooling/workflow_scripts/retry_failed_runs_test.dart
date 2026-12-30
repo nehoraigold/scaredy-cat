@@ -14,7 +14,7 @@ final _olderCommitRun = _run(1, commit: AgentRunSamples.olderCommit);
 
 void main() {
   for (final (query, pr, run) in [
-    (_review, _openPr(labels: ['needs-human']), _run(1)),
+    (_review, _openPr(), _run(1)),
     (RunQuery.labelFeedback, _sentBack, _olderCommitRun),
     (RunQuery.ownerFeedback, _sentBack, _olderCommitRun),
     (

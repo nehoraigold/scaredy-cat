@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/navigation/tab_drag.dart';
 import 'package:scaredy_cat/ui/navigation/tab_swipe_release.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 
@@ -32,9 +33,8 @@ class TabSlideController extends ChangeNotifier {
 
   _Touch _touch = _Touch.none;
 
-  // Where the drag began and where the finger has carried the pages, in tabs.
-  double _dragStart = 0;
-  double _dragged = 0;
+  // The last drag, under way while the touch is dragging.
+  late TabDrag _drag;
 
   /// The tab position, in tabs: whole at rest, fractional while moving.
   Animation<double> get position => _position;
@@ -77,15 +77,16 @@ class TabSlideController extends ChangeNotifier {
   void startDrag() {
     _position.stop();
     _touch = _Touch.dragging;
-    _dragStart = _dragged = _position.value;
+    _drag = TabDrag(from: _position.value, count: _count);
   }
 
-  /// Carries the pages by [tabs]. Under reduce motion the drag is only
-  /// measured, so nothing follows the finger and the release cuts.
-  void dragBy(double tabs) {
+  /// Carries pages [pageWidth] dp wide by [distance] dp toward higher indexes.
+  /// Under reduce motion the drag is only measured, so nothing follows the
+  /// finger and the release cuts.
+  void dragBy(double distance, {required double pageWidth}) {
     if (_touch != _Touch.dragging) return;
-    _dragged = (_dragged + tabs).clamp(0.0, _count - 1.0);
-    if (_slideDuration() != Duration.zero) _position.value = _dragged;
+    _drag.moveBy(distance, pageWidth: pageWidth);
+    if (_slideDuration() != Duration.zero) _position.value = _drag.position;
   }
 
   /// Lets go of the drag at [velocity] dp/s toward higher indexes.
@@ -109,15 +110,15 @@ class TabSlideController extends ChangeNotifier {
   }
 
   // Where nothing else takes the touch, Flutter reports a plain tap as a drag
-  // that never moved, and a tap lets the slide finish.
-  int _releaseTarget(double velocity) => _dragged == _dragStart
-      ? _target
-      : TabSwipeRelease.settleOn(
+  // that barely moved, and a tap lets the slide finish.
+  int _releaseTarget(double velocity) => _drag.isDeliberate
+      ? TabSwipeRelease.settleOn(
           from: _selectedIndex,
-          position: _dragged,
+          position: _drag.position,
           velocity: velocity,
           count: _count,
-        );
+        )
+      : _target;
 
   // Whatever cancels a slide, or heads elsewhere before a zero-length one
   // reports its end, decides what is selected next.
