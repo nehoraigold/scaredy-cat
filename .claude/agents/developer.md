@@ -54,11 +54,15 @@ When your PR conflicts with `main`, the automation starts a run for you.
 
 ## Addressing `changes-requested`
 
-1. Read **every** review comment on the PR since your last push.
+1. Read **every** review comment on the PR that you haven't replied to yet, even if you've pushed since it was posted, including the owner's GitHub reviews: their text (`gh api repos/{owner}/{repo}/pulls/<N>/reviews`) and their inline comments (`gh api repos/{owner}/{repo}/pulls/<N>/comments`). Everything the owner asks for is **blocking**, unless they say it's optional.
 2. Fix each **blocking** item. Apply **nits** that are small and in scope, and skip the rest. Leave **follow-ups** alone, since they're already tracked in an issue. If you disagree with a blocking item, reply with your reasoning instead of silently ignoring it. A second disagreement on the same point goes to `needs-human`.
 3. Merge `origin/main`, run format, analyze and test, then push.
 4. Update the PR description so it matches what will actually merge: decisions, numbers, departures from the plan, and the before and after images if the UI changed again.
-5. Reply to each review comment with a numbered list of what changed, then remove `changes-requested`.
+5. Reply to each review comment with a numbered list of what changed, then list the owner's reviews and inline comments again. If any arrived after you read them in step 1:
+   - **A review with the state `CHANGES_REQUESTED`:** leave `changes-requested` on and stop. Another run is already waiting to handle it.
+   - **Only other comments:** no run is waiting, so handle them now.
+
+   Then remove `changes-requested`.
 
 ## Rules
 

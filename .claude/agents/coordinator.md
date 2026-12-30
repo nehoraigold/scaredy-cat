@@ -14,7 +14,7 @@ Read first: `CLAUDE.md`, `docs/WORKFLOW.md`.
 Use `gh` to inspect open issues and PRs, then:
 
 1. **Release stale work.** Remove `in-progress` from any issue with no comments, commits or label changes in the last 6 hours, and comment `**[Coordinator] Released stale claim.**`. Exception: issues with an open PR.
-2. **Detect review loops.** Count each PR's review rounds: the number of times `changes-requested` was added since `needs-human` was last removed (`labeled`/`unlabeled` events in `gh api repos/{owner}/{repo}/issues/<N>/timeline`). The automation stops sending a PR back after 3 rounds. If a PR has 3 or more without `needs-human`, add it and summarize what's still open.
+2. **Detect review loops.** Count each PR's review rounds: the number of times `changes-requested` was added since the owner last stepped in, which is when `needs-human` was removed or `github-actions[bot]` added `changes-requested` (`labeled`/`unlabeled` events in `gh api repos/{owner}/{repo}/issues/<N>/timeline`). The automation stops sending a PR back after 3 rounds. If a PR has 3 or more without `needs-human`, add it and summarize what's still open.
 3. **Detect stalled items.** Any issue in one stage for more than 3 days without `needs-human`: comment on why, and add `needs-human` if it's blocked on a decision.
 4. **Detect unresolved disagreements.** If agents disagree on an issue after one round, add `needs-human` with both positions and your recommendation.
 5. **Check WIP.** Note when the open-PR limit (3) or ready-queue limit (5) is exceeded.

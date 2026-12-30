@@ -140,7 +140,7 @@ Post a comment `**[Role] Needs human:**` with **one specific question** and the 
 
 A comment that starts with a `**[Role]` header is never the human's answer, even from their account: local skills such as `/platform` and `/design` comment from it.
 
-The human answers with a comment from their own account or, on issues only, their delegate account (see "Trust boundary" in `CLAUDE.md`), and that's all they need to do. `agent-resume.yml` removes `needs-human` and runs the pipeline, and the next agent continues from the answer. If the issue has no stage label and no open PR, it also adds `needs-triage`, so the PM routes it. On a PR, the human adds `changes-requested` to send it back to the developer.
+The human answers with a comment from their own account or, on issues only, their delegate account (see "Trust boundary" in `CLAUDE.md`), and that's all they need to do. `agent-resume.yml` removes `needs-human` and runs the pipeline, and the next agent continues from the answer. If the issue has no stage label and no open PR, it also adds `needs-triage`, so the PM routes it. On an agent PR, the human sends it back to the developer with a GitHub review that requests changes. The automation adds `changes-requested`, removes `needs-human` and starts the developer, who treats every comment in the review as blocking unless the human says it's optional. A review that only comments starts nothing. Adding `changes-requested` by hand works too.
 
 ## Writing style
 
@@ -193,7 +193,7 @@ Disagreements get one round of discussion on the issue. After that, the coordina
 
 - **Open PRs:** at most 3 agent PRs at once (the human's own PRs don't count). The developer doesn't start new work at the limit. Issues still being built don't count, so more than 3 PRs can end up open.
 - **Ready queue:** at most 5 issues in `ready-for-dev`. The PM stops writing new issues when the pipeline is full.
-- **Review rounds:** at most 3 per PR. A round is one addition of `changes-requested`. On the 3rd, `agent-pipeline.yml` doesn't start the developer: it adds `needs-human` and comments instead. The owner can merge as is, rule on what's open, or reply and remove and re-add `changes-requested` to allow more rounds. Removing `needs-human` resets the count.
+- **Review rounds:** at most 3 per PR. A round is one addition of `changes-requested`. On the 3rd, `agent-pipeline.yml` doesn't start the developer: it adds `needs-human` and comments instead. The owner can merge as is, rule on what's open, or request changes in a GitHub review to send it back. That review, or removing `needs-human`, resets the count.
 - **Stale work:** `in-progress` with no activity for 6 hours is released by the coordinator.
 
 ## Conventions

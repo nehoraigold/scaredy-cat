@@ -8,6 +8,8 @@ on:
     types: [labeled]
   pull_request:
     types: [labeled]
+  pull_request_review:
+    types: [submitted]
   schedule:
     - cron: "17 */4 * * *"
   workflow_dispatch:
@@ -21,7 +23,7 @@ permissions:
 
 jobs:
   triage:
-    if: github.event_name != 'pull_request' && (github.event_name != 'issues' || github.event.label.name == 'needs-triage')
+    if: ${{ !startsWith(github.event_name, 'pull_request') && (github.event_name != 'issues' || github.event.label.name == 'needs-triage') }}
     uses: ./.github/workflows/agent.yml
     secrets: inherit
     with:
@@ -31,7 +33,7 @@ jobs:
       task: Triage the issue above (stage needs-triage), then hand off.
 
   design:
-    if: github.event_name != 'pull_request' && (github.event_name != 'issues' || github.event.label.name == 'needs-design')
+    if: ${{ !startsWith(github.event_name, 'pull_request') && (github.event_name != 'issues' || github.event.label.name == 'needs-design') }}
     uses: ./.github/workflows/agent.yml
     secrets: inherit
     with:
@@ -41,7 +43,7 @@ jobs:
       task: Write or revise the design spec for the issue above (stage needs-design), then ask the owner to approve it, or hand off if it's a minor change.
 
   tech-plan:
-    if: github.event_name != 'pull_request' && (github.event_name != 'issues' || github.event.label.name == 'needs-tech-plan')
+    if: ${{ !startsWith(github.event_name, 'pull_request') && (github.event_name != 'issues' || github.event.label.name == 'needs-tech-plan') }}
     uses: ./.github/workflows/agent.yml
     secrets: inherit
     with:
@@ -52,7 +54,7 @@ jobs:
       task: Write the tech plan for the issue above (stage needs-tech-plan), then hand off.
 
   test-plan:
-    if: github.event_name != 'pull_request' && (github.event_name != 'issues' || github.event.label.name == 'needs-test-plan')
+    if: ${{ !startsWith(github.event_name, 'pull_request') && (github.event_name != 'issues' || github.event.label.name == 'needs-test-plan') }}
     uses: ./.github/workflows/agent.yml
     secrets: inherit
     with:
@@ -62,7 +64,7 @@ jobs:
       task: Write the acceptance test plan for the issue above (stage needs-test-plan), then hand off.
 
   develop:
-    if: github.event_name != 'pull_request' && (github.event_name != 'issues' || github.event.label.name == 'ready-for-dev')
+    if: ${{ !startsWith(github.event_name, 'pull_request') && (github.event_name != 'issues' || github.event.label.name == 'ready-for-dev') }}
     uses: ./.github/workflows/agent.yml
     secrets: inherit
     with:
@@ -89,9 +91,13 @@ jobs:
       - run: gh workflow run agent-pipeline.yml --repo "$GITHUB_REPOSITORY"
 
   # Inline on purpose: agents can't change this file, so they can't lift the cap.
-  # A round is one addition of changes-requested. Removing needs-human (the owner's decision) starts a new count.
+  # A round is one addition of changes-requested. The owner's decisions start a new count: removing needs-human, or
+  # requesting changes in a GitHub review.
   review-round-cap:
-    if: github.event_name == 'pull_request' && github.event.label.name == 'changes-requested'
+    if: >-
+      (github.event_name == 'pull_request' && github.event.label.name == 'changes-requested') ||
+      (github.event_name == 'pull_request_review' && github.event.review.state == 'changes_requested' &&
+      github.event.review.user.login == github.repository_owner && github.event.pull_request.user.login == 'claude[bot]')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
@@ -101,13 +107,26 @@ jobs:
       PR: ${{ github.event.pull_request.number }}
       MAX_ROUNDS: 3
     steps:
+      # This token's label events start no workflows, so the label records the request and this run handles it.
+      - name: Label the PR when the owner requests changes
+        if: github.event_name == 'pull_request_review'
+        run: |
+          gh pr edit "$PR" --repo "$GITHUB_REPOSITORY" --remove-label "changes-requested,needs-human"
+          gh pr edit "$PR" --repo "$GITHUB_REPOSITORY" --add-label changes-requested
+
       - name: Count review rounds
         id: count
         run: |
+          if [[ "$GITHUB_EVENT_NAME" == "pull_request_review" ]]; then
+            echo "The owner requested changes, so the limit doesn't apply."
+            echo "allowed=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           rounds=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR/timeline" --paginate --jq '.[]
             | select((.event == "labeled" and .label.name == "changes-requested")
                   or (.event == "unlabeled" and .label.name == "needs-human"))
-            | .event' | awk '/^unlabeled$/ { n = 0; next } /^labeled$/ { n++ } END { print n + 0 }')
+            | if .event == "unlabeled" or .actor.login == "github-actions[bot]" then "reset" else "round" end' |
+            awk '/^reset$/ { n = 0; next } { n++ } END { print n + 0 }')
           echo "PR #$PR is on review round $rounds of $MAX_ROUNDS."
           if (( rounds < MAX_ROUNDS )); then
             echo "allowed=true" >> "$GITHUB_OUTPUT"
@@ -115,7 +134,7 @@ jobs:
           fi
           echo "allowed=false" >> "$GITHUB_OUTPUT"
           gh pr edit "$PR" --repo "$GITHUB_REPOSITORY" --add-label needs-human
-          gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body "**[Automation] Review round limit reached ($rounds of $MAX_ROUNDS).** The developer won't be sent back again automatically. Owner: merge as is, rule on what's still open in the latest reviews, or reply and then remove and re-add \`changes-requested\` to allow more rounds (removing \`needs-human\` resets the count)."
+          gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body "**[Automation] Review round limit reached ($rounds of $MAX_ROUNDS).** The developer won't be sent back again automatically. Owner: merge as is, rule on what's still open in the latest reviews, or submit a \"Request changes\" review to send it back with more rounds."
 
   address-review:
     needs: review-round-cap
@@ -247,8 +266,10 @@ jobs:
           # Run ids only grow, so the highest id is the newest run.
           # Skipped runs don't replace a failed one: every label added to a PR creates one.
           judge_failed_runs() {
-            local workflow=$1 event=$2 kind=$3
-            gh api --paginate "repos/$GITHUB_REPOSITORY/actions/workflows/$workflow/runs?event=$event&created=%3E%3D$since&per_page=100" |
+            local workflow=$1 events=$2 kind=$3 event
+            for event in $events; do
+              gh api --paginate "repos/$GITHUB_REPOSITORY/actions/workflows/$workflow/runs?event=$event&created=%3E%3D$since&per_page=100" || exit 1
+            done |
               jq -rs --argjson prs "$open_prs" --arg kind "$kind" --argjson max "$MAX_RETRIES" '
                 def pr_number:
                   if $kind == "conflict" then (.display_title | capture("PR #(?<n>[0-9]+)$").n | tonumber)? // null
@@ -289,5 +310,6 @@ jobs:
           }
 
           retry_failed_runs agent-review.yml pull_request review || echo "::warning::Could not check agent-review.yml."
-          retry_failed_runs agent-pipeline.yml pull_request feedback || echo "::warning::Could not check agent-pipeline.yml."
+          # Both events start the same work, so the newest run counts whichever one started it.
+          retry_failed_runs agent-pipeline.yml "pull_request pull_request_review" feedback || echo "::warning::Could not check agent-pipeline.yml."
           retry_failed_runs agent-fix-conflicts.yml workflow_dispatch conflict || echo "::warning::Could not check agent-fix-conflicts.yml."
