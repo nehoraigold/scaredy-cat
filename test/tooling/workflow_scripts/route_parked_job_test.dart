@@ -47,10 +47,11 @@ void main() {
 
   test('AC-30: the pipeline runs again only if an issue was routed', () {
     final steps = (_job()['steps'] as YamlList).cast<YamlMap>();
-    final restart = steps.singleWhere(
-      (step) => step['name'] == 'Run the pipeline',
-    );
+    YamlMap named(String name) =>
+        steps.singleWhere((step) => step['name'] == name);
+    final restart = named('Run the pipeline');
 
+    expect(named('Route parked issues')['id'], 'route');
     expect(restart['if'], "steps.route.outputs.routed == 'true'");
     expect(restart['run'], contains('gh workflow run agent-pipeline.yml'));
   });

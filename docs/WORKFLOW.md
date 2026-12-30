@@ -30,7 +30,7 @@ Bugs: QA or the PM files them with `bug` and a priority. A small, obvious fix go
 | `parked:needs-design`, `parked:needs-tech-plan`, `parked:needs-test-plan`, `parked:ready-for-dev` | Parked, and headed to that stage |
 | No stage label and no `parked:` label | The owner said to wait, or the PM hasn't routed it yet. The automation leaves it alone. |
 
-`P0`, `P1` and platform-only issues, and the parts of a split issue, get their stage label directly.
+`P0`, `P1` and platform-only issues, the parts of a split issue, and the breaking-change fixes that a Flutter upgrade waits on get their stage label directly.
 
 ### Handoff rules
 
