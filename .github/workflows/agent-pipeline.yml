@@ -12,12 +12,6 @@ on:
     - cron: "17 */4 * * *"
   workflow_dispatch:
 
-# Queue sweeps (schedule and dispatch) run one at a time so two sweeps can't claim the same issue.
-# Label events stay parallel.
-concurrency:
-  group: ${{ contains(fromJSON('["schedule","workflow_dispatch"]'), github.event_name) && 'agent-pipeline-sweep' || github.run_id }}
-  cancel-in-progress: false
-
 permissions:
   contents: read
   pull-requests: write
@@ -75,7 +69,7 @@ jobs:
       role: developer
       model: claude-opus-5-6
       queue_label: ready-for-dev
-      wip_limit: "2"
+      wip_limit: "3"
       max_turns: 300
       timeout_minutes: 90
       task: Implement the issue above (stage ready-for-dev) and open a pull request.
@@ -158,10 +152,21 @@ jobs:
         id: hit
         shell: bash
         run: |
-          job=$(gh api "$RUN_API/jobs" --paginate --jq '.jobs[] | select(.name == "develop / run") | .id')
+          job_id() {
+            JOB="$1" gh api "$RUN_API/jobs" --paginate --jq '.jobs[] | select(.name == env.JOB and .conclusion != "skipped") | .id'
+          }
           # curl, because gh won't show a job's log until the whole run has finished.
-          log=$(curl -sSfL --retry 5 --retry-all-errors -H "Authorization: Bearer $GH_TOKEN" \
-            "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/jobs/$job/logs")
+          job_log() {
+            curl -sSfL --retry 5 --retry-all-errors -H "Authorization: Bearer $GH_TOKEN" \
+              "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/jobs/$1/logs"
+          }
+
+          run_job=$(job_id "develop / run")
+          if [[ -z "$run_job" ]]; then
+            echo "The developer never started. The next sweep picks the issue up."
+            exit 0
+          fi
+          log=$(job_log "$run_job")
           if grep -qE '##\[error\].*Reached maximum number of turns' <<< "$log"; then
             reason="it reached the turn limit"
           elif grep -qE '##\[error\]The action .* has timed out after [0-9]+ minutes' <<< "$log"; then
@@ -172,7 +177,7 @@ jobs:
             echo "The developer run failed for another reason. The next sweep picks the issue up."
             exit 0
           fi
-          issue=$(sed -nE "s/^[^ ]+ Claimed issue #([0-9]+) from 'ready-for-dev'\.\r?$/\1/p" <<< "$log")
+          issue=$(sed -nE "s/^[^ ]+ Claimed issue #([0-9]+) from 'ready-for-dev'\.\r?$/\1/p" <<< "$(job_log "$(job_id "develop / claim")")")
           labels=$(gh issue view "$issue" --repo "$GITHUB_REPOSITORY" --json labels --jq '[.labels[].name] | join(" ")')
           if [[ " $labels " != *" ready-for-dev "* || " $labels " == *" needs-human "* ]]; then
             echo "Issue #$issue has already moved on ($labels)."
@@ -220,6 +225,9 @@ jobs:
     if: contains(fromJSON('["schedule","workflow_dispatch"]'), github.event_name)
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    # Sweeps can overlap, and two of them shouldn't re-run the same failure.
+    concurrency:
+      group: agent-retry-failed-runs
     permissions:
       actions: write
       pull-requests: read
