@@ -8,9 +8,9 @@ import 'package:scaredy_cat/ui/components/fade_switcher.dart';
 import 'package:scaredy_cat/ui/components/glyph_icon.dart';
 import 'package:scaredy_cat/ui/components/scare_countdown_number.dart';
 import 'package:scaredy_cat/ui/formatting/playback_phase_label.dart';
-import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
+import 'package:scaredy_cat/ui/theme/app_timer_typography.dart';
 
 /// The timer's readout inside its ring: a label, the time to the next jump
 /// scare or the finished check, and the elapsed time. Only the check has gaps
@@ -27,7 +27,7 @@ class ScareCountdownHero extends StatelessWidget {
 
   final PlaybackPhase phase;
 
-  /// Null when no jump scare is left.
+  /// Null when no jump scare is left, or when the time to it is hidden.
   final ScareCountdown? countdown;
 
   final Duration elapsed;
@@ -95,7 +95,7 @@ class _HeroLabel extends StatelessWidget {
   );
 
   TextStyle _style(ColorScheme colors) {
-    const style = AppContentTypography.timerLabel;
+    const style = AppTimerTypography.timerLabel;
     if (!isImminent) {
       return style.copyWith(color: colors.onSurfaceVariant);
     }

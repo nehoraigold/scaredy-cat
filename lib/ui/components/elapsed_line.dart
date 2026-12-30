@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/formatting/format_duration.dart';
-import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
+import 'package:scaredy_cat/ui/theme/app_timer_typography.dart';
 
 /// The timer's "Elapsed 0:36:24" line: one line that scales down rather than
 /// wraps, read by screen readers as one phrase.
@@ -14,7 +14,7 @@ class ElapsedLine extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    const style = AppContentTypography.elapsed;
+    const style = AppTimerTypography.elapsed;
     return FittedBox(
       fit: BoxFit.scaleDown,
       child: Text.rich(

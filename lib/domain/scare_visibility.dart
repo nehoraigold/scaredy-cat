@@ -1,8 +1,9 @@
 import 'package:scaredy_cat/domain/movie_page_visibility.dart';
+import 'package:scaredy_cat/domain/timer_visibility.dart';
 
 /// What each screen may reveal about jump scares, one value per screen.
 final class ScareVisibility {
-  const ScareVisibility({required this.moviePage});
+  const ScareVisibility({required this.moviePage, required this.timer});
 
   /// The one place that maps the spoiler-free setting to what shows.
   factory ScareVisibility.preset({required bool isSpoilerFree}) =>
@@ -14,6 +15,11 @@ final class ScareVisibility {
       showsScareTimes: true,
       listStartsOpen: true,
     ),
+    timer: TimerVisibility(
+      showsCountdown: true,
+      showsIntensity: true,
+      showsDescription: true,
+    ),
   );
 
   static const ScareVisibility spoilerFree = ScareVisibility(
@@ -22,7 +28,13 @@ final class ScareVisibility {
       showsScareTimes: false,
       listStartsOpen: false,
     ),
+    timer: TimerVisibility(
+      showsCountdown: true,
+      showsIntensity: true,
+      showsDescription: false,
+    ),
   );
 
   final MoviePageVisibility moviePage;
+  final TimerVisibility timer;
 }

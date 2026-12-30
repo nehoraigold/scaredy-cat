@@ -39,6 +39,10 @@ abstract final class AppSurfaceColors {
   /// About's body text.
   static const Color aboutBody = AppColors.aboutBody;
 
+  /// The next jump scare's description on the timer: the same color as
+  /// About's body text.
+  static const Color scareDescription = AppColors.aboutBody;
+
   /// The warning test's secondary lines and help text, the same color as
   /// the sheet body, and the badge behind a step's number. The number is
   /// `secondary`.
