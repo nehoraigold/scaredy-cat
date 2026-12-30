@@ -34,7 +34,7 @@ jobs:
     with:
       role: qa-engineer
       task: ${{ inputs.task || 'Do your nightly run on main.' }}
-      max_turns: ${{ inputs.task && 200 || 40 }}
+      max_turns: ${{ inputs.task && 200 || 80 }}
       timeout_minutes: ${{ inputs.task && 120 || 30 }}
 
   architect-sweep:
@@ -45,7 +45,7 @@ jobs:
       role: architect
       model: claude-opus-5-6
       task: ${{ inputs.task || 'Do your weekly sweep of main.' }}
-      max_turns: ${{ inputs.task && 200 || 40 }}
+      max_turns: ${{ inputs.task && 200 || 80 }}
       timeout_minutes: ${{ inputs.task && 120 || 30 }}
 
   pm-grooming:
@@ -56,7 +56,7 @@ jobs:
       role: product-manager
       setup_flutter: false
       task: ${{ inputs.task || 'Do your daily grooming.' }}
-      max_turns: ${{ inputs.task && 200 || 40 }}
+      max_turns: ${{ inputs.task && 200 || 80 }}
       timeout_minutes: ${{ inputs.task && 120 || 30 }}
 
   coordinator-daily:
@@ -67,5 +67,5 @@ jobs:
       role: coordinator
       setup_flutter: false
       task: ${{ inputs.task || 'Do your daily run and post the digest.' }}
-      max_turns: ${{ inputs.task && 200 || 40 }}
+      max_turns: ${{ inputs.task && 200 || 80 }}
       timeout_minutes: ${{ inputs.task && 120 || 30 }}
