@@ -11,7 +11,8 @@
 # "#08060C" repeats AppColors.background, because native icon files can't read
 # the Dart token. Change both together, and re-render the opaque sources
 # (icon.png, icon_web.png) on the new colour.
-# test/tooling/app_icon_files_test.dart checks they match.
+# test/tooling/app_icon_files_test.dart and app_icon_config_files_test.dart
+# check they match.
 flutter_launcher_icons:
   image_path: "tool/app_icon/icon.png"
   android: true

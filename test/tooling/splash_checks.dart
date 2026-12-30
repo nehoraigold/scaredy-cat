@@ -3,6 +3,8 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'native_color.dart';
+
 /// Checks on the generated launch splash files. Each takes the file's text
 /// and returns its problems, so a test can also feed it broken input
 /// (why: #374 E-2).
@@ -14,12 +16,6 @@ abstract final class SplashChecks {
     '?android:colorBackground',
     'red="1" green="1" blue="1"',
   ];
-
-  /// [color] as `#RRGGBB`, the way Android resources write it.
-  static String hex(Color color) {
-    final rgb = color.toARGB32() & 0xFFFFFF;
-    return '#${rgb.toRadixString(16).padLeft(6, '0').toUpperCase()}';
-  }
 
   /// The file at [path], or a failure that names it.
   static String read(String path) {
@@ -79,8 +75,9 @@ abstract final class SplashChecks {
     final theme = launchTheme(styles);
     final values = items(theme);
     return [
-      if (values['android:windowSplashScreenBackground'] != hex(background))
-        'windowSplashScreenBackground is not ${hex(background)}',
+      if (values['android:windowSplashScreenBackground'] !=
+          NativeColor.hex(background))
+        'windowSplashScreenBackground is not ${NativeColor.hex(background)}',
       if (values['android:windowSplashScreenAnimatedIcon'] !=
           '@drawable/android12splash')
         'no windowSplashScreenAnimatedIcon',
