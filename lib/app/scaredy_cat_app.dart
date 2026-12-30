@@ -142,6 +142,7 @@ class ScaredyCatApp extends StatelessWidget {
           aboveNavigationBar: const NowPlayingSlot(),
           wrapBottomBar: (bar) => MovieSearchDock(closed: bar),
           dockAction: (home) => MovieSearchButton(home: home),
+          canSwipe: (context) => !context.select((MovieSearch s) => s.isOpen),
         ),
       ),
     );

@@ -2,8 +2,8 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/app_glyph.dart';
+import 'package:scaredy_cat/ui/components/cell_pill.dart';
 import 'package:scaredy_cat/ui/components/glass_tab.dart';
-import 'package:scaredy_cat/ui/components/sliding_pill.dart';
 import 'package:scaredy_cat/ui/navigation/app_destinations.dart';
 import 'package:scaredy_cat/ui/navigation/glass_tab_bar.dart';
 import 'package:scaredy_cat/ui/screens/settings_screen.dart';
@@ -27,12 +27,12 @@ Rect _cellOf(WidgetTester tester, String label) => tester.getRect(
 );
 
 final _pill = find.descendant(
-  of: find.byType(SlidingPill),
+  of: _inBar(find.byType(CellPill)),
   matching: find.byType(DecoratedBox),
 );
 
 void _expectPillOn(WidgetTester tester, String label) {
-  expect(find.byType(SlidingPill), findsOneWidget);
+  expect(_inBar(find.byType(CellPill)), findsOneWidget);
   expect(tester.getRect(_pill), _cellOf(tester, label));
   final pill = tester.widget<DecoratedBox>(_pill);
   expect((pill.decoration as BoxDecoration).color, AppGlassColors.tabPill);

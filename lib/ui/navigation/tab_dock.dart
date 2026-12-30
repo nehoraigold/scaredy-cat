@@ -9,6 +9,7 @@ class TabDock extends StatelessWidget {
   const TabDock({
     required this.destinations,
     required this.selectedIndex,
+    required this.position,
     required this.onSelected,
     this.action,
     super.key,
@@ -16,6 +17,9 @@ class TabDock extends StatelessWidget {
 
   final List<AppDestination> destinations;
   final int selectedIndex;
+
+  /// The tab position the pill follows; see [GlassTabBar.position].
+  final Animation<double> position;
   final ValueChanged<int> onSelected;
   final Widget? action;
 
@@ -30,6 +34,7 @@ class TabDock extends StatelessWidget {
             child: GlassTabBar(
               destinations: destinations,
               selectedIndex: selectedIndex,
+              position: position,
               onSelected: onSelected,
             ),
           ),

@@ -3,32 +3,25 @@ import 'package:scaredy_cat/ui/components/app_glyph.dart';
 import 'package:scaredy_cat/ui/components/glyph_icon.dart';
 import 'package:scaredy_cat/ui/theme/app_glass_colors.dart';
 import 'package:scaredy_cat/ui/theme/app_glass_typography.dart';
-import 'package:scaredy_cat/ui/theme/app_motion.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
-/// A tab's glyph over its label. Color and weight cross-fade with the pill
-/// when the tab is selected or left, so selection never shows by color alone.
+/// A tab's glyph over its label. Color and weight follow [selection], from 0
+/// (unselected) to 1 (selected), so they cross-fade with the pill, and
+/// selection never shows by color alone.
 class GlassTabContent extends StatelessWidget {
   const GlassTabContent({
     required this.label,
     required this.glyph,
-    required this.isSelected,
+    required this.selection,
     super.key,
   });
 
   final String label;
   final AppGlyph glyph;
-  final bool isSelected;
+  final double selection;
 
   @override
-  Widget build(BuildContext context) => TweenAnimationBuilder<double>(
-    tween: Tween(end: isSelected ? 1 : 0),
-    duration: AppMotion.duration(context, AppMotion.move),
-    curve: AppMotion.standard,
-    builder: (_, selection, _) => _content(selection),
-  );
-
-  Widget _content(double selection) {
+  Widget build(BuildContext context) {
     final color = _color(selection);
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
