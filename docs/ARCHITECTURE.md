@@ -286,6 +286,8 @@ flowchart TB
 
 Flutter is pinned to one exact version in `.github/actions/setup-flutter/action.yml`, which every workflow uses. CI runs `flutter pub get --enforce-lockfile`, and bumps follow "Toolchain" in `docs/TESTING.md` (why: #13).
 
+The review-round cap and the failed-run retries stay inline in agent-pipeline.yml, because agents can change any script a workflow checks out but not a workflow file; test/tooling/workflow_scripts/ runs them from the YAML against a fake gh, never a copy (why: #401).
+
 Android build tooling (Gradle, AGP, Kotlin, the Java target) follows the pinned Flutter's app template, each version set in one Gradle file, and moves with every Flutter bump (why: #151).
 
 The iOS deployment target follows the pinned Flutter's app template, set in project.pbxproj, and moves with every Flutter bump; ios-build.yml must build the app on macOS whenever native iOS inputs change (why: #152).
