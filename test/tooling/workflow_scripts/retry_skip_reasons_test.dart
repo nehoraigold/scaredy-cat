@@ -89,6 +89,14 @@ void main() {
     reason: 'the PR has newer commits',
   );
 
+  _testSkip(
+    'AC-30: skips a review of a PR that a reviewer sent back',
+    query: RunQuery.review,
+    run: _run(1),
+    openPr: _openPr(labels: ['changes-requested']),
+    reason: 'a reviewer requested changes',
+  );
+
   for (final query in [RunQuery.labelFeedback, RunQuery.ownerFeedback]) {
     _testSkip(
       'AC-19: skips feedback already addressed (${query.event})',

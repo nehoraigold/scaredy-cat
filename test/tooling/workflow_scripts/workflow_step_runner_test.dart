@@ -86,6 +86,7 @@ void main() {
   for (final (command, problem) in [
     ('gh issue list', 'unknown command: issue list'),
     ('gh api things', 'no response for: things'),
+    ('gh pr list --json number', 'no --repo: pr list'),
     ('gh api things --method DELETE', 'unknown option: --method'),
   ]) {
     test('AC-1: "$command" exits 1 and says why', () async {
@@ -106,8 +107,11 @@ void main() {
       ],
     };
 
-    final known = await _run('gh pr list --json number', responses: responses);
-    final unknown = await _run('gh pr list --json size', responses: responses);
+    Future<StepResult> list(String field) =>
+        _run('gh pr list --repo o/r --json $field', responses: responses);
+
+    final known = await list('number');
+    final unknown = await list('size');
 
     expect(known.log, '[{"number":12}]\n');
     expect(unknown.exitCode, 1);

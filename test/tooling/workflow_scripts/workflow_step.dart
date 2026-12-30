@@ -27,9 +27,11 @@ final class WorkflowStep {
     required String job,
     required String name,
   }) {
-    final jobs = (loadYaml(workflow) as YamlMap)['jobs'] as YamlMap;
-    final jobMap = jobs[job] as YamlMap?;
+    final root = loadYaml(workflow) as YamlMap;
+    final jobMap = (root['jobs'] as YamlMap)[job] as YamlMap?;
     if (jobMap == null) throw StateError('No job "$job"');
+    _rejectDefaults(root, 'The workflow');
+    _rejectDefaults(jobMap, 'Job "$job"');
     final step = _stepNamed(name, jobMap, job);
     return WorkflowStep._(
       script: _scriptOf(step, name),
@@ -58,6 +60,13 @@ final class WorkflowStep {
       }
     }
     return {...context, ...literals};
+  }
+
+  /// `defaults:` can change a step's shell, which [shell] would miss.
+  static void _rejectDefaults(YamlMap owner, String ownerName) {
+    if (owner.containsKey('defaults')) {
+      throw StateError('$ownerName has unsupported "defaults"');
+    }
   }
 
   static YamlMap _stepNamed(String name, YamlMap job, String jobName) =>

@@ -65,6 +65,21 @@ void main() {
     expect(() => _read('Use Python'), _failsNaming('shell "python"'));
   });
 
+  for (final (owner, workflow) in [
+    ('The workflow', 'defaults: {}\n$_workflow'),
+    (
+      'Job "greet"',
+      _workflow.replaceFirst('    env:', '    defaults: {}\n    env:'),
+    ),
+  ]) {
+    test('$owner with defaults fails, because they can change the shell', () {
+      expect(
+        () => WorkflowStep.parse(workflow, job: 'greet', name: 'Say hello'),
+        _failsNaming('$owner has unsupported "defaults"'),
+      );
+    });
+  }
+
   test('literal env values come from the YAML, whatever the context says', () {
     final environment = _read('Say hello')
         .environment({'TOKEN': 'dummy', 'PR': '12', 'LIMIT': '99'});

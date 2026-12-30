@@ -53,6 +53,8 @@ case "${1-} ${2-}" in
     pages_of "$request" | jq -rc "$filter" || exit 1
     ;;
   "pr list")
+    # The job has no checkout, so the real gh couldn't tell which repository to use.
+    [[ " $* " == *" --repo "* ]] || fail "no --repo: $*"
     parse_options "${@:3}"
     pages_of "pr list" | only_fields | jq -rc "$filter" || exit 1
     ;;
