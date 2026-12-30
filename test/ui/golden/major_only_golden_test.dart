@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/application/scare_filter_preference.dart';
+import 'package:scaredy_cat/domain/jump_scare.dart';
 import 'package:scaredy_cat/domain/jump_scare_type.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 
@@ -8,6 +9,7 @@ import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
 import '../settings/warnings_harness.dart';
 import '../watch_movie.dart';
+import 'golden_scare_description.dart';
 import 'golden_test_case.dart';
 import 'mockup_phone.dart';
 
@@ -16,7 +18,11 @@ final _movie = buildMovie(
   title: 'The Haunting',
   jumpScares: [
     scareOfTypeAt(seconds(30), JumpScareType.minor),
-    scareOfTypeAt(seconds(65), JumpScareType.major),
+    JumpScare(
+      time: seconds(65),
+      description: goldenScareDescription,
+      type: JumpScareType.major,
+    ),
   ],
   runtime: seconds(90),
 );

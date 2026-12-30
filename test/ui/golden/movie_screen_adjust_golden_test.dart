@@ -5,9 +5,13 @@ import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
 import '../watch_movie.dart';
+import 'golden_scare_description.dart';
 import 'golden_test_case.dart';
 
-final _movie = movieWithScaresAt('The Haunting', [seconds(5), seconds(65)]);
+final _movie = movieWithScaresAt('The Haunting', [
+  seconds(5),
+  seconds(65),
+], description: goldenScareDescription);
 
 final _screen = find.byType(MovieScreen);
 
