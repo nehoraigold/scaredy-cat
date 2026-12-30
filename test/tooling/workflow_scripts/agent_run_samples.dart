@@ -43,6 +43,7 @@ abstract final class AgentRunSamples {
     bool isFromFork = false,
   }) => {
     'number': number,
+    'state': 'OPEN',
     'headRefName': _branchOf(number),
     'headRefOid': _latestCommit,
     'isCrossRepository': isFromFork,

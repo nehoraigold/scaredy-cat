@@ -2,27 +2,11 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
+import 'inline_script.dart';
 import 'step_result.dart';
-import 'workflow_step.dart';
-import 'workflow_step_runner.dart';
+import 'workflow_step_runner.dart' show failedPage;
 
-/// Runs [script] as the only step of a workflow.
-Future<StepResult> _run(
-  String script, {
-  Map<String, List<Object?>> responses = const {},
-  Set<String> failingCommands = const {},
-}) => runWorkflowStep(
-  WorkflowStep.parse(
-    'jobs: {try: {steps: [{name: Try, run: ${_quoted(script)}}]}}',
-    job: 'try',
-    name: 'Try',
-  ),
-  context: {'GH_TOKEN': 'dummy-token'},
-  responses: responses,
-  failingCommands: failingCommands,
-);
-
-String _quoted(String script) => "'${script.replaceAll("'", "''")}'";
+const _run = runInlineScript;
 
 void main() {
   test('AC-1: a script sees no variables of the parent process', () async {
@@ -42,7 +26,7 @@ void main() {
   });
 
   for (final (command, problem) in [
-    ('gh issue list', 'unknown command: issue list'),
+    ('gh issue close 5', 'unknown command: issue close 5'),
     ('gh api things', 'no response for: things'),
     ('gh pr list --json number', 'no --repo: pr list'),
     ('gh api things --method DELETE', 'unknown option: --method'),
@@ -60,7 +44,7 @@ void main() {
     final responses = {
       'pr list': [
         [
-          {'number': 12, 'title': 'Fix'},
+          {'number': 12, 'state': 'OPEN', 'title': 'Fix'},
         ],
       ],
     };

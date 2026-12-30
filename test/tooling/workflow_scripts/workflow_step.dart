@@ -7,6 +7,7 @@ final class WorkflowStep {
   WorkflowStep._({
     required this.script,
     required this.shell,
+    required this.hasCheckout,
     required this._env,
   });
 
@@ -36,16 +37,21 @@ final class WorkflowStep {
     return WorkflowStep._(
       script: _scriptOf(step, name),
       shell: _shellCommand(step['shell'] as String?),
+      hasCheckout: _hasCheckoutBefore(step, jobMap),
       env: {..._envOf(jobMap), ..._envOf(step)},
     );
   }
 
   static const _expressionStart = r'${{';
+  static const _checkoutAction = 'actions/checkout@';
 
   final String script;
 
   /// The command that runs the script file, as Actions builds it.
   final List<String> shell;
+
+  /// Whether the job checks the repository out before this step.
+  final bool hasCheckout;
 
   final Map<String, String> _env;
 
@@ -74,6 +80,12 @@ final class WorkflowStep {
         (step) => step['name'] == name,
         orElse: () => throw StateError('No step "$name" in job "$jobName"'),
       );
+
+  static bool _hasCheckoutBefore(YamlMap step, YamlMap job) =>
+      (job['steps'] as YamlList)
+          .cast<YamlMap>()
+          .takeWhile((earlier) => !identical(earlier, step))
+          .any((earlier) => '${earlier['uses']}'.startsWith(_checkoutAction));
 
   static String _scriptOf(YamlMap step, String name) {
     final script = step['run'] as String?;
