@@ -137,6 +137,8 @@ Opening a movie's screen never changes playback: only Watch Movie selects a movi
 
 A session ends only through MovieSelection.clear(), which PlaybackController follows by resetting: End movie (after EndMovieSheet) and Back to movies call it through SessionExit after the route's exit transition, and SessionAutoEnd calls it SessionAutoEnd.delay after playback finishes (why: #191).
 
+The running session is saved only by SessionKeeper, through LatestSessionSave and the SavedSessionStore port, and only when a restore would bring back something different; it is removed when the session ends or finishes or another movie is chosen, never at launch or on dispose, and a failed save reports nothing. Whether a playing movie was moved comes only from MovieStart (why: #420).
+
 Section headings are sentence case through SectionHeading; other upper-case text uses CapsText, the one place that upper-cases visible text and keeps the written text as the semantics label (why: #115, #199).
 
 Full-screen loading, error and empty states are built with StatusView, and movie-load failure copy lives only in MovieLoadFailureMessage (why: #107).
