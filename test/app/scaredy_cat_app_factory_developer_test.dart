@@ -39,7 +39,7 @@ void main() {
     expect(find.text(DeveloperArea.title), findsNothing);
     expect(find.text(DeveloperArea.summary), findsNothing);
     expect(findGlyph(AppGlyph.wrench), findsNothing);
-    expect(_menuTitles(tester), ['Warnings', 'Display & Motion']);
+    expect(_menuTitles(tester), ['General', 'Warnings', 'Display & Motion']);
     expect(find.byType(AboutMenuCard), findsOneWidget);
   });
 
@@ -49,6 +49,7 @@ void main() {
     await _openSettings(tester);
 
     expect(_menuTitles(tester), [
+      'General',
       'Warnings',
       'Display & Motion',
       DeveloperArea.title,

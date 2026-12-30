@@ -6,10 +6,17 @@ Part of the [design system](../../DESIGN.md), which has the rules for every scre
   A missing detail (blank text, or a runtime under 1 minute) is left out, and a movie with none has no block and no gap.
   Screen readers hear each line once, with a comma for the dot.
   Idle only, never on Ready or the timer.
-  Then, after `headerBottom`, the `ScareSummary`: one horizontal `DividedCard` of three equal cells (total, major, minor, derived from the scares), each `statVertical` above and below, its number in `statNumber` (white) over its label in `statLabel` (`onSurfaceVariant`) with `statGap`, one merged node for screen readers, and scaled down rather than broken at large text.
+  What follows depends on the Spoiler-free setting (Settings › General, off by default; #422), and whatever it hides is not read out by screen readers either.
+  Then, after `headerBottom`, with spoiler-free off, the `ScareSummary`: one horizontal `DividedCard` of three equal cells (total, major, minor, derived from the scares), each `statVertical` above and below, its number in `statNumber` (white) over its label in `statLabel` (`onSurfaceVariant`) with `statGap`, one merged node for screen readers, and scaled down rather than broken at large text.
+  With spoiler-free on, the `ScareLevelCard` takes its place, with no counts: an `AppCard` with one cell of the same layout, the level over "Scare level", which screen readers hear as one node ("Scare level: Moderate").
+  The level counts every scare, whatever its type and whatever "Warn me about" says: **Tame** for 1–5, **Moderate** for 6–14, **Relentless** for 15 or more.
   After `stackGap`, the `PrimaryActionButton` "Watch Movie" with the Play glyph, then the hint in `hint` (`onSurfaceVariant`, centered) `hintTop` below it and `hintInset` in from each side.
-  Then the "Jump scares" heading (`headingTop`, `headingBottom`, `headingInset`, as on Movies) and one `DividedCard` of `JumpScareTile`s with full-width hairlines.
-  A movie with no scares can't be started: the stats card, Watch Movie, the hint, the heading and the scare card are all left out, and `NoJumpScaresCard` (one `StatusCard` with the `checkCircle` glyph, "No jump scares. Sit back and enjoy the movie." and no action) follows the header after `headerBottom` (#307).
+  Then, after `headingTop`, the scare list (`ScareListCard`): one `AppCard` holding one `ExpandableCardRow`, whose header is "Jump scares" (`sectionHeading`, no count) and the chevron, at least `scareRowHeight` high, `rowStart` in from both sides, and at least `sm` from the top and bottom when it wraps at large text.
+  Under it, a `JumpScareTile` per scare in movie order, each below a full-width hairline.
+  The list starts open with spoiler-free off and closed with it on, on every visit: its state isn't saved.
+  Opening or closing it never scrolls the page and has no haptic, and closing it also closes the descriptions opened in it.
+  Screen readers hear one heading that is also a button with its expanded state.
+  A movie with no scares can't be started, in either mode: the stats or level card, Watch Movie, the hint and the scare list are all left out, and `NoJumpScaresCard` (one `StatusCard` with the `checkCircle` glyph, "No jump scares. Sit back and enjoy the movie." and no action) follows the header after `headerBottom` (#307).
   The screen scrolls behind the now-playing bar over a scroll-aware `BottomFade` (`ScrollAwareBottomFade`): the bar area (the bar, its gaps and the bottom inset, so just the inset while no bar shows) plus however much of the list is still below the screen, up to `bottomFadeHeight`.
   So it's full while plenty of list remains, shrinks and grows back with the scroll over the last `bottomFadeHeight`, and at the end (or on a list that fits) covers only the bar area, where the last row ends `screenEdge` clear of it.
   And the bar sits where the tab bar sits on the tabs.
@@ -17,7 +24,8 @@ Part of the [design system](../../DESIGN.md), which has the rules for every scre
     At large text the type moves under the time.
     A tap shows the description (`rowDetail`, `onSurfaceVariant`) under the time, `rowStart + scareIcon + scareRowGap` in, `rowStart` from the end and bottom.
     It stays hidden until tapped so the list never spoils the movie.
-    Screen readers hear the time and the type.
+    With spoiler-free on there is no time, the type label takes the time's look (`scareTime`, `onSurface`), and the description sits under it.
+    Screen readers hear the time and the type ("0:14:29, Minor"), or only the type with spoiler-free on.
 - **Browsing mid-movie:** opening another movie never touches the timer.
   Its screen is the idle Movie layout with the now-playing bar.
   While a movie plays or is paused, Watch Movie there opens `SwitchMovieSheet` first; once it has finished, or when nothing plays, Watch Movie goes straight to Ready.

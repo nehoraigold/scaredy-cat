@@ -12,7 +12,7 @@ void main() {
     final scare = SampleMovies.haunting.jumpScares.single;
 
     await tester.pumpWidget(
-      MaterialApp(home: Scaffold(body: JumpScareTile(scare))),
+      MaterialApp(home: Scaffold(body: JumpScareTile(scare, showsTime: true))),
     );
 
     expect(find.text('0:10:00'), findsOneWidget);

@@ -15,6 +15,7 @@ Part of the [design system](../DESIGN.md), which has the rules for every screen.
   The chevron turns 180°, not the spec's 90°, so it rests on the approved `expand` and `collapse` glyphs (T8 of #220).
   Once open, the screen scrolls only as far as needed to bring the whole row into view.
   Screen readers hear one button with its expanded state and the label its screen gives it.
+  A screen can opt in to a row that starts open (with no scroll), never scrolls the screen when opened, or is also heard as a heading (#422).
 - Pressed states: every pressed fill is drawn by `PressedFill`, which fades it in and out over `quick` with `standard` and cuts under reduce-motion.
   Nothing scales, and nothing ripples.
   Material's own ink highlight and button press overlay are switched off (`noInkHighlight`).

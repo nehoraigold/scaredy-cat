@@ -30,8 +30,7 @@ Future<void> _pumpCard(
     width: 320,
     child: DividedCard(
       children: [
-        for (final (index, scare) in scares.indexed)
-          JumpScareTile(scare, followsDivider: index > 0),
+        for (final scare in scares) JumpScareTile(scare, showsTime: true),
       ],
     ),
   ),
@@ -140,9 +139,10 @@ void main() {
     await _pumpCard(tester, [for (var i = 0; i < 3; i++) _scare]);
     final rows = find.byType(JumpScareTile);
 
-    expect(tester.getSize(rows.at(0)).height, 62);
+    // The Movie card's heading puts a hairline above the first row too.
+    expect(tester.getSize(rows.at(0)).height, 61);
     expect(tester.getSize(rows.at(1)).height, 61);
-    expect(tester.getSize(find.byType(DividedCard)).height, 3 * 62);
+    expect(tester.getSize(find.byType(DividedCard)).height, 3 * 61 + 2);
     expect(
       tester.getBottomLeft(rows.at(2)).dy - tester.getBottomLeft(rows.at(1)).dy,
       62,
@@ -158,6 +158,23 @@ void main() {
       expect(rect.left, card.left);
       expect(rect.width, card.width);
     }
+  });
+
+  testWidgets('#422: without its time, a row shows and reads only the type, '
+      "in the time's look", (tester) async {
+    final semantics = tester.ensureSemantics();
+    await pumpComponent(tester, const JumpScareTile(_scare, showsTime: false));
+
+    expect(find.text('0:03:05'), findsNothing);
+    expect(find.bySemanticsLabel('Major'), findsOneWidget);
+    final type = find.text('Major');
+    expect(
+      tester.widget<Text>(type).style,
+      AppContentTypography.scareTime.copyWith(
+        color: appTheme(tester, type).colorScheme.onSurface,
+      ),
+    );
+    semantics.dispose();
   });
 
   testWidgets('AC-7: the row draws scareWarning at 24, the chevron at 20', (

@@ -43,7 +43,7 @@ double _bottomGap(WidgetTester tester, Finder finder) =>
 
 void main() {
   testWidgets('AC-20: header, stats, Watch Movie, hint, heading, then the '
-      'scare card, with each type counted', (tester) async {
+      'scare rows, with each type counted', (tester) async {
     await _open(tester, _withScares);
 
     final order = [
@@ -52,7 +52,7 @@ void main() {
       find.byType(PrimaryActionButton),
       find.text(MovieScreen.watchHint),
       find.byType(SectionHeading),
-      find.byType(DividedCard).last,
+      find.byType(JumpScareTile),
     ].map((finder) => _top(tester, finder)).toList();
     expect(order, [...order]..sort());
     expect(
