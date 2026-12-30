@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/app/scaredy_cat_app.dart';
+import 'package:scaredy_cat/domain/warning_destination.dart';
 import 'package:scaredy_cat/ui/navigation/glass_tab_bar.dart';
 import 'package:scaredy_cat/ui/screens/main_screen.dart';
 import 'package:scaredy_cat/ui/screens/settings_screen.dart';
@@ -17,6 +18,7 @@ import '../fakes/recording_haptic_device.dart';
 import '../fakes/recording_jump_scare_alert.dart';
 import '../fakes/recording_screen_wake_lock.dart';
 import '../fakes/recording_tap_feedback.dart';
+import '../fakes/recording_warning_test_sender.dart';
 import '../fakes/test_movie_list_sources.dart';
 
 ScaredyCatApp _app() => ScaredyCatApp(
@@ -27,6 +29,8 @@ ScaredyCatApp _app() => ScaredyCatApp(
   tapFeedback: RecordingTapFeedback(),
   backgroundWarningPermission: FakeBackgroundWarningPermission(),
   backgroundWarningScheduler: RecordingBackgroundWarningScheduler(),
+  warningTestSender: RecordingWarningTestSender(),
+  warningDestination: WarningDestination.none,
   createAppVisibility: FakeAppVisibility.new,
   createAutoEndTimer: FakeOneShotTimer.new,
   preferenceStore: InMemoryPreferenceStore(),

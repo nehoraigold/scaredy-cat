@@ -39,6 +39,12 @@ abstract final class AppSurfaceColors {
   /// About's body text.
   static const Color aboutBody = AppColors.aboutBody;
 
+  /// The warning test's secondary lines and help text, the same color as
+  /// the sheet body, and the badge behind a step's number. The number is
+  /// `secondary`.
+  static const Color testDetail = AppColors.sheetBody;
+  static const Color stepBadge = AppColors.stepBadge;
+
   /// The Material bottom sheet's own fill: none, so only the raised surface
   /// floating inside it draws.
   static const Color sheetFill = Colors.transparent;

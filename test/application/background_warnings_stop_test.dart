@@ -61,7 +61,7 @@ void main() {
     expect(rig.scheduler.calls, hasLength(callsAfterDispose));
   });
 
-  test('AC-14: 100 scares schedule only the 64 soonest', () {
+  test('AC-14: 100 scares schedule only the 63 soonest', () {
     final scareTimes = [for (var i = 1; i <= 100; i++) seconds(i * 10)];
     final rig = BackgroundWarningsRig(scareTimes);
     rig.playback.play();

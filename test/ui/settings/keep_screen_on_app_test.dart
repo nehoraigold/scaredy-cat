@@ -1,18 +1,17 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/application/keep_screen_on_preference.dart';
 import 'package:scaredy_cat/ui/screens/settings_area_screen/settings_save_error_card.dart';
 import 'package:scaredy_cat/ui/settings/display_motion_area.dart';
-import 'package:scaredy_cat/ui/settings/settings_platform.dart';
 
+import '../../fakes/settings_platforms.dart';
 import '../app_harness.dart';
 import '../watch_movie.dart';
 import 'keep_screen_on_harness.dart';
 
 const _platforms = {
-  'iOS': SettingsPlatform(platform: TargetPlatform.iOS, isWeb: false),
-  'Android': SettingsPlatform(platform: TargetPlatform.android, isWeb: false),
-  'web': SettingsPlatform(platform: TargetPlatform.android, isWeb: true),
+  'iOS': SettingsPlatforms.iOS,
+  'Android': SettingsPlatforms.android,
+  'web': SettingsPlatforms.web,
 };
 
 void main() {

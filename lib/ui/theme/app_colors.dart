@@ -5,6 +5,8 @@ import 'package:material_ui/material_ui.dart';
 /// get colors through [ColorScheme], which `AppColorScheme` builds from it,
 /// and gradients through `AppGradients`.
 abstract final class AppColors {
+  /// The native launch splash (`tool/splash/`) repeats this value, because
+  /// native files can't read Dart; a test fails until both change together.
   static const Color background = Color(0xFF08060C);
   static const Color surface = Color(0xFF190F28);
   static const Color surfaceHigh = Color(0xFF27173C);
@@ -102,4 +104,7 @@ abstract final class AppColors {
 
   /// About's body text.
   static const Color aboutBody = Color(0xFFE6DDF0);
+
+  /// The badge behind a warning test step's number: [accent] at 14%.
+  static const Color stepBadge = Color(0x24D4B5F7);
 }

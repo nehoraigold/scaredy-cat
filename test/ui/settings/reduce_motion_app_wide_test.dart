@@ -8,11 +8,11 @@ import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 import 'package:scaredy_cat/ui/settings/display_motion_area.dart';
 import 'package:scaredy_cat/ui/settings/settings_area_builders.dart';
 import 'package:scaredy_cat/ui/settings/settings_menu.dart';
-import 'package:scaredy_cat/ui/settings/settings_platform.dart';
 import 'package:scaredy_cat/ui/settings/warnings_area.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 
 import '../../fakes/scare_at.dart';
+import '../../fakes/settings_platforms.dart';
 import '../app_harness.dart';
 import '../navigation/switch_movie_harness.dart';
 import '../watch_movie.dart';
@@ -27,9 +27,9 @@ Future<void> _choose(WidgetTester tester, {required bool reduced}) async {
 }
 
 const _platforms = {
-  'iOS': SettingsPlatform(platform: TargetPlatform.iOS, isWeb: false),
-  'Android': SettingsPlatform(platform: TargetPlatform.android, isWeb: false),
-  'web': SettingsPlatform(platform: TargetPlatform.android, isWeb: true),
+  'iOS': SettingsPlatforms.iOS,
+  'Android': SettingsPlatforms.android,
+  'web': SettingsPlatforms.web,
 };
 
 void main() {

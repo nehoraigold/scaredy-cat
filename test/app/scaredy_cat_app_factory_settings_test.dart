@@ -6,9 +6,9 @@ import 'package:scaredy_cat/domain/build_info.dart';
 import 'package:scaredy_cat/ui/screens/settings_screen.dart';
 import 'package:scaredy_cat/ui/settings/settings_area_builders.dart';
 import 'package:scaredy_cat/ui/settings/settings_menu.dart';
-import 'package:scaredy_cat/ui/settings/settings_platform.dart';
 
 import '../fakes/movie_payloads.dart';
+import '../fakes/settings_platforms.dart';
 import '../ui/screens/about_screen_harness.dart';
 import 'startup_harness.dart';
 
@@ -68,10 +68,10 @@ void main() {
     );
   });
 
-  final platforms = {
-    'iOS': (platform: TargetPlatform.iOS, isWeb: false),
-    'android': (platform: TargetPlatform.android, isWeb: false),
-    'web': (platform: TargetPlatform.android, isWeb: true),
+  const platforms = {
+    'iOS': SettingsPlatforms.iOS,
+    'android': SettingsPlatforms.android,
+    'web': SettingsPlatforms.web,
   };
   for (final MapEntry(key: name, value: target) in platforms.entries) {
     testWidgets('AC-5: Settings shows the areas $name supports', (
@@ -79,7 +79,7 @@ void main() {
     ) async {
       final expected = SettingsMenu.of(
         settingsAreaBuilders,
-        SettingsPlatform(platform: target.platform, isWeb: target.isWeb),
+        target,
       ).areas.map((area) => area.title);
 
       await _app(platform: target.platform, isWeb: target.isWeb).start(tester);

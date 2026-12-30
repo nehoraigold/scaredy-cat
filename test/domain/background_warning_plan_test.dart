@@ -11,15 +11,15 @@ List<Duration> _offsets(int count) => [
 
 void main() {
   group('AC-13: BackgroundWarningPlan.times', () {
-    test('iOS allows 64 pending notifications', () {
-      expect(BackgroundWarningPlan.maxPending, 64);
+    test("#355 AC-6: 63 of iOS's 64 slots, one kept for the test", () {
+      expect(BackgroundWarningPlan.maxPending, 63);
     });
 
     test('nothing upcoming plans nothing', () {
       expect(BackgroundWarningPlan.times(const [], now: _now), isEmpty);
     });
 
-    for (final count in [63, 64]) {
+    for (final count in [62, 63]) {
       test('$count scares are all planned, at now plus each', () {
         final times = BackgroundWarningPlan.times(_offsets(count), now: _now);
 
@@ -27,11 +27,11 @@ void main() {
       });
     }
 
-    for (final count in [65, 200]) {
-      test('$count scares plan exactly the 64 soonest', () {
+    for (final count in [64, 70, 200]) {
+      test('#355 AC-6: $count scares plan exactly the 63 soonest', () {
         final times = BackgroundWarningPlan.times(_offsets(count), now: _now);
 
-        expect(times, [for (final offset in _offsets(64)) _now.add(offset)]);
+        expect(times, [for (final offset in _offsets(63)) _now.add(offset)]);
       });
     }
   });

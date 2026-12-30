@@ -43,6 +43,17 @@ void main() {
         expect(await newStore().readInt('missing'), isNull);
       });
 
+      test('#355 AC-15: a string written by one store is read by a new '
+          'one', () async {
+        await newStore().writeString('s', value: 'feltOnWatch');
+
+        expect(await newStore().readString('s'), 'feltOnWatch');
+      });
+
+      test('#355 AC-15: an unwritten string key reads as null', () async {
+        expect(await newStore().readString('missing'), isNull);
+      });
+
       test('AC-25: a removed key reads as null in a new store', () async {
         await newStore().writeBool('k', value: true);
 

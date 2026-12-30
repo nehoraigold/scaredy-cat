@@ -25,11 +25,11 @@ void main() {
     expect(inputs.decoder, isA<BackgroundMovieListDecoder>());
     expect(clock, isA<TimerPlaybackClock>());
     // Tests run with no --dart-define, so every define of ours is blank.
-    expect([
-      inputs.backendUrl,
-      inputs.commit,
-      inputs.builtAt,
-    ], everyElement(isEmpty));
+    expect(
+      [inputs.backendUrl, inputs.commit, inputs.builtAt, inputs.buildMode],
+      everyElement(isEmpty),
+      reason: '#373 AC-28: BUILD_MODE too',
+    );
   });
 
   test('#367 AC-8: fromPlatform takes the version the Flutter tool set', () {

@@ -112,13 +112,15 @@ Widgets in lib/ui/components/ take data and callbacks through their constructors
 
 Settings is a menu of SettingsAreas built once at startup by SettingsMenu.of from settingsAreaBuilders and the SettingsPlatform, and each area opens the shared SettingsAreaScreen; an area or setting never changes the menu or that screen, values persist only through the PreferenceStore built in ScaredyCatAppFactory, a failed read means the default, and a failed write reverts the value and is reported only through SettingsSaveStatus (why: #71, #247).
 
+A Settings area leaves out a background-warning row through SettingsPlatform.warningDestination, never by checking the platform (why: #356).
+
 A setting's state holder extends StoredChoice with its PreferenceFormat, the one implementation of the save contract and its load and save races (why: #250, #72).
 
 A setting's "follow the default" option (such as Auto) is stored as no value, through StoredChoice.choose(value: null) and PreferenceStore.remove, never as a third stored value, so earlier choices load unchanged (why: #305).
 
-A Settings row is a SettingsRow inside its section's DividedCard, the whole row is its only tap target, and an on/off setting draws SettingsSwitch, never Material's Switch (why: #203); a setting with more than two choices is a SettingsSelectorRow, whose ChoiceSelector options are its only tap targets (why: #305).
+A Settings row is a SettingsRow inside its section's DividedCard, the whole row is its only tap target, and an on/off setting draws SettingsSwitch, never Material's Switch (why: #203); a setting with more than two choices is a SettingsSelectorRow, whose ChoiceSelector options are its only tap targets (why: #305); a read-only row is a SettingsInfoRow and has no tap target (why: #373).
 
-The now-playing bar appears only through NowPlayingSlot, which AppShell shows above the navigation bar, and NowPlayingScreenFrame shows at the bottom of every pushed screen with no tab bar (another movie's Movie screen, every Settings area screen and About); the playing movie's screen never shows it (why: #70, #164, #247, #248, #298).
+The now-playing bar appears only through NowPlayingSlot, which AppShell shows above the navigation bar, and NowPlayingScreenFrame shows at the bottom of every pushed screen with no tab bar (another movie's Movie screen, every Settings area screen and About); the playing movie's screen and the warning test screen never show it (why: #70, #164, #247, #248, #298, #356).
 
 Movie search state lives only in MovieSearch; while it is open MovieSearchDock replaces AppShell's whole bottom bar, now-playing included, Back closes it, and closing clears the query (why: #200).
 
@@ -140,6 +142,8 @@ A list whose length comes from movie data is built lazily with slivers (DividedS
 
 The logo is drawn only by ScaredyCatLogo, the only file that imports flutter_svg, from the bundled assets/logo/ SVG that LogoExpression names, and it is always decorative; app icons are generated from tool/app_icon/ with flutter_launcher_icons and never edited by hand (why: #159).
 
+The launch splash is native only, generated from tool/splash/ with flutter_native_splash (never a runtime dependency, never edited by hand), and its colour is checked against AppColors.background by a test (why: #374).
+
 main() only runs ScaredyCatAppFactory.create(StartupInputs.fromPlatform()): the platform, the --dart-define values and the resources tests can't use for real reach the object graph only through StartupInputs, so tests build the same app main() runs (why: #358).
 
 The composition root injects a factory for each collaborator a state holder owns and disposes, so a remounted provider never receives a disposed instance (why: #18).
@@ -148,7 +152,9 @@ Platform side effects (time, haptics, network, storage) always sit behind a doma
 
 Movie payloads are decoded only through the MovieListDecoder injected into each reader; the app runs BackgroundMovieListDecoder, so decoding never blocks the UI thread on phones (why: #326).
 
-Background jump scare warnings go only through BackgroundWarningScheduler, which receives times and never scare data, and are pending only while the app is hidden and playing, so the foreground gets exactly one warning per scare; only LocalNotificationBackgroundWarnings uses the notification plugin (why: #141).
+Background jump scare warnings go only through BackgroundWarningScheduler, which receives times and never scare data, and are pending only while the app is hidden and playing, so the foreground gets exactly one warning per scare; only LocalNotificationBackgroundWarnings and LocalNotificationWarningTest use the notification plugin, through one shared NotificationPluginQueue, and the warning test has its own notification id that movie warnings never cancel (why: #141, #355).
+
+Where background warnings can arrive comes only from WarningRouting.destination, built once in the composition root; other code reads the injected WarningDestination and never checks the platform for it (why: #355).
 
 Which jump scares warn is decided only by ScareFilter, through PlaybackController.warningSchedule; the countdown, in-app and background warnings all read that schedule, never the movie's full one (why: #249).
 
@@ -192,6 +198,7 @@ Pressed states are drawn by PressedFill (through SilentTapTarget or PressedButto
 
 The card look comes only from AppCard, and a list is one DividedCard with hairline dividers, never a card per row (why: #201).
 A lazy list is one DividedSliverCard instead, the only other place that draws the card look: a lazy sliver can't sit inside RaisedSurface, so it paints AppCard.gradient, AppCard.borderRadius and AppCard.depth on a DecoratedSliver, with TopEdgeHighlightPainter on its first row (why: #326).
+An expandable card row is built only with ExpandableCardRow, which alone owns the toggle, its reduce-motion timing, the reveal into view and the row's one expanded-state node (why: #356).
 
 Movie, Ready, the timer, Settings area screens and About start with ScreenHeader, the only back button, which pops with Navigator.maybePop (why: #201, #247, #248). Only the timer replaces that through ScreenHeader.onBack, with Navigator.pop while its "…" menu is open, so "<" leaves in one tap while system Back closes the menu first (why: #312).
 
@@ -247,6 +254,8 @@ In backend builds the movie list on screen changes only through MovieListControl
 The movie list GET is conditional only through HttpMovieReader: it sends the saved payload's ETag (stored only after EntityTag.parse accepts it) as If-None-Match, and a 304 counts as a good download that keeps the saved bytes and ETag and re-dates the saved list (why: #293).
 
 Build info is build-time configuration parsed only by BuildInfoDefines into one BuildInfo provided at the root: the version only from pubspec.yaml via Flutter's appBuildName/appBuildNumber (never --build-name, --build-number or a define of our own), the commit and time from GIT_COMMIT and BUILD_TIME; an unset or invalid value shows as unknown and never fails startup, and only BuildInfoLines words it (why: #204, #367).
+
+Build mode is build-time configuration parsed only by BuildModeDefine: BUILD_MODE=dev is a dev build, blank is release, and any other value fails fast; it reaches the UI only through SettingsPlatform.buildMode, dev-only UI and behavior exist only in dev builds, and a release build's Settings never changes (why: #373).
 
 ### Target layers
 

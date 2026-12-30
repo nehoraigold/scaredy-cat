@@ -1,11 +1,16 @@
 import 'package:scaredy_cat/domain/background_warning_access.dart';
 import 'package:scaredy_cat/domain/background_warning_permission.dart';
 import 'package:scaredy_cat/domain/background_warning_scheduler.dart';
+import 'package:scaredy_cat/domain/warning_test_failure.dart';
+import 'package:scaredy_cat/domain/warning_test_sender.dart';
 
 /// Background warnings where the platform has none (web and desktop):
-/// always unsupported, and scheduling does nothing.
+/// always unsupported, scheduling does nothing, and a test can't be sent.
 class NoBackgroundWarnings
-    implements BackgroundWarningPermission, BackgroundWarningScheduler {
+    implements
+        BackgroundWarningPermission,
+        BackgroundWarningScheduler,
+        WarningTestSender {
   const NoBackgroundWarnings();
 
   @override
@@ -21,4 +26,10 @@ class NoBackgroundWarnings
 
   @override
   void cancelAll() {}
+
+  @override
+  Future<void> sendAt(DateTime time) async => throw const WarningTestNotSent();
+
+  @override
+  Future<void> cancel() async {}
 }

@@ -74,6 +74,6 @@ void main() {
         'screen and About)',
       ),
     );
-    expect(architecture, contains('#247, #248, #298)'));
+    expect(architecture, contains('#247, #248, #298, #356)'));
   });
 }
