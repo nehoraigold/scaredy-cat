@@ -7,13 +7,16 @@ import 'workflow_step.dart';
 const _fakeCommands = 'test/tooling/workflow_scripts/fake_bin';
 const _checkedOutFolder = '.github';
 
+/// A page that fails to load, after the pages before it were served.
+const Object? failedPage = null;
+
 /// Runs [step] in a new temporary folder, with the fake commands first on PATH.
 /// If its job has a checkout, the folder has this repository's `.github/`.
 ///
 /// [responses] maps a request (an API path with its query, `pr list`,
-/// `issue list` or `issue view 5`) to its pages. A request that isn't there
-/// fails. So does a `gh` command that starts with one of [failingCommands],
-/// such as `run rerun 7`.
+/// `issue list` or `issue view 5`) to its pages, which can end in a
+/// [failedPage]. A request that isn't there fails. So does a `gh` command that
+/// starts with one of [failingCommands], such as `run rerun 7`.
 Future<StepResult> runWorkflowStep(
   WorkflowStep step, {
   required Map<String, String> context,

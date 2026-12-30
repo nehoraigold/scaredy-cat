@@ -44,11 +44,12 @@ require_repository() {
   [[ -n "$repo" || -e "$folder/.github" ]] || fail "no --repo: $1"
 }
 
-# Like gh, serves only the first page without --paginate.
+# Like gh, serves only the first page without --paginate, and the pages before one that fails (null).
 pages_of() {
   jq -c --arg request "$1" --argjson all "$paginate" '
     if has($request) then .[$request] else error("no response for: \($request)") end
-    | if $all then .[] else .[0] end' "$folder/responses.json"
+    | if $all then .[] else .[0] end
+    | if . == null then error("failed page of: \($request)") else . end' "$folder/responses.json"
 }
 
 # Like gh, returns the newest matches first, up to the limit.

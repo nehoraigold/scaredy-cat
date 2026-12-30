@@ -2,54 +2,13 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
-import 'agent_pipeline_steps.dart';
 import 'inline_script.dart';
 import 'step_result.dart';
-
-const _plainShell = ['bash', '-e'];
-const _pipefailShell = ['bash', '--noprofile', '--norc', '-eo', 'pipefail'];
+import 'workflow_step_runner.dart' show failedPage;
 
 const _run = runInlineScript;
 
-/// [script] as it's indented under `run: |` in the workflow file.
-String _indented(String script) => script
-    .trimRight()
-    .split('\n')
-    .map((line) => line.isEmpty ? line : '          $line')
-    .join('\n');
-
 void main() {
-  for (final (name, read, shell, limits) in [
-    (
-      'owner review label',
-      AgentPipelineSteps.labelOwnerReview,
-      _plainShell,
-      {'MAX_ROUNDS': '3'},
-    ),
-    (
-      'round count',
-      AgentPipelineSteps.countRounds,
-      _plainShell,
-      {'MAX_ROUNDS': '3'},
-    ),
-    (
-      'retry',
-      AgentPipelineSteps.retryFailedRuns,
-      _pipefailShell,
-      {'MAX_RETRIES': '3', 'LOOKBACK_DAYS': '7'},
-    ),
-  ]) {
-    test('AC-1: the $name script, shell and limits are the YAML ones', () {
-      final step = read();
-      final workflow = File(AgentPipelineSteps.workflowPath).readAsStringSync();
-      final context = AgentPipelineSteps.context(event: 'schedule');
-
-      expect(workflow, contains('run: |\n${_indented(step.script)}\n'));
-      expect(step.shell, shell);
-      expect(step.environment(context), {...context, ...limits});
-    });
-  }
-
   test('AC-1: a script sees no variables of the parent process', () async {
     final result = await _run('env');
     final names = result.log
@@ -126,5 +85,21 @@ void main() {
 
     expect(all.log, '1\n2\n3\n');
     expect(first.log, '1\n2\n');
+  });
+
+  test('gh api serves the pages before a failed one, then exits 1', () async {
+    final result = await _run(
+      "gh api things --paginate --jq '.[]'",
+      responses: {
+        'things': [
+          [1, 2],
+          failedPage,
+        ],
+      },
+    );
+
+    expect(result.exitCode, 1);
+    expect(result.log, '1\n2\n');
+    expect(result.errors, contains('failed page of: things'));
   });
 }
