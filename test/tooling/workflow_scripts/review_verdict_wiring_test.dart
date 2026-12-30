@@ -3,12 +3,12 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yaml/yaml.dart';
 
+import 'agent_review_steps.dart';
 import 'agent_run_steps.dart';
 import 'reviewer.dart';
 import 'workflow_step.dart';
 import 'workflow_yaml.dart';
 
-const _reviewPath = '.github/workflows/agent-review.yml';
 const _agentAction = 'anthropics/claude-code-action@';
 const _input = 'approval_label';
 
@@ -24,13 +24,13 @@ YamlMap _agentStep() =>
 
 /// The `with:` values of every review job that runs an agent.
 Iterable<YamlMap> _reviewInputs() =>
-    WorkflowYaml.read(_reviewPath).jobs.values
+    WorkflowYaml.read(AgentReviewSteps.workflowPath).jobs.values
         .where((job) => job['uses'] == './${AgentRunSteps.workflowPath}')
         .map((job) => job['with'] as YamlMap);
 
 List<String> _resetLabels() {
   final step = WorkflowStep.read(
-    _reviewPath,
+    AgentReviewSteps.workflowPath,
     job: 'prepare',
     name: 'Reset approvals',
   );
@@ -102,7 +102,10 @@ void main() {
   });
 
   test('#416 AC-18: no other workflow passes a label', () {
-    const reviewWorkflows = {AgentRunSteps.workflowPath, _reviewPath};
+    const reviewWorkflows = {
+      AgentRunSteps.workflowPath,
+      AgentReviewSteps.workflowPath,
+    };
     final others = Directory('.github/workflows')
         .listSync()
         .whereType<File>()
