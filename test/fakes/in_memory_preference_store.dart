@@ -2,10 +2,12 @@ import 'package:scaredy_cat/domain/preference_store.dart';
 import 'package:scaredy_cat/domain/preference_store_failure.dart';
 
 /// Keeps preferences in a map. [failReads] and [failWrites] make the matching
-/// calls throw, as a broken device store would.
+/// calls throw, as a broken device store would, and [failingReads] only the
+/// reads of its keys.
 class InMemoryPreferenceStore implements PreferenceStore {
   final _values = <String, Object>{};
   bool failReads = false;
+  final failingReads = <String>{};
   bool failWrites = false;
 
   @override
@@ -38,7 +40,9 @@ class InMemoryPreferenceStore implements PreferenceStore {
   bool containsKey(String key) => _values.containsKey(key);
 
   Future<T?> _read<T>(String key) async {
-    if (failReads) throw const PreferenceReadFailure();
+    if (failReads || failingReads.contains(key)) {
+      throw const PreferenceReadFailure();
+    }
     return _values[key] as T?;
   }
 

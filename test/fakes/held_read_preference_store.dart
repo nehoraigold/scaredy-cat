@@ -14,7 +14,17 @@ class HeldReadPreferenceStore extends InMemoryPreferenceStore {
 
   @override
   Future<bool?> readBool(String key) async {
-    if (key == heldKey) await _released.future;
+    await _wait(key);
     return super.readBool(key);
+  }
+
+  @override
+  Future<int?> readInt(String key) async {
+    await _wait(key);
+    return super.readInt(key);
+  }
+
+  Future<void> _wait(String key) async {
+    if (key == heldKey) await _released.future;
   }
 }

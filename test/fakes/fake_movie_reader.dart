@@ -1,8 +1,11 @@
+import 'dart:async';
+
 import 'package:scaredy_cat/domain/movie.dart';
 import 'package:scaredy_cat/domain/movie_load_failure.dart';
 import 'package:scaredy_cat/domain/movie_reader.dart';
 
-/// Answers every `readAll()` immediately with the scripted outcome.
+/// Answers every `readAll()` with the scripted outcome: immediately, unless a
+/// test sets [held].
 class FakeMovieReader implements MovieReader {
   FakeMovieReader.returning(List<Movie> movies) : _movies = movies;
 
@@ -23,9 +26,13 @@ class FakeMovieReader implements MovieReader {
 
   void failNext(MovieLoadFailure failure) => _failure = failure;
 
+  /// When set, `readAll()` answers only once this completes.
+  Completer<void>? held;
+
   @override
   Future<List<Movie>> readAll() async {
     _callCount++;
+    if (held case final held?) await held.future;
     final failure = _failure;
     if (failure != null) throw failure;
     return _movies;

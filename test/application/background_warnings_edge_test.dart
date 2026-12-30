@@ -14,7 +14,7 @@ void main() {
     }
 
     expect(rig.scheduler.pending, isEmpty);
-    final calls = rig.scheduler.calls.skip(1).toList();
+    final calls = List.of(rig.scheduler.calls);
     expect(calls, hasLength(20));
     for (var i = 0; i < calls.length; i++) {
       expect(calls[i] == null, i.isOdd, reason: 'call $i');
