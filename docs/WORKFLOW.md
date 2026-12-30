@@ -101,6 +101,8 @@ When a PR opens or gets new commits, its approval labels are cleared and reviewe
 
 In addition, `claude-code-review.yml` runs `/code-review` and posts inline comments on line-level correctness bugs. The developer treats those like blocking review items, but they carry no approval label. Separately, the human can mention `@claude` in any comment for a one-off question or task (`claude.yml`).
 
+If a reviewer that should run doesn't start, the `require-reviews` job in `agent-review.yml` fails, so an unreviewed commit never looks green. The one case it can't see is a PR that changes the workflows its reviewers run (see "Platform changes").
+
 To skip the agent reviewers on a PR (for example the human's own workflow changes), add the `no-agent-review` label before it opens or before the next push.
 
 Each reviewer posts **one** comment. The header is `**[Role] Approved**` or `**[Role] Changes requested**`, followed by numbered, actionable items that cite `file:line`. Then the reviewer adds either `<role>-approved` (`qa-approved`, `arch-approved`, `design-approved`) or `changes-requested`.
