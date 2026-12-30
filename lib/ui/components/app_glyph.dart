@@ -27,6 +27,7 @@ enum AppGlyph {
   vibrate(ReadyGlyphPaths.vibrate, strokeWidth: 2),
   eyeOff(SettingsGlyphPaths.eyeOff, strokeWidth: 1.9),
   moon(SettingsGlyphPaths.moon, strokeWidth: 1.9),
+  wrench(SettingsGlyphPaths.wrench, strokeWidth: 1.9),
   refresh(MoviesGlyphPaths.refresh, strokeWidth: 2.2);
 
   const AppGlyph(this._build, {this.strokeWidth, this.viewBox = _square});
