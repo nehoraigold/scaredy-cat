@@ -21,9 +21,25 @@ People who are scared of horror movies can still watch them with friends, becaus
 ## Product principles
 
 1. **Usable in a dark theater.** It must be glanceable, low-brightness, silent and operable one-handed. Haptics come before visuals.
-2. **Never spoil the movie.** Spoiler-free is the default: during playback only the next scare shows (countdown, intensity), with no description, no future timestamps and no remaining count. The prep list is collapsed by default, shows no scare count, and keeps each description hidden until tapped. The user can turn spoiler-free off in Settings, which adds only the next scare's description.
+2. **The viewer decides how much to know.** Spoiler-free is a setting, off by default. On, the app tells the viewer only what they need to brace for the next scare. Off, it also shows counts, times and the next scare's description. Warnings are identical in both modes. See "Spoiler-free" below.
 3. **Trust comes from accuracy.** A warning that comes too late is worse than none. Staying in sync is a core feature, not a detail.
 4. **Simple first.** Every feature must justify the complexity it adds.
+
+## Spoiler-free
+
+What each screen should show once built (decided in #108):
+
+| Screen | On | Off (default) |
+|---|---|---|
+| Movies list | Title and year, no scare count. "No jump scares" still shows. | Adds the scare count |
+| Movie page | Poster, description and details, a rough scare level, and the scare list collapsed with no count | Exact counts instead of the scare level, and the list open |
+| Movie page, opened scare list | Intensity only, in order, each description hidden until tapped | Adds the time of each scare |
+| Ready | No scare information | Same |
+| Timer | Countdown to the next scare and its intensity | Adds the next scare's description, always visible, and tick marks for all scares on the ring |
+| Timer, while dragging the dot | Elapsed time only; the countdown returns on release | Live countdown and tick marks |
+| Now-playing bar | Countdown to the next scare | Same |
+| Warning notification | "Jump scare coming up" | Same |
+| Lock screen and watch | Countdown to the next scare and its intensity | Same, since other people can see these screens |
 
 ## Open questions (for the human)
 
