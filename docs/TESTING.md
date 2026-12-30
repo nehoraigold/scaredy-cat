@@ -44,6 +44,10 @@ Every golden is declared with `testGolden` (`test/ui/golden/golden_test_case.dar
 
 **Regenerating.** Only for an approved UI change, and only on Linux with the pinned Flutter, like CI: `flutter test --update-goldens test/ui/golden`. A failed comparison writes diff images to `test/ui/golden/failures/`, which git ignores.
 
+## Build modes
+
+A dev build (`--dart-define=BUILD_MODE=dev`) adds Settings › Developer; a release build (no define) doesn't. Tests build both modes through `StartupInputs(buildMode: ...)` (or `StartupHarness.buildMode`) and `SettingsPlatform(buildMode: ...)`, never `kReleaseMode`. The release Settings goldens must not change because of dev-only work; dev-only UI gets its own goldens (why: #373).
+
 ## Acceptance test cases
 
 At the `needs-test-plan` stage, QA writes numbered cases on the issue:
