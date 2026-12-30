@@ -6,11 +6,15 @@ import 'workflow_step.dart';
 
 const _fakeCommands = 'test/tooling/workflow_scripts/fake_bin';
 
+/// A page that fails to load, after the pages before it were served.
+const Object? failedPage = null;
+
 /// Runs [step] in a new temporary folder, with the fake commands first on PATH.
 ///
 /// [responses] maps a request (an API path with its query, or `pr list`) to its
-/// pages. A request that isn't there fails. So does a `gh` command that starts
-/// with one of [failingCommands], such as `run rerun 7`.
+/// pages, which can end in a [failedPage]. A request that isn't there fails. So
+/// does a `gh` command that starts with one of [failingCommands], such as
+/// `run rerun 7`.
 Future<StepResult> runWorkflowStep(
   WorkflowStep step, {
   required Map<String, String> context,
