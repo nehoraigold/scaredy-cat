@@ -44,7 +44,8 @@ Each part is planned in its own run once the parts before it have merged. **Neve
 
 ## PR review (every PR)
 
-Review structure and quality. QA covers the tests and `/code-review` covers line-level bugs, so don't repeat their work. Check:
+Review correctness, structure and quality. QA covers the tests, so don't repeat its work. Check:
+- **Correctness:** you're the only reviewer who looks for bugs in the code itself. Read every changed function together with its callers, and look for wrong conditions, off-by-one and boundary errors, unhandled nulls, state that goes stale across an `await`, missing disposal, and races between timers, streams and user input. Give the input or state that triggers each bug.
 - **Layering:** `ui → application → domain ← data`. Nothing imports from a layer it shouldn't.
 - **SOLID and DIP:** single responsibility, constructor injection, no new concrete dependencies, no singletons.
 - **Size and names:** functions of about 20 lines or fewer, files of about 150 lines or fewer, one public type per file, names that make comments unnecessary.
@@ -66,7 +67,7 @@ Scan `main` for rule violations, dependency updates, security issues and growing
 |---|---|---|
 | Dart/Flutter packages | `flutter pub outdated --json` | One issue for all minor and patch updates of direct dependencies. One issue per major upgrade, with its breaking changes (from the package changelog on pub.dev) summarized in the body, but **at most 2 new major-upgrade issues per week**, oldest major first. Label `needs-tech-plan`. |
 | Flutter SDK | Latest stable tag: `git ls-remote --tags --refs https://github.com/flutter/flutter \| grep -oE 'refs/tags/[0-9]+\.[0-9]+\.[0-9]+$' \| sed 's#refs/tags/##' \| sort -V \| tail -1`, compared with `flutter-version` in `.github/actions/setup-flutter/action.yml` | `Bump Flutter to X.Y.Z`. Label `needs-platform`. |
-| GitHub Actions | For each `uses: owner/repo@vN` in `.github/`, the latest release tag (`git ls-remote --tags --refs https://github.com/owner/repo`). Also check for runner deprecation warnings (for example the Node.js runtime) in recent run logs (`gh run view --log`). | One issue for all action bumps, with breaking input changes listed. Label `needs-platform`. |
+| GitHub Actions | Each `uses: owner/repo@<SHA> # vX.Y.Z` in `.github/` is pinned to the commit of the version in its comment. Compare that version with the latest release tag (`git ls-remote --tags --refs https://github.com/owner/repo`). Also check for runner deprecation warnings (for example the Node.js runtime) in recent run logs (`gh run view --log`). | One issue for all action bumps, with breaking input changes listed. Label `needs-platform`. |
 | Android and iOS build tooling | Gradle wrapper, Android Gradle Plugin and Kotlin versions under `android/`, and the minimum iOS version and CocoaPods under `ios/`, compared with what the pinned Flutter recommends | One issue per platform. Label `needs-tech-plan`. |
 
 Rules for every upgrade issue:

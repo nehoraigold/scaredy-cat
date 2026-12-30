@@ -14,7 +14,7 @@ on:
         required: true
       model:
         type: string
-        default: claude-sonnet-5-5
+        default: claude-sonnet-5-6
       max_turns:
         type: number
         default: 40
@@ -69,7 +69,7 @@ jobs:
       group: agent-${{ inputs.role }}-${{ github.event.issue.number || github.event.pull_request.number || github.run_id }}
       cancel-in-progress: ${{ inputs.cancel_in_progress }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           # Otherwise git keeps using this job's token, so agents push as github-actions[bot]. GitHub holds the runs
@@ -176,7 +176,7 @@ jobs:
 
       # The action's GitHub token expires after an hour. Past that, the agent can't push or open a PR,
       # so stop it while the run can still fail cleanly and be retried.
-      - uses: anthropics/claude-code-action@v1
+      - uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1.0.298
         if: steps.gate.outputs.go == 'true'
         timeout-minutes: 55
         with:

@@ -77,7 +77,7 @@ The architect's weekly sweep files these when a newer stable Flutter exists. Wor
 
 ### GitHub Actions upgrades
 
-Update every `uses:` reference to the new version in one commit, across all of `.github/`. Read each action's release notes for renamed or removed inputs, and adjust them. If the upgrade touches a workflow, the agent reviewers can't run on the PR (see step 5), so list each breaking change you handled in the PR body for the owner.
+Update every `uses:` reference to the new version in one commit, across all of `.github/`. Always pin the full commit SHA with the exact version in a comment (`owner/repo@<SHA> # vX.Y.Z`), because a tag can be moved to different code. Get the SHA from the release tag with `gh api repos/<owner>/<repo>/commits/<tag> --jq .sha`. Read each action's release notes for renamed or removed inputs, and adjust them. If the upgrade touches a workflow, the agent reviewers can't run on the PR (see step 5), so list each breaking change you handled in the PR body for the owner.
 
 ## 5. Push and open the PR
 
