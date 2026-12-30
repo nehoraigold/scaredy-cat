@@ -40,9 +40,13 @@ on:
       handoff_stalled:
         description: "'true' if the agent handed the issue on but left its claim, so the next stage may have skipped it."
         value: ${{ jobs.run.outputs.handoff_stalled }}
+      started:
+        description: "'true' if the checks passed and the agent was started. Empty if the job was skipped."
+        value: ${{ jobs.run.outputs.started }}
 
+# contents is read-only because agents push with the Claude app's own token, never with this one.
 permissions:
-  contents: write
+  contents: read
   pull-requests: write
   issues: write
   id-token: write
@@ -60,6 +64,7 @@ jobs:
     timeout-minutes: ${{ inputs.timeout_minutes }}
     outputs:
       handoff_stalled: ${{ steps.release.outputs.handoff_stalled }}
+      started: ${{ steps.gate.outputs.go }}
     concurrency:
       group: agent-${{ inputs.role }}-${{ github.event.issue.number || github.event.pull_request.number || github.run_id }}
       cancel-in-progress: ${{ inputs.cancel_in_progress }}
@@ -67,6 +72,9 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
+          # Otherwise git keeps using this job's token, so agents push as github-actions[bot]. GitHub holds the runs
+          # those pushes start until the owner approves them, and the actor check above then skips every reviewer.
+          persist-credentials: false
 
       - name: Claim next issue
         id: claim

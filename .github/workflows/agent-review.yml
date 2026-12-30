@@ -7,7 +7,7 @@ on:
     types: [opened, synchronize, reopened, ready_for_review]
 
 permissions:
-  contents: write
+  contents: read
   pull-requests: write
   issues: write
   id-token: write
@@ -64,3 +64,26 @@ jobs:
       setup_flutter: false
       cancel_in_progress: true
       task: Review PR #${{ github.event.pull_request.number }} as described in your PR review section.
+
+  # A skipped job counts as passed, so without this a PR that nobody reviewed would look green.
+  require-reviews:
+    needs: [prepare, qa, architecture, design]
+    if: ${{ !cancelled() && needs.prepare.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      QA_STARTED: ${{ needs.qa.outputs.started }}
+      ARCHITECTURE_STARTED: ${{ needs.architecture.outputs.started }}
+      DESIGN_STARTED: ${{ needs.design.outputs.started }}
+      TOUCHES_UI: ${{ needs.prepare.outputs.touches_ui }}
+    steps:
+      - name: Fail if a reviewer didn't start
+        run: |
+          missing=()
+          [[ "$QA_STARTED" == "true" ]] || missing+=("QA")
+          [[ "$ARCHITECTURE_STARTED" == "true" ]] || missing+=("architect")
+          [[ "$TOUCHES_UI" != "true" || "$DESIGN_STARTED" == "true" ]] || missing+=("designer")
+          if (( ${#missing[@]} > 0 )); then
+            echo "::error::These reviewers didn't start, so nobody reviewed their part of this commit: ${missing[*]}. See their jobs in this run for the reason."
+            exit 1
+          fi
