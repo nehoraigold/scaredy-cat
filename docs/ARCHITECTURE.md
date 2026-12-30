@@ -101,7 +101,7 @@ lib/
 test/architecture_test.dart enforces the dependency rule and a 150-line limit on every lib/ file; lib/ holds only domain/, data/, application/, ui/, app/ and main.dart, and only app/ and main.dart may import every layer (why: #18).
 
 Screens below the shell open as routes pushed on the root `Navigator`, never by swapping widgets in place, and bottom-navigation tabs are a list of `AppDestination`s, never a `switch` (why: #20).
-Screens are pushed only as ScreenSlideRoute, never MaterialPageRoute: it owns the push transition, its reduce-motion durations and the iOS edge swipe (EdgeSwipeBack), a screen that hands over to the one below pops with ScreenSlideRoute.popInPlace, and only a timer restored at launch cuts in (cutsIn) (why: #229, #402).
+Screens are pushed only as ScreenSlideRoute, never MaterialPageRoute: it owns the push transition, its reduce-motion durations and the iOS edge swipe (EdgeSwipeBack), and a screen that hands over to the one below pops with ScreenSlideRoute.popInPlace (why: #229). Only a timer restored at launch cuts in (cutsIn) (why: #402).
 Only the idle Movie header and Ready's share an element across a push, through ScreenHeader.sharedTag (a Hero per part with Flutter's default flight, which measures the header inside the route's slide, so it never follows it); no other route uses Hero (why: #278).
 Every bottom-navigation tab stays mounted in SwipeableTabPages, Offstage and with tickers off while fully off screen, so switching never loses a tab's state; only TabSlideController moves the tab position: a tab tap slides it over (only the search button cuts), a horizontal swipe moves it with the finger and settles by TabSwipeRelease; a tab is built lazily only if its own plan needs it (why: #67, #228, #375, #424).
 
