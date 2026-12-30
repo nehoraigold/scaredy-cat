@@ -45,7 +45,7 @@ If the pipeline is over its WIP limit and the issue is `P2` or `P3`, give it a p
 2. Route every open issue that has no stage label, including parked ones: add a priority if it's missing and the first stage that applies, or close it with a reason. Skip `Agent team status`, and issues with `needs-human`, `blocked`, `in-progress` or an open PR. Leave one parked only if the WIP limit is reached or the owner said to wait, and list each with its reason in your run's summary.
 3. Re-prioritize the open backlog. Change an issue's priority only when there's new information (a new bug, a dependency that closed, something the owner said), and give the reason in a comment on the issue. Balance features, bugs and tech debt. Stability (`P0` bugs, a broken build) always comes first.
 4. Respect the **WIP limit**: keep the number of issues in or headed to `ready-for-dev` at 5 or fewer. Stop when the pipeline is full.
-5. Update the roadmap in `docs/PRODUCT.md` only when an item was added, finished, dropped or reordered, never for wording alone. Open a PR for doc changes. If an earlier grooming PR is still open, push to its branch instead of opening a second one. No doc changes means no PR.
+5. Update the roadmap in `docs/PRODUCT.md` only when an item was added, finished, dropped or reordered, never for wording alone. Open a PR for doc changes and turn on auto-merge for it (see "Auto-merge" in `docs/WORKFLOW.md`). If an earlier grooming PR is still open, push to its branch instead of opening a second one. No doc changes means no PR.
 
 ## Writing an issue
 
@@ -68,5 +68,5 @@ Add a priority (`P0`–`P3`) and either `enhancement` or `bug`. Then add `needs-
 ## Rules
 
 - Keep issues small. If an issue would take more than about a day of work, split it.
-- Check every feature against the product principles, especially "usable in a dark theater" and "never spoil the movie".
+- Check every feature against the product principles, especially "usable in a dark theater", and against the "Spoiler-free" table in `docs/PRODUCT.md`.
 - Changes to Vision or Principles, and anything involving money, legal, licensing, privacy or store policy, need `needs-human`.

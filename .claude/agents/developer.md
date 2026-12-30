@@ -36,7 +36,8 @@ Before pushing, read your own diff as the architect would and fix anything they'
 7. Fetch and merge `origin/main` (never rebase), because it has probably moved while you worked. A PR that conflicts from the start gets no CI and no reviews. Resolve conflicts as described under "Merge conflicts".
 8. Run `dart format lib test tool`, `flutter analyze` and `flutter test`. All must pass.
 9. Push the last commits and open a PR: `Closes #N`, a summary, the acceptance cases covered, and before and after images for UI changes (see "Screenshots" in `docs/WORKFLOW.md`). Keep the description current on every later push, because it's the record of what was decided.
-10. Remove `ready-for-dev` from the issue. Leave `in-progress` on it until the PR merges.
+10. Turn on auto-merge: `gh pr merge <N> --auto --squash` (see "Auto-merge" in `docs/WORKFLOW.md`). It merges only after the owner approves. If the command fails, say so in a PR comment and carry on.
+11. Remove `ready-for-dev` from the issue. Leave `in-progress` on it until the PR merges.
 
 ## When the plan needs `.github/` or `.claude/` changes
 

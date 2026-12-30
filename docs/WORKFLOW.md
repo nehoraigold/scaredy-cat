@@ -101,7 +101,7 @@ When a PR opens or gets new commits, its approval labels are cleared and reviewe
 
 The human can also mention `@claude` in any comment for a one-off question or task (`claude.yml`).
 
-If a reviewer that should run doesn't start, the `require-reviews` job in `agent-review.yml` fails, so an unreviewed commit never looks green. The one case it can't see is a PR that changes the workflows its reviewers run (see "Platform changes").
+The `require-reviews` job in `agent-review.yml` fails if a reviewer that should run doesn't start or, on an agent PR, doesn't approve. So an unreviewed commit never looks green. The one case it can't see is a PR that changes the workflows its reviewers run (see "Platform changes").
 
 To skip the agent reviewers on a PR (for example the human's own workflow changes), add the `no-agent-review` label before it opens or before the next push.
 
@@ -126,7 +126,16 @@ Every push clears the approvals, so each reviewer looks again. To keep a PR from
 
 `changes-requested` sends the PR back to its author: the developer, or the platform engineer for PRs labeled `platform`. The author fixes every blocking item, applies the nits that are small and in scope, brings the PR description up to date, pushes, replies to the review comment listing what changed, and removes `changes-requested`.
 
-**A PR is ready for the human when** CI is green and it has every approval label that applies. Only the human merges.
+**A PR is ready for the human when** CI is green and it has every approval label that applies.
+
+### Auto-merge
+
+**The human's approval merges an agent PR.** The agent that opens a PR turns on auto-merge right after, with `gh pr merge <N> --auto --squash`. GitHub then merges the PR once the human has approved it and the required checks pass. One of those is `require-reviews`, which passes only when every reviewer that applies has approved the latest commit, so approving early is safe.
+
+- **A new push cancels the human's approval,** including a conflict fix. The human approves again after the new reviews.
+- **An agent turns it on, never a workflow.** A merge made with a workflow's own token doesn't start other workflows, so `agent-on-merge.yml` wouldn't run.
+- **Agents never approve a PR** and never use `--admin`.
+- **The human's own PRs** (including `platform` PRs) are merged by hand. So is an agent PR that the human wants to merge despite a failed `require-reviews`.
 
 ## Escalation: `needs-human`
 
