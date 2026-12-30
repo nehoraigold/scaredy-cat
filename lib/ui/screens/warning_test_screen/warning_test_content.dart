@@ -47,7 +47,7 @@ class WarningTestContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) =>
-      Semantics(liveRegion: true, child: _content());
+      Semantics(container: true, liveRegion: true, child: _content());
 
   Widget _content() => switch (step) {
     WarningTestStep.start => WarningTestStart(

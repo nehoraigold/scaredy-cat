@@ -41,7 +41,11 @@ class ThingsToCheck extends StatelessWidget {
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      const Padding(padding: _headingPadding, child: SectionHeading(heading)),
+      // Its own node, so the step's live region isn't heard as a heading.
+      Padding(
+        padding: _headingPadding,
+        child: Semantics(container: true, child: const SectionHeading(heading)),
+      ),
       DividedCard(
         children: [for (final check in FixChecks.of(destination)) _row(check)],
       ),
