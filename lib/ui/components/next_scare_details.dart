@@ -37,10 +37,10 @@ class NextScareDetails extends StatelessWidget {
   static double _descriptionGap(TimerVisibility visibility) =>
       visibility.showsIntensity ? AppSpacing.sm : AppSpacing.md;
 
-  // Rounded up because Flutter paints whole-pixel lines: a fraction less
+  // Rounded as Flutter rounds the lines it paints: at 2x text a fraction less
   // would make the space around the ring scroll by a hair.
   static double _lineHeight(TextScaler textScaler) =>
-      (textScaler.scale(_style.fontSize!) * _style.height!).ceilToDouble();
+      (textScaler.scale(_style.fontSize!) * _style.height!).roundToDouble();
 
   @override
   Widget build(BuildContext context) => Column(
