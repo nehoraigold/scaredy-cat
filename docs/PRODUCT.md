@@ -21,13 +21,13 @@ People who are scared of horror movies can still watch them with friends, becaus
 ## Product principles
 
 1. **Usable in a dark theater.** It must be glanceable, low-brightness, silent and operable one-handed. Haptics come before visuals.
-2. **The viewer decides how much to know.** Spoiler-free is a setting, off by default. On, the app tells the viewer only what they need to brace for the next scare. Off, it shows everything it knows. Warnings are identical in both modes. See "Spoiler-free" below.
+2. **The viewer decides how much to know.** Spoiler-free is a setting, off by default. On, the app tells the viewer only what they need to brace for the next scare. Off, it also shows counts, times and the next scare's description. Warnings are identical in both modes. See "Spoiler-free" below.
 3. **Trust comes from accuracy.** A warning that comes too late is worse than none. Staying in sync is a core feature, not a detail.
 4. **Simple first.** Every feature must justify the complexity it adds.
 
 ## Spoiler-free
 
-What each screen shows (decided in #108):
+What each screen should show once built (decided in #108):
 
 | Screen | On | Off (default) |
 |---|---|---|
