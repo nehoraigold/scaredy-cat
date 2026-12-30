@@ -5,30 +5,31 @@ import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
-/// The visible row of a `JumpScareTile`: the type's glyph, the time and the
-/// type label, then [trailing]. Decoration only: the tile carries the
-/// button and its label.
+/// The visible row of a `JumpScareTile`: the type's glyph, the time if there
+/// is one and the type label, then [trailing]. Decoration only: the tile
+/// carries the button and its label.
 class JumpScareRow extends StatelessWidget {
   const JumpScareRow({
     required this.style,
     required this.time,
     required this.trailing,
-    this.followsDivider = false,
     super.key,
   });
 
   final JumpScareTypeStyle style;
-  final String time;
+
+  /// Null leaves the time out, and the type label takes on its look.
+  final String? time;
   final Widget trailing;
 
-  /// See `JumpScareTile.followsDivider`.
-  final bool followsDivider;
+  // Every row sits under a hairline, which the mockup's row height counts.
+  static const double _minHeight = AppSizes.scareRowHeight - AppSizes.hairline;
 
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     return ConstrainedBox(
-      constraints: BoxConstraints(minHeight: _minHeight),
+      constraints: const BoxConstraints(minHeight: _minHeight),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: AppSpacing.rowStart),
         child: Row(
@@ -47,27 +48,23 @@ class JumpScareRow extends StatelessWidget {
     );
   }
 
-  double get _minHeight => followsDivider
-      ? AppSizes.scareRowHeight - AppSizes.hairline
-      : AppSizes.scareRowHeight;
-
   // A wrap, so at large text the type moves under the time instead of
   // squeezing either one.
-  Widget _timeAndType(ColorScheme colors) => Wrap(
-    spacing: AppSpacing.scareRowGap,
-    crossAxisAlignment: WrapCrossAlignment.center,
-    children: [
-      Text(
-        time,
-        softWrap: false,
-        style: AppContentTypography.scareTime.copyWith(color: colors.onSurface),
-      ),
-      Text(
-        style.label,
-        style: AppContentTypography.scareType.copyWith(
-          color: colors.onSurfaceVariant,
-        ),
-      ),
-    ],
-  );
+  Widget _timeAndType(ColorScheme colors) {
+    final time = this.time;
+    final leading = AppContentTypography.scareTime.copyWith(
+      color: colors.onSurface,
+    );
+    final secondary = AppContentTypography.scareType.copyWith(
+      color: colors.onSurfaceVariant,
+    );
+    return Wrap(
+      spacing: AppSpacing.scareRowGap,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        if (time != null) Text(time, softWrap: false, style: leading),
+        Text(style.label, style: time == null ? leading : secondary),
+      ],
+    );
+  }
 }

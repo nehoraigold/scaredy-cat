@@ -13,6 +13,7 @@ import 'package:scaredy_cat/domain/haptic_device.dart';
 import 'package:scaredy_cat/domain/jump_scare.dart';
 import 'package:scaredy_cat/domain/jump_scare_type.dart';
 import 'package:scaredy_cat/domain/scare_filter.dart';
+import 'package:scaredy_cat/domain/scare_visibility.dart';
 import 'package:scaredy_cat/domain/tap_feedback.dart';
 import 'package:scaredy_cat/domain/warning_destination.dart';
 
@@ -75,6 +76,7 @@ Future<PlaybackController> pumpInMaterialApp(
           value: FakeBackgroundWarningPermission(),
         ),
         Provider<WarningDestination>.value(value: WarningDestination.none),
+        Provider<ScareVisibility>.value(value: ScareVisibility.everything),
         ChangeNotifierProvider(
           create: (_) => WarningTestResultPreference(InMemoryPreferenceStore()),
         ),

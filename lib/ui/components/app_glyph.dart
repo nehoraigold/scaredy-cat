@@ -25,7 +25,7 @@ enum AppGlyph {
   scareWarning(GlyphPaths.scareWarning, strokeWidth: 1.9),
   bell(ReadyGlyphPaths.bell, strokeWidth: 1.8),
   vibrate(ReadyGlyphPaths.vibrate, strokeWidth: 2),
-  eyeOff(SettingsGlyphPaths.eyeOff, strokeWidth: 1.9),
+  gear(SettingsGlyphPaths.gear, strokeWidth: 1.9),
   moon(SettingsGlyphPaths.moon, strokeWidth: 1.9),
   wrench(SettingsGlyphPaths.wrench, strokeWidth: 1.9),
   refresh(MoviesGlyphPaths.refresh, strokeWidth: 2.2);

@@ -8,14 +8,16 @@ import 'package:scaredy_cat/ui/components/reveal_transition.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 
 /// A row in a card that shows its [body] when tapped and hides it when
-/// tapped again. It starts closed. Screen readers hear one button with its
-/// expanded state and [semanticsLabel], so the header's glyphs are never
-/// read out.
+/// tapped again. Screen readers hear one button with its expanded state and
+/// [semanticsLabel], so the header's glyphs are never read out.
 class ExpandableCardRow extends StatefulWidget {
   const ExpandableCardRow({
     required this.semanticsLabel,
     required this.header,
     required this.body,
+    this.isHeading = false,
+    this.startsOpen = false,
+    this.revealsWhenOpened = true,
     super.key,
   });
 
@@ -25,15 +27,26 @@ class ExpandableCardRow extends StatefulWidget {
   final Widget Function(Widget chevron) header;
   final Widget body;
 
+  /// Whether screen readers also hear the row as a heading.
+  final bool isHeading;
+
+  /// Read once, when the row is first built. Starting open never scrolls.
+  final bool startsOpen;
+
+  /// Whether the row scrolls itself into view each time a tap opens it.
+  final bool revealsWhenOpened;
+
   @override
   State<ExpandableCardRow> createState() => _ExpandableCardRowState();
 }
 
 class _ExpandableCardRowState extends State<ExpandableCardRow>
     with SingleTickerProviderStateMixin {
-  late final AnimationController _expansion = AnimationController(vsync: this)
-    ..addStatusListener(_onExpansionStatus);
-  bool _isExpanded = false;
+  late bool _isExpanded = widget.startsOpen;
+  late final AnimationController _expansion = AnimationController(
+    vsync: this,
+    value: _isExpanded ? 1 : 0,
+  )..addStatusListener(_onExpansionStatus);
 
   // Reruns when reduce motion changes, so the next toggle follows it.
   @override
@@ -58,7 +71,7 @@ class _ExpandableCardRowState extends State<ExpandableCardRow>
   // The status completes during the tick, before that frame lays out the
   // full height, so the reveal waits for the frame to finish.
   void _onExpansionStatus(AnimationStatus status) {
-    if (!status.isCompleted) return;
+    if (!status.isCompleted || !widget.revealsWhenOpened) return;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted && _isExpanded) revealInScrollView(context);
     });
@@ -71,6 +84,7 @@ class _ExpandableCardRowState extends State<ExpandableCardRow>
     children: [
       Semantics(
         button: true,
+        header: widget.isHeading,
         expanded: _isExpanded,
         label: widget.semanticsLabel,
         onTap: _toggle,
