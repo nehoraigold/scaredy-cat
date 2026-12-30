@@ -12,7 +12,10 @@ void main() {
     tester,
   ) async {
     final calls = PlatformCallRecorder.start(tester);
-    await pumpInMaterialApp(tester, JumpScareTile(scareAt(seconds(65))));
+    await pumpInMaterialApp(
+      tester,
+      JumpScareTile(scareAt(seconds(65)), showsTime: true),
+    );
 
     await tester.tap(find.byType(JumpScareTile));
     await tester.pumpAndSettle();

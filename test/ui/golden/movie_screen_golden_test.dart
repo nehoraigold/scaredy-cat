@@ -47,7 +47,8 @@ Future<AppHarness> _openMovie(WidgetTester tester, [Movie? movie]) async {
 
 void main() {
   testGolden(
-    '#104 AC-24, AC-5, E-10: idle, summary, Watch, hint and collapsed tiles',
+    '#104 AC-24, AC-5, E-10, #422 AC-35: idle with spoiler-free off: summary, '
+    'Watch, hint and an open list of collapsed tiles',
     goldenFile: 'goldens/movie_screen_idle.png',
     subject: _screen,
     pumpState: (tester) async {

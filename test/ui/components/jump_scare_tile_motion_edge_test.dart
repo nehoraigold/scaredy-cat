@@ -124,7 +124,7 @@ void main() {
     // The Movie screen scrolls its scare list, as this does.
     await pumpComponent(
       tester,
-      SingleChildScrollView(child: JumpScareTile(long)),
+      SingleChildScrollView(child: JumpScareTile(long, showsTime: true)),
       textScale: 2,
     );
 

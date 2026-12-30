@@ -47,6 +47,6 @@ final mockupSettingsMenu = SettingsMenu([
     glyph: AppGlyph.vibrate,
     summary: '3 s before · All scares',
   ),
-  sampleArea('Spoilers', glyph: AppGlyph.eyeOff, summary: 'Spoiler-free'),
+  sampleArea('Spoilers', glyph: AppGlyph.gear, summary: 'Spoiler-free'),
   mockupDisplayArea,
 ]);

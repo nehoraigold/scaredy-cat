@@ -31,7 +31,11 @@ final _doorSlamTime = formatDuration(_doorSlam.time);
 Future<void> _pumpTiles(WidgetTester tester, List<JumpScare> scares) =>
     pumpInMaterialApp(
       tester,
-      Column(children: [for (final scare in scares) JumpScareTile(scare)]),
+      Column(
+        children: [
+          for (final scare in scares) JumpScareTile(scare, showsTime: true),
+        ],
+      ),
     );
 
 Future<void> _tap(WidgetTester tester, String text) async {
@@ -150,7 +154,7 @@ void main() {
   testWidgets('AC-9: JumpScareTile', (tester) async {
     await expectRendersCleanly(
       tester,
-      JumpScareTile(testMovie.jumpScares.first),
+      JumpScareTile(testMovie.jumpScares.first, showsTime: true),
       find.text('0:00:05'),
     );
   });

@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/ui/settings/developer_area.dart';
 import 'package:scaredy_cat/ui/settings/display_motion_area.dart';
+import 'package:scaredy_cat/ui/settings/general_area.dart';
 import 'package:scaredy_cat/ui/settings/settings_area.dart';
 import 'package:scaredy_cat/ui/settings/settings_area_builder.dart';
 import 'package:scaredy_cat/ui/settings/settings_area_builders.dart';
@@ -101,9 +102,10 @@ void main() {
     expect(SettingsMenu.empty.areas, isEmpty);
   });
 
-  test('#225 E-9, #72 AC-35, #373 AC-16: the app ships Warnings, then '
-      'Display & Motion, then Developer', () {
+  test('#225 E-9, #72 AC-35, #373 AC-16, #422: the app ships General, then '
+      'Warnings, then Display & Motion, then Developer', () {
     expect(settingsAreaBuilders, [
+      GeneralArea.build,
       WarningsArea.build,
       DisplayMotionArea.build,
       DeveloperArea.build,

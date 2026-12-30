@@ -8,29 +8,23 @@ import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
-/// One jump scare as a row in the Movie card: its type and time, with the
-/// description hidden until tapped so the list never spoils the movie.
-///
-/// [followsDivider] is true for every row under a hairline. The mockup's
-/// rows are 62 tall counting that line, so these rows give it 1 dp back.
+/// One jump scare as a row in the Movie card: its type, and its time when
+/// [showsTime], with the description hidden until tapped so the list never
+/// spoils the movie. A hidden time isn't read out either.
 class JumpScareTile extends StatelessWidget {
-  const JumpScareTile(this.jumpScare, {this.followsDivider = false, super.key});
+  const JumpScareTile(this.jumpScare, {required this.showsTime, super.key});
 
   final JumpScare jumpScare;
-  final bool followsDivider;
+  final bool showsTime;
 
   @override
   Widget build(BuildContext context) {
     final style = JumpScareTypeStyle.of(jumpScare.type);
-    final time = formatDuration(jumpScare.time);
+    final time = showsTime ? formatDuration(jumpScare.time) : null;
     return ExpandableCardRow(
-      semanticsLabel: '$time, ${style.label}',
-      header: (chevron) => JumpScareRow(
-        style: style,
-        time: time,
-        followsDivider: followsDivider,
-        trailing: chevron,
-      ),
+      semanticsLabel: [?time, style.label].join(', '),
+      header: (chevron) =>
+          JumpScareRow(style: style, time: time, trailing: chevron),
       body: _description(context),
     );
   }

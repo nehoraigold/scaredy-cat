@@ -169,7 +169,7 @@ Severity and state are never color alone: they always come with a label or an ic
   Motion is reduced when the in-app Reduce motion value is on: the user's On or Off or, with Auto (the default), the system Reduce Motion / Remove animations value.
   It is applied once at the app root by overriding the `MediaQuery` values `AppMotion.isReduced` reads; no widget reads the setting itself.
   Reduce motion never changes the vibration at scares.
-  **Haptics:** at each scare, plus a light tap on play/pause, the adjust-time buttons and Watch Movie (one per accepted tap, whether Ready or the Switch movie sheet opens; the sheet's buttons add none; no sound anywhere; the iOS background warning plays a bundled silent sound so that it vibrates; Start has no haptic).
+  **Haptics:** at each scare, plus a light tap on play/pause, the adjust-time buttons, Watch Movie and the Spoiler-free switch (#422) (one per accepted tap, whether Ready or the Switch movie sheet opens; the sheet's buttons and every other setting add none; no sound anywhere; the iOS background warning plays a bundled silent sound so that it vibrates; Start has no haptic).
 - **Icons:** redesigned widgets use `AppGlyph`s only.
   Jump scare types use the `scareWarning` glyph in the type's color (`error` major, `secondary` minor, `onSurfaceVariant` unknown), always beside the type's label; the mockups draw only Minor, so the other types reuse its glyph.
 

@@ -6,6 +6,7 @@ import 'package:scaredy_cat/application/movie_selection.dart';
 import 'package:scaredy_cat/application/playback_controller.dart';
 import 'package:scaredy_cat/application/session_ownership.dart';
 import 'package:scaredy_cat/domain/movie.dart';
+import 'package:scaredy_cat/domain/scare_visibility.dart';
 import 'package:scaredy_cat/domain/tap_feedback.dart';
 import 'package:scaredy_cat/ui/components/screen_background.dart';
 import 'package:scaredy_cat/ui/components/switch_movie_sheet.dart';
@@ -34,24 +35,26 @@ class MovieScreen extends StatelessWidget {
       selected: playing,
       status: playback.status,
     );
-    if (ownership == SessionOwnership.own) {
-      return LeaveOnSessionEnd(
-        movie: movie,
-        child: Scaffold(
-          body: ScreenBackground(
-            gradient: AppGradients.timerBackground,
-            child: SafeArea(child: MovieTimerLayout(movie.title, playback)),
-          ),
-        ),
-      );
-    }
+    if (ownership == SessionOwnership.own) return _timer(playback);
+    final visibility = context.watch<ScareVisibility>().moviePage;
     return NowPlayingScreenFrame.scrollAwareFade(
       builder: (_) => MovieIdleLayout(
         movie,
+        visibility: visibility,
         onWatch: () => unawaited(_watch(context, ownership, playing)),
       ),
     );
   }
+
+  Widget _timer(PlaybackController playback) => LeaveOnSessionEnd(
+    movie: movie,
+    child: Scaffold(
+      body: ScreenBackground(
+        gradient: AppGradients.timerBackground,
+        child: SafeArea(child: MovieTimerLayout(movie.title, playback)),
+      ),
+    ),
+  );
 
   // Browsing never touches playback, so replacing a session that is still
   // running needs the viewer's say-so first.
