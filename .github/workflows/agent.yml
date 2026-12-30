@@ -162,6 +162,8 @@ jobs:
       # Inline on purpose: a branch can change scripts and actions, but not this file.
       # Only the platform engineer (the owner's own PRs labeled `platform`) may change .github/ or .claude/,
       # and agents run on such PRs only as reviewers, never as the developer.
+      # The request is on its own line, so its failure fails the step instead of looking like "no protected files".
+      # Not gh pr diff, which always fails above 300 files.
       - name: Check protected paths
         id: protected
         if: github.event.pull_request.number
@@ -173,7 +175,8 @@ jobs:
           IS_PLATFORM_PR: ${{ contains(github.event.pull_request.labels.*.name, 'platform') }}
           ROLE: ${{ inputs.role }}
         run: |
-          if ! gh pr diff "$PR" --repo "$GITHUB_REPOSITORY" --name-only | grep -qE '^\.(github|claude)/'; then
+          files=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR/files?per_page=100" --paginate --jq '.[].filename')
+          if ! grep -qE '^\.(github|claude)/' <<< "$files"; then
             exit 0
           fi
           if [[ "$AUTHOR" == "$OWNER" && "$IS_PLATFORM_PR" == "true" && "$ROLE" != "developer" ]]; then
