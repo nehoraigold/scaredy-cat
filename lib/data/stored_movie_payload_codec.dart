@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:scaredy_cat/data/utc_timestamp.dart';
 import 'package:scaredy_cat/domain/stored_movie_payload.dart';
 
 /// The one home of the saved movie payload format: a header line
@@ -29,22 +30,16 @@ final class StoredMoviePayloadCodec {
     return StoredMoviePayload(
       bytes: stored.sublist(headerEnd + 1),
       apiVersion: header.first,
-      savedAt: _parseUtc(header[1]),
+      savedAt: UtcTimestamp.parse(header[1]),
       entityTag: header.length == 3 ? _nonEmpty(header.last) : null,
     );
   }
 
   List<String> _headerFields(StoredMoviePayload payload) => [
     payload.apiVersion,
-    payload.savedAt.toUtc().toIso8601String(),
+    UtcTimestamp.format(payload.savedAt),
     ?payload.entityTag,
   ];
-
-  DateTime _parseUtc(String text) {
-    final savedAt = DateTime.parse(text);
-    if (!savedAt.isUtc) throw const FormatException('savedAt is not UTC');
-    return savedAt;
-  }
 
   String _nonEmpty(String tag) {
     if (tag.isEmpty) throw const FormatException('Empty entity tag');
