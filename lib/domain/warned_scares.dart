@@ -2,18 +2,22 @@ import 'package:scaredy_cat/domain/due_jump_scare.dart';
 import 'package:scaredy_cat/domain/jump_scare.dart';
 import 'package:scaredy_cat/domain/jump_scare_schedule.dart';
 
-/// Which jump scares have had their warning: every one at or before
-/// [through]. A scare warns its lead time before it, so [through] runs ahead
-/// of playback by the lead.
+/// Which jump scares the app no longer warns about: every one at or before
+/// [through], and those a notification warns about instead. A scare warns its
+/// lead time before it, so [through] runs ahead of playback by the lead.
 final class WarnedScares {
-  const WarnedScares._(this.through);
+  const WarnedScares._(this.through, this.byNotification);
 
-  static const none = WarnedScares._(DueJumpScare.beforeStart);
+  static const none = WarnedScares._(DueJumpScare.beforeStart, {});
 
   final Duration through;
 
+  /// The times of the scares that notifications warn, or have warned, about.
+  final Set<Duration> byNotification;
+
   /// The scare to warn about at [position] with [lead], and the state after
-  /// it, with through = max(through, position + lead).
+  /// it, with through = max(through, position + lead). A scare left to a
+  /// notification is never due.
   ({JumpScare? due, WarnedScares next}) check(
     JumpScareSchedule schedule, {
     required Duration position,
@@ -21,7 +25,7 @@ final class WarnedScares {
   }) {
     final upTo = position + lead;
     final due = DueJumpScare.find(
-      schedule,
+      schedule.where(_isLeftToApp),
       after: through,
       upTo: upTo,
       position: position,
@@ -34,23 +38,34 @@ final class WarnedScares {
   WarnedScares movedForwardTo(Duration position) => _atLeast(position);
 
   /// After moving back to [position]: through = min(through, position +
-  /// lead), so scares whose warning point is after [position] warn again.
+  /// lead), so scares whose warning point is after [position] warn again,
+  /// even those a notification already warned about.
   WarnedScares movedBackTo(Duration position, {required Duration lead}) {
     final limit = position + lead;
-    return limit < through ? WarnedScares._(limit) : this;
+    return WarnedScares._(
+      limit < through ? limit : through,
+      Set.unmodifiable(byNotification.where((time) => time <= limit)),
+    );
   }
 
-  /// Time from [elapsed] to the warning of each scare after [through],
-  /// soonest first: scare.time - lead - elapsed.
+  /// Leaves the scares at exactly [scareTimes] to notifications, replacing
+  /// the earlier set.
+  WarnedScares withNotifications(Set<Duration> scareTimes) =>
+      WarnedScares._(through, Set.unmodifiable(scareTimes));
+
+  /// Time from [elapsed] to the warning of each scare after [through] that
+  /// isn't left to a notification, soonest first: scare.time - lead - elapsed.
   List<Duration> timesUntilWarnings(
     JumpScareSchedule schedule, {
     required Duration elapsed,
     required Duration lead,
   }) => schedule.inTimeOrder
-      .where((scare) => scare.time > through)
+      .where((scare) => scare.time > through && _isLeftToApp(scare))
       .map((scare) => scare.time - lead - elapsed)
       .toList(growable: false);
 
+  bool _isLeftToApp(JumpScare scare) => !byNotification.contains(scare.time);
+
   WarnedScares _atLeast(Duration time) =>
-      time > through ? WarnedScares._(time) : this;
+      time > through ? WarnedScares._(time, byNotification) : this;
 }

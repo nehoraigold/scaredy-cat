@@ -16,4 +16,12 @@ abstract final class BackgroundWarningPlan {
       .take(maxPending)
       .map(now.add)
       .toList(growable: false);
+
+  /// Whether a warning scheduled for [time] has fired by [now]. Compares
+  /// whole seconds, because that is when a warning fires.
+  static bool hasFired(DateTime time, {required DateTime now}) =>
+      _wholeSeconds(now) >= _wholeSeconds(time);
+
+  static int _wholeSeconds(DateTime time) =>
+      time.microsecondsSinceEpoch ~/ Duration.microsecondsPerSecond;
 }

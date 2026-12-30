@@ -11,8 +11,8 @@ import 'package:scaredy_cat/domain/warning_destination.dart';
 import 'package:scaredy_cat/domain/warning_routing.dart';
 import 'package:scaredy_cat/domain/warning_test_sender.dart';
 
-/// Picks how this platform warns while the app is hidden: notifications on
-/// Android and iOS phones, nothing on the web or desktop. Every port shares
+/// Picks how this platform warns while the app is not in use: notifications
+/// on Android and iOS phones, nothing on the web or desktop. Every port shares
 /// one plugin queue, and where warnings arrive is decided here, once.
 abstract final class BackgroundWarningsFactory {
   static ({

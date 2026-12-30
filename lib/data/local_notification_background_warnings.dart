@@ -51,18 +51,43 @@ class LocalNotificationBackgroundWarnings
   }, onFailure: BackgroundWarningAccess.denied);
 
   @override
-  void scheduleAt(List<DateTime> times) => _runLater((plugin) async {
-    await _cancelMovieWarnings(plugin);
-    final earliest = _now().add(minimumLead);
-    final ids = WarningNotificationIds.movieIds;
-    for (final (index, time) in times.take(ids.length).indexed) {
-      if (time.isBefore(earliest)) continue;
-      await JumpScareNotification.schedule(plugin, id: ids[index], time: time);
-    }
-  });
+  Future<Set<DateTime>> scheduleAt(List<DateTime> times) =>
+      _queue.run((plugin) async {
+        await _cancelMovieWarnings(plugin);
+        if (!await _permissions.isGranted()) return const {};
+        final earliest = _now().add(minimumLead);
+        final inTime = times
+            .take(WarningNotificationIds.movieIds.length)
+            .where((time) => !time.isBefore(earliest))
+            .toList(growable: false);
+        await _scheduleAllOrNone(plugin, inTime);
+        return inTime.toSet();
+      }, onFailure: const {});
 
   @override
-  void cancelAll() => _runLater(_cancelMovieWarnings);
+  void cancelAll() =>
+      unawaited(_queue.run(_cancelMovieWarnings, onFailure: null));
+
+  // After a failure the app warns about every scare and the queue makes no
+  // more calls, so the warnings already scheduled must be cancelled here.
+  static Future<void> _scheduleAllOrNone(
+    FlutterLocalNotificationsPlugin plugin,
+    List<DateTime> times,
+  ) async {
+    final ids = WarningNotificationIds.movieIds;
+    try {
+      for (final (index, time) in times.indexed) {
+        await JumpScareNotification.schedule(
+          plugin,
+          id: ids[index],
+          time: time,
+        );
+      }
+    } on Object {
+      await _cancelMovieWarnings(plugin);
+      rethrow;
+    }
+  }
 
   Future<BackgroundWarningAccess> _readAccess() async {
     if (await _permissions.isGranted()) return BackgroundWarningAccess.allowed;
@@ -80,8 +105,4 @@ class LocalNotificationBackgroundWarnings
       await plugin.cancel(id: id);
     }
   }
-
-  void _runLater(
-    Future<void> Function(FlutterLocalNotificationsPlugin plugin) action,
-  ) => unawaited(_queue.run(action, onFailure: null));
 }

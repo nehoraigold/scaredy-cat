@@ -11,6 +11,7 @@ import 'package:scaredy_cat/application/movie_search.dart';
 import 'package:scaredy_cat/application/movie_selection.dart';
 import 'package:scaredy_cat/application/playback_controller.dart';
 import 'package:scaredy_cat/application/session_auto_end.dart';
+import 'package:scaredy_cat/domain/app_use.dart';
 import 'package:scaredy_cat/domain/app_visibility.dart';
 import 'package:scaredy_cat/domain/background_warning_permission.dart';
 import 'package:scaredy_cat/domain/background_warning_scheduler.dart';
@@ -46,6 +47,7 @@ class ScaredyCatApp extends StatelessWidget {
     required this.warningTestSender,
     required this.warningDestination,
     required this.createAppVisibility,
+    required this.createAppUse,
     required this.createAutoEndTimer,
     required this.preferenceStore,
     required this.screenWakeLock,
@@ -68,9 +70,11 @@ class ScaredyCatApp extends StatelessWidget {
   final WarningTestSender warningTestSender;
   final WarningDestination warningDestination;
 
-  /// A factory, like [createPlaybackClock]: [BackgroundWarnings] and each
-  /// warning test dispose theirs.
+  /// A factory, like [createPlaybackClock]: each warning test disposes its own.
   final AppVisibility Function() createAppVisibility;
+
+  /// A factory, like [createPlaybackClock]: [BackgroundWarnings] disposes it.
+  final AppUse Function() createAppUse;
 
   /// A factory, like [createPlaybackClock]: [SessionAutoEnd] cancels it.
   final OneShotTimer Function() createAutoEndTimer;
@@ -103,6 +107,7 @@ class ScaredyCatApp extends StatelessWidget {
         ...PlaybackProviders.build(
           createClock: createPlaybackClock,
           alert: jumpScareAlert,
+          createAutoEndTimer: createAutoEndTimer,
         ),
         ...KeepScreenOnProviders.build(
           preferenceStore: preferenceStore,
@@ -116,16 +121,8 @@ class ScaredyCatApp extends StatelessWidget {
           destination: warningDestination,
           preferenceStore: preferenceStore,
           createAppVisibility: createAppVisibility,
+          createAppUse: createAppUse,
           now: now,
-        ),
-        Provider(
-          lazy: false,
-          create: (context) => SessionAutoEnd(
-            playback: context.read<PlaybackController>(),
-            selection: context.read<MovieSelection>(),
-            timer: createAutoEndTimer(),
-          ),
-          dispose: (_, SessionAutoEnd autoEnd) => autoEnd.dispose(),
         ),
         ...MovieListProviders.build(
           sources: movieListSources,
