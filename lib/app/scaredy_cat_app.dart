@@ -5,6 +5,7 @@ import 'package:scaredy_cat/app/keep_screen_on_providers.dart';
 import 'package:scaredy_cat/app/movie_list_providers.dart';
 import 'package:scaredy_cat/app/movie_list_sources.dart';
 import 'package:scaredy_cat/app/playback_providers.dart';
+import 'package:scaredy_cat/app/session_keeper_providers.dart';
 import 'package:scaredy_cat/app/settings_providers.dart';
 import 'package:scaredy_cat/application/background_warnings.dart';
 import 'package:scaredy_cat/application/movie_search.dart';
@@ -90,7 +91,7 @@ class ScaredyCatApp extends StatelessWidget {
   /// The Settings areas for this platform, built once at startup.
   final SettingsMenu settingsMenu;
 
-  /// Wall-clock time, for the movie list's age and the warning test.
+  /// Wall-clock time, for the movie list's age, warning tests and saves.
   final DateTime Function() now;
 
   @override
@@ -109,6 +110,7 @@ class ScaredyCatApp extends StatelessWidget {
           alert: jumpScareAlert,
           createAutoEndTimer: createAutoEndTimer,
         ),
+        ...SessionKeeperProviders.build(preferenceStore, now: now),
         ...KeepScreenOnProviders.build(
           preferenceStore: preferenceStore,
           wakeLock: screenWakeLock,
