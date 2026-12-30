@@ -116,6 +116,8 @@ jobs:
 
       - name: Count review rounds
         id: count
+        # Turns on pipefail. Without it, awk hides a failed query and the count comes out wrong.
+        shell: bash
         run: |
           if [[ "$GITHUB_EVENT_NAME" == "pull_request_review" ]]; then
             echo "The owner requested changes, so the limit doesn't apply."
