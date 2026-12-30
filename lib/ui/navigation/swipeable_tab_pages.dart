@@ -1,8 +1,8 @@
 import 'dart:async';
 
-import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/navigation/tab_page_stack.dart';
+import 'package:scaredy_cat/ui/navigation/tab_swipe_detector.dart';
 import 'package:scaredy_cat/ui/navigation/tab_swipe_release.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 
@@ -37,9 +37,12 @@ class SwipeableTabPages extends StatefulWidget {
 class _SwipeableTabPagesState extends State<SwipeableTabPages> {
   bool _isSwiping = false;
   bool _isDragging = false;
+  bool _isHeld = false;
 
-  // Where the finger has carried the pages, in pages.
+  // Where the finger has carried the pages, in pages, and the tab the last
+  // settle headed for.
   double _dragged = 0;
+  int _settleTarget = 0;
 
   AnimationController get _position => widget.position;
 
@@ -47,25 +50,23 @@ class _SwipeableTabPagesState extends State<SwipeableTabPages> {
   void didUpdateWidget(SwipeableTabPages oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.selectedIndex != oldWidget.selectedIndex) {
-      _isSwiping = false;
-      _isDragging = false;
-    } else if (!widget.canSwipe && _isDragging) {
-      _isDragging = false;
+      _isSwiping = _isDragging = _isHeld = false;
+    } else if (!widget.canSwipe && (_isDragging || _isHeld)) {
+      _isDragging = _isHeld = false;
       unawaited(_settle(widget.selectedIndex));
     }
   }
 
   @override
-  Widget build(BuildContext context) => GestureDetector(
-    behavior: HitTestBehavior.opaque,
-    // The tab bar is how screen readers switch tabs, so no scroll actions.
-    excludeFromSemantics: true,
-    dragStartBehavior: DragStartBehavior.down,
-    onHorizontalDragStart: widget.canSwipe ? _onStart : null,
-    onHorizontalDragUpdate: widget.canSwipe ? _onUpdate : null,
-    onHorizontalDragEnd: widget.canSwipe ? _onEnd : null,
-    onHorizontalDragCancel: widget.canSwipe ? _onCancel : null,
-    // One builder whether swiping or not, so the pages are never remounted.
+  Widget build(BuildContext context) => TabSwipeDetector(
+    enabled: widget.canSwipe,
+    onDown: _onDown,
+    onStart: _onStart,
+    onMove: _onMove,
+    onRelease: _onRelease,
+    onLost: _onLost,
+    onSystemCancel: _onSystemCancel,
+    // One builder whether swiping or not, so pages are never remounted.
     child: AnimatedBuilder(
       animation: _position,
       builder: (_, _) => TabPageStack(
@@ -75,10 +76,18 @@ class _SwipeableTabPagesState extends State<SwipeableTabPages> {
     ),
   );
 
-  // A settle under way is grabbed where it is. Under reduce motion nothing
-  // follows the finger: the drag is only measured, and the release cuts.
-  void _onStart(DragStartDetails details) {
+  // A touch grabs a settle under way where it is.
+  void _onDown() {
+    if (!_isSwiping || !_position.isAnimating) return;
     _position.stop();
+    _isHeld = true;
+  }
+
+  // Under reduce motion nothing follows the finger: the drag is only
+  // measured, and the release cuts.
+  void _onStart() {
+    _position.stop();
+    _isHeld = false;
     _isDragging = true;
     _dragged = _isSwiping ? _position.value : widget.selectedIndex.toDouble();
     if (AppMotion.isReduced(context)) return;
@@ -86,26 +95,33 @@ class _SwipeableTabPagesState extends State<SwipeableTabPages> {
     setState(() => _isSwiping = true);
   }
 
-  void _onUpdate(DragUpdateDetails details) {
+  void _onMove(double pages) {
     if (!_isDragging) return;
-    final moved = _towardNext(details.primaryDelta ?? 0) / _width;
-    _dragged = (_dragged + moved).clamp(0.0, widget.pages.length - 1.0);
+    _dragged = (_dragged + pages).clamp(0.0, widget.pages.length - 1.0);
     if (_isSwiping) _position.value = _dragged;
   }
 
-  void _onEnd(DragEndDetails details) {
+  void _onRelease(double velocity) {
     if (!_isDragging) return;
     _isDragging = false;
     final target = TabSwipeRelease.settleOn(
       from: widget.selectedIndex,
       position: _dragged,
-      velocity: _towardNext(details.primaryVelocity ?? 0),
+      velocity: velocity,
       count: widget.pages.length,
     );
     unawaited(_settle(target));
   }
 
-  void _onCancel() {
+  // A touch that held a settle, then became a tap or a scroll, lets it end.
+  void _onLost() {
+    if (!_isHeld) return;
+    _isHeld = false;
+    unawaited(_settle(_settleTarget));
+  }
+
+  // A drag the system cancelled never chose a tab.
+  void _onSystemCancel() {
     if (!_isDragging) return;
     _isDragging = false;
     unawaited(_settle(widget.selectedIndex));
@@ -114,6 +130,7 @@ class _SwipeableTabPagesState extends State<SwipeableTabPages> {
   // A new touch, a tab tap or the shell going away cancels the settle, and
   // whatever cancelled it decides what shows next.
   Future<void> _settle(int target) async {
+    _settleTarget = target;
     try {
       await _position
           .animateTo(
@@ -129,10 +146,4 @@ class _SwipeableTabPagesState extends State<SwipeableTabPages> {
     setState(() => _isSwiping = false);
     widget.onSettled(target);
   }
-
-  double get _width => context.size!.width;
-
-  // Moving the finger toward the start edge brings in the next page.
-  double _towardNext(double delta) =>
-      Directionality.of(context) == TextDirection.rtl ? delta : -delta;
 }
