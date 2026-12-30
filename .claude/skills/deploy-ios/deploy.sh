@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Builds ScaredyCat for iOS and installs it on the owner's iPhone.
-# Usage: deploy.sh [PR number] [--backend-url <url>]
+# Usage: deploy.sh [PR number] [--dev] [--backend-url <url>]
 #   PR number      default: the latest origin/main
+#   --dev          a dev build, which adds Settings › Developer. Default: a release build.
 #   --backend-url  default: `git config scaredycat.backendUrl`, or the bundled movie data if that isn't set.
 #                  Pass '' to use the bundled movie data anyway.
 set -euo pipefail
@@ -11,6 +12,7 @@ readonly BACKEND_URL_SETTING='scaredycat.backendUrl'
 work_dir=''
 pr=''
 backend_url=''
+build_mode=''
 
 fail() {
   echo "ERROR [$1]: $2" >&2
@@ -27,13 +29,17 @@ parse_arguments() {
   backend_url="$(git config --get "$BACKEND_URL_SETTING" || true)"
   while [[ $# -gt 0 ]]; do
     case "$1" in
+      --dev)
+        build_mode='dev'
+        shift
+        ;;
       --backend-url)
         [[ $# -ge 2 ]] || fail usage '--backend-url needs a value'
         backend_url="$2"
         shift 2
         ;;
       *)
-        [[ -z "$pr" && "$1" =~ ^[0-9]+$ ]] || fail usage 'expected [PR number] [--backend-url <url>]'
+        [[ -z "$pr" && "$1" =~ ^[0-9]+$ ]] || fail usage 'expected [PR number] [--dev] [--backend-url <url>]'
         pr="$1"
         shift
         ;;
@@ -116,6 +122,7 @@ build_app() {
   run_logged "$log" fvm spawn "$version" pub get --enforce-lockfile
   run_logged "$log" fvm spawn "$version" build ios --release --config-only \
     --dart-define=BACKEND_URL="$backend_url" \
+    --dart-define=BUILD_MODE="$build_mode" \
     --dart-define=APP_VERSION="$app_version" \
     --dart-define=GIT_COMMIT="$(git rev-parse --short=7 HEAD)" \
     --dart-define=BUILD_TIME="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
@@ -164,6 +171,7 @@ main() {
   log="$(mktemp -t deploy-ios)"
   git worktree add -q --detach "$work_dir/app" "$commit"
   echo "BUILDING: $(git log -1 --format='%h %s' "$commit")"
+  echo "BUILD MODE: ${build_mode:-release}"
   echo "MOVIE DATA: ${backend_url:-bundled}"
   (cd "$work_dir/app" && build_app "$udid" "$log")
   install_app "$udid" "$work_dir/derived/Build/Products/Release-iphoneos/Runner.app" "$log"
