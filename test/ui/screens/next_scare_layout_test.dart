@@ -158,10 +158,9 @@ void main() {
   });
 
   for (final spoilerFree in [false, true]) {
-    testWidgets('#108 AC-21: ${spoilerFree ? 'on' : 'off'} at 360×640, the '
-        'ring, the type and the controls show without scrolling', (
-      tester,
-    ) async {
+    testWidgets('#108 AC-21: ${spoilerFree ? 'on' : 'off'} at 360×640 with no '
+        'system bars and a 1-line title, the ring, the type and the controls '
+        'show without scrolling', (tester) async {
       await startTimerAt(tester, 10, spoilerFree: spoilerFree);
       await _resize(tester, phone);
 
