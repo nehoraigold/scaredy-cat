@@ -5,8 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import '../text_expectations.dart';
 import 'agent_pipeline_steps.dart';
 
-String _role(String name) =>
-    File('.claude/agents/$name.md').readAsStringSync();
+String _role(String name) => File('.claude/agents/$name.md').readAsStringSync();
 
 /// The bullets under "Limits" in the workflow doc, by their bold name.
 Map<String, String> _limits() {
