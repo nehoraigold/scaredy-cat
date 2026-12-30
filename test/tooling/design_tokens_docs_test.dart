@@ -2,6 +2,9 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
+import 'design_docs.dart';
+import 'text_expectations.dart';
+
 const _design = 'docs/DESIGN.md';
 const _components = 'docs/design/components.md';
 const _navigation = 'docs/design/screens/navigation.md';
@@ -35,32 +38,6 @@ List<String> _tokensSection() =>
         .takeWhile((line) => !line.startsWith('## '))
         .toList();
 
-/// The bullet that starts with [name] in [path], with its indented lines.
-String _entry(String path, String name) {
-  final lines = File(path).readAsLinesSync();
-  final start = lines.indexWhere(
-    (line) => line.trimLeft().startsWith('- $name'),
-  );
-  expect(start, isNonNegative, reason: '$path has no "$name" entry');
-  final indent = ' ' * (lines[start].indexOf('-') + 1);
-  final rest = lines
-      .skip(start + 1)
-      .takeWhile((line) => line.startsWith(indent));
-  return [lines[start], ...rest].join('\n');
-}
-
-void _expectAll(String text, List<String> terms) {
-  for (final term in terms) {
-    expect(text, contains(term), reason: term);
-  }
-}
-
-void _expectNone(String text, List<String> terms) {
-  for (final term in terms) {
-    expect(text, isNot(contains(term)), reason: term);
-  }
-}
-
 void main() {
   test('#396 AC-1: each token class has one line of its own', () {
     final lines = _tokensSection();
@@ -78,13 +55,13 @@ void main() {
   test('#396 AC-2: the tab label rule is in the Tab bar entry only', () {
     const token = 'tabLabelMaxTextScale';
 
-    expect(_entry(_navigation, '**Tab bar**'), contains(token));
+    expect(designDocEntry(_navigation, '**Tab bar**'), contains(token));
     expect(File(_design).readAsStringSync(), isNot(contains(token)));
   });
 
   test('#396 AC-3: each glyph rule is on the screen that draws it', () {
-    _expectAll(_entry(_movies, '**Refresh**'), ['300°', 'arrowhead']);
-    _expectAll(_entry(_settings, '**Developer**'), [
+    expectAll(designDocEntry(_movies, '**Refresh**'), ['300°', 'arrowhead']);
+    expectAll(designDocEntry(_settings, '**Developer**'), [
       'wrench',
       '45°',
       'top right',
@@ -93,16 +70,16 @@ void main() {
   });
 
   test('#396 AC-4: the GlyphIcon entry keeps only shared rules', () {
-    final entry = _entry(_components, '`GlyphIcon`');
+    final entry = designDocEntry(_components, '`GlyphIcon`');
 
-    _expectAll(entry, [
+    expectAll(entry, [
       'never Material icons',
       'filled',
       'stroked',
       'round caps',
       "tab's glyph doesn't change when it is selected",
     ]);
-    _expectNone(entry, [
+    expectNone(entry, [
       'wrench',
       'eyeOff',
       'refresh',
@@ -114,7 +91,7 @@ void main() {
   test('#396 AC-5: the shared token rules are in the Tokens section', () {
     final lines = _tokensSection();
 
-    _expectAll(lines.join('\n'), [
+    expectAll(lines.join('\n'), [
       '48 dp',
       'AppMotion.duration',
       'Duration.zero',

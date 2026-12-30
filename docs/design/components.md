@@ -9,6 +9,12 @@ Part of the [design system](../DESIGN.md), which has the rules for every screen.
   Its children stack vertically, with `hairline` lines from a start indent to the end edge, or share the width equally, with full-height lines between them.
   Each line adds 1 dp to the card, as the mockups' CSS borders do, and never takes it from a row.
 - `CardRowInk`: makes a row in a card one silent tap target over its whole box: no sound, haptic or splash, only the `rowPressed` fill while pressed (the mockups don't draw a pressed row, so it reuses the selected tab's fill), fading in and out over `quick` with `standard` (T9 of #220).
+- `ExpandableCardRow`: a `CardRowInk` row that starts closed and shows its body under it when tapped.
+  At its end is the `ExpandChevron`: the `expand` glyph at `expandIcon` in `chevron` (`collapse` while open; the mockups draw only `expand`).
+  The body grows down from its top and fades in (`RevealTransition`) while the chevron turns a half turn, all over `move` with `standard`, and a collapse runs it back; a tap mid-way turns it around from where it is (all instant with reduce-motion).
+  The chevron turns 180°, not the spec's 90°, so it rests on the approved `expand` and `collapse` glyphs (T8 of #220).
+  Once open, the screen scrolls only as far as needed to bring the whole row into view.
+  Screen readers hear one button with its expanded state and the label its screen gives it.
 - Pressed states: every pressed fill is drawn by `PressedFill`, which fades it in and out over `quick` with `standard` and cuts under reduce-motion.
   Nothing scales, and nothing ripples.
   Material's own ink highlight and button press overlay are switched off (`noInkHighlight`).
@@ -48,6 +54,29 @@ Part of the [design system](../DESIGN.md), which has the rules for every screen.
   Never `accent` text on `background`.
 - `TextActionButton`: a full-width, text-weight action with no fill or edge, such as Ready's "Not now": a centered `textAction` label in `secondary`, at least `textAction` (44) high, which is iOS's minimum target, so it doesn't pad to Material's 48.
   Silent, and it grows with large text.
+- `StatusCard`: an `AppCard` with `statusCardPadding` inside and `statusCardGap` between the message and its optional action.
+  The message is a `statusCardIcon` glyph, top-aligned, then `statusCardGap`, then the words in `statusMessage`.
+  A normal state draws the glyph in `secondary` and the words in `onSurface`; a warning draws both in `error`, so color is never the only signal.
+  Every state has a glyph and words.
+  The content (not the card) is a live region.
+  On a state change, changed words cross-fade over `fade` and the action fades in or out on its own, both top-aligned so the message never shifts vertically, and an unchanged message stays still while only the buttons leave.
+  The card slides to its new height over `move` with `standard`, growing and shrinking, so the cards below move with it.
+  All of it is instant with reduce-motion.
+  This replaces T12 of the #220 motion spec for status cards (owner, PR #257).
+- `NotificationStatusCard`: a `StatusCard` for background warnings (#141).
+  Its glyph is `bell` when not asked and on, and `scareWarning` (warning) when denied.
+  Not asked shows an `inCard` `SecondaryActionButton` "Turn on background warnings", the only way the OS permission prompt appears.
+  Allowed ("Background warnings are on. You will still be warned if you leave the app or lock the screen.") has no action.
+  Denied is the warning, and it is also the one-time notice: no snackbar or dialog.
+  The card stays hidden while the permission is read, and on the web and desktop, which have no background warnings.
+- `ConfirmSheet`: the one shell for every sheet that asks to confirm, so they can't drift apart.
+  A modal bottom sheet over the `scrim`, floating `sheetEdge` from the sides and bottom of the screen (over the home indicator area, as in the mockup): a `RaisedSurface` with the `sheet` gradient, `AppElevation.sheet` (its shadow cast upward) and `sheet` radius on all four corners; Material draws no fill or shape (`sheetFill`).
+  Inside, `sheetTop`, `sheetSide` and `sheetBottom` padding (which keeps the buttons clear of the home indicator) and `sheetGap` between blocks: the heading (`sheetHeading`, white, a semantic header), the body (`sheetBody` in `sheetBody`, `sheetBodyBottom` extra below), both `sheetTextInset` in from the sides, then the safe choice as the full-width `PrimaryActionButton` and the other as the `SecondaryActionButton`.
+  The safe choice has the accent, so a stray tap in the dark doesn't end the timer, and nothing is red because it isn't a warning.
+  A scrim tap ("Dismiss"), a swipe down or Back counts as the safe choice.
+  No haptic or sound.
+  It slides up while the scrim fades in, over `sheet` with `standard`, and leaves the same way with `exit` (T11 of #220); dragging and dismissing are Material's.
+  It appears instantly with reduce-motion, and its content scrolls at large text with the buttons last.
 - **Loading, error, empty:** `StatusView`: the state's cat at `logoStatus` (peeking, frustrated or confused), `statusGap`, the title in `statusTitle` (`onSurface`), `statusDetailGap`, the detail in `statusDetail` (`onSurfaceVariant`), and for errors `statusGap` then a "Try again" `PrimaryActionButton`.
   Loading and error are centered; the Movies empty state is top-aligned with the cat `statusTop` below the header.
   It scrolls when the text is too large to fit.

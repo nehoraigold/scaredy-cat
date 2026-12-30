@@ -38,4 +38,4 @@ Part of the [design system](../../DESIGN.md), which has the rules for every scre
   A finished movie has no menu (an open one fades out): "Back to movies" ends the session in one tap, with no sheet.
   One minute after the movie finishes (its runtime, or its last scare if later) the session ends by itself, with no sheet, announcement, haptic or sound: on that movie's timer the screen leaves like "Back to movies", and elsewhere the now-playing bar just hides.
   A paused movie or one with no runtime never finishes on its own, so only End movie ends it.
-  - `EndMovieSheet`: the same `ConfirmSheet` shell as `SwitchMovieSheet`, so the two can't drift apart: the heading "End this movie?", the body "Warnings for <title> will stop, and the timer will reset." (the title only, no scare details), then `PrimaryActionButton` "Keep watching" and `SecondaryActionButton` "End movie".
+  - `EndMovieSheet`: a `ConfirmSheet`: the heading "End this movie?", the body "Warnings for <title> will stop, and the timer will reset." (the title only, no scare details), the safe choice "Keep watching", and the other "End movie".

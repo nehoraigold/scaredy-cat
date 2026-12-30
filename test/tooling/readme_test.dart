@@ -2,6 +2,8 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
+import 'markdown_links.dart';
+
 const _docs = [
   'docs/PRODUCT.md',
   'docs/DESIGN.md',
@@ -13,11 +15,6 @@ const _docs = [
 String _read(String path) => File(path).readAsStringSync();
 
 String _readme() => _read('README.md');
-
-Iterable<String> _linkTargets(String markdown) =>
-    RegExp(r'\]\(([^)]+)\)')
-        .allMatches(markdown)
-        .map((match) => match.group(1)!);
 
 Iterable<String> _commandLines(String markdown) => markdown
     .split('\n')
@@ -75,13 +72,13 @@ void main() {
   });
 
   test('AC-6: links to every doc', () {
-    final targets = _linkTargets(_readme()).toSet();
+    final targets = linkTargets(_readme()).toSet();
 
     expect(targets, containsAll(_docs));
   });
 
   test('AC-7: every relative link resolves to a file', () {
-    final missing = _linkTargets(_readme())
+    final missing = linkTargets(_readme())
         .map((target) => target.split('#').first)
         .where((path) => !File(path).existsSync());
 
@@ -91,7 +88,7 @@ void main() {
   test('E-2, E-3: no absolute links and no real backend host', () {
     final readme = _readme();
 
-    expect(_linkTargets(readme).where((t) => t.contains('://')), isEmpty);
+    expect(linkTargets(readme).where((t) => t.contains('://')), isEmpty);
     expect(RegExp(r'https://(?!<host>/)').hasMatch(readme), isFalse);
   });
 }
