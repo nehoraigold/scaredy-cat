@@ -268,7 +268,7 @@ jobs:
           judge_failed_runs() {
             local workflow=$1 events=$2 kind=$3 event
             for event in $events; do
-              gh api --paginate "repos/$GITHUB_REPOSITORY/actions/workflows/$workflow/runs?event=$event&created=%3E%3D$since&per_page=100"
+              gh api --paginate "repos/$GITHUB_REPOSITORY/actions/workflows/$workflow/runs?event=$event&created=%3E%3D$since&per_page=100" || exit 1
             done |
               jq -rs --argjson prs "$open_prs" --arg kind "$kind" --argjson max "$MAX_RETRIES" '
                 def pr_number:
