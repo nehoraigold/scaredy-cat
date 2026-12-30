@@ -65,25 +65,54 @@ jobs:
       cancel_in_progress: true
       task: Review PR #${{ github.event.pull_request.number }} as described in your PR review section.
 
-  # A skipped job counts as passed, so without this a PR that nobody reviewed would look green.
+  # A required check on main: once the owner approves an agent PR, auto-merge waits only for the required checks.
+  # GitHub counts a skipped job as passed, so this one runs whatever happened to the jobs before it.
+  # Inline on purpose: agents can't change this file, so they can't merge without the reviews.
   require-reviews:
     needs: [prepare, qa, architecture, design]
-    if: ${{ !cancelled() && needs.prepare.result == 'success' }}
+    if: ${{ always() && needs.prepare.result != 'skipped' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      pull-requests: read
     env:
+      GH_TOKEN: ${{ github.token }}
+      PR: ${{ github.event.pull_request.number }}
+      BY_OWNER: ${{ github.event.pull_request.user.login == github.repository_owner }}
+      TOUCHES_UI: ${{ needs.prepare.outputs.touches_ui }}
       QA_STARTED: ${{ needs.qa.outputs.started }}
       ARCHITECTURE_STARTED: ${{ needs.architecture.outputs.started }}
       DESIGN_STARTED: ${{ needs.design.outputs.started }}
-      TOUCHES_UI: ${{ needs.prepare.outputs.touches_ui }}
     steps:
       - name: Fail if a reviewer didn't start
         run: |
           missing=()
           [[ "$QA_STARTED" == "true" ]] || missing+=("QA")
           [[ "$ARCHITECTURE_STARTED" == "true" ]] || missing+=("architect")
-          [[ "$TOUCHES_UI" != "true" || "$DESIGN_STARTED" == "true" ]] || missing+=("designer")
+          [[ "$TOUCHES_UI" == "false" || "$DESIGN_STARTED" == "true" ]] || missing+=("designer")
           if (( ${#missing[@]} > 0 )); then
             echo "::error::These reviewers didn't start, so nobody reviewed their part of this commit: ${missing[*]}. See their jobs in this run for the reason."
+            exit 1
+          fi
+
+      # The owner merges their own PRs by hand, and the reviewers can't run on some of them.
+      - name: Fail unless every reviewer approved
+        if: env.BY_OWNER != 'true'
+        run: |
+          labels=$(gh pr view "$PR" --repo "$GITHUB_REPOSITORY" --json labels --jq '[.labels[].name] | join(" ")')
+          has_label() { [[ " $labels " == *" $1 "* ]]; }
+
+          if has_label changes-requested; then
+            echo "::error::A reviewer requested changes. The developer's next push starts new reviews."
+            exit 1
+          fi
+          required=(qa-approved arch-approved)
+          [[ "$TOUCHES_UI" == "false" ]] || required+=(design-approved)
+          missing=()
+          for label in "${required[@]}"; do
+            has_label "$label" || missing+=("$label")
+          done
+          if (( ${#missing[@]} > 0 )); then
+            echo "::error::These approvals are missing: ${missing[*]}. See the reviewers' comments on the PR."
             exit 1
           fi
