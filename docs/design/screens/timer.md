@@ -39,6 +39,17 @@ Part of the [design system](../../DESIGN.md), which has the rules for every scre
   Screen readers hear the countdown in words ("42 seconds to the next scare"), and only label changes are announced.
   Finished starts when elapsed time reaches the movie's runtime; a movie with no runtime in its data has no finished state.
   Finished shows the `checkCircle` glyph in `accent` at `statusIcon` under the label instead of the number, with an `md` gap above and below it that shrinks before the text or the glyph when space is short, a full ring with the orange dot at 12 o'clock, and replaces the whole bottom block (the adjust row and the control) with a "Back to movies" `PrimaryActionButton`, pinned in the same place.
+- **Closed app and launch:** a running movie carries on when the app is closed, by the phone or by a swipe from the app switcher.
+  While it's closed, a playing movie sends one notification for each remaining scare, with the viewer's lead time and Major-only setting; a paused, ended or finished one sends none.
+  Reopening the app, from its icon or from a warning, opens that movie's timer, one Back from Movies, wherever the viewer was before.
+  A playing movie counts the time the app was closed, and never goes back if the phone's clock was moved back; a paused one is still paused at the same time, however long ago.
+  The timer appears as a cut, with no haptic, sound or notice, because the viewer didn't navigate; Back slides it out as usual.
+  Until the list and the warning settings are ready, Movies keeps its loading view, so the list never flashes before the timer.
+  If the list fails to load, the error view shows as usual, and a successful "Try again" opens the timer.
+  If the viewer is on another tab or screen, or searching, when the movie is restored, nothing jumps, then or later: the now-playing bar shows it.
+  A scare that passed while the app was closed never buzzes; a scare still ahead warns once, at once on reopening if its warning time passed with no notification.
+  Movies opens as usual, with no message, when the movie was ended or is over, is no longer in the list, or can't be read; a playing movie with no runtime is over at its last scare.
+  With notifications not allowed nothing arrives while the app is closed, and on Android a force stop, a phone restart and some phones' swipe-away drop the warnings until the app is reopened.
 - **Ending a movie:** while playing or paused, the "…" `EndMovieMenuButton` sits at the end of the timer's header, the point farthest from the bottom block, so a fumbled tap on pause or ±15 s can't reach it.
   It is the last stop in the header's reading order.
   Tapping it opens it in place into the End movie capsule, over the title's end, so nothing else moves.
