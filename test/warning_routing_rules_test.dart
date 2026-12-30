@@ -33,7 +33,9 @@ void main() {
     final checkers = sources.entries
         .where(
           (entry) =>
-              entry.value.contains('TargetPlatform') &&
+              // A check names a platform; SettingsPlatform only carries the
+              // type beside the decided destination (#356).
+              entry.value.contains('TargetPlatform.') &&
               _warningTerms.hasMatch(entry.value),
         )
         .map((entry) => entry.key);
