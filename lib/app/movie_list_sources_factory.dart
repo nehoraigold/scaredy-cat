@@ -25,7 +25,7 @@ abstract final class MovieListSourcesFactory {
     required MoviePayloadStore Function() createStore,
     required DateTime Function() now,
   }) {
-    if (backendUrl.trim().isEmpty) {
+    if (BackendUri.isUnset(backendUrl)) {
       return MovieListSources(
         reader: BundledMovieReader(bundle: bundle, decoder: decoder),
         saved: const NoSavedMovieList(),

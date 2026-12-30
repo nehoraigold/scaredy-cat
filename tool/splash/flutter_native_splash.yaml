@@ -1,0 +1,31 @@
+# Generates the native launch splash from the two PNGs in this folder
+# (why: #374). Run from the repo root:
+#   flutter pub add --dev flutter_native_splash:2.4.8
+#   dart run flutter_native_splash:create --path=tool/splash/flutter_native_splash.yaml
+#   git checkout pubspec.yaml pubspec.lock ios/Runner/Info.plist
+#   flutter pub get
+#   sed -i.bak 's/key="backgroundColor" red="1" green="1" blue="1"/key="backgroundColor" red="0.031372549019607843" green="0.023529411764705882" blue="0.047058823529411764"/' ios/Runner/Base.lproj/LaunchScreen.storyboard
+#   rm ios/Runner/Base.lproj/LaunchScreen.storyboard.bak
+# The tool needs the Flutter SDK, so `dart pub global run` can't run it, and
+# it's added only for the run: it's a dev-time generator, never a pubspec
+# dependency, and FlutterNativeSplash.preserve is never called, because it
+# would delay the first screen. The tool reformats Info.plist and sets a key
+# that is already the default, so that change is discarded. It always resets
+# the storyboard's backgroundColor to white; the full-bleed LaunchBackground
+# image hides it, but the sed sets it to "#08060C" too so no white is left.
+# Never edit the generated files by hand.
+#
+# "#08060C" repeats AppColors.background, because native launch files can't
+# read the Dart token. Change both together; splash_files_test.dart checks it.
+# The splash is the same in light and dark system themes, so there is no
+# color_dark, image_dark or branding.
+flutter_native_splash:
+  color: "#08060C"
+  image: tool/splash/splash.png
+  android_gravity: center
+  ios_content_mode: center
+  fullscreen: false
+  web: false
+  android_12:
+    color: "#08060C"
+    image: tool/splash/splash_android12.png
