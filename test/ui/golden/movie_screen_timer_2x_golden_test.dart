@@ -6,25 +6,31 @@ import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
 import '../watch_movie.dart';
+import 'golden_scare_description.dart';
 import 'golden_test_case.dart';
 
 /// Its last scare is at 1:05 and its runtime is 1:30, like the 1x timer
 /// goldens.
-final _movie = movieWithScaresAt('The Haunting', [
-  seconds(5),
-  seconds(65),
-], runtime: _runtime);
+final _movie = _haunting(_scares, runtime: _runtime);
 
 /// The same scares with no runtime: since #251 only such a movie disables
 /// the plus buttons, at its last scare.
-final _noRuntime = movieWithScaresAt('The Haunting', [seconds(5), seconds(65)]);
+final _noRuntime = _haunting(_scares);
+
+final _scares = [seconds(5), seconds(65)];
 
 final _runtime = seconds(90);
 
 /// A scare more than an hour in, so the countdown reads h:mm:ss.
-final _long = movieWithScaresAt('The Haunting', [
-  const Duration(hours: 1, minutes: 23, seconds: 45),
-]);
+final _long = _haunting([const Duration(hours: 1, minutes: 23, seconds: 45)]);
+
+Movie _haunting(List<Duration> scares, {Duration? runtime}) =>
+    movieWithScaresAt(
+      'The Haunting',
+      scares,
+      runtime: runtime,
+      description: goldenScareDescription,
+    );
 
 final _screen = find.byType(MovieScreen);
 
@@ -47,7 +53,7 @@ Future<void> _playTo(
 
 void main() {
   testGolden(
-    'AC-17: playing at 2x text, the control is fully on screen',
+    'AC-17, #108 AC-32: playing at 2x text, the control is fully on screen',
     goldenFile: 'goldens/movie_screen_playing_2x_text.png',
     subject: _screen,
     pumpState: (tester) => _playTo(tester, seconds(23)),

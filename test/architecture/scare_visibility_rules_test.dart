@@ -21,7 +21,43 @@ List<String> _offendersIn(String libRoot) => [
       file.libPath,
 ];
 
+/// Anything that tells the modes apart, instead of reading a flag.
+final _modeCheck = RegExp(
+  r'isSpoilerFree|ScareVisibility\.(everything|spoilerFree|preset)',
+);
+
+/// Every UI file under [libRoot] outside Settings that checks the mode.
+List<String> _modeCheckersIn(String libRoot) => [
+  for (final file in SourceFile.allUnder(libRoot))
+    if (file.libPath.startsWith('ui/') &&
+        !file.libPath.startsWith(_allowedFolder) &&
+        file.source.contains(_modeCheck))
+      file.libPath,
+];
+
 void main() {
+  test('#108 AC-31: no screen or component checks the mode', () {
+    expect(_modeCheckersIn('lib'), isEmpty);
+  });
+
+  test('#108 AC-31: a screen or component that checks the mode fails', () {
+    final project = TempProject();
+    addTearDown(project.delete);
+    const source = 'final v = ScareVisibility.spoilerFree;';
+    project
+      ..write('lib/ui/settings/general_area.dart', source)
+      ..write('lib/ui/screens/movie_screen.dart', source)
+      ..write('lib/ui/components/timer_ring.dart', 'if (isSpoilerFree) {}');
+
+    expect(
+      _modeCheckersIn(project.libRoot),
+      unorderedEquals([
+        'ui/screens/movie_screen.dart',
+        'ui/components/timer_ring.dart',
+      ]),
+    );
+  });
+
   test('#422 AC-30: only the settings wiring and rows know Spoiler-free', () {
     expect(_offendersIn('lib'), isEmpty);
   });

@@ -177,12 +177,15 @@ void main() {
     semantics.dispose();
   });
 
-  testWidgets('AC-7: the row draws scareWarning at 24, the chevron at 20', (
+  testWidgets('AC-7: the row draws its scare glyph at 24, the chevron at 20', (
     tester,
   ) async {
     await _pumpCard(tester, [_scare]);
 
-    expect(tester.getSize(_glyph(AppGlyph.scareWarning)), const Size(24, 24));
+    expect(
+      tester.getSize(_glyph(AppGlyph.scareWarningMajor)),
+      const Size(24, 24),
+    );
     expect(tester.getSize(_glyph(AppGlyph.expand)), const Size(20, 20));
   });
 }

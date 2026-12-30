@@ -8,6 +8,7 @@ import 'package:scaredy_cat/application/session_ownership.dart';
 import 'package:scaredy_cat/domain/movie.dart';
 import 'package:scaredy_cat/domain/scare_visibility.dart';
 import 'package:scaredy_cat/domain/tap_feedback.dart';
+import 'package:scaredy_cat/domain/timer_visibility.dart';
 import 'package:scaredy_cat/ui/components/screen_background.dart';
 import 'package:scaredy_cat/ui/components/switch_movie_sheet.dart';
 import 'package:scaredy_cat/ui/navigation/now_playing_screen_frame.dart';
@@ -35,26 +36,35 @@ class MovieScreen extends StatelessWidget {
       selected: playing,
       status: playback.status,
     );
-    if (ownership == SessionOwnership.own) return _timer(playback);
-    final visibility = context.watch<ScareVisibility>().moviePage;
+    final visibility = context.watch<ScareVisibility>();
+    if (ownership == SessionOwnership.own) {
+      return _timer(playback, visibility.timer);
+    }
     return NowPlayingScreenFrame.scrollAwareFade(
       builder: (_) => MovieIdleLayout(
         movie,
-        visibility: visibility,
+        visibility: visibility.moviePage,
         onWatch: () => unawaited(_watch(context, ownership, playing)),
       ),
     );
   }
 
-  Widget _timer(PlaybackController playback) => LeaveOnSessionEnd(
-    movie: movie,
-    child: Scaffold(
-      body: ScreenBackground(
-        gradient: AppGradients.timerBackground,
-        child: SafeArea(child: MovieTimerLayout(movie.title, playback)),
+  Widget _timer(PlaybackController playback, TimerVisibility visibility) {
+    final layout = MovieTimerLayout(
+      movie.title,
+      playback,
+      visibility: visibility,
+    );
+    return LeaveOnSessionEnd(
+      movie: movie,
+      child: Scaffold(
+        body: ScreenBackground(
+          gradient: AppGradients.timerBackground,
+          child: SafeArea(child: layout),
+        ),
       ),
-    ),
-  );
+    );
+  }
 
   // Browsing never touches playback, so replacing a session that is still
   // running needs the viewer's say-so first.

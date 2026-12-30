@@ -22,6 +22,7 @@ Future<void> _pump(
       showsScareTimes: showsScareTimes,
       listStartsOpen: listStartsOpen,
     ),
+    timer: ScareVisibility.everything.timer,
   ),
 );
 

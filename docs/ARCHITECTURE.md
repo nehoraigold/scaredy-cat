@@ -35,7 +35,7 @@ Every piece of knowledge has one home. Formatting, parsing, constants, theme val
   - The ColorScheme is AppColorScheme.dark, built explicitly from AppColors and never seeded; widgets read colors only through it and gradients only through AppGradients, and test/design_token_rules_test.dart rejects AppColors outside lib/ui/theme/ (why: #50, #199).
   - Bundled fonts live in assets/fonts/<family>/ with their license file, and only AppTypography names a font family (why: #199).
   - Display-font styles are built only through AppTypography's display factory, which sets opsz to the font size (clamped 12–96) and wght to the weight via DisplayAxes; never change a display style's fontSize with copyWith (why: #245).
-  - A jump scare type's label, icon and color come only from JumpScareTypeStyle, and the type is always shown as text or icon as well as color (why: #104).
+  - A jump scare type's label, icon and color come only from JumpScareTypeStyle, and an icon always has its word beside it, so color is never the only difference between types (why: #104, #108).
 - **Immutability by default:** `final` fields, `const` constructors, models that never change after creation.
 - **Explicit errors.** No silent `catch`, no `print`. Failures are modeled (sealed result types or typed exceptions) and shown to the user.
   - A port reports failures as one `sealed` exception base that its implementations translate every expected error into. The subtypes share the base's file, the only exception to one public type per file (why: #4).

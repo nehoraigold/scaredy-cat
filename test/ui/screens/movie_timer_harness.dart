@@ -15,11 +15,16 @@ const phone = Size(360, 640);
 const shortPhone = Size(360, 480);
 const landscapePhone = Size(640, 360);
 
-/// Makes the test view [size] with text scaled by [textScale], and undoes it
-/// after the test.
-void useSurface(WidgetTester tester, Size size, {double textScale = 2}) {
-  tester.view.physicalSize = size;
-  tester.view.devicePixelRatio = 1;
+/// Makes the test view [size] in logical pixels, at [pixelRatio] and with text
+/// scaled by [textScale], and undoes it after the test.
+void useSurface(
+  WidgetTester tester,
+  Size size, {
+  double textScale = 2,
+  double pixelRatio = 1,
+}) {
+  tester.view.physicalSize = size * pixelRatio;
+  tester.view.devicePixelRatio = pixelRatio;
   tester.platformDispatcher.textScaleFactorTestValue = textScale;
   addTearDown(tester.view.reset);
   addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
@@ -67,26 +72,42 @@ Future<AppHarness> startTimerThenResize(
   return app;
 }
 
-/// The space between the pinned header and the pinned controls, which
-/// scrolls only when the ring would be smaller than `AppSizes.timerRingMin`.
+/// The space between the pinned header and the pinned controls. It scrolls
+/// only when the ring at `AppSizes.timerRingMin`, or the next scare's details
+/// under it, don't fit.
 final topBlock = find.descendant(
   of: find.byType(MovieTimerDial),
   matching: find.byType(Scrollable),
 );
 
-/// The ring is at least its minimum, so nothing on the timer scrolls.
+/// Everything on the timer fits: only the space between the pinned parts can
+/// scroll at all, it has nothing to scroll to, and the ring is at least its
+/// minimum.
 void expectNothingScrolls(WidgetTester tester) {
   expect(
     find.descendant(
       of: find.byType(MovieTimerLayout),
       matching: find.byType(Scrollable),
     ),
-    findsNothing,
+    findsOneWidget,
   );
+  expect(topBlockPosition(tester).maxScrollExtent, 0);
   expect(
     tester.getSize(find.byType(TimerRing)).shortestSide,
     greaterThanOrEqualTo(AppSizes.timerRingMin),
   );
+}
+
+/// The whole ring and the pinned controls show without scrolling, even if the
+/// details under the ring need a scroll.
+void expectRingAndControlsShow(WidgetTester tester) {
+  expect(tester.takeException(), isNull);
+  expect(topBlockPosition(tester).pixels, 0);
+  final ring = tester.getRect(find.byType(TimerRing));
+  expect(tester.getRect(topBlock).intersect(ring), ring);
+  expect(ring.shortestSide, greaterThanOrEqualTo(AppSizes.timerRingMin));
+  expect(bottomBlock, findsOneWidget);
+  expectFullyOnScreen(tester, bottomBlock);
 }
 
 /// The timer's pinned bottom block: the adjust row and play/pause.

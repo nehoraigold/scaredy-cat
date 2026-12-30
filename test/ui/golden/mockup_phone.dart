@@ -10,6 +10,7 @@ import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
 import '../fake_system_insets.dart';
 import '../watch_movie.dart';
+import 'golden_scare_description.dart';
 
 /// The mockups' phone size. Golden tests render as Android, because they
 /// load no iOS system font, so a 26 dp system inset stands in for an
@@ -58,7 +59,10 @@ final Movie mockupHereditary = buildMovie(
       (1, 49, 47),
       (1, 53, 22),
     ])
-      scareAt(Duration(hours: h, minutes: m, seconds: s)),
+      scareAt(
+        Duration(hours: h, minutes: m, seconds: s),
+        description: goldenScareDescription,
+      ),
   ],
 );
 

@@ -118,8 +118,8 @@ void main() {
     expectStyle(AppTypography.countdownCompact, 26, FontWeight.w700);
   });
 
-  test('#200, #217 AC-7: the glyphs have the mockup strokes, and Movies and '
-      'Play are filled', () {
+  test('#200, #217 AC-7, #108: the glyphs have the mockup strokes, and '
+      'Movies, Play and the major scare are filled', () {
     expect(
       {for (final glyph in AppGlyph.values) glyph: glyph.strokeWidth},
       {
@@ -137,6 +137,7 @@ void main() {
         AppGlyph.expand: 2.4,
         AppGlyph.collapse: 2.4,
         AppGlyph.scareWarning: 1.9,
+        AppGlyph.scareWarningMajor: null,
         AppGlyph.bell: 1.8,
         AppGlyph.vibrate: 2,
         AppGlyph.gear: 1.9,

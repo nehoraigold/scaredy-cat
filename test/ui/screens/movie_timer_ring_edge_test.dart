@@ -8,10 +8,12 @@ import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
 import 'timer_ring_harness.dart';
 
-final _movie = movieWithScaresAt('Two Scares', [
-  seconds(60),
-  seconds(120),
-], runtime: seconds(1000));
+final _movie = movieWithScaresAt(
+  'Two Scares',
+  [seconds(60), seconds(120)],
+  runtime: seconds(1000),
+  description: 'Door slams',
+);
 
 final _anyCountdown = inReadout(find.textContaining(RegExp(r'^\d+:\d\d$')));
 

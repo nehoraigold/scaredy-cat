@@ -14,9 +14,12 @@ import '../fake_system_insets.dart';
 import 'movie_timer_harness.dart';
 import 'timer_ring_harness.dart';
 
-final _conjuring = movieWithScaresAt('The Conjuring', [
-  const Duration(minutes: 37, seconds: 6),
-], runtime: const Duration(hours: 1, minutes: 52));
+final _conjuring = movieWithScaresAt(
+  'The Conjuring',
+  [const Duration(minutes: 37, seconds: 6)],
+  runtime: const Duration(hours: 1, minutes: 52),
+  description: 'Door slams',
+);
 
 double _fontSize(WidgetTester tester, String text) =>
     drawnStyle(tester, text).fontSize!;

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/application/playback_controller.dart';
 import 'package:scaredy_cat/application/playback_status.dart';
+import 'package:scaredy_cat/domain/timer_visibility.dart';
 import 'package:scaredy_cat/ui/components/end_movie_sheet.dart';
 import 'package:scaredy_cat/ui/components/fade_switcher.dart';
 import 'package:scaredy_cat/ui/components/primary_action_button.dart';
@@ -17,10 +18,16 @@ import 'package:scaredy_cat/ui/theme/app_typography.dart';
 /// are pinned, in thumb reach at any text size, and the ring fills the space
 /// between them.
 class MovieTimerLayout extends StatelessWidget {
-  const MovieTimerLayout(this.title, this.playback, {super.key});
+  const MovieTimerLayout(
+    this.title,
+    this.playback, {
+    required this.visibility,
+    super.key,
+  });
 
   final String title;
   final PlaybackController playback;
+  final TimerVisibility visibility;
 
   static const backToMoviesLabel = 'Back to movies';
 
@@ -42,7 +49,7 @@ class MovieTimerLayout extends StatelessWidget {
           maxLines: _isLargeText(context) ? 1 : 2,
           onEndMovie: _onEndMovie(context),
         ),
-        Expanded(child: MovieTimerDial(playback)),
+        Expanded(child: MovieTimerDial(playback, visibility: visibility)),
         FadeSwitcher(child: _bottomBlock(context)),
       ],
     ),

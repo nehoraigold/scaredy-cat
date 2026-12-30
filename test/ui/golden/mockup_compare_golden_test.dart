@@ -75,8 +75,8 @@ void main() {
   );
 
   testGolden(
-    '#247 AC-14, #248 AC-12: the Settings menu, beside '
-    'docs/design/redesign/settings_menu.png',
+    '#247 AC-14, #248 AC-12: the Settings menu, beside the settings_menu '
+    'mockup (deleted in #108)',
     goldenFile: 'goldens/mockup/settings_menu.png',
     surface: mockupPhone,
     pumpState: (tester) async {
@@ -92,8 +92,8 @@ void main() {
   );
 
   testGolden(
-    '#247 AC-14: Display & Motion, beside '
-    'docs/design/redesign/settings_display_motion.png',
+    '#247 AC-14: Display & Motion, beside the settings_display_motion mockup '
+    '(deleted in #108)',
     goldenFile: 'goldens/mockup/settings_display_motion.png',
     surface: mockupPhone,
     pumpState: (tester) async {
@@ -109,7 +109,8 @@ void main() {
   );
 
   testGolden(
-    '#72 AC-37: Warnings, beside docs/design/redesign/settings_warnings.png',
+    '#72 AC-37: Warnings, beside the settings_warnings mockup (deleted in '
+    '#108)',
     goldenFile: 'goldens/mockup/settings_warnings.png',
     surface: mockupPhone,
     pumpState: (tester) async {

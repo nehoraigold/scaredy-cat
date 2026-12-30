@@ -4,10 +4,11 @@ import 'package:scaredy_cat/domain/movie.dart';
 
 import 'movie_builder.dart';
 
-/// A minor jump scare at [time], described by its time.
-JumpScare scareAt(Duration time) => JumpScare(
+/// A minor jump scare at [time], described by its time unless [description]
+/// is given.
+JumpScare scareAt(Duration time, {String? description}) => JumpScare(
   time: time,
-  description: 'Scare at $time',
+  description: description ?? 'Scare at $time',
   type: JumpScareType.minor,
 );
 
@@ -18,14 +19,18 @@ JumpScare scareOfTypeAt(Duration time, JumpScareType type) => JumpScare(
   type: type,
 );
 
-/// A movie with one jump scare at each of [times].
+/// A movie with one jump scare at each of [times]. Pass [description] when
+/// the timer shows it and a time in it would confuse the test or its image.
 Movie movieWithScaresAt(
   String title,
   List<Duration> times, {
   Duration? runtime,
+  String? description,
 }) => buildMovie(
   title: title,
-  jumpScares: times.map(scareAt).toList(),
+  jumpScares: [
+    for (final time in times) scareAt(time, description: description),
+  ],
   runtime: runtime,
 );
 

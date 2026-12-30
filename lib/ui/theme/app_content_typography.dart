@@ -88,22 +88,6 @@ abstract final class AppContentTypography {
     letterSpacing: 0,
   );
 
-  /// The timer's label above the countdown, such as "Next scare in".
-  static const TextStyle timerLabel = TextStyle(
-    fontSize: 18,
-    height: 21 / 18,
-    fontWeight: FontWeight.w400,
-    letterSpacing: 0,
-  );
-
-  /// The timer's "Elapsed" line; its time adds weight and tabular figures.
-  static const TextStyle elapsed = TextStyle(
-    fontSize: 17,
-    height: 20 / 17,
-    fontWeight: FontWeight.w400,
-    letterSpacing: 0,
-  );
-
   /// An adjust-time button's label, such as "−30 s".
   static const TextStyle adjustLabel = TextStyle(
     fontSize: 17,

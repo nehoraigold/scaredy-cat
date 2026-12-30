@@ -72,9 +72,9 @@ void main() {
 
     expect(announced, [AdjustTimeRow.movedTo(seconds(48))]);
     expect(announced.single, 'Moved to 0:00:48');
-    for (final scare in _movie.jumpScares) {
-      expect(find.textContaining(scare.description), findsNothing);
-    }
+    // The next scare's description shows since #108; the later one's never.
+    final later = _movie.jumpScares.last;
+    expect(find.textContaining(later.description), findsNothing);
   });
 
   testWidgets('AC-12: no row before the movie starts', (tester) async {

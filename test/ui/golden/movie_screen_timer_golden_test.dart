@@ -6,21 +6,28 @@ import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
 import '../watch_movie.dart';
+import 'golden_scare_description.dart';
 import 'golden_test_case.dart';
 import 'mockup_phone.dart';
 
 /// The second scare is past a third of the way, so the ring shows clearly.
 final _scares = [seconds(5), seconds(65)];
 
-final _movie = movieWithScaresAt('The Haunting', _scares, runtime: _runtime);
+final _movie = _haunting(_scares, runtime: _runtime);
 
 /// The same scares with no runtime: the ring runs to the last scare.
-final _noRuntime = movieWithScaresAt('The Haunting', _scares);
+final _noRuntime = _haunting(_scares);
 
 /// A scare more than an hour in, so the countdown reads h:mm:ss.
-final _long = movieWithScaresAt('The Haunting', [
-  const Duration(hours: 1, minutes: 23, seconds: 45),
-]);
+final _long = _haunting([const Duration(hours: 1, minutes: 23, seconds: 45)]);
+
+Movie _haunting(List<Duration> scares, {Duration? runtime}) =>
+    movieWithScaresAt(
+      'The Haunting',
+      scares,
+      runtime: runtime,
+      description: goldenScareDescription,
+    );
 
 /// Past the last scare, so the ring is still short of full after it.
 final _runtime = seconds(90);
@@ -50,7 +57,8 @@ Future<void> _playTo(
 /// `timer_mockup_compare_golden_test.dart`.
 void main() {
   testGolden(
-    '#105 AC-6, #202 AC-15: playing, the ring runs to the runtime',
+    '#105 AC-6, #202 AC-15, #108 AC-32: playing, the ring runs to the '
+    'runtime, with the minor type and the description under it',
     goldenFile: 'goldens/movie_screen_playing.png',
     surface: mockupPhone,
     subject: _screen,

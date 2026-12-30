@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
 import 'package:scaredy_cat/ui/theme/app_glass_typography.dart';
 import 'package:scaredy_cat/ui/theme/app_theme.dart';
+import 'package:scaredy_cat/ui/theme/app_timer_typography.dart';
 import 'package:scaredy_cat/ui/theme/app_typography.dart';
 
 Map<String, TextStyle?> _displayStyles(TextTheme text) => {
@@ -32,8 +33,9 @@ Map<String, TextStyle?> _systemStyles(ThemeData theme) => {
   'hint': AppContentTypography.hint,
   'sheetBody': AppContentTypography.sheetBody,
   'statusDetail': AppContentTypography.statusDetail,
-  'timerLabel': AppContentTypography.timerLabel,
-  'elapsed': AppContentTypography.elapsed,
+  'timerLabel': AppTimerTypography.timerLabel,
+  'elapsed': AppTimerTypography.elapsed,
+  'scareDescription': AppTimerTypography.scareDescription,
   'adjustLabel': AppContentTypography.adjustLabel,
   'button': AppContentTypography.button,
   'tabLabel': AppGlassTypography.tabLabel,

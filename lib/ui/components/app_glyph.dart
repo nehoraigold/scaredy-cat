@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:scaredy_cat/ui/components/glyph_paths.dart';
 import 'package:scaredy_cat/ui/components/movies_glyph_paths.dart';
 import 'package:scaredy_cat/ui/components/ready_glyph_paths.dart';
+import 'package:scaredy_cat/ui/components/scare_glyph_paths.dart';
 import 'package:scaredy_cat/ui/components/settings_glyph_paths.dart';
 
 /// The redesign's own icons, drawn from the mockups' SVG paths on each
@@ -23,6 +24,7 @@ enum AppGlyph {
   expand(GlyphPaths.expand, strokeWidth: 2.4),
   collapse(GlyphPaths.collapse, strokeWidth: 2.4),
   scareWarning(GlyphPaths.scareWarning, strokeWidth: 1.9),
+  scareWarningMajor(ScareGlyphPaths.major),
   bell(ReadyGlyphPaths.bell, strokeWidth: 1.8),
   vibrate(ReadyGlyphPaths.vibrate, strokeWidth: 2),
   gear(SettingsGlyphPaths.gear, strokeWidth: 1.9),

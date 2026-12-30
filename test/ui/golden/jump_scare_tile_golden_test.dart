@@ -15,14 +15,28 @@ const _scare = JumpScare(
   type: JumpScareType.major,
 );
 
+const _minorScare = JumpScare(
+  time: Duration(minutes: 12, seconds: 34),
+  description: 'A door slams shut',
+  type: JumpScareType.minor,
+);
+
 const _tile = GoldenFrame(JumpScareTile(_scare, showsTime: true));
+const _minorTile = GoldenFrame(JumpScareTile(_minorScare, showsTime: true));
 
 void main() {
   testGolden(
-    'AC-9: the jump scare tile, collapsed',
+    'AC-9, #108 AC-33: the jump scare tile of a major scare, collapsed',
     goldenFile: 'goldens/jump_scare_tile_collapsed.png',
     surface: _surfaceSize,
     pumpState: (tester) => tester.pumpWidget(_tile),
+  );
+
+  testGolden(
+    '#108 AC-33: the jump scare tile of a minor scare',
+    goldenFile: 'goldens/jump_scare_tile_minor.png',
+    surface: _surfaceSize,
+    pumpState: (tester) => tester.pumpWidget(_minorTile),
   );
 
   testGolden(
