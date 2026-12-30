@@ -43,6 +43,9 @@ class StartupHarness {
   String commit = '';
   String builtAt = '';
 
+  /// The `--dart-define=BUILD_MODE` value. Set it before [start].
+  String buildMode = '';
+
   /// Every request the app sent to the backend, oldest first.
   final requests = <http.BaseRequest>[];
 
@@ -70,6 +73,7 @@ class StartupHarness {
     buildNumber: buildNumber,
     commit: commit,
     builtAt: builtAt,
+    buildMode: buildMode,
   );
 
   /// The notification plugin's native side, on Android and iOS phones only.

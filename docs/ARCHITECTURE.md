@@ -118,7 +118,7 @@ A setting's state holder extends StoredChoice with its PreferenceFormat, the one
 
 A setting's "follow the default" option (such as Auto) is stored as no value, through StoredChoice.choose(value: null) and PreferenceStore.remove, never as a third stored value, so earlier choices load unchanged (why: #305).
 
-A Settings row is a SettingsRow inside its section's DividedCard, the whole row is its only tap target, and an on/off setting draws SettingsSwitch, never Material's Switch (why: #203); a setting with more than two choices is a SettingsSelectorRow, whose ChoiceSelector options are its only tap targets (why: #305).
+A Settings row is a SettingsRow inside its section's DividedCard, the whole row is its only tap target, and an on/off setting draws SettingsSwitch, never Material's Switch (why: #203); a setting with more than two choices is a SettingsSelectorRow, whose ChoiceSelector options are its only tap targets (why: #305); a read-only row is a SettingsInfoRow and has no tap target (why: #373).
 
 The now-playing bar appears only through NowPlayingSlot, which AppShell shows above the navigation bar, and NowPlayingScreenFrame shows at the bottom of every pushed screen with no tab bar (another movie's Movie screen, every Settings area screen and About); the playing movie's screen and the warning test screen never show it (why: #70, #164, #247, #248, #298, #356).
 
@@ -254,6 +254,8 @@ In backend builds the movie list on screen changes only through MovieListControl
 The movie list GET is conditional only through HttpMovieReader: it sends the saved payload's ETag (stored only after EntityTag.parse accepts it) as If-None-Match, and a 304 counts as a good download that keeps the saved bytes and ETag and re-dates the saved list (why: #293).
 
 Build info is build-time configuration parsed only by BuildInfoDefines into one BuildInfo provided at the root: the version only from pubspec.yaml via Flutter's appBuildName/appBuildNumber (never --build-name, --build-number or a define of our own), the commit and time from GIT_COMMIT and BUILD_TIME; an unset or invalid value shows as unknown and never fails startup, and only BuildInfoLines words it (why: #204, #367).
+
+Build mode is build-time configuration parsed only by BuildModeDefine: BUILD_MODE=dev is a dev build, blank is release, and any other value fails fast; it reaches the UI only through SettingsPlatform.buildMode, dev-only UI and behavior exist only in dev builds, and a release build's Settings never changes (why: #373).
 
 ### Target layers
 

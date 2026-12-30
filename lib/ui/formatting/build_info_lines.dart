@@ -15,10 +15,18 @@ abstract final class BuildInfoLines {
     return name == null ? 'Version unknown' : 'Version $name';
   }
 
-  static String _version(BuildInfo info) {
+  /// Such as "0.0.1 (1)", or "0.0.1" with no build number. Null when the
+  /// version name is unknown.
+  static String? versionAndBuild(BuildInfo info) {
+    final name = info.versionName;
     final number = info.buildNumber;
-    final isKnown = info.versionName != null && number != null;
-    return isKnown ? '${versionName(info)} ($number)' : versionName(info);
+    if (name == null) return null;
+    return number == null ? name : '$name ($number)';
+  }
+
+  static String _version(BuildInfo info) {
+    final version = versionAndBuild(info);
+    return version == null ? 'Version unknown' : 'Version $version';
   }
 
   static String _commit(BuildInfo info) {

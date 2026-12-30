@@ -4,6 +4,7 @@ import 'package:http/http.dart' as http;
 import 'package:scaredy_cat/data/backend_uri.dart';
 import 'package:scaredy_cat/data/background_movie_list_decoder.dart';
 import 'package:scaredy_cat/data/build_info_defines.dart';
+import 'package:scaredy_cat/data/build_mode_define.dart';
 import 'package:scaredy_cat/data/movie_list_decoder.dart';
 import 'package:scaredy_cat/data/timer_playback_clock.dart';
 import 'package:scaredy_cat/domain/playback_clock.dart';
@@ -25,6 +26,7 @@ class StartupInputs {
     this.buildNumber,
     this.commit = '',
     this.builtAt = '',
+    this.buildMode = '',
   });
 
   /// The values of the running build on this device.
@@ -40,6 +42,7 @@ class StartupInputs {
     buildNumber: appBuildNumber,
     commit: const String.fromEnvironment(BuildInfoDefines.commitKey),
     builtAt: const String.fromEnvironment(BuildInfoDefines.builtAtKey),
+    buildMode: const String.fromEnvironment(BuildModeDefine.key),
   );
 
   final TargetPlatform platform;
@@ -58,4 +61,7 @@ class StartupInputs {
   final String? buildNumber;
   final String commit;
   final String builtAt;
+
+  /// Blank for a release build, `dev` for a dev build.
+  final String buildMode;
 }

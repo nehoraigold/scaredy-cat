@@ -5,7 +5,9 @@ import 'package:scaredy_cat/app/movie_payload_store_factory.dart';
 import 'package:scaredy_cat/app/scaredy_cat_app.dart';
 import 'package:scaredy_cat/app/startup_inputs.dart';
 import 'package:scaredy_cat/data/async_one_shot_timer.dart';
+import 'package:scaredy_cat/data/backend_uri.dart';
 import 'package:scaredy_cat/data/build_info_defines.dart';
+import 'package:scaredy_cat/data/build_mode_define.dart';
 import 'package:scaredy_cat/data/haptic_jump_scare_alert.dart';
 import 'package:scaredy_cat/data/haptic_tap_feedback.dart';
 import 'package:scaredy_cat/data/lifecycle_app_visibility.dart';
@@ -72,6 +74,8 @@ abstract final class ScaredyCatAppFactory {
       platform: inputs.platform,
       isWeb: inputs.isWeb,
       warningDestination: warningDestination,
+      buildMode: BuildModeDefine.parse(inputs.buildMode),
+      dataSource: BackendUri.dataSourceOf(inputs.backendUrl),
     ),
   );
 

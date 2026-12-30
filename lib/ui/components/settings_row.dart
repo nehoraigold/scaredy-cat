@@ -18,7 +18,9 @@ class SettingsRow extends StatelessWidget {
   final String title;
   final String? helpText;
   final Widget trailing;
-  final VoidCallback onTap;
+
+  /// Null makes a read-only row: no ink, no pressed state and no tap.
+  final VoidCallback? onTap;
 
   static const _padding = EdgeInsets.symmetric(
     horizontal: AppSpacing.settingRowSide,
@@ -26,21 +28,24 @@ class SettingsRow extends StatelessWidget {
   );
 
   @override
-  Widget build(BuildContext context) => MergeSemantics(
-    child: CardRowInk(
-      onTap: onTap,
-      child: Padding(
-        padding: _padding,
-        child: Row(
-          spacing: AppSpacing.settingRowGap,
-          children: [
-            Expanded(
-              child: SettingsRowText(title: title, helpText: helpText),
-            ),
-            trailing,
-          ],
+  Widget build(BuildContext context) {
+    final onTap = this.onTap;
+    final content = _content();
+    return MergeSemantics(
+      child: onTap == null ? content : CardRowInk(onTap: onTap, child: content),
+    );
+  }
+
+  Widget _content() => Padding(
+    padding: _padding,
+    child: Row(
+      spacing: AppSpacing.settingRowGap,
+      children: [
+        Expanded(
+          child: SettingsRowText(title: title, helpText: helpText),
         ),
-      ),
+        trailing,
+      ],
     ),
   );
 }
