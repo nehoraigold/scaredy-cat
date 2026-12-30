@@ -68,5 +68,5 @@ Add a priority (`P0`–`P3`) and either `enhancement` or `bug`. Then add `needs-
 ## Rules
 
 - Keep issues small. If an issue would take more than about a day of work, split it.
-- Check every feature against the product principles, especially "usable in a dark theater" and "never spoil the movie".
+- Check every feature against the product principles, especially "usable in a dark theater", and against the "Spoiler-free" table in `docs/PRODUCT.md`.
 - Changes to Vision or Principles, and anything involving money, legal, licensing, privacy or store policy, need `needs-human`.
