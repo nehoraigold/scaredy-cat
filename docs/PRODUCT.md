@@ -44,15 +44,18 @@ What each screen should show once built (decided in #108):
 ## Open questions (for the human)
 
 - The bundled test data takes its movie facts and scare times from wheresthejump.com, with our own descriptions. Is that source licensed for a public release? Can users contribute data?
-- Which platforms are in scope: iOS, Android, or both? When is the first store release?
+- The first store release is iOS only, through TestFlight first (#362). Is Android released later?
 - How will the app make money, if at all?
 
 ## Roadmap
 
-Maintained by the PM. The order reflects priority.
+Maintained by the PM. The order reflects priority. Open [tech-debt](https://github.com/nehoraigold/scaredy-cat/issues?q=is%3Aissue+is%3Aopen+label%3Atech-debt) issues are balanced against it.
 
-1. **Foundation:** a working build, CI, tests, and a clean architecture (see the open [tech-debt](https://github.com/nehoraigold/scaredy-cat/issues?q=is%3Aissue+is%3Aopen+label%3Atech-debt) issues).
-2. **Visual revamp:** horror theme and redesigned screens (#49 and its sub-issues).
-3. **Timer that persists:** keep playback alive across navigation and backgrounding (#69), then a now-playing bar (#70).
-4. **Settings:** an extensible screen (#71), then alert lead time and style (#72).
-5. **Later, owner input needed:** movie posters (#73) and local showings that auto-start the timer (#74).
+1. **Warnings with the app closed:** keep warning when a playing movie's app is closed (#419), then save and restore the session (#420, #402).
+2. **Spoiler-free:** the setting and Movie page (#422), the timer (#108), then the Movies list (#121).
+3. **iOS release:** TestFlight, then the App Store (#362).
+4. **Know the movie:** posters (#73) and a description (#365).
+5. **Staying in sync:** drag the timer dot (#404), then finer steps (#403) and scare marks on the ring (#405).
+6. **Later:** lock screen (#361), Apple Watch (#363) and local showings that auto-start the timer (#74).
+
+Done: foundation (build, CI, tests, architecture), visual redesign (#198), a timer that persists (#69, #70) and Settings (#71, #72).
