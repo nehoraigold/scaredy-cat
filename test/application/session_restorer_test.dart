@@ -84,12 +84,13 @@ void main() {
 
   test('is done even after an unexpected error, so the list shows', () async {
     final errors = <Object>[];
-    final warningsLoaded = Completer<void>();
+    late Completer<void> warningsLoaded;
     late SessionRestorer subject;
-    runZonedGuarded(
-      () => subject = restorer(warningsLoaded: warningsLoaded.future),
-      (error, _) => errors.add(error),
-    );
+    // Both are made in the zone: an error never crosses into another one.
+    runZonedGuarded(() {
+      warningsLoaded = Completer();
+      subject = restorer(warningsLoaded: warningsLoaded.future);
+    }, (error, _) => errors.add(error));
     await pumpEventQueue();
 
     warningsLoaded.completeError(StateError('unexpected'));
