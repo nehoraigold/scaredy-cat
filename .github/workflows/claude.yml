@@ -13,11 +13,13 @@ on:
 jobs:
   claude:
     # Owner only: also stops agent comments that mention @claude from starting runs.
+    # Requesting changes on an agent PR starts the developer (agent-pipeline.yml), so it doesn't start a second agent here.
     if: |
       github.actor == github.repository_owner && (
       (github.event_name == 'issue_comment' && contains(github.event.comment.body, '@claude')) ||
       (github.event_name == 'pull_request_review_comment' && contains(github.event.comment.body, '@claude')) ||
-      (github.event_name == 'pull_request_review' && contains(github.event.review.body, '@claude')) ||
+      (github.event_name == 'pull_request_review' && contains(github.event.review.body, '@claude') &&
+        !(github.event.review.state == 'changes_requested' && github.event.pull_request.user.login == 'claude[bot]')) ||
       (github.event_name == 'issues' && (contains(github.event.issue.body, '@claude') || contains(github.event.issue.title, '@claude'))))
     runs-on: ubuntu-latest
     permissions:

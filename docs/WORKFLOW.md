@@ -140,7 +140,7 @@ Post a comment `**[Role] Needs human:**` with **one specific question** and the 
 
 A comment that starts with a `**[Role]` header is never the human's answer, even from their account: local skills such as `/platform` and `/design` comment from it.
 
-The human answers with a comment from their own account or, on issues only, their delegate account (see "Trust boundary" in `CLAUDE.md`), and that's all they need to do. `agent-resume.yml` removes `needs-human` and runs the pipeline, and the next agent continues from the answer. If the issue has no stage label and no open PR, it also adds `needs-triage`, so the PM routes it. On an agent PR, the human sends it back to the developer with a GitHub review that requests changes. The automation adds `changes-requested`, removes `needs-human` and starts the developer, who treats every comment in the review as blocking. A review that only comments starts nothing. Adding `changes-requested` by hand works too.
+The human answers with a comment from their own account or, on issues only, their delegate account (see "Trust boundary" in `CLAUDE.md`), and that's all they need to do. `agent-resume.yml` removes `needs-human` and runs the pipeline, and the next agent continues from the answer. If the issue has no stage label and no open PR, it also adds `needs-triage`, so the PM routes it. On an agent PR, the human sends it back to the developer with a GitHub review that requests changes. The automation adds `changes-requested`, removes `needs-human` and starts the developer, who treats every comment in the review as blocking unless the human says it's optional. A review that only comments starts nothing. Adding `changes-requested` by hand works too.
 
 ## Writing style
 

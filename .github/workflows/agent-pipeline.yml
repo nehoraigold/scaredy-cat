@@ -266,8 +266,10 @@ jobs:
           # Run ids only grow, so the highest id is the newest run.
           # Skipped runs don't replace a failed one: every label added to a PR creates one.
           judge_failed_runs() {
-            local workflow=$1 event=$2 kind=$3
-            gh api --paginate "repos/$GITHUB_REPOSITORY/actions/workflows/$workflow/runs?event=$event&created=%3E%3D$since&per_page=100" |
+            local workflow=$1 events=$2 kind=$3 event
+            for event in $events; do
+              gh api --paginate "repos/$GITHUB_REPOSITORY/actions/workflows/$workflow/runs?event=$event&created=%3E%3D$since&per_page=100"
+            done |
               jq -rs --argjson prs "$open_prs" --arg kind "$kind" --argjson max "$MAX_RETRIES" '
                 def pr_number:
                   if $kind == "conflict" then (.display_title | capture("PR #(?<n>[0-9]+)$").n | tonumber)? // null
@@ -308,6 +310,6 @@ jobs:
           }
 
           retry_failed_runs agent-review.yml pull_request review || echo "::warning::Could not check agent-review.yml."
-          retry_failed_runs agent-pipeline.yml pull_request feedback || echo "::warning::Could not check agent-pipeline.yml."
-          retry_failed_runs agent-pipeline.yml pull_request_review feedback || echo "::warning::Could not check agent-pipeline.yml."
+          # Both events start the same work, so the newest run counts whichever one started it.
+          retry_failed_runs agent-pipeline.yml "pull_request pull_request_review" feedback || echo "::warning::Could not check agent-pipeline.yml."
           retry_failed_runs agent-fix-conflicts.yml workflow_dispatch conflict || echo "::warning::Could not check agent-fix-conflicts.yml."
