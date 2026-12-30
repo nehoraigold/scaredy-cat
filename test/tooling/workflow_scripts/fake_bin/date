@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Stands in for GNU date, which macOS lacks: records the call and prints one fixed time.
+printf 'date %s\0' "$*" >> "${BASH_SOURCE[0]%/*}/../commands"
+echo 2026-01-01T00:00:00Z

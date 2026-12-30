@@ -1,0 +1,63 @@
+#!/usr/bin/env bash
+# Stands in for gh in workflow script tests: records every call and serves the responses the test wrote.
+set -euo pipefail
+
+folder="${BASH_SOURCE[0]%/*}/.."
+
+fail() {
+  echo "fake gh: $1" >&2
+  exit 1
+}
+
+fail_if_told_to() {
+  local failing
+  while IFS= read -r failing; do
+    if [[ "$1 " == "$failing "* ]]; then fail "told to fail: $1"; fi
+  done < "$folder/failing_commands"
+}
+
+parse_options() {
+  request="" paginate=false filter=. fields=""
+  while (( $# > 0 )); do
+    case "$1" in
+      --paginate) paginate=true; shift ;;
+      --jq) filter=$2; shift 2 ;;
+      --json) fields=$2; shift 2 ;;
+      --repo | --state | --limit) shift 2 ;;
+      -*) fail "unknown option: $1" ;;
+      *) request=$1; shift ;;
+    esac
+  done
+}
+
+# Like gh, serves only the first page without --paginate.
+pages_of() {
+  jq -c --arg request "$1" --argjson all "$paginate" '
+    if has($request) then .[$request] else error("no response for: \($request)") end
+    | if $all then .[] else .[0] end' "$folder/responses.json"
+}
+
+# Like gh, returns only the fields named in --json.
+only_fields() {
+  jq -c --arg fields "$fields" '
+    map(. as $item | reduce ($fields / ",")[] as $field ({};
+      if $item | has($field) then .[$field] = $item[$field] else error("no field: \($field)") end))'
+}
+
+printf 'gh %s\0' "$*" >> "$folder/commands"
+fail_if_told_to "$*"
+
+case "${1-} ${2-}" in
+  "api "*)
+    parse_options "${@:2}"
+    pages_of "$request" | jq -rc "$filter" || exit 1
+    ;;
+  "pr list")
+    parse_options "${@:3}"
+    pages_of "pr list" | only_fields | jq -rc "$filter" || exit 1
+    ;;
+  "pr edit" | "pr comment") ;;
+  # A command in a `while read` loop that reads stdin swallows the lines the loop hasn't read yet.
+  "run rerun") cat > /dev/null ;;
+  *) fail "unknown command: $*" ;;
+esac
