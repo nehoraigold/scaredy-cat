@@ -33,7 +33,7 @@ The app is used **in a dark movie theater, mid-movie, often while scared**. That
 - **Silent.**
   Haptics only, never sound: no tap or long-press anywhere plays a system sound.
   There is no sound anywhere: the iOS background warning plays a bundled silent sound so that it vibrates (see Ready).
-- **No spoilers.** Scare descriptions stay collapsed until the user asks.
+- **Spoilers follow the setting.** What each screen may reveal is under "Spoiler-free" in `docs/PRODUCT.md`.
 - **The app keeps its current name**, and its logo is the ScaredyCat cat (see Logo).
 
 ## Logo
