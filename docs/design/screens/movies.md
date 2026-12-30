@@ -10,6 +10,7 @@ Part of the [design system](../../DESIGN.md), which has the rules for every scre
   Its tab has the Movies glyph.
   The list scrolls behind the bottom bar and ends `screenEdge` plus the bottom inset clear of the edge.
   - **Search:** a round glass "Search movies" `GlassIconButton` sits beside the tab bar on every tab, so the bar keeps one width.
+    The "Search movies" button has the Search glyph.
     On Settings it also has the screen-reader hint "Opens the Movies tab".
     Tapping it selects Movies (if another tab shows) and, in the same frame, swaps the whole bottom bar (`MovieSearchDock`, fading with `AppMotion`, instant with reduce-motion) for a glass capsule `MovieSearchField` (`dock` high, `searchFieldPadding` at the ends, a white search glyph, a `searchFieldGap`, then `searchInput` text in white with the hint "Search movies" in `onSurfaceVariant`, focused at once so the keyboard opens) and a round "Close search" button, above the keyboard.
     The "Close search" button has the Close glyph.

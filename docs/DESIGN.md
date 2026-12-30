@@ -103,7 +103,7 @@ A class that only one screen uses, such as `AppWarningTestLayout`, is described 
 - `AppElevation`: depth, as `SurfaceDepth`s: a shadow plus the light line inside the top edge.
   Shadows are black, because a lighter shadow would glow on the dark background.
   They are drawn only outside the shape, so they never darken glass.
-  `AppElevation.glass` is used only by `GlassSurface`, and every other depth only through `RaisedSurface`.
+  `AppElevation.glass` is used only by `GlassSurface`, and every other depth only through `RaisedSurface`, except that `DividedSliverCard` also paints the card depth.
   Each blur radius converts the mockup's CSS blur exactly.
 - `AppTypography`: the display-font styles, the bundled `displayFamily` and the Material text roles.
 - `AppContentTypography`: the system-font text of screens, cards and buttons.
