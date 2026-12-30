@@ -16,6 +16,8 @@ permissions:
 
 jobs:
   # Inline on purpose: a branch can change scripts and actions, but not this file.
+  # The request is on its own line, so its failure fails the job instead of looking like "no protected files".
+  # Not gh pr diff, which always fails above 300 files.
   protected-paths:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
@@ -32,7 +34,8 @@ jobs:
             echo "PR by the owner: allowed."
             exit 0
           fi
-          protected=$(gh pr diff "$PR" --repo "$GITHUB_REPOSITORY" --name-only | grep -E '^\.(github|claude)/' || true)
+          files=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR/files?per_page=100" --paginate --jq '.[].filename')
+          protected=$(grep -E '^\.(github|claude)/' <<< "$files" || true)
           if [[ -n "$protected" ]]; then
             echo "::error::Only the platform engineer may change these files. Label the issue needs-platform instead:"
             echo "$protected"

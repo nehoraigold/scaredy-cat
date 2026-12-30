@@ -26,10 +26,13 @@ jobs:
       - name: Reset approvals
         run: gh pr edit "$PR" --repo "$GITHUB_REPOSITORY" --remove-label "qa-approved,arch-approved,design-approved"
 
+      # The request is on its own line, so its failure fails the step instead of looking like "no UI files".
+      # Not gh pr diff, which always fails above 300 files.
       - name: Detect UI changes
         id: scope
         run: |
-          if gh pr diff "$PR" --repo "$GITHUB_REPOSITORY" --name-only | grep -qE '^(lib/(ui|screens|components)/|test/.*goldens/)'; then
+          files=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR/files?per_page=100" --paginate --jq '.[].filename')
+          if grep -qE '^(lib/(ui|screens|components)/|test/.*goldens/)' <<< "$files"; then
             echo "touches_ui=true" >> "$GITHUB_OUTPUT"
           else
             echo "touches_ui=false" >> "$GITHUB_OUTPUT"
