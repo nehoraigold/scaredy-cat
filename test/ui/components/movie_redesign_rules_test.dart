@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../architecture/source_file.dart';
+import '../../tooling/design_docs.dart';
 
 /// The widgets #201 redesigned, which must draw only `AppGlyph`s and use no
 /// stock Material navigation or expansion widgets.
@@ -71,7 +72,7 @@ void main() {
 
   test('AC-45: DESIGN.md and ARCHITECTURE.md describe Movie and the '
       'sheet', () {
-    final design = File('docs/DESIGN.md').readAsStringSync();
+    final design = readDesignDocs();
     final architecture = File('docs/ARCHITECTURE.md').readAsStringSync();
 
     for (final name in [

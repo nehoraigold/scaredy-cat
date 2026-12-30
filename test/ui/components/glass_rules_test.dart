@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/ui/theme/app_theme.dart';
 
 import '../../architecture/source_file.dart';
+import '../../tooling/design_docs.dart';
 
 const _glassFile = 'ui/components/glass_surface.dart';
 final _blur = RegExp(r'BackdropFilter|ImageFilter\.blur');
@@ -33,7 +34,7 @@ void main() {
   });
 
   test('AC-35: the docs describe the glass bars, not the old search field', () {
-    final design = File('docs/DESIGN.md').readAsStringSync();
+    final design = readDesignDocs();
     final architecture = File('docs/ARCHITECTURE.md').readAsStringSync();
 
     expect(design, isNot(contains('search field at the top of Movies')));

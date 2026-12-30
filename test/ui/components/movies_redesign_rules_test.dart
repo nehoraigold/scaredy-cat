@@ -1,8 +1,7 @@
-import 'dart:io';
-
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../architecture/source_file.dart';
+import '../../tooling/design_docs.dart';
 
 /// The widgets #218 redesigned, which must draw only `AppGlyph`s.
 const _redesigned = [
@@ -47,7 +46,7 @@ void main() {
   });
 
   test('AC-45: DESIGN.md describes the Movies rows and status views', () {
-    final design = File('docs/DESIGN.md').readAsStringSync();
+    final design = readDesignDocs();
 
     for (final name in [
       'MovieRow',
