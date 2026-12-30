@@ -19,3 +19,4 @@ Owner: **human**. Write rough ideas, feedback or annoyances here, one bullet eac
 - watchOS support (at least for playback movie controls) → #363
 - sorting/filtering the movie list (alphabetical, default, or by number of scares, year, director, etc) → #364
 - movie description on the movie page → #365
+- labels at the jump scare or movie level about other horror things (gore, other possible categories)
