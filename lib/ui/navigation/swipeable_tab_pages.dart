@@ -38,6 +38,9 @@ class _SwipeableTabPagesState extends State<SwipeableTabPages> {
   bool _isSwiping = false;
   bool _isDragging = false;
 
+  // Where the finger has carried the pages, in pages.
+  double _dragged = 0;
+
   AnimationController get _position => widget.position;
 
   @override
@@ -62,27 +65,32 @@ class _SwipeableTabPagesState extends State<SwipeableTabPages> {
     onHorizontalDragUpdate: widget.canSwipe ? _onUpdate : null,
     onHorizontalDragEnd: widget.canSwipe ? _onEnd : null,
     onHorizontalDragCancel: widget.canSwipe ? _onCancel : null,
-    child: _isSwiping
-        ? AnimatedBuilder(
-            animation: _position,
-            builder: (_, _) => _stack(_position.value),
-          )
-        : _stack(widget.selectedIndex.toDouble()),
+    // One builder whether swiping or not, so the pages are never remounted.
+    child: AnimatedBuilder(
+      animation: _position,
+      builder: (_, _) => TabPageStack(
+        pages: widget.pages,
+        shown: _isSwiping ? _position.value : widget.selectedIndex.toDouble(),
+      ),
+    ),
   );
 
-  Widget _stack(double shown) =>
-      TabPageStack(pages: widget.pages, shown: shown);
-
-  // A settle under way is grabbed where it is.
+  // A settle under way is grabbed where it is. Under reduce motion nothing
+  // follows the finger: the drag is only measured, and the release cuts.
   void _onStart(DragStartDetails details) {
     _position.stop();
-    if (!_isSwiping) _position.value = widget.selectedIndex.toDouble();
-    setState(() => _isSwiping = _isDragging = true);
+    _isDragging = true;
+    _dragged = _isSwiping ? _position.value : widget.selectedIndex.toDouble();
+    if (AppMotion.isReduced(context)) return;
+    _position.value = _dragged;
+    setState(() => _isSwiping = true);
   }
 
   void _onUpdate(DragUpdateDetails details) {
     if (!_isDragging) return;
-    _position.value += _towardNext(details.primaryDelta ?? 0) / _width;
+    final moved = _towardNext(details.primaryDelta ?? 0) / _width;
+    _dragged = (_dragged + moved).clamp(0.0, widget.pages.length - 1.0);
+    if (_isSwiping) _position.value = _dragged;
   }
 
   void _onEnd(DragEndDetails details) {
@@ -90,7 +98,7 @@ class _SwipeableTabPagesState extends State<SwipeableTabPages> {
     _isDragging = false;
     final target = TabSwipeRelease.settleOn(
       from: widget.selectedIndex,
-      position: _position.value,
+      position: _dragged,
       velocity: _towardNext(details.primaryVelocity ?? 0),
       count: widget.pages.length,
     );
