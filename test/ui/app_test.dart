@@ -5,6 +5,7 @@ import 'package:scaredy_cat/domain/warning_destination.dart';
 import 'package:scaredy_cat/ui/navigation/glass_tab_bar.dart';
 import 'package:scaredy_cat/ui/screens/main_screen.dart';
 import 'package:scaredy_cat/ui/screens/settings_screen.dart';
+import 'package:scaredy_cat/ui/theme/app_motion.dart';
 import 'package:scaredy_cat/ui/theme/app_theme.dart';
 
 import '../fakes/fake_app_use.dart';
@@ -59,11 +60,13 @@ void main() {
 
     await tester.tap(find.text('Settings'));
     await tester.pump();
+    await tester.pump(AppMotion.move);
     expect(find.byType(SettingsScreen), findsOneWidget);
     expect(find.byType(MainScreen), findsNothing);
 
     await tester.tap(find.text('Movies'));
     await tester.pump();
+    await tester.pump(AppMotion.move);
     expect(find.byType(MainScreen), findsOneWidget);
     expect(find.byType(SettingsScreen), findsNothing);
   });
