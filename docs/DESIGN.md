@@ -170,8 +170,8 @@ Severity and state are never color alone: they always come with a label or an ic
   **Haptics:** at each scare, plus a light tap on play/pause, the adjust-time buttons, Watch Movie and the Spoiler-free switch (#422) (one per accepted tap, whether Ready or the Switch movie sheet opens; the sheet's buttons and every other setting add none; no sound anywhere; the iOS background warning plays a bundled silent sound so that it vibrates; Start has no haptic).
 - **Icons:** redesigned widgets use `AppGlyph`s only.
   Jump scare types have two glyphs: a minor scare is the `scareWarning` outline in `secondary`, and a major scare is the filled `scareWarningMajor` in `error`.
-  The shape differs as well as the color, so the timer shows them without a word, and screen readers hear "Minor scare" or "Major scare".
-  An unknown type keeps the outline, in `onSurfaceVariant`, and differs from minor only by color, so it always has its word beside it.
+  The shape differs as well as the color, and the glyph always has its word beside it; on the timer, screen readers hear "Minor scare" or "Major scare".
+  An unknown type keeps the outline, in `onSurfaceVariant`, and shows only in the scare list.
 
 ## Screens
 

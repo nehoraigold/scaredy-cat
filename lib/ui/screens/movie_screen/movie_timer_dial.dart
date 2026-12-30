@@ -3,7 +3,6 @@ import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/application/playback_controller.dart';
 import 'package:scaredy_cat/application/playback_phase.dart';
-import 'package:scaredy_cat/application/playback_status.dart';
 import 'package:scaredy_cat/domain/timer_visibility.dart';
 import 'package:scaredy_cat/ui/components/next_scare_details.dart';
 import 'package:scaredy_cat/ui/components/scare_countdown_hero.dart';
@@ -11,54 +10,51 @@ import 'package:scaredy_cat/ui/components/timer_ring.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
-/// The timer ring with the next scare's details under it, centered in the
-/// space between the header and the controls. The ring is as large as fits
-/// over the details' reserved room, up to [AppSizes.timerRing], so it never
-/// moves from one scare to the next. When the ring at its
-/// [AppSizes.timerRingMin] or a long description doesn't fit, the ring and
-/// the details scroll together.
+/// The timer ring, centered in the space between the header and the controls
+/// and as large as fits up to [AppSizes.timerRing], with the next scare's
+/// details centered in what's left under it. The details never move or shrink
+/// the ring: when they don't fit there, or the ring is at its
+/// [AppSizes.timerRingMin], the ring and the details scroll together.
 class MovieTimerDial extends StatelessWidget {
   const MovieTimerDial(this.playback, {required this.visibility, super.key});
 
   final PlaybackController playback;
   final TimerVisibility visibility;
 
-  static const _padding = EdgeInsets.symmetric(vertical: AppSpacing.md);
+  static const _minGap = AppSpacing.md;
 
   @override
-  Widget build(BuildContext context) {
-    final reserved = _reservedHeight(MediaQuery.textScalerOf(context));
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final free = constraints.maxHeight - _padding.vertical - reserved;
-        final ring = min(
-          constraints.maxWidth,
-          free.clamp(AppSizes.timerRingMin, AppSizes.timerRing),
-        );
-        return SingleChildScrollView(
-          padding: _padding,
-          child: _ringOverDetails(ring, gapAbove: max(0, (free - ring) / 2)),
-        );
-      },
-    );
-  }
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) {
+      final ring = min(
+        constraints.maxWidth,
+        (constraints.maxHeight - 2 * _minGap).clamp(
+          AppSizes.timerRingMin,
+          AppSizes.timerRing,
+        ),
+      );
+      final gap = max(_minGap, (constraints.maxHeight - ring) / 2);
+      return SingleChildScrollView(child: _ringOverDetails(ring, gap: gap));
+    },
+  );
 
-  // A finished movie has no next scare to keep room for.
-  double _reservedHeight(TextScaler textScaler) =>
-      playback.status == PlaybackStatus.finished
-      ? 0
-      : NextScareDetails.reservedHeight(visibility, textScaler);
+  Widget _ringOverDetails(double dimension, {required double gap}) => Column(
+    children: [
+      SizedBox(height: gap),
+      SizedBox.square(dimension: dimension, child: _ring()),
+      Container(
+        constraints: BoxConstraints(minHeight: gap),
+        alignment: Alignment.center,
+        padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+        child: _details(),
+      ),
+    ],
+  );
 
-  Widget _ringOverDetails(double dimension, {required double gapAbove}) {
+  Widget? _details() {
     final nextJumpScare = playback.nextJumpScare;
-    return Column(
-      children: [
-        SizedBox(height: gapAbove),
-        SizedBox.square(dimension: dimension, child: _ring()),
-        if (nextJumpScare != null)
-          NextScareDetails(nextJumpScare, visibility: visibility),
-      ],
-    );
+    if (nextJumpScare == null) return null;
+    return NextScareDetails(nextJumpScare, visibility: visibility);
   }
 
   Widget _ring() {
