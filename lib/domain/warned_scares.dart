@@ -8,6 +8,12 @@ import 'package:scaredy_cat/domain/jump_scare_schedule.dart';
 final class WarnedScares {
   const WarnedScares._(this.through, this.byNotification);
 
+  /// The state an earlier run of the app saved.
+  WarnedScares.restored({
+    required this.through,
+    required Set<Duration> byNotification,
+  }) : byNotification = Set.unmodifiable(byNotification);
+
   static const none = WarnedScares._(DueJumpScare.beforeStart, {});
 
   final Duration through;
@@ -65,6 +71,14 @@ final class WarnedScares {
       .where((scare) => scare.time > through && _isLeftToApp(scare))
       .map((scare) => scare.time - lead - elapsed)
       .toList(growable: false);
+
+  /// Whether the app has the same scares of [schedule] left to warn about.
+  /// Compares the next scare, because [through] moves on at every tick.
+  bool leavesSameScaresAs(WarnedScares other, JumpScareSchedule schedule) =>
+      schedule.nextAfter(through)?.time ==
+          schedule.nextAfter(other.through)?.time &&
+      other.byNotification.length == byNotification.length &&
+      other.byNotification.containsAll(byNotification);
 
   bool _isLeftToApp(JumpScare scare) => !byNotification.contains(scare.time);
 

@@ -6,6 +6,7 @@ import 'package:scaredy_cat/application/warning_playback.dart';
 import 'package:scaredy_cat/domain/app_use.dart';
 import 'package:scaredy_cat/domain/background_warning_plan.dart';
 import 'package:scaredy_cat/domain/background_warning_scheduler.dart';
+import 'package:scaredy_cat/domain/movie_start.dart';
 
 /// Keeps background warnings pending exactly while the app is not in use and
 /// the movie is playing. Each scare has one warner: one whose notification
@@ -42,7 +43,7 @@ class BackgroundWarnings {
     if (!_shouldSchedule) return _cancel();
     final now = _now();
     final next = WarningHandover(
-      start: now.subtract(_playback.exactElapsed),
+      start: MovieStart.of(_playback.exactElapsed, now: now),
       leadTime: _playback.leadTime,
       scareFilter: _playback.scareFilter,
     );
