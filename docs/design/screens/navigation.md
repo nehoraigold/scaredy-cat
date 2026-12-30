@@ -6,7 +6,10 @@ Part of the [design system](../../DESIGN.md), which has the rules for every scre
   Inside its edge and `tabBarPadding`, the tabs (`GlassTab`) share the width equally: each is its glyph over its label with a `tabIconGap`, centered.
   The selected tab fills its whole cell with a `tabPill` pill (`tabPill` radius) and is `tabSelected` with `tabLabelSelected`; the others are `tabUnselected` with `tabLabel`, so selection shows by the pill and weight, not color alone.
   Tab labels stop growing at `tabLabelMaxTextScale`, as Material's tab bar did.
-  On a tab tap the pill slides to the new tab and the glyph and label color and weight cross-fade with it (`move`, `standard`), while the content switches at once, with no fade or movement; a tap mid-slide retargets the pill from where it is, and under reduce motion the pill and label are a cut too.
+  A tab tap slides the pages sideways like a completed swipe, with the pill and labels following the same position (`move`, `standard`).
+  A tap on the other tab mid-slide turns the slide around from where it is, a tap on the tab it's heading to does nothing, and a touch grabs the pages as during a swipe settle.
+  Under reduce motion a tap is a cut.
+  The search button cuts to Movies as search opens, without a slide.
   A sideways drag on the pages (#375) moves them 1:1 with the finger, with the pill and labels following the same position; on release they settle on the next tab over `move` with `standard` if the drag passed `tabSwipeCommit` (half the width) or the release speed passed `tabSwipeFlingVelocity` (700 dp/s) toward it, and otherwise spring back.
   No wrap, bounce or haptic at the ends; only a drag that starts mostly horizontal is taken; swiping is off while search is open; a touch during a settle grabs the page; under reduce motion a swipe cuts on release.
   The bars stay fixed, and a page fully off screen is offstage.
