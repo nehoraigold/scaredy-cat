@@ -93,15 +93,26 @@ Future<AppHarness> _openGeneralWhilePlaying(WidgetTester tester) async {
 }
 
 void main() {
-  testWidgets('#422 AC-32: Ready, the timer, the now-playing bar and every '
-      'warning are the same in both modes', (tester) async {
+  testWidgets('#422 AC-32, #108 AC-30: only the timer differs between the '
+      'modes, and only by the descriptions', (tester) async {
     final off = await _watchThrough(tester, spoilerFree: false);
     final on = await _watchThrough(tester, spoilerFree: true);
 
     expect(off.ready, isNotEmpty);
     expect(on.ready, off.ready);
-    expect(off.timer, isNotEmpty);
-    expect(on.timer, off.timer);
+    final descriptions = {
+      for (final scare in mixedMovie.jumpScares) scare.description,
+    };
+    expect(off.timer.where(descriptions.contains), [
+      'Ghost in mirror',
+      'Ghost in mirror',
+      'Door slams',
+      'Door slams',
+    ]);
+    expect(on.timer, [
+      for (final text in off.timer)
+        if (!descriptions.contains(text)) text,
+    ]);
     expect(off.bar, isNotEmpty);
     expect(on.bar, off.bar);
     expect(off.alerts, hasLength(1));

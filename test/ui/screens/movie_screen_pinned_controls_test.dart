@@ -66,7 +66,7 @@ void main() {
     await tester.tap(find.text('+15 s'));
     await tester.pump();
     expect(find.text('Elapsed 0:00:57'), findsOneWidget);
-    expectNothingScrolls(tester);
+    expectRingAndControlsShow(tester);
   });
 
   testWidgets('AC-6: on a short screen only the top block scrolls', (

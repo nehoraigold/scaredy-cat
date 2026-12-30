@@ -1,8 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/domain/scare_visibility.dart';
 import 'package:scaredy_cat/ui/components/adjust_time_row.dart';
 import 'package:scaredy_cat/ui/components/app_glyph.dart';
 import 'package:scaredy_cat/ui/components/glyph_icon.dart';
+import 'package:scaredy_cat/ui/components/next_scare_details.dart';
 import 'package:scaredy_cat/ui/components/playback_control.dart';
 import 'package:scaredy_cat/ui/components/scare_countdown_hero.dart';
 import 'package:scaredy_cat/ui/components/screen_header.dart';
@@ -26,10 +28,9 @@ ColorScheme _colors(WidgetTester tester) =>
     Theme.of(tester.element(find.byType(TimerRing))).colorScheme;
 
 void main() {
-  testWidgets('AC-11: at 390×844 the 350 ring is centered between the '
-      'header and the adjust row, with the 270×160 readout in its middle', (
-    tester,
-  ) async {
+  testWidgets('AC-11: at 390×844 the 350 ring and the room kept under it are '
+      'centered between the header and the adjust row, with the 270×160 '
+      'readout in the ring\'s middle', (tester) async {
     await startOnMockupPhone(tester, _conjuring, elapsed: _playing);
 
     final ring = tester.getRect(find.byType(TimerRing));
@@ -37,7 +38,13 @@ void main() {
     final row = tester.getRect(find.byType(AdjustTimeRow));
     expect(ring.size, const Size.square(AppSizes.timerRing));
     expect(ring.center.dx, mockupSize.width / 2);
-    expect(ring.top - header.bottom, closeTo(row.top - ring.bottom, 0.5));
+    final roomEnd =
+        ring.bottom +
+        NextScareDetails.reservedHeight(
+          ScareVisibility.everything.timer,
+          TextScaler.noScaling,
+        );
+    expect(ring.top - header.bottom, closeTo(row.top - roomEnd, 0.5));
     final readout = tester.getRect(find.byType(ScareCountdownHero));
     expect(readout.size, AppSizes.timerReadout);
     expect(readout.center, ring.center);

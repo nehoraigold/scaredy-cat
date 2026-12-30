@@ -2,7 +2,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/playback_control.dart';
 import 'package:scaredy_cat/ui/components/scare_countdown_hero.dart';
-import 'package:scaredy_cat/ui/components/timer_ring.dart';
 import 'package:scaredy_cat/ui/formatting/playback_phase_label.dart';
 
 import '../../fakes/scare_at.dart';
@@ -37,13 +36,6 @@ void _expectCountdownScaledDown(WidgetTester tester) {
   expect(drawn, lessThan(natural));
 }
 
-void _expectUnscrolledWithControlOnScreen(WidgetTester tester) {
-  expect(tester.takeException(), isNull);
-  expectNothingScrolls(tester);
-  expect(find.byType(PlaybackControl), findsOneWidget);
-  expectFullyOnScreen(tester, find.byType(PlaybackControl));
-}
-
 void main() {
   testWidgets('#105 AC-5: at 200% text the countdown scales down', (
     tester,
@@ -75,7 +67,7 @@ void main() {
 
       await _playAt42Seconds(tester);
 
-      _expectUnscrolledWithControlOnScreen(tester);
+      expectRingAndControlsShow(tester);
       expect(_pause, findsOneWidget);
     },
   );
@@ -89,7 +81,7 @@ void main() {
     await tester.tap(_pause);
     await tester.pumpAndSettle();
 
-    _expectUnscrolledWithControlOnScreen(tester);
+    expectRingAndControlsShow(tester);
     expect(find.byTooltip(PlaybackControl.playLabel), findsOneWidget);
   });
 
@@ -101,9 +93,8 @@ void main() {
 
     await _playAt42Seconds(tester);
 
-    expectNothingScrolls(tester);
+    expectRingAndControlsShow(tester);
     expectFullyOnScreen(tester, find.text(_movie.title));
-    expectFullyOnScreen(tester, find.byType(TimerRing));
     final readout = tester.getRect(find.byType(ScareCountdownHero));
     for (final text in [
       find.text(PlaybackPhaseLabel.next),
@@ -113,7 +104,6 @@ void main() {
       final rect = tester.getRect(text);
       expect(readout.intersect(rect), rect, reason: '$text');
     }
-    expectFullyOnScreen(tester, bottomBlock);
   });
 
   for (final scale in [1.0, 1.5, 2.0]) {
@@ -124,7 +114,7 @@ void main() {
 
       await _playAt42Seconds(tester);
 
-      _expectUnscrolledWithControlOnScreen(tester);
+      expectRingAndControlsShow(tester);
     });
   }
 }

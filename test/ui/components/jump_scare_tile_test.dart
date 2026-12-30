@@ -68,7 +68,8 @@ void main() {
     expect(find.text('Major'), findsOneWidget);
     expect(find.text('Minor'), findsOneWidget);
     expect(find.text('Unknown'), findsOneWidget);
-    expect(_glyph(AppGlyph.scareWarning), findsNWidgets(3));
+    expect(_glyph(AppGlyph.scareWarningMajor), findsOneWidget);
+    expect(_glyph(AppGlyph.scareWarning), findsNWidgets(2));
   });
 
   testWidgets('#104 AC-17 and AC-2: a fresh tile hides its description', (

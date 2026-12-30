@@ -12,5 +12,25 @@ void main() {
       expect(moviePage.showsScareTimes, !isSpoilerFree);
       expect(moviePage.listStartsOpen, !isSpoilerFree);
     });
+
+    test('#108 AC-1: spoiler-free ${isSpoilerFree ? 'on hides' : 'off shows'} '
+        'only the description on the timer', () {
+      final timer = ScareVisibility.preset(isSpoilerFree: isSpoilerFree).timer;
+
+      expect(timer.showsCountdown, isTrue);
+      expect(timer.showsIntensity, isTrue);
+      expect(timer.showsDescription, !isSpoilerFree);
+    });
   }
+
+  test('#108 AC-1: preset picks one of the two named values', () {
+    expect(
+      ScareVisibility.preset(isSpoilerFree: false),
+      same(ScareVisibility.everything),
+    );
+    expect(
+      ScareVisibility.preset(isSpoilerFree: true),
+      same(ScareVisibility.spoilerFree),
+    );
+  });
 }
