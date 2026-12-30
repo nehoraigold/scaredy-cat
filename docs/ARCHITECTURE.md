@@ -112,13 +112,15 @@ Widgets in lib/ui/components/ take data and callbacks through their constructors
 
 Settings is a menu of SettingsAreas built once at startup by SettingsMenu.of from settingsAreaBuilders and the SettingsPlatform, and each area opens the shared SettingsAreaScreen; an area or setting never changes the menu or that screen, values persist only through the PreferenceStore built in ScaredyCatAppFactory, a failed read means the default, and a failed write reverts the value and is reported only through SettingsSaveStatus (why: #71, #247).
 
+A Settings area leaves out a background-warning row through SettingsPlatform.warningDestination, never by checking the platform (why: #356).
+
 A setting's state holder extends StoredChoice with its PreferenceFormat, the one implementation of the save contract and its load and save races (why: #250, #72).
 
 A setting's "follow the default" option (such as Auto) is stored as no value, through StoredChoice.choose(value: null) and PreferenceStore.remove, never as a third stored value, so earlier choices load unchanged (why: #305).
 
 A Settings row is a SettingsRow inside its section's DividedCard, the whole row is its only tap target, and an on/off setting draws SettingsSwitch, never Material's Switch (why: #203); a setting with more than two choices is a SettingsSelectorRow, whose ChoiceSelector options are its only tap targets (why: #305).
 
-The now-playing bar appears only through NowPlayingSlot, which AppShell shows above the navigation bar, and NowPlayingScreenFrame shows at the bottom of every pushed screen with no tab bar (another movie's Movie screen, every Settings area screen and About); the playing movie's screen never shows it (why: #70, #164, #247, #248, #298).
+The now-playing bar appears only through NowPlayingSlot, which AppShell shows above the navigation bar, and NowPlayingScreenFrame shows at the bottom of every pushed screen with no tab bar (another movie's Movie screen, every Settings area screen and About); the playing movie's screen and the warning test screen never show it (why: #70, #164, #247, #248, #298, #356).
 
 Movie search state lives only in MovieSearch; while it is open MovieSearchDock replaces AppShell's whole bottom bar, now-playing included, Back closes it, and closing clears the query (why: #200).
 
@@ -194,6 +196,7 @@ Pressed states are drawn by PressedFill (through SilentTapTarget or PressedButto
 
 The card look comes only from AppCard, and a list is one DividedCard with hairline dividers, never a card per row (why: #201).
 A lazy list is one DividedSliverCard instead, the only other place that draws the card look: a lazy sliver can't sit inside RaisedSurface, so it paints AppCard.gradient, AppCard.borderRadius and AppCard.depth on a DecoratedSliver, with TopEdgeHighlightPainter on its first row (why: #326).
+An expandable card row is built only with ExpandableCardRow, which alone owns the toggle, its reduce-motion timing, the reveal into view and the row's one expanded-state node (why: #356).
 
 Movie, Ready, the timer, Settings area screens and About start with ScreenHeader, the only back button, which pops with Navigator.maybePop (why: #201, #247, #248). Only the timer replaces that through ScreenHeader.onBack, with Navigator.pop while its "…" menu is open, so "<" leaves in one tap while system Back closes the menu first (why: #312).
 

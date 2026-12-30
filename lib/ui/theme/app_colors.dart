@@ -102,4 +102,7 @@ abstract final class AppColors {
 
   /// About's body text.
   static const Color aboutBody = Color(0xFFE6DDF0);
+
+  /// The badge behind a warning test step's number: [accent] at 14%.
+  static const Color stepBadge = Color(0x24D4B5F7);
 }

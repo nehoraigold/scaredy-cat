@@ -1,6 +1,7 @@
 import 'package:provider/provider.dart';
 import 'package:scaredy_cat/application/scare_filter_preference.dart';
 import 'package:scaredy_cat/application/warning_lead_time_preference.dart';
+import 'package:scaredy_cat/domain/warning_destination.dart';
 import 'package:scaredy_cat/ui/components/app_glyph.dart';
 import 'package:scaredy_cat/ui/formatting/warnings_summary.dart';
 import 'package:scaredy_cat/ui/settings/settings_area.dart';
@@ -8,9 +9,11 @@ import 'package:scaredy_cat/ui/settings/settings_platform.dart';
 import 'package:scaredy_cat/ui/settings/settings_section.dart';
 import 'package:scaredy_cat/ui/settings/warn_about_selector_row.dart';
 import 'package:scaredy_cat/ui/settings/warn_me_selector_row.dart';
+import 'package:scaredy_cat/ui/settings/warning_test_row.dart';
 
 /// The Warnings area of Settings: when and how each jump scare is warned
-/// about. It shows on every platform.
+/// about. It shows on every platform, and the background warning test only
+/// where background warnings can arrive.
 abstract final class WarningsArea {
   static const String title = 'Warnings';
 
@@ -23,6 +26,12 @@ abstract final class WarningsArea {
         rows: [
           (_) => const WarnMeSelectorRow(),
           (_) => const WarnAboutSelectorRow(),
+        ],
+      ),
+      SettingsSection(
+        rows: [
+          if (platform.warningDestination != WarningDestination.none)
+            (_) => const WarningTestRow(),
         ],
       ),
     ],

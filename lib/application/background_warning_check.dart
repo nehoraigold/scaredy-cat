@@ -3,7 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'package:scaredy_cat/domain/background_warning_access.dart';
 import 'package:scaredy_cat/domain/background_warning_permission.dart';
 
-/// One Ready visit's look at background warnings: what the permission is,
+/// One visit's look at background warnings: what the permission is,
 /// and the viewer's request to turn them on.
 class BackgroundWarningCheck extends ChangeNotifier {
   BackgroundWarningCheck(this._permission);

@@ -10,9 +10,8 @@ import 'package:scaredy_cat/domain/warning_test_failure.dart';
 import 'package:scaredy_cat/domain/warning_test_result.dart';
 import 'package:scaredy_cat/domain/warning_test_sender.dart';
 
-/// Runs one visit's background warning test: send it, count down by the
-/// wall clock, stop it if the viewer is still looking when it would buzz,
-/// then ask what they felt and save the answer.
+/// Runs one visit's background warning test: send it, count down by the wall
+/// clock, stop it if the viewer is still looking, then save their answer.
 class WarningTestController extends ChangeNotifier {
   WarningTestController({
     required this._sender,
@@ -26,12 +25,9 @@ class WarningTestController extends ChangeNotifier {
 
   static const delay = Duration(seconds: 10);
 
-  /// The plugin sends times in whole seconds, so an app still open is
-  /// stopped this long before the due time, before the warning can buzz.
+  /// The plugin sends whole seconds, so an open app stops this early.
   static const foregroundCancelLead = Duration(seconds: 2);
-
   static const _tick = Duration(seconds: 1);
-
   static const _sendableSteps = {
     WarningTestStep.start,
     WarningTestStep.notFelt,
@@ -49,6 +45,7 @@ class WarningTestController extends ChangeNotifier {
   WarningTestDeadline? _deadline;
   Timer? _ticker;
   int _secondsLeft = 0;
+  WarningTestResult _answer = WarningTestResult.notTested;
   bool _isSending = false;
   bool _isDisposed = false;
 
@@ -56,8 +53,10 @@ class WarningTestController extends ChangeNotifier {
 
   int get secondsLeft => _step == WarningTestStep.waiting ? _secondsLeft : 0;
 
-  /// Sends a test due [delay] from now. Ignored while a send runs or a test
-  /// is waiting or being answered.
+  /// The answer given this visit, which a failed save never reverts.
+  WarningTestResult get givenAnswer => _answer;
+
+  /// Sends a test due [delay] from now, unless one is sending or under way.
   Future<void> send() async {
     if (_isSending || !_sendableSteps.contains(_step)) return;
     _isSending = true;
@@ -81,6 +80,7 @@ class WarningTestController extends ChangeNotifier {
   Future<void> answer(WarningTestResult result) async {
     if (_step != WarningTestStep.question) return;
     if (result == WarningTestResult.notTested) return;
+    _answer = result;
     _setStep(
       result == WarningTestResult.notFelt
           ? WarningTestStep.notFelt

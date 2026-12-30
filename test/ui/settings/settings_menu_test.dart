@@ -9,9 +9,10 @@ import 'package:scaredy_cat/ui/settings/settings_platform.dart';
 import 'package:scaredy_cat/ui/settings/settings_section.dart';
 import 'package:scaredy_cat/ui/settings/warnings_area.dart';
 
+import '../../fakes/settings_platforms.dart';
 import '../screens/settings_screen_harness.dart';
 
-const _ios = SettingsPlatform(platform: TargetPlatform.iOS, isWeb: false);
+const _ios = SettingsPlatforms.iOS;
 
 SettingsAreaBuilder _fixed(String title) =>
     (_) => sampleArea(title);
@@ -75,21 +76,9 @@ void main() {
 
   final platforms = {
     'iOS': (_ios, ['Warnings', 'iOS only'], 2),
-    'Android': (
-      const SettingsPlatform(platform: TargetPlatform.android, isWeb: false),
-      ['Warnings'],
-      2,
-    ),
-    'web': (
-      const SettingsPlatform(platform: TargetPlatform.android, isWeb: true),
-      ['Warnings'],
-      1,
-    ),
-    'macOS': (
-      const SettingsPlatform(platform: TargetPlatform.macOS, isWeb: false),
-      ['Warnings'],
-      1,
-    ),
+    'Android': (SettingsPlatforms.android, ['Warnings'], 2),
+    'web': (SettingsPlatforms.web, ['Warnings'], 1),
+    'macOS': (SettingsPlatforms.macOS, ['Warnings'], 1),
   };
   for (final MapEntry(key: name, value: (platform, titles, sections))
       in platforms.entries) {
@@ -122,10 +111,7 @@ void main() {
       _iosOnly,
     ]);
 
-    final menu = SettingsMenu.of(
-      builders,
-      const SettingsPlatform(platform: TargetPlatform.android, isWeb: false),
-    );
+    final menu = SettingsMenu.of(builders, SettingsPlatforms.android);
 
     expect(_titles(menu), ['A']);
     expect(builders, hasLength(2));

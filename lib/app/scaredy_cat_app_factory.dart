@@ -13,6 +13,7 @@ import 'package:scaredy_cat/data/platform_haptic_device.dart';
 import 'package:scaredy_cat/data/shared_preferences_store.dart';
 import 'package:scaredy_cat/data/wakelock_plus_screen_wake_lock.dart';
 import 'package:scaredy_cat/domain/build_info.dart';
+import 'package:scaredy_cat/domain/warning_destination.dart';
 import 'package:scaredy_cat/ui/settings/settings_area_builders.dart';
 import 'package:scaredy_cat/ui/settings/settings_menu.dart';
 import 'package:scaredy_cat/ui/settings/settings_platform.dart';
@@ -47,7 +48,7 @@ abstract final class ScaredyCatAppFactory {
         isWeb: inputs.isWeb,
       ),
       screenWakeLock: const WakelockPlusScreenWakeLock(),
-      settingsMenu: _settingsMenu(inputs),
+      settingsMenu: _settingsMenu(inputs, backgroundWarnings.destination),
       buildInfo: _buildInfo(inputs),
     );
   }
@@ -62,9 +63,16 @@ abstract final class ScaredyCatAppFactory {
         now: DateTime.now,
       );
 
-  static SettingsMenu _settingsMenu(StartupInputs inputs) => SettingsMenu.of(
+  static SettingsMenu _settingsMenu(
+    StartupInputs inputs,
+    WarningDestination warningDestination,
+  ) => SettingsMenu.of(
     settingsAreaBuilders,
-    SettingsPlatform(platform: inputs.platform, isWeb: inputs.isWeb),
+    SettingsPlatform(
+      platform: inputs.platform,
+      isWeb: inputs.isWeb,
+      warningDestination: warningDestination,
+    ),
   );
 
   static BuildInfo _buildInfo(StartupInputs inputs) => BuildInfoDefines.parse(

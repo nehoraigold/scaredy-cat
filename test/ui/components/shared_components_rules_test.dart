@@ -50,8 +50,8 @@ void main() {
   });
 
   // Each screen redesign (#103 for MoviesScreen, #104 for MovieScreen) adopts
-  // these on purpose, and the rest wait for theirs. ReadyScreen (#110) and
-  // SettingsScreen (#71) were designed with them.
+  // these on purpose, and the rest wait for theirs. ReadyScreen (#110),
+  // SettingsScreen (#71) and the warning test (#356) were designed with them.
   test('AC-22: no screen uses the new components before its redesign', () {
     const redesigned = {
       'ui/screens/movie_screen.dart',
@@ -65,6 +65,8 @@ void main() {
       'ui/screens/ready_screen/ready_layout.dart',
       'ui/screens/settings_area_screen.dart',
       'ui/screens/settings_screen.dart',
+      'ui/screens/warning_test_screen/things_to_check.dart',
+      'ui/screens/warning_test_screen/warning_test_actions.dart',
     };
     final importers = _sources
         .where((file) => file.libPath.startsWith('ui/screens/'))
