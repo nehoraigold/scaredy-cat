@@ -7,7 +7,6 @@ import 'package:scaredy_cat/domain/warning_destination.dart';
 import 'package:scaredy_cat/domain/warning_test_result.dart';
 import 'package:scaredy_cat/ui/components/primary_action_button.dart';
 import 'package:scaredy_cat/ui/components/secondary_action_button.dart';
-import 'package:scaredy_cat/ui/components/secondary_action_size.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
 /// The test screen's buttons at [step], stacked at the bottom: the primary
@@ -81,10 +80,8 @@ class WarningTestActions extends StatelessWidget {
   static Widget _primary(String label, VoidCallback onPressed) =>
       PrimaryActionButton(label: label, onPressed: onPressed);
 
+  // Regular, not the mockup's 54 dp standalone size, because every button
+  // here is at least 56 dp tall (the design spec and AC-37 of #356).
   static Widget _secondary(String label, VoidCallback onPressed) =>
-      SecondaryActionButton(
-        label: label,
-        onPressed: onPressed,
-        size: SecondaryActionSize.standalone,
-      );
+      SecondaryActionButton(label: label, onPressed: onPressed);
 }
