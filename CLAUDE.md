@@ -17,6 +17,7 @@ dart run tool/check_coverage.dart    # the coverage gate CI runs
 flutter test --update-goldens        # only when a UI change is intended and approved
 flutter run -d chrome                # run the web build locally with the bundled movie data (no backend)
 flutter run -d chrome --dart-define=BACKEND_URL=https://<host>/   # run the web build against a backend (HTTPS required)
+flutter run -d chrome --dart-define=BUILD_MODE=dev   # dev build: adds Settings › Developer
 ```
 
 CI uses Flutter **3.50.4**, pinned in `.github/actions/setup-flutter/action.yml`. Use the same version locally. To bump it, follow the procedure under "Toolchain" in `docs/TESTING.md`.

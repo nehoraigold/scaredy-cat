@@ -1,3 +1,4 @@
+import 'package:scaredy_cat/ui/settings/developer_area.dart';
 import 'package:scaredy_cat/ui/settings/display_motion_area.dart';
 import 'package:scaredy_cat/ui/settings/settings_area_builder.dart';
 import 'package:scaredy_cat/ui/settings/warnings_area.dart';
@@ -7,4 +8,5 @@ import 'package:scaredy_cat/ui/settings/warnings_area.dart';
 const List<SettingsAreaBuilder> settingsAreaBuilders = [
   WarningsArea.build,
   DisplayMotionArea.build,
+  DeveloperArea.build,
 ];

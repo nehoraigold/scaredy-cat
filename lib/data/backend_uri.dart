@@ -1,3 +1,5 @@
+import 'package:scaredy_cat/domain/movie_data_source.dart';
+
 abstract final class BackendUri {
   static const environmentKey = 'BACKEND_URL';
 
@@ -6,6 +8,15 @@ abstract final class BackendUri {
 
   // The app adds the API version itself, so a version here would double it.
   static final _versionSegment = RegExp(r'^v\d+$');
+
+  /// A blank value means no backend is configured.
+  static bool isUnset(String raw) => raw.trim().isEmpty;
+
+  /// The bundled list when [raw] is unset, else the backend's host alone.
+  /// A set but invalid value throws, as [parse] does.
+  static MovieDataSource dataSourceOf(String raw) => isUnset(raw)
+      ? const MovieDataSource.bundled()
+      : MovieDataSource.backend(parse(raw).host);
 
   static Uri parse(String raw) {
     final uri = Uri.tryParse(raw.trim());

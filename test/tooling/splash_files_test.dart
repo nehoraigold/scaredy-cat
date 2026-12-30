@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/ui/theme/app_colors.dart';
 
 import 'ios_launch_screen_checks.dart';
+import 'native_color.dart';
 import 'png_image.dart';
 import 'splash_checks.dart';
 import 'splash_png_checks.dart';
@@ -18,9 +19,7 @@ const _launchBackgrounds = [
 const _launchStyles = ['$_res/values', '$_res/values-night'];
 const _android12Styles = ['$_res/values-v31', '$_res/values-night-v31'];
 
-/// AppColors.background as opaque 0xRRGGBBAA.
-final _backgroundRgba =
-    (AppColors.background.toARGB32() << 8 | 0xFF) & 0xFFFFFFFF;
+final _backgroundRgba = NativeColor.rgba(AppColors.background);
 
 String _styles(String folder) => SplashChecks.read('$folder/styles.xml');
 

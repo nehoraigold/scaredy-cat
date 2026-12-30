@@ -37,6 +37,40 @@ abstract final class SettingsGlyphPaths {
       clockwise: false,
     );
 
+  /// `M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1
+  /// -7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1
+  /// 7.94-7.94l-3.76 3.76z`: an open-end wrench at 45°, head at top right.
+  static Path wrench() => Path()
+    ..moveTo(14.7, 6.3)
+    ..relativeArcToPoint(
+      const Offset(0, 1.4),
+      radius: const Radius.circular(1),
+      clockwise: false,
+    )
+    ..relativeLineTo(1.6, 1.6)
+    ..relativeArcToPoint(
+      const Offset(1.4, 0),
+      radius: const Radius.circular(1),
+      clockwise: false,
+    )
+    ..relativeLineTo(3.77, -3.77)
+    ..relativeArcToPoint(
+      const Offset(-7.94, 7.94),
+      radius: const Radius.circular(6),
+    )
+    ..relativeLineTo(-6.91, 6.91)
+    ..relativeArcToPoint(
+      const Offset(-3, -3),
+      radius: const Radius.circular(2.12),
+    )
+    ..relativeLineTo(6.91, -6.91)
+    ..relativeArcToPoint(
+      const Offset(7.94, -7.94),
+      radius: const Radius.circular(6),
+    )
+    ..relativeLineTo(-3.76, 3.76)
+    ..close();
+
   /// `M20 14.2A8.3 8.3 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2z`. The large arc
   /// is drawn round its circle at (12, 12) with `arcTo`, which splits it
   /// into quarter turns, so the path's bounds stay inside the view box.

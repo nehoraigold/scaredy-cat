@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:material_ui/material_ui.dart';
 
+import 'native_color.dart';
 import 'splash_checks.dart';
 
 /// Checks on the generated iOS launch screen. Each takes the file's text and
@@ -12,8 +13,8 @@ abstract final class IosLaunchScreenChecks {
   /// A `LaunchScreen.storyboard` with a [background] view, a full-bleed
   /// `LaunchBackground` image, and the `LaunchImage` cat centered, not scaled.
   static List<String> storyboardProblems(String xml, Color background) => [
-    if (_backgroundColor(xml) != (background.toARGB32() & 0xFFFFFF))
-      'the view backgroundColor is not ${SplashChecks.hex(background)}',
+    if (_backgroundColor(xml) != NativeColor.rgb(background))
+      'the view backgroundColor is not ${NativeColor.hex(background)}',
     if (!_pinnedEdges(xml, 'LaunchBackground').containsAll(_edges))
       'LaunchBackground does not fill the view',
     if (!RegExp(r'contentMode="center" image="LaunchImage"').hasMatch(xml))

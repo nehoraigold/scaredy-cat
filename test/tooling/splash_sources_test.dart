@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/ui/theme/app_colors.dart';
 
 import '../architecture/source_file.dart';
+import 'native_color.dart';
 import 'png_image.dart';
 import 'splash_checks.dart';
 import 'splash_png_checks.dart';
@@ -54,7 +55,7 @@ void main() {
 
   test('#374 AC-9: the config sets background, both images and no web', () {
     final settings = _settings();
-    final color = 'color: "${SplashChecks.hex(AppColors.background)}"';
+    final color = 'color: "${NativeColor.hex(AppColors.background)}"';
 
     expect(RegExp(RegExp.escape(color)).allMatches(settings), hasLength(2));
     expect(settings, contains('image: tool/splash/splash.png'));
