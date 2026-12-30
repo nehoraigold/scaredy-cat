@@ -90,6 +90,45 @@ jobs:
     steps:
       - run: gh workflow run agent-pipeline.yml --repo "$GITHUB_REPOSITORY"
 
+  # Lets parked issues in while there's room ("Limits" in docs/WORKFLOW.md).
+  route-parked:
+    if: >-
+      ((github.event_name == 'issues' && startsWith(github.event.label.name, 'parked:')) ||
+      contains(fromJSON('["schedule","workflow_dispatch"]'), github.event_name)) && (
+      github.actor == github.repository_owner || github.actor == 'claude[bot]' ||
+      (github.actor == 'github-actions[bot]' && github.event_name == 'workflow_dispatch'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # Two runs at once could both take the last place.
+    concurrency:
+      group: agent-route-parked
+      queue: max
+    permissions:
+      actions: write
+      contents: read
+      issues: write
+      pull-requests: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Route parked issues
+        id: route
+        env:
+          EVENT_ISSUE: ${{ github.event.issue.number }}
+          DEVELOPER_CAP: 5
+          PLANNING_CAP: 3
+          READY_MINIMUM: 2
+        run: bash .github/scripts/route-parked-issues.sh
+
+      # This token's label events start no workflows.
+      - name: Run the pipeline
+        if: steps.route.outputs.routed == 'true'
+        run: gh workflow run agent-pipeline.yml --repo "$GITHUB_REPOSITORY"
+
   # Inline on purpose: agents can't change this file, so they can't lift the cap.
   # A round is one addition of changes-requested. The owner's decisions start a new count: removing needs-human, or
   # requesting changes in a GitHub review.

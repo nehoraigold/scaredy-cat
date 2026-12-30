@@ -23,10 +23,19 @@ The owner files rough issues with `/open-issue` (or the GitHub issue templates),
 
 Bugs: QA or the PM files them with `bug` and a priority. A small, obvious fix goes straight to `ready-for-dev`. Anything that touches design or structure goes to `needs-tech-plan`.
 
+**A new `P2` or `P3` issue is parked first.** Whoever files or triages it adds `parked:<first stage>` (for example `parked:needs-design`) instead of the stage label. The `route-parked` job in `agent-pipeline.yml` swaps it for the stage label straight away if there's room, or in a later sweep (see "Limits"). Agents never count the work themselves.
+
+| Label on an issue | Meaning |
+|---|---|
+| `parked:needs-design`, `parked:needs-tech-plan`, `parked:needs-test-plan`, `parked:ready-for-dev` | Parked, and headed to that stage |
+| No stage label and no `parked:` label | The owner said to wait, or the PM hasn't routed it yet. The automation leaves it alone. |
+
+`P0`, `P1` and platform-only issues, the parts of a split issue, and the breaking-change fixes that a Flutter upgrade waits on get their stage label directly.
+
 ### Handoff rules
 
 - The automation adds `in-progress` when an agent picks up an issue, and removes it when the issue closes. An agent never picks up an issue labeled `in-progress`, `needs-human` or `blocked`.
-- To hand off, **first** remove your stage label and `in-progress`, **then** add the next stage label, as two separate commands. If you forget `in-progress`, `agent.yml` removes it when your run ends, and `agent-pipeline.yml` runs the pipeline again so the next stage isn't missed. The developer is the exception: after a successful run, its claim stays.
+- To hand off, **first** remove your stage label and `in-progress`, **then** add the next stage label, as two separate commands. A handoff between stages is never parked. If you forget `in-progress`, `agent.yml` removes it when your run ends, and `agent-pipeline.yml` runs the pipeline again so the next stage isn't missed. The developer is the exception: after a successful run, its claim stays.
 - Every handoff comment starts with a header: `**[PM] Triaged**`, `**[Designer] Design spec**`, `**[Architect] Tech plan**`, `**[QA] Test plan**`.
 - Never skip a stage, with two exceptions: the PM may send an issue with no UI straight to `needs-tech-plan`, and the architect's dependency sweep sends Flutter and GitHub Actions upgrades straight to `needs-platform` (see "Platform changes").
 
@@ -71,7 +80,7 @@ If an issue can't start until other issues are done, its **body** gets a line:
 Depends on: #3, #4
 ```
 
-When a tech plan changes files that another open issue's plan or PR also changes, the architect adds `Depends on:` for that issue, unless that issue already depends on this one. The automation won't hand the issue to any stage until every listed issue is closed. Each merge runs the pipeline straight away, so dependent work starts as soon as it's unblocked. This works only if the issue has a stage label, so add one even while it waits. Whoever first notices a dependency (the PM, the architect, QA or the developer) adds or extends that line by editing the issue body. **Don't use `blocked` for dependencies.** `blocked` is only for things outside the repo (an account, a backend change), and a human removes it.
+When a tech plan changes files that another open issue's plan or PR also changes, the architect adds `Depends on:` for that issue, unless that issue already depends on this one. The automation won't hand the issue to any stage until every listed issue is closed. Each merge runs the pipeline straight away, so dependent work starts as soon as it's unblocked. This works only if the issue has a stage label (or a `parked:` label, if it's a new `P2` or `P3`), so add one even while it waits. Whoever first notices a dependency (the PM, the architect, QA or the developer) adds or extends that line by editing the issue body. **Don't use `blocked` for dependencies.** `blocked` is only for things outside the repo (an account, a backend change), and a human removes it.
 
 ### Splitting big issues
 
@@ -80,6 +89,8 @@ When an issue is too big for one developer run, the architect splits it into 2 t
 ### Platform changes
 
 `.github/` (workflows, plus the actions and scripts they run) and `.claude/` (agent roles and skills) belong to the **platform-engineer**. It runs on the owner's machine with the owner's credentials, through `/platform`, and never in CI. The Claude GitHub App has no `workflows` permission. Inline checks in `agent.yml` and `ci.yml` also skip or fail any other agent's PR that touches these paths.
+
+An issue whose whole change is under `.github/` or `.claude/` gets the `platform` label next to its stage label. It takes no room under the caps and is never parked (see "Limits").
 
 When an issue needs a platform change:
 1. The architect's tech plan marks which part is platform work.
@@ -201,7 +212,12 @@ Disagreements get one round of discussion on the issue. After that, the coordina
 ## Limits
 
 - **Open PRs:** at most 3 agent PRs at once (the human's own PRs don't count). The developer doesn't start new work at the limit. Issues still being built don't count, so more than 3 PRs can end up open.
-- **Ready queue:** at most 5 issues in `ready-for-dev`. The PM stops writing new issues when the pipeline is full.
+- **Developer cap:** at most 5 of `ready-for-dev` issues, issues the developer has claimed and open agent PRs together. An issue and its PR count once, and an open agent PR always counts. At the cap, every new `P2` and `P3` issue stays parked.
+- **Planning caps:** at most 3 issues each in `needs-design`, `needs-tech-plan` and `needs-test-plan`. A full stage holds only the new `P2` and `P3` issues headed to it.
+- **What counts:** only actionable issues, which means not labeled `needs-human` or `blocked`, and with no open `Depends on:`. Platform work (`needs-platform` or `platform`) never counts.
+- **What the caps hold:** only parked issues. `P0`, `P1` and platform issues always go in, and so do handoffs, so a stage can go over its cap.
+- **Pull:** when fewer than 2 `ready-for-dev` issues are waiting for the developer, the pipeline sweep routes in actionable parked issues, highest priority first, then oldest, until the caps are full.
+- **Where the numbers are:** the `route-parked` job sets these caps and logs the current counts in its `WIP:` line.
 - **Review rounds:** at most 3 per PR. A round is one addition of `changes-requested`. On the 3rd, `agent-pipeline.yml` doesn't start the developer: it adds `needs-human` and comments instead. The owner can merge as is, rule on what's open, or request changes in a GitHub review to send it back. That review, or removing `needs-human`, resets the count.
 - **Stale work:** `in-progress` with no activity for 6 hours is released by the coordinator.
 

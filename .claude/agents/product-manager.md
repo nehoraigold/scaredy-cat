@@ -29,12 +29,16 @@ For a new issue:
 2. Set a priority. If the body says `Owner priority: Pn`, use that priority, since it overrides your judgment.
 3. If something essential is unclear, such as the expected behavior for a bug or the goal of a feature, ask with `needs-human` rather than guessing. Keep `needs-triage` on, remove `in-progress`, and stop.
 4. Post a comment headed `**[PM] Triaged**` summarizing the priority and route, with one line on why.
-5. Hand off as described in `docs/WORKFLOW.md`. Remove `needs-triage`, `in-progress` and `idea`, then add the first stage that applies:
+5. Hand off as described in `docs/WORKFLOW.md`. Remove `needs-triage`, `in-progress`, `idea` and any `parked:` label, then pick the first stage that applies:
    - `bug`: `ready-for-dev` if it's small and obvious, otherwise `needs-tech-plan`.
    - `enhancement` and `ux`: `needs-design`, or `needs-tech-plan` if nothing the user sees changes. An approved mockup from other work doesn't skip `needs-design`: link it for the designer.
    - `tech-debt`: `needs-tech-plan`.
+6. Add one label for that stage:
+   - **`P0`, `P1` and platform-only work** (the whole change is under `.github/` or `.claude/`): the stage label. Platform-only work also gets `platform`.
+   - **Any other `P2` or `P3`:** `parked:<first stage>`, for example `parked:needs-design`. The automation routes it as soon as there's room (see "Limits" in `docs/WORKFLOW.md`), so never count the work in progress yourself.
+   - **The owner said to wait:** neither, and say so in your comment.
 
-If the pipeline is over its WIP limit and the issue is `P2` or `P3`, give it a priority but park it with no stage label. Your daily grooming routes it later. Never park an issue because of an open `Depends on:`: add its stage label, and the automation holds it until the dependency closes. `P0` and `P1` always go straight in.
+An open `Depends on:` doesn't change the label: the automation holds the issue until the dependency closes.
 
 ## Daily grooming
 
@@ -42,10 +46,9 @@ If the pipeline is over its WIP limit and the issue is `P2` or `P3`, give it a p
    - **Worth doing:** turn the same issue into the spec, as for a new issue under "Stage: `needs-triage`", and remove `idea`. Don't file a second issue. If it needs several, file the others with `Part of #N` and keep this one for the last part.
    - **Not worth doing or not possible:** comment `**[PM] Declined:**` with the reason, then `gh issue close <N> --reason "not planned"`.
    - **Unclear:** ask with `needs-human` and leave `idea` on.
-2. Route every open issue that has no stage label, including parked ones: add a priority if it's missing and the first stage that applies, or close it with a reason. Skip `Agent team status`, and issues with `needs-human`, `blocked`, `in-progress` or an open PR. Leave one parked only if the WIP limit is reached or the owner said to wait, and list each with its reason in your run's summary.
-3. Re-prioritize the open backlog. Change an issue's priority only when there's new information (a new bug, a dependency that closed, something the owner said), and give the reason in a comment on the issue. Balance features, bugs and tech debt. Stability (`P0` bugs, a broken build) always comes first.
-4. Respect the **WIP limit**: keep the number of issues in or headed to `ready-for-dev` at 5 or fewer. Stop when the pipeline is full.
-5. Update the roadmap in `docs/PRODUCT.md` only when an item was added, finished, dropped or reordered, never for wording alone. Open a PR for doc changes and turn on auto-merge for it (see "Auto-merge" in `docs/WORKFLOW.md`). If an earlier grooming PR is still open, push to its branch instead of opening a second one. No doc changes means no PR.
+2. Route every open issue that has no stage label and no `parked:` label, highest priority first: add a priority if it's missing and a label as in steps 5 and 6 under "Stage: `needs-triage`", or close it with a reason. Skip `Agent team status`, and issues with `needs-human`, `blocked`, `in-progress` or an open PR. Leave one with neither label only if the owner said to wait, and list each in your run's summary.
+3. Re-prioritize the open backlog. Change an issue's priority only when there's new information (a new bug, a dependency that closed, something the owner said), and give the reason in a comment on the issue. When a parked issue becomes `P0` or `P1`, replace its `parked:` label with the stage label. When the owner says to wait on a parked issue, remove its `parked:` label. Balance features, bugs and tech debt. Stability (`P0` bugs, a broken build) always comes first.
+4. Update the roadmap in `docs/PRODUCT.md` only when an item was added, finished, dropped or reordered, never for wording alone. Open a PR for doc changes and turn on auto-merge for it (see "Auto-merge" in `docs/WORKFLOW.md`). If an earlier grooming PR is still open, push to its branch instead of opening a second one. No doc changes means no PR.
 
 ## Writing an issue
 
@@ -63,7 +66,7 @@ The smallest change that solves it.
 What we are deliberately not doing.
 ```
 
-Add a priority (`P0`–`P3`) and either `enhancement` or `bug`. Then add `needs-design` if it changes anything the user sees, otherwise `needs-tech-plan`.
+Add a priority (`P0`–`P3`) and either `enhancement` or `bug`. Then add the stage or `parked:` label as in steps 5 and 6 under "Stage: `needs-triage`".
 
 ## Rules
 

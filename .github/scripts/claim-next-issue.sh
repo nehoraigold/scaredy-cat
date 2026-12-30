@@ -9,6 +9,7 @@
 set -euo pipefail
 
 : "${QUEUE_LABEL:?QUEUE_LABEL is required}"
+readonly SCRIPT_FOLDER="${BASH_SOURCE[0]%/*}"
 readonly UNAVAILABLE_LABELS='["in-progress","needs-human","blocked"]'
 readonly PRIORITIES=(P0 P1 P2 P3 "")
 readonly AGENT_AUTHOR="app/claude"
@@ -29,9 +30,8 @@ is_unclaimed() {
 
 dependencies_of() {
   local body
-  body=$(gh issue view "$1" --json body --jq '.body') || exit 1
-  # No match isn't a failure: most issues have no dependencies.
-  grep -iE '^[[:space:]]*depends on:' <<< "$body" | grep -oE '#[0-9]+' | tr -d '#' || true
+  body=$(gh issue view "$1" --json body) || exit 1
+  jq -r -L "$SCRIPT_FOLDER" 'include "issues"; dependencies[]' <<< "$body" || exit 1
 }
 
 has_open_dependency() {
