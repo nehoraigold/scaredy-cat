@@ -34,6 +34,18 @@ void main() {
     });
   }
 
+  testWidgets('AC-2: with the offer showing, Start starts the timer with no '
+      'test step', (tester) async {
+    final app = await openReady(tester, backgroundAccess: _allowed);
+    expect(offerCard, findsOneWidget);
+
+    await tapAndSettle(tester, startButton);
+
+    expect(find.byType(ScareCountdownHero), findsOneWidget);
+    expect(app.clock.isRunning, isTrue);
+    _expectNoVibrationTest();
+  });
+
   testWidgets('AC-4: allowed and untested, the offer sits between the '
       'background warnings card and Start', (tester) async {
     await openReady(tester, backgroundAccess: _allowed);
