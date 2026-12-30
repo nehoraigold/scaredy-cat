@@ -40,7 +40,7 @@ The full rules are in `docs/ARCHITECTURE.md`. In short:
 | Doc | Owner | Contents |
 |---|---|---|
 | `docs/PRODUCT.md` | product-manager | Vision, users, principles, roadmap |
-| `docs/DESIGN.md` | designer | Design system and UX patterns |
+| `docs/DESIGN.md` | designer | Design system and UX patterns, with a file for each screen in `docs/design/screens/` |
 | `docs/ARCHITECTURE.md` | architect | Code standards, layers, target design (current rules only, no history) |
 | `docs/TESTING.md` | qa-engineer | Test strategy, coverage, CI/CD |
 | `docs/WORKFLOW.md` | coordinator | Labels, handoffs, escalation, WIP limits |

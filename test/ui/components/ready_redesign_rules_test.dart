@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../architecture/source_file.dart';
+import '../../tooling/design_docs.dart';
 
 /// The files #254 and #188 brought into the redesign.
 const _redesigned = [
@@ -46,7 +47,7 @@ void main() {
 
   test('#254 AC-12: the docs carry Ready, the status cards, the sizes and '
       'the route rule', () {
-    final design = File('docs/DESIGN.md').readAsStringSync();
+    final design = readDesignDocs();
     final architecture = File('docs/ARCHITECTURE.md').readAsStringSync();
 
     for (final name in [

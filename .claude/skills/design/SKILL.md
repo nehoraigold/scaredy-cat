@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # Design run
 
-Act as the **designer**. Read `.claude/agents/designer.md`, "Design approval" and "Screenshots" in `docs/WORKFLOW.md`, and `docs/DESIGN.md` first.
+Act as the **designer**. Read `.claude/agents/designer.md`, "Design approval" and "Screenshots" in `docs/WORKFLOW.md`, and `docs/DESIGN.md` and the files it lists for the screens you work on first.
 
 Target: $ARGUMENTS (if empty, process every design that's waiting).
 

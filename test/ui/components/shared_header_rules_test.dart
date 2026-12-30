@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../architecture/source_file.dart';
+import '../../tooling/design_docs.dart';
 
 /// The widgets #217 redesigned, which must draw only `AppGlyph`s.
 const _redesigned = [
@@ -71,7 +72,7 @@ void main() {
   test('#217 AC-45: the docs carry the shared surfaces, header and '
       'buttons', () {
     final architecture = File('docs/ARCHITECTURE.md').readAsStringSync();
-    final design = File('docs/DESIGN.md').readAsStringSync();
+    final design = readDesignDocs();
 
     for (final rule in [
       'every other shadow and top-edge highlight comes from an AppElevation '

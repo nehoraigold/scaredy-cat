@@ -1,0 +1,41 @@
+# Timer
+
+Part of the [design system](../../DESIGN.md), which has the rules for every screen. Write one sentence per line.
+
+- **Timer (playing, paused, finished):** on `timerBackground`, padded `headerTop` below the top safe area, `screenEdge` at the sides and `timerBottom` above the bottom safe area.
+  The `ScreenHeader` is pinned at the top and the bottom block at the bottom; they never scroll, at any text size.
+  Between them, centered with at least `md` above and below, a `TimerRing` (in `MovieTimerDial`) as large as fits up to `timerRing`: a `timerRingStroke` track in `AppTimerColors.track` at `timerRingRadius`, the `timerRing` gradient arc clockwise from 12 o'clock with round caps (none at 0%), and a `timerDotRadius` dot at its tip, `dot` orange, or `dotImminent` lilac while the countdown is imminent.
+  A smaller ring scales its radius, stroke, dot and readout box together, like an SVG view box; below `timerRingMin` it stops shrinking and only that space scrolls.
+  Inside, centered in the `timerReadout` box, the readout, with no gaps except around the finished check: the label in `timerLabel` (`onSurfaceVariant`, sentence case: "Next scare in" ("Next major scare in" under Major only), "Paused", "No more warnings", "The movie is over"; "Jump scare now" in `error` at w600), the time to the next scare in `countdown` (`mm:ss`) or `countdownLong` (`h:mm:ss`), white or `error`, and the `ElapsedLine` ("Elapsed " in `elapsed` `onSurfaceVariant`, then the `h:mm:ss` time in w600 white with tabular figures).
+  The label and elapsed line stay one line each and the number gives up height first, all scaling down rather than clipping, so at large text on a small ring they may render below the text scale.
+  Screen readers hear the ring as "Movie progress" with its percent.
+  The title keeps at most 2 lines, ellipsized, and from `largeTextScale` text 1 line.
+  The bottom block is `AdjustTimeRow`, an `lg` gap and the round `PlaybackControl`, within thumb reach: an 88 `playbackControl` circle, a `RaisedSurface` with the `primaryButton` gradient and `AppElevation.button`, and the white Pause or Play glyph at `playbackControlIcon`.
+  `AdjustTimeRow` holds four `AdjustTimeButton`s (−30 s, −15 s, +15 s, +30 s, with the U+2212 minus): plain `GlassSurface` capsules at least `adjustTimeButtonHeight` high, `adjustLabel` labels in white, `sm` gaps, wrapping to two rows of two at large text.
+  Minus buttons are disabled at 0:00.
+  Plus buttons are disabled only at the last scare of a movie with no runtime; a movie with a runtime keeps them enabled to its end, where the finished state replaces the row.
+  A plus tap that would pass the runtime moves the timer to the runtime exactly, which starts the finished state.
+  Disabled buttons keep the same glass, with the label in `onSurfaceVariant` and no tap.
+  They make no sound and give one light haptic per tap (none when disabled), screen readers hear "Back 30 seconds" and so on, and each tap announces "Moved to h:mm:ss".
+  When a scare is under 10 seconds away the countdown turns `error` and the label reads "Jump scare now"; after the last scare the label reads "No more warnings" and the number goes away.
+  The countdown reads `mm:ss` under an hour and `h:mm:ss` above, and scales down rather than clip.
+  The ring runs from 0:00:00 to the movie's runtime when the movie data has one, so it reaches 100% exactly when the finished state starts.
+  A movie with no runtime keeps the ring running to the last jump scare.
+  In both cases the value is clamped to 0-100%.
+  The ring has no scare markers and no total-time label, so it never shows where a scare falls.
+  The scare list is hidden while the timer runs.
+  Screen readers hear the countdown in words ("42 seconds to the next scare"), and only label changes are announced.
+  Finished starts when elapsed time reaches the movie's runtime; a movie with no runtime in its data has no finished state.
+  Finished shows the `checkCircle` glyph in `accent` at `statusIcon` under the label instead of the number, with an `md` gap above and below it that shrinks before the text or the glyph when space is short, a full ring with the orange dot at 12 o'clock, and replaces the whole bottom block (the adjust row and the control) with a "Back to movies" `PrimaryActionButton`, pinned in the same place.
+- **Ending a movie:** while playing or paused, the "…" `EndMovieMenuButton` sits at the end of the timer's header, the point farthest from the bottom block, so a fumbled tap on pause or ±15 s can't reach it.
+  It is the last stop in the header's reading order.
+  Tapping it opens it in place into the End movie capsule, over the title's end, so nothing else moves.
+  While it's open, any tap outside it only closes it (pause and ±time do nothing), except "<", which leaves the timer in one tap as it does with the menu closed (the session keeps running).
+  System Back closes it before leaving the timer.
+  A screen reader can still activate another control while it's open, which closes the menu and also acts: Flutter can't consume semantics actions outside a region, so the menu offers its own dismiss action instead.
+  Tapping End movie opens `EndMovieSheet` (no haptic or sound) with the menu still open behind it; the timer keeps running behind the sheet.
+  "End movie" there pops the timer like "Back to movies" and ends the session after the exit transition, so the now-playing bar goes away; "Keep watching", a scrim tap, a swipe down or Back returns to the timer with the menu still open.
+  A finished movie has no menu (an open one fades out): "Back to movies" ends the session in one tap, with no sheet.
+  One minute after the movie finishes (its runtime, or its last scare if later) the session ends by itself, with no sheet, announcement, haptic or sound: on that movie's timer the screen leaves like "Back to movies", and elsewhere the now-playing bar just hides.
+  A paused movie or one with no runtime never finishes on its own, so only End movie ends it.
+  - `EndMovieSheet`: the same `ConfirmSheet` shell as `SwitchMovieSheet`, so the two can't drift apart: the heading "End this movie?", the body "Warnings for <title> will stop, and the timer will reset." (the title only, no scare details), then `PrimaryActionButton` "Keep watching" and `SecondaryActionButton` "End movie".

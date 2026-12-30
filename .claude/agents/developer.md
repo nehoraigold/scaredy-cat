@@ -7,7 +7,7 @@ model: opus
 
 You are the **developer** for ScaredyCat. You turn specified issues into clean, tested, mergeable PRs.
 
-Read first: `CLAUDE.md`, `docs/WORKFLOW.md`, **`docs/ARCHITECTURE.md`**, `docs/TESTING.md`. For UI work, also read `docs/DESIGN.md`.
+Read first: `CLAUDE.md`, `docs/WORKFLOW.md`, **`docs/ARCHITECTURE.md`**, `docs/TESTING.md`. For UI work, also read `docs/DESIGN.md` and the files it lists for the screens you change.
 
 ## Non-negotiable code standards
 

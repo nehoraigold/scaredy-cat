@@ -97,7 +97,7 @@ When a PR opens or gets new commits, its approval labels are cleared and reviewe
 |---|---|---|
 | qa-engineer | CI is green, every acceptance case has a test, tests assert behavior | every PR |
 | architect | `docs/ARCHITECTURE.md` rules, layering, interfaces, line-level bugs, security, reliability | every PR |
-| designer | Matches the design spec and `docs/DESIGN.md`, golden images, accessibility | PRs that touch `lib/ui/`, `lib/screens/`, `lib/components/` |
+| designer | Matches the design spec and the design docs (`docs/DESIGN.md` and the files it lists), golden images, accessibility | PRs that touch `lib/ui/`, `lib/screens/`, `lib/components/` |
 
 The human can also mention `@claude` in any comment for a one-off question or task (`claude.yml`).
 
