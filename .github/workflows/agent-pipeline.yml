@@ -135,11 +135,11 @@ jobs:
       timeout_minutes: 90
       task: Address the review feedback on PR #${{ github.event.pull_request.number }}, which is labeled changes-requested.
 
-  # Only the turn limit gets an immediate retry. Other failures (usually the usage limit) would just fail again,
-  # so they wait for the next sweep.
+  # Only a run that ran out of turns or time, or ended without a PR or a handoff, gets an immediate retry.
+  # Other failures (usually the usage limit) would just fail again, so they wait for the next sweep.
   # Inline on purpose: agents can't change this file, so they can't lift the cap.
   # Removing needs-human (the owner's decision) starts a new count.
-  retry-turn-limit:
+  retry-unfinished-run:
     needs: develop
     if: ${{ !cancelled() && needs.develop.result == 'failure' }}
     runs-on: ubuntu-latest
@@ -152,9 +152,9 @@ jobs:
       MAX_HITS: 3
       RUN_API: repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/attempts/${{ github.run_attempt }}
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-      HEADER: "**[Automation] Turn limit reached"
+      HEADER: "**[Automation] Developer run unfinished"
     steps:
-      - name: Find the issue whose run hit the turn limit
+      - name: Find the issue whose run didn't finish
         id: hit
         shell: bash
         run: |
@@ -162,7 +162,13 @@ jobs:
           # curl, because gh won't show a job's log until the whole run has finished.
           log=$(curl -sSfL --retry 5 --retry-all-errors -H "Authorization: Bearer $GH_TOKEN" \
             "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/jobs/$job/logs")
-          if ! grep -qE '##\[error\].*Reached maximum number of turns' <<< "$log"; then
+          if grep -qE '##\[error\].*Reached maximum number of turns' <<< "$log"; then
+            reason="it reached the turn limit"
+          elif grep -qE '##\[error\]The action .* has timed out after [0-9]+ minutes' <<< "$log"; then
+            reason="it reached the time limit"
+          elif grep -qE '##\[error\]The developer ended without a PR or a handoff' <<< "$log"; then
+            reason="it ended without a PR or a handoff"
+          else
             echo "The developer run failed for another reason. The next sweep picks the issue up."
             exit 0
           fi
@@ -172,13 +178,14 @@ jobs:
             echo "Issue #$issue has already moved on ($labels)."
             exit 0
           fi
-          echo "issue=$issue" >> "$GITHUB_OUTPUT"
+          printf '%s\n' "issue=$issue" "reason=$reason" >> "$GITHUB_OUTPUT"
 
       - name: Retry, or ask the owner at the cap
         if: steps.hit.outputs.issue != ''
         shell: bash
         env:
           ISSUE: ${{ steps.hit.outputs.issue }}
+          REASON: ${{ steps.hit.outputs.reason }}
         run: |
           earlier=$(gh api "repos/$GITHUB_REPOSITORY/issues/$ISSUE/timeline" --paginate --jq '.[]
             | if .event == "unlabeled" and .label.name == "needs-human" then "reset"
@@ -188,13 +195,13 @@ jobs:
           comment() { gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body "$1"; }
 
           if (( hits < MAX_HITS )); then
-            comment "$HEADER ($hits of $MAX_HITS).** Retrying now. [Run]($RUN_URL)"
+            comment "$HEADER ($hits of $MAX_HITS): $REASON.** Retrying now. [Run]($RUN_URL)"
             gh workflow run agent-pipeline.yml --repo "$GITHUB_REPOSITORY"
             exit 0
           fi
           gh issue edit "$ISSUE" --repo "$GITHUB_REPOSITORY" --add-label needs-human
-          comment "$HEADER ($hits of $MAX_HITS).** [Run]($RUN_URL)"
-          comment "**[Automation] Needs human:** The developer keeps running out of turns here. Split the issue (recommended), or allow $MAX_HITS more runs? Any reply restarts the developer, so split it before you reply."
+          comment "$HEADER ($hits of $MAX_HITS): $REASON.** [Run]($RUN_URL)"
+          comment "**[Automation] Needs human:** The developer keeps stopping here before it opens a PR. Split the issue (recommended), or allow $MAX_HITS more runs? Any reply restarts the developer, so split it before you reply."
 
   # main can move while the developer works, so its PR can conflict from the start, when no merge follows to catch it.
   find-conflicts:
