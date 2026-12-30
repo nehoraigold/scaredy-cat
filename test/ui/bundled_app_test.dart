@@ -8,6 +8,7 @@ import 'package:scaredy_cat/ui/components/movie_load_error_view.dart';
 import 'package:scaredy_cat/ui/formatting/movie_load_failure_message.dart';
 import 'package:scaredy_cat/ui/screens/movies_screen.dart';
 
+import '../fakes/fake_app_use.dart';
 import '../fakes/fake_app_visibility.dart';
 import '../fakes/fake_asset_bundle.dart';
 import '../fakes/fake_background_warning_permission.dart';
@@ -36,6 +37,7 @@ ScaredyCatApp _app(MovieReader movieReader) => ScaredyCatApp(
   warningTestSender: RecordingWarningTestSender(),
   warningDestination: WarningDestination.none,
   createAppVisibility: FakeAppVisibility.new,
+  createAppUse: FakeAppUse.new,
   createAutoEndTimer: FakeOneShotTimer.new,
   preferenceStore: InMemoryPreferenceStore(),
   screenWakeLock: RecordingScreenWakeLock(),

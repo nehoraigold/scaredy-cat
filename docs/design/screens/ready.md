@@ -13,7 +13,9 @@ Part of the [design system](../../DESIGN.md), which has the rules for every scre
     On Android it uses the "Jump scare warnings" channel ("Quiet buzz at each jump scare"), with vibration and no lights.
     Background jump-scare notifications: Android is silent with vibration. iOS plays a bundled silent sound, never the default one, because a soundless iOS notification doesn't vibrate: the viewer feels the buzz and hears nothing, with the ringer on or in silent mode.
     So the iOS permission prompt still asks for alerts and sound, since turning off the app's sounds in iOS Settings also stops the vibration.
-    In the foreground the app vibrates as usual and shows no notification, and a scare that passed while the app was hidden never buzzes on return.
+    While the app is in use it vibrates as usual and shows no notification.
+    Under the app switcher, Control Center or a system prompt, the notification warns instead.
+    A scare that passed while the app wasn't in use never buzzes on return.
   - `WarningTestOfferCard` (#188): a `StatusCard` with the `vibrate` glyph and "Make sure you will feel warnings with your phone locked.", whose action is an `inCard` `SecondaryActionButton` "Test warnings" then, `xs` below, a `TextActionButton` "Not now".
     It shows only through `WarningTestOffer.isDue`: where background warnings arrive, once they're allowed (never while the permission is read, not asked or denied), while no test has been answered and "Not now" was never tapped.
     "Test warnings" opens the warning test over Ready; once it's answered (felt or not), Ready shows no offer, then or later.

@@ -10,6 +10,7 @@ import 'package:scaredy_cat/domain/scare_filter.dart';
 import 'package:scaredy_cat/domain/warning_lead_time.dart';
 import 'package:scaredy_cat/ui/app_shell.dart';
 
+import '../fakes/fake_one_shot_timer.dart';
 import '../fakes/fake_playback_clock.dart';
 import '../fakes/in_memory_preference_store.dart';
 import '../fakes/recording_jump_scare_alert.dart';
@@ -63,6 +64,7 @@ void main() {
           ...PlaybackProviders.build(
             createClock: () => clock,
             alert: RecordingJumpScareAlert(),
+            createAutoEndTimer: FakeOneShotTimer.new,
           ),
         ],
         child: Builder(

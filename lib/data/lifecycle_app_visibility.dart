@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 
+import 'package:scaredy_cat/data/lifecycle_flag.dart';
 import 'package:scaredy_cat/domain/app_visibility.dart';
 
 /// Whether the app is on screen, from Flutter's app lifecycle.
@@ -8,40 +9,18 @@ import 'package:scaredy_cat/domain/app_visibility.dart';
 /// visible, so only hidden and later states count as off screen.
 class LifecycleAppVisibility implements AppVisibility {
   LifecycleAppVisibility({WidgetsBinding? binding})
-    : _isVisible = isShown(
-        (binding ?? WidgetsBinding.instance).lifecycleState,
-      ) {
-    _listener = AppLifecycleListener(
-      binding: binding,
-      onShow: _show,
-      onHide: _hide,
-    );
-  }
+    : _shown = LifecycleFlag(isShown, binding: binding);
 
-  late final AppLifecycleListener _listener;
-  bool _isVisible;
-  void Function() _onChanged = _ignore;
+  final LifecycleFlag _shown;
 
   @override
-  bool get isVisible => _isVisible;
+  bool get isVisible => _shown.value;
 
   @override
-  set onChanged(void Function() listener) => _onChanged = listener;
+  set onChanged(void Function() listener) => _shown.onChanged = listener;
 
   @override
-  void dispose() {
-    _onChanged = _ignore;
-    _listener.dispose();
-  }
-
-  void _show() => _change(isVisible: true);
-
-  void _hide() => _change(isVisible: false);
-
-  void _change({required bool isVisible}) {
-    _isVisible = isVisible;
-    _onChanged();
-  }
+  void dispose() => _shown.dispose();
 
   /// Null means the platform hasn't reported a state yet, as at launch.
   static bool isShown(AppLifecycleState? state) => switch (state) {
@@ -50,6 +29,4 @@ class LifecycleAppVisibility implements AppVisibility {
     AppLifecycleState.paused ||
     AppLifecycleState.detached => false,
   };
-
-  static void _ignore() {}
 }

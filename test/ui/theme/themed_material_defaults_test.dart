@@ -8,6 +8,7 @@ import 'package:scaredy_cat/ui/formatting/movie_load_failure_message.dart';
 import 'package:scaredy_cat/ui/theme/app_colors.dart';
 import 'package:scaredy_cat/ui/theme/app_theme.dart';
 
+import '../../fakes/fake_app_use.dart';
 import '../../fakes/fake_app_visibility.dart';
 import '../../fakes/fake_background_warning_permission.dart';
 import '../../fakes/fake_movie_reader.dart';
@@ -91,6 +92,7 @@ void main() {
         warningTestSender: RecordingWarningTestSender(),
         warningDestination: WarningDestination.none,
         createAppVisibility: FakeAppVisibility.new,
+        createAppUse: FakeAppUse.new,
         createAutoEndTimer: FakeOneShotTimer.new,
         preferenceStore: InMemoryPreferenceStore(),
         screenWakeLock: RecordingScreenWakeLock(),
