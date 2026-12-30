@@ -80,7 +80,7 @@ class WarningTestActions extends StatelessWidget {
   static Widget _primary(String label, VoidCallback onPressed) =>
       PrimaryActionButton(label: label, onPressed: onPressed);
 
-  // Regular, not the mockup's 54 dp standalone size, because every button
+  // Regular, not the mockup's 54 dp size, because every button
   // here is at least 56 dp tall (the design spec and AC-37 of #356).
   static Widget _secondary(String label, VoidCallback onPressed) =>
       SecondaryActionButton(label: label, onPressed: onPressed);

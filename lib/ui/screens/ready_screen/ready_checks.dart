@@ -1,45 +1,45 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:scaredy_cat/application/background_warning_check.dart';
-import 'package:scaredy_cat/application/haptic_check_controller.dart';
+import 'package:scaredy_cat/application/warning_test_offer.dart';
+import 'package:scaredy_cat/application/warning_test_offer_dismissal.dart';
+import 'package:scaredy_cat/application/warning_test_result_preference.dart';
 import 'package:scaredy_cat/domain/background_warning_access.dart';
-import 'package:scaredy_cat/ui/components/app_glyph.dart';
-import 'package:scaredy_cat/ui/components/haptic_status_card.dart';
+import 'package:scaredy_cat/domain/haptic_device.dart';
+import 'package:scaredy_cat/domain/warning_destination.dart';
+import 'package:scaredy_cat/ui/components/haptic_status_message.dart';
 import 'package:scaredy_cat/ui/components/notification_status_card.dart';
-import 'package:scaredy_cat/ui/components/secondary_action_button.dart';
-import 'package:scaredy_cat/ui/components/secondary_action_size.dart';
+import 'package:scaredy_cat/ui/components/status_card.dart';
+import 'package:scaredy_cat/ui/navigation/warning_test_route.dart';
+import 'package:scaredy_cat/ui/screens/ready_screen/warning_test_offer_card.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
-/// Ready's checks: the vibration card, the background warning card where
-/// it applies, and Test vibration.
+/// Ready's checks: the vibration card where the phone can't vibrate, the
+/// background warning card where it applies, and the one-time offer to test
+/// background warnings.
 class ReadyChecks extends StatelessWidget {
   const ReadyChecks({super.key});
 
-  static const testLabel = 'Test vibration';
-
   @override
   Widget build(BuildContext context) {
-    final haptics = context.watch<HapticCheckController>();
     final notifications = context.watch<BackgroundWarningCheck>();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: AppSpacing.readyStackGap,
       children: [
-        HapticStatusCard(
-          status: haptics.status,
-          onFelt: haptics.confirmFelt,
-          onNotFelt: haptics.reportNotFelt,
-        ),
+        if (context.read<HapticDevice>().isUnavailable) _unavailableCard,
         ?_notificationCard(notifications),
-        SecondaryActionButton(
-          label: testLabel,
-          glyph: AppGlyph.vibrate,
-          size: SecondaryActionSize.standalone,
-          onPressed: haptics.canTest ? haptics.testVibration : null,
-        ),
+        if (_isOfferDue(context, notifications.access)) _offerCard(context),
       ],
     );
   }
+
+  static const _unavailableCard = StatusCard(
+    message: HapticStatusMessage.unavailable,
+    stateKey: HapticStatusMessage.unavailable,
+  );
 
   // Hidden, gap included, until the first check answers, so the card never
   // flickers, and on platforms without background warnings.
@@ -50,4 +50,20 @@ class ReadyChecks extends StatelessWidget {
     }
     return NotificationStatusCard(access: access, onTurnOn: check.request);
   }
+
+  static bool _isOfferDue(
+    BuildContext context,
+    BackgroundWarningAccess? access,
+  ) => WarningTestOffer.isDue(
+    destination: context.read<WarningDestination>(),
+    access: access,
+    result: context.watch<WarningTestResultPreference>().result,
+    isDismissed: context.watch<WarningTestOfferDismissal>().isDismissed,
+  );
+
+  static Widget _offerCard(BuildContext context) => WarningTestOfferCard(
+    onTest: () => WarningTestRoute.open(context),
+    onNotNow: () =>
+        unawaited(context.read<WarningTestOfferDismissal>().dismiss()),
+  );
 }

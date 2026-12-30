@@ -1,6 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/application/haptic_check_controller.dart';
-import 'package:scaredy_cat/ui/components/haptic_status_card.dart';
+import 'package:scaredy_cat/domain/background_warning_access.dart';
 import 'package:scaredy_cat/ui/screens/ready_screen.dart';
 
 import '../screens/ready_screen_harness.dart';
@@ -8,26 +7,14 @@ import 'golden_test_case.dart';
 
 final _screen = find.byType(ReadyScreen);
 
-Future<void> _tested(WidgetTester tester) async {
-  await openReady(tester);
-  await tapAndSettle(tester, testButton);
-  // Past the cooldown, so the image shows the state the user lingers in.
-  await tester.pump(HapticCheckController.testCooldown);
-}
-
+// The first-time and offer states are the not-asked and allowed images in
+// ready_screen_notification_golden_test.dart.
 void main() {
   testGolden(
-    'AC-13: ready screen, not tested yet',
+    'AC-13: ready screen without background warnings (web, desktop)',
     goldenFile: 'goldens/ready_screen_default.png',
     subject: _screen,
     pumpState: openReady,
-  );
-
-  testGolden(
-    'AC-13: ready screen, vibration sent, asking whether it was felt',
-    goldenFile: 'goldens/ready_screen_tested.png',
-    subject: _screen,
-    pumpState: _tested,
   );
 
   testGolden(
@@ -38,23 +25,32 @@ void main() {
   );
 
   testGolden(
-    'AC-13: ready screen, vibration not felt',
-    goldenFile: 'goldens/ready_screen_not_felt.png',
+    '#188 AC-13: ready screen, every later visit',
+    goldenFile: 'goldens/ready_screen_later.png',
     subject: _screen,
     pumpState: (tester) async {
-      await _tested(tester);
-      await tapAndSettle(tester, find.text(HapticStatusCard.notFeltLabel));
+      await openReady(
+        tester,
+        backgroundAccess: BackgroundWarningAccess.allowed,
+      );
+      await tapAndSettle(tester, notNowButton);
     },
   );
 
   testGolden(
-    'AC-13: ready screen at 2x text',
+    'AC-13, #188 E-9: ready screen with the offer at 2x text',
     goldenFile: 'goldens/ready_screen_large_text.png',
     subject: _screen,
     pumpState: (tester) async {
       tester.platformDispatcher.textScaleFactorTestValue = 2;
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-      await openReady(tester);
+      await openReady(
+        tester,
+        backgroundAccess: BackgroundWarningAccess.allowed,
+      );
+      // Below the fold at this size, so scrolled into view.
+      await tester.ensureVisible(offerCard);
+      await tester.pumpAndSettle();
     },
   );
 }

@@ -8,11 +8,10 @@ import 'package:scaredy_cat/ui/components/primary_action_button.dart';
 import 'package:scaredy_cat/ui/components/screen_background.dart';
 import 'package:scaredy_cat/ui/navigation/floating_bottom_bar.dart';
 import 'package:scaredy_cat/ui/navigation/screen_slide_route.dart';
-import 'package:scaredy_cat/ui/screens/ready_screen/ready_checks.dart';
 import 'package:scaredy_cat/ui/screens/ready_screen/ready_layout.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
-/// Confirms the movie, lets the user test vibration, and starts the timer
+/// Confirms the movie, checks background warnings, and starts the timer
 /// when the movie itself begins. Shows no scares, so it can't spoil any.
 class ReadyScreen extends StatelessWidget {
   const ReadyScreen(this.movie, {super.key});
@@ -20,7 +19,6 @@ class ReadyScreen extends StatelessWidget {
   final Movie movie;
 
   static const instruction = ReadyLayout.instruction;
-  static const testLabel = ReadyChecks.testLabel;
   static const startLabel = 'Start';
 
   @override

@@ -27,18 +27,16 @@ final _cases = <String, (Widget, double)>{
   ),
   'secondary_action_button': (
     SecondaryActionButton(
-      label: 'Test vibration',
+      label: 'Test warnings',
       glyph: AppGlyph.vibrate,
-      size: SecondaryActionSize.standalone,
       onPressed: () {},
     ),
     1.0,
   ),
   'secondary_action_button_disabled': (
     const SecondaryActionButton(
-      label: 'Test vibration',
+      label: 'Test warnings',
       glyph: AppGlyph.vibrate,
-      size: SecondaryActionSize.standalone,
       onPressed: null,
     ),
     1.0,

@@ -96,8 +96,7 @@ abstract final class AppContentTypography {
     letterSpacing: 0,
   );
 
-  /// The timer's "Elapsed" line under the countdown. The time in it adds
-  /// weight and tabular figures.
+  /// The timer's "Elapsed" line; its time adds weight and tabular figures.
   static const TextStyle elapsed = TextStyle(
     fontSize: 17,
     height: 20 / 17,
@@ -121,14 +120,16 @@ abstract final class AppContentTypography {
     letterSpacing: 0,
   );
 
-  /// The smaller secondary buttons' labels: Test vibration and the actions
-  /// in a status card.
+  /// The smaller secondary buttons' labels: the actions in a status card.
   static const TextStyle secondaryButton = TextStyle(
     fontSize: 17,
     height: 20 / 17,
     fontWeight: FontWeight.w700,
     letterSpacing: 0,
   );
+
+  /// A text-weight action's label, such as Ready's "Not now".
+  static final textAction = scareType.copyWith(fontWeight: FontWeight.w600);
 
   /// Ready's instruction under its header: the same type as [sheetBody].
   static const TextStyle instruction = sheetBody;

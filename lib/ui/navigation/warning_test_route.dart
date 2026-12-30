@@ -5,7 +5,7 @@ import 'package:scaredy_cat/ui/navigation/screen_slide_route.dart';
 import 'package:scaredy_cat/ui/navigation/start_background_warning_check.dart';
 import 'package:scaredy_cat/ui/screens/warning_test_screen.dart';
 
-/// The background warning test, pushed over Settings › Warnings.
+/// The background warning test, pushed over Settings › Warnings or Ready.
 ///
 /// Each visit gets its own test run and permission check, disposed with the
 /// route, so a visit always starts at the beginning and leaving cancels a

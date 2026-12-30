@@ -8,9 +8,10 @@ import 'package:scaredy_cat/ui/theme/app_radius.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
 
-/// A full-width capsule action that sits below the primary one or on its
-/// own, such as Stop and watch this one or Test vibration: a faint lilac
-/// fill with a thin lilac edge, and an optional [glyph] before the label.
+/// A full-width capsule action that sits below the primary one or in a
+/// status card, such as Stop and watch this one or Test warnings: a faint
+/// lilac fill with a thin lilac edge, and an optional [glyph] before the
+/// label.
 ///
 /// The height is a minimum, so large text grows the button instead of
 /// clipping the label.

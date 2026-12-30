@@ -22,8 +22,8 @@ abstract final class NotificationStatusMessage {
   );
   static const allowed = StatusMessage(
     AppGlyph.bell,
-    'Background warnings are on. You will get a quiet notification at each '
-    'jump scare if you leave the app or lock the screen.',
+    'Background warnings are on. You will still be warned if you leave the '
+    'app or lock the screen.',
   );
   static const denied = StatusMessage(
     AppGlyph.scareWarning,

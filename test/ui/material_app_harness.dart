@@ -5,6 +5,8 @@ import 'package:scaredy_cat/application/movie_search.dart';
 import 'package:scaredy_cat/application/movie_selection.dart';
 import 'package:scaredy_cat/application/playback_controller.dart';
 import 'package:scaredy_cat/application/preferred_scare_warnings.dart';
+import 'package:scaredy_cat/application/warning_test_offer_dismissal.dart';
+import 'package:scaredy_cat/application/warning_test_result_preference.dart';
 import 'package:scaredy_cat/domain/background_warning_permission.dart';
 import 'package:scaredy_cat/domain/build_info.dart';
 import 'package:scaredy_cat/domain/haptic_device.dart';
@@ -12,9 +14,11 @@ import 'package:scaredy_cat/domain/jump_scare.dart';
 import 'package:scaredy_cat/domain/jump_scare_type.dart';
 import 'package:scaredy_cat/domain/scare_filter.dart';
 import 'package:scaredy_cat/domain/tap_feedback.dart';
+import 'package:scaredy_cat/domain/warning_destination.dart';
 
 import '../fakes/fake_background_warning_permission.dart';
 import '../fakes/fake_playback_clock.dart';
+import '../fakes/in_memory_preference_store.dart';
 import '../fakes/movie_builder.dart';
 import '../fakes/recording_haptic_device.dart';
 import '../fakes/recording_jump_scare_alert.dart';
@@ -32,8 +36,9 @@ final testMovie = buildMovie(
 );
 
 /// Pumps [child] inside a `material_ui` [MaterialApp] that provides
-/// [selection], [movieSearch] (a new closed one by default), [buildInfo] and
-/// a [PlaybackController] over fakes, and returns that controller.
+/// [selection], [movieSearch] (a new closed one by default), [buildInfo], a
+/// [PlaybackController] over fakes and Ready's warning test offer inputs
+/// (no background warnings), and returns that controller.
 ///
 /// The providers get these objects through `.value` so they never dispose
 /// what they didn't create. The harness disposes what it builds after the
@@ -68,6 +73,13 @@ Future<PlaybackController> pumpInMaterialApp(
         Provider<TapFeedback>.value(value: RecordingTapFeedback()),
         Provider<BackgroundWarningPermission>.value(
           value: FakeBackgroundWarningPermission(),
+        ),
+        Provider<WarningDestination>.value(value: WarningDestination.none),
+        ChangeNotifierProvider(
+          create: (_) => WarningTestResultPreference(InMemoryPreferenceStore()),
+        ),
+        ChangeNotifierProvider(
+          create: (_) => WarningTestOfferDismissal(InMemoryPreferenceStore()),
         ),
       ],
       child: MaterialApp(home: Scaffold(body: child)),

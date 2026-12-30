@@ -156,6 +156,8 @@ Background jump scare warnings go only through BackgroundWarningScheduler, which
 
 Where background warnings can arrive comes only from WarningRouting.destination, built once in the composition root; other code reads the injected WarningDestination and never checks the platform for it (why: #355).
 
+Ready offers the warning test only through WarningTestOffer.isDue, and Not now is a nudge, not a setting: a failed save hides the offer until the app restarts and reports nothing (why: #188).
+
 Which jump scares warn is decided only by ScareFilter, through PlaybackController.warningSchedule; the countdown, in-app and background warnings all read that schedule, never the movie's full one (why: #249).
 
 The screen is kept on only through the ScreenWakeLock port, held by ScreenWakeKeeper exactly while Keep screen on is on, the app is visible and playback is playing; only WakelockPlusScreenWakeLock imports wakelock_plus (why: #250).
@@ -164,7 +166,7 @@ Taps never play a system sound: `AppTheme` turns off `enableFeedback` for every 
 
 The iOS background warning plays the bundled all-silent ios/Runner/silence.wav, never the default sound, because a soundless iOS notification doesn't vibrate; a test keeps the file silent and in the Runner bundle (why: #352).
 
-Every jump scare vibration (the alert and the haptic test) goes through the HapticDevice port, which alone knows the pattern and which platforms can't vibrate, so a haptic test feels exactly like a real alert (why: #110).
+Every jump scare vibration goes through the HapticDevice port, which alone knows the pattern and which platforms can't vibrate (why: #110, #188).
 
 Jump scare order is known only to JumpScareSchedule; UI lists scares through JumpScareSchedule.inTimeOrder, never in payload order (why: #23).
 

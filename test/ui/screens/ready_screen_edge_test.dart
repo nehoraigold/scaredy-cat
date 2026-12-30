@@ -1,9 +1,7 @@
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/application/haptic_check_controller.dart';
-import 'package:scaredy_cat/ui/components/haptic_status_card.dart';
-import 'package:scaredy_cat/ui/components/haptic_status_message.dart';
+import 'package:scaredy_cat/domain/background_warning_access.dart';
 import 'package:scaredy_cat/ui/components/scare_countdown_hero.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 import 'package:scaredy_cat/ui/screens/ready_screen.dart';
@@ -19,9 +17,6 @@ final _longTitle = buildMovie(
   title: 'The Haunting of the Very Long Title at Hill House Manor',
   jumpScares: [scareAt(const Duration(minutes: 1))],
 );
-
-bool _isTestEnabled(WidgetTester tester) =>
-    tester.widget<OutlinedButton>(testOutlinedButton).enabled;
 
 void main() {
   testWidgets('AC-2: a long title wraps, untruncated, at 200% text', (
@@ -41,16 +36,16 @@ void main() {
     expect(tester.getSize(title).height, greaterThan(48));
   });
 
-  testWidgets('AC-11: every target is at least 48 by 48', (tester) async {
-    await openReady(tester);
-    await tapAndSettle(tester, testButton);
+  testWidgets('AC-11: every target is at least 48 by 48, and Not now at '
+      'least 44 high (#188)', (tester) async {
+    await openReady(tester, backgroundAccess: BackgroundWarningAccess.allowed);
 
     final targets = [
       screenBackButton,
       find.bySubtype<OutlinedButton>(),
       find.bySubtype<FilledButton>(),
     ].expand((finder) => finder.evaluate());
-    expect(targets.length, 5);
+    expect(targets.length, 3);
     for (final element in targets) {
       final size = element.size!;
       expect(size.width, greaterThanOrEqualTo(48), reason: '${element.widget}');
@@ -60,6 +55,9 @@ void main() {
         reason: '${element.widget}',
       );
     }
+    final notNow = tester.getSize(find.bySubtype<TextButton>());
+    expect(notNow.height, greaterThanOrEqualTo(44));
+    expect(notNow.width, greaterThanOrEqualTo(48));
   });
 
   testWidgets('AC-11: at 200% text Start stays pinned at the bottom', (
@@ -75,13 +73,10 @@ void main() {
     expect(find.byType(SingleChildScrollView), findsOneWidget);
   });
 
-  testWidgets('#254 E-3: at 360×640 and 200% text, Test vibration scrolls '
-      'fully above Start', (tester) async {
+  testWidgets('#254 E-3, #188 E-9: at 360×640 and 200% text, the offer '
+      'scrolls fully above Start, its buttons unclipped', (tester) async {
     useLargeTextOnPhone(tester);
-    final app = await openReady(tester);
-    await tapAndSettle(tester, testButton);
-    expect(app.hapticDevice.vibrations, 1);
-    expect(_isTestEnabled(tester), isFalse);
+    await openReady(tester, backgroundAccess: BackgroundWarningAccess.allowed);
 
     await tester.drag(
       find.byType(SingleChildScrollView),
@@ -90,24 +85,14 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(tester.takeException(), isNull);
-    expectCardShows(HapticStatusMessage.sent);
-    final testBottom = tester.getBottomLeft(testOutlinedButton).dy;
+    final notNow = find.bySubtype<TextButton>();
     final startTop = tester.getTopLeft(find.bySubtype<FilledButton>()).dy;
-    expect(testBottom, lessThanOrEqualTo(startTop));
-  });
-
-  testWidgets('E-1: Test vibration is disabled for the cooldown', (
-    tester,
-  ) async {
-    final app = await openReady(tester);
-
-    await tapAndSettle(tester, testButton);
-    await tapAndSettle(tester, testButton);
-    expect(app.hapticDevice.vibrations, 1);
-    expect(_isTestEnabled(tester), isFalse);
-
-    await tester.pump(HapticCheckController.testCooldown);
-    expect(_isTestEnabled(tester), isTrue);
+    expect(tester.getBottomLeft(notNow).dy, lessThanOrEqualTo(startTop));
+    expect(tester.getSize(notNow).height, greaterThanOrEqualTo(44));
+    expect(
+      tester.getSize(find.bySubtype<OutlinedButton>()).height,
+      greaterThanOrEqualTo(48),
+    );
   });
 
   testWidgets('E-2: when unavailable, Start still starts the timer', (
@@ -159,17 +144,5 @@ void main() {
     expect(tester.takeException(), isNull);
     expect(find.byType(ReadyScreen), findsNothing);
     expect(find.text(MovieScreen.watchLabel), findsOneWidget);
-  });
-
-  testWidgets('E-5: a new visit starts the check again', (tester) async {
-    await openReady(tester);
-    await tapAndSettle(tester, testButton);
-    await tapAndSettle(tester, find.text(HapticStatusCard.notFeltLabel));
-
-    await tapAndSettle(tester, screenBackButton);
-    await tapAndSettle(tester, find.text(MovieScreen.watchLabel));
-
-    expectCardShows(HapticStatusMessage.notTested);
-    expect(_isTestEnabled(tester), isTrue);
   });
 }

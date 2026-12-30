@@ -1,5 +1,6 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/application/settings_save_status.dart';
 import 'package:scaredy_cat/application/warning_test_offer_dismissal.dart';
 import 'package:scaredy_cat/application/warning_test_result_preference.dart';
 import 'package:scaredy_cat/domain/warning_test_result.dart';
@@ -73,14 +74,27 @@ void main() {
     });
   });
 
-  test('AC-16: a failed dismiss reverts to not dismissed', () async {
+  test('#188 E-8: a failed dismiss stays dismissed for this run, unsaved, '
+      'and throws nothing', () async {
     final dismissal = await _loadedDismissal(store);
-    final saveStatus = SettingsSaveStatus();
     store.failWrites = true;
 
-    await saveStatus.save(dismissal.dismiss);
+    await dismissal.dismiss();
 
+    expect(dismissal.isDismissed, isTrue);
+    expect(dismissal.choice, isNull);
+    expect(store.containsKey(WarningTestOfferDismissal.key), isFalse);
+    store.failWrites = false;
+    expect((await _loadedDismissal(store)).isDismissed, isFalse);
+  });
+
+  test('#188 E-8: not dismissed at first, dismissed right after dismiss', () {
+    final dismissal = WarningTestOfferDismissal(store);
+    addTearDown(dismissal.dispose);
     expect(dismissal.isDismissed, isFalse);
-    expect(saveStatus.hasFailed, isTrue);
+
+    unawaited(dismissal.dismiss());
+
+    expect(dismissal.isDismissed, isTrue);
   });
 }
