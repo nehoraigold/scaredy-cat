@@ -152,7 +152,7 @@ Platform side effects (time, haptics, network, storage) always sit behind a doma
 
 Movie payloads are decoded only through the MovieListDecoder injected into each reader; the app runs BackgroundMovieListDecoder, so decoding never blocks the UI thread on phones (why: #326).
 
-Background jump scare warnings go only through BackgroundWarningScheduler, which receives times and never scare data, and are pending only while the app is hidden and playing, so the foreground gets exactly one warning per scare; only LocalNotificationBackgroundWarnings and LocalNotificationWarningTest use the notification plugin, through one shared NotificationPluginQueue, and the warning test has its own notification id that movie warnings never cancel (why: #141, #355).
+Background jump scare warnings go only through BackgroundWarningScheduler, which receives times and never scare data, and are pending only while the app is not in use (AppUse, which the app switcher and system prompts end) and playing; each scare has one warner: BackgroundWarnings leaves the scares whose notification is really pending to notifications through leaveToNotifications, takes back the unfired ones on return, and the app warns about every other scare; only LocalNotificationBackgroundWarnings and LocalNotificationWarningTest use the notification plugin, through one shared NotificationPluginQueue, and the warning test has its own notification id that movie warnings never cancel (why: #141, #355, #419).
 
 Where background warnings can arrive comes only from WarningRouting.destination, built once in the composition root; other code reads the injected WarningDestination and never checks the platform for it (why: #355).
 
@@ -233,7 +233,7 @@ flowchart LR
     backend -- JSON: movies and jump scare times --> app
     app -- saves each good download, shows it at launch --> saved
     app -- vibrates at each jump scare --> haptics
-    app -- schedules warnings while hidden and playing --> notifications
+    app -- schedules warnings while not in use and playing --> notifications
     haptics -. feels it .-> viewer
     notifications -. buzzes with the screen locked .-> viewer
     config -. configures .-> app

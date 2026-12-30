@@ -2,6 +2,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/app/movie_list_sources.dart';
 import 'package:scaredy_cat/app/scaredy_cat_app.dart';
+import 'package:scaredy_cat/data/lifecycle_app_use.dart';
+import 'package:scaredy_cat/data/lifecycle_app_visibility.dart';
 import 'package:scaredy_cat/domain/build_info.dart';
 import 'package:scaredy_cat/domain/movie.dart';
 import 'package:scaredy_cat/domain/saved_movie_list_reader.dart';
@@ -58,6 +60,10 @@ class AppHarness {
   /// The movie list's wall clock.
   final wallClock = FakeWallClock();
 
+  /// Set it before [pump] to follow the test binding's app lifecycle, like
+  /// the shipped app, instead of [visibility] and [appUse].
+  bool usesRealLifecycle = false;
+
   /// Every visibility the app has asked for, oldest first.
   final createdVisibilities = <FakeAppVisibility>[];
 
@@ -97,16 +103,10 @@ class AppHarness {
     backgroundWarningScheduler: backgroundWarningScheduler,
     warningTestSender: warningTestSender,
     warningDestination: warningDestination,
-    createAppVisibility: () {
-      final visibility = FakeAppVisibility();
-      createdVisibilities.add(visibility);
-      return visibility;
-    },
-    createAppUse: () {
-      final appUse = FakeAppUse();
-      createdAppUses.add(appUse);
-      return appUse;
-    },
+    createAppVisibility: usesRealLifecycle
+        ? LifecycleAppVisibility.new
+        : _createVisibility,
+    createAppUse: usesRealLifecycle ? LifecycleAppUse.new : _createAppUse,
     createAutoEndTimer: () {
       final timer = FakeOneShotTimer();
       createdAutoEndTimers.add(timer);
@@ -118,6 +118,18 @@ class AppHarness {
     settingsMenu: settingsMenu,
     now: wallClock.call,
   );
+
+  FakeAppVisibility _createVisibility() {
+    final visibility = FakeAppVisibility();
+    createdVisibilities.add(visibility);
+    return visibility;
+  }
+
+  FakeAppUse _createAppUse() {
+    final appUse = FakeAppUse();
+    createdAppUses.add(appUse);
+    return appUse;
+  }
 
   MovieListSources _sources() {
     final saved = this.saved;
