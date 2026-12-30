@@ -2,9 +2,7 @@
 
 Owner: **designer**. *Draft written from the existing code. The designer turns it into a full design system.*
 
-**The redesign has shipped,** except for the parts still listed in [Moonlit glass](design/redesign/README.md): the Settings areas.
 This file describes the app as it is today.
-A PR that builds one of those parts updates this file for that part.
 
 ## Files
 
@@ -171,7 +169,9 @@ Severity and state are never color alone: they always come with a label or an ic
   Reduce motion never changes the vibration at scares.
   **Haptics:** at each scare, plus a light tap on play/pause, the adjust-time buttons, Watch Movie and the Spoiler-free switch (#422) (one per accepted tap, whether Ready or the Switch movie sheet opens; the sheet's buttons and every other setting add none; no sound anywhere; the iOS background warning plays a bundled silent sound so that it vibrates; Start has no haptic).
 - **Icons:** redesigned widgets use `AppGlyph`s only.
-  Jump scare types use the `scareWarning` glyph in the type's color (`error` major, `secondary` minor, `onSurfaceVariant` unknown), always beside the type's label; the mockups draw only Minor, so the other types reuse its glyph.
+  Jump scare types have two glyphs: a minor scare is the `scareWarning` outline in `secondary`, and a major scare is the filled `scareWarningMajor` in `error`.
+  The shape differs as well as the color, so the timer shows them without a word, and screen readers hear "Minor scare" or "Major scare".
+  An unknown type keeps the outline, in `onSurfaceVariant`, and differs from minor only by color, so it always has its word beside it.
 
 ## Screens
 
