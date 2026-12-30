@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/components/cell_pill.dart';
 import 'package:scaredy_cat/ui/components/glass_surface.dart';
 import 'package:scaredy_cat/ui/components/glass_tab.dart';
 import 'package:scaredy_cat/ui/components/glass_tint.dart';
-import 'package:scaredy_cat/ui/components/sliding_pill.dart';
 import 'package:scaredy_cat/ui/navigation/app_destination.dart';
 import 'package:scaredy_cat/ui/theme/app_glass_colors.dart';
 import 'package:scaredy_cat/ui/theme/app_radius.dart';
@@ -10,13 +10,17 @@ import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
 /// The glass capsule of tabs, one [GlassTab] per destination sharing the
-/// width equally over one [SlidingPill]. Our own widget rather than
-/// Material's `NavigationBar`, which can't put the selected pill around both
-/// icon and label.
+/// width equally over one [CellPill]. Our own widget rather than Material's
+/// `NavigationBar`, which can't put the selected pill around both icon and
+/// label.
+///
+/// The pill and each tab's selected look follow [position], the tab position
+/// the pages also follow, so pill and page always agree.
 class GlassTabBar extends StatelessWidget {
   const GlassTabBar({
     required this.destinations,
     required this.selectedIndex,
+    required this.position,
     required this.onSelected,
     super.key,
   });
@@ -32,7 +36,12 @@ class GlassTabBar extends StatelessWidget {
   static final _edge = GlassTint.plain.edge.width;
 
   final List<AppDestination> destinations;
+
+  /// The selected tab, for screen readers.
   final int selectedIndex;
+
+  /// The tab position, in tabs: whole at rest, fractional while moving.
+  final Animation<double> position;
   final ValueChanged<int> onSelected;
 
   @override
@@ -43,30 +52,36 @@ class GlassTabBar extends StatelessWidget {
       child: Padding(
         padding: EdgeInsets.all(AppSpacing.tabBarPadding + _edge),
         child: IntrinsicHeight(
-          child: Stack(
-            children: [
-              Positioned.fill(
-                child: SlidingPill(
-                  selectedIndex: selectedIndex,
-                  count: destinations.length,
-                  decoration: _pill,
-                ),
-              ),
-              Row(children: _tabs()),
-            ],
+          child: AnimatedBuilder(
+            animation: position,
+            builder: (_, _) => _pillAndTabs(position.value),
           ),
         ),
       ),
     ),
   );
 
-  List<Widget> _tabs() => [
+  Widget _pillAndTabs(double shown) => Stack(
+    children: [
+      Positioned.fill(
+        child: CellPill(
+          cell: shown,
+          count: destinations.length,
+          decoration: _pill,
+        ),
+      ),
+      Row(children: _tabs(shown)),
+    ],
+  );
+
+  List<Widget> _tabs(double shown) => [
     for (var index = 0; index < destinations.length; index++)
       Expanded(
         child: GlassTab(
           label: destinations[index].label,
           glyph: destinations[index].glyph,
           isSelected: index == selectedIndex,
+          selection: (1 - (shown - index).abs()).clamp(0.0, 1.0),
           position: index,
           count: destinations.length,
           onTap: () => onSelected(index),

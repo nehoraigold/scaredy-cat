@@ -12,6 +12,7 @@ class GlassTab extends StatelessWidget {
     required this.label,
     required this.glyph,
     required this.isSelected,
+    required this.selection,
     required this.position,
     required this.count,
     required this.onTap,
@@ -20,7 +21,12 @@ class GlassTab extends StatelessWidget {
 
   final String label;
   final AppGlyph glyph;
+
+  /// For screen readers, which learn of a selection at once.
   final bool isSelected;
+
+  /// How selected the tab looks, 0 to 1, so it follows the pill.
+  final double selection;
 
   /// This tab's index, and how many tabs there are, for screen readers.
   final int position;
@@ -43,7 +49,7 @@ class GlassTab extends StatelessWidget {
         borderRadius: AppRadius.tabPillCorners,
         // The sliding pill is the tab's only feedback, so no pressed fill.
         builder: (context, _) =>
-            GlassTabContent(label: label, glyph: glyph, isSelected: isSelected),
+            GlassTabContent(label: label, glyph: glyph, selection: selection),
       ),
     );
   }

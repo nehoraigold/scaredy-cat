@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/app_glyph.dart';
+import 'package:scaredy_cat/ui/components/cell_pill.dart';
 import 'package:scaredy_cat/ui/components/glass_tab.dart';
-import 'package:scaredy_cat/ui/components/sliding_pill.dart';
 import 'package:scaredy_cat/ui/navigation/app_destination.dart';
 import 'package:scaredy_cat/ui/navigation/glass_tab_bar.dart';
 
@@ -29,6 +29,7 @@ Future<void> _pumpBar(
         child: GlassTabBar(
           destinations: _destinations(count),
           selectedIndex: selected,
+          position: AlwaysStoppedAnimation(selected.toDouble()),
           onSelected: (_) {},
         ),
       ),
@@ -38,7 +39,7 @@ Future<void> _pumpBar(
 
 Rect _pill(WidgetTester tester) => tester.getRect(
   find.descendant(
-    of: find.byType(SlidingPill),
+    of: find.byType(CellPill),
     matching: find.byType(DecoratedBox),
   ),
 );

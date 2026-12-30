@@ -23,11 +23,15 @@ class GlassTabTapHarness {
         ),
       );
 
-  Widget _bar(BuildContext context, StateSetter setState) => GlassTabBar(
-    destinations: [_destination('Movies'), _destination('Settings')],
-    selectedIndex: selections.isEmpty ? 0 : selections.last,
-    onSelected: (index) => setState(() => selections.add(index)),
-  );
+  Widget _bar(BuildContext context, StateSetter setState) {
+    final selected = selections.isEmpty ? 0 : selections.last;
+    return GlassTabBar(
+      destinations: [_destination('Movies'), _destination('Settings')],
+      selectedIndex: selected,
+      position: AlwaysStoppedAnimation(selected.toDouble()),
+      onSelected: (index) => setState(() => selections.add(index)),
+    );
+  }
 
   static AppDestination _destination(String label) => AppDestination(
     label: label,

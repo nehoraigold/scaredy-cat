@@ -4,10 +4,12 @@ import 'package:scaredy_cat/ui/components/screen_background.dart';
 import 'package:scaredy_cat/ui/navigation/app_destination.dart';
 import 'package:scaredy_cat/ui/navigation/floating_bottom_bar.dart';
 import 'package:scaredy_cat/ui/navigation/home_tab.dart';
+import 'package:scaredy_cat/ui/navigation/swipeable_tab_pages.dart';
 import 'package:scaredy_cat/ui/navigation/tab_dock.dart';
+import 'package:scaredy_cat/ui/theme/app_motion.dart';
 
 /// The root page: the selected tab's screen, scrolling behind a floating
-/// bottom bar over a dark fade.
+/// bottom bar over a dark fade. A sideways swipe moves between tabs.
 ///
 /// Every tab stays mounted, so moving between tabs never loses a tab's state.
 class AppShell extends StatefulWidget {
@@ -16,6 +18,7 @@ class AppShell extends StatefulWidget {
     this.aboveNavigationBar = const SizedBox.shrink(),
     this.wrapBottomBar = _unchanged,
     this.dockAction,
+    this.canSwipe = _always,
     super.key,
   });
 
@@ -30,14 +33,32 @@ class AppShell extends StatefulWidget {
   /// A round glass button beside the tab bar on every tab.
   final Widget Function(HomeTab home)? dockAction;
 
+  /// Whether a sideways swipe may move between tabs now.
+  final bool Function(BuildContext context) canSwipe;
+
   static Widget _unchanged(Widget bottomBar) => bottomBar;
+
+  static bool _always(BuildContext context) => true;
 
   @override
   State<AppShell> createState() => _AppShellState();
 }
 
-class _AppShellState extends State<AppShell> {
+class _AppShellState extends State<AppShell>
+    with SingleTickerProviderStateMixin {
   var _selectedIndex = 0;
+
+  // The tab position, in tabs, that the pages and the pill both follow.
+  late final _position = AnimationController(
+    vsync: this,
+    upperBound: (widget.destinations.length - 1).toDouble(),
+  );
+
+  @override
+  void dispose() {
+    _position.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -62,6 +83,7 @@ class _AppShellState extends State<AppShell> {
       TabDock(
         destinations: widget.destinations,
         selectedIndex: _selectedIndex,
+        position: _position,
         onSelected: _select,
         action: widget.dockAction?.call(_home()),
       ),
@@ -74,19 +96,26 @@ class _AppShellState extends State<AppShell> {
     select: () => _select(0),
   );
 
-  void _select(int index) => setState(() => _selectedIndex = index);
-
-  Widget _body(BuildContext context) {
-    final destinations = widget.destinations;
-    return IndexedStack(
-      index: _selectedIndex,
-      children: [
-        for (var index = 0; index < destinations.length; index++)
-          TickerMode(
-            enabled: index == _selectedIndex,
-            child: destinations[index].builder(context),
-          ),
-      ],
+  // The content cuts at once, while the pill slides over to the tab.
+  void _select(int index) {
+    setState(() => _selectedIndex = index);
+    _position.animateTo(
+      index.toDouble(),
+      duration: AppMotion.duration(context, AppMotion.move),
+      curve: AppMotion.standard,
     );
   }
+
+  void _settled(int index) => setState(() => _selectedIndex = index);
+
+  Widget _body(BuildContext context) => SwipeableTabPages(
+    pages: [
+      for (final destination in widget.destinations)
+        destination.builder(context),
+    ],
+    selectedIndex: _selectedIndex,
+    position: _position,
+    onSettled: _settled,
+    canSwipe: widget.canSwipe(context),
+  );
 }

@@ -129,4 +129,9 @@ abstract final class AppSizes {
   /// with text) and how far up a swipe dismisses it.
   static const double noticeMinHeight = 48;
   static const double noticeSwipeDismiss = 32;
+
+  /// How far a tab swipe must carry the page, as a fraction of its width,
+  /// and how fast a release must be, in dp/s, to settle on the next tab.
+  static const double tabSwipeCommit = 0.5;
+  static const double tabSwipeFlingVelocity = 700;
 }
