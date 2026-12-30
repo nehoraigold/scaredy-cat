@@ -94,8 +94,16 @@ class PlaybackController extends ChangeNotifier implements WarningPlayback {
     offset.isNegative
         ? _warnings.movedBackTo(target)
         : _warnings.movedForwardTo(target);
-    _warnings.warnDueAt(target, warningSchedule);
     _finishIfOver(target);
+    // Before the check, so a scare whose notification this move cancels is
+    // the app's again and warns at once if it's within the lead.
+    notifyListeners();
+    _warnings.warnDueAt(target, warningSchedule);
+  }
+
+  @override
+  void leaveToNotifications(Set<Duration> scareTimes) {
+    _warnings.leaveToNotifications(scareTimes);
     notifyListeners();
   }
 

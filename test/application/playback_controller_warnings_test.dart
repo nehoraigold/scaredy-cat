@@ -110,6 +110,17 @@ void main() {
     expect(seam.warnings.isListenedTo, isFalse);
   });
 
+  test('#419: leaving scares to notifications reaches the warnings and '
+      'notifies once', () {
+    final seam = _playingAt(seconds(5));
+    final before = seam.notifications;
+
+    seam.controller.leaveToNotifications({seconds(60)});
+
+    expect(seam.warnings.calls, ['leaveToNotifications 0:01:00.000000']);
+    expect(seam.notifications, before + 1);
+  });
+
   test('AC-24: a late tick after dispose does not check', () {
     final seam = _playingAt(seconds(5));
 

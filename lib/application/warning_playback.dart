@@ -13,4 +13,8 @@ abstract interface class WarningPlayback implements PlaybackStatusSource {
 
   /// The scares that warn: the movie's schedule with [scareFilter] applied.
   JumpScareSchedule get warningSchedule;
+
+  /// Notifications warn, or have warned, about the scares at exactly these
+  /// times, so the app doesn't. Replaces the earlier set.
+  void leaveToNotifications(Set<Duration> scareTimes);
 }

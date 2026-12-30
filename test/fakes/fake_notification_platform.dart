@@ -36,6 +36,9 @@ class FakeNotificationPlatform {
   /// Methods that fail with a [PlatformException].
   final failing = <String>{};
 
+  /// Methods that fail once, on this call to them, counting from 1.
+  final failingOnCall = <String, int>{};
+
   List<String> get methods => [for (final call in calls) call.method];
 
   Iterable<MethodCall> callsTo(String method) =>
@@ -64,12 +67,16 @@ class FakeNotificationPlatform {
 
   Future<Object?> _handle(MethodCall call) async {
     calls.add(call);
-    if (failing.contains(call.method)) {
+    if (_fails(call.method)) {
       throw PlatformException(code: 'failed', message: call.method);
     }
     _track(call);
     return results[call.method];
   }
+
+  bool _fails(String method) =>
+      failing.contains(method) ||
+      failingOnCall[method] == callsTo(method).length;
 
   void _track(MethodCall call) {
     switch (call.method) {

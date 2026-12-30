@@ -2,12 +2,12 @@ import 'package:scaredy_cat/application/background_warnings.dart';
 import 'package:scaredy_cat/application/playback_status.dart';
 import 'package:scaredy_cat/domain/movie.dart';
 
-import '../fakes/fake_app_visibility.dart';
+import '../fakes/fake_app_use.dart';
 import '../fakes/fake_warning_playback.dart';
 import '../fakes/recording_background_warning_scheduler.dart';
 import '../fakes/scare_at.dart';
 
-/// [BackgroundWarnings] over a [FakeWarningPlayback], a fake visibility and
+/// [BackgroundWarnings] over a [FakeWarningPlayback], a fake app use and
 /// a fake wall clock that moves with playback.
 class BackgroundWarningsRig {
   BackgroundWarningsRig(List<Duration> scareTimes)
@@ -18,14 +18,14 @@ class BackgroundWarningsRig {
     warnings = BackgroundWarnings(
       playback: playback,
       scheduler: scheduler,
-      visibility: visibility,
+      appUse: appUse,
       now: () => now,
     );
   }
 
   final FakeWarningPlayback playback;
   final scheduler = RecordingBackgroundWarningScheduler();
-  final visibility = FakeAppVisibility();
+  final appUse = FakeAppUse();
   DateTime now = DateTime.utc(2026, 12, 26, 20);
   late final BackgroundWarnings warnings;
 

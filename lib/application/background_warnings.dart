@@ -1,44 +1,39 @@
+import 'dart:async';
+
 import 'package:scaredy_cat/application/playback_status.dart';
+import 'package:scaredy_cat/application/warning_handover.dart';
 import 'package:scaredy_cat/application/warning_playback.dart';
-import 'package:scaredy_cat/domain/app_visibility.dart';
+import 'package:scaredy_cat/domain/app_use.dart';
 import 'package:scaredy_cat/domain/background_warning_plan.dart';
 import 'package:scaredy_cat/domain/background_warning_scheduler.dart';
-import 'package:scaredy_cat/domain/scare_filter.dart';
 
-/// Keeps background warnings pending exactly while the app is hidden and the
-/// movie is playing. With the app on screen nothing is pending, so each scare
-/// gets one warning: the in-app one.
+/// Keeps background warnings pending exactly while the app is not in use and
+/// the movie is playing. Each scare has one warner: one whose notification
+/// is really pending is left to it, and the app warns about every other.
 class BackgroundWarnings {
   BackgroundWarnings({
     required this._playback,
     required this._scheduler,
-    required this._visibility,
+    required this._appUse,
     this._now = DateTime.now,
   }) {
     // Clears anything an earlier process left pending.
     _scheduler.cancelAll();
     _playback.addListener(_update);
-    _visibility.onChanged = _update;
+    _appUse.onChanged = _update;
   }
-
-  /// A smaller shift of the movie's start is the playback and wall clocks
-  /// drifting apart, not a seek, and is below a notification's precision.
-  static const seekTolerance = Duration(seconds: 1);
 
   final WarningPlayback _playback;
   final BackgroundWarningScheduler _scheduler;
-  final AppVisibility _visibility;
+  final AppUse _appUse;
   final DateTime Function() _now;
 
-  /// When the movie started by the wall clock, for the pending warnings.
-  /// Null while none are pending.
-  DateTime? _scheduledStart;
-  Duration? _scheduledLead;
-  ScareFilter? _scheduledFilter;
+  /// Null while no warnings are scheduled.
+  WarningHandover? _handover;
   bool _isDisposed = false;
 
   bool get _shouldSchedule =>
-      !_visibility.isVisible && _playback.status == PlaybackStatus.playing;
+      !_appUse.isInUse && _playback.status == PlaybackStatus.playing;
 
   // Playback notifies every second, so this acts only when warnings should
   // start, stop, or move because the viewer moved playback or changed the
@@ -46,42 +41,60 @@ class BackgroundWarnings {
   void _update() {
     if (!_shouldSchedule) return _cancel();
     final now = _now();
-    final elapsed = _playback.exactElapsed;
-    final start = now.subtract(elapsed);
-    final lead = _playback.leadTime;
-    final filter = _playback.scareFilter;
-    if (_isScheduledFrom(start) && _isScheduledWith(lead, filter)) return;
-    _scheduledStart = start;
-    _scheduledLead = lead;
-    _scheduledFilter = filter;
+    final next = WarningHandover(
+      start: now.subtract(_playback.exactElapsed),
+      leadTime: _playback.leadTime,
+      scareFilter: _playback.scareFilter,
+    );
+    if (_handover?.matches(next) ?? false) return;
+    _replaceHandover(next, now: now);
+    unawaited(_schedule(next, now: now));
+  }
+
+  // The app keeps warning until the scheduler answers: the answer can wait
+  // behind a permission prompt, and can be that nothing is pending.
+  Future<void> _schedule(WarningHandover next, {required DateTime now}) async {
     final timesUntil = _playback.warned.timesUntilWarnings(
       _playback.warningSchedule,
-      elapsed: elapsed,
-      lead: lead,
+      elapsed: now.difference(next.start),
+      lead: next.leadTime,
     );
-    _scheduler.scheduleAt(BackgroundWarningPlan.times(timesUntil, now: now));
+    final pending = await _scheduler.scheduleAt(
+      BackgroundWarningPlan.times(timesUntil, now: now),
+    );
+    // Once replaced, its warnings are cancelled, so the answer is out of date.
+    if (!identical(next, _handover) || pending.isEmpty) return;
+    next.warningTimes = pending;
+    _playback.leaveToNotifications({
+      ..._playback.warned.byNotification,
+      ...next.scareTimes,
+    });
   }
-
-  bool _isScheduledFrom(DateTime start) {
-    final scheduledStart = _scheduledStart;
-    if (scheduledStart == null) return false;
-    return start.difference(scheduledStart).abs() < seekTolerance;
-  }
-
-  bool _isScheduledWith(Duration lead, ScareFilter filter) =>
-      lead == _scheduledLead && filter == _scheduledFilter;
 
   void _cancel() {
-    if (_scheduledStart == null) return;
-    _scheduledStart = null;
+    if (_handover == null) return;
+    _replaceHandover(null, now: _now());
     _scheduler.cancelAll();
+  }
+
+  // The app takes back the scares whose notification hasn't fired. That makes
+  // playback notify, so the handover is replaced first: the nested _update
+  // then finds nothing to do.
+  void _replaceHandover(WarningHandover? next, {required DateTime now}) {
+    final unfired = _handover?.unfiredAt(now) ?? const {};
+    _handover = next;
+    if (unfired.isEmpty) return;
+    _playback.leaveToNotifications(
+      _playback.warned.byNotification.difference(unfired),
+    );
   }
 
   void dispose() {
     if (_isDisposed) return;
     _isDisposed = true;
+    _handover = null;
     _playback.removeListener(_update);
-    _visibility.dispose();
+    _appUse.dispose();
     _scheduler.cancelAll();
   }
 }

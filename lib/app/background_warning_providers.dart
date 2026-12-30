@@ -10,6 +10,7 @@ import 'package:scaredy_cat/application/stored_choice.dart';
 import 'package:scaredy_cat/application/warning_test_controller.dart';
 import 'package:scaredy_cat/application/warning_test_offer_dismissal.dart';
 import 'package:scaredy_cat/application/warning_test_result_preference.dart';
+import 'package:scaredy_cat/domain/app_use.dart';
 import 'package:scaredy_cat/domain/app_visibility.dart';
 import 'package:scaredy_cat/domain/background_warning_permission.dart';
 import 'package:scaredy_cat/domain/background_warning_scheduler.dart';
@@ -17,9 +18,9 @@ import 'package:scaredy_cat/domain/preference_store.dart';
 import 'package:scaredy_cat/domain/warning_destination.dart';
 import 'package:scaredy_cat/domain/warning_test_sender.dart';
 
-/// Everything about warning while the app is hidden: access, where warnings
-/// arrive, the movie's pending warnings, and the warning test with its
-/// saved answers. Goes below [PlaybackController] and [SettingsSaveStatus].
+/// Everything about warning while the app is not in use: access, where
+/// warnings arrive, the movie's pending warnings, and the warning test with
+/// its saved answers. Goes below [PlaybackController] and [SettingsSaveStatus].
 abstract final class BackgroundWarningProviders {
   static List<SingleChildWidget> build({
     required BackgroundWarningPermission permission,
@@ -28,6 +29,7 @@ abstract final class BackgroundWarningProviders {
     required WarningDestination destination,
     required PreferenceStore preferenceStore,
     required AppVisibility Function() createAppVisibility,
+    required AppUse Function() createAppUse,
     required DateTime Function() now,
   }) => [
     Provider<BackgroundWarningPermission>.value(value: permission),
@@ -58,7 +60,7 @@ abstract final class BackgroundWarningProviders {
       create: (context) => BackgroundWarnings(
         playback: context.read<PlaybackController>(),
         scheduler: scheduler,
-        visibility: createAppVisibility(),
+        appUse: createAppUse(),
       ),
       dispose: (_, BackgroundWarnings warnings) => warnings.dispose(),
     ),

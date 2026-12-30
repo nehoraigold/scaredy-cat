@@ -45,4 +45,17 @@ void main() {
 
     expect(times, [_now.add(seconds(5))]);
   });
+
+  test('#419 AC-30: a warning has fired from the start of its second', () {
+    DateTime at(int milliseconds) =>
+        _now.add(Duration(milliseconds: milliseconds));
+    bool hasFired({required int now}) =>
+        BackgroundWarningPlan.hasFired(at(30800), now: at(now));
+
+    expect(hasFired(now: 29999), isFalse);
+    expect(hasFired(now: 30000), isTrue);
+    expect(hasFired(now: 30400), isTrue);
+    expect(hasFired(now: 30800), isTrue);
+    expect(hasFired(now: 45000), isTrue);
+  });
 }

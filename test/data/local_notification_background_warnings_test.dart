@@ -16,18 +16,18 @@ void main() {
   late NotificationRig rig;
   FakeNotificationPlatform platform() => rig.platform;
 
-  setUp(() => rig = NotificationRig.start());
+  setUp(() => rig = NotificationRig.allowed());
 
   group('AC-17: scheduleAt', () {
     test('replaces pending warnings with one per time, in UTC', () async {
       final first = DateTime.now().add(const Duration(minutes: 5));
       final second = first.add(const Duration(minutes: 1));
-      rig.warnings.scheduleAt([first, second]);
-      await pumpEventQueue();
+      await rig.warnings.scheduleAt([first, second]);
 
       expect(platform().methods, [
         'initialize',
         ...cancelMovieWarnings,
+        ...readAndroidAccess,
         'zonedSchedule',
         'zonedSchedule',
       ]);
@@ -41,8 +41,9 @@ void main() {
     });
 
     test('uses exact alarms and the generic notification', () async {
-      rig.warnings.scheduleAt([DateTime.now().add(const Duration(hours: 1))]);
-      await pumpEventQueue();
+      await rig.warnings.scheduleAt([
+        DateTime.now().add(const Duration(hours: 1)),
+      ]);
 
       final arguments =
           platform().callsTo('zonedSchedule').single.arguments
@@ -55,25 +56,28 @@ void main() {
     });
 
     test('skips a time too close to fire on time', () async {
-      rig.warnings.scheduleAt([DateTime.now()]);
-      await pumpEventQueue();
+      await rig.warnings.scheduleAt([DateTime.now()]);
 
       expect(platform().callsTo('zonedSchedule'), isEmpty);
     });
 
-    test('calls take effect in the order they were made', () async {
-      rig.warnings
-        ..scheduleAt([DateTime.now().add(const Duration(hours: 1))])
-        ..cancelAll();
+    test('#419 AC-27: calls take effect in the order they were made', () async {
+      final scheduled = rig.warnings.scheduleAt([
+        DateTime.now().add(const Duration(hours: 1)),
+      ]);
+      rig.warnings.cancelAll();
       await rig.warnings.check();
 
       expect(platform().methods, [
         'initialize',
         ...cancelMovieWarnings,
+        ...readAndroidAccess,
         'zonedSchedule',
         ...cancelMovieWarnings,
-        'areNotificationsEnabled',
+        ...readAndroidAccess,
       ]);
+      expect(platform().pending, isEmpty);
+      await expectLater(scheduled, completion(hasLength(1)));
     });
 
     test('initializes once and asks for no permission', () async {
@@ -104,11 +108,11 @@ void main() {
     ]) {
       test('when $method fails', () async {
         final reported = recordReportedErrors();
-        platform()
-          ..grantAll(granted: true)
-          ..failing.add(method);
-        final warnings = rig.warnings
-          ..scheduleAt([DateTime.now().add(const Duration(hours: 1))]);
+        platform().failing.add(method);
+        final warnings = rig.warnings;
+        await warnings.scheduleAt([
+          DateTime.now().add(const Duration(hours: 1)),
+        ]);
         await warnings.request();
 
         expect(reported, hasLength(1));
@@ -116,8 +120,9 @@ void main() {
         expect(await warnings.check(), BackgroundWarningAccess.denied);
 
         final callsAfterFailure = platform().calls.length;
-        warnings.scheduleAt([DateTime.now().add(const Duration(hours: 2))]);
-        await pumpEventQueue();
+        await warnings.scheduleAt([
+          DateTime.now().add(const Duration(hours: 2)),
+        ]);
         expect(platform().calls, hasLength(callsAfterFailure));
       });
     }
@@ -134,9 +139,8 @@ void main() {
       expect(reported.single.exception, isNot(isA<PlatformException>()));
 
       final callsAfterFailure = platform().calls.length;
-      warnings
-        ..scheduleAt([DateTime.now().add(const Duration(hours: 1))])
-        ..cancelAll();
+      await warnings.scheduleAt([DateTime.now().add(const Duration(hours: 1))]);
+      warnings.cancelAll();
       expect(await warnings.request(), BackgroundWarningAccess.denied);
       expect(await warnings.check(), BackgroundWarningAccess.denied);
       expect(platform().calls, hasLength(callsAfterFailure));

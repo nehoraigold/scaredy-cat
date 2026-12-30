@@ -31,9 +31,9 @@ void main() {
   for (final targetPlatform in [TargetPlatform.android, TargetPlatform.iOS]) {
     test('AC-1: on $targetPlatform the test is a movie warning on id 63, with '
         'no movie text', () async {
-      final rig = NotificationRig.start(targetPlatform);
+      final rig = NotificationRig.allowed(targetPlatform);
       final at = _inMinutes(5);
-      rig.warnings.scheduleAt([at]);
+      await rig.warnings.scheduleAt([at]);
       await rig.test.sendAt(at);
 
       expect(rig.platform.pending, {0, _testId});
@@ -46,7 +46,7 @@ void main() {
   }
 
   test('AC-2: sending again leaves one test, at the new time', () async {
-    final rig = NotificationRig.start();
+    final rig = NotificationRig.allowed();
     final later = _inMinutes(9);
     await rig.test.sendAt(_inMinutes(5));
     await rig.test.sendAt(later);
@@ -59,12 +59,11 @@ void main() {
   });
 
   test('AC-3: movie scheduling and cancelling never touch the test', () async {
-    final rig = NotificationRig.start();
-    rig.warnings.scheduleAt(_times(3));
+    final rig = NotificationRig.allowed();
+    await rig.warnings.scheduleAt(_times(3));
     await rig.test.sendAt(_inMinutes(5));
 
-    rig.warnings.scheduleAt(_times(4));
-    await pumpEventQueue();
+    await rig.warnings.scheduleAt(_times(4));
     expect(rig.platform.pending, {0, 1, 2, 3, _testId});
 
     rig.warnings.cancelAll();
@@ -74,8 +73,8 @@ void main() {
   });
 
   test('AC-4: cancelling the test leaves every movie warning', () async {
-    final rig = NotificationRig.start();
-    rig.warnings.scheduleAt(_times(63));
+    final rig = NotificationRig.allowed();
+    await rig.warnings.scheduleAt(_times(63));
     await rig.test.sendAt(_inMinutes(5));
 
     await rig.test.cancel();
@@ -85,13 +84,12 @@ void main() {
 
   test('AC-5: rescheduling clears delivered movie warnings, and cancel '
       'clears a delivered test', () async {
-    final rig = NotificationRig.start();
-    rig.warnings.scheduleAt(_times(2));
+    final rig = NotificationRig.allowed();
+    await rig.warnings.scheduleAt(_times(2));
     await rig.test.sendAt(_inMinutes(5));
     rig.platform.deliverAll();
 
-    rig.warnings.scheduleAt([]);
-    await pumpEventQueue();
+    await rig.warnings.scheduleAt([]);
     expect(rig.platform.delivered, {_testId});
 
     await rig.test.cancel();
@@ -102,9 +100,8 @@ void main() {
     test(
       'AC-6: $count times keep at most 63 pending, in ids 0 to 62',
       () async {
-        final rig = NotificationRig.start();
-        rig.warnings.scheduleAt(_times(count));
-        await pumpEventQueue();
+        final rig = NotificationRig.allowed();
+        await rig.warnings.scheduleAt(_times(count));
 
         expect(rig.platform.pending, _movieIds);
       },
