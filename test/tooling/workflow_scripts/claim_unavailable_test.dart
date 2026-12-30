@@ -57,6 +57,7 @@ void main() {
       for (final (name, body) in [
         ('only closed or merged dependencies', 'Depends on: #3, #4'),
         ('a mention of an open issue', 'Fixes the timer, see #6'),
+        ('"depends on" mid-sentence', 'This one depends on: #6'),
         ('an empty body', ''),
       ]) {
         test('AC-5: an issue with $name is claimed', () async {

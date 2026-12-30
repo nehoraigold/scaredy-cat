@@ -14,6 +14,9 @@ abstract final class AgentPipelineSteps {
   static WorkflowStep retryFailedRuns() =>
       _read('retry-failed-runs', 'Re-run failed agent runs on open PRs');
 
+  static WorkflowStep routeParkedIssues() =>
+      _read('route-parked', 'Route parked issues');
+
   /// The values Actions would fill in for a run about PR 12.
   static Map<String, String> context({required String event}) => {
     'GH_TOKEN': 'dummy-token',
