@@ -100,7 +100,7 @@ void main() {
       'filled',
       'stroked',
       'round caps',
-      "a tab's glyph doesn't change when it is selected",
+      "tab's glyph doesn't change when it is selected",
     ]);
     _expectNone(entry, [
       'wrench',

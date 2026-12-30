@@ -41,11 +41,17 @@ The app is used **in a dark movie theater, mid-movie, often while scared**. That
 The artwork lives in `docs/design/logo/`: seven expressions, each in three versions.
 The app bundles only the **no-fur** version (`scaredycat_<expression>.svg`), because every screen is dark.
 Its face is see-through, so it only sits on `background` (near-black) or the dark violet screen background gradient, never on a card or a light fill.
-- **Expressions in the app:** normal (the Movies header), peeking (Movies loading), confused (Movies empty: no search match or an empty list, and the warning test's question), frustrated (Movies error and offline), happy (About, and the warning test's "You're set").
-  Peeking right and exasperated stay unused.
-  Movie, Ready and the timer show no logo, so the timer stays glanceable.
-- **`ScaredyCatLogo`** is the only component that draws it, from a `LogoExpression` and an `AppSizes` size: `logoMark` beside the name, `logoStatus` in the Movies loading, error and empty states, and `logoHero` on About.
-  The sizes never scale with text.
+- Movie, Ready and the timer show no logo, so the timer stays glanceable.
+- **Expressions in the app** (peeking right and exasperated stay unused):
+  - Normal: the Movies header.
+  - Peeking: Movies loading.
+  - Confused: Movies empty (no search match or an empty list), and the warning test's question.
+  - Frustrated: Movies error and offline.
+  - Happy: About, and the warning test's "You're set".
+- **`ScaredyCatLogo`** is the only component that draws it, from a `LogoExpression` and an `AppSizes` size, which never scales with text:
+  - `logoMark`: beside the name.
+  - `logoStatus`: in the Movies loading, error and empty states.
+  - `logoHero`: on About.
 - **Always decorative:** hidden from screen readers, because the text beside it says everything. An error is never shown by the cat alone.
 - **Dark theater:** static, never animated or glowing, no shadow, never on a light fill.
 - **App icon:** the no-fur normal cat, as large as each platform's icon mask allows without clipping it, on a solid `background` fill on Android (adaptive: a `background` layer, cat inside the central 66%), iOS (flat square, no transparency, no baked-in corners) and web (cat inside the maskable safe circle: favicon, icons, and the manifest's background and theme colors).
@@ -70,25 +76,56 @@ Dark only, no light theme.
 The countdown to the next scare is the main visual while watching.
 The direction comes from `docs/design/inspiration/DESIGN_DIRECTION.md`, adopted where this file says so and never copied.
 
-| Token class | Purpose |
-|---|---|
-| `AppSpacing` | The spacing scale (`xs` up to `xl`) and the layout roles built on it: `screenEdge` on each side of a screen, `stackGap` between blocks, `floatingBarGap` above a floating bar and as the least gap below the bottom bars, and the bottom bars' own roles: `dockEdge` on each side, `dockGap` between the bars, `iosHomeIndicatorOverlap`, and the padding and gaps inside the tab bar, the now-playing bar and the search field. The redesigned screens add `headerTop` above the header, the header, heading, row and status roles, Movie's stats, hint and scare row roles, the Switch movie sheet's roles, Settings' title, row and switch roles and `sectionGap` above a card with no heading, About's body and build info roles, and `timerBottom` below the timer's control. |
-| `AppRadius` | Corner radii by kind of surface: `raisedCard` for the redesign's `AppCard`, `sheet` for the Switch movie sheet, `capsule` for fully round ends (the primary and secondary buttons, the adjust-time buttons, the play/pause control, the tab bar, the round glass buttons, the search field, the now-playing bar and the Settings switch's track and thumb), which stay round as a surface grows with text, `tabPill` for the selected tab, and `glyphTile` for the tile behind a Settings menu row's glyph. |
-| `AppSizes` | Fixed sizes of components, such as minimum tap targets, icons, bars and the logo (`logoMark`, `logoStatus`, `logoHero`), named for what they size and shared where components match. A tap target never drops below 48 dp, and a minimum height grows with large text instead of clipping. |
-| `AppColors` | The raw palette, including the gradient stop colors, plus the shadow and highlight colors. Only `AppColorScheme`, `AppGradients`, `AppElevation`, `AppGlassColors`, `AppSurfaceColors` and `AppTimerColors` read it. |
-| `AppGlassColors` | The colors drawn on the glass bars that have no `ColorScheme` role: the tab labels and glyphs (`tabSelected`, `tabUnselected`), the selected tab's `tabPill`, and the now-playing bar's `onAccentMuted` label and ring with its faint `ringTrack`. White text and glyphs on glass use `onSurface`. |
-| `AppTimerColors` | The colors drawn on the timer ring that have no `ColorScheme` role: its `track`, the orange `dot` at the arc's tip, and `dotImminent`, the lilac dot while a scare is imminent. The arc is `AppGradients.timerRing`. |
-| `AppSurfaceColors` | The colors drawn on the raised cards and buttons that have no `ColorScheme` role: the `hairline` between a card's rows or cells, a row's `chevron`, a pressed row's `rowPressed`, the `glyphTile` behind a Settings menu row's glyph, the secondary button's `secondaryFill` and `secondaryEdge`, `raisedButtonFill`, the primary button's see-through fill over its gradient, the buttons' pressed fills `primaryPressed` and `secondaryPressed` (their white label at 10%, the overlay Material painted before), `noInkHighlight`, which switches Material's own pressed highlight off, the Switch movie sheet's `sheetBody` text, the `scrim` behind it and `sheetFill`, the Material sheet's see-through fill, Ready's `instruction` text (the same color as `sheetBody`), and About's `aboutBody` text. Text on cards uses `onSurface` and `onSurfaceVariant`. |
-| `AppColorScheme` | The dark `ColorScheme`, built role by role from `AppColors` and never seeded. Widgets read colors only through it. It has no surface tint, and its `shadow` stays transparent so Material widgets never cast default shadows. |
-| `AppGradients` | Every gradient, built from `AppColors`: `background` (the violet light at the top of a screen, an ellipse 120% of the width by 46% of the height through `EllipseGradientTransform`) and the fainter radial `timerBackground` (an ellipse 110% of the width by 40% of the height from the top, through `EllipseGradientTransform`), both painted only by `ScreenBackground`; `primaryButton`; `sheet`, the Switch movie sheet; the glass tints, painted only by `GlassSurface`: `glass` (plain) and `glassAccent` (the brighter violet now-playing bar), each with a `Solid` twin for when the blur is off (`glassSolid` is `card`); `bottomFade`, the dark fade under the bottom bars; and `timerRing`, the timer ring's arc. Widgets read gradients only from here. |
-| `AppElevation` | Depth, as `SurfaceDepth`s: a shadow (black, because a lighter shadow would glow on the dark background, and drawn only outside the shape, so it never darkens glass) plus the light line inside the top edge. `glass` is used only by `GlassSurface`; `card`, `button` and `AppElevation.sheet` (cast upward) only through `RaisedSurface`. Each blur radius converts the mockup's CSS blur exactly. Also glass's backdrop `glassBlurSigma`, the `glassSaturation` applied after it, and the thin `glassEdge` (plain) and `glassAccentEdge`. |
-| `AppTypography` | The text styles and the bundled `displayFamily`, a variable font whose `opsz` follows each style's size and `wght` its weight (through `DisplayAxes`). In the display font: `display` (`displaySmall`, the app name), the screen title in `ScreenHeader` (`headlineLarge`), `headline` (`headlineSmall`, screen titles and stat numbers), a tab screen's title (`tabTitle`), section headings (`titleMedium`, through `AppTypography.sectionHeading` in the text color), status titles (`statusTitle`), Movie's stat numbers (`statNumber`), the sheet's heading (`sheetHeading`), the timer's `countdown` (`mm:ss`) and smaller `countdownLong` (`h:mm:ss`), and the now-playing bar's `countdownCompact`, all with tabular figures. In the system font: `title` (`titleLarge`), running text `body` (`bodyLarge`), `AppTypography.muted` (body) and `AppTypography.label` (small labels, upper-cased by the widget), both in the muted text color. |
-| `AppContentTypography` | The system-font text of the redesigned screens, cards and buttons, from the redesign's exact values: `detailLine` (a movie's details under its title), `rowTitle` and `rowDetail` (a Movies row), `settingTitle` and `settingHelp` (a Settings row), `scareTime` (tabular figures) and `scareType` (a scare row), `statLabel` and `hint` (Movie), `sheetBody` (the Switch movie sheet), `instruction` (Ready's, the same as `sheetBody`), `statusMessage` (a status card's words), `statusDetail` (a status view's detail), `button` (the primary and regular secondary labels), `secondaryButton` (the in-card secondary labels), `textAction` (a `TextActionButton`'s label, `scareType` at w600), and the timer's `timerLabel`, `elapsed` and `adjustLabel`. Like `AppGlassTypography`, sizes, weights and the mockup's line heights only; each widget adds its color. |
-| `AppAboutTypography` | About's system-font text, the same kind of styles as `AppContentTypography`, kept apart only for that file's size limit: `body` and `buildInfo` (tabular figures). |
-| `AppGlassTypography` | The system-font text on the glass bars, from the redesign's exact values, all with no letter spacing: `tabLabel` and the heavier `tabLabelSelected`, `nowPlayingLabel`, `nowPlayingTitle` and `searchInput`. Sizes, weights and the mockup's line heights (`height` = line height ÷ font size, never Material's inherited 1.43); each widget adds its color. Tab labels stop growing at `tabLabelMaxTextScale`, as Material's tab bar did. |
-| `AppMotion` | Durations `quick` 120 ms, `fade` 150 ms, `move` 250 ms, `sheet` 300 ms, and for pushed screens `screenEnter` 350 ms and `screenExit` 250 ms; `dotStep` 1 s, one step of the loading dots, and `refreshTurn` 1 s, one turn of the pull-to-refresh arrow and the shortest hold while refreshing, the only continuous motion and used only while waiting for the network; `noticeDuration` 8 s, how long the refresh failure notice stays; curves `standard` (ease-out cubic, entering and moving) and `exit` (ease-in cubic, leaving); `slideOffset` 24 dp, the only translation distance, and `rise`, a third of it (8 dp), for content that fades in (`FadeRiseTransition`). Widgets get every duration through `AppMotion.duration`, which is `Duration.zero` under reduce-motion (iOS Reduce Motion or Android Remove animations). |
+Each class below has one purpose line, then one line per rule that holds on every screen.
+What a token is for on one screen goes in that screen's file, and on a shared widget in [components](design/components.md), so adding a token doesn't change this list.
+A class that only one screen uses, such as `AppWarningTestLayout`, is described only in that screen's file.
 
-**Colors:** a near-black `background` under the screen gradients, two violet surface steps above it (`surface` for cards and panels, `surfaceHigh` for secondary controls and pressed states), translucent glass tints (`glass`, `glassAccent`) with opaque twins, their edges and highlight, the bars' own foregrounds (`tabSelected`, `tabUnselected`, `tabPill`, `onGlassAccentMuted`, `nowPlayingRingTrack`) and the `bottomFade` stops, an `outline` for card borders and dividers, two text colors (`textPrimary` for body, `textMuted` for meta text), `accentFill`, the solid violet behind white text (primary buttons, the play control, progress, an on switch), the lilac `accent` for icons, the selected tab and other accents, `nameAccent` for `Cat` in the app name, `timerDot` and `ringTrack` for the timer ring, and `error`, the warning color, used only for a real warning: an imminent scare, the major scare icon, errors.
+- `AppSpacing`: the spacing scale (`xs` up to `xl`) and the layout roles built on it.
+- `AppRadius`: corner radii, by kind of surface.
+  A `capsule` end stays fully round as its surface grows with text.
+- `AppSizes`: fixed sizes of components, named for what they size and shared where components match.
+  A tap target never drops below 48 dp.
+  A minimum height grows with large text instead of clipping.
+- `AppColors`: the raw palette, including the gradient stop, shadow and highlight colors.
+  Only the other token classes read it.
+- `AppColorScheme`: the dark `ColorScheme`, built role by role from `AppColors` and never seeded.
+  Widgets read colors only through it, or through the three classes below when a color has no `ColorScheme` role.
+  It has no surface tint, and its `shadow` stays transparent so Material widgets never cast default shadows.
+- `AppGlassColors`: the colors on the glass bars that have no `ColorScheme` role.
+  White text and glyphs on glass use `onSurface`.
+- `AppSurfaceColors`: the colors on raised cards, buttons and sheets that have no `ColorScheme` role.
+  Text on cards uses `onSurface` and `onSurfaceVariant`.
+- `AppTimerColors`: the colors on the timer ring that have no `ColorScheme` role.
+- `AppGradients`: every gradient, built from `AppColors`.
+  Widgets read gradients only from here.
+  Only `ScreenBackground` paints the screen backgrounds.
+  Only `GlassSurface` paints the glass tints, and each tint has a `Solid` twin for when the blur is off.
+- `AppElevation`: depth, as `SurfaceDepth`s: a shadow plus the light line inside the top edge.
+  Shadows are black, because a lighter shadow would glow on the dark background.
+  They are drawn only outside the shape, so they never darken glass.
+  `AppElevation.glass` is used only by `GlassSurface`, and every other depth only through `RaisedSurface`.
+  Each blur radius converts the mockup's CSS blur exactly.
+- `AppTypography`: the display-font styles, the bundled `displayFamily` and the Material text roles.
+- `AppContentTypography`: the system-font text of screens, cards and buttons.
+- `AppGlassTypography`: the system-font text on the glass bars.
+- The system-font classes set sizes, weights and the mockups' line heights only (never Material's inherited 1.43), and each widget adds its color.
+- `AppMotion`: durations, curves and distances.
+  Widgets get every duration through `AppMotion.duration`, which is `Duration.zero` under reduce-motion (iOS Reduce Motion or Android Remove animations).
+  `standard` is for entering and moving, and `exit` for leaving.
+  `slideOffset` is the only translation distance, and `rise`, a third of it, is for content that fades in (`FadeRiseTransition`).
+
+**Colors** that every screen shares:
+- `background`: near-black, under the screen gradients.
+- `surface`: the first violet step above it, for cards and panels.
+- `surfaceHigh`: the second step, for secondary controls and pressed states.
+- `outline`: card borders and dividers.
+- `textPrimary`: body text.
+- `textMuted`: meta text.
+- `accentFill`: the solid violet behind white text.
+- `accent`: lilac, for icons and other accents.
+- `nameAccent`: `Cat` in the app name.
+- `error`: the warning color, used only for a real warning (an imminent scare, the major scare icon, errors).
+
 These are palette (`AppColors`) names.
 Widgets get them through `AppColorScheme`, where role names differ: `ColorScheme.surface` is `background`, cards use `surfaceContainer`, `primary` is `accentFill`, `secondary` is `accent` and `tertiary` is `nameAccent`.
 
@@ -109,10 +146,13 @@ Severity and state are never color alone: they always come with a label or an ic
   Bricolage Grotesque (bundled as one variable font, SIL OFL) for the app name, titles, section headings, stat numbers and countdowns; the system font for everything else.
   Each display style sets the font's `opsz` axis to its own size (clamped to 12–96) and `wght` to its weight, as the mockups' automatic optical sizing does, so large text gets the narrower large-size letterforms.
   `opsz` stays at the declared size when the user scales text.
-  The `h:mm:ss` countdown is 80, the mockup size.
-  Section headings are sentence case.
-  `label` is always upper case and the glass bars' text never is, and `countdown` uses tabular figures.
-- **Backgrounds:** `ScreenBackground` paints each screen's gradient under its `SafeArea`, so it reaches under the status bar: `background` on the tabs, Movie and Ready, `timerBackground` on the timer.
+  Section headings are sentence case, in `AppTypography.sectionHeading`.
+  `label` is always upper case.
+  Text on the glass bars is never upper case.
+  Every countdown style uses tabular figures.
+- **Backgrounds:** `ScreenBackground` paints each screen's gradient under its `SafeArea`, so it reaches under the status bar.
+  `background` is the gradient on every screen except the timer.
+  `timerBackground` is the timer's, and much fainter.
   Scaffolds stay an opaque `background`, so a pushed screen never shows the one below during the transition.
 - **Spacing and radius:** `AppSpacing` and `AppRadius` only.
   **Elevation:** screens stay flat.

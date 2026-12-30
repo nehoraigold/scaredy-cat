@@ -37,6 +37,8 @@ The menu card is left out when no area shows.
   Its screen has one section, "This build", of `SettingsInfoRow`s: **Version** ("0.0.1 (1)", "0.0.1" with no build number, or "Unknown"), **Build mode** ("Dev") and **Data source** ("Bundled", or the backend's host alone, such as "api.example.com", never the full URL).
   Nothing loads or fails: the values are fixed at startup.
   A release build has no Developer row and its Settings menu is unchanged (#373).
+  The `wrench` glyph is an open-end wrench at 45°, with its head at the top right.
+- `eyeOff`: a Settings menu glyph that no area uses yet.
 - `SettingsAreaRow`: a `CardRowInk` row with `settingRowVertical` above and below, `settingRowSide` at the sides and `settingRowGap` between its parts: a `GlyphTile` (the area's glyph at `glyphTileIcon` in `secondary`, centered on a `glyphTile` square of `glyphTile` fill and `glyphTile` corners), the title in `settingTitle` (`onSurface`) over an optional summary of the area's current values in `settingHelp` (`onSurfaceVariant`) with `rowTextGap`, then the `rowChevron` in `chevron`.
   A null or empty summary shows no second line.
   It grows with large text.

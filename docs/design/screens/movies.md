@@ -7,16 +7,19 @@ Part of the [design system](../../DESIGN.md), which has the rules for every scre
   A `MovieRow` is a `CardRowInk` at least `movieRowMinHeight` high, `rowStart` and `rowEnd` inside, holding the title (`rowTitle`, white) over "year · N jump scares" (`rowDetail`, `onSurfaceVariant`) with `rowTextGap`, then after `rowGap` the `rowChevron` glyph in `chevron`.
   Screen readers hear one button per row (title, year, count); the chevron isn't read.
   No posters until #73.
+  Its tab has the Movies glyph.
   The list scrolls behind the bottom bar and ends `screenEdge` plus the bottom inset clear of the edge.
   - **Search:** a round glass "Search movies" `GlassIconButton` sits beside the tab bar on every tab, so the bar keeps one width.
     On Settings it also has the screen-reader hint "Opens the Movies tab".
     Tapping it selects Movies (if another tab shows) and, in the same frame, swaps the whole bottom bar (`MovieSearchDock`, fading with `AppMotion`, instant with reduce-motion) for a glass capsule `MovieSearchField` (`dock` high, `searchFieldPadding` at the ends, a white search glyph, a `searchFieldGap`, then `searchInput` text in white with the hint "Search movies" in `onSurfaceVariant`, focused at once so the keyboard opens) and a round "Close search" button, above the keyboard.
+    The "Close search" button has the Close glyph.
     The now-playing bar and tabs stay hidden until search closes.
     Typing filters the list by title as before; no match shows the confused-cat empty state.
     Close, or system Back, closes search and clears the query, and leaves Movies selected, never the tab search was opened from.
     Search stays open, with its query, while a movie opened from the results is on screen.
   - **Refresh** (backend builds only; D1 and D2 of #266): the loaded list can be pulled down (bouncing overscroll on both platforms) to download the list again, and only there, never on the loading or error views.
     Pulling shows the `refresh` glyph at `refreshIcon`, centered in the opened space over the fixed page background, fading in with the pull in `onSurfaceVariant`; past `refreshTrigger` it is full `secondary` (armed); on release the list stays held down by `refreshHold` while the arrow turns clockwise once per `refreshTurn`, for at least `refreshTurn`, then slides back over `move` with `standard` (instant, and the arrow still, under reduce-motion).
+    The glyph is an open circle of 300° with its arrowhead at the top, pointing clockwise.
     No words, haptic or sound.
     A success swaps in the new list at once; a pull during an automatic download joins it.
     Screen readers hear "Release to update", "Updating movies" and "Movies updated", and the list has the custom action "Update movie list", which does the same.
