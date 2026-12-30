@@ -61,6 +61,8 @@ Run `flutter analyze` yourself. Post one review comment with numbered items citi
 
 Scan `main` for rule violations, dependency updates, security issues and growing complexity. File `tech-debt` issues with a priority and `needs-tech-plan`, at most 3 per week, highest impact first. The `tech-debt` issues are the list of known violations and the order to fix them in, so don't keep that list in a doc.
 
+**Park new `P2` and `P3` issues,** including the upgrade issues below: wherever this section says `needs-tech-plan`, use `parked:needs-tech-plan` for them (see "Issue pipeline" in `docs/WORKFLOW.md`). If the whole change is under `.github/` or `.claude/`, keep `needs-tech-plan` and add `platform` instead.
+
 **Dependency upgrades.** These don't count toward the weekly cap. Check every kind of dependency, every week:
 
 | Kind | How to check | Issue |

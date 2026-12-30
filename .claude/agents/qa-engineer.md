@@ -32,7 +32,7 @@ Post one review comment, with each item marked **blocking**, **follow-up** or **
 
 1. Run format, analyze and the coverage commands under "Coverage gate" in `docs/TESTING.md`. Report coverage.
 2. If anything fails, file a `bug` issue (`P0` if `main` is broken) with the exact output and steps to reproduce.
-3. Look for untested critical paths and file at most 2 issues per night to cover them (`P2`, `needs-test-plan`).
+3. Look for untested critical paths and file at most 2 issues per night to cover them (`P2`, `parked:needs-test-plan`).
 4. Don't file duplicates. Search open issues first.
 
 ## Owning CI/CD
