@@ -50,6 +50,15 @@ enum ChangedFilesStep {
     },
   );
 
+  /// Runs the step for a PR that edits the readme and moves one file.
+  Future<StepResult> runWithMove({required String from, required String to}) =>
+      run(
+        [
+          ['README.md', to],
+        ],
+        previousPaths: {to: from},
+      );
+
   static List<Object?> _filesJson(
     List<String> paths,
     Map<String, String> previousPaths,
