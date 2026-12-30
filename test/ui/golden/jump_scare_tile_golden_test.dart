@@ -15,7 +15,7 @@ const _scare = JumpScare(
   type: JumpScareType.major,
 );
 
-const _tile = GoldenFrame(JumpScareTile(_scare));
+const _tile = GoldenFrame(JumpScareTile(_scare, showsTime: true));
 
 void main() {
   testGolden(

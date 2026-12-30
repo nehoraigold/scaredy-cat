@@ -55,6 +55,9 @@ Future<AppHarness> pumpDeveloperArea(
     dataSource: dataSource,
     buildInfo: buildInfo,
   );
+  // The last area, so it starts below the screen at large text.
+  await tester.ensureVisible(find.text(DeveloperArea.title));
+  await tester.pumpAndSettle();
   await openArea(tester, DeveloperArea.title);
   return app;
 }

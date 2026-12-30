@@ -38,7 +38,7 @@ final _cardRows = <Type, Widget>{
     trailing: const SizedBox.shrink(),
     onTap: () {},
   ),
-  JumpScareTile: const JumpScareTile(_scare),
+  JumpScareTile: const JumpScareTile(_scare, showsTime: true),
 };
 
 /// Each glass control, by its type.

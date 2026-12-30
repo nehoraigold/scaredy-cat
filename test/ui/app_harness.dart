@@ -29,9 +29,14 @@ import '../fakes/test_movie_list_sources.dart';
 
 /// [ScaredyCatApp] built over fakes, so tests control time and observe alerts.
 class AppHarness {
-  AppHarness(List<Movie> movies) : reader = FakeMovieReader.returning(movies);
+  AppHarness(List<Movie> movies, {InMemoryPreferenceStore? preferenceStore})
+    : this.reading(
+        FakeMovieReader.returning(movies),
+        preferenceStore: preferenceStore,
+      );
 
-  AppHarness.reading(this.reader);
+  AppHarness.reading(this.reader, {InMemoryPreferenceStore? preferenceStore})
+    : preferenceStore = preferenceStore ?? InMemoryPreferenceStore();
 
   final FakeMovieReader reader;
   final alert = RecordingJumpScareAlert();
@@ -44,7 +49,7 @@ class AppHarness {
   /// Where background warnings arrive. Set it before [pump].
   WarningDestination warningDestination = WarningDestination.phone;
 
-  final preferenceStore = InMemoryPreferenceStore();
+  final InMemoryPreferenceStore preferenceStore;
   final screenWakeLock = RecordingScreenWakeLock();
 
   /// Shown on About. Set it before [pump].

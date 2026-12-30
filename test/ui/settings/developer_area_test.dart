@@ -52,6 +52,7 @@ void main() {
 
   test('AC-16: a dev build adds Developer after Display & Motion', () {
     expect(_titles(shippedMenuFor()), [
+      'General',
       'Warnings',
       'Display & Motion',
       DeveloperArea.title,

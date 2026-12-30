@@ -1,0 +1,24 @@
+import 'package:provider/provider.dart';
+import 'package:scaredy_cat/application/spoiler_free_preference.dart';
+import 'package:scaredy_cat/ui/components/app_glyph.dart';
+import 'package:scaredy_cat/ui/settings/settings_area.dart';
+import 'package:scaredy_cat/ui/settings/settings_platform.dart';
+import 'package:scaredy_cat/ui/settings/settings_section.dart';
+import 'package:scaredy_cat/ui/settings/spoiler_free_row.dart';
+
+/// The General area of Settings. It shows on every platform.
+abstract final class GeneralArea {
+  static const String title = 'General';
+  static const String spoilerFreeSummary = 'Spoiler-free';
+
+  /// A `SettingsAreaBuilder`.
+  static SettingsArea build(SettingsPlatform platform) => SettingsArea(
+    title: title,
+    glyph: AppGlyph.gear,
+    sections: [
+      SettingsSection(rows: [(_) => const SpoilerFreeRow()]),
+    ],
+    summary: (context) =>
+        context.watch<SpoilerFreePreference>().isOn ? spoilerFreeSummary : null,
+  );
+}

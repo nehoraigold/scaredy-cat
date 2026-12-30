@@ -12,7 +12,13 @@ The menu card is left out when no area shows.
 - **About card:** always last, in its own untitled `SettingsSectionView` (so `sectionGap` above it): one `SettingsAreaRow` with the About glyph, the title "About" and the running version as its summary ("Version 0.0.1", or "Version unknown" so the row keeps its size).
   It opens About.
 - **No areas** (on a platform where no area shows): the title, then only the About card. There is no empty state.
-- **Warnings** (every platform, the `vibrate` glyph, first in the menu): its summary is the lead time, "At scare", "3 s before", "5 s before" or "10 s before", then " · Major only" under Major only ("3 s before · Major only").
+- **General** (every platform, the `gear` glyph, first in the menu): its summary is "Spoiler-free" while that setting is on, and none while off (#422).
+  Its screen has one untitled section with one `SettingsSwitchRow`, "Spoiler-free", help text "Show only what you need to brace for the next scare", off by default and kept across restarts.
+  Each flip gives one light haptic and no sound; no other setting has a haptic.
+  A change applies at once, with no restart; what it hides on Movie is in [movie](movie.md).
+  Until the saved choice is read at startup, the app shows only what spoiler-free shows, while the switch itself shows off.
+  The `gear` glyph is an outline with 8 teeth around a round hole.
+- **Warnings** (every platform, the `vibrate` glyph): its summary is the lead time, "At scare", "3 s before", "5 s before" or "10 s before", then " · Major only" under Major only ("3 s before · Major only").
   Its screen has an untitled section with two `SettingsSelectorRow`s.
   "Warn me", help text "How long before each jump scare", has the options **At scare**, **3 s** (the default), **5 s** and **10 s** (#72).
   Each warning comes that long before its scare, in the app and in the background; the countdown still runs to the scare itself, so its label reads "Next scare in".
@@ -38,7 +44,6 @@ The menu card is left out when no area shows.
   Nothing loads or fails: the values are fixed at startup.
   A release build has no Developer row and its Settings menu is unchanged (#373).
   The `wrench` glyph is an open-end wrench at 45°, with its head at the top right.
-- `eyeOff`: a Settings menu glyph that no area uses yet.
 - `SettingsAreaRow`: a `CardRowInk` row with `settingRowVertical` above and below, `settingRowSide` at the sides and `settingRowGap` between its parts: a `GlyphTile` (the area's glyph at `glyphTileIcon` in `secondary`, centered on a `glyphTile` square of `glyphTile` fill and `glyphTile` corners), the title in `settingTitle` (`onSurface`) over an optional summary of the area's current values in `settingHelp` (`onSurfaceVariant`) with `rowTextGap`, then the `rowChevron` in `chevron`.
   A null or empty summary shows no second line.
   It grows with large text.
