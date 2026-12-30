@@ -59,7 +59,7 @@ GitHub doesn't run `pull_request` workflows on a PR that conflicts with `main`, 
 
 When an agent run fails (usually because the owner's Claude usage limit was reached), the pipeline sweep in `agent-pipeline.yml` recovers it. The sweep runs every 4 hours, after every merge, and when the owner answers a `needs-human`.
 - **Issue stages:** `agent.yml` removes `in-progress` when the run fails (unless a later stage has claimed the issue since), so the sweep claims the issue again. The developer pushes its branch as it works and keeps one short `**[Developer] Progress**` comment on the issue, so the next run continues from there.
-- **PR work** (reviews, `/code-review`, addressing `changes-requested`, conflict fixes): the `retry-failed-runs` job re-runs the failed jobs. It skips a run if the PR is closed, if a newer run or commit replaced it, if the work is no longer needed (`changes-requested` is gone, `needs-human` was added, or the conflict is resolved), if it already had 3 retries, or if it's more than 7 days old. The job's log gives the reason for every failed run it skips.
+- **PR work** (reviews, addressing `changes-requested`, conflict fixes): the `retry-failed-runs` job re-runs the failed jobs. It skips a run if the PR is closed, if a newer run or commit replaced it, if the work is no longer needed (`changes-requested` is gone, `needs-human` was added, or the conflict is resolved), if it already had 3 retries, or if it's more than 7 days old. The job's log gives the reason for every failed run it skips.
 - **Scheduled runs** (`agent-schedule.yml`): the next scheduled run is the retry.
 - **Unfinished developer runs:** a developer run on an issue counts as failed if it reaches its turn limit or the 55-minute time limit (an agent's GitHub token expires after an hour), or if it ends without a PR or a handoff. `retry-unfinished-run` in `agent-pipeline.yml` comments on the issue and runs the pipeline again straight away. On the 3rd time it adds `needs-human` instead. The owner's reply resets the count. Any other failure waits for the sweep.
 
@@ -85,7 +85,7 @@ When an issue needs a platform change:
 1. The architect's tech plan marks which part is platform work.
 2. The developer does everything else as usual. It pushes the branch, posts the platform change as a patch in an issue comment, removes `in-progress`, and adds `needs-platform`. It doesn't open the PR.
 3. The platform engineer applies the patch to the developer's branch, opens the PR from the owner's account with the `platform` label, removes `needs-platform`, and handles any review feedback on that PR.
-4. QA and the architect review platform PRs as usual, and the developer never works on them. **Exception:** when a platform PR changes a workflow that the review job itself runs (`agent.yml`, `agent-review.yml` or `claude-code-review.yml`), `claude-code-action` refuses to run until that change is on `main`. The review jobs then pass without reviewing anything, so the owner is the only reviewer. The platform engineer says so in the PR description. Changes to other workflows, such as `ci.yml` or `agent-pipeline.yml`, are reviewed as usual.
+4. QA and the architect review platform PRs as usual, and the developer never works on them. **Exception:** when a platform PR changes a workflow that the review job itself runs (`agent.yml` or `agent-review.yml`), `claude-code-action` refuses to run until that change is on `main`. The review jobs then pass without reviewing anything, so the owner is the only reviewer. The platform engineer says so in the PR description. Changes to other workflows, such as `ci.yml` or `agent-pipeline.yml`, are reviewed as usual.
 
 **Dependency upgrades:** the architect's weekly sweep checks every dependency (packages, the Flutter SDK, GitHub Actions, Android and iOS tooling) and files upgrade issues. Package and mobile-tooling upgrades go to the developer as usual. **Flutter and GitHub Actions upgrades** go through `needs-platform`. For example, the sweep files `Bump Flutter to X.Y.Z`. `/platform` changes the pin, regenerates the lockfile with fvm and runs the tests on the new version. If anything breaks, it files a developer issue for each breaking change, and the bump waits on them through `Depends on:`. These sweep-filed `needs-platform` issues are an exception to "Never skip a stage": they go straight to the platform engineer with no tech or test plan, because the upgrade procedure in `/platform` takes the place of both.
 
@@ -96,10 +96,10 @@ When a PR opens or gets new commits, its approval labels are cleared and reviewe
 | Reviewer | Checks | Runs on |
 |---|---|---|
 | qa-engineer | CI is green, every acceptance case has a test, tests assert behavior | every PR |
-| architect | `docs/ARCHITECTURE.md` rules, layering, interfaces, security, reliability | every PR |
+| architect | `docs/ARCHITECTURE.md` rules, layering, interfaces, line-level bugs, security, reliability | every PR |
 | designer | Matches the design spec and `docs/DESIGN.md`, golden images, accessibility | PRs that touch `lib/ui/`, `lib/screens/`, `lib/components/` |
 
-In addition, `claude-code-review.yml` runs `/code-review` and posts inline comments on line-level correctness bugs. The developer treats those like blocking review items, but they carry no approval label. Separately, the human can mention `@claude` in any comment for a one-off question or task (`claude.yml`).
+The human can also mention `@claude` in any comment for a one-off question or task (`claude.yml`).
 
 To skip the agent reviewers on a PR (for example the human's own workflow changes), add the `no-agent-review` label before it opens or before the next push.
 

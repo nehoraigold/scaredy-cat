@@ -52,7 +52,7 @@ jobs:
     secrets: inherit
     with:
       role: architect
-      model: claude-opus-5-5
+      model: claude-opus-5-6
       queue_label: needs-tech-plan
       max_turns: 80
       task: Write the tech plan for the issue above (stage needs-tech-plan), then hand off.
@@ -73,7 +73,7 @@ jobs:
     secrets: inherit
     with:
       role: developer
-      model: claude-opus-5-5
+      model: claude-opus-5-6
       queue_label: ready-for-dev
       wip_limit: "2"
       max_turns: 300
@@ -130,7 +130,7 @@ jobs:
     secrets: inherit
     with:
       role: developer
-      model: claude-opus-5-5
+      model: claude-opus-5-6
       max_turns: 160
       timeout_minutes: 90
       task: Address the review feedback on PR #${{ github.event.pull_request.number }}, which is labeled changes-requested.
@@ -281,6 +281,5 @@ jobs:
           }
 
           retry_failed_runs agent-review.yml pull_request review || echo "::warning::Could not check agent-review.yml."
-          retry_failed_runs claude-code-review.yml pull_request review || echo "::warning::Could not check claude-code-review.yml."
           retry_failed_runs agent-pipeline.yml pull_request feedback || echo "::warning::Could not check agent-pipeline.yml."
           retry_failed_runs agent-fix-conflicts.yml workflow_dispatch conflict || echo "::warning::Could not check agent-fix-conflicts.yml."
