@@ -1,17 +1,15 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:yaml/yaml.dart';
 
 import '../text_expectations.dart';
 import 'agent_pipeline_steps.dart';
-import 'workflow_yaml.dart';
-
-const _jobName = 'route-parked';
-
-final _workflow = WorkflowYaml.read(AgentPipelineSteps.workflowPath);
-
-YamlMap _job() => _workflow.jobs[_jobName]!;
+import 'workflow_job.dart';
 
 void main() {
+  final job = WorkflowJob.read(
+    AgentPipelineSteps.workflowPath,
+    job: 'route-parked',
+  );
+
   test('AC-30: the routing step has the agreed caps', () {
     final step = AgentPipelineSteps.routeParkedIssues();
     final context = {'GH_TOKEN': 'dummy-token', 'EVENT_ISSUE': '5'};
@@ -25,30 +23,23 @@ void main() {
   });
 
   test('AC-30: runs take turns, and none is dropped', () {
-    expect(_job()['concurrency'], {
-      'group': 'agent-route-parked',
-      'queue': 'max',
-    });
+    expect(job.concurrency, {'group': 'agent-route-parked', 'queue': 'max'});
   });
 
   test('AC-30: a parked label and both sweeps start the job, and no PR event '
       'does', () {
-    final condition = _job()['if'] as String;
-
-    expectAll(condition, [
+    expectAll(job.condition, [
       "github.event_name == 'issues' && "
           "startsWith(github.event.label.name, 'parked:')",
       '["schedule","workflow_dispatch"]',
     ]);
-    expectNone(condition, ['pull_request']);
+    expectNone(job.condition, ['pull_request']);
   });
 
   test('AC-30: the pipeline runs again only if an issue was routed', () {
-    YamlMap named(String name) =>
-        _workflow.stepsOf(_jobName).singleWhere((step) => step['name'] == name);
-    final restart = named('Run the pipeline');
+    final restart = job.stepNamed('Run the pipeline');
 
-    expect(named('Route parked issues')['id'], 'route');
+    expect(job.stepNamed('Route parked issues')['id'], 'route');
     expect(restart['if'], "steps.route.outputs.routed == 'true'");
     expect(restart['run'], contains('gh workflow run agent-pipeline.yml'));
   });

@@ -6,6 +6,7 @@ import 'package:scaredy_cat/application/movie_selection.dart';
 import 'package:scaredy_cat/application/playback_controller.dart';
 import 'package:scaredy_cat/domain/movie_load_failure.dart';
 import 'package:scaredy_cat/ui/components/top_notice.dart';
+import 'package:scaredy_cat/ui/theme/app_motion.dart';
 
 import '../../fakes/reduce_motion_settings.dart';
 import '../../fakes/sample_movies.dart';
@@ -35,8 +36,8 @@ T _read<T>(WidgetTester tester) =>
     tester.element(find.byType(MaterialApp)).read<T>();
 
 void main() {
-  testWidgets('AC-28: a failure on another tab shows once, when Movies is '
-      'next on screen', (tester) async {
+  testWidgets('AC-28, #424 E-12: a failure on another tab shows once, when '
+      'Movies is next on screen', (tester) async {
     final app = await _launchFresh(tester);
     await tester.tap(find.text('Settings'));
     await tester.pumpAndSettle();
@@ -46,6 +47,11 @@ void main() {
 
     await tester.tap(find.text('Movies'));
     await tester.pump();
+    expect(RefreshNoticeDriver.anyNotice, findsNothing);
+    // #424: Movies is on screen from the slide's second frame.
+    await tester.pump(const Duration(milliseconds: 16));
+    expect(RefreshNoticeDriver.notice, findsOneWidget);
+    await tester.pump(AppMotion.move);
     expect(RefreshNoticeDriver.notice, findsOneWidget);
 
     await tester.tap(RefreshNoticeDriver.notice);

@@ -5,10 +5,13 @@ import 'workflow_step.dart';
 /// The steps that keep unapproved UI from being planned or built, read from the
 /// real workflow files.
 abstract final class DesignGateSteps {
+  static const agentWorkflowPath = '.github/workflows/agent.yml';
+  static const checkApprovalName = 'Check design approval';
+
   static WorkflowStep checkApproval() => WorkflowStep.read(
-    '.github/workflows/agent.yml',
+    agentWorkflowPath,
     job: 'claim',
-    name: 'Check design approval',
+    name: checkApprovalName,
   );
 
   static WorkflowStep signOff() => WorkflowStep.read(

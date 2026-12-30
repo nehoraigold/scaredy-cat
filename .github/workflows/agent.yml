@@ -78,7 +78,8 @@ jobs:
       issues: write
       pull-requests: read
     outputs:
-      number: ${{ steps.design.outputs.blocked != 'true' && steps.claim.outputs.number || '' }}
+      # Empty after a failed check too, because the run job starts even if this job failed.
+      number: ${{ steps.design.outcome != 'failure' && steps.design.outputs.blocked != 'true' && steps.claim.outputs.number || '' }}
       claimed_at: ${{ steps.claim.outputs.claimed_at }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
