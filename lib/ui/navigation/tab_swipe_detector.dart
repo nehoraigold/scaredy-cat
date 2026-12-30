@@ -2,7 +2,8 @@ import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Reports sideways drags on [child] toward the next tab, already flipped for
-/// right-to-left text: moves in page widths and the release in dp/s.
+/// right-to-left text: moves in dp, with the page width, and the release in
+/// dp/s.
 class TabSwipeDetector extends StatelessWidget {
   const TabSwipeDetector({
     required this.enabled,
@@ -20,7 +21,7 @@ class TabSwipeDetector extends StatelessWidget {
   final bool enabled;
   final VoidCallback onDown;
   final VoidCallback onStart;
-  final ValueChanged<double> onMove;
+  final void Function(double distance, {required double pageWidth}) onMove;
   final ValueChanged<double> onRelease;
 
   /// The touch went to a tap or a scroll before it became a swipe.
@@ -54,7 +55,8 @@ class TabSwipeDetector extends StatelessWidget {
   );
 
   void _move(BuildContext context, DragUpdateDetails details) => onMove(
-    _towardNext(context, details.primaryDelta ?? 0) / context.size!.width,
+    _towardNext(context, details.primaryDelta ?? 0),
+    pageWidth: context.size!.width,
   );
 
   // Moving the finger toward the start edge brings in the next page.
