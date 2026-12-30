@@ -37,9 +37,9 @@ final testMovie = buildMovie(
 );
 
 /// Pumps [child] inside a `material_ui` [MaterialApp] that provides
-/// [selection], [movieSearch] (a new closed one by default), [buildInfo], a
-/// [PlaybackController] over fakes and Ready's warning test offer inputs
-/// (no background warnings), and returns that controller.
+/// [selection], [movieSearch] (a new closed one by default), [buildInfo],
+/// [scareVisibility], a [PlaybackController] over fakes and Ready's warning
+/// test offer inputs (no background warnings), and returns that controller.
 ///
 /// The providers get these objects through `.value` so they never dispose
 /// what they didn't create. The harness disposes what it builds after the
@@ -50,6 +50,7 @@ Future<PlaybackController> pumpInMaterialApp(
   MovieSelection? selection,
   MovieSearch? movieSearch,
   BuildInfo buildInfo = BuildInfo.unknown,
+  ScareVisibility scareVisibility = ScareVisibility.everything,
 }) async {
   final movieSelection = selection ?? _ownedSelection();
   final playback = PlaybackController(
@@ -76,7 +77,7 @@ Future<PlaybackController> pumpInMaterialApp(
           value: FakeBackgroundWarningPermission(),
         ),
         Provider<WarningDestination>.value(value: WarningDestination.none),
-        Provider<ScareVisibility>.value(value: ScareVisibility.everything),
+        Provider<ScareVisibility>.value(value: scareVisibility),
         ChangeNotifierProvider(
           create: (_) => WarningTestResultPreference(InMemoryPreferenceStore()),
         ),
