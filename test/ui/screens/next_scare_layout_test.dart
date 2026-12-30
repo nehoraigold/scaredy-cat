@@ -36,8 +36,9 @@ Future<void> _resize(
   WidgetTester tester,
   Size size, {
   double textScale = 1,
+  double pixelRatio = 1,
 }) async {
-  useSurface(tester, size, textScale: textScale);
+  useSurface(tester, size, textScale: textScale, pixelRatio: pixelRatio);
   await tester.pumpAndSettle();
 }
 
@@ -124,6 +125,23 @@ void main() {
     _expectDetailsCentered(tester);
     expectNothingScrolls(tester);
   });
+
+  for (final (physicalHeight, pixelRatio) in [(2286, 2.5), (2740, 3.0)]) {
+    testWidgets('#108: on a tall screen $physicalHeight px high at '
+        '${pixelRatio}x, a fractional height leaves nothing to scroll', (
+      tester,
+    ) async {
+      await startTimerAt(tester, 10, spoilerFree: true);
+      await _resize(
+        tester,
+        Size(390, physicalHeight / pixelRatio),
+        pixelRatio: pixelRatio,
+      );
+
+      _expectDetailsCentered(tester);
+      expectNothingScrolls(tester);
+    });
+  }
 
   testWidgets('#108: with iPhone insets a 1-line description fits and a '
       '2-line one shows without scrolling', (tester) async {

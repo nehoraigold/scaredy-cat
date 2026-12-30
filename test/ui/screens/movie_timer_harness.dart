@@ -15,11 +15,16 @@ const phone = Size(360, 640);
 const shortPhone = Size(360, 480);
 const landscapePhone = Size(640, 360);
 
-/// Makes the test view [size] with text scaled by [textScale], and undoes it
-/// after the test.
-void useSurface(WidgetTester tester, Size size, {double textScale = 2}) {
-  tester.view.physicalSize = size;
-  tester.view.devicePixelRatio = 1;
+/// Makes the test view [size] in logical pixels, at [pixelRatio] and with text
+/// scaled by [textScale], and undoes it after the test.
+void useSurface(
+  WidgetTester tester,
+  Size size, {
+  double textScale = 2,
+  double pixelRatio = 1,
+}) {
+  tester.view.physicalSize = size * pixelRatio;
+  tester.view.devicePixelRatio = pixelRatio;
   tester.platformDispatcher.textScaleFactorTestValue = textScale;
   addTearDown(tester.view.reset);
   addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);

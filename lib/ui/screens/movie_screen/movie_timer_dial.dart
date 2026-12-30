@@ -33,17 +33,27 @@ class MovieTimerDial extends StatelessWidget {
           AppSizes.timerRing,
         ),
       );
-      final gap = max(_minGap, (constraints.maxHeight - ring) / 2);
-      return SingleChildScrollView(child: _ringOverDetails(ring, gap: gap));
+      final above = max(_minGap, (constraints.maxHeight - ring) / 2);
+      // What's really left, not `above` again: rounding could make the parts
+      // add up to a hair more than the height, and then the ring could be
+      // dragged although everything fits.
+      final below = max(_minGap, constraints.maxHeight - (above + ring));
+      return SingleChildScrollView(
+        child: _ringOverDetails(ring, above: above, below: below),
+      );
     },
   );
 
-  Widget _ringOverDetails(double dimension, {required double gap}) => Column(
+  Widget _ringOverDetails(
+    double dimension, {
+    required double above,
+    required double below,
+  }) => Column(
     children: [
-      SizedBox(height: gap),
+      SizedBox(height: above),
       SizedBox.square(dimension: dimension, child: _ring()),
       Container(
-        constraints: BoxConstraints(minHeight: gap),
+        constraints: BoxConstraints(minHeight: below),
         alignment: Alignment.center,
         padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
         child: _details(),
