@@ -25,9 +25,11 @@ enum ChangedFilesStep {
   final String _name;
 
   /// Runs the step for a PR whose changed files GitHub lists in [pages], or
-  /// fails to list when [pages] is null.
+  /// fails to list when [pages] is null. [previousPaths] maps the new path of
+  /// each renamed file to its old one.
   Future<StepResult> run(
     List<List<String>>? pages, {
+    Map<String, String> previousPaths = const {},
     String author = agent,
     bool isPlatformPr = false,
     String role = 'architect',
@@ -42,10 +44,17 @@ enum ChangedFilesStep {
       'IS_PLATFORM_PR': '$isPlatformPr',
       'ROLE': role,
     },
-    responses: {if (pages != null) _request: pages.map(_filesJson).toList()},
+    responses: {
+      if (pages != null)
+        _request: [for (final page in pages) _filesJson(page, previousPaths)],
+    },
   );
 
-  static List<Object?> _filesJson(List<String> paths) => [
-    for (final path in paths) {'filename': path},
+  static List<Object?> _filesJson(
+    List<String> paths,
+    Map<String, String> previousPaths,
+  ) => [
+    for (final path in paths)
+      {'filename': path, 'previous_filename': ?previousPaths[path]},
   ];
 }

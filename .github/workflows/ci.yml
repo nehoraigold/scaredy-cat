@@ -34,7 +34,9 @@ jobs:
             echo "PR by the owner: allowed."
             exit 0
           fi
-          files=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR/files?per_page=100" --paginate --jq '.[].filename')
+          # The old path too, or moving a file out of a protected folder would pass.
+          files=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR/files?per_page=100" --paginate \
+            --jq '.[] | .filename, (.previous_filename // empty)')
           protected=$(grep -E '^\.(github|claude)/' <<< "$files" || true)
           if [[ -n "$protected" ]]; then
             echo "::error::Only the platform engineer may change these files. Label the issue needs-platform instead:"
