@@ -13,22 +13,24 @@ import 'tab_swipe_harness.dart';
 final _about = find.byType(AboutScreen);
 
 void main() {
-  testWidgets('AC-7: a tab tap cuts the content at once while the pill '
-      'slides, and tapping the selected tab does nothing', (tester) async {
+  testWidgets('AC-7: a tab tap slides the content over with the pill, and '
+      'tapping the selected tab does nothing', (tester) async {
     await pumpSwipeApp(tester);
 
     await startSwitchTo(tester, 'Settings');
-    expect(shownTabs(), ['Settings']);
-    expect(screenLeft(tester, 'Settings'), 0);
+    await tester.pump(halfMove);
+    expect(shownTabs(), ['Movies', 'Settings']);
+    expect(screenLeft(tester, 'Settings'), greaterThan(0));
     expect(pillRect(tester), isNot(cellRect(tester, 'Settings')));
-    await tester.pump(AppMotion.move);
+    await tester.pump(AppMotion.move - halfMove);
     expectAtRestOn(tester, 'Settings');
 
     await startSwitchTo(tester, 'Settings');
     expect(await tester.pumpAndSettle(), 1, reason: 'nothing to animate');
 
     await startSwitchTo(tester, 'Movies');
-    expect(shownTabs(), ['Movies']);
+    await tester.pump(halfMove);
+    expect(shownTabs(), ['Movies', 'Settings']);
     await tester.pumpAndSettle();
     expectAtRestOn(tester, 'Movies');
   });

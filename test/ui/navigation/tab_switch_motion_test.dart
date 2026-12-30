@@ -33,17 +33,19 @@ void main() {
     expect(await tester.pumpAndSettle(), 1, reason: 'nothing left to run');
   });
 
-  testWidgets('AC-2: the content switches in the first frame, while the '
-      'pill is still between tabs halfway through', (tester) async {
+  testWidgets('AC-2: the tab is selected in the first frame, while both '
+      'pages show and the pill is between tabs halfway through', (
+    tester,
+  ) async {
     await _pumpApp(tester);
     final movies = cellRect(tester, 'Movies');
     final settings = cellRect(tester, 'Settings');
 
     await startSwitchTo(tester, 'Settings');
-    expect(isShown('Settings'), isTrue);
-    expect(isShown('Movies'), isFalse);
+    expect(selectedTab(tester), 1);
 
     await tester.pump(halfMove);
+    expect([for (final tab in tabScreens.keys) isShown(tab)], [true, true]);
     expect(
       isBetween(pillRect(tester).left, movies.left, settings.left),
       isTrue,

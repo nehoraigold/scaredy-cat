@@ -7,6 +7,7 @@ import 'package:scaredy_cat/ui/navigation/app_destination.dart';
 import 'package:scaredy_cat/ui/navigation/glass_tab_bar.dart';
 import 'package:scaredy_cat/ui/screens/movies_screen.dart';
 import 'package:scaredy_cat/ui/screens/settings_screen.dart';
+import 'package:scaredy_cat/ui/theme/app_motion.dart';
 
 import '../fakes/sample_movies.dart';
 import 'app_harness.dart';
@@ -24,9 +25,13 @@ final _two = [_fake('One', AppGlyph.movies), _fake('Two', AppGlyph.settings)];
 int _selectedIndex(WidgetTester tester) =>
     tester.widget<GlassTabBar>(find.byType(GlassTabBar)).selectedIndex;
 
-Future<void> _tapTab(WidgetTester tester, String label) async {
+/// Taps [label], checks its tab [index] is selected in the first frame, and
+/// waits out the slide.
+Future<void> _tapTab(WidgetTester tester, String label, int index) async {
   await tester.tap(find.text(label));
   await tester.pump();
+  expect(_selectedIndex(tester), index);
+  await tester.pump(AppMotion.move);
 }
 
 void main() {
@@ -35,12 +40,12 @@ void main() {
   ) async {
     await AppHarness(SampleMovies.two).pump(tester);
 
-    await _tapTab(tester, 'Settings');
+    await _tapTab(tester, 'Settings', 1);
     expect(find.byType(SettingsScreen), findsOneWidget);
     expect(find.byType(MoviesScreen), findsNothing);
     expect(_selectedIndex(tester), 1);
 
-    await _tapTab(tester, 'Movies');
+    await _tapTab(tester, 'Movies', 0);
     expect(find.byType(MoviesScreen), findsOneWidget);
     expect(find.byType(SettingsScreen), findsNothing);
     expect(_selectedIndex(tester), 0);
@@ -56,7 +61,7 @@ void main() {
     expect(findGlyph(AppGlyph.settings), findsOneWidget);
     expect(find.text('One screen'), findsOneWidget);
 
-    await _tapTab(tester, 'Two');
+    await _tapTab(tester, 'Two', 1);
 
     expect(find.text('Two screen'), findsOneWidget);
     expect(find.text('One screen'), findsNothing);
@@ -88,14 +93,18 @@ void main() {
     expect(tester.getBottomLeft(find.text('Above')).dy, plainBar.top);
   });
 
-  testWidgets('AC-6: three destinations render three entries', (tester) async {
+  testWidgets('AC-6, #424 E-14: three destinations render three entries, and '
+      'a tap slides from the first to the third', (tester) async {
     final three = [..._two, _fake('Three', AppGlyph.about)];
     await pumpInMaterialApp(tester, AppShell(destinations: three));
 
     expect(find.byType(GlassTab), findsNWidgets(3));
-    await _tapTab(tester, 'Three');
+    await _tapTab(tester, 'Three', 2);
 
     expect(find.text('Three screen'), findsOneWidget);
+    expect(find.text('One screen'), findsNothing);
+    expect(find.text('Two screen'), findsNothing);
+    expect(await tester.pumpAndSettle(), 1, reason: 'at rest after move');
     expect(_selectedIndex(tester), 2);
     expect(tester.takeException(), isNull);
   });

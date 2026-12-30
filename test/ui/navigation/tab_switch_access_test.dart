@@ -23,11 +23,14 @@ bool _tickersOn(WidgetTester tester, String tab) =>
     TickerMode.valuesOf(tester.element(screenOf(tab))).enabled;
 
 void main() {
-  testWidgets('AC-8: a hidden tab is offstage with tickers off from the '
-      'first frame', (tester) async {
+  testWidgets('AC-8: a hidden tab is offstage with tickers off once the '
+      'slide ends', (tester) async {
     await _pumpApp(tester);
 
     await startSwitchTo(tester, 'Settings');
+    expect(isShown('Settings'), isFalse);
+    expect(_tickersOn(tester, 'Settings'), isFalse);
+    await tester.pump(AppMotion.move);
 
     expect(isShown('Movies'), isFalse);
     expect(_tickersOn(tester, 'Movies'), isFalse);
@@ -105,7 +108,8 @@ void main() {
     expect(pillRect(tester), cellRect(tester, 'Movies'));
   });
 
-  testWidgets('AC-11: semantics follow the tap in its first frame', (
+  testWidgets('AC-11: the tab is selected for screen readers in the first '
+      'frame of a tap, and the page follows when the slide ends', (
     tester,
   ) async {
     final semantics = tester.ensureSemantics();
@@ -113,11 +117,6 @@ void main() {
 
     await startSwitchTo(tester, 'Settings');
 
-    expect(
-      find.bySemanticsLabel(RegExp('^${AboutMenuCard.title}')),
-      findsOneWidget,
-    );
-    expect(find.bySemanticsLabel(SampleMovies.haunting.title), findsNothing);
     for (final tab in tabScreens.keys) {
       final node = tester.getSemantics(
         find.ancestor(
@@ -127,6 +126,13 @@ void main() {
       );
       expect(node, isSemantics(isButton: true, isSelected: tab == 'Settings'));
     }
+
+    await tester.pump(AppMotion.move);
+    expect(
+      find.bySemanticsLabel(RegExp('^${AboutMenuCard.title}')),
+      findsOneWidget,
+    );
+    expect(find.bySemanticsLabel(SampleMovies.haunting.title), findsNothing);
     semantics.dispose();
   });
 

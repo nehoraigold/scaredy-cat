@@ -6,10 +6,12 @@ import 'package:scaredy_cat/ui/navigation/floating_bottom_bar.dart';
 import 'package:scaredy_cat/ui/navigation/home_tab.dart';
 import 'package:scaredy_cat/ui/navigation/swipeable_tab_pages.dart';
 import 'package:scaredy_cat/ui/navigation/tab_dock.dart';
+import 'package:scaredy_cat/ui/navigation/tab_slide_controller.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 
 /// The root page: the selected tab's screen, scrolling behind a floating
-/// bottom bar over a dark fade. A sideways swipe moves between tabs.
+/// bottom bar over a dark fade. A tab tap or a sideways swipe slides between
+/// tabs.
 ///
 /// Every tab stays mounted, so moving between tabs never loses a tab's state.
 class AppShell extends StatefulWidget {
@@ -46,17 +48,15 @@ class AppShell extends StatefulWidget {
 
 class _AppShellState extends State<AppShell>
     with SingleTickerProviderStateMixin {
-  var _selectedIndex = 0;
-
-  // The tab position, in tabs, that the pages and the pill both follow.
-  late final _position = AnimationController(
+  late final _slide = TabSlideController(
     vsync: this,
-    upperBound: (widget.destinations.length - 1).toDouble(),
+    count: widget.destinations.length,
+    slideDuration: () => AppMotion.duration(context, AppMotion.move),
   );
 
   @override
   void dispose() {
-    _position.dispose();
+    _slide.dispose();
     super.dispose();
   }
 
@@ -71,7 +71,12 @@ class _AppShellState extends State<AppShell>
         ),
       ),
       bottomNavigationBar: FloatingBottomBar(
-        child: widget.wrapBottomBar(_bottomBar()),
+        // Around the wrapper, not inside the bar, so a bar the wrapper is
+        // fading out keeps the selection it had.
+        child: ListenableBuilder(
+          listenable: _slide,
+          builder: (_, _) => widget.wrapBottomBar(_bottomBar()),
+        ),
       ),
     );
   }
@@ -82,9 +87,9 @@ class _AppShellState extends State<AppShell>
       widget.aboveNavigationBar,
       TabDock(
         destinations: widget.destinations,
-        selectedIndex: _selectedIndex,
-        position: _position,
-        onSelected: _select,
+        selectedIndex: _slide.selectedIndex,
+        position: _slide.position,
+        onSelected: _slide.slideTo,
         action: widget.dockAction?.call(_home()),
       ),
     ],
@@ -92,30 +97,16 @@ class _AppShellState extends State<AppShell>
 
   HomeTab _home() => HomeTab(
     label: widget.destinations.first.label,
-    isSelected: _selectedIndex == 0,
-    select: () => _select(0),
+    isSelected: _slide.selectedIndex == 0,
+    select: () => _slide.cutTo(0),
   );
-
-  // The content cuts at once, while the pill slides over to the tab.
-  void _select(int index) {
-    setState(() => _selectedIndex = index);
-    _position.animateTo(
-      index.toDouble(),
-      duration: AppMotion.duration(context, AppMotion.move),
-      curve: AppMotion.standard,
-    );
-  }
-
-  void _settled(int index) => setState(() => _selectedIndex = index);
 
   Widget _body(BuildContext context) => SwipeableTabPages(
     pages: [
       for (final destination in widget.destinations)
         destination.builder(context),
     ],
-    selectedIndex: _selectedIndex,
-    position: _position,
-    onSettled: _settled,
+    slide: _slide,
     canSwipe: widget.canSwipe(context),
   );
 }
