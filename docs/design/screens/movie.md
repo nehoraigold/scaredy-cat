@@ -11,7 +11,7 @@ Part of the [design system](../../DESIGN.md), which has the rules for every scre
   With spoiler-free on, the `ScareLevelCard` takes its place, with no counts: an `AppCard` with one cell of the same layout, the level over "Scare level", which screen readers hear as one node ("Scare level: Moderate").
   The level counts every scare, whatever its type and whatever "Warn me about" says: **Tame** for 1–5, **Moderate** for 6–14, **Relentless** for 15 or more.
   After `stackGap`, the `PrimaryActionButton` "Watch Movie" with the Play glyph, then the hint in `hint` (`onSurfaceVariant`, centered) `hintTop` below it and `hintInset` in from each side.
-  Then, after `headingTop`, the scare list (`ScareListCard`): one `AppCard` holding one `ExpandableCardRow`, whose header is "Jump scares" (`sectionHeading`, no count) and the chevron, at least `scareRowHeight` high and `rowStart` in from both sides.
+  Then, after `headingTop`, the scare list (`ScareListCard`): one `AppCard` holding one `ExpandableCardRow`, whose header is "Jump scares" (`sectionHeading`, no count) and the chevron, at least `scareRowHeight` high, `rowStart` in from both sides, and at least `sm` from the top and bottom when it wraps at large text.
   Under it, a `JumpScareTile` per scare in movie order, each below a full-width hairline.
   The list starts open with spoiler-free off and closed with it on, on every visit: its state isn't saved.
   Opening or closing it never scrolls the page and has no haptic, and closing it also closes the descriptions opened in it.

@@ -39,10 +39,16 @@ class ScareListCard extends StatelessWidget {
     ),
   );
 
+  // The vertical padding shows only at large text, when the heading wraps.
+  static const _headerPadding = EdgeInsets.symmetric(
+    horizontal: AppSpacing.rowStart,
+    vertical: AppSpacing.sm,
+  );
+
   static Widget _header(Widget chevron) => ConstrainedBox(
     constraints: const BoxConstraints(minHeight: AppSizes.scareRowHeight),
     child: Padding(
-      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.rowStart),
+      padding: _headerPadding,
       child: Row(
         spacing: AppSpacing.scareRowGap,
         children: [

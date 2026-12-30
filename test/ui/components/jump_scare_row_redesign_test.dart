@@ -160,6 +160,23 @@ void main() {
     }
   });
 
+  testWidgets('#422: without its time, a row shows and reads only the type, '
+      "in the time's look", (tester) async {
+    final semantics = tester.ensureSemantics();
+    await pumpComponent(tester, const JumpScareTile(_scare, showsTime: false));
+
+    expect(find.text('0:03:05'), findsNothing);
+    expect(find.bySemanticsLabel('Major'), findsOneWidget);
+    final type = find.text('Major');
+    expect(
+      tester.widget<Text>(type).style,
+      AppContentTypography.scareTime.copyWith(
+        color: appTheme(tester, type).colorScheme.onSurface,
+      ),
+    );
+    semantics.dispose();
+  });
+
   testWidgets('AC-7: the row draws scareWarning at 24, the chevron at 20', (
     tester,
   ) async {
