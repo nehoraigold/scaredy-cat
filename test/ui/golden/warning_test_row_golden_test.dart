@@ -1,4 +1,3 @@
-import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/domain/warning_destination.dart';
 import 'package:scaredy_cat/domain/warning_test_result.dart';
 

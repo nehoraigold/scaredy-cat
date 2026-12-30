@@ -1,4 +1,3 @@
-import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/domain/background_warning_access.dart';
 
 import '../screens/warning_test_harness.dart';
