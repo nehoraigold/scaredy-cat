@@ -41,4 +41,4 @@ flutter test --coverage              # writes coverage/lcov.info
 | [docs/TESTING.md](docs/TESTING.md) | Test strategy, coverage, CI/CD |
 | [docs/WORKFLOW.md](docs/WORKFLOW.md) | Labels, handoffs, escalation, WIP limits |
 
-This repo is built by a team of AI agents, and the human owner merges every PR. See [docs/WORKFLOW.md](docs/WORKFLOW.md) for how they work together.
+This repo is built by a team of AI agents, and the human owner approves every PR. See [docs/WORKFLOW.md](docs/WORKFLOW.md) for how they work together.
