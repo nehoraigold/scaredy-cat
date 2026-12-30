@@ -2,6 +2,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/app/movie_list_sources.dart';
 import 'package:scaredy_cat/app/scaredy_cat_app.dart';
+import 'package:scaredy_cat/data/lifecycle_app_use.dart';
+import 'package:scaredy_cat/data/lifecycle_app_visibility.dart';
 import 'package:scaredy_cat/domain/build_info.dart';
 import 'package:scaredy_cat/domain/movie.dart';
 import 'package:scaredy_cat/domain/saved_movie_list_reader.dart';
@@ -9,6 +11,7 @@ import 'package:scaredy_cat/domain/warning_destination.dart';
 import 'package:scaredy_cat/ui/components/movie_row.dart';
 import 'package:scaredy_cat/ui/settings/settings_menu.dart';
 
+import '../fakes/fake_app_use.dart';
 import '../fakes/fake_app_visibility.dart';
 import '../fakes/fake_background_warning_permission.dart';
 import '../fakes/fake_movie_reader.dart';
@@ -57,10 +60,20 @@ class AppHarness {
   /// The movie list's wall clock.
   final wallClock = FakeWallClock();
 
+  /// Set it before [pump] to follow the test binding's app lifecycle, like
+  /// the shipped app, instead of [visibility] and [appUse].
+  bool usesRealLifecycle = false;
+
   /// Every visibility the app has asked for, oldest first.
   final createdVisibilities = <FakeAppVisibility>[];
 
   FakeAppVisibility get visibility => createdVisibilities.last;
+
+  /// Every app use the app has asked for, oldest first.
+  final createdAppUses = <FakeAppUse>[];
+
+  /// The app use the current mount's background warnings own.
+  FakeAppUse get appUse => createdAppUses.last;
 
   /// Every clock the app has asked for, oldest first.
   final createdClocks = <FakePlaybackClock>[];
@@ -90,11 +103,10 @@ class AppHarness {
     backgroundWarningScheduler: backgroundWarningScheduler,
     warningTestSender: warningTestSender,
     warningDestination: warningDestination,
-    createAppVisibility: () {
-      final visibility = FakeAppVisibility();
-      createdVisibilities.add(visibility);
-      return visibility;
-    },
+    createAppVisibility: usesRealLifecycle
+        ? LifecycleAppVisibility.new
+        : _createVisibility,
+    createAppUse: usesRealLifecycle ? LifecycleAppUse.new : _createAppUse,
     createAutoEndTimer: () {
       final timer = FakeOneShotTimer();
       createdAutoEndTimers.add(timer);
@@ -106,6 +118,18 @@ class AppHarness {
     settingsMenu: settingsMenu,
     now: wallClock.call,
   );
+
+  FakeAppVisibility _createVisibility() {
+    final visibility = FakeAppVisibility();
+    createdVisibilities.add(visibility);
+    return visibility;
+  }
+
+  FakeAppUse _createAppUse() {
+    final appUse = FakeAppUse();
+    createdAppUses.add(appUse);
+    return appUse;
+  }
 
   MovieListSources _sources() {
     final saved = this.saved;
@@ -136,14 +160,21 @@ class AppHarness {
   }
 
   /// Hides the app for [away] on the movie list's wall clock, then shows it
-  /// again, telling every visibility the app asked for.
+  /// again, telling every visibility and app use the app asked for, in the
+  /// platform's order.
   Future<void> reopenAfter(WidgetTester tester, Duration away) async {
+    for (final appUse in createdAppUses) {
+      appUse.leave();
+    }
     for (final visibility in createdVisibilities) {
       visibility.hide();
     }
     wallClock.advance(away);
     for (final visibility in createdVisibilities) {
       visibility.show();
+    }
+    for (final appUse in createdAppUses) {
+      appUse.comeBack();
     }
     await tester.pump();
   }

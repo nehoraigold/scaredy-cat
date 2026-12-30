@@ -7,6 +7,7 @@ import 'package:scaredy_cat/ui/screens/main_screen.dart';
 import 'package:scaredy_cat/ui/screens/settings_screen.dart';
 import 'package:scaredy_cat/ui/theme/app_theme.dart';
 
+import '../fakes/fake_app_use.dart';
 import '../fakes/fake_app_visibility.dart';
 import '../fakes/fake_background_warning_permission.dart';
 import '../fakes/fake_one_shot_timer.dart';
@@ -32,6 +33,7 @@ ScaredyCatApp _app() => ScaredyCatApp(
   warningTestSender: RecordingWarningTestSender(),
   warningDestination: WarningDestination.none,
   createAppVisibility: FakeAppVisibility.new,
+  createAppUse: FakeAppUse.new,
   createAutoEndTimer: FakeOneShotTimer.new,
   preferenceStore: InMemoryPreferenceStore(),
   screenWakeLock: RecordingScreenWakeLock(),

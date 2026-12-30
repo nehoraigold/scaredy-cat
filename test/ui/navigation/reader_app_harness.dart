@@ -3,6 +3,7 @@ import 'package:scaredy_cat/app/scaredy_cat_app.dart';
 import 'package:scaredy_cat/domain/movie_reader.dart';
 import 'package:scaredy_cat/domain/warning_destination.dart';
 
+import '../../fakes/fake_app_use.dart';
 import '../../fakes/fake_app_visibility.dart';
 import '../../fakes/fake_background_warning_permission.dart';
 import '../../fakes/fake_one_shot_timer.dart';
@@ -31,6 +32,7 @@ Future<void> pumpAppReading(WidgetTester tester, MovieReader reader) async {
       warningTestSender: RecordingWarningTestSender(),
       warningDestination: WarningDestination.none,
       createAppVisibility: FakeAppVisibility.new,
+      createAppUse: FakeAppUse.new,
       createAutoEndTimer: FakeOneShotTimer.new,
       preferenceStore: InMemoryPreferenceStore(),
       screenWakeLock: RecordingScreenWakeLock(),

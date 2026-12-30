@@ -27,10 +27,10 @@ void main() {
     await app.openMovie(tester, _movie.title);
     await watchMovie(tester);
 
-    app.visibility.hide();
+    app.appUse.leave();
     expect(app.backgroundWarningScheduler.pending, hasLength(2));
 
-    app.visibility.show();
+    app.appUse.comeBack();
     expect(app.backgroundWarningScheduler.pending, isEmpty);
   });
 
@@ -41,7 +41,7 @@ void main() {
     await app.pump(tester);
     await app.openMovie(tester, _movie.title);
     await watchMovie(tester);
-    app.visibility.hide();
+    app.appUse.leave();
     final playback = tester
         .element(find.byType(MaterialApp))
         .read<PlaybackController>();
@@ -60,16 +60,16 @@ void main() {
     await app.pump(tester);
     await app.openMovie(tester, _movie.title);
     await watchMovie(tester);
-    app.visibility.hide();
+    app.appUse.leave();
 
-    final firstMount = app.createdVisibilities.toList();
+    final visibilities = app.createdVisibilities.toList();
 
     await app.remount(tester);
 
-    final secondMount = app.createdVisibilities.skip(firstMount.length);
-    expect(firstMount.every((visibility) => visibility.isDisposed), isTrue);
-    expect(secondMount, hasLength(firstMount.length));
-    expect(secondMount.any((visibility) => visibility.isDisposed), isFalse);
+    expect(visibilities.every((visibility) => visibility.isDisposed), isTrue);
+    expect(app.createdVisibilities, hasLength(visibilities.length * 2));
+    expect(app.visibility.isDisposed, isFalse);
+    expect(app.createdAppUses.map((use) => use.isDisposed), [true, false]);
     expect(app.backgroundWarningScheduler.pending, isEmpty);
   });
 }

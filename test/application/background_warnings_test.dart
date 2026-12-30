@@ -17,7 +17,7 @@ void main() {
   test('AC-1: hiding while playing schedules each upcoming scare', () {
     rig.playback.play();
     rig.tickAt(seconds(5));
-    rig.visibility.hide();
+    rig.appUse.leave();
 
     expect(rig.scheduler.calls.last, [
       rig.now.add(seconds(5)),
@@ -38,8 +38,8 @@ void main() {
 
   test('AC-3: coming back on screen cancels everything pending', () {
     rig.playback.play();
-    rig.visibility.hide();
-    rig.visibility.show();
+    rig.appUse.leave();
+    rig.appUse.comeBack();
 
     expect(rig.scheduler.calls.last, isNull);
     expect(rig.scheduler.pending, isEmpty);
@@ -47,7 +47,7 @@ void main() {
 
   test('AC-4: ticks while hidden never reschedule', () {
     rig.playback.play();
-    rig.visibility.hide();
+    rig.appUse.leave();
     for (var second = 1; second <= 100; second++) {
       rig.tickAt(seconds(second));
     }
@@ -58,7 +58,7 @@ void main() {
   group('AC-5: start, resume and seek', () {
     test('hiding after start schedules from the start', () {
       rig.playback.play();
-      rig.visibility.hide();
+      rig.appUse.leave();
 
       expect(rig.scheduler.pending, rig.momentsOf(_scares));
     });
@@ -69,7 +69,7 @@ void main() {
       rig.playback.pause();
       rig.wait(seconds(90));
       rig.playback.play();
-      rig.visibility.hide();
+      rig.appUse.leave();
 
       expect(
         rig.scheduler.pending,
@@ -81,7 +81,7 @@ void main() {
       rig.playback.play();
       rig.tickAt(seconds(5));
       rig.playback.moveTo(seconds(35));
-      rig.visibility.hide();
+      rig.appUse.leave();
 
       expect(
         rig.scheduler.pending,
@@ -92,7 +92,7 @@ void main() {
     test('a seek while hidden replaces the pending warnings', () {
       rig.playback.play();
       rig.tickAt(seconds(5));
-      rig.visibility.hide();
+      rig.appUse.leave();
       rig.playback.moveTo(Duration.zero);
 
       expect(rig.scheduler.scheduled, hasLength(2));
@@ -107,7 +107,7 @@ void main() {
     test('pausing while hidden cancels, and resuming reschedules', () {
       rig.playback.play();
       rig.tickAt(seconds(20));
-      rig.visibility.hide();
+      rig.appUse.leave();
       rig.playback.pause();
 
       expect(rig.scheduler.calls.last, isNull);
@@ -124,7 +124,7 @@ void main() {
     test('hiding while paused schedules nothing', () {
       rig.playback.play();
       rig.playback.pause();
-      rig.visibility.hide();
+      rig.appUse.leave();
 
       expect(rig.scheduler.scheduled, isEmpty);
     });

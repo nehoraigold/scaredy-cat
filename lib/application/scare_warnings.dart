@@ -23,6 +23,10 @@ abstract interface class ScareWarnings implements Listenable {
   /// Scares whose warning point is after [position] warn again.
   void movedBackTo(Duration position);
 
+  /// Notifications warn, or have warned, about the scares at exactly these
+  /// times, so the app doesn't. Replaces the earlier set.
+  void leaveToNotifications(Set<Duration> scareTimes);
+
   /// Forgets every warning, for a new session.
   void reset();
 }

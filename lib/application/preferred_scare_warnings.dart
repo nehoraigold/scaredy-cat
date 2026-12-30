@@ -47,6 +47,10 @@ class PreferredScareWarnings implements ScareWarnings {
       _warned = _warned.movedBackTo(position, lead: leadTime);
 
   @override
+  void leaveToNotifications(Set<Duration> scareTimes) =>
+      _warned = _warned.withNotifications(scareTimes);
+
+  @override
   void reset() => _warned = WarnedScares.none;
 
   @override

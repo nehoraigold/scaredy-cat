@@ -37,6 +37,10 @@ class FakeWarningPlayback extends ChangeNotifier implements WarningPlayback {
   @override
   JumpScareSchedule get warningSchedule => _scareFilter.applyTo(_schedule);
 
+  @override
+  void leaveToNotifications(Set<Duration> scareTimes) =>
+      warned = _warned.withNotifications(scareTimes);
+
   bool get isListenedTo => hasListeners;
 
   void play() => _change(() => status = PlaybackStatus.playing);

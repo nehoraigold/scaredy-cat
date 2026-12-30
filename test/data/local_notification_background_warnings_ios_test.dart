@@ -8,12 +8,11 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   test('E-4: every scheduled iOS warning plays the silent sound', () async {
-    final rig = NotificationRig.start(TargetPlatform.iOS);
+    final rig = NotificationRig.allowed(TargetPlatform.iOS);
     final start = DateTime.now().add(const Duration(minutes: 5));
-    rig.warnings.scheduleAt([
+    await rig.warnings.scheduleAt([
       for (var i = 0; i < 3; i++) start.add(Duration(minutes: i)),
     ]);
-    await pumpEventQueue();
 
     final scheduled = rig.platform.callsTo('zonedSchedule').toList();
     expect(scheduled, hasLength(3));

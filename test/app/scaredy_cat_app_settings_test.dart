@@ -24,6 +24,7 @@ ScaredyCatApp _withDefaults(ScaredyCatApp built) => ScaredyCatApp(
   warningTestSender: built.warningTestSender,
   warningDestination: built.warningDestination,
   createAppVisibility: built.createAppVisibility,
+  createAppUse: built.createAppUse,
   createAutoEndTimer: built.createAutoEndTimer,
   preferenceStore: built.preferenceStore,
   screenWakeLock: built.screenWakeLock,

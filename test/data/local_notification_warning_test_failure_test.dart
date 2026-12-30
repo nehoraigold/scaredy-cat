@@ -52,17 +52,18 @@ void main() {
 
   test('AC-8: calls made without awaiting run one at a time, in order, '
       'after one initialize', () async {
-    final rig = NotificationRig.start();
-    rig.warnings.scheduleAt([_soon]);
+    final rig = NotificationRig.allowed();
+    final scheduled = rig.warnings.scheduleAt([_soon]);
     final sent = rig.test.sendAt(_soon);
     rig.warnings.cancelAll();
     final cancelled = rig.test.cancel();
-    await Future.wait([sent, cancelled]);
+    await Future.wait([scheduled, sent, cancelled]);
 
     final movieCancels = cancelMovieWarnings;
     expect(rig.platform.methods, [
       'initialize',
       ...movieCancels,
+      ...readAndroidAccess,
       'zonedSchedule',
       'cancel',
       'zonedSchedule',

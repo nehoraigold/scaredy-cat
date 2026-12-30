@@ -10,6 +10,7 @@ import 'package:scaredy_cat/data/build_info_defines.dart';
 import 'package:scaredy_cat/data/build_mode_define.dart';
 import 'package:scaredy_cat/data/haptic_jump_scare_alert.dart';
 import 'package:scaredy_cat/data/haptic_tap_feedback.dart';
+import 'package:scaredy_cat/data/lifecycle_app_use.dart';
 import 'package:scaredy_cat/data/lifecycle_app_visibility.dart';
 import 'package:scaredy_cat/data/platform_haptic_device.dart';
 import 'package:scaredy_cat/data/shared_preferences_store.dart';
@@ -44,6 +45,7 @@ abstract final class ScaredyCatAppFactory {
       warningTestSender: backgroundWarnings.testSender,
       warningDestination: backgroundWarnings.destination,
       createAppVisibility: LifecycleAppVisibility.new,
+      createAppUse: LifecycleAppUse.new,
       createAutoEndTimer: AsyncOneShotTimer.new,
       preferenceStore: SharedPreferencesStore(
         SharedPreferencesAsync(),
