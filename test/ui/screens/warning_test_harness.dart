@@ -77,9 +77,14 @@ Future<void> openWarningTest(WidgetTester tester) async {
   await tester.pumpAndSettle();
 }
 
-/// Taps the button labeled [label] and settles.
+/// Taps the bottom-bar button labeled [label] and settles.
 Future<void> tapAction(WidgetTester tester, String label) async {
-  await tester.tap(find.widgetWithText(ButtonStyleButton, label));
+  await tester.tap(
+    find.descendant(
+      of: find.byType(WarningTestActions),
+      matching: find.text(label),
+    ),
+  );
   await tester.pumpAndSettle();
 }
 
