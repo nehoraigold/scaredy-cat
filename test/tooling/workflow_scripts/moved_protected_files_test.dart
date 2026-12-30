@@ -6,12 +6,7 @@ import 'step_result.dart';
 const _newPath = 'docs/moved.md';
 
 Future<StepResult> _runWithMoveFrom(ChangedFilesStep step, String oldPath) =>
-    step.run(
-      [
-        ['README.md', _newPath],
-      ],
-      previousPaths: {_newPath: oldPath},
-    );
+    step.runWithMove(from: oldPath, to: _newPath);
 
 void main() {
   for (final oldPath in [

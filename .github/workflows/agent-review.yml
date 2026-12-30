@@ -31,7 +31,9 @@ jobs:
       - name: Detect UI changes
         id: scope
         run: |
-          files=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR/files?per_page=100" --paginate --jq '.[].filename')
+          # The old path too, or moving a file out of a UI folder would skip the designer's review.
+          files=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR/files?per_page=100" --paginate \
+            --jq '.[] | .filename, (.previous_filename // empty)')
           if grep -qE '^(lib/(ui|screens|components)/|test/.*goldens/)' <<< "$files"; then
             echo "touches_ui=true" >> "$GITHUB_OUTPUT"
           else
