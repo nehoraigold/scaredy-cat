@@ -1,7 +1,7 @@
 name: Agent
 
 # Reusable: runs one Claude agent in a role defined in .claude/agents/<role>.md.
-# With queue_label set, the workflow first claims an issue from that queue and skips the run if the queue is empty.
+# With queue_label set, the claim job first takes an issue from that queue, and the run is skipped if there is none.
 
 on:
   workflow_call:
@@ -53,62 +53,42 @@ permissions:
   actions: read
 
 jobs:
-  run:
+  # Its own job, so that the queue lock is held for seconds, not for as long as the agent works.
+  claim:
     # Spends the owner's Claude subscription, so only the owner or the agents' own bot may trigger it.
     # github-actions[bot] covers pipeline runs dispatched by agent-resume.yml, which itself only runs for the owner
     # or, on issues, the owner's delegate account.
     if: >-
+      inputs.queue_label != '' && (
       github.actor == github.repository_owner || github.actor == 'claude[bot]' ||
-      (github.actor == 'github-actions[bot]' && github.event_name == 'workflow_dispatch')
+      (github.actor == 'github-actions[bot]' && github.event_name == 'workflow_dispatch'))
     runs-on: ubuntu-latest
-    timeout-minutes: ${{ inputs.timeout_minutes }}
-    outputs:
-      handoff_stalled: ${{ steps.release.outputs.handoff_stalled }}
-      started: ${{ steps.gate.outputs.go }}
+    timeout-minutes: 5
+    # One claim per queue at a time, so two runs can't take the same issue. Without queue: max, a third claim would
+    # cancel the second, and its issue would wait for the next sweep.
     concurrency:
-      group: agent-${{ inputs.role }}-${{ github.event.issue.number || github.event.pull_request.number || github.run_id }}
-      cancel-in-progress: ${{ inputs.cancel_in_progress }}
+      group: agent-claim-${{ inputs.queue_label }}
+      queue: max
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: read
+    outputs:
+      number: ${{ steps.design.outputs.blocked != 'true' && steps.claim.outputs.number || '' }}
+      claimed_at: ${{ steps.claim.outputs.claimed_at }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0
-          # Otherwise git keeps using this job's token, so agents push as github-actions[bot]. GitHub holds the runs
-          # those pushes start until the owner approves them, and the actor check above then skips every reviewer.
           persist-credentials: false
 
       - name: Claim next issue
         id: claim
-        if: inputs.queue_label != ''
         env:
           GH_TOKEN: ${{ github.token }}
           QUEUE_LABEL: ${{ inputs.queue_label }}
           EVENT_ISSUE: ${{ github.event.issue.number }}
           WIP_LIMIT: ${{ inputs.wip_limit }}
         run: .github/scripts/claim-next-issue.sh
-
-      # Inline on purpose: a branch can change scripts and actions, but not this file.
-      # Only the platform engineer (the owner's own PRs labeled `platform`) may change .github/ or .claude/,
-      # and agents run on such PRs only as reviewers, never as the developer.
-      - name: Check protected paths
-        id: protected
-        if: github.event.pull_request.number
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PR: ${{ github.event.pull_request.number }}
-          AUTHOR: ${{ github.event.pull_request.user.login }}
-          OWNER: ${{ github.repository_owner }}
-          IS_PLATFORM_PR: ${{ contains(github.event.pull_request.labels.*.name, 'platform') }}
-          ROLE: ${{ inputs.role }}
-        run: |
-          if ! gh pr diff "$PR" --repo "$GITHUB_REPOSITORY" --name-only | grep -qE '^\.(github|claude)/'; then
-            exit 0
-          fi
-          if [[ "$AUTHOR" == "$OWNER" && "$IS_PLATFORM_PR" == "true" && "$ROLE" != "developer" ]]; then
-            echo "Platform PR from the owner: $ROLE may review it."
-            exit 0
-          fi
-          echo "::warning::PR #$PR changes .github/ or .claude/, which only the platform engineer may change. Skipping $ROLE."
-          echo "blocked=true" >> "$GITHUB_OUTPUT"
 
       # New UI needs the owner's approval before anyone plans or builds it ("Design approval" in docs/WORKFLOW.md).
       # An issue that went through needs-design passes only if it was cleared after that, either by the owner
@@ -149,9 +129,63 @@ jobs:
           edit_issue --remove-label "$QUEUE_LABEL,in-progress"
           gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body "**[Automation] Needs human:** Do you approve the latest design above? The issue reached \`$QUEUE_LABEL\` without your approval, so it's back in \`needs-design\`. Reply \"Approved\" to continue, or say what to change."
 
+      - name: Release the claim if a check failed
+        if: failure() && steps.claim.outputs.number != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ steps.claim.outputs.number }}
+        run: gh issue edit "$ISSUE" --repo "$GITHUB_REPOSITORY" --remove-label in-progress
+
+  run:
+    needs: claim
+    # The same actor check as claim, which is skipped when there's no queue.
+    if: >-
+      !cancelled() && (inputs.queue_label == '' || needs.claim.outputs.number != '') && (
+      github.actor == github.repository_owner || github.actor == 'claude[bot]' ||
+      (github.actor == 'github-actions[bot]' && github.event_name == 'workflow_dispatch'))
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ inputs.timeout_minutes }}
+    outputs:
+      handoff_stalled: ${{ steps.release.outputs.handoff_stalled }}
+      started: ${{ steps.gate.outputs.go }}
+    concurrency:
+      group: agent-${{ inputs.role }}-${{ github.event.issue.number || github.event.pull_request.number || github.run_id }}
+      cancel-in-progress: ${{ inputs.cancel_in_progress }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          # Otherwise git keeps using this job's token, so agents push as github-actions[bot]. GitHub holds the runs
+          # those pushes start until the owner approves them, and the actor check above then skips every reviewer.
+          persist-credentials: false
+
+      # Inline on purpose: a branch can change scripts and actions, but not this file.
+      # Only the platform engineer (the owner's own PRs labeled `platform`) may change .github/ or .claude/,
+      # and agents run on such PRs only as reviewers, never as the developer.
+      - name: Check protected paths
+        id: protected
+        if: github.event.pull_request.number
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+          OWNER: ${{ github.repository_owner }}
+          IS_PLATFORM_PR: ${{ contains(github.event.pull_request.labels.*.name, 'platform') }}
+          ROLE: ${{ inputs.role }}
+        run: |
+          if ! gh pr diff "$PR" --repo "$GITHUB_REPOSITORY" --name-only | grep -qE '^\.(github|claude)/'; then
+            exit 0
+          fi
+          if [[ "$AUTHOR" == "$OWNER" && "$IS_PLATFORM_PR" == "true" && "$ROLE" != "developer" ]]; then
+            echo "Platform PR from the owner: $ROLE may review it."
+            exit 0
+          fi
+          echo "::warning::PR #$PR changes .github/ or .claude/, which only the platform engineer may change. Skipping $ROLE."
+          echo "blocked=true" >> "$GITHUB_OUTPUT"
+
       - name: Decide whether to run
         id: gate
-        run: echo "go=${{ (inputs.queue_label == '' || steps.claim.outputs.number != '') && steps.protected.outputs.blocked != 'true' && steps.design.outputs.blocked != 'true' }}" >> "$GITHUB_OUTPUT"
+        run: echo "go=${{ steps.protected.outputs.blocked != 'true' }}" >> "$GITHUB_OUTPUT"
 
       # Role files and team rules always come from the default branch, so a branch under review
       # can't rewrite the instructions of the agents reviewing it.
@@ -192,7 +226,7 @@ jobs:
             Use the gh CLI for all GitHub operations.
             Read the full comment history first. If earlier work exists (comments, a branch or a PR) or the owner
             answered an escalation, continue from where it left off and follow the owner's answer.
-            ${{ steps.claim.outputs.number && format('ISSUE: #{0}', steps.claim.outputs.number) || '' }}
+            ${{ needs.claim.outputs.number && format('ISSUE: #{0}', needs.claim.outputs.number) || '' }}
 
             TASK: ${{ inputs.task }}
           claude_args: |
@@ -206,11 +240,11 @@ jobs:
       # and lets agent-pipeline.yml retry; otherwise the issue would stay claimed with nobody working on it.
       # Inline on purpose: the agent may have left the checkout on another branch, or changed its scripts.
       - name: Require a PR or a handoff
-        if: steps.gate.outputs.go == 'true' && steps.claim.outputs.number != '' && inputs.role == 'developer'
+        if: steps.gate.outputs.go == 'true' && needs.claim.outputs.number != '' && inputs.role == 'developer'
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-          ISSUE: ${{ steps.claim.outputs.number }}
+          ISSUE: ${{ needs.claim.outputs.number }}
           QUEUE_LABEL: ${{ inputs.queue_label }}
         run: |
           still_claimed=$(gh issue view "$ISSUE" --repo "$GITHUB_REPOSITORY" --json state,labels --jq '
@@ -235,12 +269,12 @@ jobs:
       # Inline on purpose: the agent may have left the checkout on another branch, or changed its scripts.
       - name: Release claim
         id: release
-        if: ${{ steps.claim.outputs.number != '' && (!success() || inputs.role != 'developer') }}
+        if: ${{ needs.claim.outputs.number != '' && (!success() || inputs.role != 'developer') }}
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-          ISSUE: ${{ steps.claim.outputs.number }}
-          CLAIMED_AT: ${{ steps.claim.outputs.claimed_at }}
+          ISSUE: ${{ needs.claim.outputs.number }}
+          CLAIMED_AT: ${{ needs.claim.outputs.claimed_at }}
           QUEUE_LABEL: ${{ inputs.queue_label }}
         run: |
           has_label() {
