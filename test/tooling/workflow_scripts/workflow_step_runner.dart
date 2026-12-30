@@ -5,12 +5,15 @@ import 'step_result.dart';
 import 'workflow_step.dart';
 
 const _fakeCommands = 'test/tooling/workflow_scripts/fake_bin';
+const _checkedOutFolder = '.github';
 
 /// Runs [step] in a new temporary folder, with the fake commands first on PATH.
+/// If its job has a checkout, the folder has this repository's `.github/`.
 ///
-/// [responses] maps a request (an API path with its query, or `pr list`) to its
-/// pages. A request that isn't there fails. So does a `gh` command that starts
-/// with one of [failingCommands], such as `run rerun 7`.
+/// [responses] maps a request (an API path with its query, `pr list`,
+/// `issue list` or `issue view 5`) to its pages. A request that isn't there
+/// fails. So does a `gh` command that starts with one of [failingCommands],
+/// such as `run rerun 7`.
 Future<StepResult> runWorkflowStep(
   WorkflowStep step, {
   required Map<String, String> context,
@@ -21,7 +24,7 @@ Future<StepResult> runWorkflowStep(
     Directory.systemTemp.createTempSync('workflow_step'),
   );
   try {
-    folder.prepare(step.script, responses, failingCommands);
+    folder.prepare(step, responses, failingCommands);
     final process = await Process.run(
       step.shell.first,
       [...step.shell.skip(1), folder.script.path],
@@ -52,11 +55,12 @@ final class _StepFolder {
   File get _commands => _file('commands');
 
   void prepare(
-    String scriptText,
+    WorkflowStep step,
     Map<String, List<Object?>> responses,
     Set<String> failingCommands,
   ) {
-    script.writeAsStringSync(scriptText);
+    script.writeAsStringSync(step.script);
+    if (step.hasCheckout) _linkCheckout();
     output.createSync();
     _commands.createSync();
     _file('responses.json').writeAsStringSync(jsonEncode(responses));
@@ -79,6 +83,11 @@ final class _StepFolder {
     // Ends in a NUL, because an argument can hold newlines.
     commands: _commands.readAsStringSync().split('\x00')..removeLast(),
   );
+
+  /// Links instead of copying, so a script runs with its committed file mode.
+  void _linkCheckout() =>
+      Link('${root.path}/$_checkedOutFolder')
+          .createSync(Directory(_checkedOutFolder).absolute.path);
 
   void _copyFakeCommands() {
     bin.createSync();

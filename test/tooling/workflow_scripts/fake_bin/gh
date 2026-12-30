@@ -16,18 +16,32 @@ fail_if_told_to() {
   done < "$folder/failing_commands"
 }
 
+# Takes the options the command supports, then its arguments.
 parse_options() {
-  request="" paginate=false filter=. fields=""
+  local supported=" $1 "
+  shift
+  request="" paginate=false filter=. fields="" repo=""
+  state=open limit=30 author="" labels="" search=""
   while (( $# > 0 )); do
+    if [[ "$1" == -* && "$supported" != *" $1 "* ]]; then fail "unknown option: $1"; fi
     case "$1" in
       --paginate) paginate=true; shift ;;
       --jq) filter=$2; shift 2 ;;
       --json) fields=$2; shift 2 ;;
-      --repo | --state | --limit) shift 2 ;;
-      -*) fail "unknown option: $1" ;;
+      --repo) repo=$2; shift 2 ;;
+      --state) state=$2; shift 2 ;;
+      --limit) limit=$2; shift 2 ;;
+      --author) author=$2; shift 2 ;;
+      --label) labels="$labels,$2"; shift 2 ;;
+      --search) search=$2; shift 2 ;;
       *) request=$1; shift ;;
     esac
   done
+}
+
+# Without a checkout, the real gh couldn't tell which repository to use.
+require_repository() {
+  [[ -n "$repo" || -e "$folder/.github" ]] || fail "no --repo: $1"
 }
 
 # Like gh, serves only the first page without --paginate.
@@ -37,11 +51,39 @@ pages_of() {
     | if $all then .[] else .[0] end' "$folder/responses.json"
 }
 
+# Like gh, returns the newest matches first, up to the limit.
+only_matches() {
+  jq -c --arg state "$state" --arg author "$author" --arg labels "$labels" --arg search "$search" \
+    --argjson limit "$limit" '
+    def words($separator): . / $separator | map(select(. != ""));
+    def is_in_state:
+      if $state == "all" then true
+      elif $state == "open" then .state == "OPEN"
+      elif $state == "closed" then .state != "OPEN"
+      else error("unknown state: \($state)") end;
+    def excluded_label:
+      if startswith("-label:") then ltrimstr("-label:") else error("unknown search term: \(.)") end;
+    ($labels | words(",")) as $wanted
+    | ($search | words(" ") | map(excluded_label)) as $unwanted
+    | map(select(is_in_state
+        and ($author == "" or .author.login == $author)
+        and ([.labels[]?.name] as $names
+          | $wanted - $names == [] and $unwanted - $names == $unwanted)))
+    | sort_by(-.number)
+    | .[:$limit]'
+}
+
 # Like gh, returns only the fields named in --json.
 only_fields() {
   jq -c --arg fields "$fields" '
-    map(. as $item | reduce ($fields / ",")[] as $field ({};
-      if $item | has($field) then .[$field] = $item[$field] else error("no field: \($field)") end))'
+    def picked: . as $item | reduce ($fields / ",")[] as $field ({};
+      if $item | has($field) then .[$field] = $item[$field] else error("no field: \($field)") end);
+    if type == "array" then map(picked) else picked end'
+}
+
+serve_list() {
+  require_repository "$1 list"
+  pages_of "$1 list" | only_matches | only_fields | jq -rc "$filter" || exit 1
 }
 
 printf 'gh %s\0' "$*" >> "$folder/commands"
@@ -49,16 +91,23 @@ fail_if_told_to "$*"
 
 case "${1-} ${2-}" in
   "api "*)
-    parse_options "${@:2}"
+    parse_options "--paginate --jq" "${@:2}"
     pages_of "$request" | jq -rc "$filter" || exit 1
     ;;
   "pr list")
-    # The job has no checkout, so the real gh couldn't tell which repository to use.
-    [[ " $* " == *" --repo "* ]] || fail "no --repo: $*"
-    parse_options "${@:3}"
-    pages_of "pr list" | only_fields | jq -rc "$filter" || exit 1
+    parse_options "--repo --state --author --limit --json --jq" "${@:3}"
+    serve_list pr
     ;;
-  "pr edit" | "pr comment") ;;
+  "issue list")
+    parse_options "--repo --state --label --search --limit --json --jq" "${@:3}"
+    serve_list issue
+    ;;
+  "issue view")
+    parse_options "--repo --json --jq" "${@:3}"
+    require_repository "issue view"
+    pages_of "issue view $request" | only_fields | jq -rc "$filter" || exit 1
+    ;;
+  "pr edit" | "pr comment" | "issue edit") ;;
   # A command in a `while read` loop that reads stdin swallows the lines the loop hasn't read yet.
   "run rerun") cat > /dev/null ;;
   *) fail "unknown command: $*" ;;

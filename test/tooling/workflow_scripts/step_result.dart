@@ -8,7 +8,13 @@ final class StepResult {
     required this.commands,
   });
 
-  static const _reads = ['gh api ', 'gh pr list ', 'date '];
+  static const _reads = [
+    'gh api ',
+    'gh pr list ',
+    'gh issue list ',
+    'gh issue view ',
+    'date ',
+  ];
 
   final int exitCode;
 
