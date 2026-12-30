@@ -1,17 +1,15 @@
-import 'dart:io';
-
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yaml/yaml.dart';
 
 import '../text_expectations.dart';
 import 'agent_pipeline_steps.dart';
+import 'workflow_yaml.dart';
 
-YamlMap _job() {
-  final workflow = loadYaml(
-    File(AgentPipelineSteps.workflowPath).readAsStringSync(),
-  );
-  return ((workflow as YamlMap)['jobs'] as YamlMap)['route-parked'] as YamlMap;
-}
+const _jobName = 'route-parked';
+
+final _workflow = WorkflowYaml.read(AgentPipelineSteps.workflowPath);
+
+YamlMap _job() => _workflow.jobs[_jobName]!;
 
 void main() {
   test('AC-30: the routing step has the agreed caps', () {
@@ -46,9 +44,8 @@ void main() {
   });
 
   test('AC-30: the pipeline runs again only if an issue was routed', () {
-    final steps = (_job()['steps'] as YamlList).cast<YamlMap>();
     YamlMap named(String name) =>
-        steps.singleWhere((step) => step['name'] == name);
+        _workflow.stepsOf(_jobName).singleWhere((step) => step['name'] == name);
     final restart = named('Run the pipeline');
 
     expect(named('Route parked issues')['id'], 'route');

@@ -14,7 +14,7 @@ const Object? failedPage = null;
 /// If its job has a checkout, the folder has this repository's `.github/`.
 ///
 /// [responses] maps a request (an API path with its query, `pr list`,
-/// `issue list` or `issue view 5`) to its pages, which can end in a
+/// `pr view 5`, `issue list` or `issue view 5`) to its pages, which can end in a
 /// [failedPage]. A request that isn't there fails. So does a `gh` command that
 /// starts with one of [failingCommands], such as `run rerun 7`.
 Future<StepResult> runWorkflowStep(
