@@ -1,14 +1,12 @@
-import 'dart:async';
-
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:scaredy_cat/application/background_warning_check.dart';
 import 'package:scaredy_cat/application/haptic_check_controller.dart';
 import 'package:scaredy_cat/application/movie_selection.dart';
-import 'package:scaredy_cat/domain/background_warning_permission.dart';
 import 'package:scaredy_cat/domain/haptic_device.dart';
 import 'package:scaredy_cat/domain/movie.dart';
 import 'package:scaredy_cat/ui/navigation/screen_slide_route.dart';
+import 'package:scaredy_cat/ui/navigation/start_background_warning_check.dart';
 import 'package:scaredy_cat/ui/screens/ready_screen.dart';
 
 /// The page between a movie and its timer, pushed over the Movie screen.
@@ -26,7 +24,7 @@ class ReadyRoute extends ScreenSlideRoute<void> {
               create: (context) =>
                   HapticCheckController(context.read<HapticDevice>()),
             ),
-            ChangeNotifierProvider(create: _startBackgroundWarningCheck),
+            ChangeNotifierProvider(create: startBackgroundWarningCheck),
           ],
           child: ReadyScreen(movie),
         ),
@@ -40,15 +38,5 @@ class ReadyRoute extends ScreenSlideRoute<void> {
     if (ModalRoute.isCurrentOf(context) != true) return;
     context.read<MovieSelection>().select(movie);
     Navigator.of(context).push(ReadyRoute._(movie));
-  }
-
-  static BackgroundWarningCheck _startBackgroundWarningCheck(
-    BuildContext context,
-  ) {
-    final check = BackgroundWarningCheck(
-      context.read<BackgroundWarningPermission>(),
-    );
-    unawaited(check.check());
-    return check;
   }
 }
