@@ -17,7 +17,7 @@ BackgroundWarningsRig _hiddenRig(ScareFilter filter) {
   );
   rig.playback.scareFilter = filter;
   rig.playback.play();
-  rig.visibility.hide();
+  rig.appUse.leave();
   return rig;
 }
 

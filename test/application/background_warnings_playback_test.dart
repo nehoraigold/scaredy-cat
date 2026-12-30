@@ -39,7 +39,7 @@ void main() {
       test('$name while paused schedules nothing', () {
         final rig = BackgroundWarningsRig([seconds(30)]);
         rig.playback.play();
-        rig.visibility.hide();
+        rig.appUse.leave();
         rig.playback.pause();
         change(rig);
 
@@ -52,7 +52,7 @@ void main() {
   test('E-7: seek, pause and play in one tick end with one set', () {
     final rig = BackgroundWarningsRig([seconds(30), seconds(60)]);
     rig.playback.play();
-    rig.visibility.hide();
+    rig.appUse.leave();
     rig.playback.moveTo(seconds(40));
     rig.playback.pause();
     rig.playback.play();
@@ -64,7 +64,7 @@ void main() {
   test('E-8: a notification with nothing changed adds no warnings', () {
     final rig = BackgroundWarningsRig([seconds(30)]);
     rig.playback.play();
-    rig.visibility.hide();
+    rig.appUse.leave();
     for (var i = 0; i < 5; i++) {
       rig.playback.tick();
     }
@@ -78,7 +78,7 @@ void main() {
       rig.playback.play();
       rig.tickAt(seconds(30));
       rig.playback.warned = WarnedScares.none.movedForwardTo(seconds(30));
-      rig.visibility.hide();
+      rig.appUse.leave();
 
       expect(rig.scheduler.pending, isEmpty);
     });
@@ -86,7 +86,7 @@ void main() {
     test('finishing cancels what was pending', () {
       final rig = BackgroundWarningsRig([seconds(30)]);
       rig.playback.play();
-      rig.visibility.hide();
+      rig.appUse.leave();
       rig.tickAt(seconds(31));
       rig.playback.finish();
 

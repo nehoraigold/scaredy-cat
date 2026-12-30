@@ -9,6 +9,7 @@ import 'package:scaredy_cat/domain/warning_destination.dart';
 import 'package:scaredy_cat/ui/components/movie_row.dart';
 import 'package:scaredy_cat/ui/settings/settings_menu.dart';
 
+import '../fakes/fake_app_use.dart';
 import '../fakes/fake_app_visibility.dart';
 import '../fakes/fake_background_warning_permission.dart';
 import '../fakes/fake_movie_reader.dart';
@@ -62,6 +63,12 @@ class AppHarness {
 
   FakeAppVisibility get visibility => createdVisibilities.last;
 
+  /// Every app use the app has asked for, oldest first.
+  final createdAppUses = <FakeAppUse>[];
+
+  /// The app use the current mount's background warnings own.
+  FakeAppUse get appUse => createdAppUses.last;
+
   /// Every clock the app has asked for, oldest first.
   final createdClocks = <FakePlaybackClock>[];
 
@@ -94,6 +101,11 @@ class AppHarness {
       final visibility = FakeAppVisibility();
       createdVisibilities.add(visibility);
       return visibility;
+    },
+    createAppUse: () {
+      final appUse = FakeAppUse();
+      createdAppUses.add(appUse);
+      return appUse;
     },
     createAutoEndTimer: () {
       final timer = FakeOneShotTimer();
@@ -136,14 +148,21 @@ class AppHarness {
   }
 
   /// Hides the app for [away] on the movie list's wall clock, then shows it
-  /// again, telling every visibility the app asked for.
+  /// again, telling every visibility and app use the app asked for, in the
+  /// platform's order.
   Future<void> reopenAfter(WidgetTester tester, Duration away) async {
+    for (final appUse in createdAppUses) {
+      appUse.leave();
+    }
     for (final visibility in createdVisibilities) {
       visibility.hide();
     }
     wallClock.advance(away);
     for (final visibility in createdVisibilities) {
       visibility.show();
+    }
+    for (final appUse in createdAppUses) {
+      appUse.comeBack();
     }
     await tester.pump();
   }

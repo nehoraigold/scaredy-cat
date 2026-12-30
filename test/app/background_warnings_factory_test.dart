@@ -94,7 +94,12 @@ void main() {
 
     expect(await none.check(), BackgroundWarningAccess.unsupported);
     expect(await none.request(), BackgroundWarningAccess.unsupported);
-    expect(() => none.scheduleAt([DateTime.now()]), returnsNormally);
     expect(none.cancelAll, returnsNormally);
+  });
+
+  test('#419 AC-16: NoBackgroundWarnings leaves nothing pending', () async {
+    const none = NoBackgroundWarnings();
+
+    expect(await none.scheduleAt([DateTime.now()]), isEmpty);
   });
 }

@@ -47,5 +47,9 @@ class RecordingScareWarnings extends ChangeNotifier implements ScareWarnings {
   void movedBackTo(Duration position) => calls.add('movedBackTo $position');
 
   @override
+  void leaveToNotifications(Set<Duration> scareTimes) =>
+      calls.add('leaveToNotifications ${scareTimes.join(', ')}');
+
+  @override
   void reset() => calls.add('reset');
 }

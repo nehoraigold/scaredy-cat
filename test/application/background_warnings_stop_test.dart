@@ -8,13 +8,13 @@ void main() {
   test('AC-7: a reset, by choosing another movie, cancels for good', () {
     final rig = BackgroundWarningsRig([seconds(10), seconds(60)]);
     rig.playback.play();
-    rig.visibility.hide();
+    rig.appUse.leave();
     rig.playback.reset();
 
     expect(rig.scheduler.calls.last, isNull);
 
-    rig.visibility.show();
-    rig.visibility.hide();
+    rig.appUse.comeBack();
+    rig.appUse.leave();
 
     expect(rig.scheduler.scheduled, hasLength(1));
   });
@@ -25,7 +25,7 @@ void main() {
     rig.tickAt(seconds(20));
     rig.playback.finish();
     rig.playback.reset();
-    rig.visibility.hide();
+    rig.appUse.leave();
 
     expect(rig.scheduler.scheduled, isEmpty);
   });
@@ -33,7 +33,7 @@ void main() {
   test('AC-8: the movie finishing while hidden cancels', () {
     final rig = BackgroundWarningsRig([seconds(10)]);
     rig.playback.play();
-    rig.visibility.hide();
+    rig.appUse.leave();
     rig.tickAt(seconds(20));
     rig.playback.finish();
 
@@ -44,18 +44,18 @@ void main() {
   test('AC-9: dispose cancels, lets go of both sources, and is final', () {
     final rig = BackgroundWarningsRig([seconds(10), seconds(60)]);
     rig.playback.play();
-    rig.visibility.hide();
+    rig.appUse.leave();
     rig.warnings.dispose();
 
     expect(rig.scheduler.calls.last, isNull);
-    expect(rig.visibility.isDisposed, isTrue);
+    expect(rig.appUse.isDisposed, isTrue);
     expect(rig.playback.isListenedTo, isFalse);
 
     final callsAfterDispose = rig.scheduler.calls.length;
     rig.playback.pause();
     rig.playback.play();
-    rig.visibility.show();
-    rig.visibility.hide();
+    rig.appUse.comeBack();
+    rig.appUse.leave();
     rig.warnings.dispose();
 
     expect(rig.scheduler.calls, hasLength(callsAfterDispose));
@@ -65,7 +65,7 @@ void main() {
     final scareTimes = [for (var i = 1; i <= 100; i++) seconds(i * 10)];
     final rig = BackgroundWarningsRig(scareTimes);
     rig.playback.play();
-    rig.visibility.hide();
+    rig.appUse.leave();
 
     expect(rig.scheduler.pending, hasLength(BackgroundWarningPlan.maxPending));
     expect(

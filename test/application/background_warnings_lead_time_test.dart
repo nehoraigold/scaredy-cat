@@ -14,7 +14,7 @@ void main() {
   test('AC-24: L = 5 s schedules each warning 5 s before its scare', () {
     final rig = _rig([30, 60], lead: 5);
     rig.playback.play();
-    rig.visibility.hide();
+    rig.appUse.leave();
 
     expect(rig.scheduler.pending, [
       rig.now.add(seconds(25)),
@@ -26,7 +26,7 @@ void main() {
     final rig = _rig([30, 60], lead: 3);
     rig.playback.play();
     rig.tickAt(seconds(5));
-    rig.visibility.hide();
+    rig.appUse.leave();
 
     rig.playback.leadTime = seconds(10);
 
@@ -41,7 +41,7 @@ void main() {
     final rig = _rig([30, 60], lead: 3);
     rig.playback.play();
     rig.tickAt(seconds(25));
-    rig.visibility.hide();
+    rig.appUse.leave();
 
     rig.playback.leadTime = seconds(10);
 
@@ -55,7 +55,7 @@ void main() {
     // In the app, the 30 s scare warned at 25 s, so warned runs to 26 + 5.
     rig.playback.warned = WarnedScares.none.movedForwardTo(seconds(31));
 
-    rig.visibility.hide();
+    rig.appUse.leave();
 
     expect(rig.scheduler.pending, [rig.now.add(seconds(29))]);
   });
@@ -63,7 +63,7 @@ void main() {
   test('AC-28: an unchanged lead does not reschedule', () {
     final rig = _rig([30, 60, 300], lead: 5);
     rig.playback.play();
-    rig.visibility.hide();
+    rig.appUse.leave();
 
     rig.playback.leadTime = seconds(5);
     for (var second = 1; second <= 20; second++) {

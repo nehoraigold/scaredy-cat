@@ -42,9 +42,11 @@ final class WarnedScares {
   /// even those a notification already warned about.
   WarnedScares movedBackTo(Duration position, {required Duration lead}) {
     final limit = position + lead;
+    final kept = byNotification.where((time) => time <= limit).toSet();
+    if (limit >= through && kept.length == byNotification.length) return this;
     return WarnedScares._(
       limit < through ? limit : through,
-      Set.unmodifiable(byNotification.where((time) => time <= limit)),
+      Set.unmodifiable(kept),
     );
   }
 
