@@ -12,7 +12,7 @@ This file has the rules for every screen. The rest is split up, so that you read
 
 | File | Covers |
 |---|---|
-| [components](design/components.md) | Surfaces, buttons, headers, status views and other shared widgets |
+| [components](design/components.md) | Surfaces, buttons, headers, status views, status cards, expandable rows, confirm sheets and other shared widgets |
 | [movies](design/screens/movies.md) | The Movies list, search and refresh |
 | [movie](design/screens/movie.md) | A movie's screen, its jump scare list, and switching movies |
 | [ready](design/screens/ready.md) | Ready and its status cards |
@@ -23,6 +23,7 @@ This file has the rules for every screen. The rest is split up, so that you read
 | [about](design/screens/about.md) | About |
 
 Describe each thing in one file only, and write one sentence per line: Git merges by line, so long lines conflict. Add a new screen as a new file and a row here.
+A widget that several screens use is described in components, and a screen's file says only what differs there; the bottom bars and the fade under them are in navigation.
 
 ## Context drives everything
 
