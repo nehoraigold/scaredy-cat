@@ -33,6 +33,10 @@ on:
       cancel_in_progress:
         type: boolean
         default: false
+      approval_label:
+        description: "Set only for PR reviews: the label this reviewer adds when it approves. A run that ends with neither it nor changes-requested fails."
+        type: string
+        default: ""
     secrets:
       CLAUDE_CODE_OAUTH_TOKEN:
         required: true
@@ -217,6 +221,7 @@ jobs:
       # The action's GitHub token expires after an hour. Past that, the agent can't push or open a PR,
       # so stop it while the run can still fail cleanly and be retried.
       - uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1.0.298
+        id: agent
         if: steps.gate.outputs.go == 'true'
         timeout-minutes: 55
         with:
@@ -268,6 +273,29 @@ jobs:
             exit 0
           fi
           echo "::error::The developer ended without a PR or a handoff for issue #$ISSUE."
+          exit 1
+
+      # A reviewer can end its session without an error and without a verdict. Failing its own job lets
+      # agent-pipeline.yml run it again; otherwise only require-reviews fails, and re-running that changes nothing.
+      # conclusion is empty when the action refused to run, because the PR changes this workflow or agent-review.yml.
+      # If an action upgrade renames that output, this check stops running.
+      # Inline on purpose: the agent may have left the checkout on another branch, or changed its scripts.
+      - name: Require a verdict
+        if: inputs.approval_label != '' && steps.agent.outputs.conclusion != ''
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          ROLE: ${{ inputs.role }}
+          APPROVAL_LABEL: ${{ inputs.approval_label }}
+        run: |
+          labels=$(gh pr view "$PR" --repo "$GITHUB_REPOSITORY" --json labels --jq '[.labels[].name] | join(" ")')
+          has_label() { [[ " $labels " == *" $1 "* ]]; }
+          if has_label "$APPROVAL_LABEL" || has_label changes-requested; then
+            echo "PR #$PR has a verdict."
+            exit 0
+          fi
+          echo "::error::The $ROLE ended without approving PR #$PR or requesting changes. The next sweep runs it again, once the PR has no needs-human label."
           exit 1
 
       # Agents should release their claim when they hand off, but sometimes forget. A developer that succeeds keeps

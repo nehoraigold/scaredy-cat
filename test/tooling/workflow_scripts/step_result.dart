@@ -11,6 +11,7 @@ final class StepResult {
   static const _reads = [
     'gh api ',
     'gh pr list ',
+    'gh pr view ',
     'gh issue list ',
     'gh issue view ',
     'date ',

@@ -1,14 +1,13 @@
-import 'dart:io';
-
 import 'package:yaml/yaml.dart';
+
+import 'workflow_yaml.dart';
 
 /// The parts of a job that only Actions can evaluate, such as its `if:` and
 /// outputs, exactly as the workflow file has them.
 final class WorkflowJob {
   /// Throws a [StateError] naming the job if it's missing.
   factory WorkflowJob.read(String workflowPath, {required String job}) {
-    final workflow = loadYaml(File(workflowPath).readAsStringSync()) as YamlMap;
-    final jobMap = (workflow['jobs'] as YamlMap)[job] as YamlMap?;
+    final jobMap = WorkflowYaml.read(workflowPath).jobs[job];
     if (jobMap == null) throw StateError('No job "$job" in $workflowPath');
     return WorkflowJob._(jobMap);
   }
