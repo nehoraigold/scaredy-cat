@@ -66,7 +66,7 @@ void main() {
       '45°',
       'top right',
     ]);
-    expect(File(_settings).readAsStringSync(), contains('eyeOff'));
+    expect(designDocEntry(_settings, '**General**'), contains('gear'));
   });
 
   test('#396 AC-4: the GlyphIcon entry keeps only shared rules', () {
@@ -81,7 +81,7 @@ void main() {
     ]);
     expectNone(entry, [
       'wrench',
-      'eyeOff',
+      'gear',
       'refresh',
       'checkCircle',
       'rowChevron',

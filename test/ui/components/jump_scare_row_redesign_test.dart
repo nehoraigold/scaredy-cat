@@ -30,8 +30,7 @@ Future<void> _pumpCard(
     width: 320,
     child: DividedCard(
       children: [
-        for (final (index, scare) in scares.indexed)
-          JumpScareTile(scare, followsDivider: index > 0),
+        for (final scare in scares) JumpScareTile(scare, showsTime: true),
       ],
     ),
   ),
@@ -140,9 +139,10 @@ void main() {
     await _pumpCard(tester, [for (var i = 0; i < 3; i++) _scare]);
     final rows = find.byType(JumpScareTile);
 
-    expect(tester.getSize(rows.at(0)).height, 62);
+    // The Movie card's heading puts a hairline above the first row too.
+    expect(tester.getSize(rows.at(0)).height, 61);
     expect(tester.getSize(rows.at(1)).height, 61);
-    expect(tester.getSize(find.byType(DividedCard)).height, 3 * 62);
+    expect(tester.getSize(find.byType(DividedCard)).height, 3 * 61 + 2);
     expect(
       tester.getBottomLeft(rows.at(2)).dy - tester.getBottomLeft(rows.at(1)).dy,
       62,

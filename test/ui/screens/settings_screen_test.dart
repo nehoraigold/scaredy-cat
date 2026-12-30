@@ -40,7 +40,7 @@ void main() {
     ]);
     expect(_rows(tester).map((row) => row.glyph), [
       AppGlyph.vibrate,
-      AppGlyph.eyeOff,
+      AppGlyph.gear,
       AppGlyph.moon,
       AppGlyph.about,
     ]);

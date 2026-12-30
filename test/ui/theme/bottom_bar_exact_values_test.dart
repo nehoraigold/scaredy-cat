@@ -139,7 +139,7 @@ void main() {
         AppGlyph.scareWarning: 1.9,
         AppGlyph.bell: 1.8,
         AppGlyph.vibrate: 2,
-        AppGlyph.eyeOff: 1.9,
+        AppGlyph.gear: 1.9,
         AppGlyph.moon: 1.9,
         AppGlyph.wrench: 1.9,
         AppGlyph.refresh: 2.2,

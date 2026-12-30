@@ -69,6 +69,7 @@ The lint baseline is `flutter_lints` 6 (`lints` 6.x `recommended` plus the Flutt
 | `AnimatedSize` built only by `ReducibleAnimatedSize` | `test/design_token_rules_test.dart` |
 | No InkWell or ink highlight outside `SilentTapTarget` | `test/ui/components/pressed_state_rules_test.dart` |
 | Tests build movies only through `buildMovie` | `test/movie_builder_rules_test.dart` |
+| Only `lib/app/` and `lib/ui/settings/` use `SpoilerFreePreference` | `test/architecture/scare_visibility_rules_test.dart` |
 | **Review only** | SOLID, function size, naming quality, *why*-not-*what* comments, no magic values, thin widgets |
 
 Rules left out on purpose:
@@ -118,6 +119,8 @@ A setting's state holder extends StoredChoice with its PreferenceFormat, the one
 
 A setting's "follow the default" option (such as Auto) is stored as no value, through StoredChoice.choose(value: null) and PreferenceStore.remove, never as a third stored value, so earlier choices load unchanged (why: #305).
 
+What a screen may reveal about jump scares comes only from ScareVisibility, one value per screen with a flag for each thing it can hide; spoiler-free on and off are its two presets, it is the spoiler-free one until the saved choice is read, and only lib/app/ and lib/ui/settings/ use SpoilerFreePreference, so no screen or component checks the mode (why: #422).
+
 A Settings row is a SettingsRow inside its section's DividedCard, the whole row is its only tap target, and an on/off setting draws SettingsSwitch, never Material's Switch (why: #203); a setting with more than two choices is a SettingsSelectorRow, whose ChoiceSelector options are its only tap targets (why: #305); a read-only row is a SettingsInfoRow and has no tap target (why: #373).
 
 The now-playing bar appears only through NowPlayingSlot, which AppShell shows above the navigation bar, and NowPlayingScreenFrame shows at the bottom of every pushed screen with no tab bar (another movie's Movie screen, every Settings area screen and About); the playing movie's screen and the warning test screen never show it (why: #70, #164, #247, #248, #298, #356).
@@ -128,7 +131,7 @@ AppShell has one dockAction, shown beside the tab bar on every tab, and gives it
 
 Tab screens and pushed screens with no tab bar scroll behind a floating bottom bar placed by FloatingBottomBar under BottomFade (Scaffold.extendBody): no bottom SafeArea, but the scroll view ends with scrollEndClearance(context) of padding; Movie and Settings areas, whose lists end only the bar area above the edge, use the scroll-aware fade (ScrollAwareBottomFade, through NowPlayingScreenFrame.scrollAwareFade for frame users) so it never covers their last row (why: #200, #201, #294, #302).
 
-Content that expands inside a scroll view under the floating bottom bar scrolls itself into view once fully open through revealInScrollView, which keeps it clear of the same scrollEndClearance the scroll view ends with (why: #328).
+Content that expands inside a scroll view under the floating bottom bar scrolls itself into view once fully open through revealInScrollView, which keeps it clear of the same scrollEndClearance the scroll view ends with; the Movie scare list as a whole is the exception and never scrolls the page (why: #328, #422).
 
 Opening a movie's screen never changes playback: only Watch Movie selects a movie (ReadyRoute.open), it asks first through SwitchMovieSheet while another movie plays or is paused, and a Movie screen's layout comes only from SessionOwnership (why: #164).
 
@@ -138,7 +141,7 @@ Section headings are sentence case through SectionHeading; other upper-case text
 
 Full-screen loading, error and empty states are built with StatusView, and movie-load failure copy lives only in MovieLoadFailureMessage (why: #107).
 
-A list whose length comes from movie data is built lazily with slivers (DividedSliverCard), never as a Column of every row (why: #326).
+A list whose length comes from movie data is built lazily with slivers (DividedSliverCard), never as a Column of every row; one movie's scares are the exception, a few dozen rows inside one expanding card (why: #326, #422).
 
 The logo is drawn only by ScaredyCatLogo, the only file that imports flutter_svg, from the bundled assets/logo/ SVG that LogoExpression names, and it is always decorative; app icons are generated from tool/app_icon/ with flutter_launcher_icons and never edited by hand (why: #159).
 
@@ -162,7 +165,7 @@ Which jump scares warn is decided only by ScareFilter, through PlaybackControlle
 
 The screen is kept on only through the ScreenWakeLock port, held by ScreenWakeKeeper exactly while Keep screen on is on, the app is visible and playback is playing; only WakelockPlusScreenWakeLock imports wakelock_plus (why: #250).
 
-Taps never play a system sound: `AppTheme` turns off `enableFeedback` for every button, list tile and tooltip, widgets whose default overrides the theme set it off themselves, and Android's `MainActivity` mutes view sound effects; only play/pause, adjust-time and Watch Movie confirm a tap, through `TapFeedback`, which is lighter than `JumpScareAlert` (why: #111, #122).
+Taps never play a system sound: `AppTheme` turns off `enableFeedback` for every button, list tile and tooltip, widgets whose default overrides the theme set it off themselves, and Android's `MainActivity` mutes view sound effects; only play/pause, adjust-time, Watch Movie and the Spoiler-free switch confirm a tap, through `TapFeedback`, which is lighter than `JumpScareAlert` (why: #111, #122, #422).
 
 The iOS background warning plays the bundled all-silent ios/Runner/silence.wav, never the default sound, because a soundless iOS notification doesn't vibrate; a test keeps the file silent and in the Runner bundle (why: #352).
 
@@ -198,7 +201,7 @@ Content that fades and rises in uses FadeRiseTransition, and a state swap that o
 
 Pressed states are drawn by PressedFill (through SilentTapTarget or PressedButtonStyle), never by InkWell's highlight or a button's pressed overlay, whose fade is fixed at 200 ms and ignores reduce motion; only SilentTapTarget builds an InkWell (why: #220, #283).
 
-The card look comes only from AppCard, and a list is one DividedCard with hairline dividers, never a card per row (why: #201).
+The card look comes only from AppCard, and a list is one DividedCard with hairline dividers, never a card per row (why: #201). The Movie scare list is one AppCard whose ExpandableCardRow opens the hairlined rows (why: #422).
 A lazy list is one DividedSliverCard instead, the only other place that draws the card look: a lazy sliver can't sit inside RaisedSurface, so it paints AppCard.gradient, AppCard.borderRadius and AppCard.depth on a DecoratedSliver, with TopEdgeHighlightPainter on its first row (why: #326).
 An expandable card row is built only with ExpandableCardRow, which alone owns the toggle, its reduce-motion timing, the reveal into view and the row's one expanded-state node (why: #356).
 

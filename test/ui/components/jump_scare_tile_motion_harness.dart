@@ -32,7 +32,11 @@ Future<void> pumpTiles(
   double textScale = 1.0,
 }) => pumpComponent(
   tester,
-  Column(children: [for (final scare in scares) JumpScareTile(scare)]),
+  Column(
+    children: [
+      for (final scare in scares) JumpScareTile(scare, showsTime: true),
+    ],
+  ),
   textScale: textScale,
 );
 
