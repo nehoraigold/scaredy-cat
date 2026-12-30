@@ -48,7 +48,7 @@ Part of the [design system](../../DESIGN.md), which has the rules for every scre
   If the list fails to load, the error view shows as usual, and a successful "Try again" opens the timer.
   If the viewer is on another tab or screen, or searching, when the movie is restored, nothing jumps, then or later: the now-playing bar shows it.
   A scare that passed while the app was closed never buzzes; a scare still ahead warns once, at once on reopening if its warning time passed with no notification.
-  Movies opens as usual, with no message, when the movie was ended or is over, is no longer in the list, or can't be read; a playing movie with no runtime is over at its last scare.
+  Movies opens as usual, with no message, when the saved session can't be read, or its movie was ended, is over or is no longer in the list; a playing movie with no runtime is over at its last scare.
   With notifications not allowed nothing arrives while the app is closed, and on Android a force stop, a phone restart and some phones' swipe-away drop the warnings until the app is reopened.
 - **Ending a movie:** while playing or paused, the "…" `EndMovieMenuButton` sits at the end of the timer's header, the point farthest from the bottom block, so a fumbled tap on pause or ±15 s can't reach it.
   It is the last stop in the header's reading order.
