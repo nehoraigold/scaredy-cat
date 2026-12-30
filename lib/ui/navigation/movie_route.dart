@@ -6,7 +6,8 @@ import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 /// The page that shows one movie, pushed over the app shell. Opening it
 /// never changes playback: only Watch Movie does.
 class MovieRoute extends ScreenSlideRoute<void> {
-  MovieRoute._(Movie movie) : super(builder: (_) => MovieScreen(movie));
+  MovieRoute._(Movie movie, {super.cutsIn})
+    : super(builder: (_) => MovieScreen(movie));
 
   /// Pushes [movie]'s screen, unless this context's route is no longer on
   /// top.
@@ -25,6 +26,13 @@ class MovieRoute extends ScreenSlideRoute<void> {
     } else {
       navigator.push(MovieRoute._(movie));
     }
+  }
+
+  /// Cuts to the timer of [movie], whose session continues from an earlier
+  /// run of the app, unless this context's route is no longer on top.
+  static void restore(BuildContext context, Movie movie) {
+    if (!_isOnTop(context)) return;
+    Navigator.of(context).push(MovieRoute._(movie, cutsIn: true));
   }
 
   // A second tap in the same frame would otherwise push a second route.

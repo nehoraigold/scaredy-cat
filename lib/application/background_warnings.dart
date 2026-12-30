@@ -18,8 +18,6 @@ class BackgroundWarnings {
     required this._appUse,
     this._now = DateTime.now,
   }) {
-    // Clears anything an earlier process left pending.
-    _scheduler.cancelAll();
     _playback.addListener(_update);
     _appUse.onChanged = _update;
   }
@@ -90,12 +88,13 @@ class BackgroundWarnings {
     );
   }
 
+  /// Cancels nothing: closing the app must leave a playing movie's warnings
+  /// pending.
   void dispose() {
     if (_isDisposed) return;
     _isDisposed = true;
     _handover = null;
     _playback.removeListener(_update);
     _appUse.dispose();
-    _scheduler.cancelAll();
   }
 }

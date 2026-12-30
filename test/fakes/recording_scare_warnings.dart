@@ -51,5 +51,11 @@ class RecordingScareWarnings extends ChangeNotifier implements ScareWarnings {
       calls.add('leaveToNotifications ${scareTimes.join(', ')}');
 
   @override
+  void restore(WarnedScares warned) {
+    calls.add('restore');
+    this.warned = warned;
+  }
+
+  @override
   void reset() => calls.add('reset');
 }

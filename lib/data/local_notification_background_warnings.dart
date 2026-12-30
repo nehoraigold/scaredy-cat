@@ -68,6 +68,21 @@ class LocalNotificationBackgroundWarnings
   void cancelAll() =>
       unawaited(_queue.run(_cancelMovieWarnings, onFailure: null));
 
+  // The queue makes no more calls after a failure, so the warnings are
+  // cancelled even when the pending list can't be read.
+  @override
+  Future<int?> takeBackAll() => _queue.run((plugin) async {
+    try {
+      final pending = await plugin.pendingNotificationRequests();
+      return pending.where(_isMovieWarning).length;
+    } finally {
+      await _cancelMovieWarnings(plugin);
+    }
+  }, onFailure: null);
+
+  static bool _isMovieWarning(PendingNotificationRequest request) =>
+      WarningNotificationIds.movieIds.contains(request.id);
+
   // After a failure the app warns about every scare and the queue makes no
   // more calls, so the warnings already scheduled must be cancelled here.
   static Future<void> _scheduleAllOrNone(

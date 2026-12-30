@@ -71,7 +71,11 @@ class FakeNotificationPlatform {
       throw PlatformException(code: 'failed', message: call.method);
     }
     _track(call);
-    return results[call.method];
+    return call.method == 'pendingNotificationRequests'
+        ? [
+            for (final id in pending) {'id': id},
+          ]
+        : results[call.method];
   }
 
   bool _fails(String method) =>

@@ -11,6 +11,7 @@ import 'package:scaredy_cat/ui/screens/movies_screen.dart';
 
 import '../../fakes/fake_movie_reader.dart';
 import '../../fakes/fake_saved_movie_list_reader.dart';
+import '../../fakes/nothing_to_restore.dart';
 import '../../fakes/recording_refresh_failure_reporter.dart';
 import '../../fakes/sample_movies.dart';
 
@@ -48,11 +49,14 @@ void main() {
           ChangeNotifierProvider(create: (_) => MovieSelection()),
           ChangeNotifierProvider(create: (_) => MovieSearch()),
           ChangeNotifierProvider(create: (_) => MovieRefreshNotices()),
+          ChangeNotifierProvider(create: (_) => nothingToRestore()),
           ChangeNotifierProvider<MovieListController>.value(value: movieList),
         ],
         child: const MaterialApp(home: Scaffold(body: MainScreen())),
       ),
     );
+
+    await tester.pumpAndSettle();
 
     movieList.show(MovieListLoaded(SampleMovies.two));
     await tester.pump();

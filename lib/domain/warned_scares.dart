@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:scaredy_cat/domain/due_jump_scare.dart';
 import 'package:scaredy_cat/domain/jump_scare.dart';
 import 'package:scaredy_cat/domain/jump_scare_schedule.dart';
@@ -15,6 +17,10 @@ final class WarnedScares {
   }) : byNotification = Set.unmodifiable(byNotification);
 
   static const none = WarnedScares._(DueJumpScare.beforeStart, {});
+
+  /// A notification fires at the start of its whole second, so it can come
+  /// this much earlier than the scare's lead time.
+  static const _notificationPrecision = Duration(seconds: 1);
 
   final Duration through;
 
@@ -60,6 +66,29 @@ final class WarnedScares {
   /// the earlier set.
   WarnedScares withNotifications(Set<Duration> scareTimes) =>
       WarnedScares._(through, Set.unmodifiable(scareTimes));
+
+  /// At [position], once the notifications an earlier run of the app left
+  /// pending are cancelled: the scares they never warned about are the app's
+  /// again. Notifications fire in time order, so those are the last
+  /// [undelivered], or all of them when that is null (unknown), and any whose
+  /// notification can't have fired yet, whatever the count.
+  WarnedScares takenBack(
+    int? undelivered, {
+    required Duration position,
+    required Duration lead,
+  }) {
+    final inTimeOrder = byNotification.toList()..sort();
+    final deliveredCount = undelivered == null
+        ? 0
+        : max(0, inTimeOrder.length - undelivered);
+    final latestDelivered = position + lead + _notificationPrecision;
+    return withNotifications(
+      inTimeOrder
+          .take(deliveredCount)
+          .where((time) => time <= latestDelivered)
+          .toSet(),
+    );
+  }
 
   /// Time from [elapsed] to the warning of each scare after [through] that
   /// isn't left to a notification, soonest first: scare.time - lead - elapsed.

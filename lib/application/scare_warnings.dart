@@ -27,6 +27,9 @@ abstract interface class ScareWarnings implements Listenable {
   /// times, so the app doesn't. Replaces the earlier set.
   void leaveToNotifications(Set<Duration> scareTimes);
 
+  /// Continues from what an earlier run of the app warned about.
+  void restore(WarnedScares warned);
+
   /// Forgets every warning, for a new session.
   void reset();
 }
