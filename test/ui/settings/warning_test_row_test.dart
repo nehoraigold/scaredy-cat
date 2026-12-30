@@ -1,5 +1,4 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:scaredy_cat/application/warning_test_result_preference.dart';
 import 'package:scaredy_cat/domain/warning_destination.dart';
