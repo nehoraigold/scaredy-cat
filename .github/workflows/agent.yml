@@ -166,8 +166,11 @@ jobs:
         if: steps.gate.outputs.go == 'true' && inputs.setup_flutter
         run: flutter pub get
 
+      # The action's GitHub token expires after an hour. Past that, the agent can't push or open a PR,
+      # so stop it while the run can still fail cleanly and be retried.
       - uses: anthropics/claude-code-action@v1
         if: steps.gate.outputs.go == 'true'
+        timeout-minutes: 55
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           # github-actions: pipeline and conflict-fix runs dispatched by our own workflows (see the job's if).
@@ -190,6 +193,34 @@ jobs:
             --permission-mode acceptEdits
             --add-dir ${{ runner.temp }}/trusted
             --allowedTools "Read,Edit,Write,Glob,Grep,Bash(gh:*),Bash(git:*),Bash(flutter:*),Bash(dart:*),Bash(ls:*),Bash(mkdir:*)"
+
+      # An agent can end its session without an error and without finishing. Failing the job releases the claim below
+      # and lets agent-pipeline.yml retry; otherwise the issue would stay claimed with nobody working on it.
+      # Inline on purpose: the agent may have left the checkout on another branch, or changed its scripts.
+      - name: Require a PR or a handoff
+        if: steps.gate.outputs.go == 'true' && steps.claim.outputs.number != '' && inputs.role == 'developer'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ steps.claim.outputs.number }}
+          QUEUE_LABEL: ${{ inputs.queue_label }}
+        run: |
+          still_claimed=$(gh issue view "$ISSUE" --repo "$GITHUB_REPOSITORY" --json state,labels --jq '
+            [.labels[].name] as $labels
+            | .state == "OPEN" and ($labels | index(env.QUEUE_LABEL) != null and index("in-progress") != null
+                and index("needs-human") == null)')
+          if [[ "$still_claimed" != "true" ]]; then
+            echo "Issue #$ISSUE was handed off."
+            exit 0
+          fi
+          open_prs=$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --limit 200 --json headRefName,isCrossRepository \
+            --jq 'map(select((.isCrossRepository | not) and (.headRefName | startswith("claude/\(env.ISSUE)-")))) | length')
+          if (( open_prs > 0 )); then
+            echo "Issue #$ISSUE has an open PR."
+            exit 0
+          fi
+          echo "::error::The developer ended without a PR or a handoff for issue #$ISSUE."
+          exit 1
 
       # Agents should release their claim when they hand off, but sometimes forget. A developer that succeeds keeps
       # its claim until the PR merges.
