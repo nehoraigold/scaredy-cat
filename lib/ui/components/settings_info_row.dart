@@ -17,13 +17,16 @@ class SettingsInfoRow extends StatelessWidget {
     onTap: null,
     // Flexible beside the title's Expanded at equal flex caps the value at
     // half the row's free width, so a long value wraps instead of crowding
-    // out the title.
+    // out the title. Align keeps a short value at the row's end.
     trailing: Flexible(
-      child: Text(
-        value,
-        textAlign: TextAlign.end,
-        style: AppContentTypography.settingHelp.copyWith(
-          color: Theme.of(context).colorScheme.onSurfaceVariant,
+      child: Align(
+        alignment: AlignmentDirectional.centerEnd,
+        child: Text(
+          value,
+          textAlign: TextAlign.end,
+          style: AppContentTypography.settingHelp.copyWith(
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
+          ),
         ),
       ),
     ),
