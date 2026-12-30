@@ -6,12 +6,14 @@ import 'run_query.dart';
 import 'step_result.dart';
 import 'workflow_step_runner.dart';
 
-const _noRuns = [<Object?>[]];
+/// What one query answers, by query.
+typedef RunsByQuery = Map<RunQuery, List<Object?>>;
 
-/// Runs the retry sweep over [openPrs] (one default PR if null) and the pages
-/// of [runs]. A query in [failingQueries] fails.
+/// Runs the retry sweep over [openPrs] (one default PR if null) and [runs],
+/// which [runsOnPage2] continues. A query in [failingQueries] fails.
 Future<StepResult> runRetrySweep({
-  Map<RunQuery, List<List<Object?>>> runs = const {},
+  RunsByQuery runs = const {},
+  RunsByQuery runsOnPage2 = const {},
   List<Object?>? openPrs,
   Set<RunQuery> failingQueries = const {},
   Set<String> failingCommands = const {},
@@ -25,7 +27,8 @@ Future<StepResult> runRetrySweep({
     for (final query in RunQuery.values)
       if (!failingQueries.contains(query))
         query.request: [
-          for (final page in runs[query] ?? _noRuns) {'workflow_runs': page},
+          {'workflow_runs': runs[query] ?? const <Object?>[]},
+          {'workflow_runs': runsOnPage2[query] ?? const <Object?>[]},
         ],
   },
   failingCommands: failingCommands,
