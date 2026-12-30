@@ -107,7 +107,7 @@ case "${1-} ${2-}" in
     require_repository "issue view"
     pages_of "issue view $request" | only_fields | jq -rc "$filter" || exit 1
     ;;
-  "pr edit" | "pr comment" | "issue edit") ;;
+  "pr edit" | "pr comment" | "issue edit" | "issue comment") ;;
   # A command in a `while read` loop that reads stdin swallows the lines the loop hasn't read yet.
   "run rerun") cat > /dev/null ;;
   *) fail "unknown command: $*" ;;
