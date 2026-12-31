@@ -16,12 +16,16 @@ class TimerHeader extends StatefulWidget {
   const TimerHeader({
     required this.title,
     required this.maxLines,
+    this.maxTextScale = double.infinity,
     this.onEndMovie,
     super.key,
   });
 
   final String title;
   final int maxLines;
+
+  /// How far the title grows with the user's text size.
+  final double maxTextScale;
 
   /// Called when End movie is tapped. Null shows no menu (a finished movie).
   final VoidCallback? onEndMovie;
@@ -101,7 +105,10 @@ class _TimerHeaderState extends State<TimerHeader>
       progress: _openness,
       inset: _maskInset,
       fadeWidth: AppSizes.menuTitleFade,
-      child: title,
+      child: MediaQuery.withClampedTextScaling(
+        maxScaleFactor: widget.maxTextScale,
+        child: title,
+      ),
     ),
   );
 

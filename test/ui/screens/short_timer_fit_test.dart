@@ -40,6 +40,11 @@ Future<AppHarness> _show(
   return app;
 }
 
+void _expectSmallestRing(WidgetTester tester) => expect(
+  tester.getSize(find.byType(TimerRing)),
+  const Size.square(AppSizes.timerRingMin),
+);
+
 // AC-1, AC-2, AC-6 and AC-12 are in
 // test/ui/golden/short_timer_fit_real_fonts_test, for the real fonts.
 void main() {
@@ -102,31 +107,44 @@ void main() {
     expectPinned();
   });
 
-  for (final size in [landscapePhone, _narrowPhone]) {
-    for (final spoilerFree in [false, true]) {
-      testWidgets('#460 AC-7: on $size at 2x, spoiler-free '
-          '${spoilerFree ? 'on' : 'off'}, the ring keeps its minimum and '
-          'fades until scrolled to the end', (tester) async {
-        await _show(
-          tester,
-          _described(twoLines),
-          size: size,
-          textScale: 2,
-          spoilerFree: spoilerFree,
-        );
+  for (final (size, spoilerFree) in [
+    (landscapePhone, false),
+    (landscapePhone, true),
+    (_narrowPhone, false),
+  ]) {
+    testWidgets('#460 AC-7: on $size at 2x, spoiler-free '
+        '${spoilerFree ? 'on' : 'off'}, the ring keeps its minimum and '
+        'fades until scrolled to the end', (tester) async {
+      await _show(
+        tester,
+        _described(twoLines),
+        size: size,
+        textScale: 2,
+        spoilerFree: spoilerFree,
+      );
 
-        expect(
-          tester.getSize(find.byType(TimerRing)),
-          const Size.square(AppSizes.timerRingMin),
-        );
-        expectDialFades(tester);
+      _expectSmallestRing(tester);
+      expectDialFades(tester);
 
-        await scrollDial(tester, toEnd: true);
-        expect(dialFade, findsNothing);
-        expect(tester.takeException(), isNull);
-      });
-    }
+      await scrollDial(tester, toEnd: true);
+      expect(dialFade, findsNothing);
+      expect(tester.takeException(), isNull);
+    });
   }
+
+  testWidgets('#460 AC-7: on $_narrowPhone at 2x, spoiler-free on, the ring '
+      'keeps its minimum and everything fits', (tester) async {
+    await _show(
+      tester,
+      _described(twoLines),
+      size: _narrowPhone,
+      textScale: 2,
+      spoilerFree: true,
+    );
+
+    _expectSmallestRing(tester);
+    expectDialFits(tester);
+  });
 
   testWidgets('#460 AC-8: the fade follows the next scare\'s description '
       'without any scrolling', (tester) async {

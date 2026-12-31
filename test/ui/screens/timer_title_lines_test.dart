@@ -1,7 +1,8 @@
-import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/domain/jump_scares/jump_scare_type.dart';
 
+import '../drawn_text.dart';
 import '../fake_system_insets.dart';
 import 'movie_timer_harness.dart';
 import 'next_scare_harness.dart';
@@ -27,11 +28,7 @@ Future<int> _titleLines(
   fakeSystemInsets(tester, top: statusBar);
   useSurface(tester, size, textScale: textScale);
   await tester.pumpAndSettle();
-  final title = tester.renderObject<RenderParagraph>(find.text(_longTitle));
-  final lines = title.getBoxesForSelection(
-    const TextSelection(baseOffset: 0, extentOffset: _longTitle.length),
-  );
-  return lines.map((box) => box.top).toSet().length;
+  return lineCount(drawnTitle());
 }
 
 void main() {

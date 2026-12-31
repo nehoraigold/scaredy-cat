@@ -72,11 +72,12 @@ Future<void> _playToBefore(
 }) =>
     startTimerAt(tester, minute * 60 - 42, movie: movie, majorOnly: majorOnly);
 
-/// The timer at the smallest ring there is, on a small phone with both bars.
+/// The timer at the smallest ring there is, on a small phone with both bars
+/// at 2x text.
 Future<void> _playOnSmallestRing(WidgetTester tester) async {
   await _playToBefore(tester, _besideType, 40);
   fakeSystemBars(tester);
-  useSurface(tester, phone, textScale: 1.3);
+  useSurface(tester, phone);
   await tester.pumpAndSettle();
   expect(tester.getSize(find.byType(TimerRing)).width, AppSizes.timerRingMin);
 }
