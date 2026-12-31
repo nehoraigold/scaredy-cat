@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/data/clock_time.dart';
+import 'package:scaredy_cat/data/movies/clock_time.dart';
 
 void main() {
   test('AC-24: parses h:mm:ss, including the boundaries', () {

@@ -1,7 +1,7 @@
 import 'dart:typed_data';
 
-import 'package:scaredy_cat/data/movie_download_cache.dart';
-import 'package:scaredy_cat/data/movie_list_decoder.dart';
+import 'package:scaredy_cat/data/movies/movie_download_cache.dart';
+import 'package:scaredy_cat/data/movies/movie_list_decoder.dart';
 import 'package:scaredy_cat/domain/movie.dart';
 import 'package:scaredy_cat/domain/stored_movie_payload.dart';
 

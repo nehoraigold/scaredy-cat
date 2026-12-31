@@ -81,7 +81,7 @@ void main() {
 
   test('AC-18: the app title has no literal of its own', () {
     final app = _sources.singleWhere(
-      (file) => file.libPath == 'app/scaredy_cat_app.dart',
+      (file) => file.libPath == 'composition_root/scaredy_cat_app.dart',
     );
 
     expect(app.source, isNot(contains("'ScaredyCat'")));

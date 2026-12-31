@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/data/backend_uri.dart';
+import 'package:scaredy_cat/data/movies/backend_uri.dart';
 
 Matcher _rejectedAsAddressOnly() => throwsA(
   isA<ArgumentError>().having(

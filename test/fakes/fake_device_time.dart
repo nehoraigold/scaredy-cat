@@ -1,5 +1,5 @@
 import 'package:clock/clock.dart';
-import 'package:scaredy_cat/data/sleep_aware_stopwatch.dart';
+import 'package:scaredy_cat/data/playback/sleep_aware_stopwatch.dart';
 
 /// Device time on top of fake time (`fakeAsync`), whose wall clock a test can
 /// move apart from the monotonic clock, as when the device sleeps.

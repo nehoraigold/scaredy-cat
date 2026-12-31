@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/data/no_background_warnings.dart';
-import 'package:scaredy_cat/data/warning_notification_ids.dart';
+import 'package:scaredy_cat/data/warnings/no_background_warnings.dart';
+import 'package:scaredy_cat/data/warnings/warning_notification_ids.dart';
 
 import 'notification_rig.dart';
 

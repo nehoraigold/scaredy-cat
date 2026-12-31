@@ -6,7 +6,7 @@ import 'package:scaredy_cat/ui/components/timer_ring_painter.dart';
 import 'package:scaredy_cat/ui/formatting/playback_phase_label.dart';
 import 'package:scaredy_cat/ui/screens/warning_test_screen/warning_test_countdown.dart';
 
-import '../../app/restoring_app.dart';
+import '../../composition_root/restoring_app.dart';
 import '../../fakes/scare_at.dart';
 import '../components/drawn_ring.dart';
 import '../timer_harness.dart';

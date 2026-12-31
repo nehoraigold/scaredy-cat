@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/data/build_mode_define.dart';
+import 'package:scaredy_cat/data/build_info/build_mode_define.dart';
 import 'package:scaredy_cat/domain/build_mode.dart';
 
 void main() {

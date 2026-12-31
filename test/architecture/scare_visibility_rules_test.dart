@@ -8,7 +8,7 @@ const _setting = 'SpoilerFreePreference';
 /// The only code that may know the setting; the rest reads ScareVisibility.
 const _allowedFiles = {
   'application/spoiler_free_preference.dart',
-  'app/settings_providers.dart',
+  'composition_root/settings_providers.dart',
 };
 const _allowedFolder = 'ui/settings/';
 
@@ -77,7 +77,7 @@ void main() {
     addTearDown(project.delete);
     const source = 'context.watch<$_setting>();';
     project
-      ..write('lib/app/settings_providers.dart', source)
+      ..write('lib/composition_root/settings_providers.dart', source)
       ..write('lib/ui/settings/spoiler_free_row.dart', source)
       ..write('lib/ui/screens/movie_screen.dart', source)
       ..write('lib/ui/components/jump_scare_tile.dart', source);

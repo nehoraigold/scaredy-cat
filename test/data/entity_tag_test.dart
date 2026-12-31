@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/data/entity_tag.dart';
+import 'package:scaredy_cat/data/movies/entity_tag.dart';
 
 void main() {
   test('E-1: strong, weak and 512-character tags pass unchanged', () {

@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../app/restoring_app.dart';
+import '../../composition_root/restoring_app.dart';
 import '../../fakes/scare_at.dart';
 import 'golden_scare_description.dart';
 import 'golden_test_case.dart';

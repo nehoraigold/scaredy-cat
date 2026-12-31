@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/data/wakelock_plus_screen_wake_lock.dart';
+import 'package:scaredy_cat/data/device/wakelock_plus_screen_wake_lock.dart';
 
 List<FlutterErrorDetails> _captureReports() {
   final reported = <FlutterErrorDetails>[];

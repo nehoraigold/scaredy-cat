@@ -2,7 +2,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/data/file_movie_payload_store.dart';
+import 'package:scaredy_cat/data/movies/file_movie_payload_store.dart';
 import 'package:scaredy_cat/domain/movie_payload_store_failure.dart';
 import 'package:scaredy_cat/domain/stored_movie_payload.dart';
 

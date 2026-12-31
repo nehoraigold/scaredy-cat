@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/app/scaredy_cat_app.dart';
-import 'package:scaredy_cat/data/bundled_movie_reader.dart';
+import 'package:scaredy_cat/composition_root/scaredy_cat_app.dart';
+import 'package:scaredy_cat/data/movies/bundled_movie_reader.dart';
 import 'package:scaredy_cat/domain/movie_load_failure.dart';
 import 'package:scaredy_cat/domain/movie_reader.dart';
 import 'package:scaredy_cat/domain/warning_destination.dart';

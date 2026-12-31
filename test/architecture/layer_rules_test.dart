@@ -68,7 +68,7 @@ void main() {
   test('AC-10: main.dart and app/ may import every layer', () {
     for (final folder in ['domain', 'data', 'application', 'ui', 'app']) {
       expectPasses('main.dart', '$_own/$folder/x.dart');
-      expectPasses('app/a.dart', '$_own/$folder/x.dart');
+      expectPasses('composition_root/a.dart', '$_own/$folder/x.dart');
     }
     expectPasses('main.dart', 'package:http/http.dart');
   });
@@ -111,7 +111,7 @@ void main() {
       expectFails('$folder/a.dart', timezone);
     }
     expectPasses('data/a.dart', plugin);
-    expectPasses('app/a.dart', plugin);
+    expectPasses('composition_root/a.dart', plugin);
   });
 
   test('AC-12: single- and double-quoted directives are both parsed', () {

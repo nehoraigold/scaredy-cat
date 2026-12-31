@@ -1,9 +1,9 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/data/haptic_jump_scare_alert.dart';
-import 'package:scaredy_cat/data/haptic_tap_feedback.dart';
-import 'package:scaredy_cat/data/platform_haptic_device.dart';
+import 'package:scaredy_cat/data/haptics/haptic_jump_scare_alert.dart';
+import 'package:scaredy_cat/data/haptics/haptic_tap_feedback.dart';
+import 'package:scaredy_cat/data/haptics/platform_haptic_device.dart';
 
 import '../fakes/scare_at.dart';
 

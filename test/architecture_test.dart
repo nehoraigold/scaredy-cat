@@ -104,7 +104,7 @@ void main() {
     final rootBundleUsers = _dartFilesUnder('lib')
         .where((file) => file.readAsStringSync().contains('rootBundle'))
         .map((file) => file.path);
-    expect(rootBundleUsers, ['lib/app/startup_inputs.dart']);
+    expect(rootBundleUsers, ['lib/composition_root/startup_inputs.dart']);
   });
 
   test('AC-36 (#141), AC-12 (#355): the two adapters, their queue, details '
@@ -120,11 +120,11 @@ void main() {
         .toSet();
 
     expect(pluginUsers, {
-      'data/local_notification_background_warnings.dart',
-      'data/notification_plugin_queue.dart',
-      'data/local_notification_permissions.dart',
-      'data/jump_scare_notification.dart',
-      'app/background_warnings_factory.dart',
+      'data/warnings/local_notification_background_warnings.dart',
+      'data/warnings/notification_plugin_queue.dart',
+      'data/warnings/local_notification_permissions.dart',
+      'data/warnings/jump_scare_notification.dart',
+      'composition_root/background_warnings_factory.dart',
     });
   });
 
@@ -145,7 +145,10 @@ void main() {
     expect(Directory('lib/ui/screens').existsSync(), isTrue);
     expect(Directory('lib/ui/components').existsSync(), isTrue);
     const root = 'ScaredyCatApp';
-    expect(_declaresClass('lib/app/scaredy_cat_app.dart', root), isTrue);
+    expect(
+      _declaresClass('lib/composition_root/scaredy_cat_app.dart', root),
+      isTrue,
+    );
     expect(_declaresClass('lib/main.dart', root), isFalse);
     final main = File('lib/main.dart').readAsStringSync();
     expect(_topLevelDeclaration.allMatches(main), hasLength(1));

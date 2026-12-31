@@ -2,9 +2,9 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:scaredy_cat/data/http_movie_reader.dart';
-import 'package:scaredy_cat/data/movie_download_cache.dart';
-import 'package:scaredy_cat/data/movie_list_decoder.dart';
+import 'package:scaredy_cat/data/movies/http_movie_reader.dart';
+import 'package:scaredy_cat/data/movies/movie_download_cache.dart';
+import 'package:scaredy_cat/data/movies/movie_list_decoder.dart';
 
 import 'inline_movie_list_decoder.dart';
 import 'unsaved_movie_download_cache.dart';

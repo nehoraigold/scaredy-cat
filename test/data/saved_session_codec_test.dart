@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/data/saved_session_codec.dart';
+import 'package:scaredy_cat/data/playback/saved_session_codec.dart';
 import 'package:scaredy_cat/domain/due_jump_scare.dart';
 import 'package:scaredy_cat/domain/saved_session.dart';
 import 'package:scaredy_cat/domain/warned_scares.dart';

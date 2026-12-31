@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/data/timer_playback_clock.dart';
+import 'package:scaredy_cat/data/playback/timer_playback_clock.dart';
 
 import '../fakes/fake_device_time.dart';
 

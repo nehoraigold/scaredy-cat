@@ -1,6 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/data/platform_error_filter.dart';
+import 'package:scaredy_cat/data/platform_errors/platform_error_filter.dart';
 
 /// Stands in for a browser error: a thrown value that is neither an
 /// [Exception] nor an [Error].

@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/data/build_info_defines.dart';
+import 'package:scaredy_cat/data/build_info/build_info_defines.dart';
 import 'package:scaredy_cat/domain/build_info.dart';
 
 const _commit = 'c42f7e4';

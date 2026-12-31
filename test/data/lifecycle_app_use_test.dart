@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/data/lifecycle_app_use.dart';
+import 'package:scaredy_cat/data/device/lifecycle_app_use.dart';
 
 import '../fakes/move_lifecycle.dart';
 

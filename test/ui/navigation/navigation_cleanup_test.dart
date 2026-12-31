@@ -15,7 +15,7 @@ Iterable<String> _libSources() =>
 
 void main() {
   test('AC-11: the template names and files are gone', () {
-    expect(File('lib/app/my_app.dart').existsSync(), isFalse);
+    expect(File('lib/composition_root/my_app.dart').existsSync(), isFalse);
     expect(File('lib/ui/home_page.dart').existsSync(), isFalse);
     final templateName = RegExp(r'\b(MyApp|MyHomePage)\b');
     for (final source in _libSources()) {
@@ -24,7 +24,7 @@ void main() {
   });
 
   test('AC-11: ScaredyCatApp and AppShell exist', () {
-    final appRoot = _read('lib/app/scaredy_cat_app.dart');
+    final appRoot = _read('lib/composition_root/scaredy_cat_app.dart');
 
     expect(appRoot, contains('class ScaredyCatApp '));
     expect(_read(_shell), contains('class AppShell '));
