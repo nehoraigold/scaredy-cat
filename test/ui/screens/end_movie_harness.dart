@@ -3,10 +3,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:scaredy_cat/application/movies/movie_selection.dart';
 import 'package:scaredy_cat/application/playback/playback_controller.dart';
-import 'package:scaredy_cat/ui/components/end_movie_menu_button.dart';
-import 'package:scaredy_cat/ui/components/end_movie_sheet.dart';
-import 'package:scaredy_cat/ui/components/now_playing_bar.dart';
-import 'package:scaredy_cat/ui/components/primary_action_button.dart';
+import 'package:scaredy_cat/ui/components/buttons/primary_action_button.dart';
+import 'package:scaredy_cat/ui/components/playback/end_movie_menu_button.dart';
+import 'package:scaredy_cat/ui/components/playback/end_movie_sheet.dart';
+import 'package:scaredy_cat/ui/components/playback/now_playing_bar.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/movie_timer_layout.dart';
 
 import '../../fakes/scare_at.dart';

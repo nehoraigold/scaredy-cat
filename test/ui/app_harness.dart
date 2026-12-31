@@ -9,7 +9,7 @@ import 'package:scaredy_cat/domain/build_info/build_info.dart';
 import 'package:scaredy_cat/domain/movies/movie.dart';
 import 'package:scaredy_cat/domain/movies/saved_movie_list_reader.dart';
 import 'package:scaredy_cat/domain/warnings/warning_destination.dart';
-import 'package:scaredy_cat/ui/components/movie_row.dart';
+import 'package:scaredy_cat/ui/components/movies/movie_row.dart';
 import 'package:scaredy_cat/ui/settings/settings_menu.dart';
 
 import '../fakes/fake_app_use.dart';

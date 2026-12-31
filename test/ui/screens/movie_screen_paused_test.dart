@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/ui/components/playback_control.dart';
-import 'package:scaredy_cat/ui/formatting/playback_phase_label.dart';
+import 'package:scaredy_cat/ui/components/playback/playback_control.dart';
+import 'package:scaredy_cat/ui/formatting/playback/playback_phase_label.dart';
 
 import '../../fakes/scare_at.dart';
 import '../timer_harness.dart';

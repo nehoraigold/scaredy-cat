@@ -1,10 +1,10 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/end_fade_mask.dart';
-import 'package:scaredy_cat/ui/components/end_movie_menu_button.dart';
-import 'package:scaredy_cat/ui/components/fade_switcher.dart';
-import 'package:scaredy_cat/ui/components/screen_header.dart';
+import 'package:scaredy_cat/ui/components/motion/end_fade_mask.dart';
+import 'package:scaredy_cat/ui/components/motion/fade_switcher.dart';
+import 'package:scaredy_cat/ui/components/playback/end_movie_menu_button.dart';
+import 'package:scaredy_cat/ui/components/screen_parts/screen_header.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';

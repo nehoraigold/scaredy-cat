@@ -2,9 +2,9 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/navigation/movie_route.dart';
-import 'package:scaredy_cat/ui/navigation/ready_route.dart';
-import 'package:scaredy_cat/ui/navigation/screen_slide_route.dart';
+import 'package:scaredy_cat/ui/navigation/routes/movie_route.dart';
+import 'package:scaredy_cat/ui/navigation/routes/ready_route.dart';
+import 'package:scaredy_cat/ui/navigation/routes/screen_slide_route.dart';
 
 import '../../architecture/source_file.dart';
 

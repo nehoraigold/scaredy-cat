@@ -1,5 +1,5 @@
-import 'package:scaredy_cat/ui/components/app_glyph.dart';
-import 'package:scaredy_cat/ui/components/status_message.dart';
+import 'package:scaredy_cat/ui/components/glyphs/app_glyph.dart';
+import 'package:scaredy_cat/ui/components/status/status_message.dart';
 
 /// The glyph and words of each test step shown as a status card: the only
 /// place that knows this copy. None of it names a movie or a scare.

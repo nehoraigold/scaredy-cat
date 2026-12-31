@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/domain/movies/movie.dart';
-import 'package:scaredy_cat/ui/components/screen_header.dart';
-import 'package:scaredy_cat/ui/components/scroll_end_clearance.dart';
+import 'package:scaredy_cat/ui/components/screen_parts/screen_header.dart';
+import 'package:scaredy_cat/ui/components/scrolling/scroll_end_clearance.dart';
 import 'package:scaredy_cat/ui/screens/ready_screen/ready_checks.dart';
 import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';

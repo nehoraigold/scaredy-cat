@@ -5,7 +5,7 @@ import 'package:provider/provider.dart';
 import 'package:scaredy_cat/application/playback/playback_drag_controller.dart';
 import 'package:scaredy_cat/application/playback/playback_status.dart';
 import 'package:scaredy_cat/application/settings/spoiler_free_preference.dart';
-import 'package:scaredy_cat/ui/components/timer_ring.dart';
+import 'package:scaredy_cat/ui/components/timer/timer_ring.dart';
 
 import '../../fakes/held_read_preference_store.dart';
 import '../../fakes/long_movies.dart';

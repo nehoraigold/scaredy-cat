@@ -5,7 +5,7 @@ import 'package:provider/provider.dart';
 import 'package:scaredy_cat/application/movies/movie_selection.dart';
 import 'package:scaredy_cat/application/playback/playback_controller.dart';
 import 'package:scaredy_cat/domain/movies/movie_load_failure.dart';
-import 'package:scaredy_cat/ui/components/top_notice.dart';
+import 'package:scaredy_cat/ui/components/status/top_notice.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 
 import '../../fakes/reduce_motion_settings.dart';

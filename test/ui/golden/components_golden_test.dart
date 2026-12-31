@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/app_glyph.dart';
-import 'package:scaredy_cat/ui/components/app_header.dart';
-import 'package:scaredy_cat/ui/components/playback_control.dart';
-import 'package:scaredy_cat/ui/components/primary_action_button.dart';
-import 'package:scaredy_cat/ui/components/secondary_action_button.dart';
-import 'package:scaredy_cat/ui/components/secondary_action_size.dart';
+import 'package:scaredy_cat/ui/components/buttons/primary_action_button.dart';
+import 'package:scaredy_cat/ui/components/buttons/secondary_action_button.dart';
+import 'package:scaredy_cat/ui/components/buttons/secondary_action_size.dart';
+import 'package:scaredy_cat/ui/components/glyphs/app_glyph.dart';
+import 'package:scaredy_cat/ui/components/playback/playback_control.dart';
+import 'package:scaredy_cat/ui/components/screen_parts/app_header.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
 import 'golden_frame.dart';

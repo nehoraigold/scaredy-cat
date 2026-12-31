@@ -92,8 +92,9 @@ lib/
   ui/
     theme/               # design tokens and ThemeData. Owned by the designer.
     screens/             # one file per screen; a folder only when it has private widgets
-    components/          # reusable widgets
-    navigation/          # tabs (AppDestination), pushed routes (ScreenSlideRoute, MovieRoute, SettingsAreaRoute, AboutRoute) and the frame of a pushed screen (NowPlayingScreenFrame)
+    components/          # reusable widgets. One folder per topic or kind of widget.
+    navigation/          # tabs (AppDestination), pushed routes (ScreenSlideRoute, MovieRoute, SettingsAreaRoute, AboutRoute) and the frame of a pushed screen (NowPlayingScreenFrame). One folder each for routes, tabs and the bottom bar.
+    formatting/          # the words and numbers people see and hear. One folder per topic.
     settings/            # the Settings menu's areas, as data (SettingsArea, SettingsMenu, settingsAreaBuilders)
 ```
 
@@ -102,6 +103,8 @@ lib/
 test/architecture_test.dart enforces the dependency rule and a 150-line limit on every lib/ file; lib/ holds only domain/, data/, application/, ui/, composition_root/ and main.dart, and only composition_root/ and main.dart may import every layer (why: #18).
 
 lib/domain/, lib/application/ and lib/data/ have one folder per topic, named for what it holds (such as movies/ or warnings/), never shared/ or utils/; a topic has the same folder name in every layer that has it, and a port sits in the same topic as its implementation in lib/data/ (why: #457, #458).
+
+lib/ui/components/, lib/ui/navigation/ and lib/ui/formatting/ hold only subfolders, never shared/ or utils/: a file about one part of the app goes in that topic's folder, named as in the other layers (such as movies/), with the timer's ring and readouts in timer/ rather than playback/; a file any part can use goes in a folder named for its kind (such as cards/) (why: #455).
 
 A lib/ folder that directly holds more than about 20 Dart files is a cue for the architect to consider reorganizing it, not a hard limit (why: #457).
 

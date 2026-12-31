@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/app_name.dart';
-import 'package:scaredy_cat/ui/components/app_glyph.dart';
-import 'package:scaredy_cat/ui/components/app_header.dart';
-import 'package:scaredy_cat/ui/components/scaredy_cat_logo.dart';
+import 'package:scaredy_cat/ui/components/glyphs/app_glyph.dart';
+import 'package:scaredy_cat/ui/components/logo/scaredy_cat_logo.dart';
+import 'package:scaredy_cat/ui/components/screen_parts/app_header.dart';
 import 'package:scaredy_cat/ui/theme/app_color_scheme.dart';
 import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
 import 'package:scaredy_cat/ui/theme/app_no_movies_layout.dart';

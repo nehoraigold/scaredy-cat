@@ -1,8 +1,8 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/sheet_shell.dart';
-import 'package:scaredy_cat/ui/components/switch_movie_sheet.dart';
+import 'package:scaredy_cat/ui/components/playback/switch_movie_sheet.dart';
+import 'package:scaredy_cat/ui/components/sheets/sheet_shell.dart';
 
 import '../../fakes/reduce_motion_settings.dart';
 import 'switch_movie_sheet_harness.dart';

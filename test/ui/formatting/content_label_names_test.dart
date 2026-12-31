@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/domain/movies/content_label.dart';
-import 'package:scaredy_cat/ui/formatting/content_label_names.dart';
+import 'package:scaredy_cat/ui/formatting/movies/content_label_names.dart';
 
 void main() {
   test('#394 AC-33: every label has its own lowercase name', () {

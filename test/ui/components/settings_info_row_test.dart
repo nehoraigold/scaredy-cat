@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/card_row_ink.dart';
-import 'package:scaredy_cat/ui/components/settings_info_row.dart';
-import 'package:scaredy_cat/ui/components/settings_row.dart';
+import 'package:scaredy_cat/ui/components/cards/card_row_ink.dart';
+import 'package:scaredy_cat/ui/components/settings/settings_info_row.dart';
+import 'package:scaredy_cat/ui/components/settings/settings_row.dart';
 import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';

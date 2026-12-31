@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/domain/warnings/scare_filter.dart';
-import 'package:scaredy_cat/ui/formatting/movie_progress_value.dart';
+import 'package:scaredy_cat/ui/formatting/playback/movie_progress_value.dart';
 
 void main() {
   for (final (filter, ahead, value) in [

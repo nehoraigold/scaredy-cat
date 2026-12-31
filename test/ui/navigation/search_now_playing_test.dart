@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/ui/components/app_glyph.dart';
-import 'package:scaredy_cat/ui/components/now_playing_bar.dart';
-import 'package:scaredy_cat/ui/components/now_playing_progress_ring.dart';
+import 'package:scaredy_cat/ui/components/glyphs/app_glyph.dart';
+import 'package:scaredy_cat/ui/components/playback/now_playing_bar.dart';
+import 'package:scaredy_cat/ui/components/playback/now_playing_progress_ring.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 
 import '../../fakes/scare_at.dart';

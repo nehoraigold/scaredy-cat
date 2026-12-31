@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/end_movie_menu_button.dart';
-import 'package:scaredy_cat/ui/components/screen_header.dart';
-import 'package:scaredy_cat/ui/formatting/playback_phase_label.dart';
+import 'package:scaredy_cat/ui/components/playback/end_movie_menu_button.dart';
+import 'package:scaredy_cat/ui/components/screen_parts/screen_header.dart';
+import 'package:scaredy_cat/ui/formatting/playback/playback_phase_label.dart';
 
 import '../app_harness.dart';
 import '../drawn_text.dart';

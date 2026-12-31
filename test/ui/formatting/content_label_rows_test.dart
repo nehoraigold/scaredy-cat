@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/ui/formatting/content_label_rows.dart';
+import 'package:scaredy_cat/ui/formatting/movies/content_label_rows.dart';
 
 const _more = ContentLabelRows.more;
 

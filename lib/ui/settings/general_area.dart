@@ -1,6 +1,6 @@
 import 'package:provider/provider.dart';
 import 'package:scaredy_cat/application/settings/spoiler_free_preference.dart';
-import 'package:scaredy_cat/ui/components/app_glyph.dart';
+import 'package:scaredy_cat/ui/components/glyphs/app_glyph.dart';
 import 'package:scaredy_cat/ui/settings/settings_area.dart';
 import 'package:scaredy_cat/ui/settings/settings_platform.dart';
 import 'package:scaredy_cat/ui/settings/settings_section.dart';

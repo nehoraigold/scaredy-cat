@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/movie_row.dart';
+import 'package:scaredy_cat/ui/components/movies/movie_row.dart';
 
 import '../large_text_phone.dart';
 import '../movie_row_space.dart';

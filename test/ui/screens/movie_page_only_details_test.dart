@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/ui/formatting/playback_phase_label.dart';
+import 'package:scaredy_cat/ui/formatting/playback/playback_phase_label.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 import 'package:scaredy_cat/ui/screens/ready_screen.dart';
 

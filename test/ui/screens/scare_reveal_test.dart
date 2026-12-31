@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/scroll_end_clearance.dart';
+import 'package:scaredy_cat/ui/components/scrolling/scroll_end_clearance.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/movie_idle_layout.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 

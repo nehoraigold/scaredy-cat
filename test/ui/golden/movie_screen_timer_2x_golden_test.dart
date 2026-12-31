@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/domain/movies/movie.dart';
-import 'package:scaredy_cat/ui/components/playback_control.dart';
+import 'package:scaredy_cat/ui/components/playback/playback_control.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 
 import '../../fakes/scare_at.dart';

@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/fade_switcher.dart';
-import 'package:scaredy_cat/ui/formatting/playback_phase_label.dart';
+import 'package:scaredy_cat/ui/components/motion/fade_switcher.dart';
+import 'package:scaredy_cat/ui/formatting/playback/playback_phase_label.dart';
 
 import '../navigation/screen_slide_harness.dart';
 import '../screens/timer_phase_motion_harness.dart';

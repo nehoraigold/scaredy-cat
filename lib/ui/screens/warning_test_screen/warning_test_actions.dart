@@ -5,8 +5,8 @@ import 'package:scaredy_cat/application/warnings/warning_test_controller.dart';
 import 'package:scaredy_cat/application/warnings/warning_test_step.dart';
 import 'package:scaredy_cat/domain/warnings/warning_destination.dart';
 import 'package:scaredy_cat/domain/warnings/warning_test_result.dart';
-import 'package:scaredy_cat/ui/components/primary_action_button.dart';
-import 'package:scaredy_cat/ui/components/secondary_action_button.dart';
+import 'package:scaredy_cat/ui/components/buttons/primary_action_button.dart';
+import 'package:scaredy_cat/ui/components/buttons/secondary_action_button.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
 /// The test screen's buttons at [step], stacked at the bottom: the primary

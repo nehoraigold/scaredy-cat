@@ -1,5 +1,5 @@
-import 'package:scaredy_cat/ui/components/app_glyph.dart';
-import 'package:scaredy_cat/ui/components/settings_switch_row.dart';
+import 'package:scaredy_cat/ui/components/glyphs/app_glyph.dart';
+import 'package:scaredy_cat/ui/components/settings/settings_switch_row.dart';
 import 'package:scaredy_cat/ui/settings/settings_area.dart';
 import 'package:scaredy_cat/ui/settings/settings_menu.dart';
 import 'package:scaredy_cat/ui/settings/settings_section.dart';

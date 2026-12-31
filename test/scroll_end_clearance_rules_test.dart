@@ -2,7 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'architecture/source_file.dart';
 
-const _home = 'ui/components/scroll_end_clearance.dart';
+const _home = 'ui/components/scrolling/scroll_end_clearance.dart';
 
 /// `AppSpacing.screenEdge` added to the bar area read from `MediaQuery`,
 /// in either order, across line breaks.

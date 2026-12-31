@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/data/movies/movie_api_v1.dart';
-import 'package:scaredy_cat/ui/formatting/genre_names.dart';
+import 'package:scaredy_cat/ui/formatting/movies/genre_names.dart';
 
 import '../../fakes/movie_payloads.dart';
 

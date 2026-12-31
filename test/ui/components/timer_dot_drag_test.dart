@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/ui/components/ring_geometry.dart';
-import 'package:scaredy_cat/ui/components/timer_dot_drag.dart';
+import 'package:scaredy_cat/ui/components/timer/ring_geometry.dart';
+import 'package:scaredy_cat/ui/components/timer/timer_dot_drag.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 
 import 'component_harness.dart';

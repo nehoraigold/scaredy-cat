@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/app_card.dart';
-import 'package:scaredy_cat/ui/components/expandable_card_row.dart';
-import 'package:scaredy_cat/ui/components/section_heading.dart';
+import 'package:scaredy_cat/ui/components/cards/app_card.dart';
+import 'package:scaredy_cat/ui/components/cards/expandable_card_row.dart';
+import 'package:scaredy_cat/ui/components/screen_parts/section_heading.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 

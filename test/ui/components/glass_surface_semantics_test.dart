@@ -1,7 +1,7 @@
 import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/glass_surface.dart';
+import 'package:scaredy_cat/ui/components/glass/glass_surface.dart';
 import 'package:scaredy_cat/ui/theme/app_radius.dart';
 
 import 'component_harness.dart';

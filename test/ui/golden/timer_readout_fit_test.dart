@@ -1,6 +1,6 @@
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/ui/formatting/playback_phase_label.dart';
+import 'package:scaredy_cat/ui/formatting/playback/playback_phase_label.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 
 import '../../fakes/scare_at.dart';

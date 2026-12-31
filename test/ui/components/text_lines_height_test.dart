@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/text_lines_height.dart';
+import 'package:scaredy_cat/ui/components/text/text_lines_height.dart';
 
 const _style = TextStyle(fontSize: 16, height: 1.45);
 

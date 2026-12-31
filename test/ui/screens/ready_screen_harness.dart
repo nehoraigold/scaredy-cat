@@ -7,8 +7,8 @@ import 'package:scaredy_cat/domain/jump_scares/jump_scare_type.dart';
 import 'package:scaredy_cat/domain/movies/movie.dart';
 import 'package:scaredy_cat/domain/warnings/background_warning_access.dart';
 import 'package:scaredy_cat/domain/warnings/warning_destination.dart';
-import 'package:scaredy_cat/ui/components/status_card.dart';
-import 'package:scaredy_cat/ui/components/status_message.dart';
+import 'package:scaredy_cat/ui/components/status/status_card.dart';
+import 'package:scaredy_cat/ui/components/status/status_message.dart';
 import 'package:scaredy_cat/ui/screens/ready_screen.dart';
 import 'package:scaredy_cat/ui/screens/ready_screen/warning_test_offer_card.dart';
 

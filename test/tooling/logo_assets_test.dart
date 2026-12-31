@@ -1,14 +1,14 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/ui/components/logo_expression.dart';
+import 'package:scaredy_cat/ui/components/logo/logo_expression.dart';
 
 import '../architecture/source_file.dart';
 
 const _bundled = 'assets/logo';
 const _source = 'docs/design/logo';
-const _component = 'ui/components/scaredy_cat_logo.dart';
-const _names = 'ui/components/logo_expression.dart';
+const _component = 'ui/components/logo/scaredy_cat_logo.dart';
+const _names = 'ui/components/logo/logo_expression.dart';
 const _fur = '_fur';
 
 /// Flashing or glowing effects a dark theater must never see behind the cat.

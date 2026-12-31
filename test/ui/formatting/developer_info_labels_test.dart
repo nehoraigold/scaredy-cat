@@ -2,8 +2,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/domain/build_info/build_info.dart';
 import 'package:scaredy_cat/domain/build_info/build_mode.dart';
 import 'package:scaredy_cat/domain/movies/movie_data_source.dart';
-import 'package:scaredy_cat/ui/formatting/build_info_lines.dart';
-import 'package:scaredy_cat/ui/formatting/developer_info_labels.dart';
+import 'package:scaredy_cat/ui/formatting/build_info/build_info_lines.dart';
+import 'package:scaredy_cat/ui/formatting/build_info/developer_info_labels.dart';
 
 void main() {
   test('AC-9: the version with its build number, without, or Unknown', () {

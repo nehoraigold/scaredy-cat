@@ -2,8 +2,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/application/playback/playback_status.dart';
 import 'package:scaredy_cat/domain/playback/scare_countdown.dart';
-import 'package:scaredy_cat/ui/components/scare_countdown_hero.dart';
-import 'package:scaredy_cat/ui/formatting/playback_phase_label.dart';
+import 'package:scaredy_cat/ui/components/timer/scare_countdown_hero.dart';
+import 'package:scaredy_cat/ui/formatting/playback/playback_phase_label.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 
 import '../material_app_harness.dart';

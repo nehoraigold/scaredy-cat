@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/expand_chevron.dart';
-import 'package:scaredy_cat/ui/components/glyph_icon.dart';
-import 'package:scaredy_cat/ui/components/jump_scare_row.dart';
-import 'package:scaredy_cat/ui/components/jump_scare_tile.dart';
+import 'package:scaredy_cat/ui/components/cards/expand_chevron.dart';
+import 'package:scaredy_cat/ui/components/glyphs/glyph_icon.dart';
+import 'package:scaredy_cat/ui/components/jump_scares/jump_scare_row.dart';
+import 'package:scaredy_cat/ui/components/jump_scares/jump_scare_tile.dart';
 
 /// Finds and measures the parts of the one scare row that shows [type].
 class ScareRowProbe {

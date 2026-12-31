@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/ui/components/movie_details.dart';
+import 'package:scaredy_cat/ui/components/movies/movie_details.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/movie_cut_note.dart';
 
 /// The cut notes for `buildFullMovie`, with and without jump scares.

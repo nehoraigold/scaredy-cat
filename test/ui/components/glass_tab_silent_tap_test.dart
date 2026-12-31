@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/glass_tab.dart';
-import 'package:scaredy_cat/ui/components/silent_tap_target.dart';
+import 'package:scaredy_cat/ui/components/buttons/silent_tap_target.dart';
+import 'package:scaredy_cat/ui/components/glass/glass_tab.dart';
 import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
 
 import '../../fakes/platform_call_recorder.dart';

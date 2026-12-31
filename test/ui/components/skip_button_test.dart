@@ -1,10 +1,10 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/app_glyph.dart';
-import 'package:scaredy_cat/ui/components/glyph_icon.dart';
-import 'package:scaredy_cat/ui/components/skip_button.dart';
-import 'package:scaredy_cat/ui/components/skip_hint_dots.dart';
+import 'package:scaredy_cat/ui/components/glyphs/app_glyph.dart';
+import 'package:scaredy_cat/ui/components/glyphs/glyph_icon.dart';
+import 'package:scaredy_cat/ui/components/playback/skip_button.dart';
+import 'package:scaredy_cat/ui/components/playback/skip_hint_dots.dart';
 import 'package:scaredy_cat/ui/theme/app_color_scheme.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 

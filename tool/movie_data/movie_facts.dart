@@ -1,4 +1,4 @@
-import 'package:scaredy_cat/ui/formatting/format_duration.dart';
+import 'package:scaredy_cat/ui/formatting/durations/format_duration.dart';
 
 import 'movie_listing.dart';
 import 'movie_page.dart';

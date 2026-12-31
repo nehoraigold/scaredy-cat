@@ -9,10 +9,10 @@ import 'package:scaredy_cat/application/warnings/warning_test_result_preference.
 import 'package:scaredy_cat/domain/haptics/haptic_device.dart';
 import 'package:scaredy_cat/domain/warnings/background_warning_access.dart';
 import 'package:scaredy_cat/domain/warnings/warning_destination.dart';
-import 'package:scaredy_cat/ui/components/haptic_status_message.dart';
-import 'package:scaredy_cat/ui/components/notification_status_card.dart';
-import 'package:scaredy_cat/ui/components/status_card.dart';
-import 'package:scaredy_cat/ui/navigation/warning_test_route.dart';
+import 'package:scaredy_cat/ui/components/status/status_card.dart';
+import 'package:scaredy_cat/ui/components/warnings/haptic_status_message.dart';
+import 'package:scaredy_cat/ui/components/warnings/notification_status_card.dart';
+import 'package:scaredy_cat/ui/navigation/routes/warning_test_route.dart';
 import 'package:scaredy_cat/ui/screens/ready_screen/warning_test_offer_card.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 

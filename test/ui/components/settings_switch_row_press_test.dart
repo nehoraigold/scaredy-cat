@@ -3,8 +3,8 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/settings_row.dart';
-import 'package:scaredy_cat/ui/components/settings_switch_row.dart';
+import 'package:scaredy_cat/ui/components/settings/settings_row.dart';
+import 'package:scaredy_cat/ui/components/settings/settings_switch_row.dart';
 import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
 
 import '../press_look_probe.dart';

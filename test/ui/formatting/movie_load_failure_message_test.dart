@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/domain/movies/movie_load_failure.dart';
-import 'package:scaredy_cat/ui/formatting/movie_load_failure_message.dart';
+import 'package:scaredy_cat/ui/formatting/movies/movie_load_failure_message.dart';
 
 const _failures = <MovieLoadFailure>[
   MovieNetworkFailure(),
@@ -42,8 +42,9 @@ void main() {
   });
 
   test('#159 E-8: the message has no icon, so the cat is the only image', () {
-    final source = File('lib/ui/formatting/movie_load_failure_message.dart')
-        .readAsStringSync();
+    final source = File(
+      'lib/ui/formatting/movies/movie_load_failure_message.dart',
+    ).readAsStringSync();
 
     expect(source, isNot(contains('icon')));
     expect(source, isNot(contains('IconData')));

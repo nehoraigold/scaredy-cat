@@ -2,10 +2,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/application/movies/movie_search.dart';
 import 'package:scaredy_cat/domain/movies/movies_matching_title.dart';
-import 'package:scaredy_cat/ui/components/app_header.dart';
-import 'package:scaredy_cat/ui/components/movie_row.dart';
-import 'package:scaredy_cat/ui/components/movie_search_field.dart';
-import 'package:scaredy_cat/ui/components/section_heading.dart';
+import 'package:scaredy_cat/ui/components/movies/movie_row.dart';
+import 'package:scaredy_cat/ui/components/movies/movie_search_field.dart';
+import 'package:scaredy_cat/ui/components/screen_parts/app_header.dart';
+import 'package:scaredy_cat/ui/components/screen_parts/section_heading.dart';
 import 'package:scaredy_cat/ui/screens/movies_screen.dart';
 
 import '../../fakes/movie_builder.dart';

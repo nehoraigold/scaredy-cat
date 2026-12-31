@@ -3,9 +3,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/domain/jump_scares/jump_scare.dart';
 import 'package:scaredy_cat/domain/jump_scares/jump_scare_type.dart';
 import 'package:scaredy_cat/domain/movies/movie.dart';
-import 'package:scaredy_cat/ui/components/movie_details.dart';
-import 'package:scaredy_cat/ui/components/playback_control.dart';
-import 'package:scaredy_cat/ui/components/scare_summary.dart';
+import 'package:scaredy_cat/ui/components/jump_scares/scare_summary.dart';
+import 'package:scaredy_cat/ui/components/movies/movie_details.dart';
+import 'package:scaredy_cat/ui/components/playback/playback_control.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 import 'package:scaredy_cat/ui/screens/ready_screen.dart';
 

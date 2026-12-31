@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:scaredy_cat/application/playback/playback_controller.dart';
 import 'package:scaredy_cat/domain/movies/movie_load_failure.dart';
-import 'package:scaredy_cat/ui/components/movie_load_error_view.dart';
+import 'package:scaredy_cat/ui/components/movies/movie_load_error_view.dart';
 import 'package:scaredy_cat/ui/screens/movies_screen.dart';
 
 import '../../fakes/fake_movie_reader.dart';

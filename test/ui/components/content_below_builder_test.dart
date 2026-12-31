@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/content_below_builder.dart';
+import 'package:scaredy_cat/ui/components/scrolling/content_below_builder.dart';
 
 /// Pumps a list of [contentHeight] in a 200 high box, under an overlay that
 /// spells out how much is below.

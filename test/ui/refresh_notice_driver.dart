@@ -4,7 +4,7 @@ import 'package:provider/provider.dart';
 import 'package:scaredy_cat/application/movies/movie_refresh_notice.dart';
 import 'package:scaredy_cat/application/movies/movie_refresh_notices.dart';
 import 'package:scaredy_cat/domain/movies/movie_load_failure.dart';
-import 'package:scaredy_cat/ui/components/top_notice.dart';
+import 'package:scaredy_cat/ui/components/status/top_notice.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 
 import 'app_harness.dart';

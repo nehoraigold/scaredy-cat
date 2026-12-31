@@ -22,12 +22,13 @@ void main() {
     );
   });
 
-  test('AC-10: playback components take callbacks, not TapFeedback', () {
+  test('AC-10, #455 AC-4: components take callbacks, not TapFeedback', () {
     final components = Directory('lib/ui/components')
-        .listSync()
+        .listSync(recursive: true)
         .whereType<File>()
         .where((file) => file.path.endsWith('.dart'));
 
+    expect(components, isNotEmpty);
     for (final file in components) {
       expect(
         file.readAsStringSync(),

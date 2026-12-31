@@ -8,7 +8,7 @@ import 'package:scaredy_cat/application/warnings/preferred_scare_warnings.dart';
 import 'package:scaredy_cat/domain/jump_scares/jump_scare_type.dart';
 import 'package:scaredy_cat/domain/spoilers/timer_visibility.dart';
 import 'package:scaredy_cat/domain/warnings/scare_filter.dart';
-import 'package:scaredy_cat/ui/formatting/playback_phase_label.dart';
+import 'package:scaredy_cat/ui/formatting/playback/playback_phase_label.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/movie_timer_dial.dart';
 
 import '../../fakes/fake_app_use.dart';

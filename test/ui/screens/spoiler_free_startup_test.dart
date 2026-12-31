@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/application/settings/spoiler_free_preference.dart';
-import 'package:scaredy_cat/ui/components/movie_row.dart';
+import 'package:scaredy_cat/ui/components/movies/movie_row.dart';
 
 import '../../fakes/held_read_preference_store.dart';
 import '../app_harness.dart';

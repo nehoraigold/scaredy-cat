@@ -1,9 +1,9 @@
 import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/ui/components/content_label_sheet.dart';
-import 'package:scaredy_cat/ui/components/content_label_tags.dart';
-import 'package:scaredy_cat/ui/components/sheet_shell.dart';
-import 'package:scaredy_cat/ui/formatting/content_label_rows.dart';
+import 'package:scaredy_cat/ui/components/movies/content_label_sheet.dart';
+import 'package:scaredy_cat/ui/components/movies/content_label_tags.dart';
+import 'package:scaredy_cat/ui/components/sheets/sheet_shell.dart';
+import 'package:scaredy_cat/ui/formatting/movies/content_label_rows.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 
 import 'content_labels_harness.dart';

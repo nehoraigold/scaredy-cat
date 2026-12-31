@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/ui/components/ring_geometry.dart';
+import 'package:scaredy_cat/ui/components/timer/ring_geometry.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 
 import '../../fakes/long_movies.dart';

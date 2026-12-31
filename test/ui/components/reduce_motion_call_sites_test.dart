@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/app_glyph.dart';
-import 'package:scaredy_cat/ui/components/now_playing_title_block.dart';
-import 'package:scaredy_cat/ui/components/status_card.dart';
-import 'package:scaredy_cat/ui/components/status_message.dart';
-import 'package:scaredy_cat/ui/components/switch_movie_sheet.dart';
+import 'package:scaredy_cat/ui/components/glyphs/app_glyph.dart';
+import 'package:scaredy_cat/ui/components/playback/now_playing_title_block.dart';
+import 'package:scaredy_cat/ui/components/playback/switch_movie_sheet.dart';
+import 'package:scaredy_cat/ui/components/status/status_card.dart';
+import 'package:scaredy_cat/ui/components/status/status_message.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 
 import 'component_harness.dart';

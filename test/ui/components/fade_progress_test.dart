@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/ui/components/fade_progress.dart';
+import 'package:scaredy_cat/ui/components/motion/fade_progress.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 
 const _steps = 20;

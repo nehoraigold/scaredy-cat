@@ -2,7 +2,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/domain/movies/movie_load_failure.dart';
-import 'package:scaredy_cat/ui/formatting/movie_load_failure_message.dart';
+import 'package:scaredy_cat/ui/formatting/movies/movie_load_failure_message.dart';
 import 'package:scaredy_cat/ui/theme/app_colors.dart';
 import 'package:scaredy_cat/ui/theme/app_theme.dart';
 

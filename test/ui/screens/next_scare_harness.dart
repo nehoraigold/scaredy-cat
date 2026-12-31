@@ -4,10 +4,10 @@ import 'package:scaredy_cat/application/settings/scare_filter_preference.dart';
 import 'package:scaredy_cat/domain/jump_scares/jump_scare.dart';
 import 'package:scaredy_cat/domain/jump_scares/jump_scare_type.dart';
 import 'package:scaredy_cat/domain/movies/movie.dart';
-import 'package:scaredy_cat/ui/components/glyph_icon.dart';
-import 'package:scaredy_cat/ui/components/jump_scare_type_style.dart';
-import 'package:scaredy_cat/ui/components/next_scare_details.dart';
-import 'package:scaredy_cat/ui/components/timer_scare_type.dart';
+import 'package:scaredy_cat/ui/components/glyphs/glyph_icon.dart';
+import 'package:scaredy_cat/ui/components/jump_scares/jump_scare_type_style.dart';
+import 'package:scaredy_cat/ui/components/timer/next_scare_details.dart';
+import 'package:scaredy_cat/ui/components/timer/timer_scare_type.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/movie_timer_dial.dart';
 
 import '../../fakes/movie_builder.dart';

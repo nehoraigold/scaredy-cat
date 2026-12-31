@@ -4,9 +4,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/domain/jump_scares/jump_scare.dart';
 import 'package:scaredy_cat/domain/jump_scares/jump_scare_type.dart';
-import 'package:scaredy_cat/ui/components/next_scare_details.dart';
-import 'package:scaredy_cat/ui/components/timer_ring.dart';
-import 'package:scaredy_cat/ui/components/timer_scare_type.dart';
+import 'package:scaredy_cat/ui/components/timer/next_scare_details.dart';
+import 'package:scaredy_cat/ui/components/timer/timer_ring.dart';
+import 'package:scaredy_cat/ui/components/timer/timer_scare_type.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/timer_header.dart';
 
 import '../../fakes/long_movies.dart';

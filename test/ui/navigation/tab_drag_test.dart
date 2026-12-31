@@ -1,6 +1,6 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/ui/navigation/tab_drag.dart';
+import 'package:scaredy_cat/ui/navigation/tabs/tab_drag.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 
 const _slop = AppSizes.tabSwipeSlop;

@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/sort_filter_sheet.dart';
+import 'package:scaredy_cat/ui/components/movies/sort_filter_sheet.dart';
 import 'package:scaredy_cat/ui/screens/movies_screen.dart';
 
 import '../../fakes/sort_filter_movies.dart';

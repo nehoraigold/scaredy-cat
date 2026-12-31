@@ -3,12 +3,12 @@ import 'dart:math';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/application/playback/playback_status.dart';
-import 'package:scaredy_cat/ui/components/app_glyph.dart';
-import 'package:scaredy_cat/ui/components/glass_surface.dart';
-import 'package:scaredy_cat/ui/components/glass_tint.dart';
-import 'package:scaredy_cat/ui/components/now_playing_progress_ring.dart';
-import 'package:scaredy_cat/ui/components/now_playing_title_block.dart';
-import 'package:scaredy_cat/ui/components/now_playing_toggle.dart';
+import 'package:scaredy_cat/ui/components/glass/glass_surface.dart';
+import 'package:scaredy_cat/ui/components/glass/glass_tint.dart';
+import 'package:scaredy_cat/ui/components/glyphs/app_glyph.dart';
+import 'package:scaredy_cat/ui/components/playback/now_playing_progress_ring.dart';
+import 'package:scaredy_cat/ui/components/playback/now_playing_title_block.dart';
+import 'package:scaredy_cat/ui/components/playback/now_playing_toggle.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 

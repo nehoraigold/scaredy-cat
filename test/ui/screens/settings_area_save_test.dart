@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/app_card.dart';
-import 'package:scaredy_cat/ui/components/app_glyph.dart';
-import 'package:scaredy_cat/ui/components/glyph_icon.dart';
-import 'package:scaredy_cat/ui/components/settings_switch.dart';
-import 'package:scaredy_cat/ui/components/status_card.dart';
+import 'package:scaredy_cat/ui/components/cards/app_card.dart';
+import 'package:scaredy_cat/ui/components/glyphs/app_glyph.dart';
+import 'package:scaredy_cat/ui/components/glyphs/glyph_icon.dart';
+import 'package:scaredy_cat/ui/components/settings/settings_switch.dart';
+import 'package:scaredy_cat/ui/components/status/status_card.dart';
 import 'package:scaredy_cat/ui/screens/settings_area_screen/settings_save_error_card.dart';
 import 'package:scaredy_cat/ui/settings/settings_menu.dart';
 import 'package:scaredy_cat/ui/settings/settings_section.dart';

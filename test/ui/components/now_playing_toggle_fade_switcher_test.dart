@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/app_glyph.dart';
-import 'package:scaredy_cat/ui/components/fade_switcher.dart';
-import 'package:scaredy_cat/ui/components/now_playing_toggle.dart';
-import 'package:scaredy_cat/ui/components/playback_control.dart';
+import 'package:scaredy_cat/ui/components/glyphs/app_glyph.dart';
+import 'package:scaredy_cat/ui/components/motion/fade_switcher.dart';
+import 'package:scaredy_cat/ui/components/playback/now_playing_toggle.dart';
+import 'package:scaredy_cat/ui/components/playback/playback_control.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 
 import 'component_harness.dart';

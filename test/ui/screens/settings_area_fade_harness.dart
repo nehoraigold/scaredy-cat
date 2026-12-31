@@ -2,7 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/settings_section_view.dart';
+import 'package:scaredy_cat/ui/components/settings/settings_section_view.dart';
 import 'package:scaredy_cat/ui/screens/settings_area_screen.dart';
 import 'package:scaredy_cat/ui/screens/settings_screen.dart';
 import 'package:scaredy_cat/ui/settings/settings_area.dart';

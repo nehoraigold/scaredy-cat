@@ -3,9 +3,9 @@ import 'package:provider/provider.dart';
 import 'package:scaredy_cat/application/warnings/warning_test_result_preference.dart';
 import 'package:scaredy_cat/domain/warnings/warning_destination.dart';
 import 'package:scaredy_cat/domain/warnings/warning_test_result.dart';
-import 'package:scaredy_cat/ui/components/app_glyph.dart';
-import 'package:scaredy_cat/ui/components/divided_card.dart';
-import 'package:scaredy_cat/ui/components/section_heading.dart';
+import 'package:scaredy_cat/ui/components/cards/divided_card.dart';
+import 'package:scaredy_cat/ui/components/glyphs/app_glyph.dart';
+import 'package:scaredy_cat/ui/components/screen_parts/section_heading.dart';
 import 'package:scaredy_cat/ui/settings/warning_test_row.dart';
 import 'package:scaredy_cat/ui/settings/warnings_area.dart';
 

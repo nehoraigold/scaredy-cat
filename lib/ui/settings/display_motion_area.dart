@@ -1,4 +1,4 @@
-import 'package:scaredy_cat/ui/components/app_glyph.dart';
+import 'package:scaredy_cat/ui/components/glyphs/app_glyph.dart';
 import 'package:scaredy_cat/ui/settings/keep_screen_on_row.dart';
 import 'package:scaredy_cat/ui/settings/reduce_motion_selector_row.dart';
 import 'package:scaredy_cat/ui/settings/settings_area.dart';

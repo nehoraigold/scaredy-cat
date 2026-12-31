@@ -6,12 +6,12 @@ import 'package:scaredy_cat/domain/jump_scares/jump_scare.dart';
 import 'package:scaredy_cat/domain/movies/content_label.dart';
 import 'package:scaredy_cat/domain/movies/movie.dart';
 import 'package:scaredy_cat/domain/spoilers/scare_visibility.dart';
-import 'package:scaredy_cat/ui/components/content_label_sheet.dart';
-import 'package:scaredy_cat/ui/components/content_label_tag.dart';
-import 'package:scaredy_cat/ui/components/content_label_tags.dart';
-import 'package:scaredy_cat/ui/navigation/now_playing_screen_frame.dart';
-import 'package:scaredy_cat/ui/navigation/ready_route.dart';
-import 'package:scaredy_cat/ui/navigation/screen_slide_route.dart';
+import 'package:scaredy_cat/ui/components/movies/content_label_sheet.dart';
+import 'package:scaredy_cat/ui/components/movies/content_label_tag.dart';
+import 'package:scaredy_cat/ui/components/movies/content_label_tags.dart';
+import 'package:scaredy_cat/ui/navigation/bottom_bar/now_playing_screen_frame.dart';
+import 'package:scaredy_cat/ui/navigation/routes/ready_route.dart';
+import 'package:scaredy_cat/ui/navigation/routes/screen_slide_route.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/movie_idle_layout.dart';
 
 import '../../fakes/movie_builder.dart';

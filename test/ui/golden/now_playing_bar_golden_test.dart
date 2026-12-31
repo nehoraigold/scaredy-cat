@@ -4,8 +4,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/application/playback/playback_phase.dart';
 import 'package:scaredy_cat/domain/playback/scare_countdown.dart';
 import 'package:scaredy_cat/domain/warnings/scare_filter.dart';
-import 'package:scaredy_cat/ui/components/now_playing_bar.dart';
-import 'package:scaredy_cat/ui/components/now_playing_toggle.dart';
+import 'package:scaredy_cat/ui/components/playback/now_playing_bar.dart';
+import 'package:scaredy_cat/ui/components/playback/now_playing_toggle.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
 import '../../fakes/scare_at.dart';

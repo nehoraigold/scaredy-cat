@@ -1,8 +1,8 @@
 import 'dart:ui';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/ui/components/ring_geometry.dart';
-import 'package:scaredy_cat/ui/components/ring_turns.dart';
+import 'package:scaredy_cat/ui/components/timer/ring_geometry.dart';
+import 'package:scaredy_cat/ui/components/timer/ring_turns.dart';
 
 const _box = Rect.fromLTWH(10, 20, 175, 175);
 

@@ -4,8 +4,8 @@ import 'package:provider/provider.dart';
 import 'package:scaredy_cat/application/movies/movie_selection.dart';
 import 'package:scaredy_cat/application/playback/playback_controller.dart';
 import 'package:scaredy_cat/domain/movies/movie.dart';
-import 'package:scaredy_cat/ui/components/movie_row.dart';
-import 'package:scaredy_cat/ui/components/no_jump_scares_card.dart';
+import 'package:scaredy_cat/ui/components/jump_scares/no_jump_scares_card.dart';
+import 'package:scaredy_cat/ui/components/movies/movie_row.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 import 'package:scaredy_cat/ui/screens/ready_screen.dart';
 

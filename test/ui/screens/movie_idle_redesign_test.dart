@@ -1,16 +1,16 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/domain/movies/movie.dart';
-import 'package:scaredy_cat/ui/components/bottom_fade.dart';
-import 'package:scaredy_cat/ui/components/divided_card.dart';
-import 'package:scaredy_cat/ui/components/glass_surface.dart';
-import 'package:scaredy_cat/ui/components/jump_scare_tile.dart';
-import 'package:scaredy_cat/ui/components/no_jump_scares_card.dart';
-import 'package:scaredy_cat/ui/components/primary_action_button.dart';
-import 'package:scaredy_cat/ui/components/scare_summary.dart';
-import 'package:scaredy_cat/ui/components/screen_header.dart';
-import 'package:scaredy_cat/ui/components/section_heading.dart';
-import 'package:scaredy_cat/ui/navigation/glass_tab_bar.dart';
+import 'package:scaredy_cat/ui/components/buttons/primary_action_button.dart';
+import 'package:scaredy_cat/ui/components/cards/divided_card.dart';
+import 'package:scaredy_cat/ui/components/glass/glass_surface.dart';
+import 'package:scaredy_cat/ui/components/jump_scares/jump_scare_tile.dart';
+import 'package:scaredy_cat/ui/components/jump_scares/no_jump_scares_card.dart';
+import 'package:scaredy_cat/ui/components/jump_scares/scare_summary.dart';
+import 'package:scaredy_cat/ui/components/screen_parts/screen_header.dart';
+import 'package:scaredy_cat/ui/components/screen_parts/section_heading.dart';
+import 'package:scaredy_cat/ui/components/scrolling/bottom_fade.dart';
+import 'package:scaredy_cat/ui/navigation/tabs/glass_tab_bar.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 import 'package:scaredy_cat/ui/screens/ready_screen.dart';
 

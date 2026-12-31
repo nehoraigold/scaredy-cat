@@ -15,6 +15,9 @@ const _outerPackages = [
   'package:timezone/timezone.dart',
 ];
 
+/// The `ui/` folders that hold only subfolders.
+const _dividedUiFolders = ['ui/components', 'ui/navigation', 'ui/formatting'];
+
 void main() {
   late TempProject project;
 
@@ -166,6 +169,27 @@ void main() {
       expectPasses('$folder/a.dart', '$_own/domain/movies/x.dart');
     }
   });
+
+  for (final folder in _dividedUiFolders) {
+    final nested = '$folder/movies/a.dart';
+
+    test('#455 AC-2: a file in a $folder/ subfolder may not import data or '
+        'composition_root', () {
+      expectFails(nested, '$_own/data/movies/x.dart');
+      expectFails(nested, '$_own/composition_root/x.dart');
+      final relative = problemsOf(nested, '../../../data/x.dart');
+      expect(
+        relative.single,
+        allOf(contains(nested), contains('$_own/data/x.dart')),
+      );
+    });
+
+    test('#455 AC-3: a file in a $folder/ subfolder may import application '
+        'and domain', () {
+      expectPasses(nested, '$_own/application/movies/x.dart');
+      expectPasses(nested, '$_own/domain/movies/x.dart');
+    });
+  }
 
   test('AC-36 (#141): application imports at most flutter/foundation', () {
     expectPasses('application/a.dart', 'package:flutter/foundation.dart');

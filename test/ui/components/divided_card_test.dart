@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/app_card.dart';
-import 'package:scaredy_cat/ui/components/divided_card.dart';
+import 'package:scaredy_cat/ui/components/cards/app_card.dart';
+import 'package:scaredy_cat/ui/components/cards/divided_card.dart';
 import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
 
 import 'component_harness.dart';

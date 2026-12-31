@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/scroll_extents_builder.dart';
+import 'package:scaredy_cat/ui/components/scrolling/scroll_extents_builder.dart';
 
 /// Pumps [content] in a 200 high scroll view, under a text that spells out
 /// what is hidden before and after it.

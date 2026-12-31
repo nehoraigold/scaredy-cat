@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/ui/formatting/rating_label.dart';
+import 'package:scaredy_cat/ui/formatting/movies/rating_label.dart';
 
 void main() {
   for (final (certification, label) in [

@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/app_shell.dart';
-import 'package:scaredy_cat/ui/components/app_glyph.dart';
-import 'package:scaredy_cat/ui/components/choice_selector.dart';
-import 'package:scaredy_cat/ui/components/settings_switch_row.dart';
-import 'package:scaredy_cat/ui/navigation/app_destination.dart';
+import 'package:scaredy_cat/ui/components/choices/choice_selector.dart';
+import 'package:scaredy_cat/ui/components/glyphs/app_glyph.dart';
+import 'package:scaredy_cat/ui/components/settings/settings_switch_row.dart';
+import 'package:scaredy_cat/ui/navigation/tabs/app_destination.dart';
 
 import '../material_app_harness.dart';
 

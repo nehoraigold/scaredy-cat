@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/logo_expression.dart';
-import 'package:scaredy_cat/ui/components/scaredy_cat_logo.dart';
-import 'package:scaredy_cat/ui/components/secondary_action_button.dart';
-import 'package:scaredy_cat/ui/components/timer_ring_painter.dart';
+import 'package:scaredy_cat/ui/components/buttons/secondary_action_button.dart';
+import 'package:scaredy_cat/ui/components/logo/logo_expression.dart';
+import 'package:scaredy_cat/ui/components/logo/scaredy_cat_logo.dart';
+import 'package:scaredy_cat/ui/components/timer/timer_ring_painter.dart';
 import 'package:scaredy_cat/ui/screens/warning_test_screen/warning_test_actions.dart';
 import 'package:scaredy_cat/ui/screens/warning_test_screen/warning_test_content.dart';
 import 'package:scaredy_cat/ui/screens/warning_test_screen/warning_test_countdown.dart';

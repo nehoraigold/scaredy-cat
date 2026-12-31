@@ -47,13 +47,16 @@ void main() {
     project
       ..write('lib/ui/settings/general_area.dart', source)
       ..write('lib/ui/screens/movie_screen.dart', source)
-      ..write('lib/ui/components/timer_ring.dart', 'if (isSpoilerFree) {}');
+      ..write(
+        'lib/ui/components/timer/timer_ring.dart',
+        'if (isSpoilerFree) {}',
+      );
 
     expect(
       _modeCheckersIn(project.libRoot),
       unorderedEquals([
         'ui/screens/movie_screen.dart',
-        'ui/components/timer_ring.dart',
+        'ui/components/timer/timer_ring.dart',
       ]),
     );
   });
@@ -80,13 +83,13 @@ void main() {
       ..write('lib/composition_root/settings_providers.dart', source)
       ..write('lib/ui/settings/spoiler_free_row.dart', source)
       ..write('lib/ui/screens/movie_screen.dart', source)
-      ..write('lib/ui/components/jump_scare_tile.dart', source);
+      ..write('lib/ui/components/jump_scares/jump_scare_tile.dart', source);
 
     expect(
       _offendersIn(project.libRoot),
       unorderedEquals([
         'ui/screens/movie_screen.dart',
-        'ui/components/jump_scare_tile.dart',
+        'ui/components/jump_scares/jump_scare_tile.dart',
       ]),
     );
   });

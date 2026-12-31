@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/application/settings/scare_filter_preference.dart';
-import 'package:scaredy_cat/ui/components/no_jump_scares_card.dart';
-import 'package:scaredy_cat/ui/components/scare_level_card.dart';
-import 'package:scaredy_cat/ui/components/scare_summary.dart';
+import 'package:scaredy_cat/ui/components/jump_scares/no_jump_scares_card.dart';
+import 'package:scaredy_cat/ui/components/jump_scares/scare_level_card.dart';
+import 'package:scaredy_cat/ui/components/jump_scares/scare_summary.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/scare_list_card.dart';
 

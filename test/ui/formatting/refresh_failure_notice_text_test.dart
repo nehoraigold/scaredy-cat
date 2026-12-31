@@ -4,8 +4,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:scaredy_cat/application/movies/movie_refresh_notice.dart';
 import 'package:scaredy_cat/domain/movies/movie_load_failure.dart';
-import 'package:scaredy_cat/ui/formatting/movie_load_failure_message.dart';
-import 'package:scaredy_cat/ui/formatting/refresh_failure_notice_text.dart';
+import 'package:scaredy_cat/ui/formatting/movies/movie_load_failure_message.dart';
+import 'package:scaredy_cat/ui/formatting/movies/refresh_failure_notice_text.dart';
 
 const _enUs = Locale('en', 'US');
 

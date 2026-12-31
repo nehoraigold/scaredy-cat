@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
-import 'package:scaredy_cat/ui/components/movie_load_error_view.dart';
+import 'package:scaredy_cat/ui/components/movies/movie_load_error_view.dart';
 import 'package:scaredy_cat/ui/screens/movies_screen.dart';
 
 import '../fakes/movie_payloads.dart';

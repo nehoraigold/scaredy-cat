@@ -1,8 +1,8 @@
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/pull_refresh_indicator.dart';
-import 'package:scaredy_cat/ui/components/pull_refresh_space.dart';
+import 'package:scaredy_cat/ui/components/scrolling/pull_refresh_indicator.dart';
+import 'package:scaredy_cat/ui/components/scrolling/pull_refresh_space.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 
 import '../fakes/fake_saved_movie_list_reader.dart';

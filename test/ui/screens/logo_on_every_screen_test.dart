@@ -2,11 +2,11 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/domain/movies/movie_load_failure.dart';
-import 'package:scaredy_cat/ui/components/app_header.dart';
-import 'package:scaredy_cat/ui/components/logo_expression.dart';
-import 'package:scaredy_cat/ui/components/movie_list_loading_view.dart';
-import 'package:scaredy_cat/ui/components/movie_load_error_view.dart';
-import 'package:scaredy_cat/ui/components/scaredy_cat_logo.dart';
+import 'package:scaredy_cat/ui/components/logo/logo_expression.dart';
+import 'package:scaredy_cat/ui/components/logo/scaredy_cat_logo.dart';
+import 'package:scaredy_cat/ui/components/movies/movie_list_loading_view.dart';
+import 'package:scaredy_cat/ui/components/movies/movie_load_error_view.dart';
+import 'package:scaredy_cat/ui/components/screen_parts/app_header.dart';
 import 'package:scaredy_cat/ui/theme/app_gradients.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 
@@ -18,7 +18,7 @@ import 'about_screen_harness.dart';
 import 'movies_screen_harness.dart';
 
 const _sizesFile = 'ui/theme/app_sizes.dart';
-const _headerFile = 'ui/components/app_header.dart';
+const _headerFile = 'ui/components/screen_parts/app_header.dart';
 
 Future<void> _pumpApp(WidgetTester tester, {String? search}) async {
   await AppHarness(SampleMovies.two).pump(tester);

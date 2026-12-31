@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/app_glyph.dart';
-import 'package:scaredy_cat/ui/components/end_fade_mask.dart';
+import 'package:scaredy_cat/ui/components/glyphs/app_glyph.dart';
+import 'package:scaredy_cat/ui/components/motion/end_fade_mask.dart';
 
 EndFadeMask _maskAt(double progress) => EndFadeMask(
   progress: AlwaysStoppedAnimation(progress),

@@ -1,8 +1,8 @@
 import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/ui/components/app_glyph.dart';
-import 'package:scaredy_cat/ui/components/choice_pill_group.dart';
-import 'package:scaredy_cat/ui/components/sort_filter_sheet.dart';
+import 'package:scaredy_cat/ui/components/choices/choice_pill_group.dart';
+import 'package:scaredy_cat/ui/components/glyphs/app_glyph.dart';
+import 'package:scaredy_cat/ui/components/movies/sort_filter_sheet.dart';
 
 import '../find_glyph.dart';
 import 'sort_filter_harness.dart';

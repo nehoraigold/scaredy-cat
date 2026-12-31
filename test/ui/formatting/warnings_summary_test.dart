@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/domain/warnings/scare_filter.dart';
 import 'package:scaredy_cat/domain/warnings/warning_lead_time.dart';
-import 'package:scaredy_cat/ui/formatting/scare_filter_label.dart';
-import 'package:scaredy_cat/ui/formatting/warnings_summary.dart';
+import 'package:scaredy_cat/ui/formatting/warnings/scare_filter_label.dart';
+import 'package:scaredy_cat/ui/formatting/warnings/warnings_summary.dart';
 
 void main() {
   test('AC-18: All scares shows the lead time only', () {

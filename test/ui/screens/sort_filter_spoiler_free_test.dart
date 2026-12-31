@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/ui/components/sort_filter_sheet.dart';
+import 'package:scaredy_cat/ui/components/movies/sort_filter_sheet.dart';
 
 import '../../fakes/sort_filter_movies.dart';
 import '../app_harness.dart';

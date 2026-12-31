@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/domain/playback/skip_amount.dart';
-import 'package:scaredy_cat/ui/components/skip_button.dart';
+import 'package:scaredy_cat/ui/components/playback/skip_button.dart';
 
 /// The arrows on the timer that move it back and forward.
 final skipBack = find.byWidgetPredicate(

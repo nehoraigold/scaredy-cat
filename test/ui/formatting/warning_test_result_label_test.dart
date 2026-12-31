@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/domain/warnings/warning_test_result.dart';
-import 'package:scaredy_cat/ui/formatting/warning_test_result_label.dart';
+import 'package:scaredy_cat/ui/formatting/warnings/warning_test_result_label.dart';
 
 void main() {
   test('AC-5: every result has its words', () {

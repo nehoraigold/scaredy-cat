@@ -1,15 +1,15 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/glass_icon_button.dart';
-import 'package:scaredy_cat/ui/components/now_playing_bar.dart';
-import 'package:scaredy_cat/ui/components/screen_header.dart';
-import 'package:scaredy_cat/ui/components/section_heading.dart';
-import 'package:scaredy_cat/ui/components/settings_area_row.dart';
-import 'package:scaredy_cat/ui/components/settings_section_view.dart';
-import 'package:scaredy_cat/ui/navigation/glass_tab_bar.dart';
-import 'package:scaredy_cat/ui/navigation/movie_search_dock.dart';
-import 'package:scaredy_cat/ui/navigation/now_playing_slot.dart';
-import 'package:scaredy_cat/ui/navigation/settings_area_route.dart';
+import 'package:scaredy_cat/ui/components/glass/glass_icon_button.dart';
+import 'package:scaredy_cat/ui/components/playback/now_playing_bar.dart';
+import 'package:scaredy_cat/ui/components/screen_parts/screen_header.dart';
+import 'package:scaredy_cat/ui/components/screen_parts/section_heading.dart';
+import 'package:scaredy_cat/ui/components/settings/settings_area_row.dart';
+import 'package:scaredy_cat/ui/components/settings/settings_section_view.dart';
+import 'package:scaredy_cat/ui/navigation/bottom_bar/movie_search_dock.dart';
+import 'package:scaredy_cat/ui/navigation/bottom_bar/now_playing_slot.dart';
+import 'package:scaredy_cat/ui/navigation/routes/settings_area_route.dart';
+import 'package:scaredy_cat/ui/navigation/tabs/glass_tab_bar.dart';
 import 'package:scaredy_cat/ui/screens/settings_area_screen.dart';
 import 'package:scaredy_cat/ui/settings/settings_menu.dart';
 

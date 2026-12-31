@@ -1,13 +1,13 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/bottom_fade.dart';
-import 'package:scaredy_cat/ui/components/keyboard_visibility.dart';
-import 'package:scaredy_cat/ui/components/screen_background.dart';
-import 'package:scaredy_cat/ui/navigation/app_destination.dart';
-import 'package:scaredy_cat/ui/navigation/floating_bottom_bar.dart';
-import 'package:scaredy_cat/ui/navigation/home_tab.dart';
-import 'package:scaredy_cat/ui/navigation/swipeable_tab_pages.dart';
-import 'package:scaredy_cat/ui/navigation/tab_dock.dart';
-import 'package:scaredy_cat/ui/navigation/tab_slide_controller.dart';
+import 'package:scaredy_cat/ui/components/screen_parts/keyboard_visibility.dart';
+import 'package:scaredy_cat/ui/components/screen_parts/screen_background.dart';
+import 'package:scaredy_cat/ui/components/scrolling/bottom_fade.dart';
+import 'package:scaredy_cat/ui/navigation/bottom_bar/floating_bottom_bar.dart';
+import 'package:scaredy_cat/ui/navigation/tabs/app_destination.dart';
+import 'package:scaredy_cat/ui/navigation/tabs/home_tab.dart';
+import 'package:scaredy_cat/ui/navigation/tabs/swipeable_tab_pages.dart';
+import 'package:scaredy_cat/ui/navigation/tabs/tab_dock.dart';
+import 'package:scaredy_cat/ui/navigation/tabs/tab_slide_controller.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 
 /// The root page: the selected tab's screen, scrolling behind a floating

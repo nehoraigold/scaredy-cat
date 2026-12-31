@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/glass_surface.dart';
-import 'package:scaredy_cat/ui/components/glass_tint.dart';
-import 'package:scaredy_cat/ui/components/top_edge_highlight_painter.dart';
+import 'package:scaredy_cat/ui/components/cards/top_edge_highlight_painter.dart';
+import 'package:scaredy_cat/ui/components/glass/glass_surface.dart';
+import 'package:scaredy_cat/ui/components/glass/glass_tint.dart';
 import 'package:scaredy_cat/ui/theme/app_elevation.dart';
 import 'package:scaredy_cat/ui/theme/app_radius.dart';
 

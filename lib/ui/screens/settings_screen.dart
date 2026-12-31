@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:scaredy_cat/ui/components/scroll_end_clearance.dart';
-import 'package:scaredy_cat/ui/components/settings_area_row.dart';
-import 'package:scaredy_cat/ui/components/settings_section_view.dart';
-import 'package:scaredy_cat/ui/components/tab_title.dart';
-import 'package:scaredy_cat/ui/navigation/settings_area_route.dart';
+import 'package:scaredy_cat/ui/components/screen_parts/tab_title.dart';
+import 'package:scaredy_cat/ui/components/scrolling/scroll_end_clearance.dart';
+import 'package:scaredy_cat/ui/components/settings/settings_area_row.dart';
+import 'package:scaredy_cat/ui/components/settings/settings_section_view.dart';
+import 'package:scaredy_cat/ui/navigation/routes/settings_area_route.dart';
 import 'package:scaredy_cat/ui/screens/settings_screen/about_menu_card.dart';
 import 'package:scaredy_cat/ui/settings/settings_area.dart';
 import 'package:scaredy_cat/ui/settings/settings_menu.dart';

@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/ui/navigation/back_swipe_release.dart';
+import 'package:scaredy_cat/ui/navigation/routes/back_swipe_release.dart';
 
 void main() {
   test('AC-9: a slow release pops only past halfway', () {

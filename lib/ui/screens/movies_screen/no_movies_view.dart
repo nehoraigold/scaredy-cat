@@ -2,12 +2,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:scaredy_cat/application/movies/movie_sort_filter.dart';
 import 'package:scaredy_cat/domain/movies/decade.dart';
-import 'package:scaredy_cat/ui/components/keyboard_visibility.dart';
-import 'package:scaredy_cat/ui/components/logo_expression.dart';
-import 'package:scaredy_cat/ui/components/scaredy_cat_logo.dart';
-import 'package:scaredy_cat/ui/components/secondary_action_button.dart';
-import 'package:scaredy_cat/ui/components/status_view.dart';
-import 'package:scaredy_cat/ui/formatting/sort_filter_labels.dart';
+import 'package:scaredy_cat/ui/components/buttons/secondary_action_button.dart';
+import 'package:scaredy_cat/ui/components/logo/logo_expression.dart';
+import 'package:scaredy_cat/ui/components/logo/scaredy_cat_logo.dart';
+import 'package:scaredy_cat/ui/components/screen_parts/keyboard_visibility.dart';
+import 'package:scaredy_cat/ui/components/status/status_view.dart';
+import 'package:scaredy_cat/ui/formatting/movies/sort_filter_labels.dart';
 import 'package:scaredy_cat/ui/theme/app_no_movies_layout.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 

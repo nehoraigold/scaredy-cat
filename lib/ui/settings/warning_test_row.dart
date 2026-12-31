@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:scaredy_cat/application/warnings/warning_test_result_preference.dart';
-import 'package:scaredy_cat/ui/components/settings_action_row.dart';
-import 'package:scaredy_cat/ui/formatting/warning_test_result_label.dart';
-import 'package:scaredy_cat/ui/navigation/warning_test_route.dart';
+import 'package:scaredy_cat/ui/components/settings/settings_action_row.dart';
+import 'package:scaredy_cat/ui/formatting/warnings/warning_test_result_label.dart';
+import 'package:scaredy_cat/ui/navigation/routes/warning_test_route.dart';
 
 /// The Warnings row that opens the background warning test, with the last
 /// result as its second line.

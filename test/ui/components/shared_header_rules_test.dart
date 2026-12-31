@@ -7,15 +7,15 @@ import '../../tooling/design_docs.dart';
 
 /// The widgets #217 redesigned, which must draw only `AppGlyph`s.
 const _redesigned = [
-  'ui/components/app_card.dart',
-  'ui/components/divided_card.dart',
-  'ui/components/glass_icon_button.dart',
-  'ui/components/glyph_icon.dart',
-  'ui/components/movie_details.dart',
-  'ui/components/primary_action_button.dart',
-  'ui/components/raised_surface.dart',
-  'ui/components/screen_header.dart',
-  'ui/components/secondary_action_button.dart',
+  'ui/components/cards/app_card.dart',
+  'ui/components/cards/divided_card.dart',
+  'ui/components/glass/glass_icon_button.dart',
+  'ui/components/glyphs/glyph_icon.dart',
+  'ui/components/movies/movie_details.dart',
+  'ui/components/buttons/primary_action_button.dart',
+  'ui/components/cards/raised_surface.dart',
+  'ui/components/screen_parts/screen_header.dart',
+  'ui/components/buttons/secondary_action_button.dart',
 ];
 
 /// These screens must start with `ScreenHeader`.
@@ -34,7 +34,9 @@ void main() {
     for (final path in _redesigned) {
       final source = _sources[path]!;
       expect(source, isNot(contains('BackButton')), reason: path);
-      if (path == 'ui/components/secondary_action_button.dart') continue;
+      if (path == 'ui/components/buttons/secondary_action_button.dart') {
+        continue;
+      }
       expect(source, isNot(contains('Icons.')), reason: path);
     }
   });

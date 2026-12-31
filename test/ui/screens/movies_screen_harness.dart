@@ -2,11 +2,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/application/movies/movie_selection.dart';
 import 'package:scaredy_cat/domain/movies/movie.dart';
-import 'package:scaredy_cat/ui/components/movie_row.dart';
-import 'package:scaredy_cat/ui/components/movie_search_field.dart';
-import 'package:scaredy_cat/ui/navigation/home_tab.dart';
-import 'package:scaredy_cat/ui/navigation/movie_search_button.dart';
-import 'package:scaredy_cat/ui/navigation/movie_search_dock.dart';
+import 'package:scaredy_cat/ui/components/movies/movie_row.dart';
+import 'package:scaredy_cat/ui/components/movies/movie_search_field.dart';
+import 'package:scaredy_cat/ui/navigation/bottom_bar/movie_search_button.dart';
+import 'package:scaredy_cat/ui/navigation/bottom_bar/movie_search_dock.dart';
+import 'package:scaredy_cat/ui/navigation/tabs/home_tab.dart';
 import 'package:scaredy_cat/ui/screens/movies_screen.dart';
 
 import '../material_app_harness.dart';
