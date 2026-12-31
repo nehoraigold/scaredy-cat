@@ -126,6 +126,26 @@ void main() {
     expect(sheetTop, const Color(0xFF321D4D));
   });
 
+  test('#394 AC-38: a content label reaches 4.5:1 on its tag, pressed or '
+      "not, over the page's and the sheet's lightest stops", () {
+    for (final MapEntry(key: name, value: backdrop) in {
+      'page': _gradientTop,
+      'sheet': AppGradients.sheet.colors.first,
+    }.entries) {
+      final tag = Color.alphaBlend(AppSurfaceColors.contentLabelFill, backdrop);
+      final pressed = Color.alphaBlend(AppSurfaceColors.rowPressed, tag);
+
+      for (final fill in [tag, pressed]) {
+        final ratio = contrastRatio(_scheme.secondary, fill);
+        expect(
+          ratio,
+          greaterThanOrEqualTo(_textMinimum),
+          reason: '$name: ${ratio.toStringAsFixed(2)}:1 on $fill',
+        );
+      }
+    }
+  });
+
   test('#199 AC-21: the violet fill is a fill only, at 3:1 on surface', () {
     final ratio = contrastRatio(_scheme.primary, _scheme.surface);
 
