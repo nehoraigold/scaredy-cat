@@ -14,24 +14,26 @@ import 'timer_ring_harness.dart' show mockupSize;
 final _typeLabel = RegExp(r'^(Minor|Major|Unknown)( scare)?$');
 
 void main() {
-  testWidgets('#108 AC-5: off, the minor icon and its word are under the '
-      'ring, with the description under them, untapped', (tester) async {
+  testWidgets('#108 AC-5: off, the minor icon and its word are in the ring, '
+      'with the description under it, untapped', (tester) async {
     await startTimerAt(tester, 0);
     useSurface(tester, mockupSize, textScale: 1);
     await tester.pumpAndSettle();
 
     expectDetails(tester, icon: JumpScareType.minor, description: doorSlams);
-    final icon = tester.widget<GlyphIcon>(detailsIcon);
-    final colors = Theme.of(tester.element(detailsIcon)).colorScheme;
+    final icon = tester.widget<GlyphIcon>(typeIcon);
+    final colors = Theme.of(tester.element(typeIcon)).colorScheme;
     expect((icon.glyph, icon.color), (AppGlyph.scareWarning, colors.secondary));
     final ring = tester.getRect(find.byType(TimerRing));
-    final iconRect = tester.getRect(detailsIcon);
-    final type = iconRect.expandToInclude(tester.getRect(find.text('Minor')));
+    final type = tester
+        .getRect(typeIcon)
+        .expandToInclude(tester.getRect(find.text('Minor')));
     final description = tester.getRect(find.text(doorSlams));
-    expect(iconRect.size, const Size.square(32));
-    expect(type.top, greaterThan(ring.bottom));
+    // Before FittedBox makes room for the test font's wide letters.
+    expect(icon.size, const Size.square(32));
+    expect(ring.intersect(type), type);
     expect(type.center.dx, moreOrLessEquals(ring.center.dx));
-    expect(description.top, greaterThan(type.bottom));
+    expect(description.top, greaterThan(ring.bottom));
     expect(description.center.dx, moreOrLessEquals(ring.center.dx));
   });
 
@@ -60,8 +62,8 @@ void main() {
         icon: JumpScareType.major,
         description: unlessHidden(ghostInMirror),
       );
-      final icon = tester.widget<GlyphIcon>(detailsIcon);
-      final colors = Theme.of(tester.element(detailsIcon)).colorScheme;
+      final icon = tester.widget<GlyphIcon>(typeIcon);
+      final colors = Theme.of(tester.element(typeIcon)).colorScheme;
       expect(
         (icon.glyph, icon.color),
         (AppGlyph.scareWarningMajor, colors.error),

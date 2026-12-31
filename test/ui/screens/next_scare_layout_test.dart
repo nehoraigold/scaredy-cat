@@ -12,14 +12,13 @@ import '../fake_system_insets.dart';
 import '../timer_harness.dart' show tapPlaybackControl;
 import 'movie_timer_harness.dart';
 import 'next_scare_harness.dart';
+import 'timer_fade_harness.dart';
 import 'timer_ring_harness.dart' show mockupSize;
-
-const _twoLines = 'Door slams\nupstairs';
 
 /// Every kind of scare and length of description, 30 s apart.
 final _mixedLengths = movieOfScares([
   (30, doorSlams, JumpScareType.minor),
-  (60, _twoLines, JumpScareType.major),
+  (60, twoLines, JumpScareType.major),
   (90, sixLines, JumpScareType.unknown),
   (120, '', JumpScareType.minor),
 ]);
@@ -42,7 +41,7 @@ Future<void> _resize(
   await tester.pumpAndSettle();
 }
 
-/// The details are in the middle of the space between the ring and the
+/// The description is in the middle of the space between the ring and the
 /// controls.
 void _expectDetailsCentered(WidgetTester tester) => expect(
   _details(tester).center.dy,
@@ -52,16 +51,17 @@ void _expectDetailsCentered(WidgetTester tester) => expect(
 );
 
 void main() {
-  for (final (size, textScale) in [
-    (mockupSize, 1.0),
-    (_midSize, 1.0),
-    (phone, 1.0),
-    (phone, 2.0),
-    (shortPhone, 2.0),
+  for (final (size, textScale, bars) in [
+    (mockupSize, 1.0, false),
+    (_midSize, 1.0, false),
+    (phone, 1.0, false),
+    (phone, 1.0, true),
+    (phone, 2.0, false),
+    (shortPhone, 2.0, false),
   ]) {
-    testWidgets('#108 AC-18, AC-20: at $size and ${textScale}x the ring is '
-        'where it is with nothing under it, for every scare and in both '
-        'modes', (tester) async {
+    testWidgets('#108 AC-18, AC-20, #460 AC-10: at $size and ${textScale}x '
+        'with ${bars ? 'both' : 'no'} bars the ring is where it is with '
+        'nothing under it, for every scare and in both modes', (tester) async {
       final rings = <Rect>{};
       for (final spoilerFree in [false, true]) {
         final app = await startTimerAt(
@@ -70,6 +70,7 @@ void main() {
           movie: _mixedLengths,
           spoilerFree: spoilerFree,
         );
+        if (bars) fakeSystemBars(tester);
         await _resize(tester, size, textScale: textScale);
 
         await tapPlaybackControl(tester);
@@ -77,7 +78,6 @@ void main() {
         await tapPlaybackControl(tester);
         for (final second in [10, 25, 40, 65, 95]) {
           await tickToSecond(tester, app, second);
-          expect(find.byType(NextScareDetails), findsOneWidget);
           rings.add(_ring(tester));
         }
         await tickToSecond(tester, app, 121);
@@ -93,68 +93,88 @@ void main() {
     });
   }
 
-  for (final spoilerFree in [false, true]) {
-    testWidgets('#108 AC-19: ${spoilerFree ? 'on' : 'off'}, whatever shows is '
-        'centered between the ring and the controls', (tester) async {
-      final app = await startTimerAt(
-        tester,
-        10,
-        spoilerFree: spoilerFree,
-        movie: movieOfScares([
-          (30, doorSlams, JumpScareType.minor),
-          (60, _twoLines, JumpScareType.major),
-          (90, somethingMoves, JumpScareType.unknown),
-          (120, '', JumpScareType.minor),
-        ]),
-      );
+  for (final (top, homeIndicator) in [(0.0, 0.0), (47.0, 34.0)]) {
+    testWidgets('#460 AC-11: at 390×844 with insets of $top and '
+        '$homeIndicator the ring is 350, centered in its space', (
+      tester,
+    ) async {
+      await startTimerAt(tester, 10);
+      fakeSystemInsets(tester, top: top, homeIndicator: homeIndicator);
       await _resize(tester, mockupSize);
 
-      for (final second in [10, 40, 65, 95]) {
-        await tickToSecond(tester, app, second);
-        _expectDetailsCentered(tester);
-        expectNothingScrolls(tester);
-      }
+      expect(_ring(tester).size, const Size.square(350));
+      expect(
+        (_ring(tester).center - tester.getRect(dialArea).center).distance,
+        lessThan(0.01),
+      );
     });
   }
 
+  testWidgets('#108 AC-19: every description is centered between the ring '
+      'and the controls', (tester) async {
+    final app = await startTimerAt(
+      tester,
+      10,
+      movie: movieOfScares([
+        (30, doorSlams, JumpScareType.minor),
+        (60, twoLines, JumpScareType.major),
+        (90, somethingMoves, JumpScareType.unknown),
+      ]),
+    );
+    await _resize(tester, mockupSize);
+
+    for (final second in [10, 40, 65]) {
+      await tickToSecond(tester, app, second);
+      _expectDetailsCentered(tester);
+      expectNothingScrolls(tester);
+    }
+  });
+
   testWidgets('#108 AC-19: at 2x text on a tall screen a 2-line description '
       'fits, centered', (tester) async {
-    await startTimerAt(tester, 10, movie: threeScares(first: _twoLines));
+    await startTimerAt(tester, 10, movie: threeScares(first: twoLines));
     await _resize(tester, const Size(390, 1400), textScale: 2);
 
     _expectDetailsCentered(tester);
     expectNothingScrolls(tester);
   });
 
-  for (final (physicalHeight, pixelRatio) in [(2286, 2.5), (2740, 3.0)]) {
-    testWidgets('#108: on a tall screen $physicalHeight px high at '
-        '${pixelRatio}x, a fractional height leaves nothing to scroll', (
-      tester,
-    ) async {
-      await startTimerAt(tester, 10, spoilerFree: true);
-      await _resize(
+  for (final spoilerFree in [false, true]) {
+    for (final (physicalHeight, pixelRatio) in [(2286, 2.5), (2740, 3.0)]) {
+      testWidgets('#108, #460 AC-14: spoiler-free ${spoilerFree ? 'on' : 'off'}'
+          ' on a screen $physicalHeight px high at ${pixelRatio}x, a '
+          'fractional height leaves nothing to scroll and no fade', (
         tester,
-        Size(390, physicalHeight / pixelRatio),
-        pixelRatio: pixelRatio,
-      );
+      ) async {
+        await startTimerAt(
+          tester,
+          10,
+          movie: threeScares(first: twoLines),
+          spoilerFree: spoilerFree,
+        );
+        await _resize(
+          tester,
+          Size(390, physicalHeight / pixelRatio),
+          pixelRatio: pixelRatio,
+        );
 
-      _expectDetailsCentered(tester);
-      expectNothingScrolls(tester);
-    });
+        expectNothingScrolls(tester);
+        expectDialFits(tester);
+      });
+    }
   }
 
-  testWidgets('#108: with iPhone insets a 1-line description fits and a '
-      '2-line one shows without scrolling', (tester) async {
+  testWidgets('#108: with iPhone insets 1- and 2-line descriptions fit', (
+    tester,
+  ) async {
     fakeSystemInsets(tester, top: 47, homeIndicator: 34);
     final app = await startTimerAt(tester, 10, movie: _mixedLengths);
     await _resize(tester, mockupSize);
-    expectNothingScrolls(tester);
+    expectDialFits(tester);
 
     await tickToSecond(tester, app, 40);
 
-    final details = _details(tester);
-    expect(details.top, greaterThan(_ring(tester).bottom));
-    expect(details.bottom, lessThan(tester.getRect(bottomBlock).top));
+    expectDialFits(tester);
   });
 
   for (final spoilerFree in [false, true]) {
@@ -165,7 +185,7 @@ void main() {
       await _resize(tester, phone);
 
       expectRingAndControlsShow(tester);
-      final icon = tester.getRect(detailsIcon);
+      final icon = tester.getRect(typeIcon);
       expect(tester.getRect(topBlock).intersect(icon), icon);
     });
   }
@@ -178,8 +198,10 @@ void main() {
       final header = tester.getRect(find.byType(ScreenHeader));
       final controls = tester.getRect(bottomBlock);
       final ring = _ring(tester);
+      final description = find.text(sixLines);
       expect(ring.size, const Size.square(AppSizes.timerRingMin));
-      expect(_details(tester).top - ring.bottom, AppSpacing.xs);
+      expect(_details(tester).top, ring.bottom);
+      expect(tester.getRect(description).top - ring.bottom, AppSpacing.xs);
 
       final position = topBlockPosition(tester)
         ..jumpTo(topBlockPosition(tester).maxScrollExtent);
@@ -187,7 +209,6 @@ void main() {
 
       expect(position.pixels, greaterThan(0));
       expect(_ring(tester), ring.translate(0, -position.pixels));
-      final description = find.text(sixLines);
       final area = tester.getRect(topBlock);
       expect(
         tester.getRect(description).bottom,
@@ -201,8 +222,8 @@ void main() {
     });
   }
 
-  testWidgets('#108 AC-23: scrolled to the end, a shorter or blank next '
-      'description keeps the scroll in range', (tester) async {
+  testWidgets('#108 AC-23, #460 AC-8: scrolled to the end, a shorter or blank '
+      'next description keeps the scroll in range', (tester) async {
     final app = await startTimerAt(
       tester,
       10,

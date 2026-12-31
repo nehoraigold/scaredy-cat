@@ -27,7 +27,10 @@ final class TimerDialGeometry {
       ),
     );
     final free = space.height - ring;
-    final above = max(_minGap, min(free / 2, (free - kept).floorToDouble()));
+    final above = max(
+      _gapAbove(free),
+      min(free / 2, (free - kept).floorToDouble()),
+    );
     return TimerDialGeometry._(
       above: above,
       ring: ring,
@@ -36,6 +39,11 @@ final class TimerDialGeometry {
   }
 
   static const double _minGap = AppSpacing.md;
+
+  /// The least space over the ring. It gives way when that alone lets the
+  /// smallest ring fit, so nothing scrolls just to show an empty gap.
+  static double _gapAbove(double free) =>
+      free < 0 ? _minGap : min(_minGap, free.floorToDouble());
 
   /// The space over the ring.
   final double above;
