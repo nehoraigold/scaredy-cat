@@ -16,7 +16,7 @@ abstract class StoredChoice<T extends Object> extends ChangeNotifier {
   T? _choice;
   Future<void>? _loading;
 
-  // Counts calls to choose, so a load or a failed save that finishes late
+  // Counts calls to choose and keep, so a load or a failed save that finishes late
   // can tell that a newer choice was made and leave it alone.
   int _choiceCount = 0;
 
@@ -51,6 +51,19 @@ abstract class StoredChoice<T extends Object> extends ChangeNotifier {
     } on PreferenceWriteFailure {
       if (_choiceCount == count) _apply(previous);
       rethrow;
+    }
+  }
+
+  /// [choose] for a choice that isn't a setting: when saving fails, [value]
+  /// still applies until the app closes, and nothing is thrown.
+  @protected
+  Future<void> keep(T value) async {
+    _choiceCount++;
+    _apply(value);
+    try {
+      await _save(value);
+    } on PreferenceWriteFailure {
+      return;
     }
   }
 

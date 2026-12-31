@@ -14,7 +14,11 @@ final _arrows = Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           for (final offset in [-5, 5])
-            SkipButton(offset: seconds(offset), onPressed: onPressed),
+            SkipButton(
+              offset: seconds(offset),
+              onPressed: onPressed,
+              onHold: () {},
+            ),
         ],
       ),
   ],

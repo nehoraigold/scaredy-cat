@@ -49,8 +49,16 @@ final _surfaceHighControls = <Type, Widget>{
     semanticLabel: 'Back',
     onPressed: () {},
   ),
-  SkipButton: SkipButton(offset: const Duration(seconds: 5), onPressed: () {}),
+  SkipButton: SkipButton(
+    offset: const Duration(seconds: 5),
+    onPressed: () {},
+    onHold: () {},
+  ),
 };
+
+/// Those that can also be held. Like a nested target, they show a press only
+/// once `kPressTimeout` has passed with no winner between tap and long press.
+const _holdableControls = {SkipButton};
 
 Color _glassPressed(WidgetTester tester, Finder fill) =>
     Theme.of(tester.element(fill)).colorScheme.surfaceContainerHighest;
@@ -84,6 +92,7 @@ void main() {
         target: scope,
         fill: fill,
         full: _glassPressed(tester, fill),
+        nested: _holdableControls.contains(type),
       );
     });
   }

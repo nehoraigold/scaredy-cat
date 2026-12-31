@@ -5,6 +5,8 @@ import 'package:provider/single_child_widget.dart';
 import 'package:scaredy_cat/application/movies/movie_search.dart';
 import 'package:scaredy_cat/application/movies/movie_selection.dart';
 import 'package:scaredy_cat/application/movies/movie_sort_filter.dart';
+import 'package:scaredy_cat/application/playback/back_skip_preference.dart';
+import 'package:scaredy_cat/application/playback/forward_skip_preference.dart';
 import 'package:scaredy_cat/application/playback/playback_controller.dart';
 import 'package:scaredy_cat/application/playback/playback_drag_controller.dart';
 import 'package:scaredy_cat/application/warnings/preferred_scare_warnings.dart';
@@ -95,6 +97,12 @@ Future<PlaybackController> pumpInMaterialApp(
         Provider<ScareVisibility>.value(value: scareVisibility),
         ChangeNotifierProvider(create: (_) => MovieSortFilter()),
         _movieResults(movies),
+        ChangeNotifierProvider(
+          create: (_) => BackSkipPreference(InMemoryPreferenceStore()),
+        ),
+        ChangeNotifierProvider(
+          create: (_) => ForwardSkipPreference(InMemoryPreferenceStore()),
+        ),
         ChangeNotifierProvider(
           create: (_) => WarningTestResultPreference(InMemoryPreferenceStore()),
         ),

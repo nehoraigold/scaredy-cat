@@ -35,6 +35,7 @@ Future<List<int>> _pump(
     SkipButton(
       offset: seconds(offset),
       onPressed: isEnabled ? () => taps.add(offset) : null,
+      onHold: () {},
     ),
   );
   return taps;
@@ -142,7 +143,7 @@ void main() {
       final fill = pressedFillIn(_button);
 
       final press = await tester.press(_button);
-      await tester.pump();
+      await tester.pump(kPressTimeout);
       expect(
         paintedFillColor(tester, fill),
         AppColorScheme.dark.surfaceContainerHighest,

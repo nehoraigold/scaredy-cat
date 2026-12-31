@@ -74,7 +74,7 @@ void main() {
     });
   });
 
-  test('#188 E-8: a failed dismiss stays dismissed for this run, unsaved, '
+  test('#188 E-8, #403 AC-19: a failed dismiss stays dismissed for this run, unsaved, '
       'and throws nothing', () async {
     final dismissal = await _loadedDismissal(store);
     store.failWrites = true;
@@ -82,7 +82,6 @@ void main() {
     await dismissal.dismiss();
 
     expect(dismissal.isDismissed, isTrue);
-    expect(dismissal.choice, isNull);
     expect(store.containsKey(WarningTestOfferDismissal.key), isFalse);
     store.failWrites = false;
     expect((await _loadedDismissal(store)).isDismissed, isFalse);

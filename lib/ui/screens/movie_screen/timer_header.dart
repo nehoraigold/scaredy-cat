@@ -30,6 +30,10 @@ class TimerHeader extends StatefulWidget {
   /// Called when End movie is tapped. Null shows no menu (a finished movie).
   final VoidCallback? onEndMovie;
 
+  /// The tap group of "<", the menu and the step picker, so a tap on one of
+  /// them isn't consumed as a tap outside another.
+  static const Object tapGroup = #timerTapGroup;
+
   @override
   State<TimerHeader> createState() => _TimerHeaderState();
 }
@@ -46,9 +50,6 @@ class _TimerHeaderState extends State<TimerHeader>
     curve: AppMotion.standard,
   );
   var _isOpen = false;
-
-  /// "<" shares the menu's tap group, so a tap on it isn't consumed.
-  final _menuGroup = Object();
 
   @override
   void didUpdateWidget(TimerHeader oldWidget) {
@@ -73,10 +74,9 @@ class _TimerHeaderState extends State<TimerHeader>
     unawaited(isOpen ? _controller.forward() : _controller.reverse());
   }
 
-  // "<" leaves in one tap even while PopScope holds system Back to close the
-  // open menu first.
-  void _back() =>
-      _isOpen ? Navigator.pop(context) : unawaited(Navigator.maybePop(context));
+  // "<" leaves in one tap even while a PopScope holds system Back to close the
+  // open menu or step picker first.
+  void _back() => Navigator.pop(context);
 
   @override
   Widget build(BuildContext context) => PopScope(
@@ -100,7 +100,7 @@ class _TimerHeaderState extends State<TimerHeader>
         ? null
         : const SizedBox.square(dimension: AppSizes.backButton),
     onBack: _back,
-    wrapBack: (back) => TapRegion(groupId: _menuGroup, child: back),
+    wrapBack: (back) => TapRegion(groupId: TimerHeader.tapGroup, child: back),
     wrapTitle: (title) => EndFadeMask(
       progress: _openness,
       inset: _maskInset,
@@ -118,7 +118,7 @@ class _TimerHeaderState extends State<TimerHeader>
     final onEndMovie = widget.onEndMovie;
     if (onEndMovie == null) return const SizedBox.shrink();
     return TapRegion(
-      groupId: _menuGroup,
+      groupId: TimerHeader.tapGroup,
       enabled: _isOpen,
       consumeOutsideTaps: true,
       onTapOutside: (_) => _setOpen(isOpen: false),

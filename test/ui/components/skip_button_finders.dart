@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:scaredy_cat/domain/playback/skip_amount.dart';
 import 'package:scaredy_cat/ui/components/skip_button.dart';
-import 'package:scaredy_cat/ui/screens/movie_screen/movie_timer_controls.dart';
 
 /// The arrows on the timer that move it back and forward.
 final skipBack = find.byWidgetPredicate(
@@ -28,7 +28,7 @@ List<bool> skipStates(WidgetTester tester) => [
 /// Moves the timer by [seconds], a multiple of the arrows' step, with quick
 /// taps on one arrow, one frame apart.
 Future<void> skipBy(WidgetTester tester, int seconds) async {
-  final step = MovieTimerControls.skip.inSeconds;
+  final step = SkipAmount.standard.duration.inSeconds;
   assert(seconds % step == 0, '$seconds is not a whole number of taps');
   for (var tap = 0; tap < seconds.abs() ~/ step; tap++) {
     await tester.tap(seconds < 0 ? skipBack : skipForward);

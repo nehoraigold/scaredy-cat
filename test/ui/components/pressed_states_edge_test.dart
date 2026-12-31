@@ -117,10 +117,14 @@ void main() {
   ) async {
     await pumpComponent(
       tester,
-      const Column(
+      Column(
         children: [
-          SecondaryActionButton(label: 'Off', onPressed: null),
-          SkipButton(offset: Duration(seconds: 5), onPressed: null),
+          const SecondaryActionButton(label: 'Off', onPressed: null),
+          SkipButton(
+            offset: const Duration(seconds: 5),
+            onPressed: null,
+            onHold: () {},
+          ),
         ],
       ),
     );
