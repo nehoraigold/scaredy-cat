@@ -141,7 +141,7 @@ The running session is saved only by SessionKeeper, through LatestSessionSave an
 
 A saved session is resolved once per launch, only by SessionRestorer, after the movie list, the lead time and the scare filter have loaded; until then nothing cancels a playing session's pending warnings and the Movies tab keeps its loading view. It restores playback before it selects the movie, so the saved session is never removed on the way (why: #402).
 
-Section headings are sentence case through SectionHeading; other upper-case text uses CapsText, the one place that upper-cases visible text and keeps the written text as the semantics label (why: #115, #199).
+Section headings are sentence case through SectionHeading, and nothing in lib/ upper-cases text, because screen readers may spell capitals out (why: #115, #199, #399).
 
 Full-screen loading, error and empty states are built with StatusView, and movie-load failure copy lives only in MovieLoadFailureMessage (why: #107).
 
