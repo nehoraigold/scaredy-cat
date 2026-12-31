@@ -4,7 +4,7 @@ enum Layer {
   data('data'),
   application('application'),
   ui('ui'),
-  compositionRoot('app');
+  compositionRoot('composition_root');
 
   const Layer(this.folder);
 

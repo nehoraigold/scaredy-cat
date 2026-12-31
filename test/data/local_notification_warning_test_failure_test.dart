@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/data/no_background_warnings.dart';
+import 'package:scaredy_cat/data/warnings/no_background_warnings.dart';
 import 'package:scaredy_cat/domain/background_warning_access.dart';
 import 'package:scaredy_cat/domain/warning_test_failure.dart';
 

@@ -37,38 +37,50 @@ void main() {
   });
 
   test('AC-6: a domain file may not import any other layer', () {
-    for (final folder in ['data', 'application', 'ui', 'app']) {
+    for (final folder in ['data', 'application', 'ui', 'composition_root']) {
       expectFails('domain/a.dart', '$_own/$folder/x.dart');
     }
     expectPasses('domain/a.dart', '$_own/domain/x.dart');
   });
 
-  test('AC-7: application may import domain, not data, ui or app', () {
-    for (final folder in ['data', 'ui', 'app']) {
+  test('AC-7: application may import domain, not data, ui or '
+      'composition_root', () {
+    for (final folder in ['data', 'ui', 'composition_root']) {
       expectFails('application/a.dart', '$_own/$folder/x.dart');
     }
     expectPasses('application/a.dart', '$_own/domain/x.dart');
   });
 
-  test('AC-8: ui may import application and domain, not data or app', () {
-    for (final folder in ['data', 'app']) {
+  test('AC-8: ui may import application and domain, not data or '
+      'composition_root', () {
+    for (final folder in ['data', 'composition_root']) {
       expectFails('ui/a.dart', '$_own/$folder/x.dart');
     }
     expectPasses('ui/a.dart', '$_own/application/x.dart');
     expectPasses('ui/a.dart', '$_own/domain/x.dart');
   });
 
-  test('AC-9: data may import domain, not application, ui or app', () {
-    for (final folder in ['application', 'ui', 'app']) {
+  test('AC-9: data may import domain, not application, ui or '
+      'composition_root', () {
+    for (final folder in ['application', 'ui', 'composition_root']) {
       expectFails('data/a.dart', '$_own/$folder/x.dart');
     }
     expectPasses('data/a.dart', '$_own/domain/x.dart');
   });
 
-  test('AC-10: main.dart and app/ may import every layer', () {
-    for (final folder in ['domain', 'data', 'application', 'ui', 'app']) {
+  test('AC-10, #457 AC-4: main.dart and composition_root/ may import every '
+      'layer', () {
+    // A file outside every layer has no rules, so it would pass too.
+    expect(Layer.ofPath('composition_root/a.dart'), Layer.compositionRoot);
+    for (final folder in [
+      'domain',
+      'data',
+      'application',
+      'ui',
+      'composition_root',
+    ]) {
       expectPasses('main.dart', '$_own/$folder/x.dart');
-      expectPasses('app/a.dart', '$_own/$folder/x.dart');
+      expectPasses('composition_root/a.dart', '$_own/$folder/x.dart');
     }
     expectPasses('main.dart', 'package:http/http.dart');
   });
@@ -87,6 +99,23 @@ void main() {
     expect(problems, contains(exportProblem));
   });
 
+  test('#457 AC-6: a file in a data topic folder follows the data rules', () {
+    const nested = 'data/movies/a.dart';
+    for (final folder in ['application', 'ui', 'composition_root']) {
+      expectFails(nested, '$_own/$folder/x.dart');
+    }
+    expectFails(nested, 'package:material_ui/material_ui.dart');
+    final relative = problemsOf(nested, '../../ui/x.dart');
+    expect(relative.single, contains('$_own/ui/x.dart'));
+    expectPasses(nested, '$_own/domain/x.dart');
+  });
+
+  test('#457 AC-6: other layers may not import from a data topic folder', () {
+    for (final folder in ['domain', 'application', 'ui']) {
+      expectFails('$folder/a.dart', '$_own/data/movies/x.dart');
+    }
+  });
+
   test('AC-36 (#141): application imports at most flutter/foundation', () {
     expectPasses('application/a.dart', 'package:flutter/foundation.dart');
     expectFails('application/a.dart', 'package:flutter/widgets.dart');
@@ -101,7 +130,8 @@ void main() {
     expectFails('data/a.dart', 'package:flutter/material.dart');
   });
 
-  test('AC-36 (#141): only data and app/ use the notification plugin', () {
+  test('AC-36 (#141): only data and composition_root/ use the notification '
+      'plugin', () {
     const plugin =
         'package:flutter_local_notifications/'
         'flutter_local_notifications.dart';
@@ -111,7 +141,7 @@ void main() {
       expectFails('$folder/a.dart', timezone);
     }
     expectPasses('data/a.dart', plugin);
-    expectPasses('app/a.dart', plugin);
+    expectPasses('composition_root/a.dart', plugin);
   });
 
   test('AC-12: single- and double-quoted directives are both parsed', () {

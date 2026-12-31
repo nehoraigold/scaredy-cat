@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/data/bundled_movie_reader.dart';
+import 'package:scaredy_cat/data/movies/bundled_movie_reader.dart';
 import 'package:scaredy_cat/domain/movie_load_failure.dart';
 
 import '../fakes/fake_asset_bundle.dart';

@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:scaredy_cat/data/movie_json_decoder.dart';
+import 'package:scaredy_cat/data/movies/movie_json_decoder.dart';
 
 import 'movie_catalog.dart';
 

@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
-import 'package:scaredy_cat/data/backend_uri.dart';
-import 'package:scaredy_cat/data/movie_api_v1.dart';
+import 'package:scaredy_cat/data/movies/backend_uri.dart';
+import 'package:scaredy_cat/data/movies/movie_api_v1.dart';
 
 import '../fakes/mock_backend.dart';
 import '../fakes/movie_payloads.dart';

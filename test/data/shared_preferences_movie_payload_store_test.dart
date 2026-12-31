@@ -1,6 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/data/shared_preferences_movie_payload_store.dart';
+import 'package:scaredy_cat/data/movies/shared_preferences_movie_payload_store.dart';
 import 'package:scaredy_cat/domain/movie_payload_store_failure.dart';
 import 'package:scaredy_cat/domain/stored_movie_payload.dart';
 import 'package:shared_preferences/shared_preferences.dart';

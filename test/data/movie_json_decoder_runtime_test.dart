@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/data/movie_json_decoder.dart';
+import 'package:scaredy_cat/data/movies/movie_json_decoder.dart';
 import 'package:scaredy_cat/domain/movie.dart';
 
 import '../fakes/movie_payloads.dart';

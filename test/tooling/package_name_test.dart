@@ -44,8 +44,12 @@ void main() {
   });
 
   test('AC-7: ScaredyCatApp replaces the old app class and file', () {
-    expect(File('lib/app/$_oldPackage.dart').existsSync(), isFalse);
-    final source = File('lib/app/scaredy_cat_app.dart').readAsStringSync();
+    expect(
+      File('lib/composition_root/$_oldPackage.dart').existsSync(),
+      isFalse,
+    );
+    final source = File('lib/composition_root/scaredy_cat_app.dart')
+        .readAsStringSync();
     expect(source, contains('class ScaredyCatApp '));
     expect(source, isNot(contains(_oldClass)));
   });

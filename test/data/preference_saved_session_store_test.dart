@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/data/preference_saved_session_store.dart';
+import 'package:scaredy_cat/data/playback/preference_saved_session_store.dart';
 import 'package:scaredy_cat/domain/saved_session_store_failure.dart';
 
 import '../fakes/in_memory_preference_store.dart';

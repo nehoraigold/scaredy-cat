@@ -2,7 +2,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/data/jump_scare_notification.dart';
+import 'package:scaredy_cat/data/warnings/jump_scare_notification.dart';
 
 import 'silent_wav_check.dart';
 

@@ -1,6 +1,6 @@
 import 'dart:typed_data';
 
-import 'package:scaredy_cat/data/movie_list_decoder.dart';
+import 'package:scaredy_cat/data/movies/movie_list_decoder.dart';
 import 'package:scaredy_cat/domain/movie.dart';
 import 'package:scaredy_cat/domain/movie_load_failure.dart';
 

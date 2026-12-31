@@ -14,7 +14,7 @@ The goal is code that is **modular, encapsulated, easy to change, readable and t
 - **Open/closed.** Extend behavior by adding implementations, not by editing `switch`/`if` chains. Example: a new alert type is a new `JumpScareAlert` implementation.
 - **Liskov substitution.** Every implementation honors its interface's contract. Fakes in tests behave like the real thing.
 - **Interface segregation.** Keep interfaces small and client-specific. Prefer `MovieReader` over a `MovieRepository` with fifteen methods.
-- **Dependency inversion.** High-level code depends on abstractions. Concrete implementations are created only in the composition root (`lib/main.dart` or `lib/app/`) and passed in through constructors.
+- **Dependency inversion.** High-level code depends on abstractions. Concrete implementations are created only in the composition root (`lib/main.dart` or `lib/composition_root/`) and passed in through constructors.
 
 ### Interface-first
 
@@ -69,7 +69,7 @@ The lint baseline is `flutter_lints` 6 (`lints` 6.x `recommended` plus the Flutt
 | `AnimatedSize` built only by `ReducibleAnimatedSize` | `test/design_token_rules_test.dart` |
 | No InkWell or ink highlight outside `SilentTapTarget` | `test/ui/components/pressed_state_rules_test.dart` |
 | Tests build movies only through `buildMovie` | `test/movie_builder_rules_test.dart` |
-| Only `lib/app/` and `lib/ui/settings/` use `SpoilerFreePreference` | `test/architecture/scare_visibility_rules_test.dart` |
+| Only `lib/composition_root/` and `lib/ui/settings/` use `SpoilerFreePreference` | `test/architecture/scare_visibility_rules_test.dart` |
 | **Review only** | SOLID, function size, naming quality, *why*-not-*what* comments, no magic values, thin widgets |
 
 Rules left out on purpose:
@@ -84,9 +84,9 @@ Rules left out on purpose:
 ```
 lib/
   main.dart              # entry point: runs the app ScaredyCatAppFactory builds from StartupInputs.fromPlatform()
-  app/                   # composition root: builds the object graph (ScaredyCatAppFactory); may import every layer
+  composition_root/      # builds the object graph (ScaredyCatAppFactory); may import every layer
   domain/                # pure Dart: models, interfaces (ports), business rules. No Flutter, no http.
-  data/                  # implements domain interfaces: HTTP, JSON mapping, storage
+  data/                  # implements domain interfaces: HTTP, JSON mapping, storage. One folder per topic.
   application/           # state holders (ChangeNotifier) that orchestrate domain interfaces
   ui/
     theme/               # design tokens and ThemeData. Owned by the designer.
@@ -98,7 +98,11 @@ lib/
 
 **Dependency rule:** `ui → application → domain ← data`. Nothing imports from `ui`. `domain` imports nothing from the other layers. A violation is a blocking review comment.
 
-test/architecture_test.dart enforces the dependency rule and a 150-line limit on every lib/ file; lib/ holds only domain/, data/, application/, ui/, app/ and main.dart, and only app/ and main.dart may import every layer (why: #18).
+test/architecture_test.dart enforces the dependency rule and a 150-line limit on every lib/ file; lib/ holds only domain/, data/, application/, ui/, composition_root/ and main.dart, and only composition_root/ and main.dart may import every layer (why: #18).
+
+lib/data/ has one folder per topic, named for what it holds (such as movies/ or warnings/), never shared/ or utils/, and a topic has the same folder name in every layer that has it (why: #457).
+
+A lib/ folder that directly holds more than about 20 Dart files is a cue for the architect to consider reorganizing it, not a hard limit (why: #457).
 
 Screens below the shell open as routes pushed on the root `Navigator`, never by swapping widgets in place, and bottom-navigation tabs are a list of `AppDestination`s, never a `switch` (why: #20).
 Screens are pushed only as ScreenSlideRoute, never MaterialPageRoute: it owns the push transition, its reduce-motion durations and the iOS edge swipe (EdgeSwipeBack), and a screen that hands over to the one below pops with ScreenSlideRoute.popInPlace (why: #229). Only a timer restored at launch cuts in (cutsIn) (why: #402).
@@ -107,7 +111,7 @@ Every bottom-navigation tab stays mounted in SwipeableTabPages, Offstage and wit
 
 State holders in `application/` are `ChangeNotifier`s exposed with `provider`, and get their dependencies through constructors (why: #2).
 
-An application class that reads another state holder takes a narrow Listenable interface that lives beside it in application/, never the concrete class; when the concrete class can't implement it, an adapter in lib/app/ does (why: #338).
+An application class that reads another state holder takes a narrow Listenable interface that lives beside it in application/, never the concrete class; when the concrete class can't implement it, an adapter in lib/composition_root/ does (why: #338).
 
 Widgets in lib/ui/components/ take data and callbacks through their constructors and never read providers; only screens, NowPlayingSlot, MovieSearchDock, MovieSearchButton, ReduceMotionOverride, and the setting rows and area summaries in lib/ui/settings/ read state holders (why: #51, #70, #71, #200, #225, #247).
 
@@ -119,7 +123,7 @@ A setting's state holder extends StoredChoice with its PreferenceFormat, the one
 
 A setting's "follow the default" option (such as Auto) is stored as no value, through StoredChoice.choose(value: null) and PreferenceStore.remove, never as a third stored value, so earlier choices load unchanged (why: #305).
 
-What a screen may reveal about jump scares comes only from ScareVisibility, one value per screen with a flag for each thing it can hide; spoiler-free on and off are its two presets, it is the spoiler-free one until the saved choice is read, and only lib/app/ and lib/ui/settings/ use SpoilerFreePreference, so no screen or component checks the mode (why: #422).
+What a screen may reveal about jump scares comes only from ScareVisibility, one value per screen with a flag for each thing it can hide; spoiler-free on and off are its two presets, it is the spoiler-free one until the saved choice is read, and only lib/composition_root/ and lib/ui/settings/ use SpoilerFreePreference, so no screen or component checks the mode (why: #422).
 
 A movie's content labels are optional and about the whole movie: the decoder skips categories the app doesn't know, an empty set means unlabeled, and nothing in the app says or implies that a movie lacks something (why: #394).
 
@@ -278,7 +282,7 @@ Build mode is build-time configuration parsed only by BuildModeDefine: BUILD_MOD
 
 ```mermaid
 flowchart TB
-    main[main.dart and app/<br/>composition root]
+    main[main.dart and composition_root/<br/>composition root]
     subgraph ui[ui]
         screens[screens/]
         components[components/]

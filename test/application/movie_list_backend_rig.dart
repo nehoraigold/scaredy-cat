@@ -1,9 +1,9 @@
 import 'package:http/http.dart' as http;
 import 'package:scaredy_cat/application/movie_list_controller.dart';
 import 'package:scaredy_cat/application/movie_list_state.dart';
-import 'package:scaredy_cat/data/current_movie_payload.dart';
-import 'package:scaredy_cat/data/stored_movie_download_cache.dart';
-import 'package:scaredy_cat/data/stored_movie_list_reader.dart';
+import 'package:scaredy_cat/data/movies/current_movie_payload.dart';
+import 'package:scaredy_cat/data/movies/stored_movie_download_cache.dart';
+import 'package:scaredy_cat/data/movies/stored_movie_list_reader.dart';
 
 import '../fakes/fake_wall_clock.dart';
 import '../fakes/in_memory_movie_payload_store.dart';

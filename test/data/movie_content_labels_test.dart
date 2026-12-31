@@ -1,10 +1,10 @@
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/data/current_movie_payload.dart';
-import 'package:scaredy_cat/data/movie_api_v1.dart';
-import 'package:scaredy_cat/data/stored_movie_download_cache.dart';
-import 'package:scaredy_cat/data/stored_movie_list_reader.dart';
+import 'package:scaredy_cat/data/movies/current_movie_payload.dart';
+import 'package:scaredy_cat/data/movies/movie_api_v1.dart';
+import 'package:scaredy_cat/data/movies/stored_movie_download_cache.dart';
+import 'package:scaredy_cat/data/movies/stored_movie_list_reader.dart';
 import 'package:scaredy_cat/domain/content_label.dart';
 import 'package:scaredy_cat/domain/movie.dart';
 import 'package:scaredy_cat/domain/movie_load_failure.dart';

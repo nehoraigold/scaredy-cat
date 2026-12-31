@@ -1,6 +1,6 @@
 import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/data/async_one_shot_timer.dart';
+import 'package:scaredy_cat/data/playback/async_one_shot_timer.dart';
 
 const _delay = Duration(minutes: 1);
 

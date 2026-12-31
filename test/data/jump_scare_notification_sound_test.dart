@@ -1,6 +1,6 @@
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/data/jump_scare_notification.dart';
+import 'package:scaredy_cat/data/warnings/jump_scare_notification.dart';
 
 void main() {
   const darwin = JumpScareNotification.darwin;

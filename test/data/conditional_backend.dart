@@ -1,10 +1,10 @@
 import 'dart:typed_data';
 
 import 'package:http/http.dart' as http;
-import 'package:scaredy_cat/data/current_movie_payload.dart';
-import 'package:scaredy_cat/data/http_movie_reader.dart';
-import 'package:scaredy_cat/data/movie_api_v1.dart';
-import 'package:scaredy_cat/data/stored_movie_download_cache.dart';
+import 'package:scaredy_cat/data/movies/current_movie_payload.dart';
+import 'package:scaredy_cat/data/movies/http_movie_reader.dart';
+import 'package:scaredy_cat/data/movies/movie_api_v1.dart';
+import 'package:scaredy_cat/data/movies/stored_movie_download_cache.dart';
 import 'package:scaredy_cat/domain/stored_movie_payload.dart';
 
 import '../fakes/fake_wall_clock.dart';

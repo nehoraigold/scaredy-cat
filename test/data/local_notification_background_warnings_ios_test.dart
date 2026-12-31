@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/data/jump_scare_notification.dart';
+import 'package:scaredy_cat/data/warnings/jump_scare_notification.dart';
 
 import 'notification_rig.dart';
 

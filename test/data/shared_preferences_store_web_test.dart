@@ -5,7 +5,7 @@ import 'dart:js_interop';
 import 'dart:js_interop_unsafe';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/data/shared_preferences_store.dart';
+import 'package:scaredy_cat/data/storage/shared_preferences_store.dart';
 import 'package:scaredy_cat/domain/preference_store_failure.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shared_preferences_web/shared_preferences_web.dart';

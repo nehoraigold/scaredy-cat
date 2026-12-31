@@ -6,7 +6,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:scaredy_cat/application/movie_list_controller.dart';
 import 'package:scaredy_cat/application/movie_list_state.dart';
-import 'package:scaredy_cat/data/http_movie_reader.dart';
+import 'package:scaredy_cat/data/movies/http_movie_reader.dart';
 import 'package:scaredy_cat/domain/movie_load_failure.dart';
 
 import '../fakes/fake_saved_movie_list_reader.dart';

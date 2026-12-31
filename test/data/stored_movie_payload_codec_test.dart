@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/data/stored_movie_payload_codec.dart';
+import 'package:scaredy_cat/data/movies/stored_movie_payload_codec.dart';
 import 'package:scaredy_cat/domain/stored_movie_payload.dart';
 
 void main() {

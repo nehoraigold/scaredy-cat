@@ -25,7 +25,7 @@ void main() {
         )
         .map((entry) => entry.key);
 
-    expect(readers, ['lib/app/startup_inputs.dart']);
+    expect(readers, ['lib/composition_root/startup_inputs.dart']);
   });
 
   test('AC-12 (#355): only the factory checks the platform for background '
@@ -40,9 +40,9 @@ void main() {
         )
         .map((entry) => entry.key);
 
-    expect(checkers, ['lib/app/background_warnings_factory.dart']);
+    expect(checkers, ['lib/composition_root/background_warnings_factory.dart']);
     expect(
-      sources['lib/app/background_warnings_factory.dart'],
+      sources['lib/composition_root/background_warnings_factory.dart'],
       contains('WarningRouting.destination('),
     );
   });

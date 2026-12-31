@@ -1,6 +1,6 @@
 import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/data/sleep_aware_stopwatch.dart';
+import 'package:scaredy_cat/data/playback/sleep_aware_stopwatch.dart';
 
 import '../fakes/fake_device_time.dart';
 

@@ -6,7 +6,7 @@ Owner: **qa-engineer**.
 
 | Level | What it covers | Location | Tools |
 |---|---|---|---|
-| Unit | Domain rules, parsing, state holders (with fake clock and haptics) | `test/domain`, `test/data`, `test/application`, `test/app` | `flutter_test` |
+| Unit | Domain rules, parsing, state holders (with fake clock and haptics) | `test/domain`, `test/data`, `test/application`, `test/composition_root` | `flutter_test` |
 | Widget | A screen or component reacting to state and user input | `test/ui` | `flutter_test` |
 | Golden | The visual appearance of every screen and component state | `test/ui/golden/**` | `matchesGoldenFile` |
 | Integration | Critical end-to-end flows (pick a movie → watch → haptic fires) | `integration_test/` | `integration_test` (later) |
