@@ -13,9 +13,6 @@ class ScrollEdgeFade extends StatelessWidget {
   final double extent;
   final Widget child;
 
-  /// The most of the height one fade may take, so the two never overlap.
-  static const _maxFraction = 0.5;
-
   // The mask stays even with nothing to fade: adding it later would rebuild
   // the scroll view and lose its position.
   @override
@@ -31,7 +28,7 @@ class ScrollEdgeFade extends StatelessWidget {
     child: child,
   );
 
-  double _fraction(double hidden, double height) => height <= 0
-      ? 0
-      : math.min(math.min(hidden, extent) / height, _maxFraction);
+  // At most half the height, so the two fades never overlap.
+  double _fraction(double hidden, double height) =>
+      height <= 0 ? 0 : math.min(math.min(hidden, extent), height / 2) / height;
 }
