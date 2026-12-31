@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/bottom_fade.dart';
+import 'package:scaredy_cat/ui/components/keyboard_visibility.dart';
 import 'package:scaredy_cat/ui/components/screen_background.dart';
 import 'package:scaredy_cat/ui/navigation/app_destination.dart';
 import 'package:scaredy_cat/ui/navigation/floating_bottom_bar.dart';
@@ -62,20 +63,22 @@ class _AppShellState extends State<AppShell>
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      extendBody: true,
-      body: ScreenBackground(
-        child: Stack(
-          fit: StackFit.expand,
-          children: [_body(context), const BottomFade()],
+    return KeyboardVisibility(
+      child: Scaffold(
+        extendBody: true,
+        body: ScreenBackground(
+          child: Stack(
+            fit: StackFit.expand,
+            children: [_body(context), const BottomFade()],
+          ),
         ),
-      ),
-      bottomNavigationBar: FloatingBottomBar(
-        // Around the wrapper, not inside the bar, so a bar the wrapper is
-        // fading out keeps the selection it had.
-        child: ListenableBuilder(
-          listenable: _slide,
-          builder: (_, _) => widget.wrapBottomBar(_bottomBar()),
+        bottomNavigationBar: FloatingBottomBar(
+          // Around the wrapper, not inside the bar, so a bar the wrapper is
+          // fading out keeps the selection it had.
+          child: ListenableBuilder(
+            listenable: _slide,
+            builder: (_, _) => widget.wrapBottomBar(_bottomBar()),
+          ),
         ),
       ),
     );

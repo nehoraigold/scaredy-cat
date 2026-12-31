@@ -114,7 +114,7 @@ class MoviesScreen extends StatelessWidget {
     hasScrollBody: false,
     child: NoMoviesView(
       decade: results.applied.decade,
-      padding: _sides.copyWith(top: AppSpacing.statusTop, bottom: bottom),
+      insets: _sides.copyWith(bottom: bottom),
     ),
   );
 }

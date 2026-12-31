@@ -8,6 +8,7 @@ import 'package:scaredy_cat/ui/components/movie_load_error_view.dart';
 import 'package:scaredy_cat/ui/components/status_view.dart';
 import 'package:scaredy_cat/ui/screens/movies_screen.dart';
 import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
+import 'package:scaredy_cat/ui/theme/app_no_movies_layout.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 import 'package:scaredy_cat/ui/theme/app_typography.dart';
@@ -79,8 +80,8 @@ void main() {
     );
   });
 
-  testWidgets('AC-39: the empty Movies list puts the confused cat statusTop '
-      'below the header', (tester) async {
+  testWidgets('AC-39: the empty Movies list puts the confused cat '
+      'AppNoMoviesLayout.top below the header', (tester) async {
     await pumpInMaterialApp(tester, const MoviesScreen());
 
     final view = tester.widget<StatusView>(find.byType(StatusView));
@@ -89,7 +90,7 @@ void main() {
     expect(
       tester.getTopLeft(cat).dy -
           tester.getBottomLeft(find.byType(AppHeader)).dy,
-      AppSpacing.statusTop,
+      AppNoMoviesLayout.top,
     );
   });
 

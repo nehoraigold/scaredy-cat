@@ -20,6 +20,9 @@ import 'settings_screen_harness.dart';
 /// A phone tall enough to show every one of [SortFilterMovies.all] at once.
 const tallPhone = Size(390, 1100);
 
+/// The empty state's detail when no movie from the 2010s matches a search.
+const noMatchIn2010s = 'No movie from the 2010s matches.';
+
 final sortFilterButton = find.byType(SortFilterButton);
 final sortFilterSheet = find.byType(SortFilterSheet);
 final resetButton = find.text(SortFilterSheet.resetLabel);

@@ -6,6 +6,7 @@ import 'package:scaredy_cat/ui/components/app_header.dart';
 import 'package:scaredy_cat/ui/components/scaredy_cat_logo.dart';
 import 'package:scaredy_cat/ui/theme/app_color_scheme.dart';
 import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
+import 'package:scaredy_cat/ui/theme/app_no_movies_layout.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
@@ -36,7 +37,8 @@ void main() {
     expect(AppSpacing.rowEnd, 16);
     expect(AppSpacing.rowGap, 12);
     expect(AppSpacing.rowTextGap, 3);
-    expect(AppSpacing.statusTop, 110);
+    expect(AppNoMoviesLayout.top, 110);
+    expect(AppNoMoviesLayout.topKeyboardUp, 24);
     expect(AppSpacing.statusGap, 16);
     expect(AppSpacing.statusDetailGap, 8);
   });
