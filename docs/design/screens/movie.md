@@ -29,12 +29,12 @@ Part of the [design system](../../DESIGN.md), which has the rules for every scre
   The screen scrolls behind the now-playing bar over a scroll-aware `BottomFade` (`ScrollAwareBottomFade`): the bar area (the bar, its gaps and the bottom inset, so just the inset while no bar shows) plus however much of the list is still below the screen, up to `bottomFadeHeight`.
   So it's full while plenty of list remains, shrinks and grows back with the scroll over the last `bottomFadeHeight`, and at the end (or on a list that fits) covers only the bar area, where the last row ends `screenEdge` clear of it.
   And the bar sits where the tab bar sits on the tabs.
-  - `JumpScareTile`: an `ExpandableCardRow` `scareRowHeight` high counting the hairline above it (the mockup's rows are border-box), growing with text, `rowStart` in from both sides and `scareRowGap` between: the type's glyph at `scareIcon` (filled for major, an outline for minor and unknown; see Icons in the design system), the time (`scareTime`, white, tabular figures, never wrapped), the type label (`scareType`, `onSurfaceVariant`), and the chevron.
-    At large text the type moves under the time.
-    A tap shows the description (`rowDetail`, `onSurfaceVariant`) under the time, `rowStart + scareIcon + scareRowGap` in, `rowStart` from the end and bottom.
+  - `JumpScareTile`: an `ExpandableCardRow` `scareRowHeight` high counting the hairline above it (the mockup's rows are border-box), growing with text, `rowStart` in from both sides and `scareRowGap` between: the type's glyph at `scareIcon` (filled for major, an outline for minor and unknown; see Icons in the design system), the type label (`scareLead`, `onSurface`), the time (`scareMeta`, `onSurfaceVariant`, tabular figures, never wrapped), and the chevron.
+    At large text the time moves under the type.
+    A tap shows the description (`rowDetail`, `onSurfaceVariant`) under the type, `rowStart + scareIcon + scareRowGap` in, `rowStart` from the end and bottom.
     It stays hidden until tapped so the list never spoils the movie.
-    With spoiler-free on there is no time, the type label takes the time's look (`scareTime`, `onSurface`), and the description sits under it.
-    Screen readers hear the time and the type ("0:14:29, Minor"), or only the type with spoiler-free on.
+    With spoiler-free on there is no time, and nothing else differs (#498).
+    Screen readers hear the type and the time ("Minor, 0:14:29"), or only the type with spoiler-free on.
 - **Browsing mid-movie:** opening another movie never touches the timer.
   Its screen is the idle Movie layout with the now-playing bar.
   While a movie plays or is paused, Watch Movie there opens `SwitchMovieSheet` first; once it has finished, or when nothing plays, Watch Movie goes straight to Ready.

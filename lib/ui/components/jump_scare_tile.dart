@@ -22,7 +22,7 @@ class JumpScareTile extends StatelessWidget {
     final style = JumpScareTypeStyle.of(jumpScare.type);
     final time = showsTime ? formatDuration(jumpScare.time) : null;
     return ExpandableCardRow(
-      semanticsLabel: [?time, style.label].join(', '),
+      semanticsLabel: [style.label, ?time].join(', '),
       header: (chevron) =>
           JumpScareRow(style: style, time: time, trailing: chevron),
       body: _description(context),

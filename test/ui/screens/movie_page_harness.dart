@@ -38,9 +38,9 @@ final mixedMovie = buildMovie(
 
 /// [mixedMovie]'s rows in movie order, with and without their times.
 const mixedRowsWithTimes = [
-  ['0:00:30', 'Major'],
-  ['0:14:29', 'Minor'],
-  ['1:23:20', 'Unknown'],
+  ['Major', '0:00:30'],
+  ['Minor', '0:14:29'],
+  ['Unknown', '1:23:20'],
 ];
 const mixedRowsWithoutTimes = [
   ['Major'],
@@ -61,6 +61,12 @@ Movie movieWithScareCount(int count) => buildMovie(
 );
 
 final digits = RegExp(r'\d');
+
+/// Checks that screen readers hear no digit anywhere on the page.
+void expectNoDigitsHeard() {
+  expect(find.semantics.byLabel(digits), findsNothing);
+  expect(find.semantics.byValue(digits), findsNothing);
+}
 
 final scareRows = find.byType(JumpScareTile);
 
@@ -102,6 +108,15 @@ List<List<String?>> rowTexts(WidgetTester tester) => [
   for (final tile in tester.widgetList(scareRows).toList())
     textsIn(tester, find.byWidget(tile)),
 ];
+
+/// Checks that the built scare rows show exactly [rows], in order, and that
+/// screen readers hear each row's texts in the order shown.
+void expectRowsShownAndRead(WidgetTester tester, List<List<String>> rows) {
+  expect(rowTexts(tester), rows);
+  for (final row in rows) {
+    expect(find.semantics.byLabel(row.join(', ')), findsOne);
+  }
+}
 
 /// Checks the page as it opens with spoiler-free on: the level instead of
 /// counts, and a closed list. Offstage widgets count, so a page still in
