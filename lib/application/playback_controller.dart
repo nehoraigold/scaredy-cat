@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 
+import 'package:scaredy_cat/application/playback_moves.dart';
 import 'package:scaredy_cat/application/playback_readout.dart';
 import 'package:scaredy_cat/application/playback_session.dart';
 import 'package:scaredy_cat/application/playback_status.dart';
@@ -18,7 +19,7 @@ import 'package:scaredy_cat/domain/warned_scares.dart';
 
 /// Plays the selected movie, owns its clock, and decides when to warn.
 class PlaybackController extends ChangeNotifier
-    with PlaybackReadout
+    with PlaybackReadout, PlaybackMoves
     implements WarningPlayback, SessionPlayback, RestorablePlayback {
   PlaybackController({
     required this._selection,
@@ -41,6 +42,12 @@ class PlaybackController extends ChangeNotifier
   @override
   @protected
   PlaybackSession get session => _session;
+  @override
+  @protected
+  PlaybackClock get clock => _clock;
+  @override
+  @protected
+  ScareWarnings get warnings => _warnings;
   @override
   Movie? get movie => _session.movie;
   @override
@@ -69,29 +76,12 @@ class PlaybackController extends ChangeNotifier
   }
 
   void pause() {
-    if (!_clock.isRunning) return;
+    if (isHeld || !_clock.isRunning) return;
     _clock.pause();
     notifyListeners();
   }
 
   void toggle() => isPlaying ? pause() : start();
-
-  /// Moves playback by [offset] if allowed, clamped to the range, keeping
-  /// [isPlaying]; landing on the movie's end finishes it.
-  void adjustBy(Duration offset) {
-    if (!(offset.isNegative ? canMoveBack : canMoveForward)) return;
-    final target = _session.timeline.range.shift(_clock.elapsed, offset);
-    _clock.seekTo(target);
-    _session.checkUntil(target);
-    offset.isNegative
-        ? _warnings.movedBackTo(target)
-        : _warnings.movedForwardTo(target);
-    _finishIfOver(target);
-    // Before the check, so a scare whose notification this move cancels is
-    // the app's again and warns at once if it's within the lead.
-    notifyListeners();
-    if (_warnings.warnDueAt(target, warningSchedule)) notifyListeners();
-  }
 
   @override
   void leaveToNotifications(Set<Duration> scareTimes) {
@@ -124,17 +114,14 @@ class PlaybackController extends ChangeNotifier
   }
 
   // Alerts come before finishing, so a scare at the very end still warns.
+  // While held, only the display follows the clock.
   void _onTick(Duration _) {
     if (_session.isFinished) return;
     final now = _clock.elapsed;
     final secondChanged = _session.checkUntil(now);
-    final warned = _warnings.warnDueAt(now, warningSchedule);
-    _finishIfOver(now);
+    final warned = !isHeld && _warnings.warnDueAt(now, warningSchedule);
+    finishIfOver(now);
     if (warned || secondChanged || _session.isFinished) notifyListeners();
-  }
-
-  void _finishIfOver(Duration position) {
-    if (_session.finishIfOver(position)) _clock.pause();
   }
 
   @override

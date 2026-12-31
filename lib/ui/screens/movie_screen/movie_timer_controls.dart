@@ -1,12 +1,10 @@
-import 'dart:async';
-
-import 'package:flutter/semantics.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:scaredy_cat/application/playback_controller.dart';
 import 'package:scaredy_cat/domain/tap_feedback.dart';
 import 'package:scaredy_cat/ui/components/adjust_time_row.dart';
 import 'package:scaredy_cat/ui/components/playback_control.dart';
+import 'package:scaredy_cat/ui/screens/movie_screen/adjust_and_announce.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
 /// The timer's pinned bottom block: the adjust row above the play/pause
@@ -27,8 +25,10 @@ class MovieTimerControls extends StatelessWidget {
         AdjustTimeRow(
           canMoveBack: playback.canMoveBack,
           canMoveForward: playback.canMoveForward,
-          onAdjust: (offset) =>
-              _confirm(feedback, () => _adjust(context, offset)),
+          onAdjust: (offset) => _confirm(
+            feedback,
+            () => adjustAndAnnounce(context, playback, offset),
+          ),
         ),
         const SizedBox(height: AppSpacing.lg),
         Center(
@@ -45,16 +45,5 @@ class MovieTimerControls extends StatelessWidget {
   static void _confirm(TapFeedback feedback, VoidCallback action) {
     feedback.confirmTap();
     action();
-  }
-
-  void _adjust(BuildContext context, Duration offset) {
-    playback.adjustBy(offset);
-    unawaited(
-      SemanticsService.sendAnnouncement(
-        View.of(context),
-        AdjustTimeRow.movedTo(playback.elapsed),
-        Directionality.of(context),
-      ),
-    );
   }
 }

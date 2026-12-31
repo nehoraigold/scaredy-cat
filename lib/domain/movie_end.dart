@@ -19,6 +19,12 @@ final class MovieEnd {
     return time != null && elapsed >= time;
   }
 
+  /// [elapsed], but never past the end. Unchanged when the end is unknown.
+  Duration limit(Duration elapsed) {
+    final time = this.time;
+    return time != null && elapsed > time ? time : elapsed;
+  }
+
   /// The furthest point the timer can reach: the movie's end when known,
   /// otherwise the last jump scare.
   static Duration timelineEnd(Movie movie) =>

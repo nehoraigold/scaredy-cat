@@ -18,10 +18,13 @@ final class PlaybackRange {
   bool canMoveForward(Duration position) => position < end;
 
   /// [position] moved by [offset], clamped to zero..[end].
-  Duration shift(Duration position, Duration offset) {
-    final target = position + offset;
-    if (target < Duration.zero) return Duration.zero;
-    if (target > end) return end;
-    return target;
+  Duration shift(Duration position, Duration offset) =>
+      clamp(position + offset);
+
+  /// [position], or the nearer of zero and [end] when it's outside them.
+  Duration clamp(Duration position) {
+    if (position < Duration.zero) return Duration.zero;
+    if (position > end) return end;
+    return position;
   }
 }

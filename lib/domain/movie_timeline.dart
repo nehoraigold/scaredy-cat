@@ -31,4 +31,15 @@ final class MovieTimeline {
   final MovieEnd end;
   final ProgressSpan progressSpan;
   final PlaybackRange range;
+
+  /// Where a step of [offset] from [position] lands. Null at a stop, and when
+  /// the step would finish the movie.
+  Duration? stepFrom(Duration position, Duration offset) {
+    final canMove = offset.isNegative
+        ? range.canMoveBack(position)
+        : range.canMoveForward(position);
+    if (!canMove) return null;
+    final target = range.shift(position, offset);
+    return end.hasPassed(target) ? null : target;
+  }
 }

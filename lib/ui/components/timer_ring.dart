@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/domain/scare_mark.dart';
+import 'package:scaredy_cat/ui/components/progress_step.dart';
 import 'package:scaredy_cat/ui/components/timer_ring_painter.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
@@ -13,6 +14,8 @@ class TimerRing extends StatelessWidget {
     required this.isImminent,
     required this.semanticsValue,
     required this.child,
+    this.stepBack,
+    this.stepForward,
     this.marks = const [],
     this.aboveReadout,
     super.key,
@@ -28,6 +31,10 @@ class TimerRing extends StatelessWidget {
 
   /// What screen readers hear after [semanticsLabel].
   final String semanticsValue;
+
+  /// What a screen reader's decrease and increase do. Null when not offered.
+  final ProgressStep? stepBack;
+  final ProgressStep? stepForward;
 
   /// The jump scares drawn on the ring. Screen readers hear about them only
   /// through [semanticsValue].
@@ -62,6 +69,10 @@ class TimerRing extends StatelessWidget {
   Widget _ring() => Semantics(
     label: semanticsLabel,
     value: semanticsValue,
+    decreasedValue: stepBack?.value,
+    onDecrease: stepBack?.onStep,
+    increasedValue: stepForward?.value,
+    onIncrease: stepForward?.onStep,
     child: CustomPaint(
       painter: TimerRingPainter(
         progress: progress,

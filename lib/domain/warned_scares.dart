@@ -49,17 +49,19 @@ final class WarnedScares {
   /// so scares at or before it never warn.
   WarnedScares movedForwardTo(Duration position) => _atLeast(position);
 
-  /// After moving back to [position]: through = min(through, position +
-  /// lead), so scares whose warning point is after [position] warn again,
-  /// even those a notification already warned about.
+  /// After moving back to [position]: through = max(position, min(through,
+  /// position + lead)), so scares whose warning point is after [position] warn
+  /// again, even those a notification already warned about. After a hold
+  /// [through] can be before [position], and scares between them never warn.
   WarnedScares movedBackTo(Duration position, {required Duration lead}) {
     final limit = position + lead;
     final kept = byNotification.where((time) => time <= limit).toSet();
-    if (limit >= through && kept.length == byNotification.length) return this;
+    final keepsAll = kept.length == byNotification.length;
+    if (limit >= through && keepsAll) return _atLeast(position);
     return WarnedScares._(
       limit < through ? limit : through,
       Set.unmodifiable(kept),
-    );
+    )._atLeast(position);
   }
 
   /// Leaves the scares at exactly [scareTimes] to notifications, replacing
