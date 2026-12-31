@@ -4,11 +4,13 @@ import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/theme/app_gradients.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 
-/// The dark fade at the bottom of a screen, over the scrolling content and
-/// under the floating bottom bar, so the glass stays readable over bright
-/// rows. It never takes a tap.
+/// The dark fade over the bottom of scrolling content. Under the floating
+/// bottom bar it keeps the glass readable over bright rows. It never takes a
+/// tap.
 class BottomFade extends StatelessWidget {
-  const BottomFade({super.key}) : _barAreaOnly = false, contentBelow = 0;
+  const BottomFade({double height = AppSizes.bottomFadeHeight, super.key})
+    : _fixedHeight = height,
+      contentBelow = 0;
 
   /// Covers the bottom bar's area (the body's bottom padding under
   /// `Scaffold.extendBody`), grown by [contentBelow] up to
@@ -16,16 +18,16 @@ class BottomFade extends StatelessWidget {
   /// list is still below the screen, and shrinks to the bar area as the
   /// list's end scrolls in, where the last row ends clear of it.
   const BottomFade.barArea({super.key, this.contentBelow = 0})
-    : _barAreaOnly = true;
+    : _fixedHeight = null;
 
   /// How far the scrolling content still reaches below the screen.
   final double contentBelow;
 
-  final bool _barAreaOnly;
+  /// Null when the height follows the bar area and [contentBelow].
+  final double? _fixedHeight;
 
   // Read here, inside the body: only there does the padding include the bar.
-  double _height(BuildContext context) {
-    if (!_barAreaOnly) return AppSizes.bottomFadeHeight;
+  double _barAreaHeight(BuildContext context) {
     final barArea = MediaQuery.paddingOf(context).bottom;
     final grown = math.min(
       barArea + math.max(contentBelow, 0),
@@ -40,7 +42,7 @@ class BottomFade extends StatelessWidget {
     child: IgnorePointer(
       child: SizedBox(
         width: double.infinity,
-        height: _height(context),
+        height: _fixedHeight ?? _barAreaHeight(context),
         child: const DecoratedBox(
           decoration: BoxDecoration(gradient: AppGradients.bottomFade),
         ),

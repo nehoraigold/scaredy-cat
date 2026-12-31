@@ -12,6 +12,7 @@ import 'package:scaredy_cat/ui/screens/movie_screen/movie_timer_dial.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/session_exit.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/timer_header.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
+import 'package:scaredy_cat/ui/theme/app_timer_layout.dart';
 import 'package:scaredy_cat/ui/theme/app_typography.dart';
 
 /// `MovieScreen` once the timer has started: the header and the bottom block
@@ -38,22 +39,35 @@ class MovieTimerLayout extends StatelessWidget {
     AppSpacing.timerBottom,
   );
 
+  // The constraints give the height inside the safe areas. MediaQuery can't:
+  // the SafeArea above has already removed the insets from it.
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: _padding,
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        TimerHeader(
-          title: title,
-          maxLines: _isLargeText(context) ? 1 : 2,
-          onEndMovie: _onEndMovie(context),
-        ),
-        Expanded(child: MovieTimerDial(playback, visibility: visibility)),
-        FadeSwitcher(child: _bottomBlock(context)),
-      ],
-    ),
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) {
+      final isShort = constraints.maxHeight < AppTimerLayout.shortHeight;
+      return _content(
+        context,
+        titleMaxLines: isShort || _isLargeText(context) ? 1 : 2,
+      );
+    },
   );
+
+  Widget _content(BuildContext context, {required int titleMaxLines}) =>
+      Padding(
+        padding: _padding,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            TimerHeader(
+              title: title,
+              maxLines: titleMaxLines,
+              onEndMovie: _onEndMovie(context),
+            ),
+            Expanded(child: MovieTimerDial(playback, visibility: visibility)),
+            FadeSwitcher(child: _bottomBlock(context)),
+          ],
+        ),
+      );
 
   static bool _isLargeText(BuildContext context) =>
       MediaQuery.textScalerOf(context).scale(1) >= AppTypography.largeTextScale;
