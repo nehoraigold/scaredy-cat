@@ -5,7 +5,6 @@ import 'package:scaredy_cat/ui/components/screen_header.dart';
 import 'package:scaredy_cat/ui/formatting/playback_phase_label.dart';
 
 import '../../fakes/scare_at.dart';
-import '../screens/bottom_fade_harness.dart';
 import '../screens/compact_timer_harness.dart';
 import '../screens/dot_drag_harness.dart';
 import '../screens/movie_timer_harness.dart';
@@ -14,15 +13,13 @@ import '../screens/timer_fade_harness.dart';
 import '../timer_harness.dart';
 import 'golden_scare_description.dart';
 
-const _longTitle = 'The Texas Chainsaw Massacre: The Beginning';
-
 /// How far a swipe goes: more than there ever is to scroll.
 const _swipe = Offset(0, 300);
 
 void _expectLastLineShows(WidgetTester tester) {
   expect(dialFade, findsNothing);
   expect(
-    lastDescriptionLine(tester).bottom,
+    descriptionLines().last.bottom,
     lessThanOrEqualTo(tester.getRect(dialArea).bottom),
   );
 }
@@ -31,7 +28,7 @@ void _expectLastLineShows(WidgetTester tester) {
 // wider, so it wraps the descriptions more.
 void main() {
   for (final width in [360.0, 320.0]) {
-    for (final title in [compactTitle, _longTitle]) {
+    for (final title in [compactTitle, longTitle]) {
       testWidgets('#476 AC-1: at 1.3x and $width wide, "$title" shows the '
           'whole description, unscrolled', (tester) async {
         await showCompactTimer(
@@ -54,55 +51,43 @@ void main() {
       expectDescriptionShows(tester, textScale: 2);
     });
 
-    testWidgets('#476: at 2x and $width wide, under a title of short words, '
-        'the whole first line shows, fading', (tester) async {
-      await showCompactTimer(
-        tester,
-        width: width,
-        textScale: 2,
-        movie: longestDescribed(title: 'Jaws'),
-      );
+    for (final title in [compactTitle, ...shortTitles]) {
+      testWidgets('#476 AC-3, #492 AC-2: at 2x and $width wide, under '
+          '"$title", a swipe from the description reaches its last line, and '
+          'one back returns', (tester) async {
+        // The dot is at the bottom of the ring, right above the description.
+        final app = await showCompactTimer(
+          tester,
+          width: width,
+          textScale: 2,
+          movie: movieOfScares([
+            (120, longestBundledDescription, JumpScareType.major),
+          ], title: title),
+          second: 90,
+        );
+        final header = tester.getRect(find.byType(ScreenHeader));
+        final controls = tester.getRect(bottomBlock);
+        void expectOnlyScrolled() {
+          expectNotHeld(tester);
+          expect(app.clock.elapsed, seconds(90));
+          expect(find.text('Elapsed 0:01:30'), findsOneWidget);
+          expect(tester.getRect(find.byType(ScreenHeader)), header);
+          expect(tester.getRect(bottomBlock), controls);
+        }
 
-      expectDialFades(tester);
-      final line = firstDescriptionLine(tester);
-      expect(line.bottom, lessThan(tester.getRect(dialArea).bottom));
-      expect(line.top, lessThan(fadeRectIn(tester, dialArea).top));
-    });
+        expectDescriptionShows(tester, textScale: 2);
 
-    testWidgets('#476 AC-3: at 2x and $width wide, a swipe from the '
-        'description reaches its last line, and one back returns', (
-      tester,
-    ) async {
-      // The dot is at the bottom of the ring, right above the description.
-      final app = await showCompactTimer(
-        tester,
-        width: width,
-        textScale: 2,
-        movie: movieOfScares([
-          (120, longestBundledDescription, JumpScareType.major),
-        ], title: compactTitle),
-        second: 90,
-      );
-      final header = tester.getRect(find.byType(ScreenHeader));
-      final controls = tester.getRect(bottomBlock);
-      void expectOnlyScrolled() {
-        expectNotHeld(tester);
-        expect(app.clock.elapsed, seconds(90));
-        expect(find.text('Elapsed 0:01:30'), findsOneWidget);
-        expect(tester.getRect(find.byType(ScreenHeader)), header);
-        expect(tester.getRect(bottomBlock), controls);
-      }
+        await tester.dragFrom(descriptionLines().first.center, -_swipe);
+        await tester.pumpAndSettle();
+        _expectLastLineShows(tester);
+        expectOnlyScrolled();
 
-      await tester.dragFrom(firstDescriptionLine(tester).center, -_swipe);
-      await tester.pumpAndSettle();
-      _expectLastLineShows(tester);
-      expectOnlyScrolled();
-
-      await tester.dragFrom(firstDescriptionLine(tester).center, _swipe);
-      await tester.pumpAndSettle();
-      expectDescriptionShows(tester, textScale: 2);
-      expectOnlyScrolled();
-    });
+        await tester.dragFrom(descriptionLines().first.center, _swipe);
+        await tester.pumpAndSettle();
+        expectDescriptionShows(tester, textScale: 2);
+        expectOnlyScrolled();
+      });
+    }
   }
 
   for (final textScale in [1.3, 2.0]) {
@@ -150,18 +135,24 @@ void main() {
     });
   }
 
-  testWidgets('#476 AC-18: at 3x the description can be scrolled to its end, '
-      'with no layout errors', (tester) async {
-    await showCompactTimer(tester, textScale: 3);
+  for (final title in [compactTitle, 'Jaws']) {
+    testWidgets('#476 AC-18, #492 AC-13: at 3x under "$title" the description '
+        'can be scrolled to its end, with no layout errors', (tester) async {
+      await showCompactTimer(
+        tester,
+        textScale: 3,
+        movie: longestDescribed(title: title),
+      );
 
-    for (final width in [360.0, 320.0]) {
-      await showOn(tester, Size(width, 640), textScale: 3);
-      expectDialFades(tester);
+      for (final width in [360.0, 320.0]) {
+        await showOn(tester, Size(width, 640), textScale: 3);
+        expectDialFades(tester);
 
-      await scrollDial(tester, toEnd: true);
-      _expectLastLineShows(tester);
-      expect(tester.takeException(), isNull);
-      await scrollDial(tester, toEnd: false);
-    }
-  });
+        await scrollDial(tester, toEnd: true);
+        _expectLastLineShows(tester);
+        expect(tester.takeException(), isNull);
+        await scrollDial(tester, toEnd: false);
+      }
+    });
+  }
 }
