@@ -1,37 +1,32 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:scaredy_cat/application/movie_search.dart';
-import 'package:scaredy_cat/domain/movie.dart';
-import 'package:scaredy_cat/domain/movies_matching_title.dart';
+import 'package:scaredy_cat/application/movie_sort_filter.dart';
+import 'package:scaredy_cat/domain/movie_results.dart';
 import 'package:scaredy_cat/domain/scare_visibility.dart';
 import 'package:scaredy_cat/ui/components/app_header.dart';
 import 'package:scaredy_cat/ui/components/divided_sliver_card.dart';
-import 'package:scaredy_cat/ui/components/logo_expression.dart';
 import 'package:scaredy_cat/ui/components/movie_row.dart';
 import 'package:scaredy_cat/ui/components/pull_refresh_labels.dart';
 import 'package:scaredy_cat/ui/components/pull_to_refresh_scroll_view.dart';
-import 'package:scaredy_cat/ui/components/scaredy_cat_logo.dart';
 import 'package:scaredy_cat/ui/components/scroll_end_clearance.dart';
-import 'package:scaredy_cat/ui/components/section_heading.dart';
-import 'package:scaredy_cat/ui/components/status_view.dart';
+import 'package:scaredy_cat/ui/components/scroll_to_top_on.dart';
 import 'package:scaredy_cat/ui/navigation/movie_route.dart';
-import 'package:scaredy_cat/ui/theme/app_sizes.dart';
+import 'package:scaredy_cat/ui/screens/movies_screen/movies_heading.dart';
+import 'package:scaredy_cat/ui/screens/movies_screen/no_movies_view.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
-/// The movie list, filtered by the [MovieSearch] query, as one card of rows.
-/// It scrolls behind the app's floating bottom bar and ends clear of it.
-/// With [onRefresh] it can be pulled down to update the list.
+/// The [MovieResults] as one card of rows, under the heading that sorts and
+/// filters them. It scrolls behind the app's floating bottom bar and ends
+/// clear of it. With [onRefresh] it can be pulled down to update the list.
 class MoviesScreen extends StatelessWidget {
-  final List<Movie> allMovies;
-
   /// Completes with whether the list on screen changed.
   final Future<bool> Function()? onRefresh;
 
-  const MoviesScreen(this.allMovies, {this.onRefresh, super.key});
+  const MoviesScreen({this.onRefresh, super.key});
 
-  static const listHeading = 'All movies';
-  static const emptyTitle = 'No movies found';
-  static const emptyDetail = 'Try a different title.';
+  static const listHeading = MoviesHeading.allMovies;
+  static const emptyTitle = NoMoviesView.title;
+  static const emptyDetail = NoMoviesView.anyTimeDetail;
   static const refreshAction = 'Update movie list';
   static const refreshArmed = 'Release to update';
   static const refreshing = 'Updating movies';
@@ -46,8 +41,7 @@ class MoviesScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final query = context.select<MovieSearch, String>((search) => search.query);
-    final movies = moviesMatchingTitle(allMovies, query);
+    final results = context.watch<MovieResults>();
     final showsCounts = context.watch<ScareVisibility>().moviesList.showsCounts;
     final bottom = scrollEndClearance(context);
     return SafeArea(
@@ -56,16 +50,21 @@ class MoviesScreen extends StatelessWidget {
         onRefresh: onRefresh,
         labels: _refreshLabels,
         slivers: [
-          const SliverPadding(
+          SliverPadding(
             padding: _headerPadding,
-            sliver: SliverToBoxAdapter(child: AppHeader()),
+            sliver: SliverToBoxAdapter(
+              child: ScrollToTopOn(
+                listenable: context.read<MovieSortFilter>(),
+                child: const AppHeader(),
+              ),
+            ),
           ),
-          if (movies.isEmpty)
-            _empty(bottom)
+          if (results.movies.isEmpty)
+            _empty(results, bottom)
           else
             SliverPadding(
               padding: _sides.copyWith(bottom: bottom),
-              sliver: _results(movies, showsCounts: showsCounts),
+              sliver: _list(results, showsCounts: showsCounts),
             ),
         ],
       ),
@@ -87,38 +86,35 @@ class MoviesScreen extends StatelessWidget {
     bottom: AppSpacing.headingBottom,
   );
 
-  Widget _results(List<Movie> movies, {required bool showsCounts}) =>
+  Widget _list(MovieResults results, {required bool showsCounts}) =>
       SliverMainAxisGroup(
         slivers: [
-          const SliverToBoxAdapter(
+          SliverToBoxAdapter(
             child: Padding(
               padding: _headingPadding,
-              child: SectionHeading(MoviesScreen.listHeading),
+              child: MoviesHeading(results.applied),
             ),
           ),
           DividedSliverCard(
             dividerIndent: AppSpacing.rowStart,
-            itemCount: movies.length,
-            itemBuilder: (context, index) => MovieRow(
-              movie: movies[index],
-              showsScareCount: showsCounts,
-              onTap: () => MovieRoute.open(context, movies[index]),
-            ),
+            itemCount: results.movies.length,
+            itemBuilder: (context, index) {
+              final movie = results.movies[index];
+              return MovieRow(
+                movie: movie,
+                showsScareCount: showsCounts,
+                onTap: () => MovieRoute.open(context, movie),
+              );
+            },
           ),
         ],
       );
 
-  Widget _empty(double bottom) => SliverFillRemaining(
+  Widget _empty(MovieResults results, double bottom) => SliverFillRemaining(
     hasScrollBody: false,
-    child: StatusView(
-      alignment: Alignment.topCenter,
+    child: NoMoviesView(
+      decade: results.applied.decade,
       padding: _sides.copyWith(top: AppSpacing.statusTop, bottom: bottom),
-      leading: const ScaredyCatLogo(
-        LogoExpression.confused,
-        size: AppSizes.logoStatus,
-      ),
-      title: MoviesScreen.emptyTitle,
-      detail: MoviesScreen.emptyDetail,
     ),
   );
 }

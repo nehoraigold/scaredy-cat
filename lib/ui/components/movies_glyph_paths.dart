@@ -15,4 +15,18 @@ abstract final class MoviesGlyphPaths {
     ..moveTo(10, 2)
     ..lineTo(13, 5)
     ..lineTo(10, 8);
+
+  /// Three centered lines, each shorter than the one above.
+  static Path sortFilter() => Path()
+    ..moveTo(4, 7)
+    ..lineTo(20, 7)
+    ..moveTo(7, 12)
+    ..lineTo(17, 12)
+    ..moveTo(10, 17)
+    ..lineTo(14, 17);
+
+  static Path check() => Path()
+    ..moveTo(5, 12.5)
+    ..lineTo(9.5, 17)
+    ..lineTo(19, 7.5);
 }

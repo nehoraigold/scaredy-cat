@@ -1,6 +1,7 @@
+import 'package:scaredy_cat/domain/title_text.dart';
+
 import 'html_text.dart';
 import 'movie_listing.dart';
-import 'title_text.dart';
 
 /// The site's full movie list, searchable by title.
 class MovieIndex {

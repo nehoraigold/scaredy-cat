@@ -1,4 +1,5 @@
 import 'package:scaredy_cat/domain/content_label.dart';
+import 'package:scaredy_cat/domain/decade.dart';
 import 'package:scaredy_cat/domain/jump_scare.dart';
 
 class Movie {
@@ -24,4 +25,12 @@ class Movie {
 
   /// Empty when nobody has labeled the movie, never proof of what it lacks.
   final Set<ContentLabel> contentLabels;
+
+  /// Null when [year] is missing or isn't a number.
+  int? get releaseYear => int.tryParse(year ?? '');
+
+  Decade? get decade => switch (releaseYear) {
+    final int year => Decade.ofYear(year),
+    null => null,
+  };
 }

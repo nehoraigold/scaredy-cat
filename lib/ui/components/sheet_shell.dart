@@ -16,12 +16,22 @@ class SheetShell extends StatelessWidget {
     required this.heading,
     required this.body,
     required this.actions,
+    this.gap = AppSpacing.sheetGap,
+    this.bodyBottom = AppSpacing.sheetBodyBottom,
+    this.textInset = AppSpacing.sheetTextInset,
     super.key,
   });
 
   final String heading;
   final Widget body;
   final List<Widget> actions;
+
+  /// Between the blocks, and the extra space below the body.
+  final double gap;
+  final double bodyBottom;
+
+  /// In from the actions' sides, for the heading and the body.
+  final double textInset;
 
   static const dismissLabel = 'Dismiss';
 
@@ -92,19 +102,19 @@ class SheetShell extends StatelessWidget {
   Widget _content(BuildContext context) => Column(
     mainAxisSize: MainAxisSize.min,
     crossAxisAlignment: CrossAxisAlignment.stretch,
-    spacing: AppSpacing.sheetGap,
+    spacing: gap,
     children: [
       _inset(_heading(context)),
       Padding(
-        padding: const EdgeInsets.only(bottom: AppSpacing.sheetBodyBottom),
+        padding: EdgeInsets.only(bottom: bodyBottom),
         child: _inset(body),
       ),
       ...actions,
     ],
   );
 
-  static Widget _inset(Widget child) => Padding(
-    padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sheetTextInset),
+  Widget _inset(Widget child) => Padding(
+    padding: EdgeInsets.symmetric(horizontal: textInset),
     child: child,
   );
 
