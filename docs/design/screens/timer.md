@@ -66,7 +66,7 @@ Part of the [design system](../../DESIGN.md), which has the rules for every scre
   The dot never jumps to the finger: it moves by the finger's change in angle round the ring's center, at any distance, in whole seconds and with no animation.
   It stops at 0:00:00 and at the end, with one light tap each time it gets there, and waits there until the finger comes back past the stop, so it never jumps across 12 o'clock.
   While held, `DraggedTimeReadout` replaces the readout, as a cut: "Elapsed" in `timerLabel`, the dragged time as `h:mm:ss` in `countdownLong`, and a line in `elapsed` with the next scare from there, "Next scare in" and its time, "Jump scare now" in `error` at w600, or "No more warnings".
-  It reads the same while paused, and the type, the description, the marks and the dot's color follow the dragged time too.
+  It reads the same while paused, and the type, the description and the dot's color follow the dragged time too; the marks stay.
   With spoiler-free on, or until the saved choice is read, only "Elapsed" and the time show, and the dot stays orange, so the viewer can't search for the scares.
   At the end of a movie with a runtime it reads "Release to finish" and the runtime, with no other line.
   Letting go sets the timer there, still playing or paused, with no haptic, and at the runtime it finishes the movie; a hold without a move leaves the timer alone.
