@@ -1,6 +1,7 @@
 import 'dart:ui';
 
-/// The sizes of the timer's next-scare details and what makes room for them.
+/// The sizes of the timer's next-scare details, what makes room for them, and
+/// the jump scare marks on its ring.
 /// Apart from `AppSizes` only to keep that file within the size limit.
 abstract final class AppTimerLayout {
   /// The box for the next scare's icon and word inside the ring. Fixed: it
@@ -15,4 +16,10 @@ abstract final class AppTimerLayout {
 
   /// The fade over the bottom edge while there's more to scroll to.
   static const double detailsFade = 32;
+
+  /// A jump scare's mark: its width along the ring by its length across it,
+  /// scaled with the ring like its stroke. A major mark reaches past both
+  /// sides of the track, and a minor one stays inside it.
+  static const Size majorMark = Size(4, 22);
+  static const Size minorMark = Size(2.5, 12);
 }

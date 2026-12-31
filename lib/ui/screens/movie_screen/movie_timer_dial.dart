@@ -8,6 +8,7 @@ import 'package:scaredy_cat/ui/components/next_scare_details.dart';
 import 'package:scaredy_cat/ui/components/scare_countdown_hero.dart';
 import 'package:scaredy_cat/ui/components/timer_ring.dart';
 import 'package:scaredy_cat/ui/components/timer_scare_type.dart';
+import 'package:scaredy_cat/ui/formatting/movie_progress_value.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/timer_dial_geometry.dart';
 import 'package:scaredy_cat/ui/theme/app_timer_layout.dart';
 
@@ -70,9 +71,16 @@ class MovieTimerDial extends StatelessWidget {
 
   Widget _ring() {
     final countdown = playback.countdown;
+    final showsScareTimes = visibility.showsScareTimes;
     return TimerRing(
       progress: playback.progress,
       isImminent: countdown?.isImminent ?? false,
+      semanticsValue: MovieProgressValue.of(
+        playback.progress,
+        scaresAhead: showsScareTimes ? playback.jumpScaresAhead : null,
+        scareFilter: playback.scareFilter,
+      ),
+      marks: showsScareTimes ? playback.scareMarks : const [],
       aboveReadout: _type(),
       child: ScareCountdownHero(
         phase: PlaybackPhase.of(playback.status, countdown),

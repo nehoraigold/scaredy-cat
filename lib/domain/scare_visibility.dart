@@ -25,6 +25,7 @@ final class ScareVisibility {
       showsCountdown: true,
       showsIntensity: true,
       showsDescription: true,
+      showsScareTimes: true,
     ),
   );
 
@@ -39,6 +40,7 @@ final class ScareVisibility {
       showsCountdown: true,
       showsIntensity: true,
       showsDescription: false,
+      showsScareTimes: false,
     ),
   );
 

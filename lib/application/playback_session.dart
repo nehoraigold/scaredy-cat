@@ -39,6 +39,10 @@ final class PlaybackSession {
   JumpScare? nextIn(JumpScareSchedule schedule) =>
       schedule.nextAfter(_checkedUntil);
 
+  /// How many scares in [schedule] are left, the one [nextIn] gives included.
+  int countAheadIn(JumpScareSchedule schedule) =>
+      schedule.countAfter(_checkedUntil);
+
   bool canMoveBack(Duration elapsed) =>
       _canAdjust && timeline.range.canMoveBack(elapsed);
   bool canMoveForward(Duration elapsed) =>
