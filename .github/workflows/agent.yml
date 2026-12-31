@@ -97,7 +97,8 @@ jobs:
 
       # New UI needs the owner's approval before anyone plans or builds it ("Design approval" in docs/WORKFLOW.md).
       # An issue that went through needs-design passes only if it was cleared after that, either by the owner
-      # (design-signed-off, which counts only from the owner or agent-resume.yml) or as a minor change (design-minor).
+      # (design-signed-off or design-signed-off-with-changes, which count only from the owner or agent-resume.yml)
+      # or as a minor change (design-minor). With changes, the designer applies the owner's comments, then hands off.
       # Inline on purpose: agents can't change this file, so they can't skip the owner.
       - name: Check design approval
         id: design
@@ -111,9 +112,18 @@ jobs:
         run: |
           edit_issue() { gh issue edit "$ISSUE" --repo "$GITHUB_REPOSITORY" "$@"; }
 
-          # A new design run makes any earlier approval stale.
+          # A new design run makes any earlier approval stale, except an approval with changes that the designer
+          # hasn't applied yet: one given while the issue was already in needs-design, so no needs-design came after it.
           if [[ "$QUEUE_LABEL" == "needs-design" ]]; then
             edit_issue --remove-label "design-signed-off,design-minor"
+            latest=$(gh api "repos/$GITHUB_REPOSITORY/issues/$ISSUE/timeline" --paginate --jq '.[]
+              | select(.event == "labeled")
+              | select(.label.name == "needs-design" or (.label.name == "design-signed-off-with-changes"
+                  and (.actor.login | IN(env.OWNER, "github-actions[bot]"))))
+              | .label.name' | tail -n 1)
+            if [[ "$latest" != "design-signed-off-with-changes" ]]; then
+              edit_issue --remove-label design-signed-off-with-changes
+            fi
             exit 0
           fi
 
@@ -121,7 +131,7 @@ jobs:
             | select(.event == "labeled" or .event == "unlabeled")
             | if .event == "labeled" and .label.name == "needs-design" then "waiting"
               elif .label.name == "design-minor" then (if .event == "labeled" then "cleared" else "waiting" end)
-              elif .label.name == "design-signed-off" then
+              elif .label.name | IN("design-signed-off", "design-signed-off-with-changes") then
                 (if .event == "labeled" and (.actor.login | IN(env.OWNER, "github-actions[bot]")) then "cleared" else "waiting" end)
               else empty end' | tail -n 1)
           if [[ "$state" != "waiting" ]]; then
@@ -132,7 +142,7 @@ jobs:
           echo "blocked=true" >> "$GITHUB_OUTPUT"
           edit_issue --add-label "needs-human,needs-design"
           edit_issue --remove-label "$QUEUE_LABEL,in-progress"
-          gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body "**[Automation] Needs human:** Do you approve the latest design above? The issue reached \`$QUEUE_LABEL\` without your approval, so it's back in \`needs-design\`. Reply \"Approved\" to continue, or say what to change."
+          gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body "**[Automation] Needs human:** Do you approve the latest design above? The issue reached \`$QUEUE_LABEL\` without your approval, so it's back in \`needs-design\`. Reply \"Approved\" (with any changes to apply) to continue, or say what to change."
 
       - name: Release the claim if a check failed
         if: failure() && steps.claim.outputs.number != ''

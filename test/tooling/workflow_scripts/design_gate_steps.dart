@@ -28,11 +28,16 @@ abstract final class DesignGateSteps {
     'OWNER': TimelineEvents.owner,
   };
 
-  /// The values Actions would fill in for the comment [reply] on issue 12.
-  static Map<String, String> signOffContext({required String reply}) => {
+  /// The values Actions would fill in for the comment [reply] on issue 12,
+  /// which has `design-signed-off-with-changes` if [hasSignOffWithChanges].
+  static Map<String, String> signOffContext({
+    required String reply,
+    bool hasSignOffWithChanges = false,
+  }) => {
     ..._context,
     'NUMBER': '12',
     'REPLY': reply,
+    'HAS_SIGN_OFF_WITH_CHANGES': '$hasSignOffWithChanges',
   };
 
   static const _context = {
