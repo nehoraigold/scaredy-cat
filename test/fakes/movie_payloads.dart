@@ -94,6 +94,9 @@ abstract final class MoviePayloads {
     'jumpScares not an array': encodeMovies([
       {'title': 'Odd', 'jumpScares': 'soon'},
     ]),
+    'contentLabels not an array': encodeMovies([
+      {'title': 'Odd', 'contentLabels': 'gore'},
+    ]),
     'time "1:2"': _scareWithTime('1:2'),
     'time "abc"': _scareWithTime('abc'),
     'negative time': _scareWithTime('-0:01:00'),
