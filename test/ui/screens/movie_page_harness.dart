@@ -38,9 +38,9 @@ final mixedMovie = buildMovie(
 
 /// [mixedMovie]'s rows in movie order, with and without their times.
 const mixedRowsWithTimes = [
-  ['0:00:30', 'Major'],
-  ['0:14:29', 'Minor'],
-  ['1:23:20', 'Unknown'],
+  ['Major', '0:00:30'],
+  ['Minor', '0:14:29'],
+  ['Unknown', '1:23:20'],
 ];
 const mixedRowsWithoutTimes = [
   ['Major'],

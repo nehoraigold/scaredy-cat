@@ -59,11 +59,11 @@ void main() {
   });
 
   test('#201: the Movie and sheet type are the mockup values', () {
-    _expectStyle(AppContentTypography.scareTime, 18, FontWeight.w600);
-    expect(AppContentTypography.scareTime.fontFeatures, const [
+    _expectStyle(AppContentTypography.scareLead, 18, FontWeight.w600);
+    _expectStyle(AppContentTypography.scareMeta, 16, FontWeight.w400);
+    expect(AppContentTypography.scareMeta.fontFeatures, const [
       FontFeature.tabularFigures(),
     ]);
-    _expectStyle(AppContentTypography.scareType, 16, FontWeight.w400);
     _expectStyle(AppContentTypography.statLabel, 15, FontWeight.w400);
     _expectStyle(AppContentTypography.hint, 15, FontWeight.w400);
     expect(AppContentTypography.hint.height, 1.4);

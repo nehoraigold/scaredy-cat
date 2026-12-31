@@ -5,9 +5,9 @@ import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
-/// The visible row of a `JumpScareTile`: the type's glyph, the time if there
-/// is one and the type label, then [trailing]. Decoration only: the tile
-/// carries the button and its label.
+/// The visible row of a `JumpScareTile`: the type's glyph and label, the time
+/// if there is one, then [trailing]. Decoration only: the tile carries the
+/// button and its label.
 class JumpScareRow extends StatelessWidget {
   const JumpScareRow({
     required this.style,
@@ -18,7 +18,7 @@ class JumpScareRow extends StatelessWidget {
 
   final JumpScareTypeStyle style;
 
-  /// Null leaves the time out, and the type label takes on its look.
+  /// Null leaves the time out, and the type label looks the same.
   final String? time;
   final Widget trailing;
 
@@ -40,7 +40,7 @@ class JumpScareRow extends StatelessWidget {
               color: style.color(colors),
               size: const Size.square(AppSizes.scareIcon),
             ),
-            Expanded(child: _timeAndType(colors)),
+            Expanded(child: _typeAndTime(colors)),
             trailing,
           ],
         ),
@@ -48,22 +48,22 @@ class JumpScareRow extends StatelessWidget {
     );
   }
 
-  // A wrap, so at large text the type moves under the time instead of
+  // A wrap, so at large text the time moves under the type instead of
   // squeezing either one.
-  Widget _timeAndType(ColorScheme colors) {
+  Widget _typeAndTime(ColorScheme colors) {
     final time = this.time;
-    final leading = AppContentTypography.scareTime.copyWith(
+    final lead = AppContentTypography.scareLead.copyWith(
       color: colors.onSurface,
     );
-    final secondary = AppContentTypography.scareType.copyWith(
+    final meta = AppContentTypography.scareMeta.copyWith(
       color: colors.onSurfaceVariant,
     );
     return Wrap(
       spacing: AppSpacing.scareRowGap,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
-        if (time != null) Text(time, softWrap: false, style: leading),
-        Text(style.label, style: time == null ? leading : secondary),
+        Text(style.label, style: lead),
+        if (time != null) Text(time, softWrap: false, style: meta),
       ],
     );
   }

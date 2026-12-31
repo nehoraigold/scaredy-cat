@@ -56,7 +56,7 @@ void main() {
     final colors = appTheme(tester, find.text('Minor')).colorScheme;
     expect(
       tester.widget<Text>(find.text('Minor')).style,
-      AppContentTypography.scareTime.copyWith(color: colors.onSurface),
+      AppContentTypography.scareLead.copyWith(color: colors.onSurface),
     );
   });
 

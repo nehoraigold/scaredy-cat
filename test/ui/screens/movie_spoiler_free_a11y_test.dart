@@ -81,8 +81,8 @@ void main() {
       find.semantics.byLabel('Jump scares').evaluate().single,
       _isListHeading(isExpanded: true),
     );
-    for (final [time, type] in mixedRowsWithTimes) {
-      expect(find.semantics.byLabel('$time, $type'), findsOne);
+    for (final [type, time] in mixedRowsWithTimes) {
+      expect(find.semantics.byLabel('$type, $time'), findsOne);
     }
     semantics.dispose();
   });

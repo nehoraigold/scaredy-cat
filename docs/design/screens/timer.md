@@ -24,7 +24,7 @@ Part of the [design system](../../DESIGN.md), which has the rules for every scre
   A finished movie offers neither, and nor does a movie with no runtime while spoiler-free is on, because the ring's end would show when its last scare is.
   **The next scare's details** are those of the scare the countdown runs to, and show while playing, paused and on "Jump scare now".
   Its type is inside the ring, in both spoiler-free modes: `TimerScareType`, a `typeBox` centered horizontally, `xs` above the readout box.
-  It holds the glyph at `timerScareIcon`, the outline for minor and the filled one for major (see Icons in the design system), and `sm` beside it the word "Minor" or "Major" in `scareTime` and `onSurface`.
+  It holds the glyph at `timerScareIcon`, the outline for minor and the filled one for major (see Icons in the design system), and `sm` beside it the word "Minor" or "Major" in `scareLead` and `onSurface`.
   The box doesn't scale with the ring or the text; what's in it scales down rather than clip, so at large text it renders below the text scale.
   An unknown type shows nothing, and the readout never moves for the type.
   Its description is under the ring, only with spoiler-free off: `NextScareDetails`, centered between the `screenEdge`s and between the ring and the bottom block with at least `xs` above and below, in `AppTimerTypography.scareDescription` and `AppSurfaceColors.scareDescription`.
