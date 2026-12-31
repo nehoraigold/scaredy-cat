@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 
 import 'movie_fade_harness.dart' show fadeRect;
 import 'movie_page_harness.dart';
@@ -18,11 +19,15 @@ Future<void> _open(
   String description, {
   double textScale = 1,
   Size size = revealPhone,
+  int scareCount = 24,
 }) async {
   usePhone(tester, size, textScale: textScale);
   await openMoviePage(
     tester,
-    describedMovie(description: description),
+    describedMovie(
+      description: description,
+      jumpScares: movieWithScareCount(scareCount).jumpScares,
+    ),
     spoilerFree: false,
   );
   await scrollToAndTapSummary(tester);
@@ -111,11 +116,9 @@ void main() {
     tester,
   ) async {
     await _open(tester, longText);
-    final fade = fadeRect(tester);
     await swipeSummary(tester, -60);
     final scrolled = summaryPosition(tester).pixels;
     expect(scrolled, greaterThan(0));
-    expect(fadeRect(tester), fade);
 
     final page = offsetOf(tester);
     await tester.drag(summaryHeader, const Offset(0, 80));
@@ -123,6 +126,20 @@ void main() {
 
     expect(offsetOf(tester), isNot(page));
     expect(summaryPosition(tester).pixels, scrolled);
+  });
+
+  testWidgets("#365 AC-19: scrolling the text leaves the page's fade alone", (
+    tester,
+  ) async {
+    await _open(tester, longText, scareCount: 3);
+    final fade = fadeRect(tester);
+    // At its full height, the fade couldn't show the text's own extent.
+    expect(fade.height, lessThan(AppSizes.bottomFadeHeight));
+
+    await swipeSummary(tester, -60);
+
+    expect(summaryPosition(tester).pixels, greaterThan(0));
+    expect(fadeRect(tester), fade);
   });
 
   testWidgets('#365 AC-20: reopening starts at the top', (tester) async {
