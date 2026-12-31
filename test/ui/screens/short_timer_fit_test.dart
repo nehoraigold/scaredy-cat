@@ -13,7 +13,7 @@ import 'movie_timer_harness.dart';
 import 'next_scare_harness.dart';
 import 'timer_fade_harness.dart';
 
-const _narrowPhone = Size(320, 480);
+const _narrowPhone = Size(320, 400);
 
 Movie _described(String description, {String title = 'Boo'}) =>
     movieOfScares([(30, description, JumpScareType.minor)], title: title);

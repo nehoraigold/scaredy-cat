@@ -14,7 +14,7 @@ import 'golden_test_case.dart';
 final _movie = _haunting(_scares, runtime: _runtime);
 
 /// The same scares with no runtime: since #251 only such a movie disables
-/// the plus buttons, at its last scare.
+/// the forward arrow, at its last scare.
 final _noRuntime = _haunting(_scares);
 
 final _scares = [seconds(5), seconds(65)];
@@ -71,15 +71,15 @@ void main() {
   );
 
   testGolden(
-    'AC-18: at 0:00 and 2x text, the minus buttons are disabled',
+    'AC-18, #505 AC-30: at 0:00 and 2x text, the back arrow is disabled',
     goldenFile: 'goldens/movie_screen_adjust_at_start_2x_text.png',
     subject: _screen,
     pumpState: (tester) => _playTo(tester, Duration.zero),
   );
 
   testGolden(
-    'AC-18, #251 AC-9: at the last scare of a movie with no runtime and 2x '
-    'text, the plus buttons are disabled',
+    'AC-18, #251 AC-9, #505 AC-30: at the last scare of a movie with no '
+    'runtime and 2x text, the forward arrow is disabled',
     goldenFile: 'goldens/movie_screen_adjust_at_end_2x_text.png',
     subject: _screen,
     pumpState: (tester) => _playTo(tester, seconds(65), movie: _noRuntime),

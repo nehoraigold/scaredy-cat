@@ -100,7 +100,7 @@ void main() {
   testWidgets('#404 AC-27: on a dial that scrolls, a second finger on it '
       'before the grab prevents the grab', (tester) async {
     await startOnPhone(tester, minutes(2));
-    useSurface(tester, const Size(320, 480));
+    useSurface(tester, const Size(320, 400));
     await tester.pumpAndSettle();
     final scroll = topBlockPosition(tester);
     expect(scroll.maxScrollExtent, greaterThan(40));

@@ -72,12 +72,13 @@ Future<void> _playToBefore(
 }) =>
     startTimerAt(tester, minute * 60 - 42, movie: movie, majorOnly: majorOnly);
 
-/// The timer at the smallest ring there is, on a small phone with both bars
-/// at 2x text.
+/// So short that the ring is at its smallest, with both bars at 2x text.
+const _shortestPhone = Size(360, 560);
+
 Future<void> _playOnSmallestRing(WidgetTester tester) async {
   await _playToBefore(tester, _besideType, 40);
   fakeSystemBars(tester);
-  useSurface(tester, phone);
+  useSurface(tester, _shortestPhone);
   await tester.pumpAndSettle();
   expect(tester.getSize(find.byType(TimerRing)).width, AppSizes.timerRingMin);
 }
@@ -120,6 +121,7 @@ void main() {
   testGolden(
     '#405 AC-29: on the smallest ring no mark touches the type',
     goldenFile: 'goldens/ring_marks_smallest.png',
+    surface: _shortestPhone,
     subject: find.byType(MovieScreen),
     pumpState: _playOnSmallestRing,
   );

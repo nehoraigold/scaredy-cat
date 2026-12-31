@@ -42,6 +42,9 @@ Future<void> _pullPastTop(WidgetTester tester) async {
   expect(topBlockPosition(tester).pixels, isNegative);
 }
 
+/// Too short for the dial, so it scrolls.
+const _tightPhone = Size(320, 400);
+
 void main() {
   for (final wait in const [0, 100, 200, 300]) {
     testWidgets(
@@ -52,8 +55,9 @@ void main() {
           tester,
           minutes(2),
           movie: longMovie,
-          size: const Size(320, 480),
+          size: _tightPhone,
         );
+        expect(topBlockPosition(tester).maxScrollExtent, greaterThan(0));
         final before = _pinnedAndRing(tester);
         await _pullPastTop(tester);
         await tester.pump(Duration(milliseconds: wait));
@@ -74,8 +78,8 @@ void main() {
   for (final (size, textScale, isScrolled) in const [
     (phone, 1.0, false),
     (phone, 2.0, false),
-    (Size(320, 480), 1.0, true),
-    (Size(320, 480), 2.0, true),
+    (_tightPhone, 1.0, true),
+    (_tightPhone, 2.0, true),
   ]) {
     for (final spoilerFree in [false, true]) {
       testWidgets('#404 AC-31: at $size and ${textScale}x, scrolled down '
