@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/glass_tint.dart';
-import 'package:scaredy_cat/ui/components/saturation_matrix.dart';
+import 'package:scaredy_cat/ui/components/glass/glass_tint.dart';
+import 'package:scaredy_cat/ui/components/glass/saturation_matrix.dart';
 import 'package:scaredy_cat/ui/theme/app_colors.dart';
 import 'package:scaredy_cat/ui/theme/app_elevation.dart';
 

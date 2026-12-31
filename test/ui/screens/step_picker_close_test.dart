@@ -1,8 +1,8 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/ui/components/elapsed_line.dart';
-import 'package:scaredy_cat/ui/components/next_scare_details.dart';
-import 'package:scaredy_cat/ui/components/playback_control.dart';
+import 'package:scaredy_cat/ui/components/playback/playback_control.dart';
+import 'package:scaredy_cat/ui/components/timer/elapsed_line.dart';
+import 'package:scaredy_cat/ui/components/timer/next_scare_details.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/movie_timer_layout.dart';
 

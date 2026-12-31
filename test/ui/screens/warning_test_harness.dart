@@ -4,7 +4,7 @@ import 'package:scaredy_cat/application/warnings/warning_test_result_preference.
 import 'package:scaredy_cat/domain/warnings/background_warning_access.dart';
 import 'package:scaredy_cat/domain/warnings/warning_destination.dart';
 import 'package:scaredy_cat/domain/warnings/warning_test_result.dart';
-import 'package:scaredy_cat/ui/components/settings_action_row.dart';
+import 'package:scaredy_cat/ui/components/settings/settings_action_row.dart';
 import 'package:scaredy_cat/ui/screens/warning_test_screen.dart';
 import 'package:scaredy_cat/ui/screens/warning_test_screen/warning_test_actions.dart';
 import 'package:scaredy_cat/ui/settings/settings_area_builders.dart';

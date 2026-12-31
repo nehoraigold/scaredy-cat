@@ -3,9 +3,9 @@ import 'package:scaredy_cat/data/playback/preference_saved_session_store.dart';
 import 'package:scaredy_cat/domain/movies/movie.dart';
 import 'package:scaredy_cat/domain/playback/saved_session.dart';
 import 'package:scaredy_cat/domain/warnings/warned_scares.dart';
-import 'package:scaredy_cat/ui/components/elapsed_line.dart';
-import 'package:scaredy_cat/ui/components/movie_list_loading_view.dart';
-import 'package:scaredy_cat/ui/formatting/format_duration.dart';
+import 'package:scaredy_cat/ui/components/movies/movie_list_loading_view.dart';
+import 'package:scaredy_cat/ui/components/timer/elapsed_line.dart';
+import 'package:scaredy_cat/ui/formatting/durations/format_duration.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/movie_timer_layout.dart';
 
 import '../fakes/in_memory_preference_store.dart';

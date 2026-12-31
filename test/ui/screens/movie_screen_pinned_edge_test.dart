@@ -1,7 +1,7 @@
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/playback_control.dart';
+import 'package:scaredy_cat/ui/components/playback/playback_control.dart';
 
 import '../../fakes/scare_at.dart';
 import '../app_harness.dart';

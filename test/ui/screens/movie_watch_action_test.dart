@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/primary_action_button.dart';
+import 'package:scaredy_cat/ui/components/buttons/primary_action_button.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/movie_watch_action.dart';
 

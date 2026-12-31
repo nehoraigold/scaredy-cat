@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/divided_card.dart';
-import 'package:scaredy_cat/ui/components/screen_header.dart';
-import 'package:scaredy_cat/ui/components/section_heading.dart';
-import 'package:scaredy_cat/ui/components/status_card.dart';
-import 'package:scaredy_cat/ui/components/tab_title.dart';
+import 'package:scaredy_cat/ui/components/cards/divided_card.dart';
+import 'package:scaredy_cat/ui/components/screen_parts/screen_header.dart';
+import 'package:scaredy_cat/ui/components/screen_parts/section_heading.dart';
+import 'package:scaredy_cat/ui/components/screen_parts/tab_title.dart';
+import 'package:scaredy_cat/ui/components/status/status_card.dart';
 import 'package:scaredy_cat/ui/screens/settings_area_screen.dart';
 import 'package:scaredy_cat/ui/screens/settings_screen.dart';
 import 'package:scaredy_cat/ui/screens/settings_screen/about_menu_card.dart';

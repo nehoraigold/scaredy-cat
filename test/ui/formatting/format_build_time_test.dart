@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/ui/formatting/format_build_time.dart';
+import 'package:scaredy_cat/ui/formatting/build_info/format_build_time.dart';
 
 void main() {
   test('AC-6: day, month, year, then the 24 h time in UTC', () {

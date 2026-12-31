@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/domain/movies/movie.dart';
-import 'package:scaredy_cat/ui/components/movie_row.dart';
-import 'package:scaredy_cat/ui/formatting/playback_phase_label.dart';
+import 'package:scaredy_cat/ui/components/movies/movie_row.dart';
+import 'package:scaredy_cat/ui/formatting/playback/playback_phase_label.dart';
 import 'package:scaredy_cat/ui/screens/ready_screen.dart';
 
 import '../../fakes/movie_builder.dart';

@@ -1,8 +1,8 @@
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/content_label_tag.dart';
-import 'package:scaredy_cat/ui/components/content_label_tags.dart';
+import 'package:scaredy_cat/ui/components/movies/content_label_tag.dart';
+import 'package:scaredy_cat/ui/components/movies/content_label_tags.dart';
 import 'package:scaredy_cat/ui/theme/app_typography.dart';
 
 import '../screens/content_labels_harness.dart';

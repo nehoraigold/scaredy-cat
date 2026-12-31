@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/movie_details.dart';
-import 'package:scaredy_cat/ui/components/screen_header.dart';
+import 'package:scaredy_cat/ui/components/movies/movie_details.dart';
+import 'package:scaredy_cat/ui/components/screen_parts/screen_header.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/movie_timer_layout.dart';
 
 import '../../fakes/movie_builder.dart';

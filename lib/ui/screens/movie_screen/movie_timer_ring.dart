@@ -3,12 +3,12 @@ import 'package:scaredy_cat/application/playback/playback_controller.dart';
 import 'package:scaredy_cat/application/playback/playback_phase.dart';
 import 'package:scaredy_cat/application/playback/timer_reading.dart';
 import 'package:scaredy_cat/domain/spoilers/timer_visibility.dart';
-import 'package:scaredy_cat/ui/components/dragged_time_readout.dart';
-import 'package:scaredy_cat/ui/components/progress_step.dart';
-import 'package:scaredy_cat/ui/components/scare_countdown_hero.dart';
-import 'package:scaredy_cat/ui/components/timer_ring.dart';
-import 'package:scaredy_cat/ui/components/timer_scare_type.dart';
-import 'package:scaredy_cat/ui/formatting/movie_progress_value.dart';
+import 'package:scaredy_cat/ui/components/timer/dragged_time_readout.dart';
+import 'package:scaredy_cat/ui/components/timer/progress_step.dart';
+import 'package:scaredy_cat/ui/components/timer/scare_countdown_hero.dart';
+import 'package:scaredy_cat/ui/components/timer/timer_ring.dart';
+import 'package:scaredy_cat/ui/components/timer/timer_scare_type.dart';
+import 'package:scaredy_cat/ui/formatting/playback/movie_progress_value.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/adjust_and_announce.dart';
 
 /// The timer ring for [playback] at [reading], with the next scare's type and

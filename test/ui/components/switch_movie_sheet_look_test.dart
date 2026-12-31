@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/raised_surface.dart';
-import 'package:scaredy_cat/ui/components/switch_movie_sheet.dart';
+import 'package:scaredy_cat/ui/components/cards/raised_surface.dart';
+import 'package:scaredy_cat/ui/components/playback/switch_movie_sheet.dart';
 import 'package:scaredy_cat/ui/theme/app_elevation.dart';
 import 'package:scaredy_cat/ui/theme/app_gradients.dart';
 import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';

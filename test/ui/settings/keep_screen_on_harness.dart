@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/ui/components/settings_switch.dart';
+import 'package:scaredy_cat/ui/components/settings/settings_switch.dart';
 import 'package:scaredy_cat/ui/screens/settings_screen.dart';
 import 'package:scaredy_cat/ui/settings/display_motion_area.dart';
 import 'package:scaredy_cat/ui/settings/keep_screen_on_row.dart';

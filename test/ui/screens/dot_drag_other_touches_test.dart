@@ -1,8 +1,8 @@
 import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/playback_control.dart';
-import 'package:scaredy_cat/ui/components/timer_ring.dart';
+import 'package:scaredy_cat/ui/components/playback/playback_control.dart';
+import 'package:scaredy_cat/ui/components/timer/timer_ring.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/movie_timer_layout.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 

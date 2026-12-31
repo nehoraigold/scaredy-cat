@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/ring_geometry.dart';
-import 'package:scaredy_cat/ui/components/timer_ring.dart';
-import 'package:scaredy_cat/ui/components/timer_ring_painter.dart';
+import 'package:scaredy_cat/ui/components/timer/ring_geometry.dart';
+import 'package:scaredy_cat/ui/components/timer/timer_ring.dart';
+import 'package:scaredy_cat/ui/components/timer/timer_ring_painter.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 import 'package:scaredy_cat/ui/theme/app_timer_colors.dart';
 

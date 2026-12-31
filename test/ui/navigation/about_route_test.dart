@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/glass_icon_button.dart';
-import 'package:scaredy_cat/ui/components/screen_header.dart';
-import 'package:scaredy_cat/ui/navigation/about_route.dart';
-import 'package:scaredy_cat/ui/navigation/glass_tab_bar.dart';
-import 'package:scaredy_cat/ui/navigation/movie_search_dock.dart';
+import 'package:scaredy_cat/ui/components/glass/glass_icon_button.dart';
+import 'package:scaredy_cat/ui/components/screen_parts/screen_header.dart';
+import 'package:scaredy_cat/ui/navigation/bottom_bar/movie_search_dock.dart';
+import 'package:scaredy_cat/ui/navigation/routes/about_route.dart';
+import 'package:scaredy_cat/ui/navigation/tabs/glass_tab_bar.dart';
 import 'package:scaredy_cat/ui/screens/about_screen.dart';
 import 'package:scaredy_cat/ui/screens/settings_screen.dart';
 import 'package:scaredy_cat/ui/settings/settings_menu.dart';

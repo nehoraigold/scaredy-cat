@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/card_hairline.dart';
-import 'package:scaredy_cat/ui/components/scroll_edge_fade.dart';
-import 'package:scaredy_cat/ui/components/text_lines_height.dart';
+import 'package:scaredy_cat/ui/components/cards/card_hairline.dart';
+import 'package:scaredy_cat/ui/components/scrolling/scroll_edge_fade.dart';
+import 'package:scaredy_cat/ui/components/text/text_lines_height.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/expandable_section_card.dart';
 import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
 import 'package:scaredy_cat/ui/theme/app_movie_summary_layout.dart';

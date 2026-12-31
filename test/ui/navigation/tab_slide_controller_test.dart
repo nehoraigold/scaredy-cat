@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/ui/navigation/tab_slide_controller.dart';
+import 'package:scaredy_cat/ui/navigation/tabs/tab_slide_controller.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 
 extension on TabSlideController {

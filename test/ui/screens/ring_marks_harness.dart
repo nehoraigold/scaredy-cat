@@ -4,8 +4,8 @@ import 'package:provider/provider.dart';
 import 'package:scaredy_cat/application/settings/spoiler_free_preference.dart';
 import 'package:scaredy_cat/domain/jump_scares/jump_scare_type.dart';
 import 'package:scaredy_cat/domain/playback/scare_mark.dart';
-import 'package:scaredy_cat/ui/components/timer_ring.dart';
-import 'package:scaredy_cat/ui/components/timer_ring_painter.dart';
+import 'package:scaredy_cat/ui/components/timer/timer_ring.dart';
+import 'package:scaredy_cat/ui/components/timer/timer_ring_painter.dart';
 
 import '../../fakes/scare_at.dart';
 import '../components/drawn_ring.dart';

@@ -1,10 +1,10 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/ui/components/now_playing_bar.dart';
-import 'package:scaredy_cat/ui/components/screen_header.dart';
-import 'package:scaredy_cat/ui/navigation/now_playing_screen_frame.dart';
-import 'package:scaredy_cat/ui/navigation/now_playing_slot.dart';
+import 'package:scaredy_cat/ui/components/playback/now_playing_bar.dart';
+import 'package:scaredy_cat/ui/components/screen_parts/screen_header.dart';
+import 'package:scaredy_cat/ui/navigation/bottom_bar/now_playing_screen_frame.dart';
+import 'package:scaredy_cat/ui/navigation/bottom_bar/now_playing_slot.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/movie_idle_layout.dart';
 

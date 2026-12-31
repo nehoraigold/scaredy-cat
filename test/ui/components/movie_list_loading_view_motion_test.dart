@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/ui/components/movie_list_loading_view.dart';
+import 'package:scaredy_cat/ui/components/movies/movie_list_loading_view.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 
 import '../../fakes/reduce_motion_settings.dart';

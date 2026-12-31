@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/app_name.dart';
-import 'package:scaredy_cat/ui/components/app_header.dart';
+import 'package:scaredy_cat/ui/components/screen_parts/app_header.dart';
 
 import '../fakes/sample_movies.dart';
 import 'app_harness.dart';

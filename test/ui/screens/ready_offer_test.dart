@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/domain/warnings/background_warning_access.dart';
 import 'package:scaredy_cat/domain/warnings/warning_destination.dart';
-import 'package:scaredy_cat/ui/components/haptic_status_message.dart';
-import 'package:scaredy_cat/ui/components/notification_status_card.dart';
-import 'package:scaredy_cat/ui/components/notification_status_message.dart';
-import 'package:scaredy_cat/ui/components/scare_countdown_hero.dart';
+import 'package:scaredy_cat/ui/components/timer/scare_countdown_hero.dart';
+import 'package:scaredy_cat/ui/components/warnings/haptic_status_message.dart';
+import 'package:scaredy_cat/ui/components/warnings/notification_status_card.dart';
+import 'package:scaredy_cat/ui/components/warnings/notification_status_message.dart';
 import 'package:scaredy_cat/ui/screens/ready_screen/warning_test_offer_card.dart';
 
 import '../app_harness.dart';

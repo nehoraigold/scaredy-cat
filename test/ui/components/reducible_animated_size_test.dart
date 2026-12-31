@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/reducible_animated_size.dart';
+import 'package:scaredy_cat/ui/components/motion/reducible_animated_size.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 
 import '../../fakes/reduce_motion_settings.dart';

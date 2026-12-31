@@ -5,8 +5,8 @@ import 'package:provider/provider.dart';
 import 'package:scaredy_cat/application/settings/scare_filter_preference.dart';
 import 'package:scaredy_cat/application/settings/settings_save_status.dart';
 import 'package:scaredy_cat/domain/warnings/scare_filter.dart';
-import 'package:scaredy_cat/ui/components/settings_selector_row.dart';
-import 'package:scaredy_cat/ui/formatting/scare_filter_label.dart';
+import 'package:scaredy_cat/ui/components/settings/settings_selector_row.dart';
+import 'package:scaredy_cat/ui/formatting/warnings/scare_filter_label.dart';
 
 /// The "Warn me about" choice: every jump scare, or only the major ones.
 class WarnAboutSelectorRow extends StatelessWidget {

@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/fade_rise_transition.dart';
-import 'package:scaredy_cat/ui/components/timer_ring.dart';
+import 'package:scaredy_cat/ui/components/motion/fade_rise_transition.dart';
+import 'package:scaredy_cat/ui/components/timer/timer_ring.dart';
 
 import '../../fakes/scare_at.dart';
 import 'timer_phase_motion_harness.dart';

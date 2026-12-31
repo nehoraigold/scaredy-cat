@@ -5,7 +5,7 @@ import '../../architecture/source_file.dart';
 /// Pressed states are drawn by `PressedFill`, so Material's own highlight,
 /// whose fade is fixed and ignores reduce motion, is set in one place only:
 /// `InkWell` is built only by SilentTapTarget, which turns that highlight off.
-const _home = 'ui/components/silent_tap_target.dart';
+const _home = 'ui/components/buttons/silent_tap_target.dart';
 const _forbidden = ['highlightColor:', 'InkResponse(', 'InkWell('];
 
 void main() {

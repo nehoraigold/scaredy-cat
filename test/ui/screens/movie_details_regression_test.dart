@@ -3,9 +3,9 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/data/movies/bundled_movie_reader.dart';
 import 'package:scaredy_cat/domain/movies/movie.dart';
-import 'package:scaredy_cat/ui/components/movie_details.dart';
-import 'package:scaredy_cat/ui/components/movie_row.dart';
-import 'package:scaredy_cat/ui/formatting/movie_detail_lines.dart';
+import 'package:scaredy_cat/ui/components/movies/movie_details.dart';
+import 'package:scaredy_cat/ui/components/movies/movie_row.dart';
+import 'package:scaredy_cat/ui/formatting/movies/movie_detail_lines.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 
 import '../../fakes/fake_asset_bundle.dart';

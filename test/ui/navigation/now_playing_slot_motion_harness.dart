@@ -2,8 +2,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:scaredy_cat/application/movies/movie_selection.dart';
-import 'package:scaredy_cat/ui/components/fade_rise_transition.dart';
-import 'package:scaredy_cat/ui/navigation/now_playing_slot.dart';
+import 'package:scaredy_cat/ui/components/motion/fade_rise_transition.dart';
+import 'package:scaredy_cat/ui/navigation/bottom_bar/now_playing_slot.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 
 import '../../fakes/reduce_motion_settings.dart';

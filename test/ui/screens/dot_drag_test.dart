@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/application/playback/playback_status.dart';
-import 'package:scaredy_cat/ui/formatting/playback_phase_label.dart';
+import 'package:scaredy_cat/ui/formatting/playback/playback_phase_label.dart';
 
 import '../../fakes/long_movies.dart';
 import '../components/skip_button_finders.dart';

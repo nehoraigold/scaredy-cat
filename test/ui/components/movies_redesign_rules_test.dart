@@ -5,12 +5,12 @@ import '../../tooling/design_docs.dart';
 
 /// The widgets #218 redesigned, which must draw only `AppGlyph`s.
 const _redesigned = [
-  'ui/components/app_header.dart',
-  'ui/components/card_row_ink.dart',
-  'ui/components/movie_list_loading_view.dart',
-  'ui/components/movie_load_error_view.dart',
-  'ui/components/movie_row.dart',
-  'ui/components/status_view.dart',
+  'ui/components/screen_parts/app_header.dart',
+  'ui/components/cards/card_row_ink.dart',
+  'ui/components/movies/movie_list_loading_view.dart',
+  'ui/components/movies/movie_load_error_view.dart',
+  'ui/components/movies/movie_row.dart',
+  'ui/components/status/status_view.dart',
   'ui/screens/movies_screen.dart',
 ];
 
@@ -28,7 +28,10 @@ void main() {
   });
 
   test('AC-7: the row draws the rowChevron glyph', () {
-    expect(_sources['ui/components/movie_row.dart'], contains('rowChevron'));
+    expect(
+      _sources['ui/components/movies/movie_row.dart'],
+      contains('rowChevron'),
+    );
   });
 
   test('AC-2: Movies is one lazy DividedSliverCard of rows, never a card '

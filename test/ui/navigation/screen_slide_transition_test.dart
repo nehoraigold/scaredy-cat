@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/navigation/screen_slide_transition.dart';
+import 'package:scaredy_cat/ui/navigation/routes/screen_slide_transition.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 
 import 'screen_slide_harness.dart';

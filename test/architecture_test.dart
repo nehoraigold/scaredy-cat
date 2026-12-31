@@ -31,7 +31,7 @@ void main() {
   );
 
   test('AC-8: formatDuration is the only duration formatter', () {
-    const home = 'lib/ui/formatting/format_duration.dart';
+    const home = 'lib/ui/formatting/durations/format_duration.dart';
     final definition = RegExp(r'^String formatDuration\(', multiLine: true);
     // The old copies trimmed Duration.toString()'s 7-character microsecond
     // suffix, sometimes across two statements.
@@ -57,8 +57,8 @@ void main() {
     expect(
       upperCasers,
       unorderedEquals([
-        'lib/ui/formatting/rating_label.dart',
-        'lib/ui/formatting/genre_names.dart',
+        'lib/ui/formatting/movies/rating_label.dart',
+        'lib/ui/formatting/movies/genre_names.dart',
       ]),
     );
   });

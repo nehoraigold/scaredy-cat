@@ -6,8 +6,8 @@ import 'package:scaredy_cat/application/settings/warning_lead_time_preference.da
 import 'package:scaredy_cat/domain/jump_scares/jump_scare_type.dart';
 import 'package:scaredy_cat/domain/movies/movie_load_failure.dart';
 import 'package:scaredy_cat/domain/warnings/warning_lead_time.dart';
-import 'package:scaredy_cat/ui/components/movie_load_error_view.dart';
-import 'package:scaredy_cat/ui/components/movie_row.dart';
+import 'package:scaredy_cat/ui/components/movies/movie_load_error_view.dart';
+import 'package:scaredy_cat/ui/components/movies/movie_row.dart';
 
 import '../fakes/held_read_preference_store.dart';
 import '../fakes/scare_at.dart';

@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/scroll_to_top_on.dart';
+import 'package:scaredy_cat/ui/components/scrolling/scroll_to_top_on.dart';
 
 final _position = find.byType(Scrollable);
 

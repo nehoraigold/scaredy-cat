@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/app_card.dart';
-import 'package:scaredy_cat/ui/components/card_hairline.dart';
+import 'package:scaredy_cat/ui/components/cards/app_card.dart';
+import 'package:scaredy_cat/ui/components/cards/card_hairline.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/scare_list_card.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 

@@ -1,6 +1,6 @@
 import 'package:flutter/painting.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/ui/components/longest_word_fit.dart';
+import 'package:scaredy_cat/ui/components/text/longest_word_fit.dart';
 
 const _fontSize = 32.0;
 const _fit = LongestWordFit(

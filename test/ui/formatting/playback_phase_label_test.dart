@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/application/playback/playback_phase.dart';
 import 'package:scaredy_cat/domain/warnings/scare_filter.dart';
-import 'package:scaredy_cat/ui/formatting/playback_phase_label.dart';
+import 'package:scaredy_cat/ui/formatting/playback/playback_phase_label.dart';
 
 List<String> _labels(ScareFilter scareFilter) => [
   for (final phase in PlaybackPhase.values)

@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/domain/jump_scares/scare_level.dart';
-import 'package:scaredy_cat/ui/components/scare_level_card.dart';
+import 'package:scaredy_cat/ui/components/jump_scares/scare_level_card.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 import 'package:scaredy_cat/ui/screens/settings_screen.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';

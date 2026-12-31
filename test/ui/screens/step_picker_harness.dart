@@ -7,8 +7,8 @@ import 'package:scaredy_cat/application/playback/back_skip_preference.dart';
 import 'package:scaredy_cat/application/playback/forward_skip_preference.dart';
 import 'package:scaredy_cat/domain/movies/movie.dart';
 import 'package:scaredy_cat/domain/playback/skip_amount.dart';
-import 'package:scaredy_cat/ui/components/step_picker.dart';
-import 'package:scaredy_cat/ui/components/step_picker_option.dart';
+import 'package:scaredy_cat/ui/components/playback/step_picker.dart';
+import 'package:scaredy_cat/ui/components/playback/step_picker_option.dart';
 
 import '../app_harness.dart';
 import '../components/skip_button_finders.dart';

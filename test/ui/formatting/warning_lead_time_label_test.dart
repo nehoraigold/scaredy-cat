@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/domain/warnings/warning_lead_time.dart';
-import 'package:scaredy_cat/ui/formatting/warning_lead_time_label.dart';
+import 'package:scaredy_cat/ui/formatting/warnings/warning_lead_time_label.dart';
 
 void main() {
   test('AC-38: options read At scare, then the seconds', () {

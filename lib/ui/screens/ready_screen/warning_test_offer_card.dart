@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/app_glyph.dart';
-import 'package:scaredy_cat/ui/components/secondary_action_button.dart';
-import 'package:scaredy_cat/ui/components/secondary_action_size.dart';
-import 'package:scaredy_cat/ui/components/status_card.dart';
-import 'package:scaredy_cat/ui/components/status_message.dart';
-import 'package:scaredy_cat/ui/components/text_action_button.dart';
+import 'package:scaredy_cat/ui/components/buttons/secondary_action_button.dart';
+import 'package:scaredy_cat/ui/components/buttons/secondary_action_size.dart';
+import 'package:scaredy_cat/ui/components/buttons/text_action_button.dart';
+import 'package:scaredy_cat/ui/components/glyphs/app_glyph.dart';
+import 'package:scaredy_cat/ui/components/status/status_card.dart';
+import 'package:scaredy_cat/ui/components/status/status_message.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
 /// Ready's one-time offer to test background warnings: the only place that

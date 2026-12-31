@@ -1,6 +1,6 @@
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/ui/components/logo_expression.dart';
+import 'package:scaredy_cat/ui/components/logo/logo_expression.dart';
 
 /// Parses every logo SVG for real, outside the fake clock, so a golden shows
 /// the cat instead of the empty box it reserves while loading (why: #159).

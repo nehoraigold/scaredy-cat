@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/content_label_sheet.dart';
+import 'package:scaredy_cat/ui/components/movies/content_label_sheet.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/movie_idle_layout.dart';
 import 'package:scaredy_cat/ui/screens/ready_screen.dart';

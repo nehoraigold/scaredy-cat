@@ -6,7 +6,7 @@ import 'package:scaredy_cat/ui/theme/app_theme.dart';
 import '../../architecture/source_file.dart';
 import '../../tooling/design_docs.dart';
 
-const _glassFile = 'ui/components/glass_surface.dart';
+const _glassFile = 'ui/components/glass/glass_surface.dart';
 final _blur = RegExp(r'BackdropFilter|ImageFilter\.blur');
 final _shadow = RegExp(r'AppElevation\.glass\b');
 

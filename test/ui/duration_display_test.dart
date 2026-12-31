@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/elapsed_line.dart';
-import 'package:scaredy_cat/ui/components/jump_scare_tile.dart';
+import 'package:scaredy_cat/ui/components/jump_scares/jump_scare_tile.dart';
+import 'package:scaredy_cat/ui/components/timer/elapsed_line.dart';
 
 import '../fakes/sample_movies.dart';
 

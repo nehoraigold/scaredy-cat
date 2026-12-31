@@ -2,7 +2,7 @@ import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/timer_ring_painter.dart';
+import 'package:scaredy_cat/ui/components/timer/timer_ring_painter.dart';
 
 /// A line as the painter drew it.
 typedef DrawnLine = ({Offset start, Offset end, Paint paint});

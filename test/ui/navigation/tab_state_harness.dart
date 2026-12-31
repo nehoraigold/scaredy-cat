@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/navigation/glass_tab_bar.dart';
+import 'package:scaredy_cat/ui/navigation/tabs/glass_tab_bar.dart';
 
 import '../../fakes/movie_builder.dart';
 import '../screens/movies_screen_harness.dart';

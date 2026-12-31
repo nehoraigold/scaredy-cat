@@ -2,8 +2,8 @@ import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/timer_ring.dart';
-import 'package:scaredy_cat/ui/components/timer_ring_painter.dart';
+import 'package:scaredy_cat/ui/components/timer/timer_ring.dart';
+import 'package:scaredy_cat/ui/components/timer/timer_ring_painter.dart';
 import 'package:scaredy_cat/ui/theme/app_gradients.dart';
 import 'package:scaredy_cat/ui/theme/app_timer_colors.dart';
 

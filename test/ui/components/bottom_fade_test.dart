@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/bottom_fade.dart';
+import 'package:scaredy_cat/ui/components/scrolling/bottom_fade.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 
 final _paint = find.descendant(

@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/glass_tab.dart';
-import 'package:scaredy_cat/ui/navigation/movie_search_dock.dart';
+import 'package:scaredy_cat/ui/components/glass/glass_tab.dart';
+import 'package:scaredy_cat/ui/navigation/bottom_bar/movie_search_dock.dart';
 import 'package:scaredy_cat/ui/screens/settings_screen/about_menu_card.dart';
 import 'package:scaredy_cat/ui/theme/app_glass_colors.dart';
 import 'package:scaredy_cat/ui/theme/app_glass_typography.dart';

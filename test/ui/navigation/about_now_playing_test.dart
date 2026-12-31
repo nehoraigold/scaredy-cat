@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/now_playing_bar.dart';
-import 'package:scaredy_cat/ui/navigation/now_playing_slot.dart';
+import 'package:scaredy_cat/ui/components/playback/now_playing_bar.dart';
+import 'package:scaredy_cat/ui/navigation/bottom_bar/now_playing_slot.dart';
 import 'package:scaredy_cat/ui/screens/about_screen.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 

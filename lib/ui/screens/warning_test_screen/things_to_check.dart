@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/domain/warnings/warning_destination.dart';
-import 'package:scaredy_cat/ui/components/divided_card.dart';
-import 'package:scaredy_cat/ui/components/expandable_card_row.dart';
-import 'package:scaredy_cat/ui/components/section_heading.dart';
+import 'package:scaredy_cat/ui/components/cards/divided_card.dart';
+import 'package:scaredy_cat/ui/components/cards/expandable_card_row.dart';
+import 'package:scaredy_cat/ui/components/screen_parts/section_heading.dart';
 import 'package:scaredy_cat/ui/screens/warning_test_screen/fix_check.dart';
 import 'package:scaredy_cat/ui/screens/warning_test_screen/fix_checks.dart';
 import 'package:scaredy_cat/ui/theme/app_content_typography.dart';

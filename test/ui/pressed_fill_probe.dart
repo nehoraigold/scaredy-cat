@@ -3,8 +3,8 @@ import 'dart:math';
 import 'package:flutter/gestures.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/pressed_fill.dart';
-import 'package:scaredy_cat/ui/components/silent_tap_target.dart';
+import 'package:scaredy_cat/ui/components/buttons/pressed_fill.dart';
+import 'package:scaredy_cat/ui/components/buttons/silent_tap_target.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 
 /// The one [PressedFill] inside [scope], or the first one when [first].

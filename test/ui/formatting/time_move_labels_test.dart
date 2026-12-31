@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/ui/formatting/time_move_labels.dart';
+import 'package:scaredy_cat/ui/formatting/playback/time_move_labels.dart';
 
 import '../../fakes/scare_at.dart';
 

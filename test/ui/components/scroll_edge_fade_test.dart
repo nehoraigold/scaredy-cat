@@ -3,7 +3,7 @@ import 'dart:typed_data';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/scroll_edge_fade.dart';
+import 'package:scaredy_cat/ui/components/scrolling/scroll_edge_fade.dart';
 
 const _viewHeight = 100;
 const _boundary = ValueKey('boundary');

@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/ui/components/pull_refresh_phase.dart';
+import 'package:scaredy_cat/ui/components/scrolling/pull_refresh_phase.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 
 PullRefreshPhase _next(

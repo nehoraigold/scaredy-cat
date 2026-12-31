@@ -1,7 +1,7 @@
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/ui/navigation/app_destinations.dart';
-import 'package:scaredy_cat/ui/navigation/glass_tab_bar.dart';
+import 'package:scaredy_cat/ui/navigation/tabs/app_destinations.dart';
+import 'package:scaredy_cat/ui/navigation/tabs/glass_tab_bar.dart';
 
 import '../../fakes/sample_movies.dart';
 import '../app_harness.dart';

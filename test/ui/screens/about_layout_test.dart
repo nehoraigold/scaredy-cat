@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/logo_expression.dart';
-import 'package:scaredy_cat/ui/components/scaredy_cat_logo.dart';
-import 'package:scaredy_cat/ui/components/screen_header.dart';
+import 'package:scaredy_cat/ui/components/logo/logo_expression.dart';
+import 'package:scaredy_cat/ui/components/logo/scaredy_cat_logo.dart';
+import 'package:scaredy_cat/ui/components/screen_parts/screen_header.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 

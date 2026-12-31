@@ -5,8 +5,8 @@ import 'package:provider/provider.dart';
 import 'package:scaredy_cat/application/settings/settings_save_status.dart';
 import 'package:scaredy_cat/application/settings/warning_lead_time_preference.dart';
 import 'package:scaredy_cat/domain/warnings/warning_lead_time.dart';
-import 'package:scaredy_cat/ui/components/settings_selector_row.dart';
-import 'package:scaredy_cat/ui/formatting/warning_lead_time_label.dart';
+import 'package:scaredy_cat/ui/components/settings/settings_selector_row.dart';
+import 'package:scaredy_cat/ui/formatting/warnings/warning_lead_time_label.dart';
 
 /// The "Warn me" choice: how long before each jump scare the warning comes.
 class WarnMeSelectorRow extends StatelessWidget {

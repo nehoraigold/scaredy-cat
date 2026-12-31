@@ -1,12 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/app_card.dart';
-import 'package:scaredy_cat/ui/components/divided_card.dart';
-import 'package:scaredy_cat/ui/components/section_heading.dart';
-import 'package:scaredy_cat/ui/components/settings_row.dart';
-import 'package:scaredy_cat/ui/components/settings_section_view.dart';
-import 'package:scaredy_cat/ui/components/settings_switch.dart';
-import 'package:scaredy_cat/ui/components/settings_switch_row.dart';
+import 'package:scaredy_cat/ui/components/cards/app_card.dart';
+import 'package:scaredy_cat/ui/components/cards/divided_card.dart';
+import 'package:scaredy_cat/ui/components/screen_parts/section_heading.dart';
+import 'package:scaredy_cat/ui/components/settings/settings_row.dart';
+import 'package:scaredy_cat/ui/components/settings/settings_section_view.dart';
+import 'package:scaredy_cat/ui/components/settings/settings_switch.dart';
+import 'package:scaredy_cat/ui/components/settings/settings_switch_row.dart';
 import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
 import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
 

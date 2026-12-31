@@ -1,7 +1,7 @@
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/ui/components/choice_selector.dart';
-import 'package:scaredy_cat/ui/components/choice_selector_option.dart';
+import 'package:scaredy_cat/ui/components/choices/choice_selector.dart';
+import 'package:scaredy_cat/ui/components/choices/choice_selector_option.dart';
 import 'package:scaredy_cat/ui/settings/reduce_motion_selector_row.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 

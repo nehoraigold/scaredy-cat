@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/ui/formatting/format_runtime.dart';
+import 'package:scaredy_cat/ui/formatting/movies/format_runtime.dart';
 
 Duration _hms(int hours, int minutes, [int seconds = 0]) =>
     Duration(hours: hours, minutes: minutes, seconds: seconds);

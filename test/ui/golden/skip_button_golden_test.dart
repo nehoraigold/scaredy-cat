@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/skip_button.dart';
+import 'package:scaredy_cat/ui/components/playback/skip_button.dart';
 
 import '../../fakes/scare_at.dart';
 import 'golden_frame.dart';

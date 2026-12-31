@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:scaredy_cat/data/movies/movie_json_decoder.dart';
-import 'package:scaredy_cat/ui/formatting/format_duration.dart';
+import 'package:scaredy_cat/ui/formatting/durations/format_duration.dart';
 
 /// Checks a movie with the app's own decoder, so the tools and the app always
 /// accept the same data.

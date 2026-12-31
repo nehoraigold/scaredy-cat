@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/ui/navigation/tab_swipe_release.dart';
+import 'package:scaredy_cat/ui/navigation/tabs/tab_swipe_release.dart';
 
 int _settle(int from, double position, double velocity, {int count = 2}) =>
     TabSwipeRelease.settleOn(

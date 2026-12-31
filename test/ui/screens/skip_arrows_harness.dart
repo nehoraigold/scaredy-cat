@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/domain/movies/movie.dart';
-import 'package:scaredy_cat/ui/components/elapsed_line.dart';
+import 'package:scaredy_cat/ui/components/timer/elapsed_line.dart';
 
 import '../../fakes/scare_at.dart';
 import '../app_harness.dart';

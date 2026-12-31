@@ -5,10 +5,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:scaredy_cat/application/movies/movie_list_controller.dart';
 import 'package:scaredy_cat/application/settings/keep_screen_on_preference.dart';
-import 'package:scaredy_cat/ui/components/confirm_sheet.dart';
-import 'package:scaredy_cat/ui/components/movie_row.dart';
-import 'package:scaredy_cat/ui/components/top_notice.dart';
-import 'package:scaredy_cat/ui/formatting/playback_phase_label.dart';
+import 'package:scaredy_cat/ui/components/movies/movie_row.dart';
+import 'package:scaredy_cat/ui/components/sheets/confirm_sheet.dart';
+import 'package:scaredy_cat/ui/components/status/top_notice.dart';
+import 'package:scaredy_cat/ui/formatting/playback/playback_phase_label.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 
 import '../fakes/fake_saved_movie_list_reader.dart';

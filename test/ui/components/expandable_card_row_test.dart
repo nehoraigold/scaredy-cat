@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/expandable_card_row.dart';
+import 'package:scaredy_cat/ui/components/cards/expandable_card_row.dart';
 
 import 'component_harness.dart';
 

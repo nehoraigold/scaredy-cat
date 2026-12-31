@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/divided_card.dart';
-import 'package:scaredy_cat/ui/components/settings_switch.dart';
-import 'package:scaredy_cat/ui/components/settings_switch_row.dart';
+import 'package:scaredy_cat/ui/components/cards/divided_card.dart';
+import 'package:scaredy_cat/ui/components/settings/settings_switch.dart';
+import 'package:scaredy_cat/ui/components/settings/settings_switch_row.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
 import 'golden_frame.dart';

@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/section_heading.dart';
-import 'package:scaredy_cat/ui/components/silent_tap_target.dart';
-import 'package:scaredy_cat/ui/components/sort_filter_sheet.dart';
-import 'package:scaredy_cat/ui/navigation/glass_tab_bar.dart';
+import 'package:scaredy_cat/ui/components/buttons/silent_tap_target.dart';
+import 'package:scaredy_cat/ui/components/movies/sort_filter_sheet.dart';
+import 'package:scaredy_cat/ui/components/screen_parts/section_heading.dart';
+import 'package:scaredy_cat/ui/navigation/tabs/glass_tab_bar.dart';
 import 'package:scaredy_cat/ui/screens/movies_screen.dart';
 import 'package:scaredy_cat/ui/screens/movies_screen/no_movies_view.dart';
 

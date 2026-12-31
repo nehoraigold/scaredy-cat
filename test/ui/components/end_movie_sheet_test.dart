@@ -2,12 +2,12 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/confirm_sheet.dart';
-import 'package:scaredy_cat/ui/components/end_movie_sheet.dart';
-import 'package:scaredy_cat/ui/components/primary_action_button.dart';
-import 'package:scaredy_cat/ui/components/secondary_action_button.dart';
-import 'package:scaredy_cat/ui/components/sheet_shell.dart';
-import 'package:scaredy_cat/ui/components/switch_movie_sheet.dart';
+import 'package:scaredy_cat/ui/components/buttons/primary_action_button.dart';
+import 'package:scaredy_cat/ui/components/buttons/secondary_action_button.dart';
+import 'package:scaredy_cat/ui/components/playback/end_movie_sheet.dart';
+import 'package:scaredy_cat/ui/components/playback/switch_movie_sheet.dart';
+import 'package:scaredy_cat/ui/components/sheets/confirm_sheet.dart';
+import 'package:scaredy_cat/ui/components/sheets/sheet_shell.dart';
 
 import 'component_harness.dart';
 

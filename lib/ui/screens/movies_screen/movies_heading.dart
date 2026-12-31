@@ -5,11 +5,11 @@ import 'package:provider/provider.dart';
 import 'package:scaredy_cat/application/movies/movie_sort_filter.dart';
 import 'package:scaredy_cat/domain/movies/movie_results.dart';
 import 'package:scaredy_cat/domain/movies/sort_filter_choice.dart';
-import 'package:scaredy_cat/ui/components/section_heading.dart';
-import 'package:scaredy_cat/ui/components/sheet_shell.dart';
-import 'package:scaredy_cat/ui/components/sort_filter_button.dart';
-import 'package:scaredy_cat/ui/components/sort_filter_sheet.dart';
-import 'package:scaredy_cat/ui/formatting/sort_filter_labels.dart';
+import 'package:scaredy_cat/ui/components/movies/sort_filter_button.dart';
+import 'package:scaredy_cat/ui/components/movies/sort_filter_sheet.dart';
+import 'package:scaredy_cat/ui/components/screen_parts/section_heading.dart';
+import 'package:scaredy_cat/ui/components/sheets/sheet_shell.dart';
+import 'package:scaredy_cat/ui/formatting/movies/sort_filter_labels.dart';
 import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 

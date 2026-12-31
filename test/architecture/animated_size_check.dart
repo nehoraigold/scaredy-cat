@@ -6,7 +6,7 @@ import 'source_file.dart';
 final class AnimatedSizeCheck {
   const AnimatedSizeCheck();
 
-  static const homeFile = 'ui/components/reducible_animated_size.dart';
+  static const homeFile = 'ui/components/motion/reducible_animated_size.dart';
 
   static final _construction = RegExp(r'\bAnimatedSize\(');
 
