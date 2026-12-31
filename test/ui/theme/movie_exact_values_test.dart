@@ -60,6 +60,7 @@ void main() {
 
   test('#201: the Movie and sheet type are the mockup values', () {
     _expectStyle(AppContentTypography.scareLead, 18, FontWeight.w600);
+    expect(AppContentTypography.scareLead.fontFeatures, isNull);
     _expectStyle(AppContentTypography.scareMeta, 16, FontWeight.w400);
     expect(AppContentTypography.scareMeta.fontFeatures, const [
       FontFeature.tabularFigures(),

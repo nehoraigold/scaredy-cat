@@ -180,4 +180,21 @@ void main() {
     expectFullLook();
     expect(rowTexts(tester), mixedRowsWithTimes);
   });
+
+  testWidgets('#498 E-4: after each change, a reopened page shows and reads '
+      'the type only, then the type and time', (tester) async {
+    final semantics = tester.ensureSemantics();
+    final app = AppHarness([mixedMovie])..settingsMenu = shippedMenu;
+    await app.pump(tester);
+    await app.openMovie(tester, mixedMovie.title);
+    expectRowsShownAndRead(tester, mixedRowsWithTimes);
+
+    await _flipAndReopen(tester, app);
+    await tapListHeader(tester);
+    expectRowsShownAndRead(tester, mixedRowsWithoutTimes);
+
+    await _flipAndReopen(tester, app);
+    expectRowsShownAndRead(tester, mixedRowsWithTimes);
+    semantics.dispose();
+  });
 }

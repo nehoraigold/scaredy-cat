@@ -1,6 +1,7 @@
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../one_line_text.dart';
 import 'movie_page_harness.dart';
 
 void _useNarrowLargeText(WidgetTester tester) {
@@ -9,11 +10,6 @@ void _useNarrowLargeText(WidgetTester tester) {
   tester.platformDispatcher.textScaleFactorTestValue = 2;
   addTearDown(tester.view.reset);
   addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-}
-
-void _expectNoDigitsHeard() {
-  expect(find.semantics.byLabel(digits), findsNothing);
-  expect(find.semantics.byValue(digits), findsNothing);
 }
 
 Matcher _isListHeading({required bool isExpanded}) => isSemantics(
@@ -25,13 +21,6 @@ Matcher _isListHeading({required bool isExpanded}) => isSemantics(
   hasTapAction: true,
 );
 
-/// Whether [text] is laid out on one line.
-bool _isOneLine(WidgetTester tester, String text) {
-  final paragraph = tester.renderObject<RenderParagraph>(find.text(text));
-  return paragraph.size.height ==
-      paragraph.getMinIntrinsicHeight(double.infinity);
-}
-
 void main() {
   testWidgets('#422 AC-31: on, no count or time is ever heard, and the level '
       'is one node', (tester) async {
@@ -41,18 +30,18 @@ void main() {
     expect(find.semantics.byLabel('Scare level: Tame'), findsOne);
     expect(find.semantics.byLabel('Tame'), findsNothing);
     expect(find.semantics.byLabel('Scare level'), findsNothing);
-    _expectNoDigitsHeard();
+    expectNoDigitsHeard();
 
     await tapListHeader(tester);
     for (final type in ['Major', 'Minor', 'Unknown']) {
       expect(find.semantics.byLabel(type), findsOne);
     }
-    _expectNoDigitsHeard();
+    expectNoDigitsHeard();
 
     await tester.tap(find.text('Minor'));
     await tester.pumpAndSettle();
     expect(find.semantics.byLabel('Door slams'), findsOne);
-    _expectNoDigitsHeard();
+    expectNoDigitsHeard();
     semantics.dispose();
   });
 
@@ -100,7 +89,7 @@ void main() {
         movieWithScareCount(count),
         spoilerFree: true,
       );
-      expect(_isOneLine(tester, level), isTrue);
+      expect(isWholeOnOneLine(tester, find.text(level)), isTrue);
 
       await tester.ensureVisible(listHeader);
       await tester.pumpAndSettle();
