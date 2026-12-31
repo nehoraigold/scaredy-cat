@@ -1,7 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/domain/scare_mark.dart';
 import 'package:scaredy_cat/ui/components/progress_step.dart';
+import 'package:scaredy_cat/ui/components/ring_geometry.dart';
 import 'package:scaredy_cat/ui/components/timer_ring_painter.dart';
+import 'package:scaredy_cat/ui/theme/app_motion.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
@@ -17,6 +19,8 @@ class TimerRing extends StatelessWidget {
     this.stepBack,
     this.stepForward,
     this.marks = const [],
+    this.canDrag = false,
+    this.isHeld = false,
     this.aboveReadout,
     super.key,
   });
@@ -40,6 +44,13 @@ class TimerRing extends StatelessWidget {
   /// through [semanticsValue].
   final List<ScareMark> marks;
 
+  /// Draws the dot as a knob, which looks like something to grab.
+  final bool canDrag;
+
+  /// Puts a halo round the knob. It fades in and out, and nothing else on the
+  /// ring ever animates.
+  final bool isHeld;
+
   final Widget child;
 
   /// Sits just over the readout box at its own size, and never moves or
@@ -54,7 +65,7 @@ class TimerRing extends StatelessWidget {
       return Stack(
         alignment: Alignment.center,
         children: [
-          Positioned.fill(child: _ring()),
+          Positioned.fill(child: _ring(context)),
           if (aboveReadout case final aboveReadout?)
             Positioned(
               bottom: (side + readout.height) / 2 + AppSpacing.xs,
@@ -66,19 +77,26 @@ class TimerRing extends StatelessWidget {
     },
   );
 
-  Widget _ring() => Semantics(
+  Widget _ring(BuildContext context) => Semantics(
     label: semanticsLabel,
     value: semanticsValue,
     decreasedValue: stepBack?.value,
     onDecrease: stepBack?.onStep,
     increasedValue: stepForward?.value,
     onIncrease: stepForward?.onStep,
-    child: CustomPaint(
-      painter: TimerRingPainter(
-        progress: progress,
-        isImminent: isImminent,
-        marks: marks,
-      ),
+    child: TweenAnimationBuilder(
+      tween: Tween<double>(end: isHeld ? 1 : 0),
+      duration: AppMotion.duration(context, AppMotion.quick),
+      builder: (_, haloOpacity, _) =>
+          CustomPaint(painter: _painter(haloOpacity)),
     ),
+  );
+
+  TimerRingPainter _painter(double haloOpacity) => TimerRingPainter(
+    progress: progress,
+    isImminent: isImminent,
+    geometry: canDrag ? RingGeometry.timerWithKnob : RingGeometry.timer,
+    marks: marks,
+    haloOpacity: haloOpacity,
   );
 }

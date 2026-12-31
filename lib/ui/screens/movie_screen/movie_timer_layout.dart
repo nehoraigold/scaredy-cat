@@ -11,6 +11,7 @@ import 'package:scaredy_cat/ui/screens/movie_screen/movie_timer_controls.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/movie_timer_dial.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/session_exit.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/timer_header.dart';
+import 'package:scaredy_cat/ui/screens/movie_screen/timer_hold_guard.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 import 'package:scaredy_cat/ui/theme/app_timer_layout.dart';
 import 'package:scaredy_cat/ui/theme/app_typography.dart';
@@ -32,12 +33,14 @@ class MovieTimerLayout extends StatelessWidget {
 
   static const backToMoviesLabel = 'Back to movies';
 
-  static const _padding = EdgeInsets.fromLTRB(
-    AppSpacing.screenEdge,
-    AppSpacing.headerTop,
-    AppSpacing.screenEdge,
-    AppSpacing.timerBottom,
+  static const _padding = EdgeInsets.only(
+    top: AppSpacing.headerTop,
+    bottom: AppSpacing.timerBottom,
   );
+
+  /// Not round the dial, whose dot has a halo and a grab circle that reach
+  /// into the sides.
+  static const _sides = EdgeInsets.symmetric(horizontal: AppSpacing.screenEdge);
 
   // The constraints give the height inside the safe areas. MediaQuery can't:
   // the SafeArea above has already removed the insets from it.
@@ -53,21 +56,28 @@ class MovieTimerLayout extends StatelessWidget {
   );
 
   Widget _content(BuildContext context, {required int titleMaxLines}) =>
-      Padding(
-        padding: _padding,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            TimerHeader(
-              title: title,
-              maxLines: titleMaxLines,
-              onEndMovie: _onEndMovie(context),
-            ),
-            Expanded(child: MovieTimerDial(playback, visibility: visibility)),
-            FadeSwitcher(child: _bottomBlock(context)),
-          ],
+      TimerHoldGuard(
+        child: Padding(
+          padding: _padding,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Padding(padding: _sides, child: _header(context, titleMaxLines)),
+              Expanded(child: MovieTimerDial(playback, visibility: visibility)),
+              Padding(
+                padding: _sides,
+                child: FadeSwitcher(child: _bottomBlock(context)),
+              ),
+            ],
+          ),
         ),
       );
+
+  Widget _header(BuildContext context, int titleMaxLines) => TimerHeader(
+    title: title,
+    maxLines: titleMaxLines,
+    onEndMovie: _onEndMovie(context),
+  );
 
   static bool _isLargeText(BuildContext context) =>
       MediaQuery.textScalerOf(context).scale(1) >= AppTypography.largeTextScale;

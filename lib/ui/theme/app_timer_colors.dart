@@ -12,4 +12,9 @@ abstract final class AppTimerColors {
 
   /// A jump scare's mark, for both types: its size tells them apart.
   static const Color mark = AppColors.textPrimary;
+
+  /// The edge of a dot that can be dragged, and what surrounds it while it's
+  /// held.
+  static const Color knobRim = AppColors.textPrimary;
+  static const Color knobHalo = AppColors.knobHalo;
 }

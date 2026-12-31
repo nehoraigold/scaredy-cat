@@ -54,4 +54,8 @@ final class TimerDialGeometry {
   /// What's left under the ring. Longer details scroll. It's 0 when the ring
   /// itself doesn't fit, so there's never empty space to scroll to.
   final double below;
+
+  /// The ring's square box, centered across a dial [width] wide.
+  Rect ringIn(double width) =>
+      Rect.fromLTWH((width - ring) / 2, above, ring, ring);
 }

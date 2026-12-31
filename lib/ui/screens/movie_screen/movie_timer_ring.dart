@@ -1,7 +1,9 @@
 import 'package:flutter/widgets.dart';
 import 'package:scaredy_cat/application/playback_controller.dart';
 import 'package:scaredy_cat/application/playback_phase.dart';
+import 'package:scaredy_cat/application/timer_reading.dart';
 import 'package:scaredy_cat/domain/timer_visibility.dart';
+import 'package:scaredy_cat/ui/components/dragged_time_readout.dart';
 import 'package:scaredy_cat/ui/components/progress_step.dart';
 import 'package:scaredy_cat/ui/components/scare_countdown_hero.dart';
 import 'package:scaredy_cat/ui/components/timer_ring.dart';
@@ -9,38 +11,59 @@ import 'package:scaredy_cat/ui/components/timer_scare_type.dart';
 import 'package:scaredy_cat/ui/formatting/movie_progress_value.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/adjust_and_announce.dart';
 
-/// The timer ring for [playback], with the next scare's type and the
-/// countdown inside it. Screen readers can move playback on it by [step].
+/// The timer ring for [playback] at [reading], with the next scare's type and
+/// the countdown inside it, or the dragged time while [isHeld]. Screen readers
+/// can move playback on it by [step].
 class MovieTimerRing extends StatelessWidget {
-  const MovieTimerRing(this.playback, {required this.visibility, super.key});
+  const MovieTimerRing(
+    this.playback, {
+    required this.reading,
+    required this.visibility,
+    required this.isHeld,
+    super.key,
+  });
 
   static const step = Duration(minutes: 5);
 
   final PlaybackController playback;
+  final TimerReading reading;
   final TimerVisibility visibility;
+  final bool isHeld;
 
   @override
-  Widget build(BuildContext context) {
-    final countdown = playback.countdown;
-    return TimerRing(
-      progress: playback.progress,
-      isImminent: countdown?.isImminent ?? false,
-      semanticsValue: _value(playback.progress, playback.jumpScaresAhead),
-      stepBack: _step(context, -step),
-      stepForward: _step(context, step),
-      marks: visibility.showsScareTimes ? playback.scareMarks : const [],
-      aboveReadout: _type(),
-      child: ScareCountdownHero(
-        phase: PlaybackPhase.of(playback.status, countdown),
-        countdown: visibility.showsCountdown ? countdown : null,
-        elapsed: playback.elapsed,
-        scareFilter: playback.scareFilter,
-      ),
-    );
-  }
+  Widget build(BuildContext context) => TimerRing(
+    progress: reading.progress,
+    isImminent: _isImminent,
+    semanticsValue: _value(reading.progress, reading.jumpScaresAhead),
+    stepBack: _step(context, -step),
+    stepForward: _step(context, step),
+    marks: visibility.showsScareTimes ? playback.scareMarks : const [],
+    canDrag: playback.canMoveOnRing(visibility),
+    isHeld: isHeld,
+    aboveReadout: _type(),
+    child: isHeld ? _draggedTime() : _countdown(),
+  );
+
+  // While held, a hidden countdown must not show through the dot's color.
+  bool get _isImminent =>
+      (reading.countdown?.isImminent ?? false) &&
+      (!isHeld || visibility.showsCountdown);
+
+  Widget _countdown() => ScareCountdownHero(
+    phase: PlaybackPhase.of(playback.status, reading.countdown),
+    countdown: visibility.showsCountdown ? reading.countdown : null,
+    elapsed: reading.elapsed,
+    scareFilter: playback.scareFilter,
+  );
+
+  Widget _draggedTime() => DraggedTimeReadout(
+    reading,
+    showsNextScare: visibility.showsCountdown,
+    scareFilter: playback.scareFilter,
+  );
 
   Widget? _type() {
-    final nextJumpScare = playback.nextJumpScare;
+    final nextJumpScare = reading.nextJumpScare;
     if (!visibility.showsIntensity || nextJumpScare == null) return null;
     return TimerScareType(nextJumpScare.type);
   }

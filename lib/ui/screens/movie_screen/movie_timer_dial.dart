@@ -1,11 +1,16 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 import 'package:scaredy_cat/application/playback_controller.dart';
+import 'package:scaredy_cat/application/playback_drag_controller.dart';
+import 'package:scaredy_cat/application/timer_reading.dart';
 import 'package:scaredy_cat/domain/timer_visibility.dart';
 import 'package:scaredy_cat/ui/components/bottom_fade.dart';
 import 'package:scaredy_cat/ui/components/content_below_builder.dart';
 import 'package:scaredy_cat/ui/components/next_scare_details.dart';
+import 'package:scaredy_cat/ui/components/timer_dot_drag.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/movie_timer_ring.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/timer_dial_geometry.dart';
+import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 import 'package:scaredy_cat/ui/theme/app_timer_layout.dart';
 
 /// The timer ring, with the next scare's type inside it and its description
@@ -14,51 +19,121 @@ import 'package:scaredy_cat/ui/theme/app_timer_layout.dart';
 /// mid-movie or give away a hidden description. A description that doesn't
 /// fit scrolls together with the ring, under a fade that shows there's more.
 ///
+/// While the viewer drags the dot, all of it shows the dragged time.
+///
 /// A part that [visibility] hides is never built, so screen readers can't
 /// reach it either.
-class MovieTimerDial extends StatelessWidget {
+class MovieTimerDial extends StatefulWidget {
   const MovieTimerDial(this.playback, {required this.visibility, super.key});
 
   final PlaybackController playback;
   final TimerVisibility visibility;
 
   @override
-  Widget build(BuildContext context) => LayoutBuilder(
-    builder: (context, constraints) {
-      final geometry = TimerDialGeometry.fit(
-        constraints.biggest,
-        detailsHeight: NextScareDetails.heightKept(
-          MediaQuery.textScalerOf(context),
-        ),
-      );
-      return ContentBelowBuilder(
-        overlay: _fade,
-        child: SingleChildScrollView(child: _ringOverDescription(geometry)),
-      );
-    },
-  );
+  State<MovieTimerDial> createState() => _MovieTimerDialState();
+}
+
+class _MovieTimerDialState extends State<MovieTimerDial> {
+  static const _sides = EdgeInsets.symmetric(horizontal: AppSpacing.screenEdge);
+
+  final _scroll = ScrollController();
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final drags = context.watch<PlaybackDragController>();
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final geometry = TimerDialGeometry.fit(
+          _sides.deflateSize(constraints.biggest),
+          detailsHeight: NextScareDetails.heightKept(
+            MediaQuery.textScalerOf(context),
+          ),
+        );
+        return ContentBelowBuilder(
+          overlay: _fade,
+          child: SingleChildScrollView(
+            controller: _scroll,
+            child: _dial(
+              drags,
+              geometry,
+              geometry.ringIn(constraints.maxWidth),
+            ),
+          ),
+        );
+      },
+    );
+  }
 
   static Widget _fade(double contentBelow) => contentBelow > 0
       ? const BottomFade(height: AppTimerLayout.detailsFade)
       : const SizedBox.shrink();
 
-  Widget _ringOverDescription(TimerDialGeometry geometry) => Column(
-    children: [
-      SizedBox(height: geometry.above),
-      SizedBox.square(
-        dimension: geometry.ring,
-        child: MovieTimerRing(playback, visibility: visibility),
-      ),
-      ConstrainedBox(
-        constraints: BoxConstraints(minHeight: geometry.below),
-        child: Center(child: _description()),
-      ),
-    ],
-  );
+  Widget _dial(
+    PlaybackDragController drags,
+    TimerDialGeometry geometry,
+    Rect ring,
+  ) {
+    final MovieTimerDial(:playback, :visibility) = widget;
+    final drag = drags.drag;
+    final reading = drag == null
+        ? playback.reading
+        : playback.readingWhile(drag);
+    return TimerDotDrag(
+      ring: ring,
+      progress: playback.canMoveOnRing(visibility) ? reading.progress : null,
+      onGrab: drags.grab,
+      onTurn: drags.turnBy,
+      onRelease: drags.release,
+      onCancel: drags.cancel,
+      child: _ringOverDescription(geometry, reading, isHeld: drag != null),
+    );
+  }
 
-  Widget? _description() {
-    final description = playback.nextJumpScare?.description ?? '';
+  Widget _ringOverDescription(
+    TimerDialGeometry geometry,
+    TimerReading reading, {
+    required bool isHeld,
+  }) {
+    final visibility = isHeld ? widget.visibility.whileHeld : widget.visibility;
+    return Column(
+      children: [
+        SizedBox(height: geometry.above),
+        SizedBox.square(
+          dimension: geometry.ring,
+          child: MovieTimerRing(
+            widget.playback,
+            reading: reading,
+            visibility: visibility,
+            isHeld: isHeld,
+          ),
+        ),
+        ConstrainedBox(
+          constraints: BoxConstraints(
+            minHeight: geometry.below + _kept(isHeld),
+          ),
+          child: Center(child: _description(reading, visibility)),
+        ),
+      ],
+    );
+  }
+
+  // Dragging past a scare with a shorter description would otherwise scroll
+  // the ring from under the finger.
+  double _kept(bool isHeld) =>
+      isHeld && _scroll.hasClients ? _scroll.offset : 0;
+
+  static Widget? _description(
+    TimerReading reading,
+    TimerVisibility visibility,
+  ) {
+    final description = reading.nextJumpScare?.description ?? '';
     if (!visibility.showsDescription || description.trim().isEmpty) return null;
-    return NextScareDetails(description);
+    return Padding(padding: _sides, child: NextScareDetails(description));
   }
 }
