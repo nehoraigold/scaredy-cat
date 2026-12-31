@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/application/settings_save_status.dart';
-import 'package:scaredy_cat/domain/preference_store_failure.dart';
+import 'package:scaredy_cat/application/settings/settings_save_status.dart';
+import 'package:scaredy_cat/domain/storage/preference_store_failure.dart';
 
 Future<void> _succeeds() async {}
 

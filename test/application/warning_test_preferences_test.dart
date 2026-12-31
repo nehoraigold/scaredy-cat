@@ -1,9 +1,9 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/application/warning_test_offer_dismissal.dart';
-import 'package:scaredy_cat/application/warning_test_result_preference.dart';
-import 'package:scaredy_cat/domain/warning_test_result.dart';
+import 'package:scaredy_cat/application/warnings/warning_test_offer_dismissal.dart';
+import 'package:scaredy_cat/application/warnings/warning_test_result_preference.dart';
+import 'package:scaredy_cat/domain/warnings/warning_test_result.dart';
 
 import '../fakes/in_memory_preference_store.dart';
 

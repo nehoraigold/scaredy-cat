@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 import 'package:scaredy_cat/data/device/lifecycle_flag.dart';
-import 'package:scaredy_cat/domain/app_use.dart';
+import 'package:scaredy_cat/domain/device/app_use.dart';
 
 /// Whether the viewer is using the app, from Flutter's app lifecycle.
 ///

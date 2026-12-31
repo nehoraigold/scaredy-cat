@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/application/warning_test_result_preference.dart';
-import 'package:scaredy_cat/domain/background_warning_access.dart';
-import 'package:scaredy_cat/domain/warning_destination.dart';
-import 'package:scaredy_cat/domain/warning_test_result.dart';
+import 'package:scaredy_cat/application/warnings/warning_test_result_preference.dart';
+import 'package:scaredy_cat/domain/warnings/background_warning_access.dart';
+import 'package:scaredy_cat/domain/warnings/warning_destination.dart';
+import 'package:scaredy_cat/domain/warnings/warning_test_result.dart';
 import 'package:scaredy_cat/ui/components/settings_action_row.dart';
 import 'package:scaredy_cat/ui/screens/warning_test_screen.dart';
 import 'package:scaredy_cat/ui/screens/warning_test_screen/warning_test_actions.dart';

@@ -1,6 +1,6 @@
-import 'package:scaredy_cat/domain/movie_payload_store.dart';
-import 'package:scaredy_cat/domain/movie_payload_store_failure.dart';
-import 'package:scaredy_cat/domain/stored_movie_payload.dart';
+import 'package:scaredy_cat/domain/movies/movie_payload_store.dart';
+import 'package:scaredy_cat/domain/movies/movie_payload_store_failure.dart';
+import 'package:scaredy_cat/domain/movies/stored_movie_payload.dart';
 
 /// Keeps one payload in memory. [failReads] and [failWrites] make the
 /// matching calls throw, as a broken device store would.

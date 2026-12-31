@@ -1,5 +1,5 @@
-import 'package:scaredy_cat/domain/saved_session.dart';
-import 'package:scaredy_cat/domain/warned_scares.dart';
+import 'package:scaredy_cat/domain/playback/saved_session.dart';
+import 'package:scaredy_cat/domain/warnings/warned_scares.dart';
 
 /// A saved session with only the fields a test names: by default movie
 /// `test-Movie`, playing at 1:00, with nothing warned.

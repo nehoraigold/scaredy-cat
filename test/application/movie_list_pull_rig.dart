@@ -1,6 +1,6 @@
-import 'package:scaredy_cat/application/movie_list_controller.dart';
-import 'package:scaredy_cat/application/refresh_failure_reporter.dart';
-import 'package:scaredy_cat/domain/movie_reader.dart';
+import 'package:scaredy_cat/application/movies/movie_list_controller.dart';
+import 'package:scaredy_cat/application/movies/refresh_failure_reporter.dart';
+import 'package:scaredy_cat/domain/movies/movie_reader.dart';
 
 import '../fakes/fake_saved_movie_list_reader.dart';
 import '../fakes/fake_wall_clock.dart';

@@ -2,14 +2,14 @@ import 'dart:async';
 
 import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
-import 'package:scaredy_cat/application/reduce_motion_preference.dart';
-import 'package:scaredy_cat/application/scare_filter_preference.dart';
-import 'package:scaredy_cat/application/settings_save_status.dart';
-import 'package:scaredy_cat/application/spoiler_free_preference.dart';
-import 'package:scaredy_cat/application/stored_choice.dart';
-import 'package:scaredy_cat/application/warning_lead_time_preference.dart';
-import 'package:scaredy_cat/domain/preference_store.dart';
-import 'package:scaredy_cat/domain/scare_visibility.dart';
+import 'package:scaredy_cat/application/settings/reduce_motion_preference.dart';
+import 'package:scaredy_cat/application/settings/scare_filter_preference.dart';
+import 'package:scaredy_cat/application/settings/settings_save_status.dart';
+import 'package:scaredy_cat/application/settings/spoiler_free_preference.dart';
+import 'package:scaredy_cat/application/settings/stored_choice.dart';
+import 'package:scaredy_cat/application/settings/warning_lead_time_preference.dart';
+import 'package:scaredy_cat/domain/spoilers/scare_visibility.dart';
+import 'package:scaredy_cat/domain/storage/preference_store.dart';
 
 /// The Settings state holders that depend on nothing but the store, and the
 /// [ScareVisibility] that Spoiler-free sets.

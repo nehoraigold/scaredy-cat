@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/data/movies/bundled_movie_reader.dart';
-import 'package:scaredy_cat/domain/movie.dart';
-import 'package:scaredy_cat/domain/movie_load_failure.dart';
-import 'package:scaredy_cat/domain/movie_reader.dart';
+import 'package:scaredy_cat/domain/movies/movie.dart';
+import 'package:scaredy_cat/domain/movies/movie_load_failure.dart';
+import 'package:scaredy_cat/domain/movies/movie_reader.dart';
 
 import '../fakes/fake_asset_bundle.dart';
 import '../fakes/inline_movie_list_decoder.dart';

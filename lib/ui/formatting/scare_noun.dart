@@ -1,4 +1,4 @@
-import 'package:scaredy_cat/domain/scare_filter.dart';
+import 'package:scaredy_cat/domain/warnings/scare_filter.dart';
 
 /// "jump scare" or "jump scares" for [count] of them, and "major jump scares"
 /// under [ScareFilter.majorOnly].

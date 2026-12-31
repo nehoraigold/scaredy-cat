@@ -12,19 +12,21 @@ void main() {
     }
   });
 
-  test('#457 AC-2: lib/data/ holds only topic folders', () {
-    final data = Directory('lib/data');
-    final topics = data.listSync().whereType<Directory>();
+  for (final path in ['lib/domain', 'lib/application', 'lib/data']) {
+    test('#457 AC-2, #458 AC-1: $path/ holds only topic folders', () {
+      final layer = Directory(path);
+      final topics = layer.listSync().whereType<Directory>();
 
-    expect(_dartFilesIn(data), isEmpty);
-    expect(topics, isNotEmpty);
-    for (final topic in topics) {
-      expect(_dartFilesIn(topic), isNotEmpty, reason: topic.path);
-    }
-    final names = topics.map(_nameOf);
-    expect(names, isNot(contains('shared')));
-    expect(names, isNot(contains('utils')));
-  });
+      expect(_dartFilesIn(layer), isEmpty);
+      expect(topics, isNotEmpty);
+      for (final topic in topics) {
+        expect(_dartFilesIn(topic), isNotEmpty, reason: topic.path);
+      }
+      final names = topics.map(_nameOf);
+      expect(names, isNot(contains('shared')));
+      expect(names, isNot(contains('utils')));
+    });
+  }
 }
 
 Iterable<File> _dartFilesIn(Directory folder) => folder

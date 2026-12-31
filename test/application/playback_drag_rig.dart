@@ -1,6 +1,6 @@
-import 'package:scaredy_cat/application/playback_controller.dart';
-import 'package:scaredy_cat/application/playback_drag_controller.dart';
-import 'package:scaredy_cat/domain/movie.dart';
+import 'package:scaredy_cat/application/playback/playback_controller.dart';
+import 'package:scaredy_cat/application/playback/playback_drag_controller.dart';
+import 'package:scaredy_cat/domain/movies/movie.dart';
 
 import '../fakes/fake_app_use.dart';
 import '../fakes/fake_playback_clock.dart';

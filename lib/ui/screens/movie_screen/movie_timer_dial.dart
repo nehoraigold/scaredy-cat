@@ -2,10 +2,10 @@ import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:scaredy_cat/application/playback_controller.dart';
-import 'package:scaredy_cat/application/playback_drag_controller.dart';
-import 'package:scaredy_cat/application/timer_reading.dart';
-import 'package:scaredy_cat/domain/timer_visibility.dart';
+import 'package:scaredy_cat/application/playback/playback_controller.dart';
+import 'package:scaredy_cat/application/playback/playback_drag_controller.dart';
+import 'package:scaredy_cat/application/playback/timer_reading.dart';
+import 'package:scaredy_cat/domain/spoilers/timer_visibility.dart';
 import 'package:scaredy_cat/ui/components/bottom_fade.dart';
 import 'package:scaredy_cat/ui/components/content_below_builder.dart';
 import 'package:scaredy_cat/ui/components/next_scare_details.dart';
@@ -21,15 +21,21 @@ import 'package:scaredy_cat/ui/theme/app_timer_layout.dart';
 /// mid-movie or give away a hidden description. A description that doesn't
 /// fit scrolls together with the ring, under a fade that shows there's more.
 ///
-/// While the viewer drags the dot, all of it shows the dragged time.
-///
-/// A part that [visibility] hides is never built, so screen readers can't
-/// reach it either.
+/// While the viewer drags the dot, all of it shows the dragged time. A part
+/// that [visibility] hides is never built, so screen readers can't reach it.
 class MovieTimerDial extends StatefulWidget {
-  const MovieTimerDial(this.playback, {required this.visibility, super.key});
+  const MovieTimerDial(
+    this.playback, {
+    required this.visibility,
+    required this.isCompact,
+    super.key,
+  });
 
   final PlaybackController playback;
   final TimerVisibility visibility;
+
+  /// Whether the screen is short, so the ring may sit closer to the header.
+  final bool isCompact;
 
   /// Beside everything on the timer but the dial itself, whose dot has a halo
   /// and a grab circle that reach into the sides.
@@ -58,16 +64,13 @@ class _MovieTimerDialState extends State<MovieTimerDial> {
           detailsHeight: NextScareDetails.heightKept(
             MediaQuery.textScalerOf(context),
           ),
+          leastAbove: widget.isCompact ? AppSpacing.sm : AppSpacing.md,
         );
         return ContentBelowBuilder(
           overlay: _fade,
           child: SingleChildScrollView(
             controller: _scroll,
-            child: _dial(
-              drags,
-              geometry,
-              geometry.ringIn(constraints.maxWidth),
-            ),
+            child: _dial(drags, geometry, constraints.maxWidth),
           ),
         );
       },
@@ -81,7 +84,7 @@ class _MovieTimerDialState extends State<MovieTimerDial> {
   Widget _dial(
     PlaybackDragController drags,
     TimerDialGeometry geometry,
-    Rect ring,
+    double width,
   ) {
     final MovieTimerDial(:playback, :visibility) = widget;
     final drag = drags.drag;
@@ -89,7 +92,7 @@ class _MovieTimerDialState extends State<MovieTimerDial> {
         ? playback.reading
         : playback.readingWhile(drag);
     return TimerDotDrag(
-      ring: ring,
+      ring: geometry.ringIn(width),
       progress: playback.canMoveOnRing(visibility) ? reading.progress : null,
       onGrab: drags.grab,
       onTurn: drags.turnBy,

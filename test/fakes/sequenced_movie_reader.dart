@@ -1,5 +1,5 @@
-import 'package:scaredy_cat/domain/movie.dart';
-import 'package:scaredy_cat/domain/movie_reader.dart';
+import 'package:scaredy_cat/domain/movies/movie.dart';
+import 'package:scaredy_cat/domain/movies/movie_reader.dart';
 
 /// Answers the nth `readAll()` with the nth of [readers], so a test can
 /// script a failure followed by a load that stays pending.

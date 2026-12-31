@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:scaredy_cat/application/movie_sort_filter.dart';
-import 'package:scaredy_cat/domain/movie_results.dart';
-import 'package:scaredy_cat/domain/scare_visibility.dart';
+import 'package:scaredy_cat/application/movies/movie_sort_filter.dart';
+import 'package:scaredy_cat/domain/movies/movie_results.dart';
+import 'package:scaredy_cat/domain/spoilers/scare_visibility.dart';
 import 'package:scaredy_cat/ui/components/app_header.dart';
 import 'package:scaredy_cat/ui/components/divided_sliver_card.dart';
 import 'package:scaredy_cat/ui/components/movie_row.dart';

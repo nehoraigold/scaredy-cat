@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:scaredy_cat/application/playback_controller.dart';
-import 'package:scaredy_cat/domain/tap_feedback.dart';
+import 'package:scaredy_cat/application/playback/playback_controller.dart';
+import 'package:scaredy_cat/domain/haptics/tap_feedback.dart';
 import 'package:scaredy_cat/ui/components/adjust_time_row.dart';
 import 'package:scaredy_cat/ui/components/playback_control.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/adjust_and_announce.dart';
@@ -11,9 +11,12 @@ import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 /// control. Each tap gets the light tap haptic, and moving the time also
 /// tells screen readers where it moved to.
 class MovieTimerControls extends StatelessWidget {
-  const MovieTimerControls(this.playback, {super.key});
+  const MovieTimerControls(this.playback, {required this.isCompact, super.key});
 
   final PlaybackController playback;
+
+  /// Whether the screen is short, so the adjust row keeps to one line.
+  final bool isCompact;
 
   @override
   Widget build(BuildContext context) {
@@ -29,6 +32,7 @@ class MovieTimerControls extends StatelessWidget {
             feedback,
             () => adjustAndAnnounce(context, playback, offset),
           ),
+          isCompact: isCompact,
         ),
         const SizedBox(height: AppSpacing.lg),
         Center(

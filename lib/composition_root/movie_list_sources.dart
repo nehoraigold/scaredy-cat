@@ -1,5 +1,5 @@
-import 'package:scaredy_cat/domain/movie_reader.dart';
-import 'package:scaredy_cat/domain/saved_movie_list_reader.dart';
+import 'package:scaredy_cat/domain/movies/movie_reader.dart';
+import 'package:scaredy_cat/domain/movies/saved_movie_list_reader.dart';
 
 /// Where this build's movie list comes from, chosen once at startup.
 final class MovieListSources {

@@ -1,6 +1,6 @@
-import 'package:scaredy_cat/domain/content_label.dart';
-import 'package:scaredy_cat/domain/jump_scare.dart';
-import 'package:scaredy_cat/domain/movie.dart';
+import 'package:scaredy_cat/domain/jump_scares/jump_scare.dart';
+import 'package:scaredy_cat/domain/movies/content_label.dart';
+import 'package:scaredy_cat/domain/movies/movie.dart';
 
 /// A movie with only the fields a test names; the rest are the minimum a
 /// valid Movie needs. The id follows the title, so distinct titles never clash.

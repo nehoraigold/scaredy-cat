@@ -10,7 +10,7 @@ import 'package:scaredy_cat/data/movies/movie_list_decoder.dart';
 import 'package:scaredy_cat/data/movies/no_saved_movie_list.dart';
 import 'package:scaredy_cat/data/movies/stored_movie_download_cache.dart';
 import 'package:scaredy_cat/data/movies/stored_movie_list_reader.dart';
-import 'package:scaredy_cat/domain/movie_payload_store.dart';
+import 'package:scaredy_cat/domain/movies/movie_payload_store.dart';
 
 abstract final class MovieListSourcesFactory {
   /// A blank [backendUrl] means no backend is configured, so the bundled data

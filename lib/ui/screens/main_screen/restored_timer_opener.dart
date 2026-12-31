@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:scaredy_cat/application/movie_search.dart';
-import 'package:scaredy_cat/application/session_restorer.dart';
+import 'package:scaredy_cat/application/movies/movie_search.dart';
+import 'package:scaredy_cat/application/playback/session_restorer.dart';
 import 'package:scaredy_cat/ui/navigation/movie_route.dart';
 
 /// Opens the timer of the session restored at launch, if the Movies tab is on

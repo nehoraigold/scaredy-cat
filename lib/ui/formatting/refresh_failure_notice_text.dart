@@ -1,7 +1,7 @@
 import 'dart:ui';
 
 import 'package:intl/intl.dart';
-import 'package:scaredy_cat/application/movie_refresh_notice.dart';
+import 'package:scaredy_cat/application/movies/movie_refresh_notice.dart';
 import 'package:scaredy_cat/ui/formatting/movie_load_failure_message.dart';
 
 /// The words of a refresh failure notice: the failure's title, then when the

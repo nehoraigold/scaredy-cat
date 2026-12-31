@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/domain/warning_destination.dart';
-import 'package:scaredy_cat/domain/warning_routing.dart';
+import 'package:scaredy_cat/domain/warnings/warning_destination.dart';
+import 'package:scaredy_cat/domain/warnings/warning_routing.dart';
 
 void main() {
   group('AC-10: WarningRouting.destination', () {

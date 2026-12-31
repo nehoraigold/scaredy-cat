@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/domain/warning_destination.dart';
+import 'package:scaredy_cat/domain/warnings/warning_destination.dart';
 import 'package:scaredy_cat/ui/screens/warning_test_screen/warning_test_actions.dart';
 
 import '../screens/warning_test_harness.dart';

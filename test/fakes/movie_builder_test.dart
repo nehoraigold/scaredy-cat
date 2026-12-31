@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/domain/content_label.dart';
+import 'package:scaredy_cat/domain/movies/content_label.dart';
 
 import 'movie_builder.dart';
 import 'scare_at.dart';

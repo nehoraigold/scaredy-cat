@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/application/playback_phase.dart';
-import 'package:scaredy_cat/application/playback_status.dart';
-import 'package:scaredy_cat/application/timer_reading.dart';
-import 'package:scaredy_cat/domain/scare_filter.dart';
+import 'package:scaredy_cat/application/playback/playback_phase.dart';
+import 'package:scaredy_cat/application/playback/playback_status.dart';
+import 'package:scaredy_cat/application/playback/timer_reading.dart';
+import 'package:scaredy_cat/domain/warnings/scare_filter.dart';
 import 'package:scaredy_cat/ui/components/elapsed_line.dart';
 import 'package:scaredy_cat/ui/components/readout_line.dart';
 import 'package:scaredy_cat/ui/formatting/format_duration.dart';

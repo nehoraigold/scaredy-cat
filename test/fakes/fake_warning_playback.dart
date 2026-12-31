@@ -1,10 +1,10 @@
 import 'package:flutter/foundation.dart';
-import 'package:scaredy_cat/application/playback_status.dart';
-import 'package:scaredy_cat/application/warning_playback.dart';
-import 'package:scaredy_cat/domain/jump_scare_schedule.dart';
-import 'package:scaredy_cat/domain/movie.dart';
-import 'package:scaredy_cat/domain/scare_filter.dart';
-import 'package:scaredy_cat/domain/warned_scares.dart';
+import 'package:scaredy_cat/application/playback/playback_status.dart';
+import 'package:scaredy_cat/application/warnings/warning_playback.dart';
+import 'package:scaredy_cat/domain/jump_scares/jump_scare_schedule.dart';
+import 'package:scaredy_cat/domain/movies/movie.dart';
+import 'package:scaredy_cat/domain/warnings/scare_filter.dart';
+import 'package:scaredy_cat/domain/warnings/warned_scares.dart';
 
 /// A [WarningPlayback] whose state tests set directly. Like the real
 /// controller, every change notifies, and so does [tick].

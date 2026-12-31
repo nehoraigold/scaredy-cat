@@ -3,7 +3,7 @@ import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/data/movies/bundled_movie_reader.dart';
-import 'package:scaredy_cat/domain/jump_scare_type.dart';
+import 'package:scaredy_cat/domain/jump_scares/jump_scare_type.dart';
 
 import '../fakes/fake_asset_bundle.dart';
 import '../fakes/inline_movie_list_decoder.dart';

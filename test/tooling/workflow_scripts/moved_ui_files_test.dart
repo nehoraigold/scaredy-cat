@@ -32,7 +32,7 @@ void main() {
       'folders', () async {
     await _expectTouchesUi(
       false,
-      from: 'lib/domain/movie.dart',
+      from: 'lib/domain/movies/movie.dart',
       to: 'lib/data/movie.dart',
     );
   });

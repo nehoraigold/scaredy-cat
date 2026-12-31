@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/domain/background_warning_access.dart';
-import 'package:scaredy_cat/domain/warning_destination.dart';
+import 'package:scaredy_cat/domain/warnings/background_warning_access.dart';
+import 'package:scaredy_cat/domain/warnings/warning_destination.dart';
 import 'package:scaredy_cat/ui/components/haptic_status_message.dart';
 import 'package:scaredy_cat/ui/components/notification_status_card.dart';
 import 'package:scaredy_cat/ui/components/notification_status_message.dart';

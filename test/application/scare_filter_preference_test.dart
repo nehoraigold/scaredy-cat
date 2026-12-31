@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/application/scare_filter_preference.dart';
-import 'package:scaredy_cat/domain/preference_store.dart';
-import 'package:scaredy_cat/domain/preference_store_failure.dart';
-import 'package:scaredy_cat/domain/scare_filter.dart';
+import 'package:scaredy_cat/application/settings/scare_filter_preference.dart';
+import 'package:scaredy_cat/domain/storage/preference_store.dart';
+import 'package:scaredy_cat/domain/storage/preference_store_failure.dart';
+import 'package:scaredy_cat/domain/warnings/scare_filter.dart';
 
 import '../fakes/in_memory_preference_store.dart';
 

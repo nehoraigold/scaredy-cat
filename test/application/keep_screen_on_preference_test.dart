@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/application/keep_screen_on_preference.dart';
+import 'package:scaredy_cat/application/settings/keep_screen_on_preference.dart';
 
 import '../fakes/in_memory_preference_store.dart';
 

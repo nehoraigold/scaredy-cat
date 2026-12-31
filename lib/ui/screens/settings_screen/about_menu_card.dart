@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:scaredy_cat/domain/build_info.dart';
+import 'package:scaredy_cat/domain/build_info/build_info.dart';
 import 'package:scaredy_cat/ui/components/app_glyph.dart';
 import 'package:scaredy_cat/ui/components/settings_area_row.dart';
 import 'package:scaredy_cat/ui/components/settings_section_view.dart';

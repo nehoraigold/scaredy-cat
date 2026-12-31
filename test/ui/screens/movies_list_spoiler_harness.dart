@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/domain/movie.dart';
-import 'package:scaredy_cat/domain/saved_movie_list_reader.dart';
+import 'package:scaredy_cat/domain/movies/movie.dart';
+import 'package:scaredy_cat/domain/movies/saved_movie_list_reader.dart';
 import 'package:scaredy_cat/ui/components/movie_row.dart';
 
 import '../../fakes/movie_builder.dart';

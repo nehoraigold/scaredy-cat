@@ -11,6 +11,11 @@ Finder adjustButton(String label) => find.ancestor(
   matching: find.byType(AdjustTimeButton),
 );
 
+/// How many rows the adjust-time buttons are in.
+int adjustRowCount(WidgetTester tester) =>
+    {for (final label in adjustLabels) tester.getCenter(adjustButton(label)).dy}
+        .length;
+
 /// Whether the button showing [label] takes taps: its glass has a tap
 /// target only when enabled.
 bool isAdjustEnabled(WidgetTester tester, String label) =>

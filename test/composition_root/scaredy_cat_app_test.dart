@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:scaredy_cat/application/playback_controller.dart';
+import 'package:scaredy_cat/application/playback/playback_controller.dart';
 import 'package:scaredy_cat/composition_root/scaredy_cat_app.dart';
 import 'package:scaredy_cat/ui/theme/app_theme.dart';
 

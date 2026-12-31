@@ -1,6 +1,6 @@
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/domain/jump_scare_type.dart';
+import 'package:scaredy_cat/domain/jump_scares/jump_scare_type.dart';
 
 import '../fake_system_insets.dart';
 import 'movie_timer_harness.dart';

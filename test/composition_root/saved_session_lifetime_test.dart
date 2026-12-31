@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/application/warning_lead_time_preference.dart';
+import 'package:scaredy_cat/application/settings/warning_lead_time_preference.dart';
 import 'package:scaredy_cat/data/playback/preference_saved_session_store.dart';
-import 'package:scaredy_cat/domain/warning_lead_time.dart';
+import 'package:scaredy_cat/domain/warnings/warning_lead_time.dart';
 
 import '../fakes/saved_session_builder.dart';
 import '../fakes/scare_at.dart';

@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/domain/decade.dart';
-import 'package:scaredy_cat/domain/movie_sort.dart';
-import 'package:scaredy_cat/domain/sort_filter_choice.dart';
+import 'package:scaredy_cat/domain/movies/decade.dart';
+import 'package:scaredy_cat/domain/movies/movie_sort.dart';
+import 'package:scaredy_cat/domain/movies/sort_filter_choice.dart';
 import 'package:scaredy_cat/ui/formatting/sort_filter_labels.dart';
 
 const _the2000s = Decade.ofYear(2004);

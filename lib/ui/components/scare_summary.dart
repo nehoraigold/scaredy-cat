@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/domain/jump_scare_tally.dart';
-import 'package:scaredy_cat/domain/jump_scare_type.dart';
+import 'package:scaredy_cat/domain/jump_scares/jump_scare_tally.dart';
+import 'package:scaredy_cat/domain/jump_scares/jump_scare_type.dart';
 import 'package:scaredy_cat/ui/components/divided_card.dart';
 import 'package:scaredy_cat/ui/components/jump_scare_type_style.dart';
 import 'package:scaredy_cat/ui/components/stat_cell.dart';

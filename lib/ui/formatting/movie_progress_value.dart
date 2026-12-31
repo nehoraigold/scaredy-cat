@@ -1,4 +1,4 @@
-import 'package:scaredy_cat/domain/scare_filter.dart';
+import 'package:scaredy_cat/domain/warnings/scare_filter.dart';
 import 'package:scaredy_cat/ui/formatting/scare_noun.dart';
 
 /// What screen readers hear as the timer ring's value.

@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/application/spoiler_free_preference.dart';
-import 'package:scaredy_cat/domain/movie.dart';
+import 'package:scaredy_cat/application/settings/spoiler_free_preference.dart';
+import 'package:scaredy_cat/domain/movies/movie.dart';
 import 'package:scaredy_cat/ui/components/settings_area_row.dart';
 import 'package:scaredy_cat/ui/components/settings_switch.dart';
 import 'package:scaredy_cat/ui/screens/settings_screen.dart';

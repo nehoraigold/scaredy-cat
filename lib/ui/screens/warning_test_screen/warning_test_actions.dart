@@ -1,10 +1,10 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/application/warning_test_controller.dart';
-import 'package:scaredy_cat/application/warning_test_step.dart';
-import 'package:scaredy_cat/domain/warning_destination.dart';
-import 'package:scaredy_cat/domain/warning_test_result.dart';
+import 'package:scaredy_cat/application/warnings/warning_test_controller.dart';
+import 'package:scaredy_cat/application/warnings/warning_test_step.dart';
+import 'package:scaredy_cat/domain/warnings/warning_destination.dart';
+import 'package:scaredy_cat/domain/warnings/warning_test_result.dart';
 import 'package:scaredy_cat/ui/components/primary_action_button.dart';
 import 'package:scaredy_cat/ui/components/secondary_action_button.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';

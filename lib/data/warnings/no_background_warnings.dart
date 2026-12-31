@@ -1,8 +1,8 @@
-import 'package:scaredy_cat/domain/background_warning_access.dart';
-import 'package:scaredy_cat/domain/background_warning_permission.dart';
-import 'package:scaredy_cat/domain/background_warning_scheduler.dart';
-import 'package:scaredy_cat/domain/warning_test_failure.dart';
-import 'package:scaredy_cat/domain/warning_test_sender.dart';
+import 'package:scaredy_cat/domain/warnings/background_warning_access.dart';
+import 'package:scaredy_cat/domain/warnings/background_warning_permission.dart';
+import 'package:scaredy_cat/domain/warnings/background_warning_scheduler.dart';
+import 'package:scaredy_cat/domain/warnings/warning_test_failure.dart';
+import 'package:scaredy_cat/domain/warnings/warning_test_sender.dart';
 
 /// Background warnings where the platform has none (web and desktop):
 /// always unsupported, nothing is ever pending, and a test can't be sent.

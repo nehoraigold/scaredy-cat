@@ -1,19 +1,19 @@
 import 'package:flutter/widgets.dart';
 import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
-import 'package:scaredy_cat/application/latest_session_save.dart';
-import 'package:scaredy_cat/application/movie_list_controller.dart';
-import 'package:scaredy_cat/application/movie_selection.dart';
-import 'package:scaredy_cat/application/playback_controller.dart';
-import 'package:scaredy_cat/application/scare_filter_preference.dart';
-import 'package:scaredy_cat/application/session_keeper.dart';
-import 'package:scaredy_cat/application/session_restorer.dart';
-import 'package:scaredy_cat/application/warning_lead_time_preference.dart';
+import 'package:scaredy_cat/application/movies/movie_list_controller.dart';
+import 'package:scaredy_cat/application/movies/movie_selection.dart';
+import 'package:scaredy_cat/application/playback/latest_session_save.dart';
+import 'package:scaredy_cat/application/playback/playback_controller.dart';
+import 'package:scaredy_cat/application/playback/session_keeper.dart';
+import 'package:scaredy_cat/application/playback/session_restorer.dart';
+import 'package:scaredy_cat/application/settings/scare_filter_preference.dart';
+import 'package:scaredy_cat/application/settings/warning_lead_time_preference.dart';
 import 'package:scaredy_cat/composition_root/first_movie_list.dart';
 import 'package:scaredy_cat/data/playback/preference_saved_session_store.dart';
-import 'package:scaredy_cat/domain/background_warning_scheduler.dart';
-import 'package:scaredy_cat/domain/preference_store.dart';
-import 'package:scaredy_cat/domain/saved_session_store.dart';
+import 'package:scaredy_cat/domain/playback/saved_session_store.dart';
+import 'package:scaredy_cat/domain/storage/preference_store.dart';
+import 'package:scaredy_cat/domain/warnings/background_warning_scheduler.dart';
 
 /// The [SessionKeeper] that saves the running session and the
 /// [SessionRestorer] that continues it at the next launch. They go last,

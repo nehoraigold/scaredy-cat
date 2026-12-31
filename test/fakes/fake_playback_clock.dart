@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:scaredy_cat/domain/playback_clock.dart';
+import 'package:scaredy_cat/domain/playback/playback_clock.dart';
 
 /// A clock whose time only moves when the test says so.
 ///

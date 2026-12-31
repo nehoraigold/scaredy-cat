@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
-import 'package:scaredy_cat/domain/tap_feedback.dart';
+import 'package:scaredy_cat/domain/haptics/tap_feedback.dart';
 import 'package:scaredy_cat/ui/app_shell.dart';
 
 import '../fakes/recording_tap_feedback.dart';
@@ -16,7 +16,10 @@ void main() {
     final TapFeedback fake = RecordingTapFeedback();
 
     expect(fake, isA<TapFeedback>());
-    expect(_source('lib/domain/tap_feedback.dart'), isNot(contains('import')));
+    expect(
+      _source('lib/domain/haptics/tap_feedback.dart'),
+      isNot(contains('import')),
+    );
   });
 
   test('AC-10: playback components take callbacks, not TapFeedback', () {

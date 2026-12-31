@@ -7,7 +7,7 @@ import 'package:scaredy_cat/data/movies/current_movie_payload.dart';
 import 'package:scaredy_cat/data/movies/file_movie_payload_store.dart';
 import 'package:scaredy_cat/data/movies/stored_movie_download_cache.dart';
 import 'package:scaredy_cat/data/movies/stored_movie_list_reader.dart';
-import 'package:scaredy_cat/domain/movie.dart';
+import 'package:scaredy_cat/domain/movies/movie.dart';
 
 import '../fakes/fake_wall_clock.dart';
 import '../fakes/inline_movie_list_decoder.dart';

@@ -7,7 +7,7 @@ import 'package:scaredy_cat/data/movies/backend_uri.dart';
 import 'package:scaredy_cat/data/movies/background_movie_list_decoder.dart';
 import 'package:scaredy_cat/data/movies/movie_list_decoder.dart';
 import 'package:scaredy_cat/data/playback/timer_playback_clock.dart';
-import 'package:scaredy_cat/domain/playback_clock.dart';
+import 'package:scaredy_cat/domain/playback/playback_clock.dart';
 
 /// What the app is built from: the platform it runs on, the values set by
 /// the Flutter tool or passed with `--dart-define`, and the few resources

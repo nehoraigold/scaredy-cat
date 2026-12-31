@@ -2,9 +2,9 @@ import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:scaredy_cat/application/movie_selection.dart';
-import 'package:scaredy_cat/application/playback_controller.dart';
-import 'package:scaredy_cat/domain/movie_load_failure.dart';
+import 'package:scaredy_cat/application/movies/movie_selection.dart';
+import 'package:scaredy_cat/application/playback/playback_controller.dart';
+import 'package:scaredy_cat/domain/movies/movie_load_failure.dart';
 import 'package:scaredy_cat/ui/components/top_notice.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 

@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/application/spoiler_free_preference.dart';
-import 'package:scaredy_cat/domain/preference_store.dart';
-import 'package:scaredy_cat/domain/preference_store_failure.dart';
-import 'package:scaredy_cat/domain/scare_visibility.dart';
+import 'package:scaredy_cat/application/settings/spoiler_free_preference.dart';
+import 'package:scaredy_cat/domain/spoilers/scare_visibility.dart';
+import 'package:scaredy_cat/domain/storage/preference_store.dart';
+import 'package:scaredy_cat/domain/storage/preference_store_failure.dart';
 
 import '../fakes/gated_preference_store.dart';
 import '../fakes/in_memory_preference_store.dart';

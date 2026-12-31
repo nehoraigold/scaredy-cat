@@ -1,9 +1,9 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/application/playback_phase.dart';
-import 'package:scaredy_cat/domain/scare_countdown.dart';
-import 'package:scaredy_cat/domain/scare_filter.dart';
+import 'package:scaredy_cat/application/playback/playback_phase.dart';
+import 'package:scaredy_cat/domain/playback/scare_countdown.dart';
+import 'package:scaredy_cat/domain/warnings/scare_filter.dart';
 import 'package:scaredy_cat/ui/components/now_playing_bar.dart';
 import 'package:scaredy_cat/ui/components/now_playing_toggle.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';

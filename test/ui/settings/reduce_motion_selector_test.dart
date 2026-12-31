@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/application/reduce_motion_preference.dart';
+import 'package:scaredy_cat/application/settings/reduce_motion_preference.dart';
 import 'package:scaredy_cat/ui/components/screen_header.dart';
 import 'package:scaredy_cat/ui/components/settings_switch.dart';
 import 'package:scaredy_cat/ui/screens/settings_area_screen/settings_save_error_card.dart';

@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:scaredy_cat/domain/one_shot_timer.dart';
+import 'package:scaredy_cat/domain/playback/one_shot_timer.dart';
 
 /// A [OneShotTimer] on a `dart:async` [Timer].
 class AsyncOneShotTimer implements OneShotTimer {

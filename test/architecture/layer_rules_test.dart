@@ -7,6 +7,14 @@ import 'temp_project.dart';
 const _own = 'package:${Layer.package}';
 const _check = ArchitectureCheck();
 
+/// Packages that neither domain nor application may import.
+const _outerPackages = [
+  'package:material_ui/material_ui.dart',
+  'package:http/http.dart',
+  'package:flutter_local_notifications/flutter_local_notifications.dart',
+  'package:timezone/timezone.dart',
+];
+
 void main() {
   late TempProject project;
 
@@ -113,6 +121,49 @@ void main() {
   test('#457 AC-6: other layers may not import from a data topic folder', () {
     for (final folder in ['domain', 'application', 'ui']) {
       expectFails('$folder/a.dart', '$_own/data/movies/x.dart');
+    }
+  });
+
+  test('#458 AC-4: a file in a domain topic folder follows the domain '
+      'rules', () {
+    const nested = 'domain/movies/a.dart';
+    for (final folder in ['data', 'application', 'ui', 'composition_root']) {
+      expectFails(nested, '$_own/$folder/x.dart');
+    }
+    expectFails(nested, 'package:flutter/foundation.dart');
+    for (final package in _outerPackages) {
+      expectFails(nested, package);
+    }
+    final relative = problemsOf(nested, '../../ui/x.dart');
+    expect(relative.single, contains('$_own/ui/x.dart'));
+    expectPasses(nested, 'dart:async');
+    expectPasses(nested, '$_own/domain/playback/x.dart');
+  });
+
+  test('#458 AC-5: a file in an application topic folder follows the '
+      'application rules', () {
+    const nested = 'application/movies/a.dart';
+    for (final folder in ['data', 'ui', 'composition_root']) {
+      expectFails(nested, '$_own/$folder/x.dart');
+    }
+    expectFails(nested, 'package:flutter/widgets.dart');
+    expectFails(nested, 'package:flutter/services.dart');
+    for (final package in _outerPackages) {
+      expectFails(nested, package);
+    }
+    final relative = problemsOf(nested, '../../ui/x.dart');
+    expect(relative.single, contains('$_own/ui/x.dart'));
+    expectPasses(nested, 'package:flutter/foundation.dart');
+    expectPasses(nested, '$_own/domain/movies/x.dart');
+  });
+
+  test('#458 AC-6: imports from a topic folder follow the layer rules', () {
+    for (final folder in ['domain', 'data']) {
+      expectFails('$folder/a.dart', '$_own/application/movies/x.dart');
+    }
+    expectPasses('ui/a.dart', '$_own/application/movies/x.dart');
+    for (final folder in ['application', 'data']) {
+      expectPasses('$folder/a.dart', '$_own/domain/movies/x.dart');
     }
   });
 

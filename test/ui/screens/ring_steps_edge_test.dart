@@ -2,9 +2,9 @@ import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:scaredy_cat/application/playback_drag_controller.dart';
-import 'package:scaredy_cat/application/playback_status.dart';
-import 'package:scaredy_cat/application/spoiler_free_preference.dart';
+import 'package:scaredy_cat/application/playback/playback_drag_controller.dart';
+import 'package:scaredy_cat/application/playback/playback_status.dart';
+import 'package:scaredy_cat/application/settings/spoiler_free_preference.dart';
 import 'package:scaredy_cat/ui/components/timer_ring.dart';
 
 import '../../fakes/held_read_preference_store.dart';

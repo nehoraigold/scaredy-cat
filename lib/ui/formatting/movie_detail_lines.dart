@@ -1,4 +1,4 @@
-import 'package:scaredy_cat/domain/movie.dart';
+import 'package:scaredy_cat/domain/movies/movie.dart';
 import 'package:scaredy_cat/ui/formatting/describe_duration.dart';
 import 'package:scaredy_cat/ui/formatting/detail_separator.dart';
 import 'package:scaredy_cat/ui/formatting/format_runtime.dart';

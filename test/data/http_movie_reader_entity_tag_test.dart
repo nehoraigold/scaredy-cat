@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
-import 'package:scaredy_cat/domain/movie_load_failure.dart';
+import 'package:scaredy_cat/domain/movies/movie_load_failure.dart';
 
 import '../fakes/movie_payloads.dart';
 import 'conditional_backend.dart';

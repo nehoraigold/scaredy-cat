@@ -1,7 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/data/warnings/jump_scare_notification.dart';
-import 'package:scaredy_cat/domain/background_warning_access.dart';
+import 'package:scaredy_cat/domain/warnings/background_warning_access.dart';
 import 'package:timezone/timezone.dart' as tz;
 
 import '../fakes/fake_notification_platform.dart';

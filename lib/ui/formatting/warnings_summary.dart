@@ -1,5 +1,5 @@
-import 'package:scaredy_cat/domain/scare_filter.dart';
-import 'package:scaredy_cat/domain/warning_lead_time.dart';
+import 'package:scaredy_cat/domain/warnings/scare_filter.dart';
+import 'package:scaredy_cat/domain/warnings/warning_lead_time.dart';
 import 'package:scaredy_cat/ui/formatting/detail_separator.dart';
 import 'package:scaredy_cat/ui/formatting/scare_filter_label.dart';
 import 'package:scaredy_cat/ui/formatting/warning_lead_time_label.dart';

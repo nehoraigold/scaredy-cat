@@ -1,4 +1,4 @@
-import 'package:scaredy_cat/domain/app_visibility.dart';
+import 'package:scaredy_cat/domain/device/app_visibility.dart';
 
 /// Visibility the test sets, telling the listener like the real one.
 class FakeAppVisibility implements AppVisibility {

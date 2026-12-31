@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:scaredy_cat/domain/background_warning_access.dart';
-import 'package:scaredy_cat/domain/background_warning_permission.dart';
+import 'package:scaredy_cat/domain/warnings/background_warning_access.dart';
+import 'package:scaredy_cat/domain/warnings/background_warning_permission.dart';
 
 /// A permission whose answers the test sets. With [isPending], calls wait
 /// until [answer] completes them.

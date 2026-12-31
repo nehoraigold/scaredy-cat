@@ -1,4 +1,4 @@
-import 'package:scaredy_cat/domain/app_use.dart';
+import 'package:scaredy_cat/domain/device/app_use.dart';
 
 /// App use the test ends and resumes, telling the listener like the real one.
 class FakeAppUse implements AppUse {

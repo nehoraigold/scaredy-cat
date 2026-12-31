@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/domain/warning_destination.dart';
+import 'package:scaredy_cat/domain/warnings/warning_destination.dart';
 import 'package:scaredy_cat/ui/components/expandable_card_row.dart';
 import 'package:scaredy_cat/ui/screens/warning_test_screen/things_to_check.dart';
 import 'package:scaredy_cat/ui/screens/warning_test_screen/warning_test_actions.dart';

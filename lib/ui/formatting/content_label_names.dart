@@ -1,4 +1,4 @@
-import 'package:scaredy_cat/domain/content_label.dart';
+import 'package:scaredy_cat/domain/movies/content_label.dart';
 import 'package:scaredy_cat/ui/formatting/detail_separator.dart';
 
 /// The words for a movie's [ContentLabel]s.

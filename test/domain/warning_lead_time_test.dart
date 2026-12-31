@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/domain/warning_lead_time.dart';
+import 'package:scaredy_cat/domain/warnings/warning_lead_time.dart';
 
 void main() {
   test('the choices are at the scare, 3 s, 5 s and 10 s, in order', () {

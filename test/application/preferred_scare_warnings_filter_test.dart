@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/domain/scare_filter.dart';
+import 'package:scaredy_cat/domain/warnings/scare_filter.dart';
 
 import '../fakes/scare_at.dart';
 import 'scare_warnings_rig.dart';

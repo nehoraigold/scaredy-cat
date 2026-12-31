@@ -86,9 +86,9 @@ Rules left out on purpose:
 lib/
   main.dart              # entry point: runs the app ScaredyCatAppFactory builds from StartupInputs.fromPlatform()
   composition_root/      # builds the object graph (ScaredyCatAppFactory); may import every layer
-  domain/                # pure Dart: models, interfaces (ports), business rules. No Flutter, no http.
+  domain/                # pure Dart: models, interfaces (ports), business rules. No Flutter, no http. One folder per topic.
   data/                  # implements domain interfaces: HTTP, JSON mapping, storage. One folder per topic.
-  application/           # state holders (ChangeNotifier) that orchestrate domain interfaces
+  application/           # state holders (ChangeNotifier) that orchestrate domain interfaces. One folder per topic.
   ui/
     theme/               # design tokens and ThemeData. Owned by the designer.
     screens/             # one file per screen; a folder only when it has private widgets
@@ -101,7 +101,7 @@ lib/
 
 test/architecture_test.dart enforces the dependency rule and a 150-line limit on every lib/ file; lib/ holds only domain/, data/, application/, ui/, composition_root/ and main.dart, and only composition_root/ and main.dart may import every layer (why: #18).
 
-lib/data/ has one folder per topic, named for what it holds (such as movies/ or warnings/), never shared/ or utils/, and a topic has the same folder name in every layer that has it (why: #457).
+lib/domain/, lib/application/ and lib/data/ have one folder per topic, named for what it holds (such as movies/ or warnings/), never shared/ or utils/; a topic has the same folder name in every layer that has it, and a port sits in the same topic as its implementation in lib/data/ (why: #457, #458).
 
 A lib/ folder that directly holds more than about 20 Dart files is a cue for the architect to consider reorganizing it, not a hard limit (why: #457).
 

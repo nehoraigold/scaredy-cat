@@ -1,9 +1,9 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/application/playback_controller.dart';
-import 'package:scaredy_cat/application/playback_status.dart';
-import 'package:scaredy_cat/domain/timer_visibility.dart';
+import 'package:scaredy_cat/application/playback/playback_controller.dart';
+import 'package:scaredy_cat/application/playback/playback_status.dart';
+import 'package:scaredy_cat/domain/spoilers/timer_visibility.dart';
 import 'package:scaredy_cat/ui/components/end_movie_sheet.dart';
 import 'package:scaredy_cat/ui/components/fade_switcher.dart';
 import 'package:scaredy_cat/ui/components/primary_action_button.dart';
@@ -47,30 +47,42 @@ class MovieTimerLayout extends StatelessWidget {
       return _content(
         context,
         titleMaxLines: isShort || _isLargeText(context) ? 1 : 2,
+        isCompact: constraints.maxHeight < AppTimerLayout.oneRowHeight,
       );
     },
   );
 
-  Widget _content(BuildContext context, {required int titleMaxLines}) =>
-      TimerHoldGuard(
-        child: Padding(
-          padding: _padding,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Padding(
-                padding: MovieTimerDial.sides,
-                child: _header(context, titleMaxLines),
-              ),
-              Expanded(child: MovieTimerDial(playback, visibility: visibility)),
-              Padding(
-                padding: MovieTimerDial.sides,
-                child: FadeSwitcher(child: _bottomBlock(context)),
-              ),
-            ],
+  Widget _content(
+    BuildContext context, {
+    required int titleMaxLines,
+    required bool isCompact,
+  }) => TimerHoldGuard(
+    child: Padding(
+      padding: _padding,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Padding(
+            padding: MovieTimerDial.sides,
+            child: _header(context, titleMaxLines),
           ),
-        ),
-      );
+          Expanded(
+            child: MovieTimerDial(
+              playback,
+              visibility: visibility,
+              isCompact: isCompact,
+            ),
+          ),
+          Padding(
+            padding: MovieTimerDial.sides,
+            child: FadeSwitcher(
+              child: _bottomBlock(context, isCompact: isCompact),
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
 
   Widget _header(BuildContext context, int titleMaxLines) => TimerHeader(
     title: title,
@@ -83,14 +95,14 @@ class MovieTimerLayout extends StatelessWidget {
 
   /// "Back to movies" once the movie is over, otherwise the adjust row and
   /// the play/pause control.
-  Widget _bottomBlock(BuildContext context) {
+  Widget _bottomBlock(BuildContext context, {required bool isCompact}) {
     if (playback.status == PlaybackStatus.finished) {
       return PrimaryActionButton(
         label: backToMoviesLabel,
         onPressed: () => SessionExit.leave(context),
       );
     }
-    return MovieTimerControls(playback);
+    return MovieTimerControls(playback, isCompact: isCompact);
   }
 
   /// End movie while playing or paused. A finished movie ends with "Back to

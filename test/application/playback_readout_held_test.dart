@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/application/timer_reading.dart';
-import 'package:scaredy_cat/domain/movie.dart';
+import 'package:scaredy_cat/application/playback/timer_reading.dart';
+import 'package:scaredy_cat/domain/movies/movie.dart';
 
 import '../fakes/long_movies.dart';
 import 'playback_drag_rig.dart';

@@ -1,4 +1,4 @@
-import 'package:scaredy_cat/domain/haptic_device.dart';
+import 'package:scaredy_cat/domain/haptics/haptic_device.dart';
 
 /// Counts vibrations, and can pretend the platform has no motor.
 class RecordingHapticDevice implements HapticDevice {

@@ -1,6 +1,6 @@
 import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/application/playback_status.dart';
+import 'package:scaredy_cat/application/playback/playback_status.dart';
 
 import '../record_platform_messages.dart';
 import 'now_playing_bar_harness.dart';

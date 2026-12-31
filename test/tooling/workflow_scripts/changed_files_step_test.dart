@@ -3,7 +3,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'changed_files_step.dart';
 import 'step_result.dart';
 
-const _otherFiles = ['README.md', 'lib/domain/movie.dart', 'docs/.github/a.md'];
+const _otherFiles = [
+  'README.md',
+  'lib/domain/movies/movie.dart',
+  'docs/.github/a.md',
+];
 const _protectedFiles = ['.github/workflows/ci.yml', '.claude/agents/qa.md'];
 
 void _expectPassed(

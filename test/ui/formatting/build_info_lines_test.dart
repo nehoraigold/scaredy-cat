@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/domain/build_info.dart';
+import 'package:scaredy_cat/domain/build_info/build_info.dart';
 import 'package:scaredy_cat/ui/formatting/build_info_lines.dart';
 
 final _builtAt = DateTime.utc(2026, 12, 27, 8);

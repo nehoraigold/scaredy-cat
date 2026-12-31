@@ -1,6 +1,6 @@
-import 'package:scaredy_cat/application/background_warnings.dart';
-import 'package:scaredy_cat/application/playback_status.dart';
-import 'package:scaredy_cat/domain/movie.dart';
+import 'package:scaredy_cat/application/playback/playback_status.dart';
+import 'package:scaredy_cat/application/warnings/background_warnings.dart';
+import 'package:scaredy_cat/domain/movies/movie.dart';
 
 import '../fakes/fake_app_use.dart';
 import '../fakes/fake_warning_playback.dart';

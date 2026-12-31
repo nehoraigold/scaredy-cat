@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/application/warning_lead_time_preference.dart';
+import 'package:scaredy_cat/application/settings/warning_lead_time_preference.dart';
 
 import '../../fakes/scare_at.dart';
 import '../app_harness.dart';

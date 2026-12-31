@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/domain/restored_session.dart';
+import 'package:scaredy_cat/domain/playback/restored_session.dart';
 
 import '../fakes/long_movies.dart';
 import '../fakes/saved_session_builder.dart';

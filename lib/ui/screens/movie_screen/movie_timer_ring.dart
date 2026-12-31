@@ -1,8 +1,8 @@
 import 'package:flutter/widgets.dart';
-import 'package:scaredy_cat/application/playback_controller.dart';
-import 'package:scaredy_cat/application/playback_phase.dart';
-import 'package:scaredy_cat/application/timer_reading.dart';
-import 'package:scaredy_cat/domain/timer_visibility.dart';
+import 'package:scaredy_cat/application/playback/playback_controller.dart';
+import 'package:scaredy_cat/application/playback/playback_phase.dart';
+import 'package:scaredy_cat/application/playback/timer_reading.dart';
+import 'package:scaredy_cat/domain/spoilers/timer_visibility.dart';
 import 'package:scaredy_cat/ui/components/dragged_time_readout.dart';
 import 'package:scaredy_cat/ui/components/progress_step.dart';
 import 'package:scaredy_cat/ui/components/scare_countdown_hero.dart';

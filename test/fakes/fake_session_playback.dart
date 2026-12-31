@@ -1,9 +1,9 @@
 import 'package:flutter/foundation.dart';
-import 'package:scaredy_cat/application/playback_status.dart';
-import 'package:scaredy_cat/application/session_playback.dart';
-import 'package:scaredy_cat/domain/jump_scare_schedule.dart';
-import 'package:scaredy_cat/domain/movie.dart';
-import 'package:scaredy_cat/domain/warned_scares.dart';
+import 'package:scaredy_cat/application/playback/playback_status.dart';
+import 'package:scaredy_cat/application/playback/session_playback.dart';
+import 'package:scaredy_cat/domain/jump_scares/jump_scare_schedule.dart';
+import 'package:scaredy_cat/domain/movies/movie.dart';
+import 'package:scaredy_cat/domain/warnings/warned_scares.dart';
 
 /// A [SessionPlayback] whose state tests set directly. Nothing is selected
 /// at first. Like the real controller, every change notifies.

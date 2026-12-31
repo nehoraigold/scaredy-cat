@@ -1,10 +1,10 @@
 import 'package:scaredy_cat/data/platform_errors/report_platform_failure.dart';
 import 'package:scaredy_cat/data/playback/saved_session_codec.dart';
-import 'package:scaredy_cat/domain/preference_store.dart';
-import 'package:scaredy_cat/domain/preference_store_failure.dart';
-import 'package:scaredy_cat/domain/saved_session.dart';
-import 'package:scaredy_cat/domain/saved_session_store.dart';
-import 'package:scaredy_cat/domain/saved_session_store_failure.dart';
+import 'package:scaredy_cat/domain/playback/saved_session.dart';
+import 'package:scaredy_cat/domain/playback/saved_session_store.dart';
+import 'package:scaredy_cat/domain/playback/saved_session_store_failure.dart';
+import 'package:scaredy_cat/domain/storage/preference_store.dart';
+import 'package:scaredy_cat/domain/storage/preference_store_failure.dart';
 
 /// [SavedSessionStore] as one JSON string in the [PreferenceStore]. A saved
 /// session that doesn't decode is reported and counts as nothing saved.

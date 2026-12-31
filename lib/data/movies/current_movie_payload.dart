@@ -1,8 +1,8 @@
 import 'package:scaredy_cat/data/movies/movie_api_v1.dart';
 import 'package:scaredy_cat/data/platform_errors/report_platform_failure.dart';
-import 'package:scaredy_cat/domain/movie_payload_store.dart';
-import 'package:scaredy_cat/domain/movie_payload_store_failure.dart';
-import 'package:scaredy_cat/domain/stored_movie_payload.dart';
+import 'package:scaredy_cat/domain/movies/movie_payload_store.dart';
+import 'package:scaredy_cat/domain/movies/movie_payload_store_failure.dart';
+import 'package:scaredy_cat/domain/movies/stored_movie_payload.dart';
 
 /// The saved payload this build can read. A payload it can't read counts as
 /// nothing saved, and the next good download replaces it.

@@ -19,7 +19,7 @@ void main() {
 
   test('AC-46: the movie list reports through RefreshFailureReporter, never '
       'the notices holder', () {
-    final controller = _file('application/movie_list_controller.dart');
+    final controller = _file('application/movies/movie_list_controller.dart');
     final imports = controller.imports.map((uri) => uri.toString());
 
     expect(imports, contains(endsWith('/refresh_failure_reporter.dart')));
@@ -44,7 +44,7 @@ void main() {
   });
 
   test('AC-46: MovieListAge has no Flutter import', () {
-    final age = _file('domain/movie_list_age.dart');
+    final age = _file('domain/movies/movie_list_age.dart');
 
     expect(
       age.importedPackages,

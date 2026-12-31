@@ -7,7 +7,7 @@ const _setting = 'SpoilerFreePreference';
 
 /// The only code that may know the setting; the rest reads ScareVisibility.
 const _allowedFiles = {
-  'application/spoiler_free_preference.dart',
+  'application/settings/spoiler_free_preference.dart',
   'composition_root/settings_providers.dart',
 };
 const _allowedFolder = 'ui/settings/';

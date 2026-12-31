@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:scaredy_cat/application/movie_list_controller.dart';
-import 'package:scaredy_cat/application/movie_list_state.dart';
-import 'package:scaredy_cat/application/session_restorer.dart';
+import 'package:scaredy_cat/application/movies/movie_list_controller.dart';
+import 'package:scaredy_cat/application/movies/movie_list_state.dart';
+import 'package:scaredy_cat/application/playback/session_restorer.dart';
 import 'package:scaredy_cat/ui/components/fade_switcher.dart';
 import 'package:scaredy_cat/ui/components/movie_list_loading_view.dart';
 import 'package:scaredy_cat/ui/components/movie_load_error_view.dart';

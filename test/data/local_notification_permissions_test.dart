@@ -4,7 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/data/warnings/local_notification_background_warnings.dart';
 import 'package:scaredy_cat/data/warnings/local_notification_permissions.dart';
 import 'package:scaredy_cat/data/warnings/notification_plugin_queue.dart';
-import 'package:scaredy_cat/domain/background_warning_access.dart';
+import 'package:scaredy_cat/domain/warnings/background_warning_access.dart';
 
 import '../fakes/fake_notification_platform.dart';
 
