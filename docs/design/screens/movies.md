@@ -12,6 +12,18 @@ Part of the [design system](../../DESIGN.md), which has the rules for every scre
   No posters until #73.
   Its tab has the Movies glyph.
   The list scrolls behind the bottom bar and ends `screenEdge` plus the bottom inset clear of the edge.
+  - **Sort and filter** (#364): the `SortFilterButton` sits at the end of the heading's row, and below the heading when large text leaves no room.
+    It opens `SortFilterSheet`; a tap on a pill applies at once behind the open sheet, and closing the sheet in any way keeps the choice.
+    "Sort by" offers Default (the order the data arrives in), A to Z (ignoring case, punctuation and a leading "The", "A" or "An"), Newest first (no year last) and Fewest scares; ties go A to Z.
+    "Released" offers Any time, then only the decades in the list, newest first; a movie with no year shows only under Any time.
+    With a sort or a decade applied, the button is filled and a summary line ("2010s · Fewest scares", `rowDetail` in `onSurfaceVariant`) sits `sm` below the heading's row; with a decade, the heading reads "Movies" instead of "All movies".
+    Each change returns the list to the top with no animation.
+    With Spoiler-free on, Fewest scares is neither offered, applied nor named anywhere, and a chosen one returns when Spoiler-free is turned off.
+    The choice applies to search results too, and lasts across tabs, screens and searches until the app closes; it is never saved.
+    A decade that a refresh removes goes back to Any time.
+    Opening the sheet during search closes the keyboard and keeps the search.
+    When a search has no match in the chosen decade, the empty state reads "No movie from the 1970s matches." and has a `SecondaryActionButton` "Search all years", which sets Any time.
+    The loading and error views have no button.
   - **Search:** a round glass "Search movies" `GlassIconButton` sits beside the tab bar on every tab, so the bar keeps one width.
     The "Search movies" button has the Search glyph.
     On Settings it also has the screen-reader hint "Opens the Movies tab".

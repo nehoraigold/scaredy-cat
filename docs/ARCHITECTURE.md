@@ -129,6 +129,8 @@ The now-playing bar appears only through NowPlayingSlot, which AppShell shows ab
 
 Movie search state lives only in MovieSearch; while it is open MovieSearchDock replaces AppShell's whole bottom bar, now-playing included, Back closes it, and closing clears the query (why: #200).
 
+What the Movies tab lists, and the sorts and decades it offers, come only from MovieResults, computed from the list, the search, MovieSortFilter and ScareVisibility; the UI shows its applied choice, never MovieSortFilter's own, so a sort that spoiler-free hides can't show, and a new sort is a new MovieSort value with its comparator (why: #364).
+
 AppShell has one dockAction, shown beside the tab bar on every tab, and gives it a HomeTab (the first destination) to select; the search button selects Movies in the same frame as it opens search, and closing search never restores the earlier tab (why: #216).
 
 Tab screens and pushed screens with no tab bar scroll behind a floating bottom bar placed by FloatingBottomBar under BottomFade (Scaffold.extendBody): no bottom SafeArea, but the scroll view ends with scrollEndClearance(context) of padding; Movie and Settings areas, whose lists end only the bar area above the edge, use the scroll-aware fade (ScrollAwareBottomFade, through NowPlayingScreenFrame.scrollAwareFade for frame users) so it never covers their last row (why: #200, #201, #294, #302).
