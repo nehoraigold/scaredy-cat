@@ -49,10 +49,7 @@ final _surfaceHighControls = <Type, Widget>{
     semanticLabel: 'Back',
     onPressed: () {},
   ),
-  SkipButton: SkipButton(
-    offset: const Duration(seconds: 5),
-    onPressed: () {},
-  ),
+  SkipButton: SkipButton(offset: const Duration(seconds: 5), onPressed: () {}),
 };
 
 Color _glassPressed(WidgetTester tester, Finder fill) =>
