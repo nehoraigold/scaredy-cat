@@ -4,19 +4,27 @@ import 'package:scaredy_cat/ui/screens/movies_screen.dart';
 
 import '../../fakes/sample_movies.dart';
 import '../app_harness.dart';
+import '../screens/movies_list_spoiler_harness.dart';
 import '../screens/movies_screen_harness.dart';
 import 'golden_test_case.dart';
 
 /// Matches no title in [SampleMovies.two], so the empty state shows.
 const _queryWithNoMatch = 'Zombie';
 
+/// In every spoiler movie's title but One Shot's.
+const _queryWithoutOneShot = 'i';
+
 const _textScales = {'1x': 1.0, '2x': 2.0};
+
+void _useTextScale(WidgetTester tester, double textScale) {
+  tester.platformDispatcher.textScaleFactorTestValue = textScale;
+  addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+}
 
 /// Pumps the whole app at [textScale]. [SampleMovies.two] has a movie with a
 /// year and one scare and a movie with no year and no scares.
 Future<void> _pumpMovies(WidgetTester tester, double textScale) async {
-  tester.platformDispatcher.textScaleFactorTestValue = textScale;
-  addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+  _useTextScale(tester, textScale);
   await AppHarness(SampleMovies.two).pump(tester);
   await tester.pumpAndSettle();
 }
@@ -45,7 +53,33 @@ void main() {
         expect(find.text(MoviesScreen.emptyTitle), findsOneWidget);
       },
     );
+
+    testGolden(
+      '#121 AC-17: the list with spoiler-free on at text scale $scaleName',
+      goldenFile: 'goldens/movies_list_spoiler_free_$scaleName.png',
+      pumpState: (tester) async {
+        _useTextScale(tester, scale);
+        await pumpSpoilerMovies(
+          tester,
+          stored: true,
+          movies: [alien, untitledTape, quietFilm],
+        );
+      },
+    );
   }
+
+  testGolden(
+    '#121 AC-18: search results with spoiler-free on',
+    goldenFile: 'goldens/movies_search_results_spoiler_free.png',
+    pumpState: (tester) async {
+      await pumpSpoilerMovies(
+        tester,
+        stored: true,
+        movies: [alien, oneShot, untitledTape, quietFilm],
+      );
+      await _search(tester, _queryWithoutOneShot);
+    },
+  );
 
   testGolden(
     '#200 AC-23: search open with an empty query',

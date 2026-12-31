@@ -4,18 +4,9 @@ import 'package:scaredy_cat/ui/components/movie_row.dart';
 
 import '../../fakes/held_read_preference_store.dart';
 import '../app_harness.dart';
+import '../pump_each_frame.dart';
 import 'movie_page_harness.dart';
 import 'scare_reveal_harness.dart' show offsetOf;
-
-const _frame = Duration(milliseconds: 16);
-
-/// Pumps until nothing is animating, running [check] after every frame.
-Future<void> _pumpEachFrame(WidgetTester tester, void Function() check) async {
-  do {
-    await tester.pump(_frame);
-    check();
-  } while (tester.hasRunningAnimations);
-}
 
 /// The app with the Spoiler-free read held back, over [stored].
 Future<(AppHarness, HeldReadPreferenceStore)> _pumpHeld(
@@ -40,9 +31,9 @@ void main() {
     final (_, store) = await _pumpHeld(tester, stored: true);
 
     await _tapMovie(tester);
-    await _pumpEachFrame(tester, expectSpoilerFreeLook);
+    await pumpEachFrame(tester, expectSpoilerFreeLook);
     store.release();
-    await _pumpEachFrame(tester, expectSpoilerFreeLook);
+    await pumpEachFrame(tester, expectSpoilerFreeLook);
 
     expectSpoilerFreeLook();
     expect(find.textContaining(digits), findsNothing);
@@ -53,7 +44,7 @@ void main() {
         'the counts and an open list once the read ends', (tester) async {
       final (_, store) = await _pumpHeld(tester, stored: stored);
       await _tapMovie(tester);
-      await _pumpEachFrame(tester, expectSpoilerFreeLook);
+      await pumpEachFrame(tester, expectSpoilerFreeLook);
 
       store.release();
       await tester.pumpAndSettle();
@@ -70,7 +61,7 @@ void main() {
     await tester.pumpAndSettle();
 
     await _tapMovie(tester);
-    await _pumpEachFrame(tester, expectFullLook);
+    await pumpEachFrame(tester, expectFullLook);
 
     expectFullLook();
   });

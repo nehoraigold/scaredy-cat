@@ -9,20 +9,11 @@ import '../../fakes/held_read_preference_store.dart';
 import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
 import '../navigation/now_playing_harness.dart' show tapBar;
+import '../pump_each_frame.dart';
 import '../settings/general_harness.dart';
 import '../watch_movie.dart';
 import 'next_scare_harness.dart';
 import 'settings_screen_harness.dart';
-
-const _frame = Duration(milliseconds: 16);
-
-/// Pumps until nothing is animating, running [check] after every frame.
-Future<void> _pumpEachFrame(WidgetTester tester, void Function() check) async {
-  do {
-    await tester.pump(_frame);
-    check();
-  } while (tester.hasRunningAnimations);
-}
 
 void _expectNoDescription() {
   for (final description in [doorSlams, ghostInMirror, somethingMoves]) {
@@ -51,9 +42,9 @@ Future<(AppHarness, HeldReadPreferenceStore)> _startWhileReading(
   await app.openMovie(tester, movie.title);
   await openReadyScreen(tester);
   await tester.tap(find.text(ReadyScreen.startLabel));
-  await _pumpEachFrame(tester, _expectNoDescription);
+  await pumpEachFrame(tester, _expectNoDescription);
   app.clock.tickAt(seconds(10));
-  await _pumpEachFrame(tester, _expectNoDescription);
+  await pumpEachFrame(tester, _expectNoDescription);
   expectDetails(tester, icon: JumpScareType.minor, description: null);
   return (app, store);
 }
@@ -83,7 +74,7 @@ void main() {
 
     for (var tap = 0; tap < 5; tap++) {
       await tester.tap(find.text(SpoilerFreeRow.title));
-      await tester.pump(_frame);
+      await tester.pump(oneFrame);
     }
     await tester.pumpAndSettle();
     expect(spoilerFreeValue(tester), isTrue);
@@ -108,7 +99,7 @@ void main() {
     final (_, store) = await _startWhileReading(tester, stored: true);
 
     store.release();
-    await _pumpEachFrame(tester, _expectNoDescription);
+    await pumpEachFrame(tester, _expectNoDescription);
     await tester.pumpAndSettle();
 
     _expectNoDescription();
