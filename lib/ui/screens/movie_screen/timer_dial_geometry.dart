@@ -17,7 +17,14 @@ final class TimerDialGeometry {
   /// Fits the ring in [space], keeping [detailsHeight] free under it. What it
   /// keeps is whole pixels: a fraction too little would leave a hair to
   /// scroll, and so show the fade although everything fits.
-  factory TimerDialGeometry.fit(Size space, {required double detailsHeight}) {
+  ///
+  /// [leastAbove] is how close to the header the ring may move for that. It
+  /// never changes the ring's size.
+  factory TimerDialGeometry.fit(
+    Size space, {
+    required double detailsHeight,
+    double leastAbove = AppSpacing.md,
+  }) {
     final kept = max(_minGap, detailsHeight.ceilToDouble());
     final ring = min(
       space.width,
@@ -28,7 +35,7 @@ final class TimerDialGeometry {
     );
     final free = space.height - ring;
     final above = max(
-      _gapAbove(free),
+      _gapAbove(free, leastAbove),
       min(free / 2, (free - kept).floorToDouble()),
     );
     return TimerDialGeometry._(
@@ -42,8 +49,8 @@ final class TimerDialGeometry {
 
   /// The least space over the ring. It gives way when that alone lets the
   /// smallest ring fit, so nothing scrolls just to show an empty gap.
-  static double _gapAbove(double free) =>
-      free < 0 ? _minGap : min(_minGap, free.floorToDouble());
+  static double _gapAbove(double free, double leastAbove) =>
+      free < 0 ? leastAbove : min(leastAbove, free.floorToDouble());
 
   /// The space over the ring.
   final double above;

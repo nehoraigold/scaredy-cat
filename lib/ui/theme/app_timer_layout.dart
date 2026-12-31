@@ -14,6 +14,13 @@ abstract final class AppTimerLayout {
   /// Under this height inside the safe areas, the title keeps to 1 line.
   static const double shortHeight = 600;
 
+  /// Under this height inside the safe areas, the adjust-time buttons stay in
+  /// one row at large text, so the description has room to show.
+  static const double oneRowHeight = 624;
+
+  /// The narrowest an adjust-time button gets before that row wraps.
+  static const double oneRowButtonMinWidth = 48;
+
   /// The fade over the bottom edge while there's more to scroll to.
   static const double detailsFade = 32;
 

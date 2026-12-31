@@ -31,7 +31,7 @@ Future<void> _playTo(
   await tester.pumpAndSettle();
 }
 
-/// The small-phone states of #460. On the mockups' phone the type and the
+/// The small-phone states of #460 and #476. On the mockups' phone the type and the
 /// description are in `movie_screen_playing.png`.
 void main() {
   testGolden(
@@ -65,10 +65,35 @@ void main() {
   );
 
   testGolden(
-    '#460 AC-30: with both bars at 1.3x the description starts below the '
-    'edge, under the fade',
+    '#476 AC-19: with both bars at 1.3x the whole description fits',
     goldenFile: 'goldens/short_timer_1_3x_text.png',
     subject: find.byType(MovieScreen),
     pumpState: (tester) => _playTo(tester, 23, bars: true, textScale: 1.3),
+  );
+
+  testGolden(
+    '#476 AC-19: with both bars at 2x the first line shows and the second is '
+    'cut under the fade',
+    goldenFile: 'goldens/short_timer_2x_text_bars.png',
+    subject: find.byType(MovieScreen),
+    pumpState: (tester) => _playTo(tester, 23, bars: true, textScale: 2),
+  );
+
+  testGolden(
+    '#476: with both bars at 2x under a title of short words, which is drawn '
+    'bigger, the first line still shows, fading',
+    goldenFile: 'goldens/short_timer_2x_text_bars_short_title.png',
+    subject: find.byType(MovieScreen),
+    pumpState: (tester) =>
+        _playTo(tester, 23, title: 'Jaws', bars: true, textScale: 2),
+  );
+
+  testGolden(
+    '#476 AC-19: with both bars at 2x and spoiler-free on, only empty space '
+    'is under the ring',
+    goldenFile: 'goldens/short_timer_2x_text_bars_spoiler_free.png',
+    subject: find.byType(MovieScreen),
+    pumpState: (tester) =>
+        _playTo(tester, 23, bars: true, textScale: 2, spoilerFree: true),
   );
 }
