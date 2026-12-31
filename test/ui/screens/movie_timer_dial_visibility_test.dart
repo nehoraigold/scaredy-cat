@@ -1,7 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 import 'package:scaredy_cat/application/movie_selection.dart';
 import 'package:scaredy_cat/application/playback_controller.dart';
+import 'package:scaredy_cat/application/playback_drag_controller.dart';
 import 'package:scaredy_cat/application/preferred_scare_warnings.dart';
 import 'package:scaredy_cat/domain/jump_scare_type.dart';
 import 'package:scaredy_cat/domain/scare_filter.dart';
@@ -9,8 +11,10 @@ import 'package:scaredy_cat/domain/timer_visibility.dart';
 import 'package:scaredy_cat/ui/formatting/playback_phase_label.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/movie_timer_dial.dart';
 
+import '../../fakes/fake_app_use.dart';
 import '../../fakes/fake_playback_clock.dart';
 import '../../fakes/recording_jump_scare_alert.dart';
+import '../../fakes/recording_tap_feedback.dart';
 import '../../fakes/scare_at.dart';
 import '../components/component_harness.dart';
 import 'next_scare_harness.dart';
@@ -21,6 +25,7 @@ const _noCountdown = TimerVisibility(
   showsIntensity: true,
   showsDescription: true,
   showsScareTimes: true,
+  showsNextScareWhileHeld: true,
 );
 
 /// The dial alone over a running [threeScares], whose first scare is
@@ -47,9 +52,16 @@ Future<FakePlaybackClock> _pumpDial(
   playback.start();
   await pumpComponent(
     tester,
-    ListenableBuilder(
-      listenable: playback,
-      builder: (_, _) => MovieTimerDial(playback, visibility: visibility),
+    ChangeNotifierProvider(
+      create: (_) => PlaybackDragController(
+        playback: playback,
+        feedback: RecordingTapFeedback(),
+        appUse: FakeAppUse(),
+      ),
+      child: ListenableBuilder(
+        listenable: playback,
+        builder: (_, _) => MovieTimerDial(playback, visibility: visibility),
+      ),
     ),
   );
   return clock;
@@ -67,6 +79,7 @@ void main() {
             showsIntensity: type,
             showsDescription: description,
             showsScareTimes: true,
+            showsNextScareWhileHeld: true,
           ),
         );
 
@@ -125,6 +138,7 @@ void main() {
         showsIntensity: false,
         showsDescription: false,
         showsScareTimes: false,
+        showsNextScareWhileHeld: false,
       ),
     );
     clock.tickAt(seconds(10));
