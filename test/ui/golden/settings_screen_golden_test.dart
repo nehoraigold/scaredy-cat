@@ -79,8 +79,8 @@ void main() {
   );
 
   testGolden(
-    'AC-14 (#71 AC-11): a pressed setting row shows the pressed fill and no '
-    'splash',
+    '#470 AC-14 (#71 AC-11): a pressed switch row shows no pressed fill and '
+    'no splash',
     goldenFile: 'goldens/settings_area_row_pressed.png',
     pumpState: (tester) async {
       await pumpSettings(tester, mockupSettingsMenu);

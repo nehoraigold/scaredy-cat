@@ -2,8 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
 
 /// One silent tap target: no sound, no haptic, no splash and no ink
-/// highlight. It reports whether it is pressed to [builder], which draws the
-/// pressed state with a `PressedFill`.
+/// highlight. It reports whether it is pressed to [builder], which can draw
+/// the pressed state with a `PressedFill`.
 class SilentTapTarget extends StatefulWidget {
   const SilentTapTarget({
     required this.onTap,
