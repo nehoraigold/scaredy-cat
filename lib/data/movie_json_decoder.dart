@@ -24,8 +24,8 @@ abstract final class MovieJsonDecoder {
     final Map<String, Object?> fields && {'title': final String title} => Movie(
       id: _decodeId(fields['id']),
       title: title,
-      director: JsonField.optionalString(fields, 'director'),
-      year: JsonField.optionalString(fields, 'year'),
+      director: JsonField.optionalText(fields, 'director'),
+      year: JsonField.optionalText(fields, 'year'),
       jumpScares: _decodeJumpScares(fields['jumpScares']),
       runtime: _decodeRuntime(JsonField.optionalString(fields, 'runtime')),
     ),
