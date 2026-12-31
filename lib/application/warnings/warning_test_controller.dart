@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:scaredy_cat/application/settings/settings_save_status.dart';
+import 'package:scaredy_cat/application/warnings/warning_test_clock.dart';
 import 'package:scaredy_cat/application/warnings/warning_test_result_preference.dart';
 import 'package:scaredy_cat/application/warnings/warning_test_step.dart';
 import 'package:scaredy_cat/domain/device/app_visibility.dart';
@@ -27,7 +28,6 @@ class WarningTestController extends ChangeNotifier {
 
   /// The plugin sends whole seconds, so an open app stops this early.
   static const foregroundCancelLead = Duration(seconds: 2);
-  static const _tick = Duration(seconds: 1);
   static const _sendableSteps = {
     WarningTestStep.start,
     WarningTestStep.notFelt,
@@ -41,17 +41,15 @@ class WarningTestController extends ChangeNotifier {
   final WarningTestResultPreference _result;
   final SettingsSaveStatus _saveStatus;
   final DateTime Function() _now;
+  late final _clock = WarningTestClock(now: _now, onTick: _onTick);
   WarningTestStep _step = WarningTestStep.start;
-  WarningTestDeadline? _deadline;
-  Timer? _ticker;
-  int _secondsLeft = 0;
   WarningTestResult _answer = WarningTestResult.notTested;
   bool _isSending = false;
   bool _isDisposed = false;
 
   WarningTestStep get step => _step;
 
-  int get secondsLeft => _step == WarningTestStep.waiting ? _secondsLeft : 0;
+  int get secondsLeft => _clock.secondsLeft;
 
   /// The answer given this visit, which a failed save never reverts.
   WarningTestResult get givenAnswer => _answer;
@@ -70,7 +68,8 @@ class WarningTestController extends ChangeNotifier {
     }
     _isSending = false;
     if (_isDisposed) return _sender.cancel();
-    _startWaiting(deadline);
+    _clock.start(deadline);
+    _setStep(WarningTestStep.waiting);
   }
 
   /// Stops a waiting test and goes back to the start.
@@ -89,32 +88,18 @@ class WarningTestController extends ChangeNotifier {
     await _saveStatus.save(() => _result.recordResult(result));
   }
 
-  void _startWaiting(WarningTestDeadline deadline) {
-    _deadline = deadline;
-    _secondsLeft = deadline.secondsLeft(_now());
-    _ticker = Timer.periodic(_tick, (_) => _onTick());
-    _setStep(WarningTestStep.waiting);
-  }
-
-  // Reads the wall clock on every tick, never counting ticks, because iOS
-  // suspends timers while the app is hidden.
-  void _onTick() {
-    final now = _now();
-    final deadline = _deadline!;
-    if (_visibility.isVisible && deadline.isWithin(foregroundCancelLead, now)) {
+  void _onTick({required bool secondChanged}) {
+    if (_visibility.isVisible && _clock.isWithin(foregroundCancelLead)) {
       unawaited(_stopWaiting(WarningTestStep.appWasOpen));
-      return;
+    } else if (secondChanged) {
+      notifyListeners();
     }
-    final secondsLeft = deadline.secondsLeft(now);
-    if (secondsLeft == _secondsLeft) return;
-    _secondsLeft = secondsLeft;
-    notifyListeners();
   }
 
   void _onVisibilityChanged() {
     if (_step != WarningTestStep.waiting || !_visibility.isVisible) return;
-    if (_deadline!.hasPassed(_now())) {
-      _endWaiting();
+    if (_clock.hasPassed) {
+      _clock.stop();
       _setStep(WarningTestStep.question);
     } else {
       unawaited(_stopWaiting(WarningTestStep.cameBackEarly));
@@ -123,15 +108,9 @@ class WarningTestController extends ChangeNotifier {
 
   Future<void> _stopWaiting(WarningTestStep next) async {
     if (_step != WarningTestStep.waiting) return;
-    _endWaiting();
+    _clock.stop();
     _setStep(next);
     await _sender.cancel();
-  }
-
-  void _endWaiting() {
-    _ticker?.cancel();
-    _ticker = null;
-    _deadline = null;
   }
 
   void _setStep(WarningTestStep step) {
@@ -143,7 +122,7 @@ class WarningTestController extends ChangeNotifier {
   void dispose() {
     _isDisposed = true;
     if (_step == WarningTestStep.waiting) unawaited(_sender.cancel());
-    _endWaiting();
+    _clock.stop();
     _visibility.dispose();
     super.dispose();
   }

@@ -3,6 +3,7 @@ import 'package:scaredy_cat/application/movies/movie_list_download.dart';
 import 'package:scaredy_cat/application/movies/movie_list_state.dart';
 import 'package:scaredy_cat/application/movies/movie_refresh_notice.dart';
 import 'package:scaredy_cat/application/movies/refresh_failure_reporter.dart';
+import 'package:scaredy_cat/application/movies/shared_movie_refresh.dart';
 import 'package:scaredy_cat/domain/movies/movie.dart';
 import 'package:scaredy_cat/domain/movies/movie_list_age.dart';
 import 'package:scaredy_cat/domain/movies/movie_load_failure.dart';
@@ -25,12 +26,16 @@ class MovieListController extends ChangeNotifier {
   final SavedMovieListReader _saved;
   final RefreshFailureReporter _failures;
   final DateTime Function() _now;
+  late final _refreshes = SharedMovieRefresh(
+    _download,
+    onDownloaded: _showOrHold,
+    onFailed: _reportFailure,
+  );
 
   /// Whether the list can change after launch, so a pull may download.
   final bool canRefresh;
   MovieListState _state = const MovieListLoading();
   Future<void>? _running;
-  _Attended? _attended;
   List<Movie>? _latest;
   bool _isDisposed = false;
 
@@ -49,7 +54,7 @@ class MovieListController extends ChangeNotifier {
     final running = _running;
     if (running != null) return running;
     if (_state is! MovieListLoaded) return load();
-    return _running = _settle(_attend(isPull: false));
+    return _running = _settle(_refreshes.join(isPull: false));
   }
 
   /// Pull to refresh: downloads, or joins the download already running, and
@@ -57,7 +62,9 @@ class MovieListController extends ChangeNotifier {
   /// was updated. Never throws. Does nothing and completes false unless
   /// [canRefresh] and a list is loaded.
   Future<bool> refresh() async =>
-      canRefresh && _state is MovieListLoaded && await _attend(isPull: true);
+      canRefresh &&
+      _state is MovieListLoaded &&
+      await _refreshes.join(isPull: true);
 
   /// Shows the list an automatic download is holding, if any.
   void showLatest() {
@@ -74,7 +81,7 @@ class MovieListController extends ChangeNotifier {
     if (saved == null) return _downloadAndShow();
     _download.rememberGood(saved.savedAt);
     _show(List.unmodifiable(saved.movies));
-    await _attend(isPull: false);
+    await _refreshes.join(isPull: false);
   }
 
   Future<void> _downloadAndShow() async {
@@ -85,40 +92,22 @@ class MovieListController extends ChangeNotifier {
     }
   }
 
-  // One outcome per download, however many pulls and automatic refreshes
-  // joined it, so a failure is reported at most once.
-  Future<bool> _attend({required bool isPull}) {
-    final download = _download.run();
-    var attended = _attended;
-    if (attended == null || !identical(attended.download, download)) {
-      attended = _attended = _Attended(download);
-      attended.outcome = _outcomeOf(attended);
-    }
-    if (isPull) attended.isPulled = true;
-    return attended.outcome;
-  }
-
-  Future<bool> _outcomeOf(_Attended attended) async {
-    try {
-      final movies = await attended.download;
-      if (_isDisposed) return false;
-      _failures.withdrawPending();
-      if (!attended.isPulled) _latest = movies;
-      if (attended.isPulled) _show(movies);
-      return attended.isPulled;
-    } on MovieLoadFailure catch (failure) {
-      if (!_isDisposed) _reportFailure(failure, isPull: attended.isPulled);
-      return false;
-    }
+  bool _showOrHold(List<Movie> movies, {required bool isPulled}) {
+    if (_isDisposed) return false;
+    _failures.withdrawPending();
+    if (!isPulled) _latest = movies;
+    if (isPulled) _show(movies);
+    return isPulled;
   }
 
   // A failed pull shows any held list first, so the notice's date matches
   // the list on screen.
-  void _reportFailure(MovieLoadFailure failure, {required bool isPull}) {
+  void _reportFailure(MovieLoadFailure failure, {required bool isPulled}) {
+    if (_isDisposed) return;
     final (savedAt, now) = (_download.lastGoodAt, _now());
     if (savedAt == null) return;
-    if (!isPull && !MovieListAge.isStale(savedAt: savedAt, now: now)) return;
-    if (isPull) showLatest();
+    if (!isPulled && !MovieListAge.isStale(savedAt: savedAt, now: now)) return;
+    if (isPulled) showLatest();
     _failures.report(
       MovieRefreshNotice(failure, savedAt: savedAt, reportedAt: now),
     );
@@ -139,12 +128,4 @@ class MovieListController extends ChangeNotifier {
     _isDisposed = true;
     super.dispose();
   }
-}
-
-class _Attended {
-  _Attended(this.download);
-
-  final Future<List<Movie>> download;
-  late final Future<bool> outcome;
-  bool isPulled = false;
 }
