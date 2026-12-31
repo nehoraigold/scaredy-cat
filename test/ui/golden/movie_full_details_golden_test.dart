@@ -1,4 +1,3 @@
-import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/domain/movies/content_label.dart';
 
@@ -32,8 +31,11 @@ void main() {
   testGolden(
     '#407 AC-25: the Movie page with genres and a rating, cut unknown',
     goldenFile: 'goldens/movie_screen_full_unknown_cut.png',
-    pumpState: (tester) =>
-        openMoviePage(tester, buildFullMovie(cut: null), spoilerFree: false),
+    pumpState: (tester) => openMoviePage(
+      tester,
+      buildFullMovie(cut: null, contentLabels: _gore),
+      spoilerFree: false,
+    ),
   );
 
   testGolden(
@@ -41,7 +43,7 @@ void main() {
     goldenFile: 'goldens/movie_screen_full_no_scares.png',
     pumpState: (tester) => openMoviePage(
       tester,
-      buildFullMovie(jumpScares: const []),
+      buildFullMovie(jumpScares: const [], contentLabels: _gore),
       spoilerFree: false,
     ),
   );
@@ -54,6 +56,7 @@ void main() {
       useSurface(tester, _tallPhone);
       final movie = buildFullMovie(
         genres: const ['horror', 'science fiction', 'thriller'],
+        contentLabels: _gore,
       );
       await openMoviePage(tester, movie, spoilerFree: false);
     },
