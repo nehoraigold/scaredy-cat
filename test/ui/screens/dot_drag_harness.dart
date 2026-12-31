@@ -10,8 +10,11 @@ import 'package:scaredy_cat/ui/components/timer_ring.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/movie_timer_layout.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 
+import '../../fakes/long_movies.dart';
 import '../app_harness.dart';
+import '../settings/general_harness.dart' show storeSpoilerFree;
 import '../timer_harness.dart';
+import 'end_movie_harness.dart' show selectionOf;
 import 'movie_timer_harness.dart';
 import 'ring_steps_harness.dart';
 import 'timer_ring_harness.dart';
@@ -94,6 +97,11 @@ Offset pointOnRing(WidgetTester tester, double position) =>
 Offset dotCenter(WidgetTester tester) =>
     pointOnRing(tester, ringPainter(tester).progress);
 
+/// The time the dot stands at on `longMovie`'s ring, or another as long.
+Duration timerPositionOf(WidgetTester tester) => Duration(
+  seconds: (ringPainter(tester).progress * minutes(100).inSeconds).round(),
+);
+
 final heldReadout = find.byType(DraggedTimeReadout);
 
 bool isHeld(WidgetTester tester) => timerPlayback(tester).isHeld;
@@ -140,6 +148,26 @@ Future<AppHarness> startOnPhone(
   await tester.pumpAndSettle();
   if (isPaused) await tapPlaybackControl(tester);
   app.tapFeedback.reset();
+  return app;
+}
+
+/// Plays a movie with no jump scares to [position] and opens its timer. Its
+/// own screen doesn't offer to watch it, so this starts it from outside.
+Future<AppHarness> startScareless(
+  WidgetTester tester,
+  Movie movie,
+  Duration position, {
+  bool spoilerFree = false,
+}) async {
+  final app = AppHarness([movie]);
+  await storeSpoilerFree(app, value: spoilerFree);
+  await app.pump(tester);
+  selectionOf(tester).select(movie);
+  timerPlayback(tester).start();
+  await tester.pumpAndSettle();
+  await app.openMovie(tester, movie.title);
+  useSurface(tester, phone, textScale: 1);
+  await tickTo(tester, app, position);
   return app;
 }
 
