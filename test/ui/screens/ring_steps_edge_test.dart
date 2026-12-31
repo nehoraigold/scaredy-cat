@@ -1,9 +1,11 @@
+import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:scaredy_cat/application/playback_drag_controller.dart';
 import 'package:scaredy_cat/application/playback_status.dart';
 import 'package:scaredy_cat/application/spoiler_free_preference.dart';
+import 'package:scaredy_cat/ui/components/timer_ring.dart';
 
 import '../../fakes/held_read_preference_store.dart';
 import '../../fakes/long_movies.dart';
@@ -158,9 +160,7 @@ void main() {
     await tester.pumpAndSettle();
   });
 
-  testWidgets('AC-13: while held, a step moves and announces nothing', (
-    tester,
-  ) async {
+  testWidgets('AC-13: while held, no step is offered', (tester) async {
     final app = await startAt(tester, minutes(27));
     final announced = recordAnnouncements(tester);
     tester
@@ -169,9 +169,13 @@ void main() {
         .grab();
     await tester.pump();
 
-    await increase(tester);
-    await decrease(tester);
-
+    final ring = find.semantics
+        .byLabel(TimerRing.semanticsLabel)
+        .evaluate()
+        .single
+        .getSemanticsData();
+    expect(ring.hasAction(SemanticsAction.increase), isFalse);
+    expect(ring.hasAction(SemanticsAction.decrease), isFalse);
     expect(app.clock.elapsed, minutes(27));
     expect(announced, isEmpty);
   });

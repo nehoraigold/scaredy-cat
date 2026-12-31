@@ -1,7 +1,7 @@
 import 'dart:ui';
 
 /// The sizes of the timer's next-scare details, what makes room for them, and
-/// the jump scare marks on its ring.
+/// the jump scare marks and the knob on its ring.
 /// Apart from `AppSizes` only to keep that file within the size limit.
 abstract final class AppTimerLayout {
   /// The box for the next scare's icon and word inside the ring. Fixed: it
@@ -22,4 +22,17 @@ abstract final class AppTimerLayout {
   /// sides of the track, and a minor one stays inside it.
   static const Size majorMark = Size(4, 22);
   static const Size minorMark = Size(2.5, 12);
+
+  /// The dot when it can be dragged, the stroke centered on its edge, and the
+  /// halo round it while it's held. They scale with the ring.
+  static const double knobRadius = 14;
+  static const double knobRim = 3;
+  static const double knobHalo = 30;
+
+  /// Across the circle where a press grabs the knob, on a ring of any size.
+  static const double knobTarget = 64;
+
+  /// How far a finger may stray before the grab. Less than Flutter's own
+  /// allowance, which would let a slow swipe across the knob grab it.
+  static const double knobSlop = 8;
 }

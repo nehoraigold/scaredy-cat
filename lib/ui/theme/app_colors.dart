@@ -29,6 +29,9 @@ abstract final class AppColors {
 
   static const Color ringTrack = outline;
 
+  /// Round the timer's dot while it's held: [textPrimary] at 20%.
+  static const Color knobHalo = Color(0x33FFFFFF);
+
   static const Color backgroundGlow = Color(0xFF2B1252);
   static const Color backgroundMid = Color(0xFF140A22);
   static const Color timerGlow = Color(0xFF180B2C);

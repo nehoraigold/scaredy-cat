@@ -74,6 +74,8 @@ class PlaybackDragController extends ChangeNotifier {
   void dispose() {
     _playback.removeListener(_dropOnceLetGo);
     _appUse.dispose();
+    // The dot cancels its drag once it's gone, which may be after this.
+    _drag = null;
     super.dispose();
   }
 }

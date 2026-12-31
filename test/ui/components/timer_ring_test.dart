@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/app_glyph.dart';
 import 'package:scaredy_cat/ui/components/timer_ring.dart';
+import 'package:scaredy_cat/ui/components/timer_ring_painter.dart';
 import 'package:scaredy_cat/ui/theme/app_gradients.dart';
 import 'package:scaredy_cat/ui/theme/ellipse_gradient_transform.dart';
 
@@ -86,8 +87,8 @@ void main() {
     });
   }
 
-  testWidgets('AC-43, AC-44: with no marks given the ring draws none, and it '
-      'never animates', (tester) async {
+  testWidgets('AC-43, AC-44: with no marks given the ring draws none, and '
+      'nothing on it animates but the halo', (tester) async {
     await _pumpRing(tester, 0.5);
     final painted = find.descendant(
       of: find.byType(TimerRing),
@@ -104,9 +105,12 @@ void main() {
           (widget) => widget is ImplicitlyAnimatedWidget,
         ),
       ),
-      findsNothing,
+      findsOneWidget,
     );
-    await tester.pumpAndSettle();
+    await _pumpRing(tester, 0.8);
+    final ring = tester.widget<CustomPaint>(painted).painter!;
+    expect((ring as TimerRingPainter).progress, 0.8);
+    expect(tester.hasRunningAnimations, isFalse);
     expect(painted, paintsExactlyCountTimes(#drawArc, 1));
   });
 

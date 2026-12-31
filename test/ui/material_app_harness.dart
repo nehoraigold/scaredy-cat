@@ -6,6 +6,7 @@ import 'package:scaredy_cat/application/movie_search.dart';
 import 'package:scaredy_cat/application/movie_selection.dart';
 import 'package:scaredy_cat/application/movie_sort_filter.dart';
 import 'package:scaredy_cat/application/playback_controller.dart';
+import 'package:scaredy_cat/application/playback_drag_controller.dart';
 import 'package:scaredy_cat/application/preferred_scare_warnings.dart';
 import 'package:scaredy_cat/application/warning_test_offer_dismissal.dart';
 import 'package:scaredy_cat/application/warning_test_result_preference.dart';
@@ -21,6 +22,7 @@ import 'package:scaredy_cat/domain/scare_visibility.dart';
 import 'package:scaredy_cat/domain/tap_feedback.dart';
 import 'package:scaredy_cat/domain/warning_destination.dart';
 
+import '../fakes/fake_app_use.dart';
 import '../fakes/fake_background_warning_permission.dart';
 import '../fakes/fake_playback_clock.dart';
 import '../fakes/in_memory_preference_store.dart';
@@ -76,6 +78,13 @@ Future<PlaybackController> pumpInMaterialApp(
         ChangeNotifierProvider.value(value: movieSelection),
         ChangeNotifierProvider.value(value: search),
         ChangeNotifierProvider.value(value: playback),
+        ChangeNotifierProvider(
+          create: (_) => PlaybackDragController(
+            playback: playback,
+            feedback: RecordingTapFeedback(),
+            appUse: FakeAppUse(),
+          ),
+        ),
         Provider<BuildInfo>.value(value: buildInfo),
         Provider<HapticDevice>.value(value: RecordingHapticDevice()),
         Provider<TapFeedback>.value(value: RecordingTapFeedback()),

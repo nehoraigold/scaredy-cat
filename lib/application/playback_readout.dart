@@ -1,7 +1,9 @@
 import 'package:flutter/foundation.dart';
 import 'package:scaredy_cat/application/playback_session.dart';
+import 'package:scaredy_cat/application/timer_reading.dart';
 import 'package:scaredy_cat/domain/jump_scare.dart';
 import 'package:scaredy_cat/domain/jump_scare_schedule.dart';
+import 'package:scaredy_cat/domain/playback_drag.dart';
 import 'package:scaredy_cat/domain/scare_countdown.dart';
 import 'package:scaredy_cat/domain/scare_mark.dart';
 import 'package:scaredy_cat/domain/timer_visibility.dart';
@@ -18,10 +20,8 @@ mixin PlaybackReadout {
   bool get hasStarted => session.hasStarted;
 
   JumpScare? get nextJumpScare => session.nextIn(warningSchedule);
-  ScareCountdown? get countdown => switch (nextJumpScare) {
-    final next? => ScareCountdown.until(next.time, elapsed: exactElapsed),
-    null => null,
-  };
+  ScareCountdown? get countdown =>
+      _countdownTo(nextJumpScare, from: exactElapsed);
 
   /// 0 exactly when [nextJumpScare] is null.
   int get jumpScaresAhead => session.countAheadIn(warningSchedule);
@@ -44,6 +44,39 @@ mixin PlaybackReadout {
   // Whole seconds, so a button's state matches the time on screen.
   bool get canMoveBack => session.canMoveBack(elapsed);
   bool get canMoveForward => session.canMoveForward(elapsed);
+
+  TimerReading get reading => TimerReading(
+    elapsed: elapsed,
+    progress: progress,
+    nextJumpScare: nextJumpScare,
+    countdown: countdown,
+    jumpScaresAhead: jumpScaresAhead,
+    isMovieOver: session.timeline.end.hasPassed(exactElapsed),
+  );
+
+  /// What [reading] would be if [drag] were released now. Until it moves,
+  /// that's where the clock has run to, but never past the end.
+  TimerReading readingWhile(PlaybackDrag drag) => _readingAt(
+    drag.hasMoved ? drag.position : session.timeline.end.limit(exactElapsed),
+  );
+
+  TimerReading _readingAt(Duration position) {
+    final elapsed = Duration(seconds: position.inSeconds);
+    final next = warningSchedule.nextAfter(position);
+    return TimerReading(
+      elapsed: elapsed,
+      progress: progressAt(elapsed),
+      nextJumpScare: next,
+      countdown: _countdownTo(next, from: position),
+      jumpScaresAhead: jumpScaresAheadAt(position),
+      isMovieOver: session.timeline.end.hasPassed(position),
+    );
+  }
+
+  static ScareCountdown? _countdownTo(
+    JumpScare? next, {
+    required Duration from,
+  }) => next == null ? null : ScareCountdown.until(next.time, elapsed: from);
 
   /// Whether the viewer may move playback on the ring, which shows where the
   /// ring ends.

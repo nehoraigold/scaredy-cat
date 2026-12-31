@@ -111,6 +111,7 @@ A class that only one screen uses, such as `AppWarningTestLayout`, is described 
 - The system-font classes set sizes, weights and the mockups' line heights only (never Material's inherited 1.43), and each widget adds its color.
 - `AppMotion`: durations, curves and distances.
   Widgets get every duration through `AppMotion.duration`, which is `Duration.zero` under reduce-motion (iOS Reduce Motion or Android Remove animations).
+  `dotHold`, the hold before the timer's dot is grabbed, is not motion, so it's used directly.
   `standard` is for entering and moving, and `exit` for leaving.
   `slideOffset` is the only translation distance, and `rise`, a third of it, is for content that fades in (`FadeRiseTransition`).
 
@@ -160,14 +161,14 @@ Severity and state are never color alone: they always come with a label or an ic
   Cards and panels not redesigned yet stay flat, with surface steps and `outline` borders.
 - **Motion:** short and quiet, 120–350 ms, never decorative: opacity and small position shifts only, no bounce, scale-up, glow or idle motion, and nothing brighter at its peak than at rest.
   It confirms a change the user caused or a phase change, never blocks input (a new tap retargets a running transition), and is an instant cut under reduce-motion.
-  The countdown digits, rings, scare icons and cats never animate, except that the countdown's color change to `error` at 10 s fades over `AppMotion.fade` (owner, #230).
+  The countdown digits, rings, scare icons and cats never animate, except that the countdown's color change to `error` at 10 s fades over `AppMotion.fade` (owner, #230), and the halo round the timer's held dot fades over `AppMotion.quick` (#404).
   The one exception to "no idle motion" is continuous motion while waiting for the network: the stepping loading dots (`dotStep`, #326) and the turning pull-to-refresh arrow (`refreshTurn`, #266), both of which hold still under reduce-motion.
   The approved transition table (T1–T13) is in the design spec on issue #220, except that the `error` change fades (above) and that in T3 a pushed screen enters over `screenEnter` and leaves over `screenExit` (owner, PR #273).
   The back button and title shared by Movie and Ready stay still and opaque while Ready enters and leaves; the rest of the page follows T3 (#278).
   Motion is reduced when the in-app Reduce motion value is on: the user's On or Off or, with Auto (the default), the system Reduce Motion / Remove animations value.
   It is applied once at the app root by overriding the `MediaQuery` values `AppMotion.isReduced` reads; no widget reads the setting itself.
   Reduce motion never changes the vibration at scares.
-  **Haptics:** at each scare, plus a light tap on play/pause, the adjust-time buttons, Watch Movie and the Spoiler-free switch (#422) (one per accepted tap, whether Ready or the Switch movie sheet opens; the sheet's buttons and every other setting add none; no sound anywhere; the iOS background warning plays a bundled silent sound so that it vibrates; Start has no haptic).
+  **Haptics:** at each scare, plus a light tap on grabbing the timer's dot and each time it's dragged to the start or the end (#404), and on play/pause, the adjust-time buttons, Watch Movie and the Spoiler-free switch (#422) (one per accepted tap, whether Ready or the Switch movie sheet opens; the sheet's buttons and every other setting add none; no sound anywhere; the iOS background warning plays a bundled silent sound so that it vibrates; Start has no haptic).
 - **Icons:** redesigned widgets use `AppGlyph`s only.
   Jump scare types have two glyphs: a minor scare is the `scareWarning` outline in `secondary`, and a major scare is the filled `scareWarningMajor` in `error`.
   The shape differs as well as the color, and the glyph always has its word beside it; on the timer, screen readers hear "Minor scare" or "Major scare".

@@ -35,6 +35,10 @@ abstract final class AppMotion {
   /// How long the failure notice at the top of Movies stays.
   static const Duration noticeDuration = Duration(seconds: 8);
 
+  /// How long a press on the timer's dot lasts before it grabs the dot. It
+  /// guards against accidents, so reduce motion keeps it.
+  static const Duration dotHold = Duration(milliseconds: 200);
+
   /// Everything entering or moving.
   static const Curve standard = Curves.easeOutCubic;
 
