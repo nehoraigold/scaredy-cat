@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/app_glyph.dart';
 import 'package:scaredy_cat/ui/components/glyph_icon.dart';
 import 'package:scaredy_cat/ui/components/skip_button.dart';
+import 'package:scaredy_cat/ui/components/skip_hint_dots.dart';
 import 'package:scaredy_cat/ui/theme/app_color_scheme.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 
@@ -99,6 +100,32 @@ void main() {
     await press.up();
     semantics.dispose();
   });
+
+  for (final isEnabled in [true, false]) {
+    testWidgets('#403 AC-36: three dots sit under the arrow, inside the '
+        'target, and look the same with enabled $isEnabled', (tester) async {
+      await _pump(tester, 5, isEnabled: isEnabled);
+      final button = tester.getRect(_button);
+      final dots = find.descendant(
+        of: find.byType(SkipHintDots),
+        matching: find.byType(DecoratedBox),
+      );
+
+      expect(dots, findsNWidgets(3));
+      for (final dot in tester.widgetList<DecoratedBox>(dots)) {
+        final decoration = dot.decoration as BoxDecoration;
+        expect(decoration.shape, BoxShape.circle);
+        expect(decoration.color, AppColorScheme.dark.onSurfaceVariant);
+      }
+      final row = tester.getRect(find.byType(SkipHintDots));
+      expect(row.size, const Size(3 * 5 + 2 * 4, 5));
+      expect(row.center.dx, button.center.dx);
+      expect(button.bottom - row.bottom, 4);
+      expect(button.size, const Size.square(88));
+      final arrow = tester.getRect(findGlyph(AppGlyph.skipForward));
+      expect(arrow.center, button.center);
+    });
+  }
 
   testWidgets('#505 AC-19: taps and a long press are silent, with no splash '
       'or tooltip', (tester) async {
