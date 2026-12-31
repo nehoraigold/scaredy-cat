@@ -39,11 +39,14 @@ jobs:
         shell: bash
         env:
           REPLY: ${{ github.event.comment.body }}
+          HAS_SIGN_OFF_WITH_CHANGES: ${{ contains(github.event.issue.labels.*.name, 'design-signed-off-with-changes') }}
         run: |
           edit_issue() { gh issue edit "$NUMBER" --repo "$GITHUB_REPOSITORY" "$@"; }
           lower=$(tr '[:upper:]' '[:lower:]' <<< "$REPLY")
           # A later reply replaces an earlier approval with changes. Removed by this workflow, so agent.yml revokes it.
-          edit_issue --remove-label design-signed-off-with-changes
+          if [[ "$HAS_SIGN_OFF_WITH_CHANGES" == "true" ]]; then
+            edit_issue --remove-label design-signed-off-with-changes
+          fi
 
           if [[ "$(tr -d '[:space:].!' <<< "$lower")" == "approved" ]]; then
             edit_issue --remove-label design-signed-off
