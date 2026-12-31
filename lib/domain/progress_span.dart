@@ -1,5 +1,7 @@
+import 'package:scaredy_cat/domain/jump_scare_schedule.dart';
 import 'package:scaredy_cat/domain/movie.dart';
 import 'package:scaredy_cat/domain/movie_end.dart';
+import 'package:scaredy_cat/domain/scare_mark.dart';
 
 /// How far playback is through the stretch the timer bar covers.
 final class ProgressSpan {
@@ -21,4 +23,10 @@ final class ProgressSpan {
     if (endMicroseconds <= 0) return 1;
     return (elapsed.inMicroseconds / endMicroseconds).clamp(0, 1).toDouble();
   }
+
+  /// Where each scare in [schedule] falls on the span, in time order.
+  List<ScareMark> marksOf(JumpScareSchedule schedule) => [
+    for (final scare in schedule.inTimeOrder)
+      ScareMark(position: at(scare.time), type: scare.type),
+  ];
 }
