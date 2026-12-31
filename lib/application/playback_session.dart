@@ -25,10 +25,17 @@ final class PlaybackSession {
   Duration _checkedUntil = DueJumpScare.beforeStart;
   bool _hasStarted = false;
   bool _isFinished = false;
+  bool _isHeld = false;
 
   bool get hasStarted => _hasStarted;
   bool get isFinished => _isFinished;
-  bool get canStart => movie != null && !_isFinished;
+
+  /// Whether the viewer is picking a new time, so nothing may finish it.
+  bool get isHeld => _isHeld;
+  bool get canStart => movie != null && !_isFinished && !_isHeld;
+
+  /// Whether the time may be changed at all. A hold doesn't change this.
+  bool get canAdjust => _hasStarted && !_isFinished;
 
   PlaybackStatus statusWhile({required bool isPlaying}) {
     if (_isFinished) return PlaybackStatus.finished;
@@ -44,12 +51,16 @@ final class PlaybackSession {
       schedule.countAfter(_checkedUntil);
 
   bool canMoveBack(Duration elapsed) =>
-      _canAdjust && timeline.range.canMoveBack(elapsed);
+      canAdjust && timeline.range.canMoveBack(elapsed);
   bool canMoveForward(Duration elapsed) =>
-      _canAdjust && timeline.range.canMoveForward(elapsed);
-  bool get _canAdjust => _hasStarted && !_isFinished;
+      canAdjust && timeline.range.canMoveForward(elapsed);
 
   void markStarted() => _hasStarted = true;
+
+  /// Returns whether it's held: only while [canAdjust].
+  bool hold() => _isHeld = canAdjust;
+
+  void letGo() => _isHeld = false;
 
   /// Records [position] as checked. True if its whole second differs from
   /// the last checked one, so the display needs a refresh.
@@ -59,9 +70,10 @@ final class PlaybackSession {
     return secondChanged;
   }
 
-  /// Finishes the session once [position] passes the movie's end.
+  /// Finishes the session once [position] passes the movie's end, unless it's
+  /// held.
   bool finishIfOver(Duration position) {
-    if (timeline.end.hasPassed(position)) _isFinished = true;
+    if (!_isHeld && timeline.end.hasPassed(position)) _isFinished = true;
     return _isFinished;
   }
 }

@@ -69,7 +69,12 @@ void main() {
     expect(visibilities.every((visibility) => visibility.isDisposed), isTrue);
     expect(app.createdVisibilities, hasLength(visibilities.length * 2));
     expect(app.visibility.isDisposed, isFalse);
-    expect(app.createdAppUses.map((use) => use.isDisposed), [true, false]);
+    expect(app.createdAppUses.map((use) => use.isDisposed), [
+      true,
+      true,
+      false,
+      false,
+    ]);
     expect(app.backgroundWarningScheduler.pending, isEmpty);
   });
 }

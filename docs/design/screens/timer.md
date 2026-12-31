@@ -13,6 +13,11 @@ Part of the [design system](../../DESIGN.md), which has the rules for every scre
   Inside, centered in the `timerReadout` box, the readout (system-font text in `AppTimerTypography`), with no gaps except around the finished check: the label in `timerLabel` (`onSurfaceVariant`, sentence case: "Next scare in" ("Next major scare in" under Major only), "Paused", "No more warnings", "The movie is over"; "Jump scare now" in `error` at w600), the time to the next scare in `countdown` (`mm:ss`) or `countdownLong` (`h:mm:ss`), white or `error`, and the `ElapsedLine` ("Elapsed " in `elapsed` `onSurfaceVariant`, then the `h:mm:ss` time in w600 white with tabular figures).
   The label and elapsed line stay one line each and the number gives up height first, all scaling down rather than clipping, so at large text on a small ring they may render below the text scale.
   Screen readers hear the ring as "Movie progress" with its percent and, with spoiler-free off, how many scares are left in place of the marks: "30%, 19 jump scares ahead", "no jump scares ahead", or "major jump scares" under Major only; a change isn't announced.
+  They can also adjust it while playing or paused: increase and decrease move the timer 5 minutes, stop at 0:00:00 and announce "Moved to h:mm:ss", with no haptic.
+  The warnings follow the same rules as the adjust buttons, which fine-tune the time.
+  Decrease isn't offered at 0:00:00.
+  With a runtime, increase isn't offered when it would reach the end, so one swipe can't finish the movie; without one, it stops at the last scare and isn't offered from there.
+  A finished movie offers neither, and nor does a movie with no runtime while spoiler-free is on, because the ring's end would show when its last scare is.
   **The next scare's details** are those of the scare the countdown runs to, and show while playing, paused and on "Jump scare now".
   Its type is inside the ring, in both spoiler-free modes: `TimerScareType`, a `typeBox` centered horizontally, `xs` above the readout box.
   It holds the glyph at `timerScareIcon`, the outline for minor and the filled one for major (see Icons in the design system), and `sm` beside it the word "Minor" or "Major" in `scareTime` and `onSurface`.

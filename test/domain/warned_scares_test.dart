@@ -82,7 +82,23 @@ void main() {
     expect(warned.movedForwardTo(seconds(20)).through, seconds(30));
   });
 
-  test('movedBackTo limits through to position + lead, never raises it', () {
+  test('#448 AC-25: movedBackTo never leaves through before position', () {
+    final warned = WarnedScares.none.movedForwardTo(seconds(29));
+
+    expect(
+      warned.movedBackTo(seconds(31), lead: seconds(3)).through,
+      seconds(31),
+    );
+    expect(
+      warned
+          .withNotifications({seconds(90)})
+          .movedBackTo(seconds(31), lead: seconds(3))
+          .through,
+      seconds(31),
+    );
+  });
+
+  test('movedBackTo limits through to position + lead', () {
     final warned = WarnedScares.none.movedForwardTo(seconds(55));
 
     expect(

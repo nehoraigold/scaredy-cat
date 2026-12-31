@@ -8,7 +8,6 @@ import 'package:scaredy_cat/app/movie_list_sources.dart';
 import 'package:scaredy_cat/app/playback_providers.dart';
 import 'package:scaredy_cat/app/saved_session_providers.dart';
 import 'package:scaredy_cat/app/settings_providers.dart';
-import 'package:scaredy_cat/application/background_warnings.dart';
 import 'package:scaredy_cat/application/movie_search.dart';
 import 'package:scaredy_cat/application/movie_selection.dart';
 import 'package:scaredy_cat/application/playback_controller.dart';
@@ -70,7 +69,7 @@ class ScaredyCatApp extends StatelessWidget {
   /// A factory, like [createPlaybackClock]: each warning test disposes its own.
   final AppVisibility Function() createAppVisibility;
 
-  /// A factory, like [createPlaybackClock]: [BackgroundWarnings] disposes it.
+  /// A factory, like [createPlaybackClock]: each of its users disposes its own.
   final AppUse Function() createAppUse;
 
   /// A factory, like [createPlaybackClock]: [SessionAutoEnd] cancels it.
@@ -104,6 +103,8 @@ class ScaredyCatApp extends StatelessWidget {
         ...PlaybackProviders.build(
           createClock: createPlaybackClock,
           alert: jumpScareAlert,
+          tapFeedback: tapFeedback,
+          createAppUse: createAppUse,
           createAutoEndTimer: createAutoEndTimer,
         ),
         ...KeepScreenOnProviders.build(

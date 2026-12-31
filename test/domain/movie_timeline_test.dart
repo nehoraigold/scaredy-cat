@@ -4,6 +4,7 @@ import 'package:scaredy_cat/domain/movie_timeline.dart';
 import 'package:scaredy_cat/domain/playback_range.dart';
 import 'package:scaredy_cat/domain/progress_span.dart';
 
+import '../fakes/long_movies.dart';
 import '../fakes/scare_at.dart';
 
 void main() {
@@ -31,5 +32,31 @@ void main() {
     expect(empty.end.time, isNull);
     expect(empty.progressSpan.end, Duration.zero);
     expect(empty.range.canMoveForward(Duration.zero), isFalse);
+  });
+
+  group('#448 AC-6, AC-8: stepFrom', () {
+    const forward = Duration(minutes: 5);
+    final withRuntime = MovieTimeline.of(longMovie);
+    final endless = MovieTimeline.of(endlessMovie);
+
+    test('is null when the step would reach the runtime', () {
+      expect(withRuntime.stepFrom(minutes(94, 59), forward), minutes(99, 59));
+      for (final position in [minutes(95), minutes(99, 59), minutes(100)]) {
+        expect(withRuntime.stepFrom(position, forward), isNull);
+      }
+      expect(withRuntime.stepFrom(minutes(99, 59), -forward), minutes(94, 59));
+    });
+
+    test('stops at the start, and is null there', () {
+      expect(withRuntime.stepFrom(minutes(3), -forward), Duration.zero);
+      expect(withRuntime.stepFrom(Duration.zero, -forward), isNull);
+    });
+
+    test('with no runtime stops at the last scare, and is null there', () {
+      expect(endless.stepFrom(minutes(47), forward), minutes(50));
+      expect(endless.stepFrom(minutes(50), forward), isNull);
+      expect(endless.stepFrom(minutes(55), forward), isNull);
+      expect(endless.stepFrom(minutes(55), -forward), minutes(50));
+    });
   });
 }

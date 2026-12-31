@@ -56,6 +56,16 @@ void main() {
     expect(MovieEnd.timelineEnd(movieWithScaresAt('D', [])), Duration.zero);
   });
 
+  test('#448 AC-21, AC-22: limit stops at the end, if there is one', () {
+    final end = MovieEnd(
+      movieWithScaresAt('A', [_lastScare], runtime: _runtime),
+    );
+
+    expect(end.limit(_runtime - _second), _runtime - _second);
+    expect(end.limit(_runtime + _second), _runtime);
+    expect(MovieEnd.unknown.limit(_runtime), _runtime);
+  });
+
   test('AC-13: a movie with no scares ends at its runtime, if it has one', () {
     final withRuntime = MovieEnd(movieWithScaresAt('A', [], runtime: _runtime));
     final withoutRuntime = MovieEnd(movieWithScaresAt('B', []));
