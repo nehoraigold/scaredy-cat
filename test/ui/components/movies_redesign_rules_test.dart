@@ -53,7 +53,7 @@ void main() {
       'CardRowInk',
       'rowChevron',
       'logoStatus',
-      'statusTop',
+      'AppNoMoviesLayout.top',
     ]) {
       expect(design, contains(name), reason: name);
     }

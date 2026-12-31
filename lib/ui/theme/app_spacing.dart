@@ -81,9 +81,8 @@ abstract final class AppSpacing {
   static const double rowGap = 12;
   static const double rowTextGap = 3;
 
-  /// In the Movies empty state: from the header to the cat, between the cat,
-  /// the message and the action, and between the title and the detail.
-  static const double statusTop = 110;
+  /// In a full-screen status: between the cat, the message and the action, and
+  /// between the title and the detail.
   static const double statusGap = 16;
   static const double statusDetailGap = 8;
 

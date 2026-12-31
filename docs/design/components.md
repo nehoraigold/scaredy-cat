@@ -104,7 +104,7 @@ Part of the [design system](../DESIGN.md), which has the rules for every screen.
   It slides up while the scrim fades in, over `sheet` with `standard`, and leaves the same way with `exit` (T11 of #220); dragging and dismissing are Material's.
   It appears instantly with reduce-motion, and its content scrolls at large text with the buttons last.
 - **Loading, error, empty:** `StatusView`: the state's cat at `logoStatus` (peeking, frustrated or confused), `statusGap`, the title in `statusTitle` (`onSurface`), `statusDetailGap`, the detail in `statusDetail` (`onSurfaceVariant`), and for errors `statusGap` then a "Try again" `PrimaryActionButton`.
-  Loading and error are centered; the Movies empty state is top-aligned with the cat `statusTop` below the header.
+  Loading and error are centered; the Movies empty state is top-aligned with the cat `AppNoMoviesLayout.top` below the header, and has no cat while the keyboard is up (see [Movies](screens/movies.md)).
   It scrolls when the text is too large to fit.
   Loading has no spinner: the peeking cat and "Loading movies" with stepping dots replace it (D3 of #266).
   The first frame shows `Loading movies...`, then the dots go 0 → 1 → 2 → 3 and around, one step every `AppMotion.dotStep` (1 s), each step a cut.

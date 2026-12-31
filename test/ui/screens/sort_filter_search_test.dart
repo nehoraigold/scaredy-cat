@@ -7,7 +7,6 @@ import '../../fakes/sort_filter_movies.dart';
 import 'movies_screen_harness.dart';
 import 'sort_filter_harness.dart';
 
-const _noMatchIn2010s = 'No movie from the 2010s matches.';
 final _searchAllYears = find.text(NoMoviesView.searchAllYears);
 
 void _expectPlainEmptyState() {
@@ -18,7 +17,7 @@ void _expectPlainEmptyState() {
 
 void _expectNoMatchInDecade() {
   expect(find.text(MoviesScreen.emptyTitle), findsOneWidget);
-  expect(find.text(_noMatchIn2010s), findsOneWidget);
+  expect(find.text(noMatchIn2010s), findsOneWidget);
   expect(_searchAllYears, findsOneWidget);
 }
 
@@ -129,7 +128,7 @@ void main() {
 
       await tapPill(tester, '2010s');
       expect(showMoviesLabel(tester), 'Show 0 movies');
-      expect(find.text(_noMatchIn2010s), findsOneWidget);
+      expect(find.text(noMatchIn2010s), findsOneWidget);
 
       await tester.tap(undo);
       await tester.pumpAndSettle();

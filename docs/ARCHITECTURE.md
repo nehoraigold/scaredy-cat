@@ -42,6 +42,7 @@ Every piece of knowledge has one home. Formatting, parsing, constants, theme val
   - A data adapter decides which caught errors become its port's failures only through PlatformErrorFilter: any Exception, and on web any thrown value that isn't a Dart Error, since browser errors don't implement Exception (why: #180).
 - **Widgets are thin.** A widget renders state and forwards user intent. Logic lives in plain Dart classes that can be unit-tested without Flutter.
   - Layout that must not move when the keyboard opens reads MediaQuery.viewPaddingOf, never paddingOf, and the bottom bar's inset is one continuous max of the keyboard and resting gaps, never a switch on keyboard visibility (why: #231).
+  - A widget inside AppShell learns whether the keyboard is up only from KeyboardVisibility.isUpOf, never from MediaQuery.viewInsetsOf, which is always 0 inside a Scaffold's body (why: #481).
   - A tap that pushes or pops a route acts only when ModalRoute.isCurrentOf is true, so two taps in one frame act once (why: #254).
   - Pull to refresh is built only with PullToRefreshScrollView, whose own sliver never vibrates or plays a sound and also exposes the refresh as a custom semantics action; dates are formatted with intl only in lib/ui/formatting/, in the device locale (why: #266).
 
