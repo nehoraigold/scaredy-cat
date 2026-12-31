@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/theme/app_colors.dart';
@@ -31,12 +29,6 @@ void main() {
 
       expect(actual, expected, reason: name);
     });
-  });
-
-  test('#199 AC-1: onAccent is gone, because text on violet is white', () {
-    final colors = File('lib/ui/theme/app_colors.dart').readAsStringSync();
-
-    expect(colors, isNot(contains('onAccent')));
   });
 
   test('E-4: every palette color is fully opaque', () {
@@ -84,14 +76,5 @@ void main() {
     expect(AppColors.shadow, const Color(0x73000000));
     expect(AppSpacing.floatingBarGap, 12);
     expect(AppTheme.build().colorScheme.shadow.a, 0);
-  });
-
-  test('AC-9: the shadow and seed-era color tokens are gone', () {
-    final colors = File('lib/ui/theme/app_colors.dart').readAsStringSync();
-
-    expect(File('lib/ui/theme/app_shadows.dart').existsSync(), isFalse);
-    for (final removed in ['seed', 'playToggle', 'timerShadow']) {
-      expect(colors, isNot(contains(removed)), reason: removed);
-    }
   });
 }

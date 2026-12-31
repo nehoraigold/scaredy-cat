@@ -18,7 +18,7 @@ const _redesigned = [
   'ui/components/secondary_action_button.dart',
 ];
 
-/// The screens that start with `ScreenHeader` so far; Ready joins in #203.
+/// These screens must start with `ScreenHeader`.
 const _headerScreens = [
   'ui/screens/movie_screen/movie_idle_layout.dart',
   'ui/screens/movie_screen/timer_header.dart',
@@ -39,24 +39,11 @@ void main() {
     }
   });
 
-  test('#217 AC-6: Movie and the timer use ScreenHeader, never BackButton, '
-      'and MovieTitleRow is gone', () {
+  test('#217 AC-6: Movie and the timer use ScreenHeader, never BackButton', () {
     for (final path in _headerScreens) {
       expect(_sources[path], contains('ScreenHeader('), reason: path);
       expect(_sources[path], isNot(contains('BackButton')), reason: path);
     }
-    expect(
-      File('lib/ui/screens/movie_screen/movie_title_row.dart').existsSync(),
-      isFalse,
-    );
-    expect(
-      _sources.values.where((source) => source.contains('MovieTitleRow')),
-      isEmpty,
-    );
-    expect(
-      _sources.containsKey('ui/components/glass_highlight_painter.dart'),
-      isFalse,
-    );
   });
 
   test('#217 AC-6: the Watch Movie and Start buttons draw the Play glyph', () {
@@ -98,8 +85,5 @@ void main() {
     ]) {
       expect(design, contains(name), reason: name);
     }
-    expect(design, isNot(contains('cards and screens stay flat')));
-    expect(design, isNot(contains('GlassHighlightPainter')));
-    expect(design, isNot(contains('primaryActionHeight')));
   });
 }

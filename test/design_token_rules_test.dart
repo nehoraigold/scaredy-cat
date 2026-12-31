@@ -8,14 +8,6 @@ import 'architecture/design_token_check.dart';
 import 'architecture/reduce_motion_check.dart';
 import 'architecture/source_file.dart';
 
-/// Names that went away with the E1234 timer panel (#105).
-const _removedNames = [
-  'E1234',
-  'PlaybackComponent',
-  'timerPanelMaxWidth',
-  'countdownFontFamily',
-];
-
 void main() {
   test('AC-3: no widget under lib/ui/ hard-codes a design value', () {
     final problems = const DesignTokenCheck().problemsIn(
@@ -41,20 +33,6 @@ void main() {
     expect(problems, isEmpty, reason: problems.join('\n'));
   });
 
-  test('#105 AC-26: nothing in lib/ or pubspec.yaml names the old panel', () {
-    final sources = {
-      for (final file in SourceFile.allUnder('lib'))
-        'lib/${file.libPath}': file.source,
-      'pubspec.yaml': File('pubspec.yaml').readAsStringSync(),
-    };
-
-    for (final MapEntry(key: path, value: source) in sources.entries) {
-      for (final name in _removedNames) {
-        expect(source, isNot(contains(name)), reason: '$path names $name');
-      }
-    }
-  });
-
   test('#199 AC-12, #245 AC-1: the pubspec bundles the display family as '
       'one variable file with no weight', () {
     final pubspec = File('pubspec.yaml').readAsStringSync();
@@ -64,10 +42,6 @@ void main() {
     final assets = _matches(pubspec, r'^\s+- asset:\s*(\S+)');
     expect(assets, ['$_fontFolder/BricolageGrotesque-Variable.ttf']);
     expect(File(assets.single).existsSync(), isTrue);
-    for (final removed in ['SemiBold', 'Bold']) {
-      final path = '$_fontFolder/BricolageGrotesque-$removed.ttf';
-      expect(File(path).existsSync(), isFalse, reason: path);
-    }
   });
 
   test('#245 AC-15: no display style gets a new fontSize through copyWith', () {

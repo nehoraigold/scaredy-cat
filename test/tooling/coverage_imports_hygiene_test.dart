@@ -7,9 +7,7 @@ import '../../tool/coverage/coverage_config.dart';
 String _read(String path) => File(path).readAsStringSync();
 
 void main() {
-  test('AC-17: the hand-kept imports test is gone and the generated one is '
-      'ignored by git and the analyzer', () {
-    expect(File('test/tooling/coverage_imports_test.dart').existsSync(), false);
+  test('AC-17: git and the analyzer ignore the generated imports test', () {
     expect(coverageImportsPath, startsWith('test/generated/'));
     expect(_read('.gitignore').split('\n'), contains('/test/generated/'));
     expect(

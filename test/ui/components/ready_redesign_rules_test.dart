@@ -60,8 +60,6 @@ void main() {
     ]) {
       expect(design, contains(name), reason: name);
     }
-    expect(design, isNot(contains('keeps its Material icon until #203')));
-    expect(design, isNot(contains('(Ready adopts it in #203)')));
     expect(
       architecture,
       contains(

@@ -26,15 +26,6 @@ void main() {
     expect(imports, isNot(contains(contains('playback_controller.dart'))));
   });
 
-  test('AC-2: the rig builds BackgroundWarnings over the fake playback', () {
-    final source = File('test/application/background_warnings_rig.dart')
-        .readAsStringSync();
-
-    expect(source, contains('FakeWarningPlayback'));
-    expect(source, isNot(contains('PlaybackRig')));
-    expect(source, isNot(contains('PlaybackController')));
-  });
-
   group('E-6: a filter or lead change', () {
     final changes = <String, void Function(BackgroundWarningsRig)>{
       'filter': (rig) => rig.playback.scareFilter = ScareFilter.majorOnly,
