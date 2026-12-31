@@ -73,9 +73,10 @@ abstract final class AppSpacing {
   /// it, so each card sits as far below what comes before it.
   static const double sectionGap = headingTop;
 
-  /// In a Movies row: in from the card's start and end edges, between the
-  /// text and the chevron, and between the title and its detail.
+  /// In a Movies row: in from its start and end edges, above and below its
+  /// text, between the text and the chevron, and between title and detail.
   static const double rowStart = 18;
+  static const double rowVertical = 14;
   static const double rowEnd = 16;
   static const double rowGap = 12;
   static const double rowTextGap = 3;
