@@ -1,10 +1,10 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/application/background_warnings.dart';
-import 'package:scaredy_cat/application/playback_controller.dart';
-import 'package:scaredy_cat/application/preferred_scare_warnings.dart';
-import 'package:scaredy_cat/domain/movie.dart';
-import 'package:scaredy_cat/domain/scare_filter.dart';
+import 'package:scaredy_cat/application/playback/playback_controller.dart';
+import 'package:scaredy_cat/application/warnings/background_warnings.dart';
+import 'package:scaredy_cat/application/warnings/preferred_scare_warnings.dart';
+import 'package:scaredy_cat/domain/movies/movie.dart';
+import 'package:scaredy_cat/domain/warnings/scare_filter.dart';
 
 import '../fakes/fake_app_use.dart';
 import '../fakes/fake_playback_clock.dart';

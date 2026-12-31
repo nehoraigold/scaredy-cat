@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/data/movies/jump_scare_json_decoder.dart';
-import 'package:scaredy_cat/domain/jump_scare_type.dart';
+import 'package:scaredy_cat/domain/jump_scares/jump_scare_type.dart';
 
 void main() {
   test('parses time, description and major type', () {

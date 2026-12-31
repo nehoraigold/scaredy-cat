@@ -1,8 +1,8 @@
 import 'dart:async';
 
-import 'package:scaredy_cat/domain/saved_session.dart';
-import 'package:scaredy_cat/domain/saved_session_store.dart';
-import 'package:scaredy_cat/domain/saved_session_store_failure.dart';
+import 'package:scaredy_cat/domain/playback/saved_session.dart';
+import 'package:scaredy_cat/domain/playback/saved_session_store.dart';
+import 'package:scaredy_cat/domain/playback/saved_session_store_failure.dart';
 
 /// Keeps the session in memory and records every write, and every removal as
 /// null. While [holdsCalls] is set, each call changes [saved] and finishes

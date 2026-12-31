@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/domain/movie.dart';
-import 'package:scaredy_cat/domain/restored_session.dart';
-import 'package:scaredy_cat/domain/warned_scares.dart';
+import 'package:scaredy_cat/domain/movies/movie.dart';
+import 'package:scaredy_cat/domain/playback/restored_session.dart';
+import 'package:scaredy_cat/domain/warnings/warned_scares.dart';
 
 import '../fakes/saved_session_builder.dart';
 import '../fakes/scare_at.dart';

@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/domain/movie_data_source.dart';
+import 'package:scaredy_cat/domain/movies/movie_data_source.dart';
 import 'package:scaredy_cat/ui/screens/settings_screen.dart';
 
 import '../settings/developer_harness.dart';

@@ -1,4 +1,4 @@
-import 'package:scaredy_cat/domain/one_shot_timer.dart';
+import 'package:scaredy_cat/domain/playback/one_shot_timer.dart';
 
 /// A [OneShotTimer] that fires only when the test says so.
 class FakeOneShotTimer implements OneShotTimer {

@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/application/playback_phase.dart';
-import 'package:scaredy_cat/domain/scare_countdown.dart';
+import 'package:scaredy_cat/application/playback/playback_phase.dart';
+import 'package:scaredy_cat/domain/playback/scare_countdown.dart';
 import 'package:scaredy_cat/ui/formatting/format_duration.dart';
 import 'package:scaredy_cat/ui/theme/app_typography.dart';
 

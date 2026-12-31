@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:scaredy_cat/domain/build_info.dart';
-import 'package:scaredy_cat/domain/build_mode.dart';
+import 'package:scaredy_cat/domain/build_info/build_info.dart';
+import 'package:scaredy_cat/domain/build_info/build_mode.dart';
 import 'package:scaredy_cat/ui/components/app_glyph.dart';
 import 'package:scaredy_cat/ui/components/settings_info_row.dart';
 import 'package:scaredy_cat/ui/formatting/developer_info_labels.dart';

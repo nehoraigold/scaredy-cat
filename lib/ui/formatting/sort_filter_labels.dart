@@ -1,6 +1,6 @@
-import 'package:scaredy_cat/domain/decade.dart';
-import 'package:scaredy_cat/domain/movie_sort.dart';
-import 'package:scaredy_cat/domain/sort_filter_choice.dart';
+import 'package:scaredy_cat/domain/movies/decade.dart';
+import 'package:scaredy_cat/domain/movies/movie_sort.dart';
+import 'package:scaredy_cat/domain/movies/sort_filter_choice.dart';
 import 'package:scaredy_cat/ui/formatting/detail_separator.dart';
 
 /// The words for sorting and filtering the Movies list.

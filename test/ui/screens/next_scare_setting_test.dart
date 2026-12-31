@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/application/spoiler_free_preference.dart';
-import 'package:scaredy_cat/domain/jump_scare_type.dart';
+import 'package:scaredy_cat/application/settings/spoiler_free_preference.dart';
+import 'package:scaredy_cat/domain/jump_scares/jump_scare_type.dart';
 import 'package:scaredy_cat/ui/screens/ready_screen.dart';
 import 'package:scaredy_cat/ui/settings/general_area.dart';
 import 'package:scaredy_cat/ui/settings/spoiler_free_row.dart';

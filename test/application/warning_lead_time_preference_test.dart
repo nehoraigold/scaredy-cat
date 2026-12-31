@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/application/warning_lead_time_preference.dart';
-import 'package:scaredy_cat/domain/preference_store.dart';
-import 'package:scaredy_cat/domain/preference_store_failure.dart';
-import 'package:scaredy_cat/domain/warning_lead_time.dart';
+import 'package:scaredy_cat/application/settings/warning_lead_time_preference.dart';
+import 'package:scaredy_cat/domain/storage/preference_store.dart';
+import 'package:scaredy_cat/domain/storage/preference_store_failure.dart';
+import 'package:scaredy_cat/domain/warnings/warning_lead_time.dart';
 
 import '../fakes/gated_preference_store.dart';
 import '../fakes/in_memory_preference_store.dart';

@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/application/scare_filter_preference.dart';
-import 'package:scaredy_cat/application/warning_lead_time_preference.dart';
+import 'package:scaredy_cat/application/settings/scare_filter_preference.dart';
+import 'package:scaredy_cat/application/settings/warning_lead_time_preference.dart';
 import 'package:scaredy_cat/ui/components/choice_selector.dart';
 import 'package:scaredy_cat/ui/components/settings_area_row.dart';
 import 'package:scaredy_cat/ui/settings/warn_about_selector_row.dart';

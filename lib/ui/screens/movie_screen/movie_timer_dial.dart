@@ -2,10 +2,10 @@ import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:scaredy_cat/application/playback_controller.dart';
-import 'package:scaredy_cat/application/playback_drag_controller.dart';
-import 'package:scaredy_cat/application/timer_reading.dart';
-import 'package:scaredy_cat/domain/timer_visibility.dart';
+import 'package:scaredy_cat/application/playback/playback_controller.dart';
+import 'package:scaredy_cat/application/playback/playback_drag_controller.dart';
+import 'package:scaredy_cat/application/playback/timer_reading.dart';
+import 'package:scaredy_cat/domain/spoilers/timer_visibility.dart';
 import 'package:scaredy_cat/ui/components/bottom_fade.dart';
 import 'package:scaredy_cat/ui/components/content_below_builder.dart';
 import 'package:scaredy_cat/ui/components/next_scare_details.dart';

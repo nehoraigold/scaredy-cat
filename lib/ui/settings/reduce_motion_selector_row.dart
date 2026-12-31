@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:scaredy_cat/application/reduce_motion_preference.dart';
-import 'package:scaredy_cat/application/settings_save_status.dart';
+import 'package:scaredy_cat/application/settings/reduce_motion_preference.dart';
+import 'package:scaredy_cat/application/settings/settings_save_status.dart';
 import 'package:scaredy_cat/ui/components/settings_selector_row.dart';
 
 /// The Reduce motion choice: Auto (follow the phone), On or Off. It shows

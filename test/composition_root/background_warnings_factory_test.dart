@@ -4,8 +4,8 @@ import 'package:scaredy_cat/composition_root/background_warnings_factory.dart';
 import 'package:scaredy_cat/data/warnings/local_notification_background_warnings.dart';
 import 'package:scaredy_cat/data/warnings/local_notification_warning_test.dart';
 import 'package:scaredy_cat/data/warnings/no_background_warnings.dart';
-import 'package:scaredy_cat/domain/background_warning_access.dart';
-import 'package:scaredy_cat/domain/warning_destination.dart';
+import 'package:scaredy_cat/domain/warnings/background_warning_access.dart';
+import 'package:scaredy_cat/domain/warnings/warning_destination.dart';
 
 void main() {
   group('AC-20: BackgroundWarningsFactory', () {

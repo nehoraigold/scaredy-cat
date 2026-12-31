@@ -1,4 +1,4 @@
-import 'package:scaredy_cat/domain/title_text.dart';
+import 'package:scaredy_cat/domain/movies/title_text.dart';
 
 import 'movie_check.dart';
 import 'movie_facts.dart';

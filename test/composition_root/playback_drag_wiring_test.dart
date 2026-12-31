@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:scaredy_cat/application/playback_controller.dart';
-import 'package:scaredy_cat/application/playback_drag_controller.dart';
-import 'package:scaredy_cat/domain/warning_lead_time.dart';
+import 'package:scaredy_cat/application/playback/playback_controller.dart';
+import 'package:scaredy_cat/application/playback/playback_drag_controller.dart';
+import 'package:scaredy_cat/domain/warnings/warning_lead_time.dart';
 
 import '../fakes/long_movies.dart';
 import '../fakes/move_lifecycle.dart';

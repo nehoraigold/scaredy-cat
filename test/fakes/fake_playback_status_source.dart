@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
-import 'package:scaredy_cat/application/playback_status.dart';
-import 'package:scaredy_cat/application/playback_status_source.dart';
+import 'package:scaredy_cat/application/playback/playback_status.dart';
+import 'package:scaredy_cat/application/playback/playback_status_source.dart';
 
 /// A [PlaybackStatusSource] whose status tests set directly. Like the real
 /// controller, every change notifies, and so does [tick].

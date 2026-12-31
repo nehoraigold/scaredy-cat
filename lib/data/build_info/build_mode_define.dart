@@ -1,4 +1,4 @@
-import 'package:scaredy_cat/domain/build_mode.dart';
+import 'package:scaredy_cat/domain/build_info/build_mode.dart';
 
 /// Reads the build mode passed with `--dart-define=BUILD_MODE=dev`. Unlike
 /// the build stamp, an unknown value throws, so a typo fails fast instead of

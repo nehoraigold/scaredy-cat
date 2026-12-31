@@ -1,6 +1,6 @@
 import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/domain/movie_load_failure.dart';
+import 'package:scaredy_cat/domain/movies/movie_load_failure.dart';
 import 'package:scaredy_cat/ui/components/pull_to_refresh_scroll_view.dart';
 import 'package:scaredy_cat/ui/screens/movies_screen.dart';
 

@@ -1,4 +1,4 @@
-import 'package:scaredy_cat/domain/background_warning_access.dart';
+import 'package:scaredy_cat/domain/warnings/background_warning_access.dart';
 
 import '../screens/warning_test_harness.dart';
 import 'golden_test_case.dart';

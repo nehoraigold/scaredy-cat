@@ -1,4 +1,4 @@
-import 'package:scaredy_cat/domain/screen_wake_lock.dart';
+import 'package:scaredy_cat/domain/device/screen_wake_lock.dart';
 
 /// Records each call in order: true for keepScreenOn, false for
 /// allowScreenSleep.

@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/domain/warning_destination.dart';
+import 'package:scaredy_cat/domain/warnings/warning_destination.dart';
 import 'package:scaredy_cat/ui/settings/settings_platform.dart';
 
 /// Each platform the app ships on, with the warning destination the

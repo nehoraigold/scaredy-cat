@@ -1,7 +1,7 @@
 import 'package:provider/provider.dart';
-import 'package:scaredy_cat/application/scare_filter_preference.dart';
-import 'package:scaredy_cat/application/warning_lead_time_preference.dart';
-import 'package:scaredy_cat/domain/warning_destination.dart';
+import 'package:scaredy_cat/application/settings/scare_filter_preference.dart';
+import 'package:scaredy_cat/application/settings/warning_lead_time_preference.dart';
+import 'package:scaredy_cat/domain/warnings/warning_destination.dart';
 import 'package:scaredy_cat/ui/components/app_glyph.dart';
 import 'package:scaredy_cat/ui/formatting/warnings_summary.dart';
 import 'package:scaredy_cat/ui/settings/settings_area.dart';

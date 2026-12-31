@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/application/playback_phase.dart';
-import 'package:scaredy_cat/domain/scare_countdown.dart';
-import 'package:scaredy_cat/domain/scare_filter.dart';
+import 'package:scaredy_cat/application/playback/playback_phase.dart';
+import 'package:scaredy_cat/domain/playback/scare_countdown.dart';
+import 'package:scaredy_cat/domain/warnings/scare_filter.dart';
 import 'package:scaredy_cat/ui/components/announce_if_current.dart';
 import 'package:scaredy_cat/ui/components/glass_surface.dart';
 import 'package:scaredy_cat/ui/components/glass_tint.dart';

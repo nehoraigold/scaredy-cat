@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/domain/scare_level.dart';
+import 'package:scaredy_cat/domain/jump_scares/scare_level.dart';
 
 void main() {
   const levels = {

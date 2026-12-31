@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/domain/decade.dart';
-import 'package:scaredy_cat/domain/movie_results.dart';
-import 'package:scaredy_cat/domain/movie_sort.dart';
+import 'package:scaredy_cat/domain/movies/decade.dart';
+import 'package:scaredy_cat/domain/movies/movie_results.dart';
+import 'package:scaredy_cat/domain/movies/movie_sort.dart';
 import 'package:scaredy_cat/ui/components/choice_pill_group.dart';
 import 'package:scaredy_cat/ui/components/primary_action_button.dart';
 import 'package:scaredy_cat/ui/components/sheet_shell.dart';

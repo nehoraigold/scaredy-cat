@@ -2,10 +2,10 @@ import 'package:http/http.dart' as http;
 import 'package:scaredy_cat/data/movies/entity_tag.dart';
 import 'package:scaredy_cat/data/movies/movie_api_v1.dart';
 import 'package:scaredy_cat/data/movies/movie_download_cache.dart';
-import 'package:scaredy_cat/domain/movie.dart';
-import 'package:scaredy_cat/domain/movie_load_failure.dart';
-import 'package:scaredy_cat/domain/movie_reader.dart';
-import 'package:scaredy_cat/domain/stored_movie_payload.dart';
+import 'package:scaredy_cat/domain/movies/movie.dart';
+import 'package:scaredy_cat/domain/movies/movie_load_failure.dart';
+import 'package:scaredy_cat/domain/movies/movie_reader.dart';
+import 'package:scaredy_cat/domain/movies/stored_movie_payload.dart';
 
 /// Downloads the movie list, asking the backend to skip the body when the
 /// saved list's ETag is still current.

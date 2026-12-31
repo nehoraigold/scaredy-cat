@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:scaredy_cat/data/platform_errors/report_platform_failure.dart';
-import 'package:scaredy_cat/domain/screen_wake_lock.dart';
+import 'package:scaredy_cat/domain/device/screen_wake_lock.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 
 /// The platform's screen wake lock, reached through wakelock_plus: a window

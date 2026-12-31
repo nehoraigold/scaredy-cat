@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:scaredy_cat/data/storage/utc_timestamp.dart';
-import 'package:scaredy_cat/domain/stored_movie_payload.dart';
+import 'package:scaredy_cat/domain/movies/stored_movie_payload.dart';
 
 /// The one home of the saved movie payload format: a header line
 /// `<apiVersion> <savedAt as UTC ISO-8601>[ <entityTag>]\n`, then the

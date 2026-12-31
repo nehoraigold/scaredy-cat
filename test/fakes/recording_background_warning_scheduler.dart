@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:scaredy_cat/domain/background_warning_scheduler.dart';
+import 'package:scaredy_cat/domain/warnings/background_warning_scheduler.dart';
 
 /// One call to a [BackgroundWarningScheduler]: a list of times for
 /// `scheduleAt`, or null for `cancelAll`.

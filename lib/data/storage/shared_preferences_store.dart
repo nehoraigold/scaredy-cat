@@ -1,6 +1,6 @@
 import 'package:scaredy_cat/data/platform_errors/platform_error_filter.dart';
-import 'package:scaredy_cat/domain/preference_store.dart';
-import 'package:scaredy_cat/domain/preference_store_failure.dart';
+import 'package:scaredy_cat/domain/storage/preference_store.dart';
+import 'package:scaredy_cat/domain/storage/preference_store_failure.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// [PreferenceStore] over the platform's key-value storage. It uses the

@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:scaredy_cat/domain/warning_test_failure.dart';
-import 'package:scaredy_cat/domain/warning_test_sender.dart';
+import 'package:scaredy_cat/domain/warnings/warning_test_failure.dart';
+import 'package:scaredy_cat/domain/warnings/warning_test_sender.dart';
 
 /// Records every call, in order: a send as its due time, a cancel as null.
 /// [pending] is the test a real sender would hold. Set [failSends] to make

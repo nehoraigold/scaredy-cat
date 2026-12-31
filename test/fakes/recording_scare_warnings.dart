@@ -1,8 +1,8 @@
 import 'package:flutter/foundation.dart';
-import 'package:scaredy_cat/application/scare_warnings.dart';
-import 'package:scaredy_cat/domain/jump_scare_schedule.dart';
-import 'package:scaredy_cat/domain/scare_filter.dart';
-import 'package:scaredy_cat/domain/warned_scares.dart';
+import 'package:scaredy_cat/application/warnings/scare_warnings.dart';
+import 'package:scaredy_cat/domain/jump_scares/jump_scare_schedule.dart';
+import 'package:scaredy_cat/domain/warnings/scare_filter.dart';
+import 'package:scaredy_cat/domain/warnings/warned_scares.dart';
 
 /// Records each call in order and answers what the test sets.
 class RecordingScareWarnings extends ChangeNotifier implements ScareWarnings {

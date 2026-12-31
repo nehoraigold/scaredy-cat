@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/domain/jump_scare.dart';
-import 'package:scaredy_cat/domain/jump_scare_schedule.dart';
+import 'package:scaredy_cat/domain/jump_scares/jump_scare.dart';
+import 'package:scaredy_cat/domain/jump_scares/jump_scare_schedule.dart';
 import 'package:scaredy_cat/ui/components/app_card.dart';
 import 'package:scaredy_cat/ui/components/card_hairline.dart';
 import 'package:scaredy_cat/ui/components/expandable_card_row.dart';

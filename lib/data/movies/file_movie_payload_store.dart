@@ -2,9 +2,9 @@ import 'dart:io';
 
 import 'package:scaredy_cat/data/movies/stored_movie_payload_codec.dart';
 import 'package:scaredy_cat/data/platform_errors/platform_error_filter.dart';
-import 'package:scaredy_cat/domain/movie_payload_store.dart';
-import 'package:scaredy_cat/domain/movie_payload_store_failure.dart';
-import 'package:scaredy_cat/domain/stored_movie_payload.dart';
+import 'package:scaredy_cat/domain/movies/movie_payload_store.dart';
+import 'package:scaredy_cat/domain/movies/movie_payload_store_failure.dart';
+import 'package:scaredy_cat/domain/movies/stored_movie_payload.dart';
 
 /// [MoviePayloadStore] as one file in the app's private folder. Not for web,
 /// which has no file system.

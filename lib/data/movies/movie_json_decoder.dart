@@ -4,8 +4,8 @@ import 'package:scaredy_cat/data/movies/clock_time.dart';
 import 'package:scaredy_cat/data/movies/content_label_json_decoder.dart';
 import 'package:scaredy_cat/data/movies/json_field.dart';
 import 'package:scaredy_cat/data/movies/jump_scare_json_decoder.dart';
-import 'package:scaredy_cat/domain/jump_scare.dart';
-import 'package:scaredy_cat/domain/movie.dart';
+import 'package:scaredy_cat/domain/jump_scares/jump_scare.dart';
+import 'package:scaredy_cat/domain/movies/movie.dart';
 
 abstract final class MovieJsonDecoder {
   /// The top-level key that holds the films. The list sits under a key so

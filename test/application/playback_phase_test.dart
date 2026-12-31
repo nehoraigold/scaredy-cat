@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/application/playback_phase.dart';
-import 'package:scaredy_cat/application/playback_status.dart';
-import 'package:scaredy_cat/domain/scare_countdown.dart';
+import 'package:scaredy_cat/application/playback/playback_phase.dart';
+import 'package:scaredy_cat/application/playback/playback_status.dart';
+import 'package:scaredy_cat/domain/playback/scare_countdown.dart';
 
 import '../fakes/scare_at.dart';
 

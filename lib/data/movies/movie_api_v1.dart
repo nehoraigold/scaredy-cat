@@ -1,8 +1,8 @@
 import 'dart:convert';
 
 import 'package:scaredy_cat/data/movies/movie_json_decoder.dart';
-import 'package:scaredy_cat/domain/movie.dart';
-import 'package:scaredy_cat/domain/movie_load_failure.dart';
+import 'package:scaredy_cat/domain/movies/movie.dart';
+import 'package:scaredy_cat/domain/movies/movie_load_failure.dart';
 
 /// Everything the app knows about backend API v1: its path and its payload
 /// format. They live together so the URL and the decoder can't disagree.

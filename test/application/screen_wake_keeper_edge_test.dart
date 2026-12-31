@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/domain/preference_store_failure.dart';
+import 'package:scaredy_cat/domain/storage/preference_store_failure.dart';
 
 import 'screen_wake_keeper_rig.dart';
 

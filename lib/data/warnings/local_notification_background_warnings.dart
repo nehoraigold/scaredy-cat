@@ -5,9 +5,9 @@ import 'package:scaredy_cat/data/warnings/jump_scare_notification.dart';
 import 'package:scaredy_cat/data/warnings/local_notification_permissions.dart';
 import 'package:scaredy_cat/data/warnings/notification_plugin_queue.dart';
 import 'package:scaredy_cat/data/warnings/warning_notification_ids.dart';
-import 'package:scaredy_cat/domain/background_warning_access.dart';
-import 'package:scaredy_cat/domain/background_warning_permission.dart';
-import 'package:scaredy_cat/domain/background_warning_scheduler.dart';
+import 'package:scaredy_cat/domain/warnings/background_warning_access.dart';
+import 'package:scaredy_cat/domain/warnings/background_warning_permission.dart';
+import 'package:scaredy_cat/domain/warnings/background_warning_scheduler.dart';
 
 /// Movie background warnings as scheduled local notifications, on
 /// [WarningNotificationIds.movieIds] only, so the warning test survives.

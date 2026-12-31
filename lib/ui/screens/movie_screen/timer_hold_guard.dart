@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:provider/provider.dart';
-import 'package:scaredy_cat/application/playback_drag_controller.dart';
+import 'package:scaredy_cat/application/playback/playback_drag_controller.dart';
 
 /// Ignores every new touch on [child] while the viewer drags the time. Back
 /// only cancels the drag then.

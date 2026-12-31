@@ -1,9 +1,9 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:scaredy_cat/data/movies/movie_list_decoder.dart';
-import 'package:scaredy_cat/domain/movie.dart';
-import 'package:scaredy_cat/domain/movie_load_failure.dart';
-import 'package:scaredy_cat/domain/movie_reader.dart';
+import 'package:scaredy_cat/domain/movies/movie.dart';
+import 'package:scaredy_cat/domain/movies/movie_load_failure.dart';
+import 'package:scaredy_cat/domain/movies/movie_reader.dart';
 
 class BundledMovieReader implements MovieReader {
   BundledMovieReader({

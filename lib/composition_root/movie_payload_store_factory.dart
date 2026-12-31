@@ -1,7 +1,7 @@
 import 'package:path_provider/path_provider.dart';
 import 'package:scaredy_cat/data/movies/file_movie_payload_store.dart';
 import 'package:scaredy_cat/data/movies/shared_preferences_movie_payload_store.dart';
-import 'package:scaredy_cat/domain/movie_payload_store.dart';
+import 'package:scaredy_cat/domain/movies/movie_payload_store.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 abstract final class MoviePayloadStoreFactory {

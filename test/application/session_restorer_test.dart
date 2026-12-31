@@ -1,9 +1,9 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/application/movie_selection.dart';
-import 'package:scaredy_cat/application/session_restorer.dart';
-import 'package:scaredy_cat/domain/movie.dart';
+import 'package:scaredy_cat/application/movies/movie_selection.dart';
+import 'package:scaredy_cat/application/playback/session_restorer.dart';
+import 'package:scaredy_cat/domain/movies/movie.dart';
 
 import '../fakes/fake_saved_session_store.dart';
 import '../fakes/fake_wall_clock.dart';

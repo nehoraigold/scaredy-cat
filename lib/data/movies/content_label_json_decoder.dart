@@ -1,4 +1,4 @@
-import 'package:scaredy_cat/domain/content_label.dart';
+import 'package:scaredy_cat/domain/movies/content_label.dart';
 
 abstract final class ContentLabelJsonDecoder {
   /// Skips every entry it doesn't know, so a newer backend can send new

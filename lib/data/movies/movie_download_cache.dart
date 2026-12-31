@@ -1,7 +1,7 @@
 import 'dart:typed_data';
 
-import 'package:scaredy_cat/domain/movie.dart';
-import 'package:scaredy_cat/domain/stored_movie_payload.dart';
+import 'package:scaredy_cat/domain/movies/movie.dart';
+import 'package:scaredy_cat/domain/movies/stored_movie_payload.dart';
 
 /// What HttpMovieReader keeps between downloads, so an unchanged list isn't
 /// downloaded again.

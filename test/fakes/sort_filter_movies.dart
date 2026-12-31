@@ -1,4 +1,4 @@
-import 'package:scaredy_cat/domain/movie.dart';
+import 'package:scaredy_cat/domain/movies/movie.dart';
 
 import 'movie_builder.dart';
 import 'scare_at.dart';

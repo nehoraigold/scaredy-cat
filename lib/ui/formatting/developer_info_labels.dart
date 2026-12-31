@@ -1,6 +1,6 @@
-import 'package:scaredy_cat/domain/build_info.dart';
-import 'package:scaredy_cat/domain/build_mode.dart';
-import 'package:scaredy_cat/domain/movie_data_source.dart';
+import 'package:scaredy_cat/domain/build_info/build_info.dart';
+import 'package:scaredy_cat/domain/build_info/build_mode.dart';
+import 'package:scaredy_cat/domain/movies/movie_data_source.dart';
 import 'package:scaredy_cat/ui/formatting/build_info_lines.dart';
 
 /// The words for the values the Developer area of Settings shows.

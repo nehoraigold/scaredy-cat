@@ -4,7 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:scaredy_cat/data/movies/http_movie_reader.dart';
-import 'package:scaredy_cat/domain/movie_load_failure.dart';
+import 'package:scaredy_cat/domain/movies/movie_load_failure.dart';
 
 import '../fakes/fake_movie_reader.dart';
 import '../fakes/fake_saved_movie_list_reader.dart';

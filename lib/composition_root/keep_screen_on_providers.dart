@@ -2,12 +2,12 @@ import 'dart:async';
 
 import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
-import 'package:scaredy_cat/application/keep_screen_on_preference.dart';
-import 'package:scaredy_cat/application/playback_controller.dart';
-import 'package:scaredy_cat/application/screen_wake_keeper.dart';
-import 'package:scaredy_cat/domain/app_visibility.dart';
-import 'package:scaredy_cat/domain/preference_store.dart';
-import 'package:scaredy_cat/domain/screen_wake_lock.dart';
+import 'package:scaredy_cat/application/device/screen_wake_keeper.dart';
+import 'package:scaredy_cat/application/playback/playback_controller.dart';
+import 'package:scaredy_cat/application/settings/keep_screen_on_preference.dart';
+import 'package:scaredy_cat/domain/device/app_visibility.dart';
+import 'package:scaredy_cat/domain/device/screen_wake_lock.dart';
+import 'package:scaredy_cat/domain/storage/preference_store.dart';
 
 /// The Keep screen on setting and the keeper that acts on it. They go below
 /// the [PlaybackController] provider, which the keeper reads.

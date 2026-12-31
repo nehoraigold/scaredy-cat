@@ -1,5 +1,5 @@
-import 'package:scaredy_cat/domain/warning_destination.dart';
-import 'package:scaredy_cat/domain/warning_test_result.dart';
+import 'package:scaredy_cat/domain/warnings/warning_destination.dart';
+import 'package:scaredy_cat/domain/warnings/warning_test_result.dart';
 
 import '../screens/warning_test_harness.dart';
 import 'golden_test_case.dart';

@@ -1,4 +1,4 @@
-import 'package:scaredy_cat/domain/warning_lead_time.dart';
+import 'package:scaredy_cat/domain/warnings/warning_lead_time.dart';
 
 /// The words for a [WarningLeadTime], built from its seconds so a new choice
 /// needs no new text.

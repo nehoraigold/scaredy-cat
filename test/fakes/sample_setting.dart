@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
-import 'package:scaredy_cat/domain/preference_store.dart';
-import 'package:scaredy_cat/domain/preference_store_failure.dart';
+import 'package:scaredy_cat/domain/storage/preference_store.dart';
+import 'package:scaredy_cat/domain/storage/preference_store_failure.dart';
 
 /// A test-only setting holder that follows the #71 contract every real one
 /// follows: apply and notify, then write; on a failed write, revert, notify

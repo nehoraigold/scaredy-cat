@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/application/keep_screen_on_preference.dart';
-import 'package:scaredy_cat/application/spoiler_free_preference.dart';
+import 'package:scaredy_cat/application/settings/keep_screen_on_preference.dart';
+import 'package:scaredy_cat/application/settings/spoiler_free_preference.dart';
 import 'package:scaredy_cat/ui/components/settings_switch.dart';
 import 'package:scaredy_cat/ui/screens/settings_screen.dart';
 import 'package:scaredy_cat/ui/settings/display_motion_area.dart';

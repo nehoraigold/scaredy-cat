@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:scaredy_cat/application/movie_refresh_notice.dart';
-import 'package:scaredy_cat/application/movie_refresh_notices.dart';
-import 'package:scaredy_cat/domain/movie_load_failure.dart';
+import 'package:scaredy_cat/application/movies/movie_refresh_notice.dart';
+import 'package:scaredy_cat/application/movies/movie_refresh_notices.dart';
+import 'package:scaredy_cat/domain/movies/movie_load_failure.dart';
 import 'package:scaredy_cat/ui/components/top_notice.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 

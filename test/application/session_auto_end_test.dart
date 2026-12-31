@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/application/session_auto_end.dart';
+import 'package:scaredy_cat/application/playback/session_auto_end.dart';
 
 import '../fakes/scare_at.dart';
 import 'session_auto_end_rig.dart';

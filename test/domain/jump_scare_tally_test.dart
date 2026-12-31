@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/domain/jump_scare.dart';
-import 'package:scaredy_cat/domain/jump_scare_tally.dart';
-import 'package:scaredy_cat/domain/jump_scare_type.dart';
+import 'package:scaredy_cat/domain/jump_scares/jump_scare.dart';
+import 'package:scaredy_cat/domain/jump_scares/jump_scare_tally.dart';
+import 'package:scaredy_cat/domain/jump_scares/jump_scare_type.dart';
 
 List<JumpScare> _scares(JumpScareType type, int count) => [
   for (var index = 0; index < count; index++)

@@ -1,5 +1,5 @@
-import 'package:scaredy_cat/application/movie_refresh_notice.dart';
-import 'package:scaredy_cat/application/refresh_failure_reporter.dart';
+import 'package:scaredy_cat/application/movies/movie_refresh_notice.dart';
+import 'package:scaredy_cat/application/movies/refresh_failure_reporter.dart';
 
 /// Records every notice reported and every withdrawal.
 class RecordingRefreshFailureReporter implements RefreshFailureReporter {

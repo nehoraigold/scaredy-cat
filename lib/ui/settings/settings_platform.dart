@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
-import 'package:scaredy_cat/domain/build_mode.dart';
-import 'package:scaredy_cat/domain/movie_data_source.dart';
-import 'package:scaredy_cat/domain/warning_destination.dart';
+import 'package:scaredy_cat/domain/build_info/build_mode.dart';
+import 'package:scaredy_cat/domain/movies/movie_data_source.dart';
+import 'package:scaredy_cat/domain/warnings/warning_destination.dart';
 
 /// What this build runs on and with, given to each `SettingsAreaBuilder` so
 /// it leaves out the settings the build can't support. Builders get it as

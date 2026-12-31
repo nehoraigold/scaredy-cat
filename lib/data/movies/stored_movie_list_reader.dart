@@ -1,9 +1,9 @@
 import 'package:scaredy_cat/data/movies/current_movie_payload.dart';
 import 'package:scaredy_cat/data/movies/movie_list_decoder.dart';
 import 'package:scaredy_cat/data/platform_errors/report_platform_failure.dart';
-import 'package:scaredy_cat/domain/movie_load_failure.dart';
-import 'package:scaredy_cat/domain/saved_movie_list.dart';
-import 'package:scaredy_cat/domain/saved_movie_list_reader.dart';
+import 'package:scaredy_cat/domain/movies/movie_load_failure.dart';
+import 'package:scaredy_cat/domain/movies/saved_movie_list.dart';
+import 'package:scaredy_cat/domain/movies/saved_movie_list_reader.dart';
 
 /// Reads the saved list through the decoder of the API version that wrote
 /// it. A list that doesn't decode counts as nothing saved, and the next good
