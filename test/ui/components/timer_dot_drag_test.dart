@@ -24,6 +24,23 @@ void main() {
     expect(find.byType(TimerDotDrag), findsNothing);
     expect(calls, ['grab', 'cancel']);
   });
+
+  testWidgets('#490 AC-2: a dot removed while held never releases', (
+    tester,
+  ) async {
+    final calls = <String>[];
+    await pumpComponent(tester, _dotDrag(calls));
+    final finger = await _holdDot(tester);
+    await pumpComponent(tester, const SizedBox.shrink());
+
+    await finger.moveBy(const Offset(20, 20));
+    await finger.up();
+    await tester.pump();
+
+    expect(tester.takeException(), isNull);
+    // A late turn is allowed: onTurn may be called when there's no grab.
+    expect(calls.where((call) => call != 'turn'), ['grab', 'cancel']);
+  });
 }
 
 Widget _dotDrag(List<String> calls) => TimerDotDrag(
