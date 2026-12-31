@@ -76,7 +76,7 @@ void main() {
       appName,
       MoviesScreen.listHeading,
       'The Haunting, 1999, 1 jump scare',
-      'Quiet Film, 0 jump scares',
+      'Quiet Film, No jump scares',
       MovieSearchField.hint,
     ]);
     handle.dispose();

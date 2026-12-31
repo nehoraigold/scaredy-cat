@@ -21,7 +21,10 @@ void main() {
   testWidgets('#218: the row draws no card of its own: white title, muted '
       'detail and the chevron glyph', (tester) async {
     final movie = SampleMovies.haunting;
-    await pumpComponent(tester, MovieRow(movie: movie, onTap: () {}));
+    await pumpComponent(
+      tester,
+      MovieRow(movie: movie, showsScareCount: true, onTap: () {}),
+    );
     final colors = appTheme(tester, find.byType(MovieRow)).colorScheme;
 
     expect(find.byType(AppCard), findsNothing);

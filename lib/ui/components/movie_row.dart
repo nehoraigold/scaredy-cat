@@ -13,14 +13,23 @@ import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
 /// One movie in the Movies card, as a row that opens the movie when tapped
 /// anywhere on it.
 class MovieRow extends StatelessWidget {
-  const MovieRow({required this.movie, required this.onTap, super.key});
+  const MovieRow({
+    required this.movie,
+    required this.showsScareCount,
+    required this.onTap,
+    super.key,
+  });
 
   final Movie movie;
+
+  /// Without it, only a movie with no jump scares still says so.
+  final bool showsScareCount;
   final VoidCallback onTap;
 
   List<String> get _details => [
     ?movie.year,
-    formatScareCount(movie.jumpScares.length),
+    if (showsScareCount || movie.jumpScares.isEmpty)
+      formatScareCount(movie.jumpScares.length),
   ];
 
   @override
@@ -67,12 +76,13 @@ class MovieRow extends StatelessWidget {
         movie.title,
         style: AppContentTypography.rowTitle.copyWith(color: colors.onSurface),
       ),
-      Text(
-        _details.join(DetailSeparator.visible),
-        style: AppContentTypography.rowDetail.copyWith(
-          color: colors.onSurfaceVariant,
+      if (_details.isNotEmpty)
+        Text(
+          _details.join(DetailSeparator.visible),
+          style: AppContentTypography.rowDetail.copyWith(
+            color: colors.onSurfaceVariant,
+          ),
         ),
-      ),
     ],
   );
 }

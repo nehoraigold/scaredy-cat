@@ -25,8 +25,10 @@ final _longTitle = buildMovie(
   jumpScares: _threeScares,
 );
 
-Future<void> _pumpCard(WidgetTester tester, Movie movie) =>
-    pumpComponent(tester, MovieRow(movie: movie, onTap: () {}));
+Future<void> _pumpCard(WidgetTester tester, Movie movie) => pumpComponent(
+  tester,
+  MovieRow(movie: movie, showsScareCount: true, onTap: () {}),
+);
 
 void main() {
   testWidgets('AC-5: with no providers in scope, a tap calls onTap once', (
@@ -35,7 +37,7 @@ void main() {
     var taps = 0;
     await pumpComponent(
       tester,
-      MovieRow(movie: _noScares, onTap: () => taps++),
+      MovieRow(movie: _noScares, showsScareCount: true, onTap: () => taps++),
     );
 
     await tester.tap(find.byType(MovieRow));
@@ -70,9 +72,9 @@ void main() {
     var taps = 0;
     await pumpComponent(
       tester,
-      MovieRow(movie: _noScares, onTap: () => taps++),
+      MovieRow(movie: _noScares, showsScareCount: true, onTap: () => taps++),
     );
-    expect(find.text('0 jump scares'), findsOneWidget);
+    expect(find.text('No jump scares'), findsOneWidget);
     await tester.tap(find.byType(MovieRow));
     expect(taps, 1);
   });
@@ -121,7 +123,7 @@ void main() {
   testWidgets('AC-9: MovieRow', (tester) async {
     await expectRendersCleanly(
       tester,
-      MovieRow(movie: testMovie, onTap: () {}),
+      MovieRow(movie: testMovie, showsScareCount: true, onTap: () {}),
       find.text(testMovie.title),
     );
   });

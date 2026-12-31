@@ -24,6 +24,7 @@ AppDestination _tabWithTile(String label) => AppDestination(
       Builder(
         builder: (context) => MovieRow(
           movie: testMovie,
+          showsScareCount: true,
           onTap: () => MovieRoute.open(context, testMovie),
         ),
       ),

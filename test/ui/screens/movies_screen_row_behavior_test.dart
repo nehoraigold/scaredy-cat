@@ -42,7 +42,7 @@ void main() {
     expect(
       node,
       matchesSemantics(
-        label: 'Alien, 1979, 0 jump scares',
+        label: 'Alien, 1979, No jump scares',
         isButton: true,
         hasTapAction: true,
       ),

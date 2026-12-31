@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:scaredy_cat/application/movie_search.dart';
 import 'package:scaredy_cat/domain/movie.dart';
 import 'package:scaredy_cat/domain/movies_matching_title.dart';
+import 'package:scaredy_cat/domain/scare_visibility.dart';
 import 'package:scaredy_cat/ui/components/app_header.dart';
 import 'package:scaredy_cat/ui/components/divided_sliver_card.dart';
 import 'package:scaredy_cat/ui/components/logo_expression.dart';
@@ -47,6 +48,7 @@ class MoviesScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final query = context.select<MovieSearch, String>((search) => search.query);
     final movies = moviesMatchingTitle(allMovies, query);
+    final showsCounts = context.watch<ScareVisibility>().moviesList.showsCounts;
     final bottom = scrollEndClearance(context);
     return SafeArea(
       bottom: false,
@@ -63,7 +65,7 @@ class MoviesScreen extends StatelessWidget {
           else
             SliverPadding(
               padding: _sides.copyWith(bottom: bottom),
-              sliver: _results(movies),
+              sliver: _results(movies, showsCounts: showsCounts),
             ),
         ],
       ),
@@ -85,24 +87,26 @@ class MoviesScreen extends StatelessWidget {
     bottom: AppSpacing.headingBottom,
   );
 
-  Widget _results(List<Movie> movies) => SliverMainAxisGroup(
-    slivers: [
-      const SliverToBoxAdapter(
-        child: Padding(
-          padding: _headingPadding,
-          child: SectionHeading(MoviesScreen.listHeading),
-        ),
-      ),
-      DividedSliverCard(
-        dividerIndent: AppSpacing.rowStart,
-        itemCount: movies.length,
-        itemBuilder: (context, index) => _row(context, movies[index]),
-      ),
-    ],
-  );
-
-  Widget _row(BuildContext context, Movie movie) =>
-      MovieRow(movie: movie, onTap: () => MovieRoute.open(context, movie));
+  Widget _results(List<Movie> movies, {required bool showsCounts}) =>
+      SliverMainAxisGroup(
+        slivers: [
+          const SliverToBoxAdapter(
+            child: Padding(
+              padding: _headingPadding,
+              child: SectionHeading(MoviesScreen.listHeading),
+            ),
+          ),
+          DividedSliverCard(
+            dividerIndent: AppSpacing.rowStart,
+            itemCount: movies.length,
+            itemBuilder: (context, index) => MovieRow(
+              movie: movies[index],
+              showsScareCount: showsCounts,
+              onTap: () => MovieRoute.open(context, movies[index]),
+            ),
+          ),
+        ],
+      );
 
   Widget _empty(double bottom) => SliverFillRemaining(
     hasScrollBody: false,

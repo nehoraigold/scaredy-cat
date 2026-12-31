@@ -9,6 +9,7 @@ import 'package:scaredy_cat/application/movie_selection.dart';
 import 'package:scaredy_cat/data/no_saved_movie_list.dart';
 import 'package:scaredy_cat/domain/movie_reader.dart';
 import 'package:scaredy_cat/domain/saved_movie_list_reader.dart';
+import 'package:scaredy_cat/domain/scare_visibility.dart';
 import 'package:scaredy_cat/ui/screens/main_screen.dart';
 
 import '../fakes/nothing_to_restore.dart';
@@ -34,6 +35,7 @@ class MainScreenHarness extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => MovieSearch()),
         ChangeNotifierProvider(create: (_) => MovieRefreshNotices()),
         ChangeNotifierProvider(create: (_) => nothingToRestore()),
+        Provider<ScareVisibility>.value(value: ScareVisibility.everything),
         ChangeNotifierProvider(
           create: (context) {
             final controller = MovieListController(

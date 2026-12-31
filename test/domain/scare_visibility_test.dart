@@ -3,6 +3,14 @@ import 'package:scaredy_cat/domain/scare_visibility.dart';
 
 void main() {
   for (final isSpoilerFree in [true, false]) {
+    test('#121 AC-1: spoiler-free ${isSpoilerFree ? 'on hides' : 'off shows'} '
+        'the counts on the Movies list', () {
+      final moviesList = ScareVisibility.preset(isSpoilerFree: isSpoilerFree)
+          .moviesList;
+
+      expect(moviesList.showsCounts, !isSpoilerFree);
+    });
+
     test('#422 AC-1: spoiler-free ${isSpoilerFree ? 'on hides' : 'off shows'} '
         'everything on the Movie page', () {
       final moviePage = ScareVisibility.preset(isSpoilerFree: isSpoilerFree)
