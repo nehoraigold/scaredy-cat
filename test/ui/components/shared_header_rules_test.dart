@@ -34,8 +34,9 @@ void main() {
     for (final path in _redesigned) {
       final source = _sources[path]!;
       expect(source, isNot(contains('BackButton')), reason: path);
-      if (path == 'ui/components/buttons/secondary_action_button.dart')
+      if (path == 'ui/components/buttons/secondary_action_button.dart') {
         continue;
+      }
       expect(source, isNot(contains('Icons.')), reason: path);
     }
   });
