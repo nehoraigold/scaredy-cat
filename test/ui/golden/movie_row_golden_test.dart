@@ -21,7 +21,8 @@ final _cases = <String, Widget>{
   'movie_rows': DividedCard(
     dividerIndent: AppSpacing.rowStart,
     children: [
-      for (final movie in [_alien, _jaws]) MovieRow(movie: movie, onTap: () {}),
+      for (final movie in [_alien, _jaws])
+        MovieRow(movie: movie, showsScareCount: true, onTap: () {}),
     ],
   ),
   'glyph_row_chevron': const Row(

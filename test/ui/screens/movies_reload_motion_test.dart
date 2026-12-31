@@ -6,6 +6,7 @@ import 'package:scaredy_cat/application/movie_list_state.dart';
 import 'package:scaredy_cat/application/movie_refresh_notices.dart';
 import 'package:scaredy_cat/application/movie_search.dart';
 import 'package:scaredy_cat/application/movie_selection.dart';
+import 'package:scaredy_cat/domain/scare_visibility.dart';
 import 'package:scaredy_cat/ui/screens/main_screen.dart';
 import 'package:scaredy_cat/ui/screens/movies_screen.dart';
 
@@ -50,6 +51,7 @@ void main() {
           ChangeNotifierProvider(create: (_) => MovieSearch()),
           ChangeNotifierProvider(create: (_) => MovieRefreshNotices()),
           ChangeNotifierProvider(create: (_) => nothingToRestore()),
+          Provider<ScareVisibility>.value(value: ScareVisibility.everything),
           ChangeNotifierProvider<MovieListController>.value(value: movieList),
         ],
         child: const MaterialApp(home: Scaffold(body: MainScreen())),

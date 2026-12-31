@@ -17,6 +17,7 @@ Future<void> _pump(
   tester,
   MovieScreen(mixedMovie),
   scareVisibility: ScareVisibility(
+    moviesList: ScareVisibility.everything.moviesList,
     moviePage: MoviePageVisibility(
       showsCounts: showsCounts,
       showsScareTimes: showsScareTimes,

@@ -80,7 +80,7 @@ void main() {
     ]);
 
     expect(find.text('1 jump scare'), findsOneWidget);
-    expect(find.text('1999 · 0 jump scares'), findsOneWidget);
+    expect(find.text('1999 · No jump scares'), findsOneWidget);
   });
 
   testWidgets('AC-18: at large text the rows grow from 70 dp with nothing '
@@ -91,7 +91,7 @@ void main() {
     expect(tester.takeException(), isNull);
     expect(_rowRect(tester, 0).height, greaterThan(70));
     final title = tester.getRect(find.text('Movie 1').first);
-    final detail = tester.getRect(find.text('2000 · 0 jump scares').first);
+    final detail = tester.getRect(find.text('2000 · No jump scares').first);
     expect(_rowRect(tester, 0).top, lessThanOrEqualTo(title.top));
     expect(_rowRect(tester, 0).bottom, greaterThanOrEqualTo(detail.bottom));
   });

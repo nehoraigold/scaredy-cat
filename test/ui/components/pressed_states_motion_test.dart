@@ -31,6 +31,7 @@ const _scare = JumpScare(
 final _cardRows = <Type, Widget>{
   MovieRow: MovieRow(
     movie: buildMovie(title: 'Alien', jumpScares: const [_scare]),
+    showsScareCount: true,
     onTap: () {},
   ),
   SettingsRow: SettingsRow(
