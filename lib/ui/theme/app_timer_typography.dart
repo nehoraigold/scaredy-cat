@@ -36,4 +36,13 @@ abstract final class AppTimerTypography {
     letterSpacing: 0,
     fontFeatures: [FontFeature.tabularFigures()],
   );
+
+  /// The number inside a `StepPicker` option's smaller arrow.
+  static const TextStyle skipOptionAmount = TextStyle(
+    fontSize: 16,
+    height: 20 / 16,
+    fontWeight: FontWeight.w700,
+    letterSpacing: 0,
+    fontFeatures: [FontFeature.tabularFigures()],
+  );
 }

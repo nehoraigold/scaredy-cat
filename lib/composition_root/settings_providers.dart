@@ -1,5 +1,7 @@
 import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
+import 'package:scaredy_cat/application/playback/back_skip_preference.dart';
+import 'package:scaredy_cat/application/playback/forward_skip_preference.dart';
 import 'package:scaredy_cat/application/settings/reduce_motion_preference.dart';
 import 'package:scaredy_cat/application/settings/scare_filter_preference.dart';
 import 'package:scaredy_cat/application/settings/settings_save_status.dart';
@@ -9,8 +11,8 @@ import 'package:scaredy_cat/composition_root/setting_provider.dart';
 import 'package:scaredy_cat/domain/spoilers/scare_visibility.dart';
 import 'package:scaredy_cat/domain/storage/preference_store.dart';
 
-/// The Settings state holders that depend on nothing but the store, and the
-/// [ScareVisibility] that Spoiler-free sets.
+/// The saved choices that depend on nothing but the store: those in Settings,
+/// each skip arrow's amount, and the [ScareVisibility] that Spoiler-free sets.
 abstract final class SettingsProviders {
   static List<SingleChildWidget> build(PreferenceStore preferenceStore) => [
     ChangeNotifierProvider(create: (_) => SettingsSaveStatus()),
@@ -26,6 +28,18 @@ abstract final class SettingsProviders {
     ),
     ProxyProvider<SpoilerFreePreference, ScareVisibility>(
       update: (_, preference, _) => preference.visibility,
+    ),
+    // Also read at startup, or the timer would open on the standard amounts
+    // and then change to the saved ones.
+    SettingProvider.of(
+      BackSkipPreference.new,
+      store: preferenceStore,
+      lazy: false,
+    ),
+    SettingProvider.of(
+      ForwardSkipPreference.new,
+      store: preferenceStore,
+      lazy: false,
     ),
   ];
 }

@@ -1,7 +1,8 @@
 import 'dart:ui';
 
 /// The sizes of the timer's next-scare details, what makes room for them, the
-/// jump scare marks and the knob on its ring, and its skip arrows.
+/// jump scare marks and the knob on its ring, its skip arrows and their
+/// `StepPicker`.
 /// Apart from `AppSizes` only to keep that file within the size limit.
 abstract final class AppTimerLayout {
   /// The box for the next scare's icon and word inside the ring. Fixed: it
@@ -40,9 +41,20 @@ abstract final class AppTimerLayout {
   /// allowance, which would let a slow swipe across the knob grab it.
   static const double knobSlop = 8;
 
-  /// A skip arrow's round tap target, the arrow itself, and the box in the
-  /// arrow that its number stays inside, centered on the arc.
+  /// A skip arrow's round tap target, the arrow itself, and each of the dots
+  /// under it that mark it as holdable.
   static const double skipButton = 88;
   static const double skipGlyph = 64;
-  static const Rect skipNumber = Rect.fromLTWH(16, 18, 32, 32);
+  static const double skipHintDot = 5;
+
+  /// A `StepPicker` option's round tap target, and the arrow in it.
+  static const double skipOption = 64;
+  static const double skipOptionGlyph = 48;
+
+  /// The box that the number stays inside, centered on the arc of an arrow
+  /// [glyph] wide.
+  static Rect skipNumberIn(double glyph) {
+    final scale = glyph / skipGlyph;
+    return Rect.fromLTWH(16 * scale, 18 * scale, 32 * scale, 32 * scale);
+  }
 }

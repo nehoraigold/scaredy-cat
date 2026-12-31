@@ -1,0 +1,130 @@
+import 'dart:async';
+
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
+import 'package:scaredy_cat/application/playback/skip_amount_preference.dart';
+import 'package:scaredy_cat/domain/haptics/tap_feedback.dart';
+import 'package:scaredy_cat/domain/playback/skip_amount.dart';
+import 'package:scaredy_cat/domain/playback/skip_direction.dart';
+import 'package:scaredy_cat/ui/components/announce_if_current.dart';
+import 'package:scaredy_cat/ui/components/fade_rise_transition.dart';
+import 'package:scaredy_cat/ui/components/step_picker.dart';
+import 'package:scaredy_cat/ui/formatting/skip_amount_labels.dart';
+import 'package:scaredy_cat/ui/screens/movie_screen/beside_playback_control.dart';
+import 'package:scaredy_cat/ui/screens/movie_screen/timer_header.dart';
+import 'package:scaredy_cat/ui/screens/movie_screen/watch_skip_amount.dart';
+import 'package:scaredy_cat/ui/theme/app_motion.dart';
+import 'package:scaredy_cat/ui/theme/app_sizes.dart';
+
+/// Floats the `StepPicker` of a held skip arrow over the timer, so nothing on
+/// it moves. It isn't an `Overlay`, so the picker slides away with the screen.
+class StepPickerHost extends StatefulWidget {
+  const StepPickerHost({
+    required this.canOpen,
+    required this.aboveArrows,
+    required this.builder,
+    super.key,
+  });
+
+  /// Turning false closes an open picker.
+  final bool canOpen;
+
+  /// From this widget's edges to the row the picker stands in.
+  final EdgeInsets aboveArrows;
+
+  /// Builds the timer, which calls `open` for the arrow that is held.
+  final Widget Function(ValueChanged<SkipDirection> open) builder;
+
+  @override
+  State<StepPickerHost> createState() => _StepPickerHostState();
+}
+
+class _StepPickerHostState extends State<StepPickerHost> {
+  /// The arrow whose picker is open.
+  SkipDirection? _direction;
+
+  @override
+  void didUpdateWidget(StepPickerHost oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!widget.canOpen) _direction = null;
+  }
+
+  // The haptic is here, not at the arrow, so that a hold that opens nothing,
+  // such as a second finger's, gives none.
+  void _open(SkipDirection direction) {
+    if (!widget.canOpen || _direction != null) return;
+    context.read<TapFeedback>().confirmTap();
+    setState(() => _direction = direction);
+  }
+
+  void _close() => setState(() => _direction = null);
+
+  // A second tap in the same frame reaches a picker that has closed.
+  void _pick(
+    SkipDirection direction,
+    SkipAmountPreference preference,
+    SkipAmount amount,
+  ) {
+    if (_direction == null) return;
+    _close();
+    unawaited(preference.chooseAmount(amount));
+    announceIfCurrent(context, SkipAmountLabels.chosen(direction, amount));
+  }
+
+  @override
+  Widget build(BuildContext context) => PopScope(
+    canPop: _direction == null,
+    onPopInvokedWithResult: (didPop, _) {
+      if (!didPop) _close();
+    },
+    child: Stack(
+      fit: StackFit.passthrough,
+      children: [
+        widget.builder(_open),
+        Positioned(
+          left: widget.aboveArrows.left,
+          right: widget.aboveArrows.right,
+          bottom: widget.aboveArrows.bottom,
+          child: _tapRegion(child: _switcher(context)),
+        ),
+      ],
+    ),
+  );
+
+  // Outside the switcher, which keeps a leaving picker as it was: a region
+  // inside it would still take the taps around it.
+  Widget _tapRegion({required Widget child}) => TapRegion(
+    groupId: TimerHeader.tapGroup,
+    enabled: _direction != null,
+    consumeOutsideTaps: true,
+    onTapOutside: (_) => _close(),
+    child: child,
+  );
+
+  Widget _switcher(BuildContext context) {
+    final direction = _direction;
+    return AnimatedSwitcher(
+      duration: AppMotion.duration(context, AppMotion.quick),
+      transitionBuilder: FadeRiseTransition.builder,
+      child: direction == null
+          ? const SizedBox.shrink()
+          : _pickerRow(context, direction),
+    );
+  }
+
+  Widget _pickerRow(BuildContext context, SkipDirection direction) {
+    final preference = watchSkipAmount(context, direction);
+    final picker = StepPicker(
+      direction: direction,
+      selected: preference.amount,
+      onPicked: (amount) => _pick(direction, preference, amount),
+      onClose: _close,
+    );
+    return BesidePlaybackControl(
+      key: ValueKey(direction),
+      back: direction == SkipDirection.back ? picker : null,
+      middle: const SizedBox(width: AppSizes.playbackControl),
+      forward: direction == SkipDirection.forward ? picker : null,
+    );
+  }
+}

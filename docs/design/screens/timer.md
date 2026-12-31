@@ -33,12 +33,13 @@ Part of the [design system](../../DESIGN.md), which has the rules for every scre
   "No more warnings" and the finished state show no type and no description.
   The type, the description and the fade change as cuts, and a change of the Spoiler-free setting applies to a running timer at once.
   Screen readers hear the ring's progress, "Minor scare" or "Major scare", the label, the countdown, the elapsed time, then the description; the type and the description aren't announced when they change, and a hidden description is not in the semantics tree.
-  `typeBox`, `descriptionLines`, `shortHeight`, `shortTitleMaxTextScale`, `detailsFade` and the skip arrows' sizes are in `AppTimerLayout`.
+  `typeBox`, `descriptionLines`, `shortHeight`, `shortTitleMaxTextScale`, `detailsFade` and the sizes of the skip arrows and their `StepPicker` are in `AppTimerLayout`.
   The title keeps at most 2 lines, ellipsized, and 1 line from `largeTextScale` text or when the height inside the safe areas is under `shortHeight`.
   Under `shortHeight` it also grows no further than `shortTitleMaxTextScale`, its normal size, so the description keeps its room at large text; smaller text still makes it smaller.
   The bottom block is one row within thumb reach, at any text size: a back `SkipButton`, the round `PlaybackControl` and a forward `SkipButton`.
   `PlaybackControl` is centered: an 88 `playbackControl` circle, a `RaisedSurface` with the `primaryButton` gradient and `AppElevation.button`, and the white Pause or Play glyph at `playbackControlIcon`.
-  Each arrow is centered in the space on its side, at least `sm` from `PlaybackControl` as drawn, and moves the timer by 5 seconds.
+  Each arrow is centered in the space on its side, at least `sm` from `PlaybackControl` as drawn, and moves the timer by the seconds in it, 5 until the viewer changes it.
+  Three dots under each arrow show that it can be held (see "Choosing how far an arrow moves").
   The back arrow is disabled at 0:00.
   The forward arrow is disabled only at the last scare of a movie with no runtime; a movie with a runtime keeps it enabled to its end, where the finished state replaces the row.
   A forward tap that would pass the runtime moves the timer to the runtime exactly, which starts the finished state.
@@ -61,6 +62,18 @@ Part of the [design system](../../DESIGN.md), which has the rules for every scre
   Screen readers hear the countdown in words ("42 seconds to the next scare"), and only label changes are announced.
   Finished starts when elapsed time reaches the movie's runtime; a movie with no runtime in its data has no finished state.
   Finished shows the `checkCircle` glyph in `accent` at `statusIcon` under the label instead of the number, with an `md` gap above and below it that shrinks before the text or the glyph when space is short, a full ring with the orange dot at 12 o'clock, and replaces the whole bottom block (the arrows and the control) with a "Back to movies" `PrimaryActionButton`, pinned in the same place.
+- **Choosing how far an arrow moves:** holding an arrow for a standard long press (500 ms) opens its `StepPicker` above it, with one light haptic, also while a tap on that arrow is disabled.
+  Lifting the finger doesn't move the timer.
+  Picking 5, 15 or 30 sets only that arrow, closes the picker and announces "Back button skips 15 seconds", with no haptic and without moving the timer.
+  Each arrow keeps its number for every movie and after the app restarts; a number that is missing or can't be read is 5, and one that can't be saved applies until the app closes, with no message.
+  The picker overlays the screen, so nothing moves; it covers part of the ring and the start of the description.
+  It fades and rises in over `quick`, and only fades out.
+  While it's open the timer keeps running and warnings still vibrate.
+  It closes without a change on a tap on the current number or anywhere else, which does nothing else, except "<", which leaves the timer in one tap.
+  System Back closes it before leaving the timer, and it goes with the arrows when the movie finishes.
+  A screen reader can still activate another control while it's open, which closes the picker and also acts, as with the End movie menu; the ring's 5-minute steps and the arrows' own action leave it open.
+  With the End movie menu open a hold only closes the menu, and while the dot is held it does nothing.
+  Nothing about it makes a sound or depends on where the scares are.
 - **Dragging the dot:** while playing or paused, the viewer holds the knob for `dotHold` and drags it round the ring to move through the movie.
   Only a press that starts within `knobTarget` across the dot and stays still grabs it; a tap, a swipe across it or a touch elsewhere on the ring does nothing.
   The grab circle doesn't scale with the ring, and on a small screen it moves down to stay whole when the dot is at 12 o'clock.
