@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/application/spoiler_free_preference.dart';
+import 'package:scaredy_cat/ui/components/movie_row.dart';
 import 'package:scaredy_cat/ui/screens/settings_screen.dart';
 import 'package:scaredy_cat/ui/settings/general_area.dart';
 import 'package:scaredy_cat/ui/settings/spoiler_free_row.dart';
@@ -18,7 +19,7 @@ Future<AppHarness> _pumpWithSettings(WidgetTester tester) async {
   final app = AppHarness(spoilerMovies)..settingsMenu = shippedMenu;
   await app.pump(tester);
   await tester.pumpAndSettle();
-  expect(movieRowTexts(tester), rowsWithCounts);
+  _expectCounts(tester);
   return app;
 }
 
@@ -48,25 +49,50 @@ Future<HeldReadPreferenceStore> _pumpHeld(
   return store;
 }
 
+/// Checks that rows show and say levels, and nothing shows a count.
+void _expectLevels(WidgetTester tester) {
+  expect(movieRowTexts(tester), rowsWithLevels);
+  expect(movieRowLabels(tester), labelsWithLevels);
+  expectNoScareCount();
+}
+
+/// Checks that rows show and say counts, and nothing shows a level.
+void _expectCounts(WidgetTester tester) {
+  expect(movieRowTexts(tester), rowsWithCounts);
+  expect(movieRowLabels(tester), labelsWithCounts);
+  expectNoScareLevel();
+}
+
+/// Pumps until nothing is animating. Every frame that has rows must show
+/// levels, and none may show a count.
+Future<void> _pumpLevelsEachFrame(WidgetTester tester) =>
+    pumpEachFrame(tester, () {
+      expectNoScareCount();
+      if (find.byType(MovieRow).evaluate().isNotEmpty) {
+        expect(movieRowTexts(tester), rowsWithLevels);
+      }
+    });
+
 void main() {
-  testWidgets('#121 AC-7: changing the setting updates the shown list both '
-      'ways, without reading the movies again', (tester) async {
+  testWidgets('#121 AC-7, #469 AC-8: changing the setting switches the shown '
+      'list between counts and levels, without reading the movies again', (
+    tester,
+  ) async {
     final app = await _pumpWithSettings(tester);
     final readsBefore = app.reader.callCount;
 
-    for (final expected in [rowsWithoutCounts, rowsWithCounts]) {
+    for (final expectRows in [_expectLevels, _expectCounts]) {
       await _openGeneral(tester);
       await tapSpoilerFree(tester);
       await _returnToMovies(tester, app);
 
-      expect(movieRowTexts(tester), expected);
+      expectRows(tester);
     }
     expect(app.reader.callCount, readsBefore);
   });
 
-  testWidgets('#121 AC-8: five taps a frame apart end on, with no count', (
-    tester,
-  ) async {
+  testWidgets('#121 AC-8, #469 AC-9: five taps a frame apart end on, with '
+      'levels and no count', (tester) async {
     final app = await _pumpWithSettings(tester);
     await _openGeneral(tester);
 
@@ -78,39 +104,37 @@ void main() {
     expect(spoilerFreeValue(tester), isTrue);
     await _returnToMovies(tester, app);
 
-    expect(movieRowTexts(tester), rowsWithoutCounts);
-    expectNoScareCount();
+    _expectLevels(tester);
   });
 
-  testWidgets('#121 AC-9: with on stored, no frame shows a count before or '
-      'after the read ends', (tester) async {
+  testWidgets('#121 AC-9, #469 AC-10: with on stored, every frame shows '
+      'levels and no count, before and after the read ends', (tester) async {
     final store = await _pumpHeld(tester, stored: true);
-    await pumpEachFrame(tester, expectNoScareCount);
-    expect(movieRowTexts(tester), rowsWithoutCounts);
+    await _pumpLevelsEachFrame(tester);
+    _expectLevels(tester);
 
     store.release();
-    await pumpEachFrame(tester, expectNoScareCount);
+    await _pumpLevelsEachFrame(tester);
 
-    expect(movieRowTexts(tester), rowsWithoutCounts);
+    _expectLevels(tester);
   });
 
   for (final stored in [null, false]) {
-    testWidgets('#121 AC-10: with $stored stored, counts stay hidden until '
-        'the read ends', (tester) async {
+    testWidgets('#121 AC-10, #469 AC-10: with $stored stored, rows show levels '
+        'until the read ends, then counts', (tester) async {
       final store = await _pumpHeld(tester, stored: stored);
-      await pumpEachFrame(tester, expectNoScareCount);
-      expect(movieRowTexts(tester), rowsWithoutCounts);
+      await _pumpLevelsEachFrame(tester);
+      _expectLevels(tester);
 
       store.release();
       await tester.pumpAndSettle();
 
-      expect(movieRowTexts(tester), rowsWithCounts);
+      _expectCounts(tester);
     });
   }
 
-  testWidgets('#121 AC-11: a failed read shows the counts, as with off', (
-    tester,
-  ) async {
+  testWidgets('#121 AC-11, #469 AC-11: a failed read shows the counts and no '
+      'level, as with off', (tester) async {
     final app = AppHarness(spoilerMovies);
     app.preferenceStore.failingReads.add(SpoilerFreePreference.key);
 
@@ -118,6 +142,6 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(tester.takeException(), isNull);
-    expect(movieRowTexts(tester), rowsWithCounts);
+    _expectCounts(tester);
   });
 }

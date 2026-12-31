@@ -6,8 +6,8 @@ Part of the [design system](../../DESIGN.md), which has the rules for every scre
   Then the sentence-case section heading with `headingTop` above, `headingBottom` below and `headingInset` at the start, and one `DividedCard` holding a `MovieRow` per movie, with hairlines indented `rowStart`.
   A `MovieRow` is a `CardRowInk` at least `movieRowMinHeight` high, `rowStart` and `rowEnd` inside, holding the title (`rowTitle`, white) over "year · N jump scares" (`rowDetail`, `onSurfaceVariant`) with `rowTextGap`, then after `rowGap` the `rowChevron` glyph in `chevron`.
   A movie with no scares reads "No jump scares", with Spoiler-free on or off.
-  With Spoiler-free on, the count of every other movie is left out, and a row left with only its title has no second line and centers the title (#121).
-  Screen readers hear one button per row, with exactly the title, year and count that are visible; the chevron isn't read.
+  With Spoiler-free on, every other movie shows its scare level in the count's place ("1979 · Moderate"), with the Movie page's levels and words (#469).
+  Screen readers hear one button per row, with exactly the title, year and count or level that are visible; the chevron isn't read.
   No posters until #73.
   Its tab has the Movies glyph.
   The list scrolls behind the bottom bar and ends `screenEdge` plus the bottom inset clear of the edge.

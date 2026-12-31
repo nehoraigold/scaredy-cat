@@ -31,7 +31,7 @@ What each screen should show once built (decided in #108):
 
 | Screen | On | Off (default) |
 |---|---|---|
-| Movies list | Title and year, no scare count. "No jump scares" still shows. | Adds the scare count |
+| Movies list | Title, year and a rough scare level, no scare count. "No jump scares" still shows. | Exact count instead of the scare level |
 | Movie page | Poster, description and details, a rough scare level, and the scare list collapsed with no count | Exact counts instead of the scare level, and the list open |
 | Movie page, opened scare list | Intensity only, in order, each description hidden until tapped | Adds the time of each scare |
 | Ready | No scare information | Same |

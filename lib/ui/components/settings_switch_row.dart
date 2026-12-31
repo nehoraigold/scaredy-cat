@@ -23,6 +23,7 @@ class SettingsSwitchRow extends StatelessWidget {
     title: title,
     helpText: helpText,
     onTap: () => onChanged(!value),
+    showsPressedFill: false,
     trailing: SettingsSwitch(value: value),
   );
 }
