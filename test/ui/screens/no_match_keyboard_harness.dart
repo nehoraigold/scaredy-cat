@@ -7,7 +7,6 @@ import 'package:scaredy_cat/ui/components/movie_search_field.dart';
 import 'package:scaredy_cat/ui/components/secondary_action_button.dart';
 import 'package:scaredy_cat/ui/screens/movies_screen.dart';
 
-import '../app_harness.dart';
 import '../fake_system_insets.dart';
 import '../find_logo.dart';
 import 'movies_screen_harness.dart';
@@ -23,14 +22,14 @@ const _statusBar = 24.0;
 
 /// Pumps the app on a phone, chooses each of [choices] and searches for
 /// [query], with the keyboard still down.
-Future<AppHarness> pumpNoMatch(
+Future<void> pumpNoMatch(
   WidgetTester tester, {
   String query = 'alien',
   List<String> choices = const ['2010s'],
   List<Movie>? movies,
   double textScale = 1,
 }) async {
-  final app = await pumpSortFilterApp(
+  await pumpSortFilterApp(
     tester,
     movies: movies,
     surface: _phone,
@@ -39,7 +38,6 @@ Future<AppHarness> pumpNoMatch(
   await moveKeyboard(tester, 0);
   if (choices.isNotEmpty) await _chooseScrolling(tester, choices);
   await searchMovies(tester, query);
-  return app;
 }
 
 /// Like [choose], scrolling to each control first, for large text.
