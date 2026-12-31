@@ -41,6 +41,10 @@ void main() {
     expect(AppSpacing.statusDetailGap, 8);
   });
 
+  test('#467 AC-12: a Movies row keeps 14 dp above and below its text', () {
+    expect(AppSpacing.rowVertical, 14);
+  });
+
   test('#218: the row and status type are the mockup values', () {
     void expectStyle(TextStyle style, double size, FontWeight weight) {
       expect(style.fontSize, size);

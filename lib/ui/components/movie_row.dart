@@ -49,9 +49,11 @@ class MovieRow extends StatelessWidget {
     );
   }
 
-  static const _padding = EdgeInsetsDirectional.only(
-    start: AppSpacing.rowStart,
-    end: AppSpacing.rowEnd,
+  static const _padding = EdgeInsetsDirectional.fromSTEB(
+    AppSpacing.rowStart,
+    AppSpacing.rowVertical,
+    AppSpacing.rowEnd,
+    AppSpacing.rowVertical,
   );
 
   Widget _row(ThemeData theme) => ConstrainedBox(

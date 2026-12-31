@@ -9,6 +9,8 @@ import 'package:scaredy_cat/ui/settings/settings_menu.dart';
 
 import '../app_harness.dart';
 import '../fake_system_insets.dart';
+import '../large_text_phone.dart';
+import '../movie_row_space.dart';
 import '../screens/settings_screen_harness.dart';
 import 'tab_state_harness.dart';
 
@@ -45,6 +47,22 @@ void main() {
 
     expect(
       tester.getBottomLeft(find.byType(MovieRow).last).dy,
+      lessThanOrEqualTo(_barTop(tester)),
+    );
+  });
+
+  testWidgets('#467 AC-11: at 2x text, the last movie row scrolls clear of the '
+      'bar with its bottom space', (tester) async {
+    useLargeTextOnPhone(tester);
+    fakeSystemInsets(tester, homeIndicator: _homeIndicator);
+    await AppHarness(scrollableMovies).pump(tester);
+
+    await _scrollToEnd(tester);
+
+    final lastRow = find.widgetWithText(MovieRow, scrollableMovies.last.title);
+    MovieRowSpace.of(tester, lastRow).expectTextPlusPadding();
+    expect(
+      tester.getBottomLeft(lastRow).dy,
       lessThanOrEqualTo(_barTop(tester)),
     );
   });
