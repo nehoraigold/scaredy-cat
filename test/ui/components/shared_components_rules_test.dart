@@ -54,11 +54,11 @@ void main() {
   test('AC-22: no screen uses the new components before its redesign', () {
     const redesigned = {
       'ui/screens/movie_screen.dart',
+      'ui/screens/movie_screen/expandable_section_card.dart',
       'ui/screens/movie_screen/movie_idle_layout.dart',
       'ui/screens/movie_screen/movie_timer_controls.dart',
       'ui/screens/movie_screen/movie_timer_layout.dart',
       'ui/screens/movie_screen/movie_watch_action.dart',
-      'ui/screens/movie_screen/scare_list_card.dart',
       'ui/screens/movies_screen.dart',
       'ui/screens/movies_screen/movies_heading.dart',
       'ui/screens/movies_screen/no_movies_view.dart',
