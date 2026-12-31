@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:scaredy_cat/data/movies/movie_json_decoder.dart';
-import 'package:scaredy_cat/domain/title_text.dart';
+import 'package:scaredy_cat/domain/movies/title_text.dart';
 
 /// The bundled movie list, `assets/movies.json`, sorted by title because the
 /// app lists movies in file order.

@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/services.dart';
 
 import 'package:scaredy_cat/data/haptics/report_haptic_failure.dart';
-import 'package:scaredy_cat/domain/haptic_device.dart';
+import 'package:scaredy_cat/domain/haptics/haptic_device.dart';
 
 /// The vibration motor, reached through Flutter's platform haptics.
 ///

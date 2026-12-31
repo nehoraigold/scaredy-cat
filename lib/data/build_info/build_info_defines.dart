@@ -1,4 +1,4 @@
-import 'package:scaredy_cat/domain/build_info.dart';
+import 'package:scaredy_cat/domain/build_info/build_info.dart';
 
 /// Reads the build stamp: the version set by the Flutter tool from
 /// `pubspec.yaml`, and the commit and build time passed with

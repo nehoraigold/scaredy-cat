@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:scaredy_cat/application/keep_screen_on_preference.dart';
+import 'package:scaredy_cat/application/settings/keep_screen_on_preference.dart';
 import 'package:scaredy_cat/ui/components/section_heading.dart';
 import 'package:scaredy_cat/ui/components/settings_row.dart';
 import 'package:scaredy_cat/ui/settings/display_motion_area.dart';

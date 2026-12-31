@@ -1,8 +1,8 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/domain/scare_filter.dart';
-import 'package:scaredy_cat/domain/warned_scares.dart';
+import 'package:scaredy_cat/domain/warnings/scare_filter.dart';
+import 'package:scaredy_cat/domain/warnings/warned_scares.dart';
 
 import '../fakes/scare_at.dart';
 import 'background_warnings_rig.dart';
@@ -15,9 +15,14 @@ Iterable<String> _importsOf(String path) =>
 
 void main() {
   test('AC-1: BackgroundWarnings imports no concrete application class', () {
-    final imports = _importsOf('lib/application/background_warnings.dart');
+    final imports = _importsOf(
+      'lib/application/warnings/background_warnings.dart',
+    );
 
-    expect(imports, contains(contains('application/warning_playback.dart')));
+    expect(
+      imports,
+      contains(contains('application/warnings/warning_playback.dart')),
+    );
     expect(imports, isNot(contains(contains('playback_controller.dart'))));
   });
 

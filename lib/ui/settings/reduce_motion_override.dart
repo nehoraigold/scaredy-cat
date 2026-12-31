@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:scaredy_cat/application/reduce_motion_preference.dart';
+import 'package:scaredy_cat/application/settings/reduce_motion_preference.dart';
 
 /// Applies the in-app Reduce motion choice to everything below it by setting
 /// the MediaQuery flags `AppMotion` reads. It sits in `MaterialApp.builder`,

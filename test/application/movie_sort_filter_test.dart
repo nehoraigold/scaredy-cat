@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/application/movie_sort_filter.dart';
-import 'package:scaredy_cat/domain/decade.dart';
-import 'package:scaredy_cat/domain/movie_sort.dart';
-import 'package:scaredy_cat/domain/sort_filter_choice.dart';
+import 'package:scaredy_cat/application/movies/movie_sort_filter.dart';
+import 'package:scaredy_cat/domain/movies/decade.dart';
+import 'package:scaredy_cat/domain/movies/movie_sort.dart';
+import 'package:scaredy_cat/domain/movies/sort_filter_choice.dart';
 
 const _the2010s = Decade.ofYear(2010);
 const _the1970s = Decade.ofYear(1970);

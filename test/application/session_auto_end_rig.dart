@@ -1,6 +1,6 @@
-import 'package:scaredy_cat/application/movie_selection.dart';
-import 'package:scaredy_cat/application/session_auto_end.dart';
-import 'package:scaredy_cat/domain/movie.dart';
+import 'package:scaredy_cat/application/movies/movie_selection.dart';
+import 'package:scaredy_cat/application/playback/session_auto_end.dart';
+import 'package:scaredy_cat/domain/movies/movie.dart';
 
 import '../fakes/fake_one_shot_timer.dart';
 import '../fakes/fake_playback_status_source.dart';

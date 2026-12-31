@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:scaredy_cat/application/movie_search.dart';
+import 'package:scaredy_cat/application/movies/movie_search.dart';
 import 'package:scaredy_cat/ui/navigation/app_destinations.dart';
 import 'package:scaredy_cat/ui/navigation/glass_tab_bar.dart';
 import 'package:scaredy_cat/ui/navigation/movie_search_button.dart';

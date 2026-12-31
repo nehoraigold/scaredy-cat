@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/data/playback/preference_saved_session_store.dart';
-import 'package:scaredy_cat/domain/movie.dart';
-import 'package:scaredy_cat/domain/saved_session.dart';
-import 'package:scaredy_cat/domain/warned_scares.dart';
+import 'package:scaredy_cat/domain/movies/movie.dart';
+import 'package:scaredy_cat/domain/playback/saved_session.dart';
+import 'package:scaredy_cat/domain/warnings/warned_scares.dart';
 import 'package:scaredy_cat/ui/components/elapsed_line.dart';
 import 'package:scaredy_cat/ui/components/movie_list_loading_view.dart';
 import 'package:scaredy_cat/ui/formatting/format_duration.dart';

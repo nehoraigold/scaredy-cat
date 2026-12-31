@@ -1,8 +1,8 @@
 import 'package:scaredy_cat/data/warnings/jump_scare_notification.dart';
 import 'package:scaredy_cat/data/warnings/notification_plugin_queue.dart';
 import 'package:scaredy_cat/data/warnings/warning_notification_ids.dart';
-import 'package:scaredy_cat/domain/warning_test_failure.dart';
-import 'package:scaredy_cat/domain/warning_test_sender.dart';
+import 'package:scaredy_cat/domain/warnings/warning_test_failure.dart';
+import 'package:scaredy_cat/domain/warnings/warning_test_sender.dart';
 
 /// The warning test as a local notification on its own
 /// [WarningNotificationIds.testId], scheduled exactly as a movie warning is,

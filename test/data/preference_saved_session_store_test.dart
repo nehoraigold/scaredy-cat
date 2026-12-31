@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/data/playback/preference_saved_session_store.dart';
-import 'package:scaredy_cat/domain/saved_session_store_failure.dart';
+import 'package:scaredy_cat/domain/playback/saved_session_store_failure.dart';
 
 import '../fakes/in_memory_preference_store.dart';
 import '../fakes/report_capture.dart';

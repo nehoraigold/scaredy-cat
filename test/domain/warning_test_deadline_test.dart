@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/domain/warning_test_deadline.dart';
+import 'package:scaredy_cat/domain/warnings/warning_test_deadline.dart';
 
 final _due = DateTime.utc(2026, 12, 29, 20, 0, 10);
 final _deadline = WarningTestDeadline(_due);

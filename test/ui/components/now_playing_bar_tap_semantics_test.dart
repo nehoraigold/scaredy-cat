@@ -2,7 +2,7 @@ import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/application/playback_status.dart';
+import 'package:scaredy_cat/application/playback/playback_status.dart';
 
 import 'now_playing_bar_harness.dart';
 

@@ -1,7 +1,7 @@
 import 'package:scaredy_cat/data/movies/clock_time.dart';
 import 'package:scaredy_cat/data/movies/json_field.dart';
-import 'package:scaredy_cat/domain/jump_scare.dart';
-import 'package:scaredy_cat/domain/jump_scare_type.dart';
+import 'package:scaredy_cat/domain/jump_scares/jump_scare.dart';
+import 'package:scaredy_cat/domain/jump_scares/jump_scare_type.dart';
 
 abstract final class JumpScareJsonDecoder {
   static JumpScare decode(Object? json) => switch (json) {

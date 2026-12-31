@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/domain/background_warning_access.dart';
+import 'package:scaredy_cat/domain/warnings/background_warning_access.dart';
 import 'package:scaredy_cat/ui/components/notification_status_message.dart';
 import 'package:scaredy_cat/ui/components/secondary_action_button.dart';
 import 'package:scaredy_cat/ui/components/secondary_action_size.dart';

@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/application/spoiler_free_preference.dart';
-import 'package:scaredy_cat/domain/jump_scare.dart';
-import 'package:scaredy_cat/domain/jump_scare_type.dart';
-import 'package:scaredy_cat/domain/movie.dart';
+import 'package:scaredy_cat/application/settings/spoiler_free_preference.dart';
+import 'package:scaredy_cat/domain/jump_scares/jump_scare.dart';
+import 'package:scaredy_cat/domain/jump_scares/jump_scare_type.dart';
+import 'package:scaredy_cat/domain/movies/movie.dart';
 import 'package:scaredy_cat/ui/formatting/playback_phase_label.dart';
 
 import '../../fakes/held_read_preference_store.dart';

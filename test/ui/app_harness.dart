@@ -4,10 +4,10 @@ import 'package:scaredy_cat/composition_root/movie_list_sources.dart';
 import 'package:scaredy_cat/composition_root/scaredy_cat_app.dart';
 import 'package:scaredy_cat/data/device/lifecycle_app_use.dart';
 import 'package:scaredy_cat/data/device/lifecycle_app_visibility.dart';
-import 'package:scaredy_cat/domain/build_info.dart';
-import 'package:scaredy_cat/domain/movie.dart';
-import 'package:scaredy_cat/domain/saved_movie_list_reader.dart';
-import 'package:scaredy_cat/domain/warning_destination.dart';
+import 'package:scaredy_cat/domain/build_info/build_info.dart';
+import 'package:scaredy_cat/domain/movies/movie.dart';
+import 'package:scaredy_cat/domain/movies/saved_movie_list_reader.dart';
+import 'package:scaredy_cat/domain/warnings/warning_destination.dart';
 import 'package:scaredy_cat/ui/components/movie_row.dart';
 import 'package:scaredy_cat/ui/settings/settings_menu.dart';
 

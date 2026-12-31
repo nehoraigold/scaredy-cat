@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:scaredy_cat/domain/preference_store.dart';
-import 'package:scaredy_cat/domain/preference_store_failure.dart';
+import 'package:scaredy_cat/domain/storage/preference_store.dart';
+import 'package:scaredy_cat/domain/storage/preference_store_failure.dart';
 
 /// A store whose calls finish only when the test says so, to order a slow
 /// read or write against later calls. Each call waits in [pendingReads] or

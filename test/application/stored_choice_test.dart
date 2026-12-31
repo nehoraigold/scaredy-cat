@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/application/preference_format.dart';
-import 'package:scaredy_cat/application/stored_choice.dart';
-import 'package:scaredy_cat/domain/preference_store.dart';
-import 'package:scaredy_cat/domain/preference_store_failure.dart';
+import 'package:scaredy_cat/application/settings/preference_format.dart';
+import 'package:scaredy_cat/application/settings/stored_choice.dart';
+import 'package:scaredy_cat/domain/storage/preference_store.dart';
+import 'package:scaredy_cat/domain/storage/preference_store_failure.dart';
 
 import '../fakes/gated_preference_store.dart';
 import '../fakes/in_memory_preference_store.dart';

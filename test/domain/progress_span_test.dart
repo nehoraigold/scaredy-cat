@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/domain/progress_span.dart';
+import 'package:scaredy_cat/domain/playback/progress_span.dart';
 
 import '../fakes/scare_at.dart';
 

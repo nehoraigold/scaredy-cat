@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/domain/movie.dart';
+import 'package:scaredy_cat/domain/movies/movie.dart';
 import 'package:scaredy_cat/ui/components/screen_header.dart';
 import 'package:scaredy_cat/ui/components/scroll_end_clearance.dart';
 import 'package:scaredy_cat/ui/screens/ready_screen/ready_checks.dart';

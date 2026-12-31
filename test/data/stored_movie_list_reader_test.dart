@@ -3,9 +3,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/data/movies/current_movie_payload.dart';
 import 'package:scaredy_cat/data/movies/movie_api_v1.dart';
 import 'package:scaredy_cat/data/movies/stored_movie_list_reader.dart';
-import 'package:scaredy_cat/domain/movie_load_failure.dart';
-import 'package:scaredy_cat/domain/movie_payload_store_failure.dart';
-import 'package:scaredy_cat/domain/stored_movie_payload.dart';
+import 'package:scaredy_cat/domain/movies/movie_load_failure.dart';
+import 'package:scaredy_cat/domain/movies/movie_payload_store_failure.dart';
+import 'package:scaredy_cat/domain/movies/stored_movie_payload.dart';
 
 import '../fakes/in_memory_movie_payload_store.dart';
 import '../fakes/inline_movie_list_decoder.dart';

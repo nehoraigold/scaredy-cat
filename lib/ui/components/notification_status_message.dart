@@ -1,4 +1,4 @@
-import 'package:scaredy_cat/domain/background_warning_access.dart';
+import 'package:scaredy_cat/domain/warnings/background_warning_access.dart';
 import 'package:scaredy_cat/ui/components/app_glyph.dart';
 import 'package:scaredy_cat/ui/components/status_message.dart';
 

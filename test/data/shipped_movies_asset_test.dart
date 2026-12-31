@@ -4,8 +4,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/data/movies/background_movie_list_decoder.dart';
 import 'package:scaredy_cat/data/movies/bundled_movie_reader.dart';
-import 'package:scaredy_cat/domain/jump_scare_type.dart';
-import 'package:scaredy_cat/domain/movie.dart';
+import 'package:scaredy_cat/domain/jump_scares/jump_scare_type.dart';
+import 'package:scaredy_cat/domain/movies/movie.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

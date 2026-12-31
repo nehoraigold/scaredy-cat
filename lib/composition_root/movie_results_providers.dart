@@ -1,12 +1,12 @@
 import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
-import 'package:scaredy_cat/application/movie_list_controller.dart';
-import 'package:scaredy_cat/application/movie_list_state.dart';
-import 'package:scaredy_cat/application/movie_search.dart';
-import 'package:scaredy_cat/application/movie_sort_filter.dart';
-import 'package:scaredy_cat/domain/movie.dart';
-import 'package:scaredy_cat/domain/movie_results.dart';
-import 'package:scaredy_cat/domain/scare_visibility.dart';
+import 'package:scaredy_cat/application/movies/movie_list_controller.dart';
+import 'package:scaredy_cat/application/movies/movie_list_state.dart';
+import 'package:scaredy_cat/application/movies/movie_search.dart';
+import 'package:scaredy_cat/application/movies/movie_sort_filter.dart';
+import 'package:scaredy_cat/domain/movies/movie.dart';
+import 'package:scaredy_cat/domain/movies/movie_results.dart';
+import 'package:scaredy_cat/domain/spoilers/scare_visibility.dart';
 
 /// The viewer's sort and filter, and the [MovieResults] worked out from it,
 /// the list, the search and what the list may reveal.

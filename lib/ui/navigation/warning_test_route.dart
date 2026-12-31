@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:scaredy_cat/application/create_warning_test.dart';
+import 'package:scaredy_cat/application/warnings/create_warning_test.dart';
 import 'package:scaredy_cat/ui/navigation/screen_slide_route.dart';
 import 'package:scaredy_cat/ui/navigation/start_background_warning_check.dart';
 import 'package:scaredy_cat/ui/screens/warning_test_screen.dart';

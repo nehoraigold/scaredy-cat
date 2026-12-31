@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 import 'package:scaredy_cat/data/device/lifecycle_flag.dart';
-import 'package:scaredy_cat/domain/app_visibility.dart';
+import 'package:scaredy_cat/domain/device/app_visibility.dart';
 
 /// Whether the app is on screen, from Flutter's app lifecycle.
 ///

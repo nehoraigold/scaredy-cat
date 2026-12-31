@@ -1,4 +1,4 @@
-import 'package:scaredy_cat/domain/movie_data_source.dart';
+import 'package:scaredy_cat/domain/movies/movie_data_source.dart';
 
 abstract final class BackendUri {
   static const environmentKey = 'BACKEND_URL';

@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/domain/movie_end.dart';
-import 'package:scaredy_cat/domain/movie_timeline.dart';
-import 'package:scaredy_cat/domain/playback_range.dart';
-import 'package:scaredy_cat/domain/progress_span.dart';
+import 'package:scaredy_cat/domain/playback/movie_end.dart';
+import 'package:scaredy_cat/domain/playback/movie_timeline.dart';
+import 'package:scaredy_cat/domain/playback/playback_range.dart';
+import 'package:scaredy_cat/domain/playback/progress_span.dart';
 
 import '../fakes/long_movies.dart';
 import '../fakes/scare_at.dart';

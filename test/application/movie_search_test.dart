@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/application/movie_search.dart';
+import 'package:scaredy_cat/application/movies/movie_search.dart';
 
 /// A [MovieSearch] that counts its notifications.
 (MovieSearch, int Function()) _counted() {

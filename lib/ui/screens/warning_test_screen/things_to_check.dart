@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/domain/warning_destination.dart';
+import 'package:scaredy_cat/domain/warnings/warning_destination.dart';
 import 'package:scaredy_cat/ui/components/divided_card.dart';
 import 'package:scaredy_cat/ui/components/expandable_card_row.dart';
 import 'package:scaredy_cat/ui/components/section_heading.dart';

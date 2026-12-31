@@ -1,17 +1,17 @@
 import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
-import 'package:scaredy_cat/application/movie_selection.dart';
-import 'package:scaredy_cat/application/playback_controller.dart';
-import 'package:scaredy_cat/application/playback_drag_controller.dart';
-import 'package:scaredy_cat/application/preferred_scare_warnings.dart';
-import 'package:scaredy_cat/application/scare_filter_preference.dart';
-import 'package:scaredy_cat/application/session_auto_end.dart';
-import 'package:scaredy_cat/application/warning_lead_time_preference.dart';
-import 'package:scaredy_cat/domain/app_use.dart';
-import 'package:scaredy_cat/domain/jump_scare_alert.dart';
-import 'package:scaredy_cat/domain/one_shot_timer.dart';
-import 'package:scaredy_cat/domain/playback_clock.dart';
-import 'package:scaredy_cat/domain/tap_feedback.dart';
+import 'package:scaredy_cat/application/movies/movie_selection.dart';
+import 'package:scaredy_cat/application/playback/playback_controller.dart';
+import 'package:scaredy_cat/application/playback/playback_drag_controller.dart';
+import 'package:scaredy_cat/application/playback/session_auto_end.dart';
+import 'package:scaredy_cat/application/settings/scare_filter_preference.dart';
+import 'package:scaredy_cat/application/settings/warning_lead_time_preference.dart';
+import 'package:scaredy_cat/application/warnings/preferred_scare_warnings.dart';
+import 'package:scaredy_cat/domain/device/app_use.dart';
+import 'package:scaredy_cat/domain/haptics/jump_scare_alert.dart';
+import 'package:scaredy_cat/domain/haptics/tap_feedback.dart';
+import 'package:scaredy_cat/domain/playback/one_shot_timer.dart';
+import 'package:scaredy_cat/domain/playback/playback_clock.dart';
 
 /// The [PlaybackController], the warnings it checks, and the
 /// [PlaybackDragController] and [SessionAutoEnd] that follow it. They go below

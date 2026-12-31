@@ -2,9 +2,9 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:scaredy_cat/application/settings_save_status.dart';
-import 'package:scaredy_cat/application/spoiler_free_preference.dart';
-import 'package:scaredy_cat/domain/tap_feedback.dart';
+import 'package:scaredy_cat/application/settings/settings_save_status.dart';
+import 'package:scaredy_cat/application/settings/spoiler_free_preference.dart';
+import 'package:scaredy_cat/domain/haptics/tap_feedback.dart';
 import 'package:scaredy_cat/ui/components/settings_switch_row.dart';
 
 /// The Spoiler-free switch, off until the user turns it on. Each flip

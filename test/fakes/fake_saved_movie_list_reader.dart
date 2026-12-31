@@ -1,6 +1,6 @@
-import 'package:scaredy_cat/domain/movie.dart';
-import 'package:scaredy_cat/domain/saved_movie_list.dart';
-import 'package:scaredy_cat/domain/saved_movie_list_reader.dart';
+import 'package:scaredy_cat/domain/movies/movie.dart';
+import 'package:scaredy_cat/domain/movies/saved_movie_list.dart';
+import 'package:scaredy_cat/domain/movies/saved_movie_list_reader.dart';
 
 /// Answers every `read()` with the list the test saved, or null.
 class FakeSavedMovieListReader implements SavedMovieListReader {

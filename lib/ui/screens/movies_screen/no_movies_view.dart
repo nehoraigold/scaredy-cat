@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:scaredy_cat/application/movie_sort_filter.dart';
-import 'package:scaredy_cat/domain/decade.dart';
+import 'package:scaredy_cat/application/movies/movie_sort_filter.dart';
+import 'package:scaredy_cat/domain/movies/decade.dart';
 import 'package:scaredy_cat/ui/components/keyboard_visibility.dart';
 import 'package:scaredy_cat/ui/components/logo_expression.dart';
 import 'package:scaredy_cat/ui/components/scaredy_cat_logo.dart';

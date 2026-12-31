@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/application/keep_screen_on_preference.dart';
-import 'package:scaredy_cat/application/screen_wake_keeper.dart';
+import 'package:scaredy_cat/application/device/screen_wake_keeper.dart';
+import 'package:scaredy_cat/application/settings/keep_screen_on_preference.dart';
 
 import '../fakes/fake_app_visibility.dart';
 import '../fakes/fake_playback_status_source.dart';

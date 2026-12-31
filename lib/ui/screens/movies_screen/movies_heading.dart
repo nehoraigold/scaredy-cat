@@ -2,9 +2,9 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:scaredy_cat/application/movie_sort_filter.dart';
-import 'package:scaredy_cat/domain/movie_results.dart';
-import 'package:scaredy_cat/domain/sort_filter_choice.dart';
+import 'package:scaredy_cat/application/movies/movie_sort_filter.dart';
+import 'package:scaredy_cat/domain/movies/movie_results.dart';
+import 'package:scaredy_cat/domain/movies/sort_filter_choice.dart';
 import 'package:scaredy_cat/ui/components/section_heading.dart';
 import 'package:scaredy_cat/ui/components/sheet_shell.dart';
 import 'package:scaredy_cat/ui/components/sort_filter_button.dart';

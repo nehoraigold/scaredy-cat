@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/application/warning_test_step.dart';
+import 'package:scaredy_cat/application/warnings/warning_test_step.dart';
 
 import 'warning_test_rig.dart';
 

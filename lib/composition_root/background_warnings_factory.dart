@@ -5,11 +5,11 @@ import 'package:scaredy_cat/data/warnings/local_notification_permissions.dart';
 import 'package:scaredy_cat/data/warnings/local_notification_warning_test.dart';
 import 'package:scaredy_cat/data/warnings/no_background_warnings.dart';
 import 'package:scaredy_cat/data/warnings/notification_plugin_queue.dart';
-import 'package:scaredy_cat/domain/background_warning_permission.dart';
-import 'package:scaredy_cat/domain/background_warning_scheduler.dart';
-import 'package:scaredy_cat/domain/warning_destination.dart';
-import 'package:scaredy_cat/domain/warning_routing.dart';
-import 'package:scaredy_cat/domain/warning_test_sender.dart';
+import 'package:scaredy_cat/domain/warnings/background_warning_permission.dart';
+import 'package:scaredy_cat/domain/warnings/background_warning_scheduler.dart';
+import 'package:scaredy_cat/domain/warnings/warning_destination.dart';
+import 'package:scaredy_cat/domain/warnings/warning_routing.dart';
+import 'package:scaredy_cat/domain/warnings/warning_test_sender.dart';
 
 /// Picks how this platform warns while the app is not in use: notifications
 /// on Android and iOS phones, nothing on the web or desktop. Every port shares

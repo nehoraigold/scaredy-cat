@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/domain/build_info.dart';
+import 'package:scaredy_cat/domain/build_info/build_info.dart';
 import 'package:scaredy_cat/ui/formatting/build_info_lines.dart';
 import 'package:scaredy_cat/ui/screens/about_screen.dart';
 import 'package:scaredy_cat/ui/screens/settings_screen.dart';

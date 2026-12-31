@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:scaredy_cat/application/movie_refresh_notice.dart';
-import 'package:scaredy_cat/application/movie_refresh_notices.dart';
+import 'package:scaredy_cat/application/movies/movie_refresh_notice.dart';
+import 'package:scaredy_cat/application/movies/movie_refresh_notices.dart';
 import 'package:scaredy_cat/ui/components/fade_rise_transition.dart';
 import 'package:scaredy_cat/ui/components/top_notice.dart';
 import 'package:scaredy_cat/ui/formatting/refresh_failure_notice_text.dart';

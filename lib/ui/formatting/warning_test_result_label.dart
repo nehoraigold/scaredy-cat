@@ -1,4 +1,4 @@
-import 'package:scaredy_cat/domain/warning_test_result.dart';
+import 'package:scaredy_cat/domain/warnings/warning_test_result.dart';
 
 /// The words for the last background warning test's result, as the Test
 /// background warning row's second line: the only place that knows them.

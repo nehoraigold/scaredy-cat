@@ -1,9 +1,9 @@
 import 'dart:convert';
 
 import 'package:scaredy_cat/data/storage/utc_timestamp.dart';
-import 'package:scaredy_cat/domain/due_jump_scare.dart';
-import 'package:scaredy_cat/domain/saved_session.dart';
-import 'package:scaredy_cat/domain/warned_scares.dart';
+import 'package:scaredy_cat/domain/playback/saved_session.dart';
+import 'package:scaredy_cat/domain/warnings/due_jump_scare.dart';
+import 'package:scaredy_cat/domain/warnings/warned_scares.dart';
 
 /// The one home of the saved session's JSON format. Durations are whole
 /// microseconds, because rounding [DueJumpScare.beforeStart] to zero would

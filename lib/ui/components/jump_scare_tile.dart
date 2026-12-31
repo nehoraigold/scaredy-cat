@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/domain/jump_scare.dart';
+import 'package:scaredy_cat/domain/jump_scares/jump_scare.dart';
 import 'package:scaredy_cat/ui/components/expandable_card_row.dart';
 import 'package:scaredy_cat/ui/components/jump_scare_row.dart';
 import 'package:scaredy_cat/ui/components/jump_scare_type_style.dart';

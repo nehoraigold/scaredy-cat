@@ -1,5 +1,5 @@
-import 'package:scaredy_cat/domain/preference_store.dart';
-import 'package:scaredy_cat/domain/preference_store_failure.dart';
+import 'package:scaredy_cat/domain/storage/preference_store.dart';
+import 'package:scaredy_cat/domain/storage/preference_store_failure.dart';
 
 /// Keeps preferences in a map. [failReads] and [failWrites] make the matching
 /// calls throw, as a broken device store would, and [failingReads] only the

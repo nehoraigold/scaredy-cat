@@ -1,10 +1,10 @@
 import 'dart:async';
 
 import 'package:fake_async/fake_async.dart';
-import 'package:scaredy_cat/application/settings_save_status.dart';
-import 'package:scaredy_cat/application/warning_test_controller.dart';
-import 'package:scaredy_cat/application/warning_test_result_preference.dart';
-import 'package:scaredy_cat/domain/preference_store.dart';
+import 'package:scaredy_cat/application/settings/settings_save_status.dart';
+import 'package:scaredy_cat/application/warnings/warning_test_controller.dart';
+import 'package:scaredy_cat/application/warnings/warning_test_result_preference.dart';
+import 'package:scaredy_cat/domain/storage/preference_store.dart';
 
 import '../fakes/fake_app_visibility.dart';
 import '../fakes/in_memory_preference_store.dart';

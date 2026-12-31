@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/application/reduce_motion_preference.dart';
+import 'package:scaredy_cat/application/settings/reduce_motion_preference.dart';
 
 import '../fakes/gated_preference_store.dart';
 import '../fakes/in_memory_preference_store.dart';

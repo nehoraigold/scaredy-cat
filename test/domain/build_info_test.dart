@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/domain/build_info.dart';
+import 'package:scaredy_cat/domain/build_info/build_info.dart';
 
 final _full = BuildInfo(
   versionName: '0.0.1',

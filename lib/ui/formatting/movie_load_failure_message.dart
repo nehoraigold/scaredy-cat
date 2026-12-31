@@ -1,4 +1,4 @@
-import 'package:scaredy_cat/domain/movie_load_failure.dart';
+import 'package:scaredy_cat/domain/movies/movie_load_failure.dart';
 
 /// What the user is told about each [MovieLoadFailure]: a title and a detail
 /// line. The only home of this copy (why: #107).

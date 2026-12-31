@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/data/build_info/build_info_defines.dart';
-import 'package:scaredy_cat/domain/build_info.dart';
+import 'package:scaredy_cat/domain/build_info/build_info.dart';
 
 const _commit = 'c42f7e4';
 const _builtAt = '2026-12-27T08:00:00Z';

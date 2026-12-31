@@ -1,4 +1,4 @@
-import 'package:scaredy_cat/domain/scare_filter.dart';
+import 'package:scaredy_cat/domain/warnings/scare_filter.dart';
 
 /// The words for a [ScareFilter].
 abstract final class ScareFilterLabel {

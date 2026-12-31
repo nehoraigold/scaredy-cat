@@ -3,7 +3,7 @@ import 'dart:math';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/domain/movie.dart';
+import 'package:scaredy_cat/domain/movies/movie.dart';
 import 'package:scaredy_cat/ui/components/dragged_time_readout.dart';
 import 'package:scaredy_cat/ui/components/ring_geometry.dart';
 import 'package:scaredy_cat/ui/components/timer_ring.dart';

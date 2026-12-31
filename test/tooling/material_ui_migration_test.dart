@@ -52,8 +52,8 @@ void main() {
 
   // #5 replaced app_state.dart with these two state holders.
   for (final path in [
-    'lib/application/movie_selection.dart',
-    'lib/application/playback_controller.dart',
+    'lib/application/movies/movie_selection.dart',
+    'lib/application/playback/playback_controller.dart',
   ]) {
     test('AC-5: $path imports no Material library', () {
       final imports = _importLines(File(path)).toList();

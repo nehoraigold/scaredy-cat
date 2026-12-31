@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:scaredy_cat/application/reduce_motion_preference.dart';
-import 'package:scaredy_cat/domain/build_info.dart';
+import 'package:scaredy_cat/application/settings/reduce_motion_preference.dart';
+import 'package:scaredy_cat/domain/build_info/build_info.dart';
 import 'package:scaredy_cat/ui/screens/settings_screen.dart';
 import 'package:scaredy_cat/ui/settings/settings_area_builders.dart';
 import 'package:scaredy_cat/ui/settings/settings_menu.dart';

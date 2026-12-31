@@ -1,8 +1,8 @@
 import 'dart:typed_data';
 
 import 'package:scaredy_cat/data/movies/movie_list_decoder.dart';
-import 'package:scaredy_cat/domain/movie.dart';
-import 'package:scaredy_cat/domain/movie_load_failure.dart';
+import 'package:scaredy_cat/domain/movies/movie.dart';
+import 'package:scaredy_cat/domain/movies/movie_load_failure.dart';
 
 /// Records every payload it gets and answers with [movies], or throws
 /// [failure] when one is set.

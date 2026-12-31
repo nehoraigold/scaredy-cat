@@ -1,9 +1,9 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/application/movie_refresh_notices.dart';
-import 'package:scaredy_cat/domain/movie_list_age.dart';
-import 'package:scaredy_cat/domain/movie_load_failure.dart';
+import 'package:scaredy_cat/application/movies/movie_refresh_notices.dart';
+import 'package:scaredy_cat/domain/movies/movie_list_age.dart';
+import 'package:scaredy_cat/domain/movies/movie_load_failure.dart';
 
 import '../fakes/fake_movie_reader.dart';
 import '../fakes/pending_movie_reader.dart';

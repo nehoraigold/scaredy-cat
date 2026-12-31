@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/domain/movie_list_age.dart';
+import 'package:scaredy_cat/domain/movies/movie_list_age.dart';
 
 final _now = DateTime.utc(2026, 12, 29, 20);
 

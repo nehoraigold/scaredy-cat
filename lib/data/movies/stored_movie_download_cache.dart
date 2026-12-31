@@ -5,10 +5,10 @@ import 'package:scaredy_cat/data/movies/movie_api_v1.dart';
 import 'package:scaredy_cat/data/movies/movie_download_cache.dart';
 import 'package:scaredy_cat/data/movies/movie_list_decoder.dart';
 import 'package:scaredy_cat/data/platform_errors/report_platform_failure.dart';
-import 'package:scaredy_cat/domain/movie.dart';
-import 'package:scaredy_cat/domain/movie_payload_store.dart';
-import 'package:scaredy_cat/domain/movie_payload_store_failure.dart';
-import 'package:scaredy_cat/domain/stored_movie_payload.dart';
+import 'package:scaredy_cat/domain/movies/movie.dart';
+import 'package:scaredy_cat/domain/movies/movie_payload_store.dart';
+import 'package:scaredy_cat/domain/movies/movie_payload_store_failure.dart';
+import 'package:scaredy_cat/domain/movies/stored_movie_payload.dart';
 
 /// Saves a payload only after [_decoder] decodes it, so invalid data never
 /// replaces a good list.

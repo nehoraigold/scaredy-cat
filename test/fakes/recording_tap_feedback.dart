@@ -1,4 +1,4 @@
-import 'package:scaredy_cat/domain/tap_feedback.dart';
+import 'package:scaredy_cat/domain/haptics/tap_feedback.dart';
 
 /// Counts confirmed taps.
 class RecordingTapFeedback implements TapFeedback {

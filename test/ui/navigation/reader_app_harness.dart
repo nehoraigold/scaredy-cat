@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/composition_root/scaredy_cat_app.dart';
-import 'package:scaredy_cat/domain/movie_reader.dart';
-import 'package:scaredy_cat/domain/warning_destination.dart';
+import 'package:scaredy_cat/domain/movies/movie_reader.dart';
+import 'package:scaredy_cat/domain/warnings/warning_destination.dart';
 
 import '../../fakes/fake_app_use.dart';
 import '../../fakes/fake_app_visibility.dart';

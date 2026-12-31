@@ -1,4 +1,4 @@
-import 'package:scaredy_cat/domain/build_info.dart';
+import 'package:scaredy_cat/domain/build_info/build_info.dart';
 import 'package:scaredy_cat/ui/formatting/format_build_time.dart';
 
 /// The words for a [BuildInfo]: always three lines, version, commit and

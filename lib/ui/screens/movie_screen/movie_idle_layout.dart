@@ -1,10 +1,10 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/domain/jump_scare_tally.dart';
-import 'package:scaredy_cat/domain/movie.dart';
-import 'package:scaredy_cat/domain/movie_page_visibility.dart';
-import 'package:scaredy_cat/domain/scare_level.dart';
+import 'package:scaredy_cat/domain/jump_scares/jump_scare_tally.dart';
+import 'package:scaredy_cat/domain/jump_scares/scare_level.dart';
+import 'package:scaredy_cat/domain/movies/movie.dart';
+import 'package:scaredy_cat/domain/spoilers/movie_page_visibility.dart';
 import 'package:scaredy_cat/ui/components/content_label_sheet.dart';
 import 'package:scaredy_cat/ui/components/content_label_tags.dart';
 import 'package:scaredy_cat/ui/components/no_jump_scares_card.dart';

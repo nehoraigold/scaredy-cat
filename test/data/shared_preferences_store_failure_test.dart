@@ -1,7 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/data/storage/shared_preferences_store.dart';
-import 'package:scaredy_cat/domain/preference_store_failure.dart';
+import 'package:scaredy_cat/domain/storage/preference_store_failure.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../fakes/throwing_shared_preferences.dart';

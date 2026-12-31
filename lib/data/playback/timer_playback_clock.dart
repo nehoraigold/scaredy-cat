@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:scaredy_cat/data/playback/sleep_aware_stopwatch.dart';
-import 'package:scaredy_cat/domain/playback_clock.dart';
+import 'package:scaredy_cat/domain/playback/playback_clock.dart';
 
 const _defaultTickInterval = Duration(milliseconds: 250);
 

@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/application/warning_test_step.dart';
-import 'package:scaredy_cat/domain/background_warning_access.dart';
-import 'package:scaredy_cat/domain/warning_destination.dart';
-import 'package:scaredy_cat/domain/warning_test_result.dart';
+import 'package:scaredy_cat/application/warnings/warning_test_step.dart';
+import 'package:scaredy_cat/domain/warnings/background_warning_access.dart';
+import 'package:scaredy_cat/domain/warnings/warning_destination.dart';
+import 'package:scaredy_cat/domain/warnings/warning_test_result.dart';
 import 'package:scaredy_cat/ui/components/logo_expression.dart';
 import 'package:scaredy_cat/ui/components/status_card.dart';
 import 'package:scaredy_cat/ui/components/status_message.dart';
