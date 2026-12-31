@@ -79,11 +79,18 @@ void main() {
     }
   });
 
-  test('AC-4 (#115), #399 AC-3: nothing in lib/ upper-cases text', () {
+  test('AC-4 (#115), #399 AC-3: only rating codes and genre initials are '
+      'upper-cased in lib/ (#407)', () {
     final upperCasers = _dartFilesUnder('lib')
         .where((file) => file.readAsStringSync().contains('toUpperCase('))
         .map((file) => file.path.replaceAll(r'\', '/'));
-    expect(upperCasers, isEmpty);
+    expect(
+      upperCasers,
+      unorderedEquals([
+        'lib/ui/formatting/rating_label.dart',
+        'lib/ui/formatting/genre_names.dart',
+      ]),
+    );
   });
 
   test('AC-25: only the composition root knows where movies come from', () {

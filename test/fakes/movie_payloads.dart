@@ -60,6 +60,10 @@ abstract final class MoviePayloads {
     {'title': 'Bad runtime', 'runtime': runtime},
   ]);
 
+  static List<int> _movieWithField(String key, Object value) => encodeMovies([
+    {'title': 'Bad $key', key: value},
+  ]);
+
   static List<int> _movieWithId(Object? id) => encode(
     wrap([
       {'id': id, 'title': 'Bad id'},
@@ -97,6 +101,16 @@ abstract final class MoviePayloads {
     'contentLabels not an array': encodeMovies([
       {'title': 'Odd', 'contentLabels': 'gore'},
     ]),
+    'genres is a string': _movieWithField('genres', 'horror'),
+    'genres is an object': _movieWithField('genres', {'horror': true}),
+    'numeric genre': _movieWithField('genres', ['horror', 27]),
+    'object genre': _movieWithField('genres', [
+      {'id': 27, 'name': 'horror'},
+    ]),
+    'numeric certification': _movieWithField('certification', 13),
+    'list certification': _movieWithField('certification', ['R']),
+    'numeric cut': _movieWithField('cut', 1),
+    'object cut': _movieWithField('cut', {'name': 'Theatrical'}),
     'time "1:2"': _scareWithTime('1:2'),
     'time "abc"': _scareWithTime('abc'),
     'negative time': _scareWithTime('-0:01:00'),

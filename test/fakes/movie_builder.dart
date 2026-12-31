@@ -12,6 +12,9 @@ Movie buildMovie({
   String? year,
   Duration? runtime,
   Set<ContentLabel> contentLabels = const {},
+  List<String> genres = const [],
+  String? certification,
+  String? cut,
 }) => Movie(
   id: id ?? 'test-$title',
   title: title,
@@ -20,4 +23,7 @@ Movie buildMovie({
   year: year,
   runtime: runtime,
   contentLabels: contentLabels,
+  genres: genres,
+  certification: certification,
+  cut: cut,
 );
