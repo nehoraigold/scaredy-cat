@@ -86,14 +86,16 @@ void main() {
     addTearDown(search.dispose);
     await pumpInMaterialApp(
       tester,
-      MoviesScreen(SampleMovies.two),
+      const MoviesScreen(),
+      movies: SampleMovies.two,
       movieSearch: search,
     );
     expect(shownTitles(tester), [SampleMovies.haunting.title]);
 
     await pumpInMaterialApp(
       tester,
-      MoviesScreen([_alien, _hauntedHill]),
+      const MoviesScreen(),
+      movies: [_alien, _hauntedHill],
       movieSearch: search,
     );
 
@@ -103,15 +105,16 @@ void main() {
   testWidgets('AC-9: MoviesScreen', (tester) async {
     await expectRendersCleanly(
       tester,
-      MoviesScreen([testMovie]),
+      const MoviesScreen(),
       find.text(testMovie.title),
+      movies: [testMovie],
     );
   });
 
   testWidgets('AC-9: MoviesScreen with no movies', (tester) async {
     await expectRendersCleanly(
       tester,
-      const MoviesScreen([]),
+      const MoviesScreen(),
       find.text(MoviesScreen.emptyTitle),
     );
   });

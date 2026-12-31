@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import 'package:scaredy_cat/app/movie_results_providers.dart';
 import 'package:scaredy_cat/application/movie_list_controller.dart';
 import 'package:scaredy_cat/application/movie_refresh_notices.dart';
 import 'package:scaredy_cat/application/movie_search.dart';
@@ -48,6 +49,7 @@ class MainScreenHarness extends StatelessWidget {
             return controller;
           },
         ),
+        ...MovieResultsProviders.build(),
       ],
       child: const MaterialApp(home: Scaffold(body: MainScreen())),
     );

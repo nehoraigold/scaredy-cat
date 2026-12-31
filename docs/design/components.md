@@ -85,6 +85,16 @@ Part of the [design system](../DESIGN.md), which has the rules for every screen.
   Screen readers hear the tags as one node.
 - `SheetShell`: the surface, padding and motion of every bottom sheet, with a heading, a body and full-width actions.
   `ConfirmSheet` below describes them.
+  A sheet can change its `gap` between blocks, its `bodyBottom` extra below the body and its `textInset`: `SortFilterSheet` has `lg`, 0 and 0.
+- `SelectableCapsule`: the look that a `ChoicePillGroup`'s pills and the `SortFilterButton` share: a `capsule` as wide as its content and at least `choicePill` high, with a 1 dp edge, `md` inside at the sides, and an optional glyph at `choiceGlyph` with `sm` before the `selectorLabel` label.
+  Plain, it is `secondaryFill` with a `secondaryEdge` and white text; selected, its fill and edge are `primary` and its glyph and label `onPrimary`, fading over `quick`.
+  Pressed, a `secondaryPressed` fill fades in over `quick`, with no ripple, haptic or sound.
+- `ChoicePillGroup`: one choice out of several, for when they don't fit side by side in a `ChoiceSelector`: a title in `sheetBody`, `rowGap`, then `SelectableCapsule` pills that wrap with `sm` between them.
+  The selected pill has the `check` glyph, so it never relies on color.
+  Screen readers hear one radio group with the title as its name, and a radio button per pill.
+- `SortFilterButton`: a `SelectableCapsule` "Sort & filter" with the `sortFilter` glyph, selected while a sort or a decade is applied.
+  Screen readers hear "Sort and filter", with what is applied as its value.
+- `SortFilterSheet`: a `SheetShell` with the heading "Sort and filter", the `ChoicePillGroup`s "Sort by" and "Released", a `PrimaryActionButton` "Show N movies" (a live region, so a changed count is announced) and a `TextActionButton` "Reset".
 - `ConfirmSheet`: the one `SheetShell` for every sheet that asks to confirm, so they can't drift apart.
   A modal bottom sheet over the `scrim`, floating `sheetEdge` from the sides and bottom of the screen (over the home indicator area, as in the mockup): a `RaisedSurface` with the `sheet` gradient, `AppElevation.sheet` (its shadow cast upward) and `sheet` radius on all four corners; Material draws no fill or shape (`sheetFill`).
   Inside, `sheetTop`, `sheetSide` and `sheetBottom` padding (which keeps the buttons clear of the home indicator) and `sheetGap` between blocks: the heading (`sheetHeading`, white, a semantic header), the body (`sheetBody` in `sheetBody`, `sheetBodyBottom` extra below), both `sheetTextInset` in from the sides, then the safe choice as the full-width `PrimaryActionButton` and the other as the `SecondaryActionButton`.

@@ -1,9 +1,10 @@
+import 'package:scaredy_cat/domain/title_text.dart';
+
 import 'movie_check.dart';
 import 'movie_facts.dart';
 import 'movie_listing.dart';
 import 'movie_page.dart';
 import 'page_jump_scare.dart';
-import 'title_text.dart';
 
 /// A movie in the app's JSON shape, plus the site's text for reference while
 /// someone writes the app's own descriptions.

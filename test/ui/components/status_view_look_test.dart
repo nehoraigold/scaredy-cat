@@ -81,7 +81,7 @@ void main() {
 
   testWidgets('AC-39: the empty Movies list puts the confused cat statusTop '
       'below the header', (tester) async {
-    await pumpInMaterialApp(tester, const MoviesScreen([]));
+    await pumpInMaterialApp(tester, const MoviesScreen());
 
     final view = tester.widget<StatusView>(find.byType(StatusView));
     expect(view.alignment, Alignment.topCenter);

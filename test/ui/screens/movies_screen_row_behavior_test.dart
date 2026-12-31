@@ -79,7 +79,8 @@ void main() {
     addTearDown(tester.view.reset);
     await pumpInMaterialApp(
       tester,
-      MoviesScreen([for (var i = 0; i < 20; i++) buildMovie(title: 'M $i')]),
+      const MoviesScreen(),
+      movies: [for (var i = 0; i < 20; i++) buildMovie(title: 'M $i')],
     );
 
     // Twice: the lazy list (#326) estimates its length until the last row is

@@ -153,7 +153,13 @@ class AppHarness {
   /// route's transition to finish. The card, because the now-playing bar may
   /// show the same title.
   Future<void> openMovie(WidgetTester tester, String title) async {
-    await tester.tap(find.widgetWithText(MovieRow, title));
+    final row = find.widgetWithText(MovieRow, title);
+    // At large text on a small phone, the row starts under the bottom bar.
+    if (row.hitTestable().evaluate().isEmpty) {
+      await tester.ensureVisible(row);
+      await tester.pumpAndSettle();
+    }
+    await tester.tap(row);
     await tester.pumpAndSettle();
   }
 

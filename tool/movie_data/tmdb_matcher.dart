@@ -1,5 +1,6 @@
+import 'package:scaredy_cat/domain/title_text.dart';
+
 import 'movie_listing.dart';
-import 'title_text.dart';
 import 'tmdb_candidate.dart';
 
 /// Decides when a TMDB search identifies a film without the owner's help.

@@ -39,8 +39,7 @@ class MainScreen extends StatelessWidget {
   }) => switch (movieList.state) {
     MovieListLoading() => const MovieListLoadingView(),
     MovieListLoaded() when isRestoring => const MovieListLoadingView(),
-    MovieListLoaded(:final movies) => MoviesScreen(
-      movies,
+    MovieListLoaded() => MoviesScreen(
       onRefresh: movieList.canRefresh ? movieList.refresh : null,
     ),
     MovieListFailed(:final failure) => MovieLoadErrorView(

@@ -1,8 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import 'package:provider/single_child_widget.dart';
 import 'package:scaredy_cat/application/movie_search.dart';
 import 'package:scaredy_cat/application/movie_selection.dart';
+import 'package:scaredy_cat/application/movie_sort_filter.dart';
 import 'package:scaredy_cat/application/playback_controller.dart';
 import 'package:scaredy_cat/application/preferred_scare_warnings.dart';
 import 'package:scaredy_cat/application/warning_test_offer_dismissal.dart';
@@ -12,6 +14,8 @@ import 'package:scaredy_cat/domain/build_info.dart';
 import 'package:scaredy_cat/domain/haptic_device.dart';
 import 'package:scaredy_cat/domain/jump_scare.dart';
 import 'package:scaredy_cat/domain/jump_scare_type.dart';
+import 'package:scaredy_cat/domain/movie.dart';
+import 'package:scaredy_cat/domain/movie_results.dart';
 import 'package:scaredy_cat/domain/scare_filter.dart';
 import 'package:scaredy_cat/domain/scare_visibility.dart';
 import 'package:scaredy_cat/domain/tap_feedback.dart';
@@ -38,8 +42,9 @@ final testMovie = buildMovie(
 
 /// Pumps [child] inside a `material_ui` [MaterialApp] that provides
 /// [selection], [movieSearch] (a new closed one by default), [buildInfo],
-/// [scareVisibility], a [PlaybackController] over fakes and Ready's warning
-/// test offer inputs (no background warnings), and returns that controller.
+/// [scareVisibility], the [MovieResults] of [movies], a [PlaybackController]
+/// over fakes and Ready's warning test offer inputs (no background warnings),
+/// and returns that controller.
 ///
 /// The providers get these objects through `.value` so they never dispose
 /// what they didn't create. The harness disposes what it builds after the
@@ -51,6 +56,7 @@ Future<PlaybackController> pumpInMaterialApp(
   MovieSearch? movieSearch,
   BuildInfo buildInfo = BuildInfo.unknown,
   ScareVisibility scareVisibility = ScareVisibility.everything,
+  List<Movie> movies = const [],
 }) async {
   final movieSelection = selection ?? _ownedSelection();
   final playback = PlaybackController(
@@ -78,6 +84,8 @@ Future<PlaybackController> pumpInMaterialApp(
         ),
         Provider<WarningDestination>.value(value: WarningDestination.none),
         Provider<ScareVisibility>.value(value: scareVisibility),
+        ChangeNotifierProvider(create: (_) => MovieSortFilter()),
+        _movieResults(movies),
         ChangeNotifierProvider(
           create: (_) => WarningTestResultPreference(InMemoryPreferenceStore()),
         ),
@@ -91,14 +99,26 @@ Future<PlaybackController> pumpInMaterialApp(
   return playback;
 }
 
+// Over a fixed list instead of the app's MovieListController.
+SingleChildWidget _movieResults(List<Movie> movies) =>
+    ProxyProvider3<MovieSearch, MovieSortFilter, ScareVisibility, MovieResults>(
+      update: (_, search, sortFilter, visibility, _) => MovieResults.of(
+        movies,
+        query: search.query,
+        choice: sortFilter.choice,
+        showsScareCounts: visibility.moviesList.showsCounts,
+      ),
+    );
+
 /// Pumps [widget] through [pumpInMaterialApp] and checks that it throws
 /// nothing, such as a layout overflow, and shows [visible].
 Future<void> expectRendersCleanly(
   WidgetTester tester,
   Widget widget,
-  Finder visible,
-) async {
-  await pumpInMaterialApp(tester, widget);
+  Finder visible, {
+  List<Movie> movies = const [],
+}) async {
+  await pumpInMaterialApp(tester, widget, movies: movies);
 
   expect(tester.takeException(), isNull);
   expect(visible, findsWidgets);

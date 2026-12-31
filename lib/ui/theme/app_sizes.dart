@@ -77,6 +77,10 @@ abstract final class AppSizes {
   static const double selectorOption = 44;
   static const double selectorEdge = 1;
 
+  /// A `SelectableCapsule`'s height (a minimum too), and the glyph in it.
+  static const double choicePill = 48;
+  static const double choiceGlyph = 20;
+
   /// A minimum: the bar grows with large text.
   static const double nowPlayingBarHeight = 58;
 

@@ -3,13 +3,14 @@ import 'dart:async';
 import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
 import 'package:scaredy_cat/app/movie_list_sources.dart';
+import 'package:scaredy_cat/app/movie_results_providers.dart';
 import 'package:scaredy_cat/application/movie_list_controller.dart';
 import 'package:scaredy_cat/application/movie_list_reopen_refresh.dart';
 import 'package:scaredy_cat/application/movie_refresh_notices.dart';
 import 'package:scaredy_cat/domain/app_visibility.dart';
 
-/// The movie list, loaded at once, and in backend builds the refresh that
-/// runs when the app is reopened.
+/// The movie list, loaded at once, what the Movies tab shows of it, and in
+/// backend builds the refresh that runs when the app is reopened.
 abstract final class MovieListProviders {
   static List<SingleChildWidget> build({
     required MovieListSources sources,
@@ -30,6 +31,7 @@ abstract final class MovieListProviders {
         return controller;
       },
     ),
+    ...MovieResultsProviders.build(),
     if (sources.canRefresh)
       // Read by nothing: it lives for its side effects and its lifetime.
       Provider(
