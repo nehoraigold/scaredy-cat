@@ -124,6 +124,8 @@ A setting's state holder extends StoredChoice with its PreferenceFormat, the one
 
 A setting's "follow the default" option (such as Auto) is stored as no value, through StoredChoice.choose(value: null) and PreferenceStore.remove, never as a third stored value, so earlier choices load unchanged (why: #305).
 
+A saved choice that isn't a setting (Not now on the warning test offer, each skip arrow's number) is saved through StoredChoice.keep: when saving fails it still applies until the app closes, and nothing is reported (why: #403).
+
 What a screen may reveal about jump scares comes only from ScareVisibility, one value per screen with a flag for each thing it can hide; spoiler-free on and off are its two presets, it is the spoiler-free one until the saved choice is read, and only lib/composition_root/ and lib/ui/settings/ use SpoilerFreePreference, so no screen or component checks the mode (why: #422).
 
 A movie's content labels are optional and about the whole movie: the decoder skips categories the app doesn't know, an empty set means unlabeled, and nothing in the app says or implies that a movie lacks something (why: #394).
@@ -186,7 +188,7 @@ Which jump scares warn is decided only by ScareFilter, through PlaybackControlle
 
 The screen is kept on only through the ScreenWakeLock port, held by ScreenWakeKeeper exactly while Keep screen on is on, the app is visible and playback is playing; only WakelockPlusScreenWakeLock imports wakelock_plus (why: #250).
 
-Taps never play a system sound: `AppTheme` turns off `enableFeedback` for every button, list tile and tooltip, widgets whose default overrides the theme set it off themselves, and Android's `MainActivity` mutes view sound effects; only play/pause, the skip arrows, Watch Movie, the Spoiler-free switch, grabbing the timer dot and dragging it to a stop confirm a tap, through `TapFeedback`, which is lighter than `JumpScareAlert` (why: #111, #122, #422, #448).
+Taps never play a system sound: `AppTheme` turns off `enableFeedback` for every button, list tile and tooltip, widgets whose default overrides the theme set it off themselves, and Android's `MainActivity` mutes view sound effects; only play/pause, the skip arrows (a tap or a hold), Watch Movie, the Spoiler-free switch, grabbing the timer dot and dragging it to a stop confirm a tap, through `TapFeedback`, which is lighter than `JumpScareAlert` (why: #111, #122, #422, #448).
 
 The iOS background warning plays the bundled all-silent ios/Runner/silence.wav, never the default sound, because a soundless iOS notification doesn't vibrate; a test keeps the file silent and in the Runner bundle (why: #352).
 
@@ -230,7 +232,7 @@ The card look comes only from AppCard, and a list is one DividedCard with hairli
 A lazy list is one DividedSliverCard instead, the only other place that draws the card look: a lazy sliver can't sit inside RaisedSurface, so it paints AppCard.gradient, AppCard.borderRadius and AppCard.depth on a DecoratedSliver, with TopEdgeHighlightPainter on its first row (why: #326).
 An expandable card row is built only with ExpandableCardRow, which alone owns the toggle, its reduce-motion timing, the reveal into view and the row's one expanded-state node (why: #356).
 
-Movie, Ready, the timer, Settings area screens and About start with ScreenHeader, the only back button, which pops with Navigator.maybePop (why: #201, #247, #248). Only the timer replaces that through ScreenHeader.onBack, with Navigator.pop while its "…" menu is open, so "<" leaves in one tap while system Back closes the menu first (why: #312).
+Movie, Ready, the timer, Settings area screens and About start with ScreenHeader, the only back button, which pops with Navigator.maybePop (why: #201, #247, #248). Only the timer replaces that through ScreenHeader.onBack, with Navigator.pop, so "<" leaves in one tap while system Back first closes an open menu or step picker (why: #312, #403).
 
 Redesigned widgets draw icons only as AppGlyph paths copied from the mockups, never Material icons, and the bottom bars are our own widgets (GlassTabBar, GlassTab), never Material's NavigationBar (why: #200, #201).
 

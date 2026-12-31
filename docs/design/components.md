@@ -39,10 +39,17 @@ Part of the [design system](../DESIGN.md), which has the rules for every screen.
   A `wrapTitle` builder can wrap the title, as the timer's `EndFadeMask` does.
 - `SkipButton`: moves the timer back or forward by the seconds in it, with no surface behind it.
   It is a `skipButton` target with a `SkipArrow` in the middle: the `skipBack` (counterclockwise) or `skipForward` (clockwise) glyph at `skipGlyph`, and inside it the number in `skipAmount`, with no unit.
-  The number is centered on the arc and scales down to stay inside `skipNumber`, so it grows less than the text setting.
+  The number is centered on the arc and scales down to stay inside `skipNumberIn`, so it grows less than the text setting.
   Arrow and number are white (`onSurface`), or `AppTimerColors.skipDisabled` when disabled.
-  Pressed, a `surfaceHigh` circle the size of the target fades in over `quick`.
-  Screen readers hear one button, "Back 5 seconds" or "Forward 5 seconds".
+  `SkipHintDots`, three `skipHintDot` dots in `onSurfaceVariant`, `xs` apart, sit centered `xs` above the target's bottom edge and mark it as holdable; they never dim or animate, and don't move the arrow.
+  Pressed, a `surfaceHigh` circle the size of the target fades in over `quick`, `kPressTimeout` (100 ms) into the press, because a tap and a hold share the target; a disabled one shows none.
+  A long press calls `onHold`, also while a tap is disabled.
+  Screen readers hear one button, such as "Back 5 seconds" or "Forward 5 seconds", with the long-press hint "change skip amount" and an action of the same name, because iOS ignores the hint; a disabled one keeps both.
+- `StepPicker`: chooses the seconds in one `SkipButton`, floating `sm` above it and centered on it.
+  A `capsule` `RaisedSurface` with the `sheet` gradient and `AppElevation.sheet`, `xs` inside its edge, holds three round `skipOption` options: 30, 15 and 5 from top to bottom, so the smallest is nearest the thumb.
+  Each option is the button's `SkipArrow` at `skipOptionGlyph` with its number in `skipOptionAmount`, and no dots; the current one is `onPrimary` on a `primary` circle, the others `onSurface`.
+  Pressed, a `rowPressed` circle fades in over `quick`.
+  Screen readers hear a radio group, "Skip back by" or "Skip forward by", with "30 seconds", "15 seconds" and "5 seconds" and the current one checked; it takes focus when it opens and has a dismiss action.
 - `GlassCapsuleLabel`: one line of `capsuleLabel` in white that scales down rather than grow past its room, used by `EndMovieMenuButton`.
 - `EndMovieMenuButton`: the timer header's menu.
   Closed, a `backButton` round glass button with the More glyph (three dots), heard as "More options".
