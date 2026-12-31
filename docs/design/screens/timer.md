@@ -8,6 +8,7 @@ Part of the [design system](../../DESIGN.md), which has the rules for every scre
   Between them, `MovieTimerDial` holds the ring, with the next scare's type inside it and its description in the space under it.
   The ring is centered and as large as fits up to `timerRing`, while leaving `md` above it and, below it, room for `descriptionLines` lines of description at the user's text size with `xs` above and below.
   On a small screen it gets smaller, and moves up from the center, only as far as that needs.
+  When the height inside the safe areas is under `oneRowHeight`, it can also move up to `sm` below the header if the description needs the room, but its size still leaves `md`.
   Its size and place depend only on the screen and the text size, never on the scare or the Spoiler-free setting, so it doesn't move mid-movie or hint at a hidden description.
   The `TimerRing` has a `timerRingStroke` track in `AppTimerColors.track` at `timerRingRadius`, the `timerRing` gradient arc clockwise from 12 o'clock with round caps (none at 0%), and a dot at its tip, `dot` orange, or `dotImminent` lilac while the countdown is imminent.
   A dot that can be dragged is a knob: `knobRadius` with a white `knobRim` centered on its edge.
@@ -33,10 +34,11 @@ Part of the [design system](../../DESIGN.md), which has the rules for every scre
   "No more warnings" and the finished state show no type and no description.
   The type, the description and the fade change as cuts, and a change of the Spoiler-free setting applies to a running timer at once.
   Screen readers hear the ring's progress, "Minor scare" or "Major scare", the label, the countdown, the elapsed time, then the description; the type and the description aren't announced when they change, and a hidden description is not in the semantics tree.
-  `typeBox`, `descriptionLines`, `shortHeight` and `detailsFade` are in `AppTimerLayout`.
+  `typeBox`, `descriptionLines`, `shortHeight`, `oneRowHeight`, `oneRowButtonMinWidth` and `detailsFade` are in `AppTimerLayout`.
   The title keeps at most 2 lines, ellipsized, and 1 line from `largeTextScale` text or when the height inside the safe areas is under `shortHeight`.
   The bottom block is `AdjustTimeRow`, an `lg` gap and the round `PlaybackControl`, within thumb reach: an 88 `playbackControl` circle, a `RaisedSurface` with the `primaryButton` gradient and `AppElevation.button`, and the white Pause or Play glyph at `playbackControlIcon`.
   `AdjustTimeRow` holds four `AdjustTimeButton`s (−30 s, −15 s, +15 s, +30 s, with the U+2212 minus): plain `GlassSurface` capsules at least `adjustTimeButtonHeight` high, `adjustLabel` labels in white, `sm` gaps, wrapping to two rows of two at large text.
+  When the height inside the safe areas is under `oneRowHeight`, they stay in one row so the description has room, and wrap only if a button would be narrower than `oneRowButtonMinWidth`; the labels keep `xs` at the sides instead of `sm` and scale down to fit, so at large text they render below the text scale.
   Minus buttons are disabled at 0:00.
   Plus buttons are disabled only at the last scare of a movie with no runtime; a movie with a runtime keeps them enabled to its end, where the finished state replaces the row.
   A plus tap that would pass the runtime moves the timer to the runtime exactly, which starts the finished state.

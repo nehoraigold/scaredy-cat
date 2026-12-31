@@ -49,6 +49,25 @@ void main() {
     });
   }
 
+  for (final (reason, height, above, ring) in [
+    ('room for more', 401.0, 28.0, 320.0),
+    ('as much as the details leave', 305.0, 12.0, 240.0),
+    ('too little for the details', 300.0, 8.0, 240.0),
+    ('no room for the ring', 200.0, 8.0, 240.0),
+  ]) {
+    test('#476: a least gap of 8 at $height puts the $ring ring $above down '
+        '($reason)', () {
+      final geometry = TimerDialGeometry.fit(
+        Size(320, height),
+        detailsHeight: _twoLines,
+        leastAbove: 8,
+      );
+
+      expect(geometry.above, above);
+      expect(geometry.ring, ring);
+    });
+  }
+
   test('#460: at any height and text scale the parts never add up to a hair '
       'more than the space, and the details get the room they need', () {
     for (final scale in [1.0, 1.15, 1.3, 1.49, 1.7]) {
