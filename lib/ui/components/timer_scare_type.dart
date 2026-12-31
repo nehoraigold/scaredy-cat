@@ -44,7 +44,7 @@ class TimerScareType extends StatelessWidget {
       ),
       Text(
         style.label,
-        style: AppContentTypography.scareTime.copyWith(color: colors.onSurface),
+        style: AppContentTypography.scareLead.copyWith(color: colors.onSurface),
       ),
     ],
   );

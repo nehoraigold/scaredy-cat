@@ -36,7 +36,7 @@ void main() {
         expect((icon.glyph, icon.color), (glyph, color), reason: type);
       }
       for (final row in mixedRowsWithTimes) {
-        final label = spoilerFree ? row.last : row.join(', ');
+        final label = spoilerFree ? row.first : row.join(', ');
         expect(find.semantics.byLabel(label), findsOne);
       }
       expect(

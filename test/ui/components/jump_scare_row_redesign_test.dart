@@ -43,7 +43,7 @@ Finder _glyph(AppGlyph glyph) => find.byWidgetPredicate(
 
 void main() {
   testWidgets('AC-22: a row starts collapsed, a tap shows the description '
-      'under the time, and a second tap hides it', (tester) async {
+      'under the type, and a second tap hides it', (tester) async {
     await _pumpCard(tester, [_scare]);
     expect(find.text(_scare.description), findsNothing);
     expect(_glyph(AppGlyph.expand), findsOneWidget);
@@ -55,7 +55,7 @@ void main() {
     expect(tester.getTopLeft(description).dx - rowLeft, 56);
     expect(
       tester.getTopLeft(description).dx,
-      tester.getTopLeft(find.text('0:03:05')).dx,
+      tester.getTopLeft(find.text('Major')).dx,
     );
     expect(_glyph(AppGlyph.collapse), findsOneWidget);
 
@@ -86,7 +86,7 @@ void main() {
   });
 
   testWidgets('AC-23: each row is one button with its expanded state, the '
-      'time and the type, which shows as text too', (tester) async {
+      'type, which shows as text too, and the time', (tester) async {
     final semantics = tester.ensureSemantics();
     await _pumpCard(tester, [
       for (final type in JumpScareType.values) _of(type),
@@ -95,7 +95,7 @@ void main() {
     for (final label in ['Major', 'Minor', 'Unknown']) {
       expect(find.text(label), findsOneWidget);
       expect(
-        tester.getSemantics(find.bySemanticsLabel('0:00:00, $label')),
+        tester.getSemantics(find.bySemanticsLabel('$label, 0:00:00')),
         isSemantics(
           isButton: true,
           hasExpandedState: true,
@@ -108,7 +108,7 @@ void main() {
     await tester.tap(find.text('Major'));
     await tester.pumpAndSettle();
     expect(
-      tester.getSemantics(find.bySemanticsLabel('0:00:00, Major')),
+      tester.getSemantics(find.bySemanticsLabel('Major, 0:00:00')),
       isSemantics(isButton: true, hasExpandedState: true, isExpanded: true),
     );
     semantics.dispose();
@@ -125,7 +125,7 @@ void main() {
       final text = tester.widget<Text>(find.text(time));
       expect(
         text.style!.fontFeatures,
-        AppContentTypography.scareTime.fontFeatures,
+        AppContentTypography.scareMeta.fontFeatures,
       );
       expect(text.softWrap, isFalse);
       final lineHeight = tester.getSize(find.text(time)).height;
@@ -161,7 +161,7 @@ void main() {
   });
 
   testWidgets('#422: without its time, a row shows and reads only the type, '
-      "in the time's look", (tester) async {
+      'in the lead style', (tester) async {
     final semantics = tester.ensureSemantics();
     await pumpComponent(tester, const JumpScareTile(_scare, showsTime: false));
 
@@ -170,7 +170,7 @@ void main() {
     final type = find.text('Major');
     expect(
       tester.widget<Text>(type).style,
-      AppContentTypography.scareTime.copyWith(
+      AppContentTypography.scareLead.copyWith(
         color: appTheme(tester, type).colorScheme.onSurface,
       ),
     );

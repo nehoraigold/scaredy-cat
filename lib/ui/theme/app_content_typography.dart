@@ -45,21 +45,21 @@ abstract final class AppContentTypography {
   /// A content label's tag, such as "gore".
   static final contentLabel = rowDetail.copyWith(fontWeight: FontWeight.w600);
 
-  /// A jump scare row's time, with tabular figures so the times line up, and
-  /// its type label.
-  static const TextStyle scareTime = TextStyle(
+  /// A jump scare's type, in its row and in the timer, and the time after it
+  /// in its row.
+  static const TextStyle scareLead = TextStyle(
     fontSize: 18,
     height: 21 / 18,
     fontWeight: FontWeight.w600,
     letterSpacing: 0,
-    fontFeatures: [FontFeature.tabularFigures()],
   );
 
-  static const TextStyle scareType = TextStyle(
+  static const TextStyle scareMeta = TextStyle(
     fontSize: 16,
     height: 19 / 16,
     fontWeight: FontWeight.w400,
     letterSpacing: 0,
+    fontFeatures: [FontFeature.tabularFigures()],
   );
 
   /// The label under a stats cell's number on Movie: the same type as a
@@ -116,7 +116,7 @@ abstract final class AppContentTypography {
   );
 
   /// A text-weight action's label, such as Ready's "Not now".
-  static final textAction = scareType.copyWith(fontWeight: FontWeight.w600);
+  static final textAction = scareMeta.copyWith(fontWeight: FontWeight.w600);
 
   /// Ready's instruction under its header: the same type as [sheetBody].
   static const TextStyle instruction = sheetBody;
