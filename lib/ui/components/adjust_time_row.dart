@@ -3,14 +3,17 @@ import 'package:scaredy_cat/ui/components/adjust_time_button.dart';
 import 'package:scaredy_cat/ui/formatting/format_duration.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
+import 'package:scaredy_cat/ui/theme/app_timer_layout.dart';
 
 /// The adjust-time buttons, minus on the left and plus on the right like a
-/// timeline. They wrap to two rows of two when large text no longer fits.
+/// timeline. They wrap to two rows of two when large text no longer fits or,
+/// with [isCompact], only when they would get too narrow to tap.
 class AdjustTimeRow extends StatelessWidget {
   const AdjustTimeRow({
     required this.canMoveBack,
     required this.canMoveForward,
     required this.onAdjust,
+    this.isCompact = false,
     super.key,
   });
 
@@ -28,6 +31,9 @@ class AdjustTimeRow extends StatelessWidget {
   final bool canMoveBack;
   final bool canMoveForward;
   final ValueChanged<Duration> onAdjust;
+
+  /// Saves height on a short screen: the labels scale down to stay in one row.
+  final bool isCompact;
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
@@ -47,8 +53,10 @@ class AdjustTimeRow extends StatelessWidget {
 
   bool _fitsOneRow(BuildContext context, double maxWidth) {
     final gaps = AppSpacing.sm * (offsets.length - 1);
-    final minWidth = MediaQuery.textScalerOf(context)
-        .scale(AppSizes.adjustTimeButtonMinWidth);
+    final minWidth = isCompact
+        ? AppTimerLayout.oneRowButtonMinWidth
+        : MediaQuery.textScalerOf(context)
+              .scale(AppSizes.adjustTimeButtonMinWidth);
     return (maxWidth - gaps) / offsets.length >= minWidth;
   }
 
@@ -57,6 +65,7 @@ class AdjustTimeRow extends StatelessWidget {
     return AdjustTimeButton(
       offset: offset,
       onPressed: isEnabled ? () => onAdjust(offset) : null,
+      labelInset: isCompact ? AppSpacing.xs : AppSpacing.sm,
     );
   }
 

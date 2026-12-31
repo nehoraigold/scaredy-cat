@@ -10,6 +10,7 @@ class AdjustTimeButton extends StatelessWidget {
   const AdjustTimeButton({
     required this.offset,
     required this.onPressed,
+    this.labelInset = AppSpacing.sm,
     super.key,
   });
 
@@ -20,6 +21,9 @@ class AdjustTimeButton extends StatelessWidget {
 
   /// Null renders the button disabled.
   final VoidCallback? onPressed;
+
+  /// The least space on each side of the label, which scales down to keep it.
+  final double labelInset;
 
   int get _seconds => offset.inSeconds.abs();
 
@@ -36,6 +40,6 @@ class AdjustTimeButton extends StatelessWidget {
     constraints: const BoxConstraints(
       minHeight: AppSizes.adjustTimeButtonHeight,
     ),
-    labelPadding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
+    labelPadding: EdgeInsets.symmetric(horizontal: labelInset),
   );
 }
