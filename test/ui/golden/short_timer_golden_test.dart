@@ -8,12 +8,13 @@ import '../screens/timer_fade_harness.dart';
 import 'golden_scare_description.dart';
 import 'golden_test_case.dart';
 
-/// Plays a movie on 360×640 with both system bars to [second]; its major
-/// scare at 1:05 has the longest bundled description.
+/// Plays a movie on 360×640 to [second]; its major scare at 1:05 has the
+/// longest bundled description.
 Future<void> _playTo(
   WidgetTester tester,
   int second, {
   String title = 'The Haunting',
+  bool bars = false,
   bool spoilerFree = false,
   double textScale = 1,
 }) async {
@@ -25,7 +26,7 @@ Future<void> _playTo(
     ], title: title),
     spoilerFree: spoilerFree,
   );
-  fakeSystemBars(tester);
+  if (bars) fakeSystemBars(tester);
   useSurface(tester, phone, textScale: textScale);
   await tester.pumpAndSettle();
 }
@@ -33,37 +34,41 @@ Future<void> _playTo(
 /// The small-phone states of #460. On the mockups' phone the type and the
 /// description are in `movie_screen_playing.png`.
 void main() {
-  for (final (state, second, title, spoilerFree, textScale) in [
-    (
-      'long_title: a title over 1 line and the longest description fit',
-      23,
-      'The Texas Chainsaw Massacre',
-      false,
-      1.0,
-    ),
-    ('imminent_major: "Jump scare now"', 58, 'The Haunting', false, 1.0),
-    ('spoiler_free: only the type shows', 23, 'The Haunting', true, 1.0),
-    ('2x_text: the fade shows there is more', 23, 'The Haunting', false, 2.0),
-  ]) {
-    testGolden(
-      '#460 AC-29: $state',
-      goldenFile: 'goldens/short_timer_${state.split(':').first}.png',
-      subject: find.byType(MovieScreen),
-      pumpState: (tester) => _playTo(
-        tester,
-        second,
-        title: title,
-        spoilerFree: spoilerFree,
-        textScale: textScale,
-      ),
-    );
-  }
+  testGolden(
+    '#460 AC-29: with both bars, a title over 1 line and the longest '
+    'description fit',
+    goldenFile: 'goldens/short_timer_long_title.png',
+    subject: find.byType(MovieScreen),
+    pumpState: (tester) =>
+        _playTo(tester, 23, title: 'The Texas Chainsaw Massacre', bars: true),
+  );
 
   testGolden(
-    '#460 AC-30: at 1.3x the description starts below the edge, under the '
-    'fade',
+    '#460 AC-29: "Jump scare now", major',
+    goldenFile: 'goldens/short_timer_imminent_major.png',
+    subject: find.byType(MovieScreen),
+    pumpState: (tester) => _playTo(tester, 58),
+  );
+
+  testGolden(
+    '#460 AC-29: with spoiler-free on only the type shows',
+    goldenFile: 'goldens/short_timer_spoiler_free.png',
+    subject: find.byType(MovieScreen),
+    pumpState: (tester) => _playTo(tester, 23, spoilerFree: true),
+  );
+
+  testGolden(
+    '#460 AC-29: at 2x text a description too long to fit fades',
+    goldenFile: 'goldens/short_timer_2x_text.png',
+    subject: find.byType(MovieScreen),
+    pumpState: (tester) => _playTo(tester, 23, textScale: 2),
+  );
+
+  testGolden(
+    '#460 AC-30: with both bars at 1.3x the description starts below the '
+    'edge, under the fade',
     goldenFile: 'goldens/short_timer_1_3x_text.png',
     subject: find.byType(MovieScreen),
-    pumpState: (tester) => _playTo(tester, 23, textScale: 1.3),
+    pumpState: (tester) => _playTo(tester, 23, bars: true, textScale: 1.3),
   );
 }
