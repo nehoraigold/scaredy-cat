@@ -15,6 +15,7 @@ Movie buildMovie({
   List<String> genres = const [],
   String? certification,
   String? cut,
+  String? description,
 }) => Movie(
   id: id ?? 'test-$title',
   title: title,
@@ -26,4 +27,5 @@ Movie buildMovie({
   genres: genres,
   certification: certification,
   cut: cut,
+  description: description,
 );

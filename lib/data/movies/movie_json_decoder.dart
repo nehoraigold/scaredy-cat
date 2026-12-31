@@ -33,6 +33,7 @@ abstract final class MovieJsonDecoder {
       genres: JsonField.textList(fields, 'genres'),
       certification: JsonField.optionalText(fields, 'certification'),
       cut: JsonField.optionalText(fields, 'cut'),
+      description: JsonField.optionalText(fields, 'description'),
     ),
     _ => throw const FormatException(
       'A movie must be an object with a string "title"',
