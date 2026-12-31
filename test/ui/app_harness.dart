@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/composition_root/device_ports.dart';
 import 'package:scaredy_cat/composition_root/movie_list_sources.dart';
 import 'package:scaredy_cat/composition_root/scaredy_cat_app.dart';
 import 'package:scaredy_cat/data/device/lifecycle_app_use.dart';
@@ -17,6 +18,7 @@ import '../fakes/fake_background_warning_permission.dart';
 import '../fakes/fake_movie_reader.dart';
 import '../fakes/fake_one_shot_timer.dart';
 import '../fakes/fake_playback_clock.dart';
+import '../fakes/fake_ports.dart';
 import '../fakes/fake_wall_clock.dart';
 import '../fakes/in_memory_preference_store.dart';
 import '../fakes/recording_background_warning_scheduler.dart';
@@ -100,29 +102,41 @@ class AppHarness {
 
   ScaredyCatApp build() => ScaredyCatApp(
     movieListSources: _sources(),
-    createPlaybackClock: createClock,
-    jumpScareAlert: alert,
-    hapticDevice: hapticDevice,
-    tapFeedback: tapFeedback,
-    backgroundWarningPermission: backgroundWarningPermission,
-    backgroundWarningScheduler: backgroundWarningScheduler,
-    warningTestSender: warningTestSender,
-    warningDestination: warningDestination,
-    createAppVisibility: usesRealLifecycle
-        ? LifecycleAppVisibility.new
-        : _createVisibility,
-    createAppUse: usesRealLifecycle ? LifecycleAppUse.new : _createAppUse,
-    createAutoEndTimer: () {
-      final timer = FakeOneShotTimer();
-      createdAutoEndTimers.add(timer);
-      return timer;
-    },
+    playbackTimers: FakePorts.playbackTimers(
+      createClock: createClock,
+      createAutoEndTimer: _createAutoEndTimer,
+    ),
+    haptics: FakePorts.haptics(
+      device: hapticDevice,
+      jumpScareAlert: alert,
+      tapFeedback: tapFeedback,
+    ),
+    device: _device(),
+    backgroundWarnings: FakePorts.backgroundWarnings(
+      permission: backgroundWarningPermission,
+      scheduler: backgroundWarningScheduler,
+      testSender: warningTestSender,
+      destination: warningDestination,
+    ),
     preferenceStore: preferenceStore,
-    screenWakeLock: screenWakeLock,
     buildInfo: buildInfo,
     settingsMenu: settingsMenu,
     now: wallClock.call,
   );
+
+  DevicePorts _device() => FakePorts.device(
+    createAppVisibility: usesRealLifecycle
+        ? LifecycleAppVisibility.new
+        : _createVisibility,
+    createAppUse: usesRealLifecycle ? LifecycleAppUse.new : _createAppUse,
+    screenWakeLock: screenWakeLock,
+  );
+
+  FakeOneShotTimer _createAutoEndTimer() {
+    final timer = FakeOneShotTimer();
+    createdAutoEndTimers.add(timer);
+    return timer;
+  }
 
   FakeAppVisibility _createVisibility() {
     final visibility = FakeAppVisibility();
