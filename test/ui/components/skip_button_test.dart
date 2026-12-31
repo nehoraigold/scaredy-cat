@@ -1,0 +1,156 @@
+import 'package:flutter/gestures.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/components/app_glyph.dart';
+import 'package:scaredy_cat/ui/components/glyph_icon.dart';
+import 'package:scaredy_cat/ui/components/skip_button.dart';
+import 'package:scaredy_cat/ui/theme/app_color_scheme.dart';
+import 'package:scaredy_cat/ui/theme/app_motion.dart';
+
+import '../../fakes/platform_call_recorder.dart';
+import '../../fakes/reduce_motion_settings.dart';
+import '../../fakes/scare_at.dart';
+import '../find_glyph.dart';
+import '../pressed_fill_probe.dart';
+import 'component_harness.dart';
+
+final _button = find.byType(SkipButton);
+
+/// `textMuted` at 45%, as in the mockup.
+final _disabled = AppColorScheme.dark.onSurfaceVariant.withValues(alpha: 0.45);
+
+const _phones = TargetPlatformVariant({
+  TargetPlatform.android,
+  TargetPlatform.iOS,
+});
+
+Future<List<int>> _pump(
+  WidgetTester tester,
+  int offset, {
+  bool isEnabled = true,
+}) async {
+  final taps = <int>[];
+  await pumpComponent(
+    tester,
+    SkipButton(
+      offset: seconds(offset),
+      onPressed: isEnabled ? () => taps.add(offset) : null,
+    ),
+  );
+  return taps;
+}
+
+void main() {
+  for (final (offset, number, label, glyph) in [
+    (-5, '5', 'Back 5 seconds', AppGlyph.skipBack),
+    (5, '5', 'Forward 5 seconds', AppGlyph.skipForward),
+    (-15, '15', 'Back 15 seconds', AppGlyph.skipBack),
+    (15, '15', 'Forward 15 seconds', AppGlyph.skipForward),
+    (-30, '30', 'Back 30 seconds', AppGlyph.skipBack),
+    (30, '30', 'Forward 30 seconds', AppGlyph.skipForward),
+  ]) {
+    testWidgets('#505 AC-17, AC-18: $offset s draws $number in its arrow and '
+        'is heard as one button, "$label"', (tester) async {
+      final semantics = tester.ensureSemantics();
+      final taps = await _pump(tester, offset);
+
+      expect(find.text(number), findsOneWidget);
+      expect(findGlyph(glyph), findsOneWidget);
+      expect(
+        tester.getSemantics(_button),
+        isSemantics(
+          label: label,
+          isButton: true,
+          hasEnabledState: true,
+          isEnabled: true,
+          hasTapAction: true,
+        ),
+      );
+      expect(find.bySemanticsLabel(number), findsNothing);
+
+      await tester.tap(_button);
+      expect(taps, [offset]);
+      semantics.dispose();
+    });
+  }
+
+  testWidgets('#505 AC-6: a disabled arrow is muted at 45%, heard as disabled '
+      'and ignores a press', (tester) async {
+    final semantics = tester.ensureSemantics();
+    await _pump(tester, -5, isEnabled: false);
+
+    final color = tester.widget<GlyphIcon>(findGlyph(AppGlyph.skipBack)).color;
+    expect(color, isSameColorAs(_disabled, threshold: 0.003));
+    expect(tester.widget<Text>(find.text('5')).style!.color, color);
+    expect(
+      tester.getSemantics(_button),
+      isSemantics(
+        label: 'Back 5 seconds',
+        isButton: true,
+        hasEnabledState: true,
+        isEnabled: false,
+        hasTapAction: false,
+      ),
+    );
+    final press = await tester.press(_button);
+    await tester.pumpAndSettle();
+    expect(paintedFillColor(tester, pressedFillIn(_button)).a, 0);
+    await press.up();
+    semantics.dispose();
+  });
+
+  testWidgets('#505 AC-19: taps and a long press are silent, with no splash '
+      'or tooltip', (tester) async {
+    final calls = PlatformCallRecorder.start(tester);
+    final taps = await _pump(tester, 5);
+
+    await tester.tap(_button);
+    await tester.pumpAndSettle();
+    expect(taps, hasLength(1));
+    await tester.longPress(_button);
+    await tester.pumpAndSettle();
+
+    expect(calls.sounds, 0);
+    expect(calls.plainVibrations, 0);
+    expect(calls.haptics, isEmpty);
+    expect(find.byType(Tooltip), findsNothing);
+    final ink = silentInkIn(tester, _button);
+    expect(ink.splashFactory, NoSplash.splashFactory);
+    expect(ink.enableFeedback, isFalse);
+  }, variant: _phones);
+
+  testWidgets('#505 AC-19: the pressed fill is a circle over the target', (
+    tester,
+  ) async {
+    await _pump(tester, 5);
+    final fill = pressedFillIn(_button);
+
+    expect(tester.getSize(fill), const Size.square(88));
+    final box = tester.widget<DecoratedBox>(
+      find.descendant(of: fill, matching: find.byType(DecoratedBox)).first,
+    );
+    expect((box.decoration as BoxDecoration).shape, BoxShape.circle);
+  });
+
+  for (final MapEntry(key: name, value: setting)
+      in reduceMotionSettings.entries) {
+    testWidgets('#505 AC-19: with $name the pressed fill is a cut', (
+      tester,
+    ) async {
+      useReduceMotionSetting(tester, setting);
+      await _pump(tester, 5);
+      final fill = pressedFillIn(_button);
+
+      final press = await tester.press(_button);
+      await tester.pump();
+      expect(
+        paintedFillColor(tester, fill),
+        AppColorScheme.dark.surfaceContainerHighest,
+      );
+      await press.up();
+      await tester.pump();
+      expect(paintedFillColor(tester, fill).a, 0);
+      await tester.pump(kDoubleTapTimeout + AppMotion.quick);
+    });
+  }
+}
