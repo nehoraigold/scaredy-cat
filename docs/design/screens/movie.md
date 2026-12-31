@@ -2,7 +2,9 @@
 
 Part of the [design system](../../DESIGN.md), which has the rules for every screen. Write one sentence per line.
 
-- **Movie:** `headerTop` below the top safe area, then `ScreenHeader` with the title, and `MovieDetails` when the movie has any: up to two start-aligned `detailLine` lines in `onSurfaceVariant` with no gap between them, year and runtime ("1963 · 1 h 52 min") then "Directed by …".
+- **Movie:** `headerTop` below the top safe area, then `ScreenHeader` with the title, and `MovieDetails` when the movie has any: up to three start-aligned `detailLine` lines in `onSurfaceVariant` with no gap between them, year, runtime and age rating ("1979 · 1 h 57 min · Rated R"), then "Directed by …", then the genres ("Horror · Science Fiction").
+  The rating is upper case ("Rated PG-13"), and "NR" reads "Not rated".
+  At most 3 genres show, in the order sent, with the first letter of each word capitalized (#407).
   A missing detail (blank text, or a runtime under 1 minute) is left out, and a movie with none has no block and no gap.
   Screen readers hear each line once, with a comma for the dot.
   Idle only, never on Ready or the timer.
@@ -14,12 +16,16 @@ Part of the [design system](../../DESIGN.md), which has the rules for every scre
   With spoiler-free on, the `ScareLevelCard` takes its place, with no counts: an `AppCard` with one cell of the same layout, the level over "Scare level", which screen readers hear as one node ("Scare level: Moderate").
   The level counts every scare, whatever its type and whatever "Warn me about" says: **Tame** for 1–5, **Moderate** for 6–14, **Relentless** for 15 or more.
   After `stackGap`, the `PrimaryActionButton` "Watch Movie" with the Play glyph, then the hint in `hint` (`onSurfaceVariant`, centered) `hintTop` below it and `hintInset` in from each side.
+  When the movie's cut is known, the cut note follows, laid out like the hint but in `onSurface`: "Scare times match this cut: Theatrical", with the cut's name as the data sends it.
+  An unknown cut shows nothing: the app never says or assumes one (#407).
+  The details and the cut note look the same with spoiler-free on or off, can't be tapped, and are idle only.
   Then, after `headingTop`, the scare list (`ScareListCard`): one `AppCard` holding one `ExpandableCardRow`, whose header is "Jump scares" (`sectionHeading`, no count) and the chevron, at least `scareRowHeight` high, `rowStart` in from both sides, and at least `sm` from the top and bottom when it wraps at large text.
   Under it, a `JumpScareTile` per scare in movie order, each below a full-width hairline.
   The list starts open with spoiler-free off and closed with it on, on every visit: its state isn't saved.
   Opening or closing it never scrolls the page and has no haptic, and closing it also closes the descriptions opened in it.
   Screen readers hear one heading that is also a button with its expanded state.
   A movie with no scares can't be started, in either mode: the stats or level card, Watch Movie, the hint and the scare list are all left out, and `NoJumpScaresCard` (one `StatusCard` with the `checkCircle` glyph, "No jump scares. Sit back and enjoy the movie." and no action) follows the header after `headerBottom` (#307).
+  Under it, a known cut reads "Checked for this cut: Theatrical", in the cut note's look.
   The screen scrolls behind the now-playing bar over a scroll-aware `BottomFade` (`ScrollAwareBottomFade`): the bar area (the bar, its gaps and the bottom inset, so just the inset while no bar shows) plus however much of the list is still below the screen, up to `bottomFadeHeight`.
   So it's full while plenty of list remains, shrinks and grows back with the scroll over the last `bottomFadeHeight`, and at the end (or on a list that fits) covers only the bar area, where the last row ends `screenEdge` clear of it.
   And the bar sits where the tab bar sits on the tabs.

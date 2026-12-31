@@ -128,6 +128,8 @@ What a screen may reveal about jump scares comes only from ScareVisibility, one 
 
 A movie's content labels are optional and about the whole movie: the decoder skips categories the app doesn't know, an empty set means unlabeled, and nothing in the app says or implies that a movie lacks something (why: #394).
 
+A movie's genres, age rating and cut are optional: Movie keeps them as sent, lib/ui/formatting/ words them, an unknown one shows nothing, and the app never assumes a cut (why: #407).
+
 A Settings row is a SettingsRow inside its section's DividedCard, the whole row is its only tap target, and an on/off setting draws SettingsSwitch, never Material's Switch (why: #203); a setting with more than two choices is a SettingsSelectorRow, whose ChoiceSelector options are its only tap targets (why: #305); a read-only row is a SettingsInfoRow and has no tap target (why: #373).
 
 The now-playing bar appears only through NowPlayingSlot, which AppShell shows above the navigation bar, and NowPlayingScreenFrame shows at the bottom of every pushed screen with no tab bar (another movie's Movie screen, every Settings area screen and About); the playing movie's screen and the warning test screen never show it (why: #70, #164, #247, #248, #298, #356).
@@ -152,7 +154,7 @@ The running session is saved only by SessionKeeper, through LatestSessionSave an
 
 A saved session is resolved once per launch, only by SessionRestorer, after the movie list, the lead time and the scare filter have loaded; until then nothing cancels a playing session's pending warnings and the Movies tab keeps its loading view. It restores playback before it selects the movie, so the saved session is never removed on the way (why: #402).
 
-Section headings are sentence case through SectionHeading, and nothing in lib/ upper-cases text, because screen readers may spell capitals out (why: #115, #199, #399).
+Section headings are sentence case through SectionHeading, and nothing in lib/ upper-cases text, because screen readers may spell capitals out; the only exceptions are RatingLabel, whose codes are meant to be spelled out, and GenreNames, which capitalizes first letters only (why: #115, #199, #399, #407).
 
 Full-screen loading, error and empty states are built with StatusView, and movie-load failure copy lives only in MovieLoadFailureMessage (why: #107).
 
