@@ -46,6 +46,12 @@ void main() {
     }
   });
 
+  test('#448: clamp keeps a position inside and stops one outside', () {
+    expect(_range.clamp(seconds(-1)), Duration.zero);
+    expect(_range.clamp(seconds(40)), seconds(40));
+    expect(_range.clamp(seconds(101)), seconds(100));
+  });
+
   test('E-1: shift keeps the sub-second phase', () {
     const position = Duration(seconds: 50, milliseconds: 400);
 

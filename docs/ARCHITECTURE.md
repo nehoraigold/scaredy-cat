@@ -173,7 +173,7 @@ Which jump scares warn is decided only by ScareFilter, through PlaybackControlle
 
 The screen is kept on only through the ScreenWakeLock port, held by ScreenWakeKeeper exactly while Keep screen on is on, the app is visible and playback is playing; only WakelockPlusScreenWakeLock imports wakelock_plus (why: #250).
 
-Taps never play a system sound: `AppTheme` turns off `enableFeedback` for every button, list tile and tooltip, widgets whose default overrides the theme set it off themselves, and Android's `MainActivity` mutes view sound effects; only play/pause, adjust-time, Watch Movie and the Spoiler-free switch confirm a tap, through `TapFeedback`, which is lighter than `JumpScareAlert` (why: #111, #122, #422).
+Taps never play a system sound: `AppTheme` turns off `enableFeedback` for every button, list tile and tooltip, widgets whose default overrides the theme set it off themselves, and Android's `MainActivity` mutes view sound effects; only play/pause, adjust-time, Watch Movie, the Spoiler-free switch, grabbing the timer dot and dragging it to a stop confirm a tap, through `TapFeedback`, which is lighter than `JumpScareAlert` (why: #111, #122, #422, #448).
 
 The iOS background warning plays the bundled all-silent ios/Runner/silence.wav, never the default sound, because a soundless iOS notification doesn't vibrate; a test keeps the file silent and in the Runner bundle (why: #352).
 
@@ -185,7 +185,9 @@ Elapsed playback time comes from a monotonic clock behind PlaybackClock, plus wa
 
 A jump scare warns WarningLeadTime before it: only ScareWarnings holds WarnedScares, reads the lead at each check and calls JumpScareAlert, while PlaybackController only decides when to check, so a warned scare never warns again, a scare whose lead window has started warns at once, DueJumpScare.lateLimit counts from the scare, and the countdown still runs to the scare (why: #72, #331).
 
-Moving playback goes only through `PlaybackController.adjustBy`, clamped by `PlaybackRange` to 0..`MovieEnd.timelineEnd` (the movie's end when known, otherwise the last jump scare), and a move onto `MovieEnd.time` finishes the movie; it moves WarnedScares: forward to the new position and warns at once for unwarned scares within the lead after it, back to the new position plus the lead, so scares at or before it never alert and scares after it alert once when reached (why: #109, #251, #72).
+Playback moves only through PlaybackMoves: adjustBy, clamped by PlaybackRange to 0..MovieEnd.timelineEnd (the movie's end when known, otherwise the last jump scare), and letting go of a hold. A move onto MovieEnd.time finishes the movie. A move also moves WarnedScares: forward to the new position, warning at once for unwarned scares within the lead after it, or back to the new position plus the lead but never before the new position, so scares at or before it never alert and scares after it alert once when reached (why: #109, #251, #72, #448).
+
+While playback is held (HoldablePlayback, only by PlaybackDragController) its clock runs on and nothing warns, finishes, starts, pauses or adjusts it; the hold lives in PlaybackSession and ends when the app is no longer in use, so it can't silence warnings for good (why: #448).
 
 The time to the next jump scare and whether it is imminent come only from `ScareCountdown`, and timer progress only from `ProgressSpan`, which runs to `MovieEnd.timelineEnd`; widgets never subtract scare times or compare against the threshold (why: #105, #132).
 
