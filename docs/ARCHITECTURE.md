@@ -195,6 +195,8 @@ Playback moves only through PlaybackMoves: adjustBy, clamped by PlaybackRange to
 
 While playback is held (HoldablePlayback, only by PlaybackDragController) its clock runs on and nothing warns, finishes, starts, pauses or adjusts it; the hold lives in PlaybackSession and ends when the app is no longer in use, so it can't silence warnings for good (why: #448).
 
+The timer's dot is dragged only through TimerDotDrag, which cancels the hold when its gesture is interrupted or it's removed; while held, the timer shows only PlaybackReadout.readingWhile under TimerVisibility.whileHeld, and TimerHoldGuard ignores every other touch and Back (why: #404).
+
 The time to the next jump scare and whether it is imminent come only from `ScareCountdown`, and timer progress only from `ProgressSpan`, which runs to `MovieEnd.timelineEnd`; widgets never subtract scare times or compare against the threshold (why: #105, #132).
 
 The timer's phase comes only from PlaybackPhase.of and its label only from PlaybackPhaseLabel, so the countdown hero and the now-playing bar always agree (why: #70).

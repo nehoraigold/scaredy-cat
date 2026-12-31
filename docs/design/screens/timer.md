@@ -2,13 +2,16 @@
 
 Part of the [design system](../../DESIGN.md), which has the rules for every screen. Write one sentence per line.
 
-- **Timer (playing, paused, finished):** on `timerBackground`, padded `headerTop` below the top safe area, `screenEdge` at the sides and `timerBottom` above the bottom safe area.
+- **Timer (playing, paused, finished):** on `timerBackground`, padded `headerTop` below the top safe area and `timerBottom` above the bottom safe area.
+  The header, the ring, the description and the bottom block keep `screenEdge` at the sides, but the space the ring is in spans the screen, so the dot's halo and grab circle have room.
   The `ScreenHeader` is pinned at the top and the bottom block at the bottom; they never scroll, at any text size.
   Between them, `MovieTimerDial` holds the ring, with the next scare's type inside it and its description in the space under it.
   The ring is centered and as large as fits up to `timerRing`, while leaving `md` above it and, below it, room for `descriptionLines` lines of description at the user's text size with `xs` above and below.
   On a small screen it gets smaller, and moves up from the center, only as far as that needs.
   Its size and place depend only on the screen and the text size, never on the scare or the Spoiler-free setting, so it doesn't move mid-movie or hint at a hidden description.
-  The `TimerRing` has a `timerRingStroke` track in `AppTimerColors.track` at `timerRingRadius`, the `timerRing` gradient arc clockwise from 12 o'clock with round caps (none at 0%), and a `timerDotRadius` dot at its tip, `dot` orange, or `dotImminent` lilac while the countdown is imminent.
+  The `TimerRing` has a `timerRingStroke` track in `AppTimerColors.track` at `timerRingRadius`, the `timerRing` gradient arc clockwise from 12 o'clock with round caps (none at 0%), and a dot at its tip, `dot` orange, or `dotImminent` lilac while the countdown is imminent.
+  A dot that can be dragged is a knob: `knobRadius` with a white `knobRim` centered on its edge.
+  A finished movie, and one with no runtime while spoiler-free is on, keep the plain `timerDotRadius` dot, which can't be dragged.
   A smaller ring scales its radius, stroke, dot and readout box together, like an SVG view box; at `timerRingMin` it stops shrinking, the space above it gives way when that alone makes it fit, and otherwise only that space scrolls: the ring together with what's under it.
   Inside, centered in the `timerReadout` box, the readout (system-font text in `AppTimerTypography`), with no gaps except around the finished check: the label in `timerLabel` (`onSurfaceVariant`, sentence case: "Next scare in" ("Next major scare in" under Major only), "Paused", "No more warnings", "The movie is over"; "Jump scare now" in `error` at w600), the time to the next scare in `countdown` (`mm:ss`) or `countdownLong` (`h:mm:ss`), white or `error`, and the `ElapsedLine` ("Elapsed " in `elapsed` `onSurfaceVariant`, then the `h:mm:ss` time in w600 white with tabular figures).
   The label and elapsed line stay one line each and the number gives up height first, all scaling down rather than clipping, so at large text on a small ring they may render below the text scale.
@@ -56,6 +59,24 @@ Part of the [design system](../../DESIGN.md), which has the rules for every scre
   Screen readers hear the countdown in words ("42 seconds to the next scare"), and only label changes are announced.
   Finished starts when elapsed time reaches the movie's runtime; a movie with no runtime in its data has no finished state.
   Finished shows the `checkCircle` glyph in `accent` at `statusIcon` under the label instead of the number, with an `md` gap above and below it that shrinks before the text or the glyph when space is short, a full ring with the orange dot at 12 o'clock, and replaces the whole bottom block (the adjust row and the control) with a "Back to movies" `PrimaryActionButton`, pinned in the same place.
+- **Dragging the dot:** while playing or paused, the viewer holds the knob for `dotHold` and drags it round the ring to move through the movie.
+  Only a press that starts within `knobTarget` across the dot and stays still grabs it; a tap, a swipe across it or a touch elsewhere on the ring does nothing.
+  The grab circle doesn't scale with the ring, and on a small screen it moves down to stay whole when the dot is at 12 o'clock.
+  On a grab a white 20% `knobHalo` fades in behind the knob over `quick`, with one light tap; it fades out on release.
+  The dot never jumps to the finger: it moves by the finger's change in angle round the ring's center, at any distance, in whole seconds and with no animation.
+  It stops at 0:00:00 and at the end, with one light tap each time it gets there, and waits there until the finger comes back past the stop, so it never jumps across 12 o'clock.
+  While held, `DraggedTimeReadout` replaces the readout, as a cut: "Elapsed" in `timerLabel`, the dragged time as `h:mm:ss` in `countdownLong`, and a line in `elapsed` with the next scare from there, "Next scare in" and its time, "Jump scare now" in `error` at w600, or "No more warnings".
+  It reads the same while paused, and the type, the description, the marks and the dot's color follow the dragged time too.
+  With spoiler-free on, or until the saved choice is read, only "Elapsed" and the time show, and the dot stays orange, so the viewer can't search for the scares.
+  At the end of a movie with a runtime it reads "Release to finish" and the runtime, with no other line.
+  Letting go sets the timer there, still playing or paused, with no haptic, and at the runtime it finishes the movie; a hold without a move leaves the timer alone.
+  Nothing warns and the movie doesn't finish while held; afterwards the warnings follow the same rules as the adjust buttons.
+  A movie with no runtime ends at its last scare, never finishes, and can't be dragged with spoiler-free on, because its end would show when that scare is.
+  While held, every other touch is ignored, even one that began before the grab, nothing is announced, and nothing else on the screen moves.
+  A call, a screen lock, an app switch, system Back or any other interruption leaves the timer as if the dot was never grabbed.
+  With the End movie menu open, a press on the dot only closes the menu.
+  Screen reader users take the 5-minute steps above instead.
+  The knob's sizes are in `AppTimerLayout` and scale with the ring, except `knobTarget`.
 - **Closed app and launch:** a running movie carries on when the app is closed, by the phone or by a swipe from the app switcher.
   While it's closed, a playing movie sends one notification for each remaining scare, with the viewer's lead time and Major-only setting; a paused, ended or finished one sends none.
   Reopening the app, from its icon or from a warning, opens that movie's timer, one Back from Movies, wherever the viewer was before.
