@@ -22,10 +22,10 @@ Future<MovieSelection> pumpMoviesScreen(
   addTearDown(selection.dispose);
   await pumpInMaterialApp(
     tester,
-    Column(
+    const Column(
       children: [
-        Expanded(child: MoviesScreen(movies)),
-        const MovieSearchDock(
+        Expanded(child: MoviesScreen()),
+        MovieSearchDock(
           closed: MovieSearchButton(
             home: HomeTab(label: 'Movies', isSelected: true, select: _stay),
           ),
@@ -33,6 +33,7 @@ Future<MovieSelection> pumpMoviesScreen(
       ],
     ),
     selection: selection,
+    movies: movies,
   );
   return selection;
 }

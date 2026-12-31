@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/ui/app_name.dart';
 import 'package:scaredy_cat/ui/components/movie_search_field.dart';
+import 'package:scaredy_cat/ui/components/sort_filter_button.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 import 'package:scaredy_cat/ui/screens/movies_screen.dart';
 
@@ -75,6 +76,7 @@ void main() {
     expect(spoken, [
       appName,
       MoviesScreen.listHeading,
+      SortFilterButton.semanticLabel,
       'The Haunting, 1999, 1 jump scare',
       'Quiet Film, No jump scares',
       MovieSearchField.hint,

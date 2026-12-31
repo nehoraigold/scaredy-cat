@@ -126,6 +126,29 @@ void main() {
     expect(sheetTop, const Color(0xFF321D4D));
   });
 
+  test("#364 AC-57: Reset and the pills' labels reach 4.5:1 on the sheet", () {
+    final sheetTop = AppGradients.sheet.colors.first;
+    final plainPill = Color.alphaBlend(
+      AppSurfaceColors.secondaryFill,
+      sheetTop,
+    );
+    final pairs = {
+      'Reset': (_scheme.secondary, sheetTop),
+      'a plain pill': (_scheme.onSurface, plainPill),
+      'the selected pill': (_scheme.onPrimary, _scheme.primary),
+    };
+
+    pairs.forEach((name, colors) {
+      final ratio = contrastRatio(colors.$1, colors.$2);
+
+      expect(
+        ratio,
+        greaterThanOrEqualTo(_textMinimum),
+        reason: '$name is ${ratio.toStringAsFixed(2)}:1',
+      );
+    });
+  });
+
   // Only the page has a pressed tag: the sheet's tags aren't tappable.
   test('#394 AC-38: a content label reaches 4.5:1 on its tag over the page '
       'and the sheet, and on the pressed tag', () {

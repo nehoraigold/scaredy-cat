@@ -144,6 +144,8 @@ void main() {
         AppGlyph.moon: 1.9,
         AppGlyph.wrench: 1.9,
         AppGlyph.refresh: 2.2,
+        AppGlyph.sortFilter: 2.2,
+        AppGlyph.check: 2.4,
       },
     );
     for (final glyph in AppGlyph.values) {

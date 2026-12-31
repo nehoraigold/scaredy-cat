@@ -60,6 +60,8 @@ void main() {
       'ui/screens/movie_screen/movie_watch_action.dart',
       'ui/screens/movie_screen/scare_list_card.dart',
       'ui/screens/movies_screen.dart',
+      'ui/screens/movies_screen/movies_heading.dart',
+      'ui/screens/movies_screen/no_movies_view.dart',
       'ui/screens/ready_screen.dart',
       'ui/screens/ready_screen/ready_checks.dart',
       'ui/screens/ready_screen/ready_layout.dart',
