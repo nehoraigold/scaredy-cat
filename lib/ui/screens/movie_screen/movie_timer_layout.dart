@@ -61,25 +61,26 @@ class MovieTimerLayout extends StatelessWidget {
         child: StepPickerHost(
           canOpen: _canChangeSkip(context),
           aboveArrows: _aboveArrows,
-          builder: (changeSkip) => Padding(
-            padding: _padding,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Padding(
-                  padding: MovieTimerDial.sides,
-                  child: _header(context, isShort: isShort),
-                ),
-                Expanded(
-                  child: MovieTimerDial(playback, visibility: visibility),
-                ),
-                Padding(
-                  padding: MovieTimerDial.sides,
-                  child: FadeSwitcher(child: _bottomBlock(context, changeSkip)),
-                ),
-              ],
-            ),
+          builder: (changeSkip) => _stacked(
+            header: _header(context, isShort: isShort),
+            bottomBlock: _bottomBlock(context, changeSkip),
           ),
+        ),
+      );
+
+  Widget _stacked({required Widget header, required Widget bottomBlock}) =>
+      Padding(
+        padding: _padding,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(padding: MovieTimerDial.sides, child: header),
+            Expanded(child: MovieTimerDial(playback, visibility: visibility)),
+            Padding(
+              padding: MovieTimerDial.sides,
+              child: FadeSwitcher(child: bottomBlock),
+            ),
+          ],
         ),
       );
 
