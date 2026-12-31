@@ -19,18 +19,12 @@ final _sources = {
 };
 
 void main() {
-  test('AC-6: the Movies widgets use no Material icons or ListTile, and '
-      'MovieCard is gone', () {
+  test('AC-6: the Movies widgets use no Material icons or ListTile', () {
     for (final path in _redesigned) {
       final source = _sources[path]!;
       expect(source, isNot(contains('Icons.')), reason: path);
       expect(source, isNot(contains('ListTile')), reason: path);
     }
-    expect(_sources.containsKey('ui/components/movie_card.dart'), isFalse);
-    expect(
-      _sources.values.where((source) => source.contains('MovieCard')),
-      isEmpty,
-    );
   });
 
   test('AC-7: the row draws the rowChevron glyph', () {
@@ -57,6 +51,5 @@ void main() {
     ]) {
       expect(design, contains(name), reason: name);
     }
-    expect(design, isNot(contains('MovieCard')));
   });
 }

@@ -63,16 +63,6 @@ void main() {
     expect(workspace, contains('location = "group:Runner.xcodeproj"'));
   });
 
-  test('AC-6: the deployment target check no longer mentions the Podfile', () {
-    for (final path in [
-      'test/tooling/ios_deployment_target_test.dart',
-      'test/tooling/ios_build_settings.dart',
-    ]) {
-      expect(_read(path), isNot(contains('Podfile')), reason: path);
-      expect(_read(path), isNot(contains('podfilePlatform')), reason: path);
-    }
-  });
-
   test('AC-6: a project without a deployment target is caught', () {
     final project = _read(_project)
         .replaceAll(RegExp(r'\s*IPHONEOS_DEPLOYMENT_TARGET = [\d.]+;'), '');

@@ -40,13 +40,10 @@ void main() {
     }
   });
 
-  test('AC-6: no file under lib/ui uses ExpansionTile, and MovieTitleRow '
-      'and MovieCard are gone', () {
+  test('AC-6: no file under lib/ui uses ExpansionTile', () {
     final ui = _sources.entries.where((entry) => entry.key.startsWith('ui/'));
     for (final MapEntry(key: path, value: source) in ui) {
       expect(source, isNot(contains('ExpansionTile')), reason: path);
-      expect(source, isNot(contains('MovieTitleRow')), reason: path);
-      expect(source, isNot(contains('MovieCard')), reason: path);
     }
   });
 

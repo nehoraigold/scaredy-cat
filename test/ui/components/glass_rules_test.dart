@@ -23,22 +23,14 @@ void main() {
     expect(_filesMatching(_shadow), [_glassFile]);
   });
 
-  test('AC-34: FloatingSurface is gone and Material shadows stay off', () {
-    expect(File('lib/$_glassFile').existsSync(), isTrue);
-    expect(
-      File('lib/ui/components/floating_surface.dart').existsSync(),
-      isFalse,
-    );
-    expect(_filesMatching(RegExp('FloatingSurface')), isEmpty);
+  test('AC-34: Material shadows stay off', () {
     expect(AppTheme.build().colorScheme.shadow.a, 0);
   });
 
-  test('AC-35: the docs describe the glass bars, not the old search field', () {
+  test('AC-35: the docs describe the glass bars', () {
     final design = readDesignDocs();
     final architecture = File('docs/ARCHITECTURE.md').readAsStringSync();
 
-    expect(design, isNot(contains('search field at the top of Movies')));
-    expect(design, isNot(contains('FloatingSurface')));
     for (final name in ['GlassSurface', 'MovieSearchDock', 'TabDock']) {
       expect(design, contains(name), reason: name);
     }

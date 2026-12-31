@@ -326,6 +326,8 @@ CI fails when line coverage of all of `lib/` falls below the ratcheting gate in 
 
 Shared docs and tests never list every file, class, component, screen or token: tests scan folders, coverage imports are generated (`test/generated/`, gitignored) and checked by `tool/check_coverage.dart`, and docs hold purpose and rules while values stay in code (why: #126).
 
+A test never checks only that something a finished change removed is still gone, unless a tool can bring it back, and never lists which files have adopted a shared component; the PR that makes the change shows it instead (why: #495).
+
 Tests build a Movie only through buildMovie in test/fakes/movie_builder.dart, passing just the fields they're about, so a new Movie field changes one test file; test/movie_builder_rules_test.dart rejects any other Movie(...) call under test/ (why: #291).
 
 Tests build ScaredyCatApp only through buildApp or, to watch or drive its fakes, AppHarness, and port groups only through FakePorts, so a new port changes one file of fakes (why: #494).
