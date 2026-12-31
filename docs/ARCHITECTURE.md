@@ -121,6 +121,8 @@ A setting's "follow the default" option (such as Auto) is stored as no value, th
 
 What a screen may reveal about jump scares comes only from ScareVisibility, one value per screen with a flag for each thing it can hide; spoiler-free on and off are its two presets, it is the spoiler-free one until the saved choice is read, and only lib/app/ and lib/ui/settings/ use SpoilerFreePreference, so no screen or component checks the mode (why: #422).
 
+A movie's content labels are optional and about the whole movie: the decoder skips categories the app doesn't know, an empty set means unlabeled, and nothing in the app says or implies that a movie lacks something (why: #394).
+
 A Settings row is a SettingsRow inside its section's DividedCard, the whole row is its only tap target, and an on/off setting draws SettingsSwitch, never Material's Switch (why: #203); a setting with more than two choices is a SettingsSelectorRow, whose ChoiceSelector options are its only tap targets (why: #305); a read-only row is a SettingsInfoRow and has no tap target (why: #373).
 
 The now-playing bar appears only through NowPlayingSlot, which AppShell shows above the navigation bar, and NowPlayingScreenFrame shows at the bottom of every pushed screen with no tab bar (another movie's Movie screen, every Settings area screen and About); the playing movie's screen and the warning test screen never show it (why: #70, #164, #247, #248, #298, #356).
@@ -134,6 +136,8 @@ Tab screens and pushed screens with no tab bar scroll behind a floating bottom b
 Content that expands inside a scroll view under the floating bottom bar scrolls itself into view once fully open through revealInScrollView, which keeps it clear of the same scrollEndClearance the scroll view ends with; the Movie scare list as a whole is the exception and never scrolls the page (why: #328, #422).
 
 Opening a movie's screen never changes playback: only Watch Movie (ReadyRoute.open) and SessionRestorer select a movie, Watch Movie asks first through SwitchMovieSheet while another movie plays or is paused, and a Movie screen's layout comes only from SessionOwnership (why: #164, #402).
+
+Every bottom sheet is built on SheetShell, which alone calls showModalBottomSheet and closes a sheet only once (why: #394).
 
 A session ends only through MovieSelection.clear(), which PlaybackController follows by resetting: End movie (after EndMovieSheet) and Back to movies call it through SessionExit after the route's exit transition, and SessionAutoEnd calls it SessionAutoEnd.delay after playback finishes (why: #191).
 

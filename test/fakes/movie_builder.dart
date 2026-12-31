@@ -1,3 +1,4 @@
+import 'package:scaredy_cat/domain/content_label.dart';
 import 'package:scaredy_cat/domain/jump_scare.dart';
 import 'package:scaredy_cat/domain/movie.dart';
 
@@ -10,6 +11,7 @@ Movie buildMovie({
   String? director,
   String? year,
   Duration? runtime,
+  Set<ContentLabel> contentLabels = const {},
 }) => Movie(
   id: id ?? 'test-$title',
   title: title,
@@ -17,4 +19,5 @@ Movie buildMovie({
   director: director,
   year: year,
   runtime: runtime,
+  contentLabels: contentLabels,
 );

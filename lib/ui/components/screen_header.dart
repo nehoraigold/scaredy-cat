@@ -16,6 +16,7 @@ class ScreenHeader extends StatelessWidget {
   const ScreenHeader({
     required this.title,
     this.details = const <MovieDetailLine>[],
+    this.belowDetails,
     this.maxLines,
     this.sharedTag,
     this.trailing,
@@ -27,6 +28,9 @@ class ScreenHeader extends StatelessWidget {
 
   final String title;
   final List<MovieDetailLine> details;
+
+  /// Under the title and [details], in line with them. Null adds nothing.
+  final Widget? belowDetails;
 
   /// Null lets the title wrap freely. Otherwise it ellipsizes.
   final int? maxLines;
@@ -65,6 +69,7 @@ class ScreenHeader extends StatelessWidget {
           children: [
             _shared(_HeaderPart.title, _title(context)),
             ..._details(),
+            ?belowDetails,
           ],
         ),
       ),

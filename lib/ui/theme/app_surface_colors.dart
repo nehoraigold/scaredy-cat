@@ -18,6 +18,9 @@ abstract final class AppSurfaceColors {
   /// The tile behind a Settings menu row's glyph.
   static const Color glyphTile = AppColors.glyphTile;
 
+  /// The fill of a content label's tag. The label itself is `secondary`.
+  static const Color contentLabelFill = AppColors.glyphTile;
+
   /// The secondary button's fill and its 1 dp edge.
   static const Color secondaryFill = AppColors.secondaryFill;
   static const Color secondaryEdge = AppColors.secondaryEdge;

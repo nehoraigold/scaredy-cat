@@ -33,6 +33,7 @@ Part of the [design system](../DESIGN.md), which has the rules for every screen.
 - `ScreenHeader`: the top of Movie, Ready, the timer, each Settings area and About.
   A `backButton` round glass button with the Back glyph, labeled with the platform's "Back" and popping like system Back (once only, even for two taps in one frame), then `headerGap`, then the title in `headlineLarge`, start-aligned and announced as a heading, with `titleVertical` above and below; it wraps between words and scales down until its longest word fits, and the timer limits it to 2 lines (1 at large text, or when the height inside the safe areas is under `shortHeight`), ellipsized.
   When the movie has details, `MovieDetails` follows after `detailTop`.
+  An optional widget sits below the details, in line with the title; only Movie uses it, for `ContentLabelTags`.
   An optional trailing widget sits after the title, `headerGap` from it and top-aligned with Back; it fades in and out, and without one the title keeps the full width.
   Only the timer uses it, for a `backButton` square kept empty under the "…" menu.
   A `wrapTitle` builder can wrap the title, as the timer's `EndFadeMask` does.
@@ -70,7 +71,21 @@ Part of the [design system](../DESIGN.md), which has the rules for every screen.
   Allowed ("Background warnings are on. You will still be warned if you leave the app or lock the screen.") has no action.
   Denied is the warning, and it is also the one-time notice: no snackbar or dialog.
   The card stays hidden while the permission is read, and on the web and desktop, which have no background warnings.
-- `ConfirmSheet`: the one shell for every sheet that asks to confirm, so they can't drift apart.
+- `ContentLabelTags`: a movie's content labels as wrapping tags, one per category in an order the app fixes, two rows at most.
+  - **Tag** (`ContentLabelTag`): one line of lowercase text in `contentLabel` (`secondary`) on `contentLabelFill`, with `AppRadius.contentLabel` corners.
+    Its spacing, inside and between tags, is in `AppContentLabelLayout`.
+    A name wider than the row scales down to fit.
+  - **More than two rows:** tags are dropped from the end until a "…" tag fits on row 2.
+    Then the whole block is one tap target that opens `ContentLabelSheet`, and only the "…" tag shows the pressed fill (`rowPressed`).
+    When every tag fits, nothing is tappable.
+  - **Screen readers** hear one node, "Contains: gore, …", with every name, including the ones that don't fit.
+    With "…" it's a button with the hint "Show all labels".
+  - A movie with no labels shows and says nothing: never "No gore".
+- `ContentLabelSheet`: a `SheetShell` with the heading "This movie contains", every tag with no row limit, and a `SecondaryActionButton` "Close".
+  Screen readers hear the tags as one node.
+- `SheetShell`: the surface, padding and motion of every bottom sheet, with a heading, a body and full-width actions.
+  `ConfirmSheet` below describes them.
+- `ConfirmSheet`: the one `SheetShell` for every sheet that asks to confirm, so they can't drift apart.
   A modal bottom sheet over the `scrim`, floating `sheetEdge` from the sides and bottom of the screen (over the home indicator area, as in the mockup): a `RaisedSurface` with the `sheet` gradient, `AppElevation.sheet` (its shadow cast upward) and `sheet` radius on all four corners; Material draws no fill or shape (`sheetFill`).
   Inside, `sheetTop`, `sheetSide` and `sheetBottom` padding (which keeps the buttons clear of the home indicator) and `sheetGap` between blocks: the heading (`sheetHeading`, white, a semantic header), the body (`sheetBody` in `sheetBody`, `sheetBodyBottom` extra below), both `sheetTextInset` in from the sides, then the safe choice as the full-width `PrimaryActionButton` and the other as the `SecondaryActionButton`.
   The safe choice has the accent, so a stray tap in the dark doesn't end the timer, and nothing is red because it isn't a warning.
