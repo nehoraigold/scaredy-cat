@@ -68,8 +68,8 @@ void main() {
   ) async {
     await StartupHarness(bundledMovies: MoviePayloads.twoMovies).start(tester);
     final app = tester.widget<ScaredyCatApp>(find.byType(ScaredyCatApp));
-    final appUse = app.createAppUse();
-    final visibility = app.createAppVisibility();
+    final appUse = app.device.createAppUse();
+    final visibility = app.device.createAppVisibility();
     addTearDown(appUse.dispose);
     addTearDown(visibility.dispose);
 
