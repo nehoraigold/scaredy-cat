@@ -55,21 +55,22 @@ void main() {
     );
 
     testGolden(
-      '#121 AC-17: the list with spoiler-free on at text scale $scaleName',
+      '#121 AC-17, #469 AC-16: the list with spoiler-free on at text scale '
+      '$scaleName',
       goldenFile: 'goldens/movies_list_spoiler_free_$scaleName.png',
       pumpState: (tester) async {
         _useTextScale(tester, scale);
         await pumpSpoilerMovies(
           tester,
           stored: true,
-          movies: [alien, untitledTape, quietFilm],
+          movies: [alien, oneShot, untitledTape, quietFilm],
         );
       },
     );
   }
 
   testGolden(
-    '#121 AC-18: search results with spoiler-free on',
+    '#121 AC-18, #469 AC-17: search results with spoiler-free on',
     goldenFile: 'goldens/movies_search_results_spoiler_free.png',
     pumpState: (tester) async {
       await pumpSpoilerMovies(

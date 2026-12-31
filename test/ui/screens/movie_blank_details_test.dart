@@ -44,12 +44,11 @@ void main() {
     {'year': ''},
     {'year': '  '},
   ]) {
-    testWidgets('#468: Spoiler-free on, a row with $fields is title only', (
-      tester,
-    ) async {
+    testWidgets('#468, #469 AC-4: Spoiler-free on, a row with $fields has only '
+        'its level', (tester) async {
       await pumpSpoilerMovies(tester, stored: true, movies: [_decoded(fields)]);
 
-      _expectRow(tester, [_title], _title);
+      _expectRow(tester, [_title, 'Tame'], '$_title, Tame');
     });
 
     testWidgets('#468: Spoiler-free off, a row with $fields has only its '
@@ -65,7 +64,7 @@ void main() {
   }
 
   for (final (spoilerFree, detail, label) in [
-    (true, '1979', '$_title, 1979'),
+    (true, '1979 · Tame', '$_title, 1979, Tame'),
     (false, '1979 · 1 jump scare', '$_title, 1979, 1 jump scare'),
   ]) {
     testWidgets('#468: Spoiler-free $spoilerFree, a row trims its year', (
