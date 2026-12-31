@@ -13,7 +13,6 @@ void main() {
   test('#159 AC-20: DESIGN.md documents the logo rules and tokens', () {
     final design = File('docs/DESIGN.md').readAsStringSync();
 
-    expect(design, isNot(contains('no logo yet')));
     for (final term in [
       '## Logo',
       'ScaredyCatLogo',

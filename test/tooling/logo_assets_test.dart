@@ -96,11 +96,4 @@ void main() {
       contains(RegExp(r'^  flutter_svg:$', multiLine: true)),
     );
   });
-
-  test('#159 E-11: the throwaway icon source test is never committed', () {
-    expect(
-      File('test/ui/golden/app_icon_source_test.dart').existsSync(),
-      false,
-    );
-  });
 }

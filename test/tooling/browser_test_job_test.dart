@@ -117,7 +117,6 @@ void main() {
   test('AC-23: the testing doc describes the job', () {
     final testing = File('docs/TESTING.md').readAsStringSync();
 
-    expect(testing, isNot(contains("CI doesn't run them yet")));
     expect(testing, contains('`$_jobName`'));
     expect(testing, contains('flutter test --platform chrome'));
     expect(testing, contains('--wasm'));

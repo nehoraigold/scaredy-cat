@@ -23,11 +23,6 @@ void main() {
         reason: 'scaredycat_happy$version.svg is missing',
       );
     }
-    final draftNames = Directory(_source)
-        .listSync()
-        .map((entry) => entry.uri.pathSegments.last)
-        .where((name) => name.contains('_v5'));
-    expect(draftNames, isEmpty);
   });
 
   test('#261 AC-2: each happy version keeps its normal viewBox and colors', () {

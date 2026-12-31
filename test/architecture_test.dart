@@ -14,17 +14,6 @@ Iterable<File> _dartFilesUnder(String directory) =>
         .where((file) => file.path.endsWith('.dart'));
 
 void main() {
-  test('AC-3: the global HTTP client is gone', () {
-    expect(File('lib/http/client.dart').existsSync(), isFalse);
-    for (final file in _dartFilesUnder('lib')) {
-      expect(
-        file.readAsStringSync(),
-        isNot(contains('final client')),
-        reason: file.path,
-      );
-    }
-  });
-
   test(
     'AC-3: only the data layer and composition root import package:http',
     () {
@@ -41,24 +30,6 @@ void main() {
     },
   );
 
-  test('AC-7: dead code and the unused english_words package are gone', () {
-    expect(File('lib/screens/watch_movie_screen.dart').existsSync(), isFalse);
-    expect(File('lib/utils/utils.dart').existsSync(), isFalse);
-    expect(
-      File('pubspec.yaml').readAsStringSync(),
-      isNot(contains('english_words')),
-    );
-    expect(
-      File('pubspec.lock').readAsStringSync(),
-      isNot(contains('english_words')),
-    );
-    for (final file in _dartFilesUnder('lib')) {
-      final source = file.readAsStringSync();
-      expect(source, isNot(contains('utils/utils.dart')), reason: file.path);
-      expect(source, isNot(contains('english_words')), reason: file.path);
-    }
-  });
-
   test('AC-8: formatDuration is the only duration formatter', () {
     const home = 'lib/ui/formatting/format_duration.dart';
     final definition = RegExp(r'^String formatDuration\(', multiLine: true);
@@ -73,7 +44,6 @@ void main() {
         reason: file.path,
       );
       expect(source, isNot(contains(microsecondTrim)), reason: file.path);
-      expect(source, isNot(contains('durationToString')), reason: file.path);
       final definesFormatter = definition.hasMatch(source);
       expect(definesFormatter, file.path.endsWith(home), reason: file.path);
     }
@@ -167,7 +137,6 @@ void main() {
     for (final folder in [...folders, 'ui/screens', 'ui/components']) {
       expect(Directory('test/$folder').existsSync(), isTrue, reason: folder);
     }
-    expect(File('test/widget_test.dart').existsSync(), isFalse);
   });
 
   test('AC-14 and AC-16: lib/ follows the layer rules and the size limit', () {

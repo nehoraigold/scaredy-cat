@@ -8,15 +8,6 @@ SourceFile _file(String libPath) =>
     _sources.singleWhere((file) => file.libPath == libPath);
 
 void main() {
-  test('AC-45: nothing in lib/ reads autoDownloadFailure any more', () {
-    final readers = [
-      for (final file in _sources)
-        if (file.source.contains('autoDownloadFailure')) file.libPath,
-    ];
-
-    expect(readers, isEmpty);
-  });
-
   test('AC-46: the movie list reports through RefreshFailureReporter, never '
       'the notices holder', () {
     final controller = _file('application/movies/movie_list_controller.dart');

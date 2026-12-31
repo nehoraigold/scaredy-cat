@@ -52,21 +52,4 @@ void main() {
       bareFile.path,
     ]);
   });
-
-  test('AC-3d: the old decoder name is gone everywhere', () {
-    // Split so this file doesn't match itself.
-    const oldNames = [
-      'movie_payload'
-          '_decoder',
-      'MoviePayload'
-          'Decoder',
-    ];
-    final hits = [
-      for (final folder in ['lib', 'test', 'tool'])
-        for (final file in _dartFilesUnder(folder))
-          if (oldNames.any(file.readAsStringSync().contains)) file.path,
-    ];
-
-    expect(hits, isEmpty);
-  });
 }

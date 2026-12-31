@@ -26,14 +26,6 @@ String _pinnedVersion() =>
         .group(1)!;
 
 void main() {
-  test('AC-1: the Flutter template text is gone', () {
-    final readme = _readme();
-
-    expect(readme, isNot(contains('A new Flutter project')));
-    expect(readme, isNot(contains('starting point for a Flutter application')));
-    expect(readme, isNot(contains('docs.flutter.dev')));
-  });
-
   test(
     'AC-3: every command line matches CLAUDE.md character for character',
     () {

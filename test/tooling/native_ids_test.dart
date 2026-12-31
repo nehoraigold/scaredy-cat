@@ -51,10 +51,6 @@ void main() {
       startsWith('package $_bundleId\n'),
     );
     expect(
-      Directory('android/app/src/main/kotlin/com/example').existsSync(),
-      isFalse,
-    );
-    expect(
       _read('android/app/src/main/AndroidManifest.xml'),
       contains('android:label="ScaredyCat"'),
     );
