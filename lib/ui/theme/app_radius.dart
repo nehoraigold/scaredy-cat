@@ -7,7 +7,10 @@ abstract final class AppRadius {
   /// The tile behind a Settings menu row's glyph.
   static const double glyphTile = 12;
 
-  /// The Switch movie sheet, on all four corners.
+  /// A content label's tag.
+  static const double contentLabel = 8;
+
+  /// Every bottom sheet, on all four corners.
   static const double sheet = 38;
 
   /// Fully round ends: more than half of any height, so a capsule stays a

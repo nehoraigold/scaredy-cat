@@ -11,6 +11,7 @@ import 'package:scaredy_cat/domain/tap_feedback.dart';
 import 'package:scaredy_cat/domain/timer_visibility.dart';
 import 'package:scaredy_cat/ui/components/screen_background.dart';
 import 'package:scaredy_cat/ui/components/switch_movie_sheet.dart';
+import 'package:scaredy_cat/ui/formatting/content_label_names.dart';
 import 'package:scaredy_cat/ui/navigation/now_playing_screen_frame.dart';
 import 'package:scaredy_cat/ui/navigation/ready_route.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/leave_on_session_end.dart';
@@ -43,6 +44,7 @@ class MovieScreen extends StatelessWidget {
     return NowPlayingScreenFrame.scrollAwareFade(
       builder: (_) => MovieIdleLayout(
         movie,
+        contentLabels: ContentLabelNames.of(movie.contentLabels),
         visibility: visibility.moviePage,
         onWatch: () => unawaited(_watch(context, ownership, playing)),
       ),

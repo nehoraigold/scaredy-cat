@@ -42,6 +42,9 @@ abstract final class AppContentTypography {
   /// An option's label in a `ChoiceSelector`, such as "Auto".
   static final selectorLabel = rowDetail.copyWith(fontWeight: FontWeight.w600);
 
+  /// A content label's tag, such as "gore".
+  static final contentLabel = rowDetail.copyWith(fontWeight: FontWeight.w600);
+
   /// A jump scare row's time, with tabular figures so the times line up, and
   /// its type label.
   static const TextStyle scareTime = TextStyle(

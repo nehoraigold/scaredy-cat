@@ -6,6 +6,7 @@ import 'package:scaredy_cat/ui/components/confirm_sheet.dart';
 import 'package:scaredy_cat/ui/components/end_movie_sheet.dart';
 import 'package:scaredy_cat/ui/components/primary_action_button.dart';
 import 'package:scaredy_cat/ui/components/secondary_action_button.dart';
+import 'package:scaredy_cat/ui/components/sheet_shell.dart';
 import 'package:scaredy_cat/ui/components/switch_movie_sheet.dart';
 
 import 'component_harness.dart';
@@ -73,7 +74,7 @@ void main() {
     await _pumpOpen(tester);
 
     expect(find.byType(ConfirmSheet), findsOneWidget);
-    expect(find.bySemanticsLabel(ConfirmSheet.dismissLabel), findsOne);
+    expect(find.bySemanticsLabel(SheetShell.dismissLabel), findsOne);
     expect(
       tester.getSemantics(find.text(EndMovieSheet.heading)),
       isSemantics(label: EndMovieSheet.heading, isHeader: true),
