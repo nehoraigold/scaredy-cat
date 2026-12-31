@@ -28,6 +28,9 @@ class NoBackgroundWarnings
   void cancelAll() {}
 
   @override
+  Future<int?> takeBackAll() async => 0;
+
+  @override
   Future<void> sendAt(DateTime time) async => throw const WarningTestNotSent();
 
   @override

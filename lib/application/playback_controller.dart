@@ -2,22 +2,24 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 
+import 'package:scaredy_cat/application/playback_readout.dart';
 import 'package:scaredy_cat/application/playback_session.dart';
 import 'package:scaredy_cat/application/playback_status.dart';
+import 'package:scaredy_cat/application/restorable_playback.dart';
 import 'package:scaredy_cat/application/scare_warnings.dart';
 import 'package:scaredy_cat/application/session_playback.dart';
 import 'package:scaredy_cat/application/warning_playback.dart';
-import 'package:scaredy_cat/domain/jump_scare.dart';
 import 'package:scaredy_cat/domain/jump_scare_schedule.dart';
 import 'package:scaredy_cat/domain/movie.dart';
 import 'package:scaredy_cat/domain/playback_clock.dart';
-import 'package:scaredy_cat/domain/scare_countdown.dart';
+import 'package:scaredy_cat/domain/restored_session.dart';
 import 'package:scaredy_cat/domain/scare_filter.dart';
 import 'package:scaredy_cat/domain/warned_scares.dart';
 
 /// Plays the selected movie, owns its clock, and decides when to warn.
 class PlaybackController extends ChangeNotifier
-    implements WarningPlayback, SessionPlayback {
+    with PlaybackReadout
+    implements WarningPlayback, SessionPlayback, RestorablePlayback {
   PlaybackController({
     required this._selection,
     required this._clock,
@@ -34,18 +36,16 @@ class PlaybackController extends ChangeNotifier
   final ScareWarnings _warnings;
   late final StreamSubscription<Duration> _ticks;
 
-  Movie? _movie;
   PlaybackSession _session = PlaybackSession.of(null);
 
   @override
-  Movie? get movie => _movie;
-
-  /// Whole seconds, for display. Timing uses [exactElapsed].
-  Duration get elapsed => Duration(seconds: _clock.elapsed.inSeconds);
+  @protected
+  PlaybackSession get session => _session;
+  @override
+  Movie? get movie => _session.movie;
   @override
   Duration get exactElapsed => _clock.elapsed;
   bool get isPlaying => _clock.isRunning;
-  bool get hasStarted => _session.hasStarted;
   @override
   Duration get leadTime => _warnings.leadTime;
   @override
@@ -61,17 +61,8 @@ class PlaybackController extends ChangeNotifier
   @override
   PlaybackStatus get status => _session.statusWhile(isPlaying: isPlaying);
 
-  JumpScare? get nextJumpScare => _session.nextIn(warningSchedule);
-  ScareCountdown? get countdown => switch (nextJumpScare) {
-    final next? => ScareCountdown.until(next.time, elapsed: _clock.elapsed),
-    null => null,
-  };
-
-  /// Whole seconds, like [elapsed], so the bar moves with the elapsed display.
-  double get progress => _session.timeline.progressSpan.at(elapsed);
-
   void start() {
-    if (_movie == null || _clock.isRunning || _session.isFinished) return;
+    if (!_session.canStart || _clock.isRunning) return;
     _clock.start();
     _session.markStarted();
     notifyListeners();
@@ -84,10 +75,6 @@ class PlaybackController extends ChangeNotifier
   }
 
   void toggle() => isPlaying ? pause() : start();
-
-  // Whole seconds, so a button's state matches the time on screen.
-  bool get canMoveBack => _session.canMoveBack(elapsed);
-  bool get canMoveForward => _session.canMoveForward(elapsed);
 
   /// Moves playback by [offset] if allowed, clamped to the range, keeping
   /// [isPlaying]; landing on the movie's end finishes it.
@@ -112,13 +99,24 @@ class PlaybackController extends ChangeNotifier
     notifyListeners();
   }
 
-  // Null means no movie has been watched yet, or the session ended. A new
-  // selection comes only from Watch Movie, which has already asked before
-  // replacing a running session.
+  @override
+  void restore(RestoredSession session) {
+    _session = PlaybackSession.restored(session);
+    _clock.seekTo(session.position);
+    _warnings.restore(session.warned);
+    if (session.isPlaying) {
+      _clock.start();
+      _warnings.warnDueAt(session.position, warningSchedule);
+    }
+    notifyListeners();
+  }
+
+  // A new selection comes only from Watch Movie, which has already asked
+  // before replacing a running session, or from SessionRestorer, after this
+  // already holds its movie.
   void _onSelectionChanged() {
     final movie = _selection.value;
-    if (identical(movie, _movie)) return;
-    _movie = movie;
+    if (identical(movie, _session.movie)) return;
     _session = PlaybackSession.of(movie);
     _clock.reset();
     _warnings.reset();

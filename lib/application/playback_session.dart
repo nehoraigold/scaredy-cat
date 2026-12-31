@@ -4,13 +4,23 @@ import 'package:scaredy_cat/domain/jump_scare.dart';
 import 'package:scaredy_cat/domain/jump_scare_schedule.dart';
 import 'package:scaredy_cat/domain/movie.dart';
 import 'package:scaredy_cat/domain/movie_timeline.dart';
+import 'package:scaredy_cat/domain/restored_session.dart';
 
 /// One watch of one movie: whether it has started or finished, and how far
 /// it has been checked for scares. A new movie gets a new session.
 final class PlaybackSession {
-  PlaybackSession.of(Movie? movie)
+  PlaybackSession.of(this.movie)
     : timeline = movie == null ? MovieTimeline.empty : MovieTimeline.of(movie);
 
+  /// Started by an earlier run of the app, and checked up to its position.
+  PlaybackSession.restored(RestoredSession session)
+    : movie = session.movie,
+      timeline = MovieTimeline.of(session.movie),
+      _checkedUntil = session.position,
+      _hasStarted = true;
+
+  /// Null when no movie has been watched yet, or the session ended.
+  final Movie? movie;
   final MovieTimeline timeline;
   Duration _checkedUntil = DueJumpScare.beforeStart;
   bool _hasStarted = false;
@@ -18,6 +28,7 @@ final class PlaybackSession {
 
   bool get hasStarted => _hasStarted;
   bool get isFinished => _isFinished;
+  bool get canStart => movie != null && !_isFinished;
 
   PlaybackStatus statusWhile({required bool isPlaying}) {
     if (_isFinished) return PlaybackStatus.finished;

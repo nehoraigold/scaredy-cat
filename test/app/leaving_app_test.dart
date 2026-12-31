@@ -47,15 +47,11 @@ void main() {
 
     moveLifecycleTo(tester, AppLifecycleState.inactive);
 
-    final start = DateTime.now().subtract(seconds(30));
+    final start = app.wallClock.current.subtract(seconds(30));
     final lead = WarningLeadTime.standard.duration;
-    expect(scheduler.pending, hasLength(2));
-    for (final (index, scare) in [_scareA, _scareB].indexed) {
-      final offBy = scheduler.pending[index].difference(
-        start.add(scare - lead),
-      );
-      expect(offBy.abs(), lessThan(seconds(1)), reason: '$scare');
-    }
+    expect(scheduler.pending, [
+      for (final scare in [_scareA, _scareB]) start.add(scare - lead),
+    ]);
     expect(app.screenWakeLock.isHeld, isTrue);
 
     final callsOnceLeft = scheduler.calls.length;

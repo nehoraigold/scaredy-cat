@@ -14,8 +14,7 @@ void main() {
       (await app.saved())?.warned.byNotification;
 
   // The return after a notification fired is in
-  // test/application/session_keeper_playback_test.dart: the app's background
-  // warnings read the real time, which a widget test can't move.
+  // test/application/session_keeper_playback_test.dart.
   testWidgets('AC-10: leaving saves the scares notifications took over, and '
       'returning takes them back', (tester) async {
     final app = await playingAtOneMinute(tester);

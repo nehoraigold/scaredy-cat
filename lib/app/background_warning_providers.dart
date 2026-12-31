@@ -61,6 +61,7 @@ abstract final class BackgroundWarningProviders {
         playback: context.read<PlaybackController>(),
         scheduler: scheduler,
         appUse: createAppUse(),
+        now: now,
       ),
       dispose: (_, BackgroundWarnings warnings) => warnings.dispose(),
     ),

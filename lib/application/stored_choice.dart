@@ -14,6 +14,7 @@ abstract class StoredChoice<T extends Object> extends ChangeNotifier {
   final String _key;
   final PreferenceFormat<T> _format;
   T? _choice;
+  Future<void>? _loading;
 
   // Counts calls to choose, so a load or a failed save that finishes late
   // can tell that a newer choice was made and leave it alone.
@@ -23,9 +24,12 @@ abstract class StoredChoice<T extends Object> extends ChangeNotifier {
   /// to follow the default, or when the read failed.
   T? get choice => _choice;
 
-  /// Reads the stored choice. A [PreferenceReadFailure] or no value keeps
-  /// null, and a choice made while reading wins over the stored one.
-  Future<void> load() async {
+  /// Reads the stored choice once: later calls complete with the first. A
+  /// [PreferenceReadFailure] or no value keeps null, and a choice made while
+  /// reading wins over the stored one.
+  Future<void> load() => _loading ??= _load();
+
+  Future<void> _load() async {
     final countAtStart = _choiceCount;
     try {
       final stored = await _format.read(_store, _key);

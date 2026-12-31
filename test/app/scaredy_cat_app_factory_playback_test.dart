@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/screens/movie_screen/movie_timer_layout.dart';
 
 import '../fakes/movie_payloads.dart';
 import '../ui/watch_movie.dart';
@@ -56,17 +57,17 @@ void main() {
     expect(vibrations.length, greaterThan(beforeScare));
   });
 
-  testWidgets('AC-12: a new app built after the first is removed starts '
-      'cleanly with its own clock', (tester) async {
+  testWidgets('AC-12, #402 AC-36: a new app built after the first is removed '
+      'restores the movie on its own clock', (tester) async {
     final app = StartupHarness(bundledMovies: MoviePayloads.twoMovies);
     await app.start(tester);
     await _openAndWatch(tester);
 
     await tester.pumpWidget(const SizedBox());
     await app.start(tester);
-    await _openAndWatch(tester);
 
     expect(tester.takeException(), isNull);
+    expect(find.byType(MovieTimerLayout), findsOneWidget);
     expect(app.createdClocks, hasLength(2));
     expect(app.createdClocks.first.isDisposed, isTrue);
     expect(app.clock.isDisposed, isFalse);

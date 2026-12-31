@@ -10,8 +10,9 @@ void main() {
 
   setUp(() => rig = BackgroundWarningsRig(_scares));
 
-  test('AC-10: construction cancels leftovers exactly once', () {
-    expect(rig.scheduler.calls, [null]);
+  // SessionRestorer resolves what an earlier run left pending.
+  test('AC-10, #402: construction cancels nothing', () {
+    expect(rig.scheduler.calls, isEmpty);
   });
 
   test('AC-1: hiding while playing schedules each upcoming scare', () {
@@ -32,8 +33,7 @@ void main() {
       rig.tickAt(seconds(second));
     }
 
-    expect(rig.scheduler.scheduled, isEmpty);
-    expect(rig.scheduler.calls, [null]);
+    expect(rig.scheduler.calls, isEmpty);
   });
 
   test('AC-3: coming back on screen cancels everything pending', () {

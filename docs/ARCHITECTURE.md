@@ -101,7 +101,7 @@ lib/
 test/architecture_test.dart enforces the dependency rule and a 150-line limit on every lib/ file; lib/ holds only domain/, data/, application/, ui/, app/ and main.dart, and only app/ and main.dart may import every layer (why: #18).
 
 Screens below the shell open as routes pushed on the root `Navigator`, never by swapping widgets in place, and bottom-navigation tabs are a list of `AppDestination`s, never a `switch` (why: #20).
-Screens are pushed only as ScreenSlideRoute, never MaterialPageRoute: it owns the push transition, its reduce-motion durations and the iOS edge swipe (EdgeSwipeBack), and a screen that hands over to the one below pops with ScreenSlideRoute.popInPlace (why: #229).
+Screens are pushed only as ScreenSlideRoute, never MaterialPageRoute: it owns the push transition, its reduce-motion durations and the iOS edge swipe (EdgeSwipeBack), and a screen that hands over to the one below pops with ScreenSlideRoute.popInPlace (why: #229). Only a timer restored at launch cuts in (cutsIn) (why: #402).
 Only the idle Movie header and Ready's share an element across a push, through ScreenHeader.sharedTag (a Hero per part with Flutter's default flight, which measures the header inside the route's slide, so it never follows it); no other route uses Hero (why: #278).
 Every bottom-navigation tab stays mounted in SwipeableTabPages, Offstage and with tickers off while fully off screen, so switching never loses a tab's state; only TabSlideController moves the tab position: a tab tap slides it over (only the search button cuts), a horizontal swipe moves it with the finger and settles by TabSwipeRelease; a tab is built lazily only if its own plan needs it (why: #67, #228, #375, #424).
 
@@ -133,11 +133,13 @@ Tab screens and pushed screens with no tab bar scroll behind a floating bottom b
 
 Content that expands inside a scroll view under the floating bottom bar scrolls itself into view once fully open through revealInScrollView, which keeps it clear of the same scrollEndClearance the scroll view ends with; the Movie scare list as a whole is the exception and never scrolls the page (why: #328, #422).
 
-Opening a movie's screen never changes playback: only Watch Movie selects a movie (ReadyRoute.open), it asks first through SwitchMovieSheet while another movie plays or is paused, and a Movie screen's layout comes only from SessionOwnership (why: #164).
+Opening a movie's screen never changes playback: only Watch Movie (ReadyRoute.open) and SessionRestorer select a movie, Watch Movie asks first through SwitchMovieSheet while another movie plays or is paused, and a Movie screen's layout comes only from SessionOwnership (why: #164, #402).
 
 A session ends only through MovieSelection.clear(), which PlaybackController follows by resetting: End movie (after EndMovieSheet) and Back to movies call it through SessionExit after the route's exit transition, and SessionAutoEnd calls it SessionAutoEnd.delay after playback finishes (why: #191).
 
 The running session is saved only by SessionKeeper, through LatestSessionSave and the SavedSessionStore port, and only when a restore would bring back something different; it is removed when the session ends or finishes or another movie is chosen, never at launch or on dispose, and a failed save reports nothing. Whether a playing movie was moved comes only from MovieStart (why: #420).
+
+A saved session is resolved once per launch, only by SessionRestorer, after the movie list, the lead time and the scare filter have loaded; until then nothing cancels a playing session's pending warnings and the Movies tab keeps its loading view. It restores playback before it selects the movie, so the saved session is never removed on the way (why: #402).
 
 Section headings are sentence case through SectionHeading; other upper-case text uses CapsText, the one place that upper-cases visible text and keeps the written text as the semantics label (why: #115, #199).
 
@@ -157,7 +159,7 @@ Platform side effects (time, haptics, network, storage) always sit behind a doma
 
 Movie payloads are decoded only through the MovieListDecoder injected into each reader; the app runs BackgroundMovieListDecoder, so decoding never blocks the UI thread on phones (why: #326).
 
-Background jump scare warnings go only through BackgroundWarningScheduler, which receives times and never scare data, and are pending only while the app is not in use (AppUse, which the app switcher and system prompts end) and playing; each scare has one warner: BackgroundWarnings leaves the scares whose notification is really pending to notifications through leaveToNotifications, takes back the unfired ones on return, and the app warns about every other scare; only LocalNotificationBackgroundWarnings and LocalNotificationWarningTest use the notification plugin, through one shared NotificationPluginQueue, and the warning test has its own notification id that movie warnings never cancel (why: #141, #355, #419).
+Background jump scare warnings go only through BackgroundWarningScheduler, which receives times and never scare data, and are pending only while the app is not in use (AppUse, which the app switcher and system prompts end) and playing, or until SessionRestorer takes them back at launch; closing the app never cancels them; each scare has one warner: BackgroundWarnings leaves the scares whose notification is really pending to notifications through leaveToNotifications, takes back the unfired ones on return, and the app warns about every other scare; only LocalNotificationBackgroundWarnings and LocalNotificationWarningTest use the notification plugin, through one shared NotificationPluginQueue, and the warning test has its own notification id that movie warnings never cancel (why: #141, #355, #402, #419).
 
 Where background warnings can arrive comes only from WarningRouting.destination, built once in the composition root; other code reads the injected WarningDestination and never checks the platform for it (why: #355).
 

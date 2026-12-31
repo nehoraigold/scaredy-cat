@@ -1,11 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import 'package:scaredy_cat/app/app_home.dart';
 import 'package:scaredy_cat/app/background_warning_providers.dart';
 import 'package:scaredy_cat/app/keep_screen_on_providers.dart';
 import 'package:scaredy_cat/app/movie_list_providers.dart';
 import 'package:scaredy_cat/app/movie_list_sources.dart';
 import 'package:scaredy_cat/app/playback_providers.dart';
-import 'package:scaredy_cat/app/session_keeper_providers.dart';
+import 'package:scaredy_cat/app/saved_session_providers.dart';
 import 'package:scaredy_cat/app/settings_providers.dart';
 import 'package:scaredy_cat/application/background_warnings.dart';
 import 'package:scaredy_cat/application/movie_search.dart';
@@ -27,11 +28,6 @@ import 'package:scaredy_cat/domain/tap_feedback.dart';
 import 'package:scaredy_cat/domain/warning_destination.dart';
 import 'package:scaredy_cat/domain/warning_test_sender.dart';
 import 'package:scaredy_cat/ui/app_name.dart';
-import 'package:scaredy_cat/ui/app_shell.dart';
-import 'package:scaredy_cat/ui/navigation/app_destinations.dart';
-import 'package:scaredy_cat/ui/navigation/movie_search_button.dart';
-import 'package:scaredy_cat/ui/navigation/movie_search_dock.dart';
-import 'package:scaredy_cat/ui/navigation/now_playing_slot.dart';
 import 'package:scaredy_cat/ui/settings/reduce_motion_override.dart';
 import 'package:scaredy_cat/ui/settings/settings_menu.dart';
 import 'package:scaredy_cat/ui/theme/app_theme.dart';
@@ -91,7 +87,7 @@ class ScaredyCatApp extends StatelessWidget {
   /// The Settings areas for this platform, built once at startup.
   final SettingsMenu settingsMenu;
 
-  /// Wall-clock time, for the movie list's age, warning tests and saves.
+  /// Wall-clock time, for the movie list's age, warnings and the saved session.
   final DateTime Function() now;
 
   @override
@@ -110,7 +106,6 @@ class ScaredyCatApp extends StatelessWidget {
           alert: jumpScareAlert,
           createAutoEndTimer: createAutoEndTimer,
         ),
-        ...SessionKeeperProviders.build(preferenceStore, now: now),
         ...KeepScreenOnProviders.build(
           preferenceStore: preferenceStore,
           wakeLock: screenWakeLock,
@@ -131,18 +126,17 @@ class ScaredyCatApp extends StatelessWidget {
           createAppVisibility: createAppVisibility,
           now: now,
         ),
+        ...SavedSessionProviders.build(
+          preferenceStore: preferenceStore,
+          scheduler: backgroundWarningScheduler,
+          now: now,
+        ),
       ],
       child: MaterialApp(
         title: appName,
         theme: AppTheme.build(),
         builder: (_, child) => ReduceMotionOverride(child: child),
-        home: AppShell(
-          destinations: appDestinations,
-          aboveNavigationBar: const NowPlayingSlot(),
-          wrapBottomBar: (bar) => MovieSearchDock(closed: bar),
-          dockAction: (home) => MovieSearchButton(home: home),
-          canSwipe: (context) => !context.select((MovieSearch s) => s.isOpen),
-        ),
+        home: const AppHome(),
       ),
     );
   }

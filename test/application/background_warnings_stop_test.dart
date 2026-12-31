@@ -38,16 +38,18 @@ void main() {
     rig.playback.finish();
 
     expect(rig.scheduler.calls.last, isNull);
-    expect(rig.scheduler.cancelCount, 2);
+    expect(rig.scheduler.cancelCount, 1);
   });
 
-  test('AC-9: dispose cancels, lets go of both sources, and is final', () {
+  test('AC-9, #402: dispose leaves the warnings pending, lets go of both '
+      'sources, and is final', () {
     final rig = BackgroundWarningsRig([seconds(10), seconds(60)]);
     rig.playback.play();
     rig.appUse.leave();
     rig.warnings.dispose();
 
-    expect(rig.scheduler.calls.last, isNull);
+    expect(rig.scheduler.pending, hasLength(2));
+    expect(rig.scheduler.cancelCount, 0);
     expect(rig.appUse.isDisposed, isTrue);
     expect(rig.playback.isListenedTo, isFalse);
 

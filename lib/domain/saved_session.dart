@@ -18,6 +18,12 @@ final class SavedSession {
   final bool isPlaying;
   final WarnedScares warned;
 
+  /// Where the movie is at [now]. A playing one has moved on since [savedAt],
+  /// but never back, whatever the phone's clock says.
+  Duration positionAt(DateTime now) => isPlaying && now.isAfter(savedAt)
+      ? position + now.difference(savedAt)
+      : position;
+
   /// Whether restoring [other] would bring back the same session, when the
   /// scares of [schedule] warn.
   bool restoresSameAs(SavedSession other, JumpScareSchedule schedule) =>

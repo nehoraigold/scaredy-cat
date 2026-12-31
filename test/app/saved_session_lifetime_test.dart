@@ -8,18 +8,15 @@ import '../fakes/scare_at.dart';
 import '../ui/screens/end_movie_harness.dart';
 import 'saved_session_app.dart';
 
-void _expectNoSession(WidgetTester tester) {
-  expect(selectionOf(tester).value, isNull);
-  expect(nowPlayingBars, findsNothing);
-}
-
 void main() {
+  // Its movie is missing from the list, so nothing is restored (#402).
   testWidgets('AC-18: launching and browsing leave an earlier session saved', (
     tester,
   ) async {
+    const missingId = 'missing-movie';
     final app = SavedSessionApp();
     await PreferenceSavedSessionStore(app.store)
-        .write(buildSavedSession(movieId: sessionMovie.id));
+        .write(buildSavedSession(movieId: missingId));
     app.store.calls.clear();
     // Not the default, so loading it makes playback notify.
     await app.store.writeInt(
@@ -34,13 +31,14 @@ void main() {
     await app.harness.openMovie(tester, sessionMovie.title);
 
     expect(app.store.calls, isEmpty);
-    expect((await app.saved())?.movieId, sessionMovie.id);
-    _expectNoSession(tester);
+    expect((await app.saved())?.movieId, missingId);
+    expect(selectionOf(tester).value, isNull);
+    expect(nowPlayingBars, findsNothing);
   });
 
   for (final isPaused in [false, true]) {
-    testWidgets('AC-19: closing the app keeps the session saved '
-        '(paused: $isPaused)', (tester) async {
+    testWidgets('AC-19, #402: closing the app keeps the session saved, and '
+        'the next launch restores it (paused: $isPaused)', (tester) async {
       final app = await SavedSessionApp.watching(tester);
       await app.playTo(tester, seconds(60));
       if (isPaused) await app.tapPlayPause(tester);
@@ -48,13 +46,15 @@ void main() {
 
       await app.harness.unmount(tester);
       expect((await app.saved())?.isPlaying, !isPaused);
+      expect(app.store.calls, isEmpty);
 
       await app.harness.pump(tester);
       await tester.pumpAndSettle();
 
-      expect(app.store.calls, isEmpty);
       expect((await app.saved())?.movieId, sessionMovie.id);
-      _expectNoSession(tester);
+      expect(selectionOf(tester).value, sessionMovie);
+      expect(playbackOf(tester).isPlaying, !isPaused);
+      expect(playbackOf(tester).elapsed, seconds(60));
     });
   }
 }

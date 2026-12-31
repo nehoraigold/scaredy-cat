@@ -16,4 +16,9 @@ abstract interface class BackgroundWarningScheduler {
   /// Cancels every pending warning. Fire and forget: it takes effect in turn
   /// and never throws, like [scheduleAt].
   void cancelAll();
+
+  /// Cancels every pending warning, in turn, and completes with how many
+  /// there were: none of those was delivered. Null when a call failed, so it
+  /// isn't known. It never throws.
+  Future<int?> takeBackAll();
 }

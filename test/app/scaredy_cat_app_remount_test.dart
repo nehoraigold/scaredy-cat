@@ -75,23 +75,21 @@ void main() {
     expect(app.alert.warned, [_movie.jumpScares.single]);
   });
 
-  testWidgets('AC-27: a remount mid-playback stops the old clock', (
-    tester,
-  ) async {
+  testWidgets('AC-27, #402: a remount mid-playback stops the old clock and '
+      'continues on the new one', (tester) async {
     final app = AppHarness([_movie]);
     await app.pump(tester);
     await _watch(tester);
     final oldClock = app.clock;
 
     await app.remount(tester);
-    await app.openMovie(tester, _movie.title);
     oldClock.tickAt(seconds(6));
     await tester.pump();
 
     expect(app.clock, isNot(same(oldClock)));
     expect(oldClock.isDisposed, isTrue);
     expect(oldClock.isRunning, isFalse);
-    expect(app.clock.isRunning, isFalse);
+    expect(app.clock.isRunning, isTrue);
     expect(app.clock.elapsed, Duration.zero);
     expect(app.alert.warned, isEmpty);
     expect(tester.takeException(), isNull);

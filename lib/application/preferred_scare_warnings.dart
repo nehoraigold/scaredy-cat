@@ -51,6 +51,9 @@ class PreferredScareWarnings implements ScareWarnings {
       _warned = _warned.withNotifications(scareTimes);
 
   @override
+  void restore(WarnedScares warned) => _warned = warned;
+
+  @override
   void reset() => _warned = WarnedScares.none;
 
   @override

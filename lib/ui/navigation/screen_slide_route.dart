@@ -8,9 +8,17 @@ import 'package:scaredy_cat/ui/theme/app_motion.dart';
 /// stays still, and leaves the same way back over [AppMotion.screenExit]. On
 /// iOS it also follows the edge swipe back.
 class ScreenSlideRoute<T> extends PageRoute<T> {
-  ScreenSlideRoute({required this.builder, super.settings});
+  ScreenSlideRoute({
+    required this.builder,
+    this.cutsIn = false,
+    super.settings,
+  });
 
   final WidgetBuilder builder;
+
+  /// Shows the screen at once, for one the viewer didn't navigate to. It
+  /// still slides out.
+  final bool cutsIn;
 
   bool _slidesOut = true;
 
@@ -24,8 +32,9 @@ class ScreenSlideRoute<T> extends PageRoute<T> {
   }
 
   @override
-  Duration get transitionDuration =>
-      AppMotion.duration(navigator!.context, AppMotion.screenEnter);
+  Duration get transitionDuration => cutsIn
+      ? Duration.zero
+      : AppMotion.duration(navigator!.context, AppMotion.screenEnter);
 
   @override
   Duration get reverseTransitionDuration => AppMotion.duration(
