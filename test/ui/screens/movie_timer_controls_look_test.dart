@@ -104,8 +104,14 @@ void main() {
 
   test('#505 AC-24: back points counterclockwise and forward is its mirror '
       'image', () {
-    // The arrowhead's tip is left of the top of the arc for back, and right
-    // of it for forward; the other side of the arrowhead is outside.
+    final [arc, arrowhead] = AppGlyph.skipBack.path.computeMetrics().toList();
+    final top = arc.getTangentForOffset(0)!;
+    final tip = arrowhead.getTangentForOffset(arrowhead.length / 2)!.position;
+    final tail = arrowhead.getTangentForOffset(0)!.position;
+    expect(top.position.dx, closeTo(32, 1e-3));
+    expect(tip.dy, closeTo(top.position.dy, 1e-3));
+    expect(tip.dx, lessThan(tail.dx), reason: 'it points left at the top');
+
     final back = AppGlyph.skipBack.path.getBounds();
     final forward = AppGlyph.skipForward.path.getBounds();
 
@@ -113,10 +119,6 @@ void main() {
     expect(forward.right, closeTo(64 - back.left, 1e-3));
     expect(forward.top, back.top);
     expect(forward.bottom, back.bottom);
-    final gap = AppGlyph.skipBack.path.computeMetrics().first;
-    final end = gap.getTangentForOffset(gap.length)!.position;
-    expect(end.dx, lessThan(32), reason: 'the arc is open at the top left');
-    expect(end.dy, lessThan(34));
   });
 
   for (final width in [320.0, 360.0]) {
