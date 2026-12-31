@@ -2,10 +2,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/ui/components/timer_ring.dart';
 import 'package:scaredy_cat/ui/formatting/playback_phase_label.dart';
 
+import '../components/skip_button_finders.dart';
 import '../record_platform_messages.dart';
 import 'next_scare_harness.dart';
-
-const _firstControl = 'Back 30 seconds';
 
 /// What a screen reader reads between the header and the controls, in its
 /// order.
@@ -16,7 +15,7 @@ List<String> _heardOnDial(WidgetTester tester) {
   ];
   return heard.sublist(
     heard.indexOf(TimerRing.semanticsLabel),
-    heard.indexOf(_firstControl),
+    heard.indexOf(skipLabels.first),
   );
 }
 

@@ -7,7 +7,7 @@ import 'package:scaredy_cat/domain/playback/saved_session.dart';
 import '../fakes/scare_at.dart';
 import '../fakes/watched_key_preference_store.dart';
 import '../ui/app_harness.dart';
-import '../ui/components/adjust_time_row_finders.dart';
+import '../ui/components/skip_button_finders.dart';
 import '../ui/timer_harness.dart';
 import '../ui/watch_movie.dart';
 
@@ -67,9 +67,9 @@ class SavedSessionApp {
 
   Future<void> tapPlayPause(WidgetTester tester) => tapPlaybackControl(tester);
 
-  /// Taps the adjust-time button showing [label], such as `+15 s`.
-  Future<void> adjust(WidgetTester tester, String label) async {
-    await tester.tap(adjustButton(label));
+  /// Moves the timer by [seconds] with the skip arrows.
+  Future<void> adjust(WidgetTester tester, int seconds) async {
+    await skipBy(tester, seconds);
     await tester.pumpAndSettle();
   }
 }

@@ -8,7 +8,6 @@ Part of the [design system](../../DESIGN.md), which has the rules for every scre
   Between them, `MovieTimerDial` holds the ring, with the next scare's type inside it and its description in the space under it.
   The ring is centered and as large as fits up to `timerRing`, while leaving `md` above it and, below it, room for `descriptionLines` lines of description at the user's text size with `xs` above and below.
   On a small screen it gets smaller, and moves up from the center, only as far as that needs.
-  When the height inside the safe areas is under `oneRowHeight`, it can also move up to `sm` below the header if the description needs the room, but its size still leaves `md`.
   Its size and place depend only on the screen and the text size, never on the scare or the Spoiler-free setting, so it doesn't move mid-movie or hint at a hidden description.
   The `TimerRing` has a `timerRingStroke` track in `AppTimerColors.track` at `timerRingRadius`, the `timerRing` gradient arc clockwise from 12 o'clock with round caps (none at 0%), and a dot at its tip, `dot` orange, or `dotImminent` lilac while the countdown is imminent.
   A dot that can be dragged is a knob: `knobRadius` with a white `knobRim` centered on its edge.
@@ -18,7 +17,7 @@ Part of the [design system](../../DESIGN.md), which has the rules for every scre
   The label and elapsed line stay one line each and the number gives up height first, all scaling down rather than clipping, so at large text on a small ring they may render below the text scale.
   Screen readers hear the ring as "Movie progress" with its percent and, with spoiler-free off, how many scares are left in place of the marks: "30%, 19 jump scares ahead", "no jump scares ahead", or "major jump scares" under Major only; a change isn't announced.
   They can also adjust it while playing or paused: increase and decrease move the timer 5 minutes, stop at 0:00:00 and announce "Moved to h:mm:ss", with no haptic.
-  The warnings follow the same rules as the adjust buttons, which fine-tune the time.
+  The warnings follow the same rules as the skip arrows, which fine-tune the time.
   Decrease isn't offered at 0:00:00.
   With a runtime, increase isn't offered when it would reach the end, so one swipe can't finish the movie; without one, it stops at the last scare and isn't offered from there.
   A finished movie offers neither, and nor does a movie with no runtime while spoiler-free is on, because the ring's end would show when its last scare is.
@@ -34,17 +33,17 @@ Part of the [design system](../../DESIGN.md), which has the rules for every scre
   "No more warnings" and the finished state show no type and no description.
   The type, the description and the fade change as cuts, and a change of the Spoiler-free setting applies to a running timer at once.
   Screen readers hear the ring's progress, "Minor scare" or "Major scare", the label, the countdown, the elapsed time, then the description; the type and the description aren't announced when they change, and a hidden description is not in the semantics tree.
-  `typeBox`, `descriptionLines`, `shortHeight`, `shortTitleMaxTextScale`, `oneRowHeight`, `oneRowButtonMinWidth` and `detailsFade` are in `AppTimerLayout`.
+  `typeBox`, `descriptionLines`, `shortHeight`, `shortTitleMaxTextScale`, `detailsFade` and the skip arrows' sizes are in `AppTimerLayout`.
   The title keeps at most 2 lines, ellipsized, and 1 line from `largeTextScale` text or when the height inside the safe areas is under `shortHeight`.
   Under `shortHeight` it also grows no further than `shortTitleMaxTextScale`, its normal size, so the description keeps its room at large text; smaller text still makes it smaller.
-  The bottom block is `AdjustTimeRow`, an `lg` gap and the round `PlaybackControl`, within thumb reach: an 88 `playbackControl` circle, a `RaisedSurface` with the `primaryButton` gradient and `AppElevation.button`, and the white Pause or Play glyph at `playbackControlIcon`.
-  `AdjustTimeRow` holds four `AdjustTimeButton`s (−30 s, −15 s, +15 s, +30 s, with the U+2212 minus): plain `GlassSurface` capsules at least `adjustTimeButtonHeight` high, `adjustLabel` labels in white, `sm` gaps, wrapping to two rows of two at large text.
-  When the height inside the safe areas is under `oneRowHeight`, they stay in one row so the description has room, and wrap only if a button would be narrower than `oneRowButtonMinWidth`; the labels keep `xs` at the sides instead of `sm` and scale down to fit, so at large text they render below the text scale.
-  Minus buttons are disabled at 0:00.
-  Plus buttons are disabled only at the last scare of a movie with no runtime; a movie with a runtime keeps them enabled to its end, where the finished state replaces the row.
-  A plus tap that would pass the runtime moves the timer to the runtime exactly, which starts the finished state.
-  Disabled buttons keep the same glass, with the label in `onSurfaceVariant` and no tap.
-  They make no sound and give one light haptic per tap (none when disabled), screen readers hear "Back 30 seconds" and so on, and each tap announces "Moved to h:mm:ss".
+  The bottom block is one row within thumb reach, at any text size: a back `SkipButton`, the round `PlaybackControl` and a forward `SkipButton`.
+  `PlaybackControl` is centered: an 88 `playbackControl` circle, a `RaisedSurface` with the `primaryButton` gradient and `AppElevation.button`, and the white Pause or Play glyph at `playbackControlIcon`.
+  Each arrow is centered in the space on its side, at least `sm` from `PlaybackControl` as drawn, and moves the timer by 5 seconds.
+  The back arrow is disabled at 0:00.
+  The forward arrow is disabled only at the last scare of a movie with no runtime; a movie with a runtime keeps it enabled to its end, where the finished state replaces the row.
+  A forward tap that would pass the runtime moves the timer to the runtime exactly, which starts the finished state.
+  The arrows make no sound and give one light haptic per tap (none when disabled), and each tap announces "Moved to h:mm:ss".
+  Screen readers hear the row as back, play/pause, forward.
   When a scare is under 10 seconds away the countdown turns `error` and the label reads "Jump scare now"; after the last scare the label reads "No more warnings" and the number goes away.
   The countdown reads `mm:ss` under an hour and `h:mm:ss` above, and scales down rather than clip.
   The ring runs from 0:00:00 to the movie's runtime when the movie data has one, so it reaches 100% exactly when the finished state starts.
@@ -61,7 +60,7 @@ Part of the [design system](../../DESIGN.md), which has the rules for every scre
   The scare list is hidden while the timer runs.
   Screen readers hear the countdown in words ("42 seconds to the next scare"), and only label changes are announced.
   Finished starts when elapsed time reaches the movie's runtime; a movie with no runtime in its data has no finished state.
-  Finished shows the `checkCircle` glyph in `accent` at `statusIcon` under the label instead of the number, with an `md` gap above and below it that shrinks before the text or the glyph when space is short, a full ring with the orange dot at 12 o'clock, and replaces the whole bottom block (the adjust row and the control) with a "Back to movies" `PrimaryActionButton`, pinned in the same place.
+  Finished shows the `checkCircle` glyph in `accent` at `statusIcon` under the label instead of the number, with an `md` gap above and below it that shrinks before the text or the glyph when space is short, a full ring with the orange dot at 12 o'clock, and replaces the whole bottom block (the arrows and the control) with a "Back to movies" `PrimaryActionButton`, pinned in the same place.
 - **Dragging the dot:** while playing or paused, the viewer holds the knob for `dotHold` and drags it round the ring to move through the movie.
   Only a press that starts within `knobTarget` across the dot and stays still grabs it; a tap, a swipe across it or a touch elsewhere on the ring does nothing.
   The grab circle doesn't scale with the ring, and on a small screen it moves down to stay whole when the dot is at 12 o'clock.
@@ -73,7 +72,7 @@ Part of the [design system](../../DESIGN.md), which has the rules for every scre
   With spoiler-free on, or until the saved choice is read, only "Elapsed" and the time show, and the dot stays orange, so the viewer can't search for the scares.
   At the end of a movie with a runtime it reads "Release to finish" and the runtime, with no other line.
   Letting go sets the timer there, still playing or paused, with no haptic, and at the runtime it finishes the movie; a hold without a move leaves the timer alone.
-  Nothing warns and the movie doesn't finish while held; afterwards the warnings follow the same rules as the adjust buttons.
+  Nothing warns and the movie doesn't finish while held; afterwards the warnings follow the same rules as the skip arrows.
   A movie with no runtime ends at its last scare, never finishes, and can't be dragged with spoiler-free on, because its end would show when that scare is.
   While held, every other touch is ignored, even one that began before the grab, nothing is announced, and nothing else on the screen moves.
   A call, a screen lock, an app switch, system Back or any other interruption leaves the timer as if the dot was never grabbed.
@@ -91,10 +90,10 @@ Part of the [design system](../../DESIGN.md), which has the rules for every scre
   A scare that passed while the app was closed never buzzes; a scare still ahead warns once, at once on reopening if its warning time passed with no notification.
   Movies opens as usual, with no message, when the saved session can't be read, or its movie was ended, is over or is no longer in the list; a playing movie with no runtime is over at its last scare.
   With notifications not allowed nothing arrives while the app is closed, and on Android a force stop, a phone restart and some phones' swipe-away drop the warnings until the app is reopened.
-- **Ending a movie:** while playing or paused, the "…" `EndMovieMenuButton` sits at the end of the timer's header, the point farthest from the bottom block, so a fumbled tap on pause or ±15 s can't reach it.
+- **Ending a movie:** while playing or paused, the "…" `EndMovieMenuButton` sits at the end of the timer's header, the point farthest from the bottom block, so a fumbled tap on pause or a skip arrow can't reach it.
   It is the last stop in the header's reading order.
   Tapping it opens it in place into the End movie capsule, over the title's end, so nothing else moves.
-  While it's open, any tap outside it only closes it (pause and ±time do nothing), except "<", which leaves the timer in one tap as it does with the menu closed (the session keeps running).
+  While it's open, any tap outside it only closes it (pause and the skip arrows do nothing), except "<", which leaves the timer in one tap as it does with the menu closed (the session keeps running).
   System Back closes it before leaving the timer.
   A screen reader can still activate another control while it's open, which closes the menu and also acts: Flutter can't consume semantics actions outside a region, so the menu offers its own dismiss action instead.
   Tapping End movie opens `EndMovieSheet` (no haptic or sound) with the menu still open behind it; the timer keeps running behind the sheet.

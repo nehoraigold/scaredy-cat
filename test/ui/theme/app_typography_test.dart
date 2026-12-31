@@ -137,20 +137,28 @@ void main() {
     }
   });
 
-  test('#202 AC-15, AC-31: the timer label, elapsed and adjust labels', () {
+  test('#202 AC-15, AC-31: the timer label, elapsed and capsule labels', () {
     const label = AppTimerTypography.timerLabel;
     expect((label.fontSize, label.fontWeight), (18, FontWeight.w400));
     expect(label.height, 21 / 18);
     const elapsed = AppTimerTypography.elapsed;
     expect((elapsed.fontSize, elapsed.fontWeight), (17, FontWeight.w400));
     expect(elapsed.height, 20 / 17);
-    const adjust = AppContentTypography.adjustLabel;
-    expect((adjust.fontSize, adjust.fontWeight), (17, FontWeight.w600));
-    expect(adjust.height, 20 / 17);
-    for (final style in [label, elapsed, adjust]) {
+    const capsule = AppContentTypography.capsuleLabel;
+    expect((capsule.fontSize, capsule.fontWeight), (17, FontWeight.w600));
+    expect(capsule.height, 20 / 17);
+    for (final style in [label, elapsed, capsule]) {
       expect(style.fontFamily, isNull, reason: 'the system font');
       expect(style.color, isNull);
     }
+  });
+
+  test('#505: the number in a skip arrow is 20/w700 with tabular figures', () {
+    const amount = AppTimerTypography.skipAmount;
+    expect((amount.fontSize, amount.fontWeight), (20, FontWeight.w700));
+    expect(amount.fontFeatures, [const FontFeature.tabularFigures()]);
+    expect(amount.fontFamily, isNull, reason: 'the system font');
+    expect(amount.color, isNull);
   });
 
   test('#108: the scare description under the ring is 16/w400, 1.4 high', () {

@@ -3,7 +3,7 @@ import 'package:scaredy_cat/domain/jump_scares/jump_scare_type.dart';
 import 'package:scaredy_cat/ui/components/playback_control.dart';
 
 import '../../fakes/scare_at.dart';
-import '../components/adjust_time_row_finders.dart';
+import '../components/skip_button_finders.dart';
 import '../drawn_text.dart';
 import '../navigation/shared_header_harness.dart' show headerTitle;
 import '../screens/compact_timer_harness.dart';
@@ -109,11 +109,14 @@ void main() {
       second: 20,
     );
     final ring = ringRect(tester);
-    final back = find.text(adjustLabels[1]);
-    final forward = find.text(adjustLabels[2]);
-    final playPause = find.byType(PlaybackControl);
+    Future<void> forward() => skipBy(tester, 15);
+    Future<void> back() => skipBy(tester, -15);
+    Future<void> playPause() async {
+      await tester.tap(find.byType(PlaybackControl));
+      await tester.pump();
+    }
 
-    for (final (control, elapsed) in [
+    for (final (act, elapsed) in [
       (forward, 35),
       (playPause, 35),
       (back, 20),
@@ -121,8 +124,7 @@ void main() {
       (playPause, 35),
       (back, 20),
     ]) {
-      await tester.tap(control);
-      await tester.pump();
+      await act();
       expect(app.clock.elapsed, seconds(elapsed));
       expect(ringRect(tester), ring);
       expect(tester.takeException(), isNull);

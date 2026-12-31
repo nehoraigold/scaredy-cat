@@ -146,6 +146,8 @@ void main() {
         AppGlyph.refresh: 2.2,
         AppGlyph.sortFilter: 2.2,
         AppGlyph.check: 2.4,
+        AppGlyph.skipBack: 4,
+        AppGlyph.skipForward: 4,
       },
     );
     for (final glyph in AppGlyph.values) {

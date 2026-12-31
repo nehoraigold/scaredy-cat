@@ -60,8 +60,7 @@ Future<FakePlaybackClock> _pumpDial(
       ),
       child: ListenableBuilder(
         listenable: playback,
-        builder: (_, _) =>
-            MovieTimerDial(playback, visibility: visibility, isCompact: false),
+        builder: (_, _) => MovieTimerDial(playback, visibility: visibility),
       ),
     ),
   );

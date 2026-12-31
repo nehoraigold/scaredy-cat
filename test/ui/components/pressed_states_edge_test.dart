@@ -1,10 +1,10 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/adjust_time_button.dart';
 import 'package:scaredy_cat/ui/components/card_row_ink.dart';
 import 'package:scaredy_cat/ui/components/primary_action_button.dart';
 import 'package:scaredy_cat/ui/components/secondary_action_button.dart';
+import 'package:scaredy_cat/ui/components/skip_button.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
 
@@ -120,17 +120,15 @@ void main() {
       const Column(
         children: [
           SecondaryActionButton(label: 'Off', onPressed: null),
-          AdjustTimeButton(offset: Duration(seconds: 15), onPressed: null),
+          SkipButton(offset: Duration(seconds: 5), onPressed: null),
         ],
       ),
     );
-    for (final type in [SecondaryActionButton, AdjustTimeButton]) {
+    for (final type in [SecondaryActionButton, SkipButton]) {
       final control = find.byType(type);
       final press = await tester.startGesture(tester.getCenter(control));
       await tester.pumpAndSettle();
-      // A glass control with no tap has no fill at all.
-      final hasFill = pressedFillIn(control).evaluate().isNotEmpty;
-      if (hasFill) expect(_fillAlpha(tester, control), 0, reason: '$type');
+      expect(_fillAlpha(tester, control), 0, reason: '$type');
       await press.up();
       await tester.pumpAndSettle();
     }

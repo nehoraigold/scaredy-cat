@@ -1,17 +1,18 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/adjust_time_row.dart';
 import 'package:scaredy_cat/ui/components/app_glyph.dart';
 import 'package:scaredy_cat/ui/components/glyph_icon.dart';
 import 'package:scaredy_cat/ui/components/playback_control.dart';
 import 'package:scaredy_cat/ui/components/scare_countdown_hero.dart';
 import 'package:scaredy_cat/ui/components/screen_header.dart';
+import 'package:scaredy_cat/ui/components/skip_button.dart';
 import 'package:scaredy_cat/ui/components/timer_ring.dart';
 import 'package:scaredy_cat/ui/formatting/playback_phase_label.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 
 import '../../fakes/scare_at.dart';
 import '../find_glyph.dart';
+import 'movie_timer_harness.dart';
 import 'timer_ring_harness.dart';
 
 /// 1:52 long with a scare at 0:37:06, like the timer mockup.
@@ -27,17 +28,17 @@ ColorScheme _colors(WidgetTester tester) =>
 
 void main() {
   testWidgets('AC-11: at 390×844 the 350 ring is centered between the '
-      'header and the adjust row, with the 270×160 readout in its middle', (
+      'header and the controls, with the 270×160 readout in its middle', (
     tester,
   ) async {
     await startOnMockupPhone(tester, _conjuring, elapsed: _playing);
 
     final ring = tester.getRect(find.byType(TimerRing));
     final header = tester.getRect(find.byType(ScreenHeader));
-    final row = tester.getRect(find.byType(AdjustTimeRow));
+    final controls = tester.getRect(bottomBlock);
     expect(ring.size, const Size.square(AppSizes.timerRing));
     expect(ring.center.dx, mockupSize.width / 2);
-    expect(ring.top - header.bottom, closeTo(row.top - ring.bottom, 0.5));
+    expect(ring.top - header.bottom, closeTo(controls.top - ring.bottom, 0.5));
     final readout = tester.getRect(find.byType(ScareCountdownHero));
     expect(readout.size, AppSizes.timerReadout);
     expect(readout.center, ring.center);
@@ -135,7 +136,7 @@ void main() {
     expect(find.text('Elapsed 1:52:00'), findsOneWidget);
     expect(ringPainter(tester).progress, 1);
     expect(ringPainter(tester).isImminent, isFalse);
-    expect(find.byType(AdjustTimeRow), findsNothing);
+    expect(find.byType(SkipButton), findsNothing);
     expect(find.byType(PlaybackControl), findsNothing);
   });
 

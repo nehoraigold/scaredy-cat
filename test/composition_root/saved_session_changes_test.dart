@@ -4,8 +4,8 @@ import 'package:scaredy_cat/domain/warnings/warned_scares.dart';
 import '../fakes/scare_at.dart';
 import 'saved_session_app.dart';
 
-const _back = '−15 s';
-const _forward = '+15 s';
+const _back = -15;
+const _forward = 15;
 
 void main() {
   testWidgets('AC-1: Start saves the movie, playing from zero', (tester) async {
@@ -44,12 +44,12 @@ void main() {
     final app = await SavedSessionApp.watching(tester);
     await app.playTo(tester, seconds(60));
 
-    for (final (label, position) in [(_forward, 75), (_back, 60)]) {
-      await app.adjust(tester, label);
+    for (final (offset, position) in [(_forward, 75), (_back, 60)]) {
+      await app.adjust(tester, offset);
 
       final saved = (await app.saved())!;
-      expect(saved.position, seconds(position), reason: label);
-      expect(saved.isPlaying, isTrue, reason: label);
+      expect(saved.position, seconds(position), reason: '$offset s');
+      expect(saved.isPlaying, isTrue, reason: '$offset s');
     }
 
     await app.playTo(tester, seconds(80));
@@ -65,12 +65,12 @@ void main() {
     await app.playTo(tester, seconds(60));
     await app.tapPlayPause(tester);
 
-    for (final (label, position) in [(_forward, 75), (_back, 60)]) {
-      await app.adjust(tester, label);
+    for (final (offset, position) in [(_forward, 75), (_back, 60)]) {
+      await app.adjust(tester, offset);
 
       final saved = await app.saved();
-      expect(saved?.position, seconds(position), reason: label);
-      expect(saved?.isPlaying, isFalse, reason: label);
+      expect(saved?.position, seconds(position), reason: '$offset s');
+      expect(saved?.isPlaying, isFalse, reason: '$offset s');
     }
   });
 

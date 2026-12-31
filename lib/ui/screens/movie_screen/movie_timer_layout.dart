@@ -45,41 +45,29 @@ class MovieTimerLayout extends StatelessWidget {
     builder: (context, constraints) => _content(
       context,
       isShort: constraints.maxHeight < AppTimerLayout.shortHeight,
-      isCompact: constraints.maxHeight < AppTimerLayout.oneRowHeight,
     ),
   );
 
-  Widget _content(
-    BuildContext context, {
-    required bool isShort,
-    required bool isCompact,
-  }) => TimerHoldGuard(
-    child: Padding(
-      padding: _padding,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Padding(
-            padding: MovieTimerDial.sides,
-            child: _header(context, isShort: isShort),
+  Widget _content(BuildContext context, {required bool isShort}) =>
+      TimerHoldGuard(
+        child: Padding(
+          padding: _padding,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Padding(
+                padding: MovieTimerDial.sides,
+                child: _header(context, isShort: isShort),
+              ),
+              Expanded(child: MovieTimerDial(playback, visibility: visibility)),
+              Padding(
+                padding: MovieTimerDial.sides,
+                child: FadeSwitcher(child: _bottomBlock(context)),
+              ),
+            ],
           ),
-          Expanded(
-            child: MovieTimerDial(
-              playback,
-              visibility: visibility,
-              isCompact: isCompact,
-            ),
-          ),
-          Padding(
-            padding: MovieTimerDial.sides,
-            child: FadeSwitcher(
-              child: _bottomBlock(context, isCompact: isCompact),
-            ),
-          ),
-        ],
-      ),
-    ),
-  );
+        ),
+      );
 
   Widget _header(BuildContext context, {required bool isShort}) => TimerHeader(
     title: title,
@@ -93,16 +81,16 @@ class MovieTimerLayout extends StatelessWidget {
   static bool _isLargeText(BuildContext context) =>
       MediaQuery.textScalerOf(context).scale(1) >= AppTypography.largeTextScale;
 
-  /// "Back to movies" once the movie is over, otherwise the adjust row and
-  /// the play/pause control.
-  Widget _bottomBlock(BuildContext context, {required bool isCompact}) {
+  /// "Back to movies" once the movie is over, otherwise play/pause between
+  /// the skip arrows.
+  Widget _bottomBlock(BuildContext context) {
     if (playback.status == PlaybackStatus.finished) {
       return PrimaryActionButton(
         label: backToMoviesLabel,
         onPressed: () => SessionExit.leave(context),
       );
     }
-    return MovieTimerControls(playback, isCompact: isCompact);
+    return MovieTimerControls(playback);
   }
 
   /// End movie while playing or paused. A finished movie ends with "Back to

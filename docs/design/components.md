@@ -37,9 +37,13 @@ Part of the [design system](../DESIGN.md), which has the rules for every screen.
   An optional trailing widget sits after the title, `headerGap` from it and top-aligned with Back; it fades in and out, and without one the title keeps the full width.
   Only the timer uses it, for a `backButton` square kept empty under the "…" menu.
   A `wrapTitle` builder can wrap the title, as the timer's `EndFadeMask` does.
-- `GlassCapsuleButton`: the plain `GlassSurface` capsule used by `AdjustTimeButton`, with one button label for screen readers.
-  Its label is a `GlassCapsuleLabel`: one line of `adjustLabel` in white (`onSurfaceVariant` when disabled) that scales down rather than grow past its room.
-  `EndMovieMenuButton` uses the same label.
+- `SkipButton`: moves the timer back or forward by the seconds in it, with no surface behind it.
+  It is a `skipButton` target with a `SkipArrow` in the middle: the `skipBack` (counterclockwise) or `skipForward` (clockwise) glyph at `skipGlyph`, and inside it the number in `skipAmount`, with no unit.
+  The number is centered on the arc and scales down to stay inside `skipNumber`, so it grows less than the text setting.
+  Arrow and number are white (`onSurface`), or `AppTimerColors.skipDisabled` when disabled.
+  Pressed, a `surfaceHigh` circle the size of the target fades in over `quick`.
+  Screen readers hear one button, "Back 5 seconds" or "Forward 5 seconds".
+- `GlassCapsuleLabel`: one line of `capsuleLabel` in white that scales down rather than grow past its room, used by `EndMovieMenuButton`.
 - `EndMovieMenuButton`: the timer header's menu.
   Closed, a `backButton` round glass button with the More glyph (three dots), heard as "More options".
   Open, the same glass widens from its end to `endMovieMenuWidth` by `backButton`, labeled "End movie" (`md` inside at the sides, scaling down at large text), heard as "End movie" with a dismiss action that closes it.

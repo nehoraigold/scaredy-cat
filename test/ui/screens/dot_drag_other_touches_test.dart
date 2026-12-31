@@ -8,6 +8,7 @@ import 'package:scaredy_cat/ui/theme/app_motion.dart';
 
 import '../../fakes/long_movies.dart';
 import '../app_harness.dart';
+import '../components/skip_button_finders.dart';
 import '../find_back_button.dart';
 import '../record_platform_messages.dart';
 import 'dot_drag_harness.dart';
@@ -20,8 +21,8 @@ final _ring = find.semantics.byLabel(TimerRing.semanticsLabel);
 
 /// Where a second finger could land, by name.
 Map<String, Offset> _otherPlaces(WidgetTester tester) => {
-  'back 30 s': tester.getCenter(find.text('−30 s')),
-  'forward 30 s': tester.getCenter(find.text('+30 s')),
+  'the back arrow': tester.getCenter(skipBack),
+  'the forward arrow': tester.getCenter(skipForward),
   'pause': tester.getCenter(find.byType(PlaybackControl)),
   'the menu': tester.getCenter(endMenu),
   'Back': tester.getCenter(screenBackButton),
@@ -48,50 +49,58 @@ bool _offers(SemanticsNode node, SemanticsAction action) =>
     node.getSemanticsData().hasAction(action);
 
 void main() {
-  testWidgets('#404 AC-26: while held, a second finger does nothing anywhere', (
-    tester,
-  ) async {
-    final app = await startOnPhone(tester, minutes(25));
-    final finger = await DotFinger.hold(tester);
-
-    for (final MapEntry(key: place, value: at) in _otherPlaces(
-      tester,
-    ).entries) {
-      await tester.tapAt(at);
-      await tester.pumpAndSettle();
-      _expectOnlyTheGrab(tester, app, place);
-    }
-
-    await finger.turn(0.1);
-    await finger.release();
-    expect(app.clock.elapsed, minutes(35));
-  });
-
-  testWidgets('#404 AC-27: a second finger already down before the grab does '
-      'nothing when it lifts', (tester) async {
-    final app = await startOnPhone(tester, minutes(25));
-
-    for (final MapEntry(key: place, value: at) in _otherPlaces(
-      tester,
-    ).entries) {
-      if (place == 'the dot') continue;
-      app.tapFeedback.reset();
-      final other = await tester.startGesture(at);
+  testWidgets(
+    '#404 AC-26, #505 AC-21: while held, a second finger does nothing anywhere',
+    (tester) async {
+      final app = await startOnPhone(tester, minutes(25));
       final finger = await DotFinger.hold(tester);
-      await other.up();
-      await tester.pumpAndSettle();
 
-      _expectOnlyTheGrab(tester, app, place);
-      await finger.cancel();
-    }
-  });
+      for (final MapEntry(key: place, value: at) in _otherPlaces(
+        tester,
+      ).entries) {
+        await tester.tapAt(at);
+        await tester.pumpAndSettle();
+        _expectOnlyTheGrab(tester, app, place);
+      }
+
+      await finger.turn(0.1);
+      await finger.release();
+      expect(app.clock.elapsed, minutes(35));
+
+      await skipBy(tester, 5);
+      await skipBy(tester, -10);
+      expect(app.clock.elapsed, minutes(34, 55));
+    },
+  );
+
+  testWidgets(
+    '#404 AC-27, #505 AC-21: a second finger already down before the grab does '
+    'nothing when it lifts',
+    (tester) async {
+      final app = await startOnPhone(tester, minutes(25));
+
+      for (final MapEntry(key: place, value: at) in _otherPlaces(
+        tester,
+      ).entries) {
+        if (place == 'the dot') continue;
+        app.tapFeedback.reset();
+        final other = await tester.startGesture(at);
+        final finger = await DotFinger.hold(tester);
+        await other.up();
+        await tester.pumpAndSettle();
+
+        _expectOnlyTheGrab(tester, app, place);
+        await finger.cancel();
+      }
+    },
+  );
 
   // Flutter gives every finger on a dial that scrolls to its scroll view once
   // one of them is, so the ring never moves under a held finger.
   testWidgets('#404 AC-27: on a dial that scrolls, a second finger on it '
       'before the grab prevents the grab', (tester) async {
     await startOnPhone(tester, minutes(2));
-    useSurface(tester, const Size(320, 480));
+    useSurface(tester, const Size(320, 400));
     await tester.pumpAndSettle();
     final scroll = topBlockPosition(tester);
     expect(scroll.maxScrollExtent, greaterThan(40));

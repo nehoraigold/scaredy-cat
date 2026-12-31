@@ -1,7 +1,7 @@
 import 'dart:ui';
 
-/// The sizes of the timer's next-scare details, what makes room for them, and
-/// the jump scare marks and the knob on its ring.
+/// The sizes of the timer's next-scare details, what makes room for them, the
+/// jump scare marks and the knob on its ring, and its skip arrows.
 /// Apart from `AppSizes` only to keep that file within the size limit.
 abstract final class AppTimerLayout {
   /// The box for the next scare's icon and word inside the ring. Fixed: it
@@ -17,13 +17,6 @@ abstract final class AppTimerLayout {
   /// How far the title grows with the text size under [shortHeight], so the
   /// description keeps its room.
   static const double shortTitleMaxTextScale = 1;
-
-  /// Under this height inside the safe areas, the adjust-time buttons stay in
-  /// one row at large text, so the description has room to show.
-  static const double oneRowHeight = 624;
-
-  /// The narrowest an adjust-time button gets before that row wraps.
-  static const double oneRowButtonMinWidth = 48;
 
   /// The fade over the bottom edge while there's more to scroll to.
   static const double detailsFade = 32;
@@ -46,4 +39,10 @@ abstract final class AppTimerLayout {
   /// How far a finger may stray before the grab. Less than Flutter's own
   /// allowance, which would let a slow swipe across the knob grab it.
   static const double knobSlop = 8;
+
+  /// A skip arrow's round tap target, the arrow itself, and the box in the
+  /// arrow that its number stays inside, centered on the arc.
+  static const double skipButton = 88;
+  static const double skipGlyph = 64;
+  static const Rect skipNumber = Rect.fromLTWH(16, 18, 32, 32);
 }

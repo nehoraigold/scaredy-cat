@@ -1,8 +1,11 @@
+import 'dart:ui';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/domain/jump_scares/jump_scare_type.dart';
 import 'package:scaredy_cat/ui/components/playback_control.dart';
 import 'package:scaredy_cat/ui/components/timer_ring.dart';
 import 'package:scaredy_cat/ui/formatting/playback_phase_label.dart';
+import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
 import '../app_harness.dart';
 import '../screens/movie_timer_harness.dart';
@@ -91,22 +94,19 @@ void main() {
     });
   }
 
-  for (final (title, bars, side) in [
-    (_oneLineTitle, false, 320),
-    (_twoLineTitle, false, 298),
-    (_oneLineTitle, true, 260),
-    (_twoLineTitle, true, 260),
-  ]) {
-    testWidgets('#460 AC-12: "$title" with ${bars ? 'both' : 'no'} bars has '
-        'a $side ring', (tester) async {
-      await _play(tester, title: title, bars: bars);
+  for (final bars in [false, true]) {
+    for (final title in [_oneLineTitle, _twoLineTitle]) {
+      testWidgets('#460 AC-12: "$title" with ${bars ? 'both' : 'no'} bars has '
+          'a ring as wide as the screen allows', (tester) async {
+        await _play(tester, title: title, bars: bars);
 
-      final ring = tester.getRect(find.byType(TimerRing));
-      expect(ring.width, closeTo(side, 1));
-      expect(ring.height, ring.width);
-      if (side == 320) {
-        expect(ring.top - tester.getRect(dialArea).top, closeTo(28, 1));
-      }
-    });
+        final ring = tester.getRect(find.byType(TimerRing));
+        expect(ring.size, const Size.square(320));
+        expect(
+          ring.top - tester.getRect(dialArea).top,
+          greaterThanOrEqualTo(AppSpacing.md),
+        );
+      });
+    }
   }
 }

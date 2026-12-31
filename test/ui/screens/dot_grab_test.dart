@@ -151,7 +151,7 @@ void main() {
     }
   });
 
-  for (final size in const [Size(320, 480), Size(360, 568)]) {
+  for (final size in const [Size(320, 400), Size(360, 488)]) {
     testWidgets('#404 AC-3: at $size the circle at 12 o\'clock moves down to '
         'stay whole', (tester) async {
       await startOnPhone(tester, Duration.zero, size: size);
@@ -190,7 +190,7 @@ void main() {
   testWidgets('#404 AC-5: on a dial that is scrolled down, a hold drags '
       'without scrolling and a quick swipe scrolls', (tester) async {
     final app = await startOnPhone(tester, minutes(49));
-    useSurface(tester, const Size(320, 480));
+    useSurface(tester, const Size(320, 400));
     await tester.pumpAndSettle();
     final scroll = topBlockPosition(tester);
     scroll.jumpTo(scroll.maxScrollExtent / 2);

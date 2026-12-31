@@ -4,6 +4,7 @@ import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 
 import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
+import '../timer_harness.dart';
 import '../watch_movie.dart';
 import 'golden_scare_description.dart';
 import 'golden_test_case.dart';
@@ -26,21 +27,38 @@ Future<void> _playTo(WidgetTester tester, Duration elapsed) async {
 
 void main() {
   testGolden(
-    '#109 AC-13: at 0:00 the minus buttons are disabled',
+    '#505 AC-30: playing on a 360×640 phone',
+    goldenFile: 'goldens/movie_screen_adjust_playing.png',
+    subject: _screen,
+    pumpState: (tester) => _playTo(tester, seconds(23)),
+  );
+
+  testGolden(
+    '#505 AC-30: paused on a 360×640 phone',
+    goldenFile: 'goldens/movie_screen_adjust_paused.png',
+    subject: _screen,
+    pumpState: (tester) async {
+      await _playTo(tester, seconds(23));
+      await tapPlaybackControl(tester);
+    },
+  );
+
+  testGolden(
+    '#109 AC-13, #505 AC-30: at 0:00 the back arrow is disabled',
     goldenFile: 'goldens/movie_screen_adjust_at_start.png',
     subject: _screen,
     pumpState: (tester) => _playTo(tester, Duration.zero),
   );
 
   testGolden(
-    '#109 AC-13: at the end the plus buttons are disabled',
+    '#109 AC-13, #505 AC-30: at the end the forward arrow is disabled',
     goldenFile: 'goldens/movie_screen_adjust_at_end.png',
     subject: _screen,
     pumpState: (tester) => _playTo(tester, seconds(65)),
   );
 
   testGolden(
-    '#109 AC-13: 320 wide, the labels are not clipped',
+    '#109 AC-13, #505 AC-30: 320 wide, the arrows are not clipped',
     goldenFile: 'goldens/movie_screen_adjust_narrow.png',
     subject: _screen,
     surface: const Size(320, 640),

@@ -24,18 +24,10 @@ import 'package:scaredy_cat/ui/theme/app_timer_layout.dart';
 /// While the viewer drags the dot, all of it shows the dragged time. A part
 /// that [visibility] hides is never built, so screen readers can't reach it.
 class MovieTimerDial extends StatefulWidget {
-  const MovieTimerDial(
-    this.playback, {
-    required this.visibility,
-    required this.isCompact,
-    super.key,
-  });
+  const MovieTimerDial(this.playback, {required this.visibility, super.key});
 
   final PlaybackController playback;
   final TimerVisibility visibility;
-
-  /// Whether the screen is short, so the ring may sit closer to the header.
-  final bool isCompact;
 
   /// Beside everything on the timer but the dial itself, whose dot has a halo
   /// and a grab circle that reach into the sides.
@@ -64,7 +56,6 @@ class _MovieTimerDialState extends State<MovieTimerDial> {
           detailsHeight: NextScareDetails.heightKept(
             MediaQuery.textScalerOf(context),
           ),
-          leastAbove: widget.isCompact ? AppSpacing.sm : AppSpacing.md,
         );
         return ContentBelowBuilder(
           overlay: _fade,

@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/ui/theme/app_color_scheme.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
+import 'package:scaredy_cat/ui/theme/app_timer_layout.dart';
 
 import '../../architecture/source_file.dart';
 import '../theme/contrast_ratio.dart';
@@ -13,7 +14,7 @@ Iterable<SourceFile> _components() =>
 void main() {
   test('AC-20: the new sizes stay at or above the spec tap targets', () {
     expect(AppSizes.actionButton, greaterThanOrEqualTo(56));
-    expect(AppSizes.adjustTimeButtonHeight, greaterThanOrEqualTo(56));
+    expect(AppTimerLayout.skipButton, greaterThanOrEqualTo(56));
     expect(AppSizes.playbackControl, greaterThanOrEqualTo(72));
   });
 

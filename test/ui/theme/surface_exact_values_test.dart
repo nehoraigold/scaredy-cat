@@ -82,7 +82,6 @@ void main() {
     expect(AppSizes.actionButton, 58);
     expect(AppSizes.buttonIcon, 20);
     expect(AppSizes.hairline, 1);
-    expect(AppSizes.adjustTimeButtonHeight, 56);
     expect(AppSpacing.headerGap, 14);
     expect(AppSpacing.titleVertical, 7);
     expect(AppSpacing.detailTop, 2);

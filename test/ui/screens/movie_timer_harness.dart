@@ -12,7 +12,9 @@ import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import '../app_harness.dart';
 
 const phone = Size(360, 640);
-const shortPhone = Size(360, 480);
+
+/// Too short for the ring and what's under it at 2x text.
+const shortPhone = Size(360, 400);
 const landscapePhone = Size(640, 360);
 
 /// Makes the test view [size] in logical pixels, at [pixelRatio] and with text
@@ -110,7 +112,7 @@ void expectRingAndControlsShow(WidgetTester tester) {
   expectFullyOnScreen(tester, bottomBlock);
 }
 
-/// The timer's pinned bottom block: the adjust row and play/pause.
+/// The timer's pinned bottom block: play/pause between the skip arrows.
 final bottomBlock = find.byType(MovieTimerControls);
 
 ScrollPosition topBlockPosition(WidgetTester tester) =>
