@@ -4,24 +4,29 @@ Part of the [design system](../../DESIGN.md), which has the rules for every scre
 
 - **Timer (playing, paused, finished):** on `timerBackground`, padded `headerTop` below the top safe area, `screenEdge` at the sides and `timerBottom` above the bottom safe area.
   The `ScreenHeader` is pinned at the top and the bottom block at the bottom; they never scroll, at any text size.
-  Between them, `MovieTimerDial` holds the ring, centered with at least `md` above and below, and the next scare's details in the space under it.
-  The `TimerRing` is as large as fits up to `timerRing`: a `timerRingStroke` track in `AppTimerColors.track` at `timerRingRadius`, the `timerRing` gradient arc clockwise from 12 o'clock with round caps (none at 0%), and a `timerDotRadius` dot at its tip, `dot` orange, or `dotImminent` lilac while the countdown is imminent.
-  A smaller ring scales its radius, stroke, dot and readout box together, like an SVG view box; below `timerRingMin` it stops shrinking, and only that space scrolls: the ring together with what's under it.
+  Between them, `MovieTimerDial` holds the ring, with the next scare's type inside it and its description in the space under it.
+  The ring is centered and as large as fits up to `timerRing`, while leaving `md` above it and, below it, room for `descriptionLines` lines of description at the user's text size with `xs` above and below.
+  On a small screen it gets smaller, and moves up from the center, only as far as that needs.
+  Its size and place depend only on the screen and the text size, never on the scare or the Spoiler-free setting, so it doesn't move mid-movie or hint at a hidden description.
+  The `TimerRing` has a `timerRingStroke` track in `AppTimerColors.track` at `timerRingRadius`, the `timerRing` gradient arc clockwise from 12 o'clock with round caps (none at 0%), and a `timerDotRadius` dot at its tip, `dot` orange, or `dotImminent` lilac while the countdown is imminent.
+  A smaller ring scales its radius, stroke, dot and readout box together, like an SVG view box; at `timerRingMin` it stops shrinking, the space above it gives way when that alone makes it fit, and otherwise only that space scrolls: the ring together with what's under it.
   Inside, centered in the `timerReadout` box, the readout (system-font text in `AppTimerTypography`), with no gaps except around the finished check: the label in `timerLabel` (`onSurfaceVariant`, sentence case: "Next scare in" ("Next major scare in" under Major only), "Paused", "No more warnings", "The movie is over"; "Jump scare now" in `error` at w600), the time to the next scare in `countdown` (`mm:ss`) or `countdownLong` (`h:mm:ss`), white or `error`, and the `ElapsedLine` ("Elapsed " in `elapsed` `onSurfaceVariant`, then the `h:mm:ss` time in w600 white with tabular figures).
   The label and elapsed line stay one line each and the number gives up height first, all scaling down rather than clipping, so at large text on a small ring they may render below the text scale.
   Screen readers hear the ring as "Movie progress" with its percent.
-  **Under the ring,** `NextScareDetails` shows the scare the countdown runs to, while playing, paused and on "Jump scare now".
-  First its type, in both spoiler-free modes: the glyph at `timerScareIcon`, the outline for minor and the filled one for major (see Icons in the design system), and `sm` beside it the word "Minor" or "Major" in `scareTime` and `onSurface`.
-  An unknown type shows neither.
-  Then, only with spoiler-free off, its description on a new line, `xs` lower and centered between the `screenEdge`s, in `AppTimerTypography.scareDescription` and `AppSurfaceColors.scareDescription`.
+  **The next scare's details** are those of the scare the countdown runs to, and show while playing, paused and on "Jump scare now".
+  Its type is inside the ring, in both spoiler-free modes: `TimerScareType`, a `typeBox` centered horizontally, `xs` above the readout box.
+  It holds the glyph at `timerScareIcon`, the outline for minor and the filled one for major (see Icons in the design system), and `sm` beside it the word "Minor" or "Major" in `scareTime` and `onSurface`.
+  The box doesn't scale with the ring or the text; what's in it scales down rather than clip, so at large text it renders below the text scale.
+  An unknown type shows nothing, and the readout never moves for the type.
+  Its description is under the ring, only with spoiler-free off: `NextScareDetails`, centered between the `screenEdge`s and between the ring and the bottom block with at least `xs` above and below, in `AppTimerTypography.scareDescription` and `AppSurfaceColors.scareDescription`.
   A blank description is left out.
-  What shows is one block, centered between the ring and the bottom block with at least `xs` above and below.
-  It never moves or shrinks the ring, whose size and place depend only on the screen and the text size, not on the scare or the Spoiler-free setting.
-  On a small screen or at large text the block may not fit under the ring; it then starts `xs` below the ring, and the two scroll together.
-  Nothing shows under the ring on "No more warnings" or once the movie is over.
-  Both parts change as cuts, and a change of the Spoiler-free setting applies to a running timer at once.
-  Screen readers hear "Minor scare" or "Major scare", then the description, after the readout; neither is announced when it changes, and a hidden description is not in the semantics tree.
-  The title keeps at most 2 lines, ellipsized, and from `largeTextScale` text 1 line.
+  A description too long for the space under the ring starts `xs` below the ring, and the two scroll together.
+  While there's content below the bottom edge of that space, a `detailsFade` high `BottomFade` covers the edge; it's gone once scrolled to the end, takes no touches and has no semantics.
+  "No more warnings" and the finished state show no type and no description.
+  The type, the description and the fade change as cuts, and a change of the Spoiler-free setting applies to a running timer at once.
+  Screen readers hear the ring's progress, "Minor scare" or "Major scare", the label, the countdown, the elapsed time, then the description; the type and the description aren't announced when they change, and a hidden description is not in the semantics tree.
+  `typeBox`, `descriptionLines`, `shortHeight` and `detailsFade` are in `AppTimerLayout`.
+  The title keeps at most 2 lines, ellipsized, and 1 line from `largeTextScale` text or when the height inside the safe areas is under `shortHeight`.
   The bottom block is `AdjustTimeRow`, an `lg` gap and the round `PlaybackControl`, within thumb reach: an 88 `playbackControl` circle, a `RaisedSurface` with the `primaryButton` gradient and `AppElevation.button`, and the white Pause or Play glyph at `playbackControlIcon`.
   `AdjustTimeRow` holds four `AdjustTimeButton`s (−30 s, −15 s, +15 s, +30 s, with the U+2212 minus): plain `GlassSurface` capsules at least `adjustTimeButtonHeight` high, `adjustLabel` labels in white, `sm` gaps, wrapping to two rows of two at large text.
   Minus buttons are disabled at 0:00.

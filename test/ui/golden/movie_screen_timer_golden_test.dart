@@ -57,8 +57,8 @@ Future<void> _playTo(
 /// `timer_mockup_compare_golden_test.dart`.
 void main() {
   testGolden(
-    '#105 AC-6, #202 AC-15, #108 AC-32: playing, the ring runs to the '
-    'runtime, with the minor type and the description under it',
+    '#105 AC-6, #202 AC-15, #108 AC-32, #460 AC-29: playing, the ring runs '
+    'to the runtime, with the minor type in it and the description under it',
     goldenFile: 'goldens/movie_screen_playing.png',
     surface: mockupPhone,
     subject: _screen,

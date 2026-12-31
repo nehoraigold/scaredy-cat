@@ -7,6 +7,8 @@ import 'package:scaredy_cat/domain/movie.dart';
 import 'package:scaredy_cat/ui/components/glyph_icon.dart';
 import 'package:scaredy_cat/ui/components/jump_scare_type_style.dart';
 import 'package:scaredy_cat/ui/components/next_scare_details.dart';
+import 'package:scaredy_cat/ui/components/timer_scare_type.dart';
+import 'package:scaredy_cat/ui/screens/movie_screen/movie_timer_dial.dart';
 
 import '../../fakes/movie_builder.dart';
 import '../../fakes/scare_at.dart';
@@ -30,10 +32,16 @@ Movie threeScares({String first = doorSlams}) => movieOfScares([
   (90, somethingMoves, JumpScareType.unknown),
 ]);
 
+/// Two lines in the wide test font, on every surface.
+const twoLines = 'Door slams\nupstairs';
+
 /// A 3:00 long movie with a scare at each second, described and typed. Its
 /// title is short, so it stays on one line in the wide test font.
-Movie movieOfScares(List<(int, String, JumpScareType)> scares) => buildMovie(
-  title: 'Boo',
+Movie movieOfScares(
+  List<(int, String, JumpScareType)> scares, {
+  String title = 'Boo',
+}) => buildMovie(
+  title: title,
   runtime: seconds(180),
   jumpScares: [
     for (final (second, description, type) in scares)
@@ -72,21 +80,29 @@ Future<void> tickToSecond(
   await tester.pumpAndSettle();
 }
 
-/// [matching] under the timer ring.
-Finder inDetails(Finder matching) =>
-    find.descendant(of: find.byType(NextScareDetails), matching: matching);
+/// Every icon on the dial while the movie isn't finished: the next scare's
+/// type, wherever it is.
+final typeIcon = find.descendant(
+  of: find.byType(MovieTimerDial),
+  matching: find.byType(GlyphIcon),
+);
 
-final detailsIcon = inDetails(find.byType(GlyphIcon));
+List<String?> _textsIn(WidgetTester tester, Type part) => [
+  for (final text in tester.widgetList<Text>(
+    find.descendant(of: find.byType(part), matching: find.byType(Text)),
+  ))
+    text.data,
+];
 
-/// Checks that exactly the given parts are under the ring: the icon of type
-/// [icon] in its own color with its word, and [description]. Null means that
-/// part isn't built at all.
+/// Checks that exactly the given parts show: inside the ring the icon of type
+/// [icon] in its own color with its word, and under it [description]. Null
+/// means that part isn't built at all.
 void expectDetails(
   WidgetTester tester, {
   required JumpScareType? icon,
   required String? description,
 }) {
-  final icons = tester.widgetList<GlyphIcon>(detailsIcon);
+  final icons = tester.widgetList<GlyphIcon>(typeIcon);
   expect(
     [for (final drawn in icons) (drawn.glyph, drawn.color)],
     [
@@ -94,13 +110,20 @@ void expectDetails(
         (
           JumpScareTypeStyle.of(icon).glyph,
           JumpScareTypeStyle.of(icon)
-              .color(Theme.of(tester.element(detailsIcon)).colorScheme),
+              .color(Theme.of(tester.element(typeIcon)).colorScheme),
         ),
     ],
   );
-  final texts = tester.widgetList<Text>(inDetails(find.byType(Text)));
+  expect(_textsIn(tester, TimerScareType), [
+    if (icon != null) JumpScareTypeStyle.of(icon).label,
+  ]);
+  expect(_textsIn(tester, NextScareDetails), [?description]);
   expect(
-    [for (final text in texts) text.data],
-    [if (icon != null) JumpScareTypeStyle.of(icon).label, ?description],
+    find.byType(NextScareDetails),
+    description == null ? findsNothing : findsOneWidget,
   );
 }
+
+/// Checks that nothing shows about a next scare, in the ring or under it.
+void expectNoDetails(WidgetTester tester) =>
+    expectDetails(tester, icon: null, description: null);

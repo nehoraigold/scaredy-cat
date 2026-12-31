@@ -59,6 +59,13 @@ void main() {
     });
   }
 
+  testWidgets('#460: BottomFade(height:) is that tall at the bottom edge, '
+      'whatever the padding', (tester) async {
+    await _pumpFade(tester, const BottomFade(height: 32), bottomPadding: 120);
+
+    expect(tester.getRect(_paint), const Rect.fromLTWH(0, 608, 360, 32));
+  });
+
   for (final (padding, below, height) in const [
     (60.0, 0.0, 60.0),
     (60.0, 50.0, 110.0),

@@ -53,6 +53,37 @@ void main() {
     expect(readout.center, ring.center);
   });
 
+  for (final side in [240.0, 350.0]) {
+    testWidgets('#460: on a ring of $side what is above the readout keeps '
+        'its size, xs over the readout box, which stays in place', (
+      tester,
+    ) async {
+      const above = SizedBox(key: Key('above'), width: 112, height: 32);
+      final readouts = <Rect>{};
+      for (final aboveReadout in [null, above]) {
+        await pumpComponent(
+          tester,
+          SizedBox.square(
+            dimension: side,
+            child: TimerRing(
+              progress: 0.5,
+              isImminent: false,
+              aboveReadout: aboveReadout,
+              child: const SizedBox.expand(key: Key('readout')),
+            ),
+          ),
+        );
+        readouts.add(tester.getRect(find.byKey(const Key('readout'))));
+      }
+
+      final rect = tester.getRect(find.byKey(const Key('above')));
+      expect(readouts, hasLength(1));
+      expect(rect.size, const Size(112, 32));
+      expect(rect.center.dx, moreOrLessEquals(readouts.single.center.dx));
+      expect(readouts.single.top - rect.bottom, moreOrLessEquals(4));
+    });
+  }
+
   testWidgets('AC-43, AC-44: the ring draws no markers and never animates', (
     tester,
   ) async {

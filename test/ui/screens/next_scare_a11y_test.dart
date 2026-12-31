@@ -1,17 +1,28 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:scaredy_cat/ui/components/timer_ring.dart';
+import 'package:scaredy_cat/ui/formatting/playback_phase_label.dart';
 
 import '../record_platform_messages.dart';
 import 'next_scare_harness.dart';
 
-/// What a screen reader reads on the screen, in its order.
-List<String> _heard(WidgetTester tester) => [
-  for (final node in tester.semantics.simulatedAccessibilityTraversal())
-    node.label,
-];
+const _firstControl = 'Back 30 seconds';
+
+/// What a screen reader reads between the header and the controls, in its
+/// order.
+List<String> _heardOnDial(WidgetTester tester) {
+  final heard = [
+    for (final node in tester.semantics.simulatedAccessibilityTraversal())
+      node.label,
+  ];
+  return heard.sublist(
+    heard.indexOf(TimerRing.semanticsLabel),
+    heard.indexOf(_firstControl),
+  );
+}
 
 void main() {
-  testWidgets('#108 AC-27: off, the type is heard after the readout and '
-      'before the description', (tester) async {
+  testWidgets('#108 AC-27, #460 AC-26: off, the ring is heard first, then '
+      'the type, the readout and the description', (tester) async {
     final semantics = tester.ensureSemantics();
     final app = await startTimerAt(tester, 10);
 
@@ -20,28 +31,37 @@ void main() {
       (40, 'Major scare', ghostInMirror),
     ]) {
       await tickToSecond(tester, app, second);
-      final heard = _heard(tester);
-      final elapsed = heard.indexOf('Elapsed 0:00:$second');
 
-      expect(elapsed, isNonNegative);
-      expect(heard.sublist(elapsed + 1, elapsed + 3), [type, description]);
+      expect(_heardOnDial(tester), [
+        TimerRing.semanticsLabel,
+        type,
+        PlaybackPhaseLabel.next,
+        '20 seconds to the next scare',
+        'Elapsed 0:00:$second',
+        description,
+      ]);
     }
     semantics.dispose();
   });
 
-  testWidgets('#108 AC-27: on, only the type is in the semantics tree', (
-    tester,
-  ) async {
+  testWidgets('#108 AC-27, #460 AC-26: on, the same is heard without the '
+      'description, which is nowhere in the tree', (tester) async {
     final semantics = tester.ensureSemantics();
     await startTimerAt(tester, 10, spoilerFree: true);
 
-    expect(_heard(tester), contains('Minor scare'));
+    expect(_heardOnDial(tester), [
+      TimerRing.semanticsLabel,
+      'Minor scare',
+      PlaybackPhaseLabel.next,
+      '20 seconds to the next scare',
+      'Elapsed 0:00:10',
+    ]);
     expect(find.semantics.byLabel(RegExp(doorSlams)), findsNothing);
     expect(find.text(doorSlams, skipOffstage: false), findsNothing);
     semantics.dispose();
   });
 
-  testWidgets('#108 AC-28: a new next scare is never announced', (
+  testWidgets('#108 AC-28, #460 AC-27: a new next scare is never announced', (
     tester,
   ) async {
     final semantics = tester.ensureSemantics();

@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/application/movie_selection.dart';
 import 'package:scaredy_cat/application/playback_controller.dart';
 import 'package:scaredy_cat/application/preferred_scare_warnings.dart';
+import 'package:scaredy_cat/domain/jump_scare_type.dart';
 import 'package:scaredy_cat/domain/scare_filter.dart';
 import 'package:scaredy_cat/domain/timer_visibility.dart';
 import 'package:scaredy_cat/ui/formatting/playback_phase_label.dart';
@@ -21,11 +22,13 @@ const _noCountdown = TimerVisibility(
   showsDescription: true,
 );
 
-/// The dial alone over a running [threeScares], with the clock that moves it.
+/// The dial alone over a running [threeScares], whose first scare is
+/// described by [first], with the clock that moves it.
 Future<FakePlaybackClock> _pumpDial(
   WidgetTester tester,
-  TimerVisibility visibility,
-) async {
+  TimerVisibility visibility, {
+  String first = doorSlams,
+}) async {
   final selection = MovieSelection();
   addTearDown(selection.dispose);
   final clock = FakePlaybackClock();
@@ -39,7 +42,7 @@ Future<FakePlaybackClock> _pumpDial(
     ),
   );
   addTearDown(playback.dispose);
-  selection.select(threeScares());
+  selection.select(threeScares(first: first));
   playback.start();
   await pumpComponent(
     tester,
@@ -52,6 +55,38 @@ Future<FakePlaybackClock> _pumpDial(
 }
 
 void main() {
+  for (final type in [true, false]) {
+    for (final description in [true, false]) {
+      testWidgets('#108 AC-3: type $type and description $description: only '
+          'those are built', (tester) async {
+        await _pumpDial(
+          tester,
+          TimerVisibility(
+            showsCountdown: true,
+            showsIntensity: type,
+            showsDescription: description,
+          ),
+        );
+
+        expectDetails(
+          tester,
+          icon: type ? JumpScareType.minor : null,
+          description: description ? doorSlams : null,
+        );
+      });
+    }
+  }
+
+  for (final blank in ['', '  \n']) {
+    testWidgets('#108 AC-9: a blank description builds no text', (
+      tester,
+    ) async {
+      await _pumpDial(tester, _noCountdown, first: blank);
+
+      expectDetails(tester, icon: JumpScareType.minor, description: null);
+    });
+  }
+
   testWidgets('#108 AC-4: without the countdown, neither the number nor its '
       'words show, and the rest of the ring is as before', (tester) async {
     final semantics = tester.ensureSemantics();

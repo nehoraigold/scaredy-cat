@@ -119,7 +119,7 @@ abstract final class AppSizes {
   /// Below this, the timer ring stops shrinking and the space scrolls.
   static const double timerRingMin = 240;
 
-  /// The next jump scare's icon under the timer ring.
+  /// The next jump scare's icon inside the timer ring.
   static const double timerScareIcon = 32;
 
   /// The pull-to-refresh arrow, how far a pull arms it, and the space the
