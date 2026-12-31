@@ -52,13 +52,18 @@ When unsure, ask. A mockup approved as part of other work doesn't count as appro
 
 1. **The designer asks.** It posts the spec with mockups, then `**[Designer] Needs human:** Do you approve this design?`, and adds `needs-human`. The issue **stays in `needs-design`**.
 2. **The owner can run `/design`,** which turns the design into a Claude Artifact and links it on the issue in a `**[Designer] Artifact**` comment, with the same version's images and source. The Artifact is private to the owner, so agents use the images and source. CI can't publish Artifacts, so this runs on the owner's Mac.
-3. **The owner replies.** If the whole reply is "Approved", `agent-resume.yml` adds `design-signed-off` and moves the issue to `needs-tech-plan`. Any other reply goes to the designer, who revises the design and asks again. The owner can also approve inside a `/design` session.
+3. **The owner replies.**
+   - **"Approved" alone:** `agent-resume.yml` adds `design-signed-off` and moves the issue to `needs-tech-plan`.
+   - **Approved with comments** (the reply says "approve" or "approved", not negated, plus more, such as "A, approved" or "Approved, but make it smaller"): `agent-resume.yml` adds `design-signed-off-with-changes` and the issue stays in `needs-design`. The designer applies the comments, lists them in a new spec, and hands off to `needs-tech-plan` without asking again.
+   - **Anything else:** the designer revises the design and asks again.
+
+   The owner can also approve inside a `/design` session.
 
 **The approved design** is the latest `**[Designer] Artifact**` comment, or the latest spec if that's newer. Where an Artifact comment differs from the spec, the Artifact comment wins.
 
 **Minor changes** don't wait: the designer gives the reason in the spec, adds `design-minor` and hands off.
 
-**The automation enforces this.** `agent.yml` won't start a later stage on an issue that went through `needs-design` unless `design-signed-off` or `design-minor` was added since. It accepts `design-signed-off` only from the owner or `agent-resume.yml`, and sends anything else back to `needs-design` with `needs-human`. An issue that returns to `needs-design` needs a new approval.
+**The automation enforces this.** `agent.yml` won't start a later stage on an issue that went through `needs-design` unless `design-signed-off`, `design-signed-off-with-changes` or `design-minor` was added since. It accepts the two sign-off labels only from the owner or `agent-resume.yml`, and any later owner reply replaces an approval with changes, and sends anything else back to `needs-design` with `needs-human`. An issue that returns to `needs-design` needs a new approval.
 
 ### Merge conflicts
 

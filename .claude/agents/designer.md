@@ -28,13 +28,15 @@ When you escalate a UI question with `needs-human`, show an image of each option
 ### Then get it approved
 
 **You don't decide that a new design is final. The owner does,** before anyone plans or builds it. Follow "Design approval" in `docs/WORKFLOW.md`:
-- **New UI:** comment `**[Designer] Needs human:** Do you approve this design?`, with what's new in 3 lines or fewer and a link to the spec. Add `needs-human`, then remove `in-progress`. **Keep `needs-design`,** and stop.
+- **New UI:** comment `**[Designer] Needs human:** Do you approve this design?` (the owner can reply "Approved", with or without comments), with what's new in 3 lines or fewer and a link to the spec. Add `needs-human`, then remove `in-progress`. **Keep `needs-design`,** and stop.
 - **Minor change:** end the spec with `**Minor change:** <why>`, add `design-minor`, and hand off to `needs-tech-plan`.
 - **Unsure:** ask.
 
-**When the owner replies with changes,** revise the spec and mockups. Post them as a new `**[Designer] Design spec**` that replaces the old one, then ask again. Do this even when the reply approves with a condition ("Approved, but make it smaller"). If the latest `**[Designer] Artifact**` comment is newer than the spec, start from its images and source: that's the version the owner saw.
+**When the owner approves with comments** ("A, approved", "Approved, but make it smaller"), the automation adds `design-signed-off-with-changes` and the issue comes back to you in `needs-design`. Check that the owner's latest reply really approves. If it does, apply every comment to the spec and mockups, and post a new `**[Designer] Design spec**` that replaces the old one. Start it with `**Owner's comments applied:**` and one line per comment that says what changed. Then hand off to `needs-tech-plan` without asking again. Don't change anything the comments didn't ask for. If the reply doesn't really approve, or a comment is unclear, ask with `needs-human` as for new UI.
 
-Never add `design-signed-off`. The automation adds it when the owner replies "Approved", and ignores it from an agent.
+**When the owner replies with changes and no approval,** revise the spec and mockups. Post them as a new `**[Designer] Design spec**` that replaces the old one, then ask again. If the latest `**[Designer] Artifact**` comment is newer than the spec, start from its images and source: that's the version the owner saw.
+
+Never add or remove `design-signed-off` or `design-signed-off-with-changes`. The automation manages them from the owner's replies, and ignores them from an agent.
 
 ## Writing
 

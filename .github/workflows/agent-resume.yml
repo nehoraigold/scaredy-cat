@@ -4,6 +4,8 @@ name: Agent resume
 # so the reply alone resumes the work. The owner's delegate account (see "Trust boundary" in CLAUDE.md)
 # can do the same on issues, but not on PRs: clearing needs-human there resets the review-round cap.
 # If the issue is in needs-design and the whole reply is "Approved", the design is signed off and goes to the architect.
+# A reply that approves and adds comments ("A, approved", "Approved, but make it smaller") signs it off with changes:
+# it stays in needs-design so the designer applies the comments, then hands off without asking again.
 # Any other reply leaves it in needs-design, so the designer revises it and asks again.
 # An issue with no stage label goes to needs-triage, because the pipeline can't see an issue without one.
 
@@ -38,16 +40,27 @@ jobs:
         env:
           REPLY: ${{ github.event.comment.body }}
         run: |
-          answer=$(tr -d '[:space:].!' <<< "$REPLY" | tr '[:upper:]' '[:lower:]')
-          if [[ "$answer" != "approved" ]]; then
-            echo "Not a plain approval, so the designer reads the reply."
+          edit_issue() { gh issue edit "$NUMBER" --repo "$GITHUB_REPOSITORY" "$@"; }
+          lower=$(tr '[:upper:]' '[:lower:]' <<< "$REPLY")
+          # A later reply replaces an earlier approval with changes. Removed by this workflow, so agent.yml revokes it.
+          edit_issue --remove-label design-signed-off-with-changes
+
+          if [[ "$(tr -d '[:space:].!' <<< "$lower")" == "approved" ]]; then
+            edit_issue --remove-label design-signed-off
+            edit_issue --add-label design-signed-off
+            edit_issue --remove-label needs-design
+            edit_issue --add-label needs-tech-plan
             exit 0
           fi
-          edit_issue() { gh issue edit "$NUMBER" --repo "$GITHUB_REPOSITORY" "$@"; }
-          edit_issue --remove-label design-signed-off
-          edit_issue --add-label design-signed-off
-          edit_issue --remove-label needs-design
-          edit_issue --add-label needs-tech-plan
+
+          # "Not approved" and "can't approve" aren't approvals. The designer also checks the reply before acting on it.
+          if grep -qE '(^|[^a-z])approved?([^a-z]|$)' <<< "$lower" &&
+            ! grep -qE "(not|no|n't|n’t|never)([[:space:]]+(yet|really|quite))?[[:space:]]+approved?([^a-z]|$)" <<< "$lower"; then
+            echo "Approved with comments, so the designer applies them and hands off."
+            edit_issue --add-label design-signed-off-with-changes
+            exit 0
+          fi
+          echo "Not an approval, so the designer reads the reply."
 
       # Also runs before the escalation is cleared. An issue with an open PR continues on the PR, not in a stage.
       - name: Route an issue that has no stage

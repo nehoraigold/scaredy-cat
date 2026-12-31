@@ -64,7 +64,7 @@ Post one comment. **The header matters:** `agent-resume.yml` would read a commen
 ```
 **[Designer] Artifact**
 
-[Open the design](<artifact url>) (only the owner can open it). Reply "Approved", or say what to change.
+[Open the design](<artifact url>) (only the owner can open it). Reply "Approved" (comments to apply are fine), or say what to change.
 
 **Changes from the spec:** <one line each, or "none">
 
@@ -89,7 +89,9 @@ When the owner clearly approves **the version you last linked**, in this session
    gh issue edit <N> --add-label needs-tech-plan
    ```
 
-Never add `design-signed-off` for any other reason. "Looks good, but…" is a change request, not an approval.
+If the owner approves with comments in this session, apply them to the canvas and repeat steps 3 and 4, then move the issue on as above. List the applied comments in the approval comment.
+
+Never add `design-signed-off` for any other reason. "Looks good, but…" with no approval is a change request.
 
 ## 6. Report
 
