@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:scaredy_cat/domain/content_label.dart';
 
 import 'movie_builder.dart';
 import 'scare_at.dart';
@@ -13,6 +14,7 @@ void main() {
     expect(movie.director, isNull);
     expect(movie.year, isNull);
     expect(movie.runtime, isNull);
+    expect(movie.contentLabels, isEmpty);
   });
 
   test('AC-1: each named field passes through', () {
@@ -23,12 +25,14 @@ void main() {
       director: 'Steven Spielberg',
       year: '1975',
       runtime: const Duration(minutes: 124),
+      contentLabels: {ContentLabel.gore},
     );
 
     expect(movie.jumpScares, scares);
     expect(movie.director, 'Steven Spielberg');
     expect(movie.year, '1975');
     expect(movie.runtime, const Duration(minutes: 124));
+    expect(movie.contentLabels, {ContentLabel.gore});
   });
 
   test('AC-1: an explicit id overrides the title-derived one', () {
