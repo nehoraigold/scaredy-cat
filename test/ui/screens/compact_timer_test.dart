@@ -1,10 +1,11 @@
-import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/domain/jump_scares/jump_scare_type.dart';
 import 'package:scaredy_cat/ui/components/adjust_time_row.dart';
 
 import '../../fakes/scare_at.dart';
 import '../components/adjust_time_row_finders.dart';
+import '../drawn_text.dart';
 import '../record_platform_messages.dart';
 import 'compact_timer_harness.dart';
 import 'movie_timer_harness.dart';
@@ -20,14 +21,6 @@ const _spoken = [
 
 /// More than one line of the wide test font.
 const _longTitle = 'The Texas Chainsaw Massacre';
-
-int _titleLines(WidgetTester tester) {
-  final title = tester.renderObject<RenderParagraph>(find.text(_longTitle));
-  final boxes = title.getBoxesForSelection(
-    const TextSelection(baseOffset: 0, extentOffset: _longTitle.length),
-  );
-  return {for (final box in boxes) box.top}.length;
-}
 
 // The cases that depend on what fits are in test/ui/golden/compact_timer_*,
 // for the real fonts.
@@ -80,7 +73,7 @@ void main() {
     await showOn(tester, const Size(360, 610), textScale: 1);
 
     expect(adjustRowCount(tester), 1);
-    expect(_titleLines(tester), 2);
+    expect(lineCount(drawnTitle()), 2);
   });
 
   testWidgets('#476 AC-15: in one row at 2x, each quick tap moves the time by '

@@ -1,10 +1,9 @@
-import 'dart:async';
-
 import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
 import 'package:scaredy_cat/application/device/screen_wake_keeper.dart';
 import 'package:scaredy_cat/application/playback/playback_controller.dart';
 import 'package:scaredy_cat/application/settings/keep_screen_on_preference.dart';
+import 'package:scaredy_cat/composition_root/setting_provider.dart';
 import 'package:scaredy_cat/domain/device/app_visibility.dart';
 import 'package:scaredy_cat/domain/device/screen_wake_lock.dart';
 import 'package:scaredy_cat/domain/storage/preference_store.dart';
@@ -17,13 +16,7 @@ abstract final class KeepScreenOnProviders {
     required ScreenWakeLock wakeLock,
     required AppVisibility Function() createAppVisibility,
   }) => [
-    ChangeNotifierProvider(
-      create: (_) {
-        final preference = KeepScreenOnPreference(preferenceStore);
-        unawaited(preference.load());
-        return preference;
-      },
-    ),
+    SettingProvider.of(KeepScreenOnPreference.new, store: preferenceStore),
     // Read by nothing: it lives for its side effects and its lifetime.
     Provider(
       lazy: false,

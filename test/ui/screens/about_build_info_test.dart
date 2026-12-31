@@ -1,11 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/composition_root/scaredy_cat_app.dart';
 import 'package:scaredy_cat/domain/build_info/build_info.dart';
 import 'package:scaredy_cat/ui/screens/about_screen.dart';
 import 'package:scaredy_cat/ui/screens/settings_screen.dart';
 
-import '../app_harness.dart';
+import '../../fakes/app_builder.dart';
+import '../../fakes/fake_movie_reader.dart';
 import 'about_screen_harness.dart';
 
 const _fullLines =
@@ -36,24 +36,7 @@ void main() {
   testWidgets('#204 AC-12: ScaredyCatApp shows an unknown stamp by default', (
     tester,
   ) async {
-    final app = AppHarness(const []);
-    final built = app.build();
-    final bare = ScaredyCatApp(
-      movieListSources: built.movieListSources,
-      createPlaybackClock: built.createPlaybackClock,
-      jumpScareAlert: built.jumpScareAlert,
-      hapticDevice: built.hapticDevice,
-      tapFeedback: built.tapFeedback,
-      backgroundWarningPermission: built.backgroundWarningPermission,
-      backgroundWarningScheduler: built.backgroundWarningScheduler,
-      warningTestSender: built.warningTestSender,
-      warningDestination: built.warningDestination,
-      createAppVisibility: built.createAppVisibility,
-      createAppUse: built.createAppUse,
-      createAutoEndTimer: built.createAutoEndTimer,
-      preferenceStore: built.preferenceStore,
-      screenWakeLock: built.screenWakeLock,
-    );
+    final bare = buildApp(FakeMovieReader.returning(const []));
 
     expect(bare.buildInfo, BuildInfo.unknown);
     await tester.pumpWidget(bare);

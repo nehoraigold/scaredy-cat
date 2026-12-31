@@ -34,8 +34,9 @@ Part of the [design system](../../DESIGN.md), which has the rules for every scre
   "No more warnings" and the finished state show no type and no description.
   The type, the description and the fade change as cuts, and a change of the Spoiler-free setting applies to a running timer at once.
   Screen readers hear the ring's progress, "Minor scare" or "Major scare", the label, the countdown, the elapsed time, then the description; the type and the description aren't announced when they change, and a hidden description is not in the semantics tree.
-  `typeBox`, `descriptionLines`, `shortHeight`, `oneRowHeight`, `oneRowButtonMinWidth` and `detailsFade` are in `AppTimerLayout`.
+  `typeBox`, `descriptionLines`, `shortHeight`, `shortTitleMaxTextScale`, `oneRowHeight`, `oneRowButtonMinWidth` and `detailsFade` are in `AppTimerLayout`.
   The title keeps at most 2 lines, ellipsized, and 1 line from `largeTextScale` text or when the height inside the safe areas is under `shortHeight`.
+  Under `shortHeight` it also grows no further than `shortTitleMaxTextScale`, its normal size, so the description keeps its room at large text; smaller text still makes it smaller.
   The bottom block is `AdjustTimeRow`, an `lg` gap and the round `PlaybackControl`, within thumb reach: an 88 `playbackControl` circle, a `RaisedSurface` with the `primaryButton` gradient and `AppElevation.button`, and the white Pause or Play glyph at `playbackControlIcon`.
   `AdjustTimeRow` holds four `AdjustTimeButton`s (−30 s, −15 s, +15 s, +30 s, with the U+2212 minus): plain `GlassSurface` capsules at least `adjustTimeButtonHeight` high, `adjustLabel` labels in white, `sm` gaps, wrapping to two rows of two at large text.
   When the height inside the safe areas is under `oneRowHeight`, they stay in one row so the description has room, and wrap only if a button would be narrower than `oneRowButtonMinWidth`; the labels keep `xs` at the sides instead of `sm` and scale down to fit, so at large text they render below the text scale.
