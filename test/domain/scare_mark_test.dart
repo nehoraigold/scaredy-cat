@@ -53,10 +53,12 @@ void main() {
 
   test('#405 AC-1: marks are equal by position and type', () {
     const mark = ScareMark(position: 0.5, type: _major);
-    final same = ScareMark(position: 1 / 2, type: _major);
+    final computed = _marksOf(
+      movieWithTypedScares({50: _major}, runtime: seconds(100)),
+    ).single;
 
-    expect(same, mark);
-    expect(same.hashCode, mark.hashCode);
+    expect(computed, mark);
+    expect(computed.hashCode, mark.hashCode);
     expect(mark, isNot(const ScareMark(position: 0.5, type: _minor)));
     expect(mark, isNot(const ScareMark(position: 0.6, type: _major)));
   });

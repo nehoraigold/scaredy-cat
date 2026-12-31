@@ -27,17 +27,20 @@ void _expectAhead(PlaybackRig rig, int count) {
 }
 
 void main() {
-  test('#405 AC-5: every scare is marked, and passing them changes nothing', () {
-    final rig = _rig();
-    expect(rig.controller.scareMarks, [_major, _minor, _unknown]);
-
-    rig.controller.start();
-    for (final second in [0, 25, 60, 80, 100]) {
-      rig.clock.tickAt(seconds(second));
-
+  test(
+    '#405 AC-5: every scare is marked, and passing them changes nothing',
+    () {
+      final rig = _rig();
       expect(rig.controller.scareMarks, [_major, _minor, _unknown]);
-    }
-  });
+
+      rig.controller.start();
+      for (final second in [0, 25, 60, 80, 100]) {
+        rig.clock.tickAt(seconds(second));
+
+        expect(rig.controller.scareMarks, [_major, _minor, _unknown]);
+      }
+    },
+  );
 
   test('#405 AC-5: Major only marks no minor scare, and keeps the unknown', () {
     final rig = _rig()..scareFilter.value = ScareFilter.majorOnly;
