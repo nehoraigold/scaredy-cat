@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:scaredy_cat/data/clock_time.dart';
+import 'package:scaredy_cat/data/content_label_json_decoder.dart';
 import 'package:scaredy_cat/data/json_field.dart';
 import 'package:scaredy_cat/data/jump_scare_json_decoder.dart';
 import 'package:scaredy_cat/domain/jump_scare.dart';
@@ -28,6 +29,7 @@ abstract final class MovieJsonDecoder {
       year: JsonField.optionalText(fields, 'year'),
       jumpScares: _decodeJumpScares(fields['jumpScares']),
       runtime: _decodeRuntime(JsonField.optionalString(fields, 'runtime')),
+      contentLabels: ContentLabelJsonDecoder.decode(fields['contentLabels']),
     ),
     _ => throw const FormatException(
       'A movie must be an object with a string "title"',

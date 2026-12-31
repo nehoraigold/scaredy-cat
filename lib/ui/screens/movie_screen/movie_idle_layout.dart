@@ -1,8 +1,12 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/domain/jump_scare_tally.dart';
 import 'package:scaredy_cat/domain/movie.dart';
 import 'package:scaredy_cat/domain/movie_page_visibility.dart';
 import 'package:scaredy_cat/domain/scare_level.dart';
+import 'package:scaredy_cat/ui/components/content_label_sheet.dart';
+import 'package:scaredy_cat/ui/components/content_label_tags.dart';
 import 'package:scaredy_cat/ui/components/no_jump_scares_card.dart';
 import 'package:scaredy_cat/ui/components/scare_level_card.dart';
 import 'package:scaredy_cat/ui/components/scare_summary.dart';
@@ -11,6 +15,7 @@ import 'package:scaredy_cat/ui/components/scroll_end_clearance.dart';
 import 'package:scaredy_cat/ui/formatting/movie_detail_lines.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/movie_watch_action.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/scare_list_card.dart';
+import 'package:scaredy_cat/ui/theme/app_content_label_layout.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
 /// Movie before it's watched: the header, the scare counts or rough level,
@@ -21,12 +26,17 @@ import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 class MovieIdleLayout extends StatelessWidget {
   const MovieIdleLayout(
     this.movie, {
+    required this.contentLabels,
     required this.visibility,
     required this.onWatch,
     super.key,
   });
 
   final Movie movie;
+
+  /// The names of the movie's content labels, shown whatever [visibility]
+  /// says: they reveal nothing about when or where.
+  final List<String> contentLabels;
   final MoviePageVisibility visibility;
   final VoidCallback onWatch;
 
@@ -47,6 +57,7 @@ class MovieIdleLayout extends StatelessWidget {
             ScreenHeader(
               title: movie.title,
               details: MovieDetailLines.of(movie),
+              belowDetails: contentLabels.isEmpty ? null : _labels(context),
               sharedTag: movie,
             ),
             const SizedBox(height: AppSpacing.headerBottom),
@@ -66,6 +77,19 @@ class MovieIdleLayout extends StatelessWidget {
     AppSpacing.screenEdge,
     0,
   );
+
+  Widget _labels(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(top: AppContentLabelLayout.top),
+    child: ContentLabelTags(
+      contentLabels,
+      onShowAll: () => _showAllLabels(context),
+    ),
+  );
+
+  void _showAllLabels(BuildContext context) {
+    if (ModalRoute.isCurrentOf(context) != true) return;
+    unawaited(ContentLabelSheet.show(context, contentLabels));
+  }
 
   List<Widget> _watchable(JumpScareTally tally) => [
     if (visibility.showsCounts)
