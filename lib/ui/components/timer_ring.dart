@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/domain/scare_mark.dart';
 import 'package:scaredy_cat/ui/components/timer_ring_painter.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
@@ -10,7 +11,9 @@ class TimerRing extends StatelessWidget {
   const TimerRing({
     required this.progress,
     required this.isImminent,
+    required this.semanticsValue,
     required this.child,
+    this.marks = const [],
     this.aboveReadout,
     super.key,
   });
@@ -22,6 +25,13 @@ class TimerRing extends StatelessWidget {
 
   /// Turns the dot lilac, with the countdown that turns red.
   final bool isImminent;
+
+  /// What screen readers hear after [semanticsLabel].
+  final String semanticsValue;
+
+  /// The jump scares drawn on the ring. Screen readers hear about them only
+  /// through [semanticsValue].
+  final List<ScareMark> marks;
 
   final Widget child;
 
@@ -49,12 +59,15 @@ class TimerRing extends StatelessWidget {
     },
   );
 
-  /// Screen readers hear the same percent the old progress bar gave them.
   Widget _ring() => Semantics(
     label: semanticsLabel,
-    value: '${(progress.clamp(0, 1) * 100).round()}%',
+    value: semanticsValue,
     child: CustomPaint(
-      painter: TimerRingPainter(progress: progress, isImminent: isImminent),
+      painter: TimerRingPainter(
+        progress: progress,
+        isImminent: isImminent,
+        marks: marks,
+      ),
     ),
   );
 }

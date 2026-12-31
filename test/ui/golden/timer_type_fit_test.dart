@@ -25,6 +25,7 @@ Future<void> _pumpRing(
         child: TimerRing(
           progress: 0.5,
           isImminent: false,
+          semanticsValue: '50%',
           aboveReadout: TimerScareType(type),
           child: const SizedBox.expand(key: _readout),
         ),
@@ -48,9 +49,9 @@ void main() {
   for (final type in [JumpScareType.minor, JumpScareType.major]) {
     for (final side in [240.0, 350.0]) {
       for (final textScale in [1.0, 3.0]) {
-        testWidgets('#460 AC-21: ${type.name} in a ring of $side at '
-            '${textScale}x stays in its box, inside the stroke and clear of '
-            'the readout', (tester) async {
+        testWidgets('#460 AC-21, #405 AC-29: ${type.name} in a ring of $side '
+            'at ${textScale}x stays in its box, inside the longest mark and '
+            'clear of the readout', (tester) async {
           await _pumpRing(tester, type, side: side, textScale: textScale);
 
           expect(tester.takeException(), isNull);
@@ -63,11 +64,12 @@ void main() {
           expect(box.size, AppTimerLayout.typeBox);
           expect(box.inflate(0.01).intersect(drawn), drawn);
           final scale = side / RingGeometry.timer.viewBox;
-          final insideStroke =
-              (RingGeometry.timer.radius - RingGeometry.timer.stroke / 2) *
+          final insideMarks =
+              (RingGeometry.timer.radius -
+                  AppTimerLayout.majorMark.height / 2) *
               scale;
           final center = tester.getRect(find.byType(TimerRing)).center;
-          expect(_reach(drawn, center), lessThan(insideStroke));
+          expect(_reach(drawn, center), lessThan(insideMarks));
           final readout = tester.getRect(find.byKey(_readout));
           expect(drawn.bottom, lessThanOrEqualTo(readout.top));
         });

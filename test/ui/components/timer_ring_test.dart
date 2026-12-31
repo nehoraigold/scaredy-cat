@@ -14,6 +14,7 @@ Future<void> _pumpRing(WidgetTester tester, double progress) => pumpComponent(
     child: TimerRing(
       progress: progress,
       isImminent: false,
+      semanticsValue: '33%, 2 jump scares ahead',
       child: const Text('readout'),
     ),
   ),
@@ -23,8 +24,8 @@ Offset _mapped(Matrix4 matrix, Offset point) =>
     MatrixUtils.transformPoint(matrix, point);
 
 void main() {
-  testWidgets('AC-10, AC-43: one node says Movie progress and the percent '
-      'only', (tester) async {
+  testWidgets('AC-10: one node says Movie progress and the value it is '
+      'given', (tester) async {
     final semantics = tester.ensureSemantics();
     await _pumpRing(tester, 0.325);
 
@@ -32,7 +33,7 @@ void main() {
     expect(ring, findsOneWidget);
     expect(
       tester.getSemantics(ring),
-      isSemantics(label: 'Movie progress', value: '33%'),
+      isSemantics(label: 'Movie progress', value: '33%, 2 jump scares ahead'),
     );
     expect(find.bySemanticsLabel('readout'), findsOneWidget);
     semantics.dispose();
@@ -68,6 +69,7 @@ void main() {
             child: TimerRing(
               progress: 0.5,
               isImminent: false,
+              semanticsValue: '50%',
               aboveReadout: aboveReadout,
               child: const SizedBox.expand(key: Key('readout')),
             ),
@@ -84,9 +86,8 @@ void main() {
     });
   }
 
-  testWidgets('AC-43, AC-44: the ring draws no markers and never animates', (
-    tester,
-  ) async {
+  testWidgets('AC-43, AC-44: with no marks given the ring draws none, and it '
+      'never animates', (tester) async {
     await _pumpRing(tester, 0.5);
     final painted = find.descendant(
       of: find.byType(TimerRing),
@@ -95,6 +96,7 @@ void main() {
 
     expect(painted, paintsExactlyCountTimes(#drawArc, 1));
     expect(painted, paintsExactlyCountTimes(#drawCircle, 2));
+    expect(painted, paintsExactlyCountTimes(#drawLine, 0));
     expect(
       find.descendant(
         of: find.byType(TimerRing),

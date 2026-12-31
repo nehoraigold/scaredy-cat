@@ -9,4 +9,7 @@ abstract final class AppTimerColors {
   /// The dot at the ring's tip, and the same dot when a scare is imminent.
   static const Color dot = AppColors.timerDot;
   static const Color dotImminent = AppColors.accent;
+
+  /// A jump scare's mark, for both types: its size tells them apart.
+  static const Color mark = AppColors.textPrimary;
 }

@@ -37,6 +37,10 @@ final class JumpScareSchedule {
     return null;
   }
 
+  /// How many jump scares have `time > elapsed`, like [nextAfter].
+  int countAfter(Duration elapsed) =>
+      _jumpScares.where((scare) => scare.time > elapsed).length;
+
   /// The last jump scare's time, or zero when there are none. `MovieEnd`
   /// decides when a movie is over, `PlaybackRange` where adjusting stops, and
   /// `ProgressSpan` where the progress bar ends.

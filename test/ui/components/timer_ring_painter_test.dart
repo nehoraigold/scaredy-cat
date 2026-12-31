@@ -29,6 +29,7 @@ Future<void> _pumpRing(
     child: TimerRing(
       progress: progress,
       isImminent: isImminent,
+      semanticsValue: '',
       child: const SizedBox.expand(),
     ),
   ),

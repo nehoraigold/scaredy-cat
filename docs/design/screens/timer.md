@@ -12,7 +12,7 @@ Part of the [design system](../../DESIGN.md), which has the rules for every scre
   A smaller ring scales its radius, stroke, dot and readout box together, like an SVG view box; at `timerRingMin` it stops shrinking, the space above it gives way when that alone makes it fit, and otherwise only that space scrolls: the ring together with what's under it.
   Inside, centered in the `timerReadout` box, the readout (system-font text in `AppTimerTypography`), with no gaps except around the finished check: the label in `timerLabel` (`onSurfaceVariant`, sentence case: "Next scare in" ("Next major scare in" under Major only), "Paused", "No more warnings", "The movie is over"; "Jump scare now" in `error` at w600), the time to the next scare in `countdown` (`mm:ss`) or `countdownLong` (`h:mm:ss`), white or `error`, and the `ElapsedLine` ("Elapsed " in `elapsed` `onSurfaceVariant`, then the `h:mm:ss` time in w600 white with tabular figures).
   The label and elapsed line stay one line each and the number gives up height first, all scaling down rather than clipping, so at large text on a small ring they may render below the text scale.
-  Screen readers hear the ring as "Movie progress" with its percent.
+  Screen readers hear the ring as "Movie progress" with its percent and, with spoiler-free off, how many scares are left in place of the marks: "30%, 19 jump scares ahead", "no jump scares ahead", or "major jump scares" under Major only; a change isn't announced.
   **The next scare's details** are those of the scare the countdown runs to, and show while playing, paused and on "Jump scare now".
   Its type is inside the ring, in both spoiler-free modes: `TimerScareType`, a `typeBox` centered horizontally, `xs` above the readout box.
   It holds the glyph at `timerScareIcon`, the outline for minor and the filled one for major (see Icons in the design system), and `sm` beside it the word "Minor" or "Major" in `scareTime` and `onSurface`.
@@ -39,7 +39,14 @@ Part of the [design system](../../DESIGN.md), which has the rules for every scre
   The ring runs from 0:00:00 to the movie's runtime when the movie data has one, so it reaches 100% exactly when the finished state starts.
   A movie with no runtime keeps the ring running to the last jump scare.
   In both cases the value is clamped to 0-100%.
-  The ring has no scare markers and no total-time label, so it never shows where a scare falls.
+  With spoiler-free off, a mark crosses the ring where each scare that warns falls, passed or ahead, in every state; the ring has no total-time label.
+  A mark is a straight, flat-ended line along the radius, centered on the track and in `AppTimerColors.mark`: `majorMark` for major and unknown types, which reaches past both sides of the track, and the shorter, thinner `minorMark` for minor, which stays inside it (`AppTimerLayout`).
+  Marks scale with the ring, sit above the arc and below the dot, and are never grouped: close ones join or read as a double tick.
+  Under Major only, minor scares have no mark.
+  The last scare of a movie with no runtime is marked at 12 o'clock.
+  Marks can't be tapped, never animate, and appear and go at once with the Spoiler-free and "Warn me about" settings.
+  With spoiler-free on, or until the saved choice is read, the ring never shows where a scare falls or how many are left.
+  The now-playing bar's ring and the warning test's ring have no marks.
   The scare list is hidden while the timer runs.
   Screen readers hear the countdown in words ("42 seconds to the next scare"), and only label changes are announced.
   Finished starts when elapsed time reaches the movie's runtime; a movie with no runtime in its data has no finished state.
