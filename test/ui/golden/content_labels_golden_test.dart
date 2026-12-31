@@ -79,18 +79,15 @@ Future<void> _pumpExactlyTwoRows(WidgetTester tester) async {
   expect(shownTagRows(tester), [_rowNames, _rowNames]);
 }
 
-Future<void> _pumpTags(
-  WidgetTester tester,
-  List<String> names,
-  double width,
-) => tester.pumpWidget(
-  GoldenFrame(
-    Padding(
-      padding: const EdgeInsets.all(AppSpacing.screenEdge),
-      child: SizedBox(
-        width: width,
-        child: ContentLabelTags(names, onShowAll: () {}),
+Future<void> _pumpTags(WidgetTester tester, List<String> names, double width) =>
+    tester.pumpWidget(
+      GoldenFrame(
+        Padding(
+          padding: const EdgeInsets.all(AppSpacing.screenEdge),
+          child: SizedBox(
+            width: width,
+            child: ContentLabelTags(names, onShowAll: () {}),
+          ),
+        ),
       ),
-    ),
-  ),
-);
+    );
