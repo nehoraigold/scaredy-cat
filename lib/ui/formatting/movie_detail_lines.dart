@@ -11,8 +11,8 @@ abstract final class MovieDetailLines {
 
   static List<MovieDetailLine> of(Movie movie) {
     return [
-      ?_yearAndRuntime(_present(movie.year), _wholeMinutes(movie.runtime)),
-      ?_directedBy(_present(movie.director)),
+      ?_yearAndRuntime(movie.year, _wholeMinutes(movie.runtime)),
+      ?_directedBy(movie.director),
     ];
   }
 
@@ -30,11 +30,6 @@ abstract final class MovieDetailLines {
       visible: visible.join(DetailSeparator.visible),
       spoken: spoken.join(DetailSeparator.spoken),
     );
-  }
-
-  static String? _present(String? text) {
-    final trimmed = text?.trim();
-    return trimmed == null || trimmed.isEmpty ? null : trimmed;
   }
 
   /// Null when [runtime] is missing or under 1 minute.

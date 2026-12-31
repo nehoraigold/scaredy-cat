@@ -23,8 +23,6 @@ Map<String, TextStyle?> _systemStyles(ThemeData theme) => {
   'titleLarge': theme.textTheme.titleLarge,
   'bodyLarge': theme.textTheme.bodyLarge,
   'labelLarge': theme.textTheme.labelLarge,
-  'muted': AppTypography.muted(theme),
-  'label': AppTypography.label(theme),
   'detailLine': AppContentTypography.detailLine,
   'rowTitle': AppContentTypography.rowTitle,
   'rowDetail': AppContentTypography.rowDetail,

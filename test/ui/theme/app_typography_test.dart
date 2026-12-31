@@ -98,8 +98,6 @@ void main() {
   test('#199 AC-15: running text stays on the system font', () {
     final theme = AppTheme.build();
     final systemRoles = {
-      'label': AppTypography.label(theme),
-      'muted': AppTypography.muted(theme),
       'titleLarge': theme.textTheme.titleLarge,
       'body': theme.textTheme.bodyLarge,
     };
@@ -165,25 +163,5 @@ void main() {
     expect(description.fontFamily, isNull, reason: 'the system font');
     expect(AppSurfaceColors.scareDescription, const Color(0xFFE6DDF0));
     expect(AppSizes.timerScareIcon, 32);
-  });
-
-  test('the label style is labelLarge in onSurfaceVariant', () {
-    final theme = AppTheme.build();
-
-    final style = AppTypography.label(theme);
-
-    expect(style.fontSize, theme.textTheme.labelLarge?.fontSize);
-    expect(style.letterSpacing, theme.textTheme.labelLarge?.letterSpacing);
-    expect(style.color, theme.colorScheme.onSurfaceVariant);
-  });
-
-  test('the muted style is bodyLarge in onSurfaceVariant', () {
-    final theme = AppTheme.build();
-
-    final style = AppTypography.muted(theme);
-
-    expect(style.fontSize, theme.textTheme.bodyLarge?.fontSize);
-    expect(style.fontWeight, theme.textTheme.bodyLarge?.fontWeight);
-    expect(style.color, theme.colorScheme.onSurfaceVariant);
   });
 }

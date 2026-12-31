@@ -147,7 +147,6 @@ Severity and state are never color alone: they always come with a label or an ic
   Each display style sets the font's `opsz` axis to its own size (clamped to 12–96) and `wght` to its weight, as the mockups' automatic optical sizing does, so large text gets the narrower large-size letterforms.
   `opsz` stays at the declared size when the user scales text.
   Section headings are sentence case, in `AppTypography.sectionHeading`.
-  `label` is always upper case.
   Text on the glass bars is never upper case.
   Every countdown style uses tabular figures.
 - **Backgrounds:** `ScreenBackground` paints each screen's gradient under its `SafeArea`, so it reaches under the status bar.

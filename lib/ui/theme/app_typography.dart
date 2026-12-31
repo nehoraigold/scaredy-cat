@@ -3,8 +3,7 @@ import 'package:scaredy_cat/ui/theme/display_axes.dart';
 
 /// Text style tokens: the design's type roles mapped onto Material 3 slots.
 /// Sizes, weights and families only, because [ThemeData] merges in the
-/// scheme's text colors. Upper-casing `label` text is the widget's job,
-/// since [TextStyle] can't transform case.
+/// scheme's text colors.
 abstract final class AppTypography {
   /// The bundled display font. Must match the `family:` in `pubspec.yaml`,
   /// or Flutter silently falls back to the system font.
@@ -95,14 +94,6 @@ abstract final class AppTypography {
 
   /// From this text scale, layouts switch to their compact large-text variant.
   static const double largeTextScale = 1.5;
-
-  /// Secondary body text: hints, labels and descriptions.
-  static TextStyle muted(ThemeData theme) => theme.textTheme.bodyLarge!
-      .copyWith(color: theme.colorScheme.onSurfaceVariant);
-
-  /// The `label` role: small muted text, upper-cased by the widget.
-  static TextStyle label(ThemeData theme) => theme.textTheme.labelLarge!
-      .copyWith(color: theme.colorScheme.onSurfaceVariant);
 
   /// A section heading above a group of content, in sentence case.
   static TextStyle sectionHeading(ThemeData theme) =>
