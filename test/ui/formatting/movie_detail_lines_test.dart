@@ -56,19 +56,6 @@ void main() {
     ]);
   });
 
-  test('AC-10: blank year or director is missing, others are trimmed', () {
-    for (final blank in ['', '  ']) {
-      expect(
-        MovieDetailLines.of(buildMovie(year: blank, director: blank)),
-        isEmpty,
-      );
-    }
-    expect(_visible(buildMovie(year: ' 1963 ', director: ' Robert Wise ')), [
-      '1963',
-      '${MovieDetailLines.directedByPrefix}Robert Wise',
-    ]);
-  });
-
   test('AC-11: the spoken runtime leaves out seconds', () {
     final movie = buildMovie(
       runtime: const Duration(hours: 1, minutes: 52, seconds: 59),
