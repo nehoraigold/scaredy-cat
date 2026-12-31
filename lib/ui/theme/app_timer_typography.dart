@@ -27,4 +27,13 @@ abstract final class AppTimerTypography {
     fontWeight: FontWeight.w400,
     letterSpacing: 0,
   );
+
+  /// The number inside a skip arrow.
+  static const TextStyle skipAmount = TextStyle(
+    fontSize: 20,
+    height: 25 / 20,
+    fontWeight: FontWeight.w700,
+    letterSpacing: 0,
+    fontFeatures: [FontFeature.tabularFigures()],
+  );
 }

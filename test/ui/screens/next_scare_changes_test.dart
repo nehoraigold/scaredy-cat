@@ -15,7 +15,7 @@ import 'package:scaredy_cat/ui/formatting/playback_phase_label.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 
 import '../../fakes/scare_at.dart';
-import '../components/adjust_time_row_finders.dart';
+import '../components/skip_button_finders.dart';
 import 'movie_timer_harness.dart';
 import 'next_scare_harness.dart';
 import 'timer_ring_harness.dart' show mockupSize;
@@ -116,25 +116,24 @@ void main() {
   ) async {
     await startTimerAt(tester, 10);
     final ring = tester.getRect(find.byType(TimerRing));
-    final [back, _, _, forward] = adjustLabels;
-
-    for (final (tap, countdown, icon, description) in [
-      (find.text(forward), '00:20', JumpScareType.major, ghostInMirror),
-      (find.text(back), '00:20', JumpScareType.minor, doorSlams),
-      (find.byType(PlaybackControl), '00:20', JumpScareType.minor, doorSlams),
-      (find.text(forward), '00:20', JumpScareType.major, ghostInMirror),
-      (
-        find.byType(PlaybackControl),
-        '00:20',
-        JumpScareType.major,
-        ghostInMirror,
-      ),
-      (find.text(back), '00:20', JumpScareType.minor, doorSlams),
-    ]) {
-      await tester.tap(tap);
+    Future<void> forward() => skipBy(tester, 30);
+    Future<void> back() => skipBy(tester, -30);
+    Future<void> playPause() async {
+      await tester.tap(find.byType(PlaybackControl));
       await tester.pump();
+    }
 
-      expect(find.text(countdown), findsOneWidget);
+    for (final (act, icon, description) in [
+      (forward, JumpScareType.major, ghostInMirror),
+      (back, JumpScareType.minor, doorSlams),
+      (playPause, JumpScareType.minor, doorSlams),
+      (forward, JumpScareType.major, ghostInMirror),
+      (playPause, JumpScareType.major, ghostInMirror),
+      (back, JumpScareType.minor, doorSlams),
+    ]) {
+      await act();
+
+      expect(find.text('00:20'), findsOneWidget);
       expectDetails(tester, icon: icon, description: description);
       expect(tester.getRect(find.byType(TimerRing)), ring);
     }
@@ -147,20 +146,18 @@ void main() {
   ) async {
     await startTimerAt(tester, 80);
     final ring = tester.getRect(find.byType(TimerRing));
-    await tester.tap(find.text(adjustLabels[2]));
-    await tester.pump();
+    await skipBy(tester, 15);
     expect(find.text(PlaybackPhaseLabel.noMore), findsOneWidget);
     expectNoDetails(tester);
     expect(tester.getRect(find.byType(TimerRing)), ring);
 
-    for (final (icon, description) in [
-      (null, somethingMoves),
-      (JumpScareType.major, ghostInMirror),
-      (JumpScareType.minor, doorSlams),
-      (JumpScareType.minor, doorSlams),
+    for (final (offset, icon, description) in [
+      (-30, null, somethingMoves),
+      (-30, JumpScareType.major, ghostInMirror),
+      (-30, JumpScareType.minor, doorSlams),
+      (-5, JumpScareType.minor, doorSlams),
     ]) {
-      await tester.tap(find.text(adjustLabels.first));
-      await tester.pump();
+      await skipBy(tester, offset);
 
       expectDetails(tester, icon: icon, description: description);
       expect(tester.getRect(find.byType(TimerRing)), ring);

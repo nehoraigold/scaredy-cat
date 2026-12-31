@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/theme/app_colors.dart';
 
-/// The colors drawn on the timer ring that have no `ColorScheme` role, from
-/// the redesign's exact values. Its arc is `AppGradients.timerRing`.
+/// The colors drawn on the timer that have no `ColorScheme` role, from the
+/// redesign's exact values. The ring's arc is `AppGradients.timerRing`.
 abstract final class AppTimerColors {
   static const Color track = AppColors.ringTrack;
 
@@ -17,4 +17,7 @@ abstract final class AppTimerColors {
   /// held.
   static const Color knobRim = AppColors.textPrimary;
   static const Color knobHalo = AppColors.knobHalo;
+
+  /// A skip arrow that can't be tapped, and its number.
+  static const Color skipDisabled = AppColors.skipDisabled;
 }

@@ -5,6 +5,7 @@ import 'package:scaredy_cat/ui/components/movies_glyph_paths.dart';
 import 'package:scaredy_cat/ui/components/ready_glyph_paths.dart';
 import 'package:scaredy_cat/ui/components/scare_glyph_paths.dart';
 import 'package:scaredy_cat/ui/components/settings_glyph_paths.dart';
+import 'package:scaredy_cat/ui/components/skip_glyph_paths.dart';
 
 /// The redesign's own icons, drawn from the mockups' SVG paths on each
 /// glyph's [viewBox]: filled when [strokeWidth] is null, otherwise stroked
@@ -32,7 +33,17 @@ enum AppGlyph {
   wrench(SettingsGlyphPaths.wrench, strokeWidth: 1.9),
   refresh(MoviesGlyphPaths.refresh, strokeWidth: 2.2),
   sortFilter(MoviesGlyphPaths.sortFilter, strokeWidth: 2.2),
-  check(MoviesGlyphPaths.check, strokeWidth: 2.4);
+  check(MoviesGlyphPaths.check, strokeWidth: 2.4),
+  skipBack(
+    SkipGlyphPaths.back,
+    strokeWidth: 4,
+    viewBox: SkipGlyphPaths.viewBox,
+  ),
+  skipForward(
+    SkipGlyphPaths.forward,
+    strokeWidth: 4,
+    viewBox: SkipGlyphPaths.viewBox,
+  );
 
   const AppGlyph(this._build, {this.strokeWidth, this.viewBox = _square});
 

@@ -53,7 +53,6 @@ void main() {
           second: 0,
           spoilerFree: spoilerFree,
         );
-        expect(gapAboveRing(tester), closeTo(8, 1));
         final ring = ringRect(tester);
 
         final finger = await DotFinger.hold(tester);

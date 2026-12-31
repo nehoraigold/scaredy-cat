@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/domain/jump_scares/jump_scare_type.dart';
 import 'package:scaredy_cat/domain/movies/movie.dart';
 import 'package:scaredy_cat/ui/formatting/playback_phase_label.dart';
+import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
 import '../screens/compact_timer_harness.dart';
 import '../screens/movie_timer_harness.dart';
@@ -113,12 +114,15 @@ void main() {
   }
 
   for (final (:width, :textScale) in compactViews) {
-    final (gap, side) = textScale < 2 ? (16, 246) : (8, 240);
+    final side = switch ((width, textScale)) {
+      (320, _) => 280,
+      (_, < 2) => 320,
+      _ => 295,
+    };
     for (final title in [...shortTitles, compactTitle, longTitle]) {
-      testWidgets('#476 AC-10, #492 AC-11: at ${textScale}x and $width wide, '
-          'under "$title", the ring is $side, $gap below the header', (
-        tester,
-      ) async {
+      testWidgets('#476 AC-10, #492 AC-11, #505 AC-27: at ${textScale}x and '
+          '$width wide, under "$title", the ring is $side, at least 16 below '
+          'the header, over the description', (tester) async {
         await showCompactTimer(
           tester,
           width: width,
@@ -129,7 +133,8 @@ void main() {
         final ring = ringRect(tester);
         expect(ring.width, closeTo(side, 1));
         expect(ring.height, ring.width);
-        expect(gapAboveRing(tester), closeTo(gap, 1));
+        expect(gapAboveRing(tester), greaterThanOrEqualTo(AppSpacing.md));
+        expectDescriptionShows(tester, textScale: textScale);
       });
     }
   }

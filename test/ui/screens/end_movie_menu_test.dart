@@ -11,6 +11,7 @@ import 'package:scaredy_cat/ui/screens/movies_screen.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 
 import '../../fakes/scare_at.dart';
+import '../components/skip_button_finders.dart';
 import '../timer_harness.dart';
 import 'end_movie_harness.dart';
 
@@ -66,10 +67,8 @@ void main() {
 
   final outsideTaps = <String, Finder>{
     'pause': find.byType(PlaybackControl),
-    '−30 s': find.text('−30 s'),
-    '−15 s': find.text('−15 s'),
-    '+15 s': find.text('+15 s'),
-    '+30 s': find.text('+30 s'),
+    'the back arrow': skipBack,
+    'the forward arrow': skipForward,
     'the title': find.text(endMovie.title),
     'empty screen': find.byType(MovieScreen),
   };

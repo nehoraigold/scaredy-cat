@@ -2,7 +2,6 @@ import 'dart:ui';
 
 abstract final class AppSizes {
   static const double statusIcon = 48;
-  static const double adjustTimeButtonHeight = 56;
 
   /// Minimums: the primary and secondary buttons grow with large text.
   static const double actionButton = 58;
@@ -103,10 +102,6 @@ abstract final class AppSizes {
 
   /// How far the dark fade behind the bottom bars reaches up the screen.
   static const double bottomFadeHeight = 200;
-
-  /// Below this width, scaled with the text, the adjust-time buttons wrap to
-  /// two rows of two.
-  static const double adjustTimeButtonMinWidth = 64;
 
   /// The timer ring on a 390-wide phone: its square box, the radius to the
   /// middle of its stroke, the stroke, and the dot at its tip. A smaller box

@@ -94,8 +94,8 @@ abstract final class AppContentTypography {
     letterSpacing: 0,
   );
 
-  /// An adjust-time button's label, such as "−30 s".
-  static const TextStyle adjustLabel = TextStyle(
+  /// The label on a glass capsule: the timer menu's "End movie".
+  static const TextStyle capsuleLabel = TextStyle(
     fontSize: 17,
     height: 20 / 17,
     fontWeight: FontWeight.w600,

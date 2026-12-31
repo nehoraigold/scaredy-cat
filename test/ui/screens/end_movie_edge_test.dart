@@ -8,6 +8,7 @@ import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 import 'package:scaredy_cat/ui/screens/movies_screen.dart';
 
 import '../../fakes/scare_at.dart';
+import '../components/skip_button_finders.dart';
 import '../record_platform_messages.dart';
 import '../timer_harness.dart';
 import 'end_movie_harness.dart';
@@ -79,23 +80,25 @@ void main() {
     handle.dispose();
   });
 
-  testWidgets('AC-10: pause and the adjust buttons never open the sheet', (
+  testWidgets('AC-10: pause and the skip arrows never open the sheet', (
     tester,
   ) async {
     final app = await startWatching(tester, endMovie);
     await tickTo(tester, app, seconds(40));
 
-    for (final label in ['−30 s', '−15 s', '+15 s', '+30 s']) {
-      await tester.tap(find.text(label));
+    for (final control in [
+      skipBack,
+      skipForward,
+      find.byType(PlaybackControl),
+    ]) {
+      await tester.tap(control);
       await tester.pumpAndSettle();
     }
-    await tester.tap(find.byType(PlaybackControl));
-    await tester.pumpAndSettle();
 
     expect(endSheet, findsNothing);
     expect(
       tester.getRect(endMenu).bottom,
-      lessThan(tester.getRect(find.text('+15 s')).top),
+      lessThan(tester.getRect(skipForward).top),
     );
   });
 

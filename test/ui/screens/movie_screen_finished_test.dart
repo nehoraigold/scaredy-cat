@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/ui/app_shell.dart';
-import 'package:scaredy_cat/ui/components/adjust_time_row.dart';
 import 'package:scaredy_cat/ui/components/app_glyph.dart';
 import 'package:scaredy_cat/ui/components/playback_control.dart';
 import 'package:scaredy_cat/ui/components/primary_action_button.dart';
+import 'package:scaredy_cat/ui/components/skip_button.dart';
 import 'package:scaredy_cat/ui/formatting/playback_phase_label.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/movie_timer_layout.dart';
@@ -36,7 +36,7 @@ void main() {
     expect(findGlyph(AppGlyph.checkCircle), findsOneWidget);
     expect(find.textContaining(RegExp(r'^\d\d:\d\d$')), findsNothing);
     expect(find.byType(PlaybackControl), findsNothing);
-    expect(find.byType(AdjustTimeRow), findsNothing);
+    expect(find.byType(SkipButton), findsNothing);
     expect(_backToMovies, findsOneWidget);
   });
 

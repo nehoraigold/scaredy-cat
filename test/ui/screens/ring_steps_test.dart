@@ -27,8 +27,8 @@ void main() {
       );
     });
 
-    testWidgets('AC-2: $state, each step moves 5 minutes, announces the time '
-        'once, and gives no haptic', (tester) async {
+    testWidgets('AC-2, #505 AC-23: $state, each step moves 5 minutes, '
+        'announces the time once, and gives no haptic', (tester) async {
       final app = await startAt(tester, minutes(27), isPaused: isPaused);
       final announced = recordAnnouncements(tester);
 
@@ -81,7 +81,7 @@ void main() {
     );
   });
 
-  group('AC-4: warnings follow the adjust buttons', () {
+  group('AC-4: warnings follow the skip arrows', () {
     testWidgets('a step into the lead alerts at once, and once', (
       tester,
     ) async {

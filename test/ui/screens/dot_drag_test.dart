@@ -1,10 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/application/playback/playback_status.dart';
-import 'package:scaredy_cat/ui/components/adjust_time_button.dart';
 import 'package:scaredy_cat/ui/formatting/playback_phase_label.dart';
 
 import '../../fakes/long_movies.dart';
-import '../../fakes/scare_at.dart';
+import '../components/skip_button_finders.dart';
 import '../timer_harness.dart';
 import 'dot_drag_harness.dart';
 import 'end_movie_harness.dart' show backToMovies;
@@ -82,13 +81,7 @@ void main() {
 
       expect(app.clock.elapsed, Duration.zero);
       expect(timerPlayback(tester).status, status);
-      final buttons = tester.widgetList<AdjustTimeButton>(
-        find.byType(AdjustTimeButton),
-      );
-      expect(
-        [for (final button in buttons) button.onPressed != null],
-        [false, false, true, true],
-      );
+      expect(skipStates(tester), [false, true]);
       if (isPaused) await tapPlaybackControl(tester);
       await tickTo(tester, app, minutes(9, 57));
       expect(warnedTimes(app), [minutes(10)]);
@@ -176,9 +169,9 @@ void main() {
     await tester.pump();
     expect(app.clock.elapsed, minutes(35));
 
-    await tester.tap(find.text('+30 s'));
+    await tester.tap(skipForward);
     await tapPlaybackControl(tester);
-    expect(app.clock.elapsed, minutes(35) + seconds(30));
+    expect(app.clock.elapsed, minutes(35, 5));
     expect(timerPlayback(tester).status, PlaybackStatus.paused);
     expect(app.tapFeedback.tapCount, 4);
   });

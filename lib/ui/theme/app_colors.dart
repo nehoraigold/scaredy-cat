@@ -32,6 +32,9 @@ abstract final class AppColors {
   /// Round the timer's dot while it's held: [textPrimary] at 20%.
   static const Color knobHalo = Color(0x33FFFFFF);
 
+  /// A skip arrow that can't be tapped, and its number: [textMuted] at 45%.
+  static const Color skipDisabled = Color(0x73B3A6C6);
+
   static const Color backgroundGlow = Color(0xFF2B1252);
   static const Color backgroundMid = Color(0xFF140A22);
   static const Color timerGlow = Color(0xFF180B2C);
