@@ -20,6 +20,7 @@ const _noCountdown = TimerVisibility(
   showsCountdown: false,
   showsIntensity: true,
   showsDescription: true,
+  showsScareTimes: true,
 );
 
 /// The dial alone over a running [threeScares], whose first scare is
@@ -65,6 +66,7 @@ void main() {
             showsCountdown: true,
             showsIntensity: type,
             showsDescription: description,
+            showsScareTimes: true,
           ),
         );
 
@@ -122,6 +124,7 @@ void main() {
         showsCountdown: true,
         showsIntensity: false,
         showsDescription: false,
+        showsScareTimes: false,
       ),
     );
     clock.tickAt(seconds(10));

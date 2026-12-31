@@ -22,7 +22,8 @@ void main() {
     });
 
     test('#108 AC-1: spoiler-free ${isSpoilerFree ? 'on hides' : 'off shows'} '
-        'only the description on the timer', () {
+        'the description on the timer, and neither the countdown nor the '
+        'intensity changes', () {
       final timer = ScareVisibility.preset(isSpoilerFree: isSpoilerFree).timer;
 
       expect(timer.showsCountdown, isTrue);
@@ -30,6 +31,11 @@ void main() {
       expect(timer.showsDescription, !isSpoilerFree);
     });
   }
+
+  test('#405 AC-4: the timer shows scare times only with spoiler-free off', () {
+    expect(ScareVisibility.everything.timer.showsScareTimes, isTrue);
+    expect(ScareVisibility.spoilerFree.timer.showsScareTimes, isFalse);
+  });
 
   test('#108 AC-1: preset picks one of the two named values', () {
     expect(
