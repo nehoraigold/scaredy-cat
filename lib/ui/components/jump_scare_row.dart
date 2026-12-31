@@ -25,13 +25,19 @@ class JumpScareRow extends StatelessWidget {
   // Every row sits under a hairline, which the mockup's row height counts.
   static const double _minHeight = AppSizes.scareRowHeight - AppSizes.hairline;
 
+  // The vertical part shows only when large text outgrows the minimum height.
+  static const _padding = EdgeInsets.symmetric(
+    horizontal: AppSpacing.rowStart,
+    vertical: AppSpacing.sm,
+  );
+
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     return ConstrainedBox(
       constraints: const BoxConstraints(minHeight: _minHeight),
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.rowStart),
+        padding: _padding,
         child: Row(
           spacing: AppSpacing.scareRowGap,
           children: [

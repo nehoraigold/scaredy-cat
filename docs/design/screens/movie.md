@@ -40,7 +40,7 @@ Part of the [design system](../../DESIGN.md), which has the rules for every scre
   So it's full while plenty of list remains, shrinks and grows back with the scroll over the last `bottomFadeHeight`, and at the end (or on a list that fits) covers only the bar area, where the last row ends `screenEdge` clear of it.
   And the bar sits where the tab bar sits on the tabs.
   - `JumpScareTile`: an `ExpandableCardRow` `scareRowHeight` high counting the hairline above it (the mockup's rows are border-box), growing with text, `rowStart` in from both sides and `scareRowGap` between: the type's glyph at `scareIcon` (filled for major, an outline for minor and unknown; see Icons in the design system), the type label (`scareLead`, `onSurface`), the time (`scareMeta`, `onSurfaceVariant`, tabular figures, never wrapped), and the chevron.
-    At large text the time moves under the type.
+    At large text the time moves under the type, and the row keeps at least `sm` above and below its text.
     A tap shows the description (`rowDetail`, `onSurfaceVariant`) under the type, `rowStart + scareIcon + scareRowGap` in, `rowStart` from the end and bottom.
     It stays hidden until tapped so the list never spoils the movie.
     With spoiler-free on there is no time, and nothing else differs (#498).
