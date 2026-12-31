@@ -130,6 +130,8 @@ A movie's content labels are optional and about the whole movie: the decoder ski
 
 A movie's genres, age rating and cut are optional: Movie keeps them as sent, lib/ui/formatting/ words them, an unknown one shows nothing, and the app never assumes a cut (why: #407).
 
+A movie's description is optional and comes only from the backend, never from assets/movies.json; it's a spoiler-free premise shown as sent, only on the idle Movie page, and an unknown one shows nothing (why: #365).
+
 A Settings row is a SettingsRow inside its section's DividedCard, the whole row is its only tap target, and an on/off setting draws SettingsSwitch, never Material's Switch (why: #203); a setting with more than two choices is a SettingsSelectorRow, whose ChoiceSelector options are its only tap targets (why: #305); a read-only row is a SettingsInfoRow and has no tap target (why: #373).
 
 The now-playing bar appears only through NowPlayingSlot, which AppShell shows above the navigation bar, and NowPlayingScreenFrame shows at the bottom of every pushed screen with no tab bar (another movie's Movie screen, every Settings area screen and About); the playing movie's screen and the warning test screen never show it (why: #70, #164, #247, #248, #298, #356).
@@ -142,7 +144,7 @@ AppShell has one dockAction, shown beside the tab bar on every tab, and gives it
 
 Tab screens and pushed screens with no tab bar scroll behind a floating bottom bar placed by FloatingBottomBar under BottomFade (Scaffold.extendBody): no bottom SafeArea, but the scroll view ends with scrollEndClearance(context) of padding; Movie and Settings areas, whose lists end only the bar area above the edge, use the scroll-aware fade (ScrollAwareBottomFade, through NowPlayingScreenFrame.scrollAwareFade for frame users) so it never covers their last row (why: #200, #201, #294, #302).
 
-Content that expands inside a scroll view under the floating bottom bar scrolls itself into view once fully open through revealInScrollView, which keeps it clear of the same scrollEndClearance the scroll view ends with; the Movie scare list as a whole is the exception and never scrolls the page (why: #328, #422).
+Content that expands inside a scroll view under the floating bottom bar scrolls itself into view once fully open through revealInScrollView, which keeps it clear of the same scrollEndClearance the scroll view ends with; the Movie page's section cards (ExpandableSectionCard) are the exception and never scroll the page (why: #328, #422, #365).
 
 Opening a movie's screen never changes playback: only Watch Movie (ReadyRoute.open) and SessionRestorer select a movie, Watch Movie asks first through SwitchMovieSheet while another movie plays or is paused, and a Movie screen's layout comes only from SessionOwnership (why: #164, #402).
 
@@ -224,7 +226,7 @@ Content that fades and rises in uses FadeRiseTransition, and a state swap that o
 
 Pressed states are drawn by PressedFill (through SilentTapTarget or PressedButtonStyle), never by InkWell's highlight or a button's pressed overlay, whose fade is fixed at 200 ms and ignores reduce motion; only SilentTapTarget builds an InkWell (why: #220, #283).
 
-The card look comes only from AppCard, and a list is one DividedCard with hairline dividers, never a card per row (why: #201). The Movie scare list is one AppCard whose ExpandableCardRow opens the hairlined rows (why: #422).
+The card look comes only from AppCard, and a list is one DividedCard with hairline dividers, never a card per row (why: #201). Summary and Jump scares on the Movie page are each one ExpandableSectionCard, an AppCard whose ExpandableCardRow opens the section's body (why: #422, #365).
 A lazy list is one DividedSliverCard instead, the only other place that draws the card look: a lazy sliver can't sit inside RaisedSurface, so it paints AppCard.gradient, AppCard.borderRadius and AppCard.depth on a DecoratedSliver, with TopEdgeHighlightPainter on its first row (why: #326).
 An expandable card row is built only with ExpandableCardRow, which alone owns the toggle, its reduce-motion timing, the reveal into view and the row's one expanded-state node (why: #356).
 

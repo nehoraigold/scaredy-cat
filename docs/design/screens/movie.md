@@ -19,13 +19,23 @@ Part of the [design system](../../DESIGN.md), which has the rules for every scre
   When the movie's cut is known, the cut note follows, laid out like the hint but in `onSurface`: "Scare times match this cut: Theatrical", with the cut's name as the data sends it.
   An unknown cut shows nothing: the app never says or assumes one (#407).
   The details and the cut note look the same with spoiler-free on or off, can't be tapped, and are idle only.
-  Then, after `headingTop`, the scare list (`ScareListCard`): one `AppCard` holding one `ExpandableCardRow`, whose header is "Jump scares" (`sectionHeading`, no count) and the chevron, at least `scareRowHeight` high, `rowStart` in from both sides, and at least `sm` from the top and bottom when it wraps at large text.
-  Under it, a `JumpScareTile` per scare in movie order, each below a full-width hairline.
-  The list starts open with spoiler-free off and closed with it on, on every visit: its state isn't saved.
-  Opening or closing it never scrolls the page and has no haptic, and closing it also closes the descriptions opened in it.
+  Then, after `headingTop`, the section cards, `stackGap` apart: Summary when the movie has a description, then the scare list.
+  Each is an `ExpandableSectionCard`: one `AppCard` holding one `ExpandableCardRow`, whose header is its heading (`sectionHeading`) and the chevron, at least `scareRowHeight` high, `rowStart` in from both sides, and at least `sm` from the top and bottom when it wraps at large text.
+  Opening or closing one never scrolls the page, has no haptic and leaves the other as it was, and its state isn't saved.
   Screen readers hear one heading that is also a button with its expanded state.
+  **Summary** (`MovieSummaryCard`) says what the movie is about, so the user can tell it's the right one (#365).
+  It starts closed on every visit, with spoiler-free on or off, because the text is a premise and never a spoiler.
+  Open, it shows the description as the data sends it under a full-width hairline: one start-aligned paragraph in `movieDescription` (`onSurfaceVariant`), `rowStart` in from the sides and `md` from the top and bottom.
+  At most `AppMovieSummaryLayout.visibleLines` lines show at once, at any text size, and shorter text takes only its own height.
+  Longer text scrolls inside the card with no scrollbar, so a swipe on it moves the text and not the page, and it fades out over up to one line at each edge that hides more (`ScrollEdgeFade`).
+  Reopening it starts at the top, and screen readers hear the whole text as one node.
+  A movie with no description, or a blank one, has no Summary and no gap, and Summary is idle only.
+  The scare list (`ScareListCard`) has the heading "Jump scares", with no count.
+  Under it, a `JumpScareTile` per scare in movie order, each below a full-width hairline.
+  The list starts open with spoiler-free off and closed with it on, on every visit.
+  Closing it also closes the descriptions opened in it.
   A movie with no scares can't be started, in either mode: the stats or level card, Watch Movie, the hint and the scare list are all left out, and `NoJumpScaresCard` (one `StatusCard` with the `checkCircle` glyph, "No jump scares. Sit back and enjoy the movie." and no action) follows the header after `headerBottom` (#307).
-  Under it, a known cut reads "Checked for this cut: Theatrical", in the cut note's look.
+  Under it, a known cut reads "Checked for this cut: Theatrical", in the cut note's look, and then Summary follows after `stackGap` when the movie has a description.
   The screen scrolls behind the now-playing bar over a scroll-aware `BottomFade` (`ScrollAwareBottomFade`): the bar area (the bar, its gaps and the bottom inset, so just the inset while no bar shows) plus however much of the list is still below the screen, up to `bottomFadeHeight`.
   So it's full while plenty of list remains, shrinks and grows back with the scroll over the last `bottomFadeHeight`, and at the end (or on a list that fits) covers only the bar area, where the last row ends `screenEdge` clear of it.
   And the bar sits where the tab bar sits on the tabs.

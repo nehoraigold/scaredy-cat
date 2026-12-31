@@ -97,4 +97,22 @@ abstract final class AppGradients {
     colors: const [Colors.black, Colors.transparent],
     stops: [opaqueUntil, clearFrom],
   );
+
+  /// A `BlendMode.dstIn` mask that fades content out towards its top and
+  /// bottom edges, over [top] and [bottom] of its height. At 0 an edge stays
+  /// fully visible.
+  static LinearGradient verticalEdgeFade({
+    required double top,
+    required double bottom,
+  }) => LinearGradient(
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    colors: const [
+      Colors.transparent,
+      Colors.black,
+      Colors.black,
+      Colors.transparent,
+    ],
+    stops: [0, top, 1 - bottom, 1],
+  );
 }

@@ -14,17 +14,18 @@ import 'package:scaredy_cat/ui/components/screen_header.dart';
 import 'package:scaredy_cat/ui/components/scroll_end_clearance.dart';
 import 'package:scaredy_cat/ui/formatting/movie_detail_lines.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/movie_cut_note.dart';
+import 'package:scaredy_cat/ui/screens/movie_screen/movie_summary_card.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/movie_watch_action.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/scare_list_card.dart';
 import 'package:scaredy_cat/ui/theme/app_content_label_layout.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
 /// Movie before it's watched: the header, the scare counts or rough level,
-/// Watch Movie and its hint, the cut the scare times match when it's known,
-/// and the scares as one card of rows, revealing only what [visibility]
-/// allows. A movie with no scares shows a card saying so instead, because
-/// there is nothing to start. It scrolls behind the floating bottom bar and
-/// ends clear of it.
+/// Watch Movie and its hint, the cut the scare times match and what the movie
+/// is about when they're known, and the scares as one card of rows, revealing
+/// only what [visibility] allows. A movie with no scares shows a card saying
+/// so instead, because there is nothing to start. It scrolls behind the
+/// floating bottom bar and ends clear of it.
 class MovieIdleLayout extends StatelessWidget {
   const MovieIdleLayout(
     this.movie, {
@@ -93,6 +94,10 @@ class MovieIdleLayout extends StatelessWidget {
   List<Widget> _nothingToWatchFor() => [
     const NoJumpScaresCard(),
     if (movie.cut case final cut?) MovieCutNote.noJumpScares(cut),
+    if (movie.description case final description?) ...[
+      const SizedBox(height: AppSpacing.stackGap),
+      _summary(description),
+    ],
   ];
 
   List<Widget> _watchable(JumpScareTally tally) => [
@@ -104,6 +109,10 @@ class MovieIdleLayout extends StatelessWidget {
     MovieWatchAction(onWatch: onWatch),
     if (movie.cut case final cut?) MovieCutNote.scareTimes(cut),
     const SizedBox(height: AppSpacing.headingTop),
+    if (movie.description case final description?) ...[
+      _summary(description),
+      const SizedBox(height: AppSpacing.stackGap),
+    ],
     // Keyed, so a saved choice that is read after the page opened rebuilds
     // the list in that choice's starting state.
     ScareListCard(
@@ -113,4 +122,11 @@ class MovieIdleLayout extends StatelessWidget {
       startsOpen: visibility.listStartsOpen,
     ),
   ];
+
+  // Keyed, so it stays open when that same late choice changes the blocks
+  // around it.
+  static Widget _summary(String description) => MovieSummaryCard(
+    key: const ValueKey(MovieSummaryCard.heading),
+    description,
+  );
 }

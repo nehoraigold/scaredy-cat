@@ -14,6 +14,7 @@ class Movie {
     this.genres = const [],
     this.certification,
     this.cut,
+    this.description,
   });
 
   /// Stable and opaque: compare it, never parse it.
@@ -38,6 +39,10 @@ class Movie {
   /// The cut the scare times match, such as "Theatrical". Null when unknown,
   /// never assumed, because another cut can shift the times.
   final String? cut;
+
+  /// What the movie is about: the premise only, never a spoiler. Null when
+  /// unknown.
+  final String? description;
 
   /// Null when [year] is missing or isn't a number.
   int? get releaseYear => int.tryParse(year ?? '');

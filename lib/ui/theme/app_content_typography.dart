@@ -14,6 +14,9 @@ abstract final class AppContentTypography {
     letterSpacing: 0,
   );
 
+  /// A movie's description, in its Summary card.
+  static const TextStyle movieDescription = detailLine;
+
   /// A Movies row's title and its "year · N jump scares" detail.
   static const TextStyle rowTitle = TextStyle(
     fontSize: 17,
