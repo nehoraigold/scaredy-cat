@@ -141,7 +141,8 @@ void main() {
     expect(entries.difference(allowed), isEmpty);
   });
 
-  test('AC-3: lib/ui/ holds the screens, and the app root is in lib/app/', () {
+  test('AC-3: lib/ui/ holds the screens, and the app root is in '
+      'lib/composition_root/', () {
     expect(Directory('lib/ui/screens').existsSync(), isTrue);
     expect(Directory('lib/ui/components').existsSync(), isTrue);
     const root = 'ScaredyCatApp';
@@ -155,7 +156,7 @@ void main() {
   });
 
   test('AC-4: test/ mirrors the lib/ layers', () {
-    const folders = ['domain', 'data', 'application', 'app', 'ui'];
+    const folders = ['domain', 'data', 'application', 'composition_root', 'ui'];
     for (final folder in [...folders, 'ui/screens', 'ui/components']) {
       expect(Directory('test/$folder').existsSync(), isTrue, reason: folder);
     }
