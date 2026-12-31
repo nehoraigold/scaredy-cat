@@ -1,7 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/domain/movies/movie.dart';
-import 'package:scaredy_cat/ui/components/adjust_time_row.dart';
 import 'package:scaredy_cat/ui/components/end_fade_mask.dart';
 import 'package:scaredy_cat/ui/components/end_movie_menu_button.dart';
 import 'package:scaredy_cat/ui/components/playback_control.dart';
@@ -10,6 +9,7 @@ import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
 import '../../fakes/scare_at.dart';
+import '../components/skip_button_finders.dart';
 import '../timer_harness.dart';
 import 'end_movie_harness.dart';
 
@@ -24,7 +24,8 @@ final _mask = find.byType(EndFadeMask);
 List<Rect> _layout(WidgetTester tester) => [
   tester.getRect(_mask),
   tester.getRect(find.byType(TimerRing)),
-  tester.getRect(find.byType(AdjustTimeRow)),
+  tester.getRect(skipBack),
+  tester.getRect(skipForward),
   tester.getRect(find.byType(PlaybackControl)),
 ];
 

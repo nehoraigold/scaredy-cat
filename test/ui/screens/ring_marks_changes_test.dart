@@ -10,7 +10,7 @@ import 'package:scaredy_cat/ui/screens/ready_screen.dart';
 import '../../fakes/held_read_preference_store.dart';
 import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
-import '../components/adjust_time_row_finders.dart';
+import '../components/skip_button_finders.dart';
 import '../pump_each_frame.dart';
 import '../record_platform_messages.dart';
 import '../timer_harness.dart';
@@ -102,40 +102,38 @@ void main() {
   testWidgets('#405 AC-23: moving over a scare changes the count and never '
       'the marks, up to the end', (tester) async {
     await startTimerAt(tester, 20, movie: markedMovie);
-    final [back30, back15, forward15, forward30] = adjustLabels;
 
-    for (final (label, value) in [
-      (forward15, '35%, 2 jump scares ahead'),
-      (back15, '20%, 3 jump scares ahead'),
-      (forward30, '50%, 1 jump scare ahead'),
-      (back30, '20%, 3 jump scares ahead'),
-      (forward30, '50%, 1 jump scare ahead'),
-      (forward30, '80%, no jump scares ahead'),
-      (forward30, '100%, no jump scares ahead'),
+    for (final (offset, value) in [
+      (15, '35%, 2 jump scares ahead'),
+      (-15, '20%, 3 jump scares ahead'),
+      (30, '50%, 1 jump scare ahead'),
+      (-30, '20%, 3 jump scares ahead'),
+      (30, '50%, 1 jump scare ahead'),
+      (30, '80%, no jump scares ahead'),
+      (20, '100%, no jump scares ahead'),
     ]) {
-      await tester.tap(find.text(label));
-      await tester.pump();
+      await skipBy(tester, offset);
 
       _expectMarks(tester, value);
     }
     await tester.pumpAndSettle();
   });
 
-  testWidgets('#405 AC-23: five quick taps on +30 s end on the right count', (
+  testWidgets('#405 AC-23: five quick taps forward end on the right count', (
     tester,
   ) async {
     final movie = movieWithScaresAt('Long', [
       for (final second in [30, 100, 160, 200]) seconds(second),
     ], runtime: seconds(400));
-    await startTimerAt(tester, 0, movie: movie);
+    await startTimerAt(tester, 95, movie: movie);
     final marks = ringPainter(tester).marks;
 
     for (var tap = 0; tap < 5; tap++) {
-      await tester.tap(find.text(adjustLabels.last));
+      await tester.tap(skipForward);
     }
     await tester.pump();
 
-    expectRing(tester, marks: marks, value: '38%, 2 jump scares ahead');
+    expectRing(tester, marks: marks, value: '30%, 2 jump scares ahead');
     await tester.pumpAndSettle();
   });
 

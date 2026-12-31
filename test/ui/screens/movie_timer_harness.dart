@@ -110,7 +110,7 @@ void expectRingAndControlsShow(WidgetTester tester) {
   expectFullyOnScreen(tester, bottomBlock);
 }
 
-/// The timer's pinned bottom block: the adjust row and play/pause.
+/// The timer's pinned bottom block: play/pause between the skip arrows.
 final bottomBlock = find.byType(MovieTimerControls);
 
 ScrollPosition topBlockPosition(WidgetTester tester) =>

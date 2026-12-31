@@ -1,11 +1,11 @@
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/adjust_time_row.dart';
 import 'package:scaredy_cat/ui/components/playback_control.dart';
 
 import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
+import '../components/skip_button_finders.dart';
 import '../record_platform_messages.dart';
 import 'movie_timer_harness.dart';
 
@@ -30,11 +30,9 @@ final _readingOrder = [
   'Next scare in',
   'to the next scare',
   'Elapsed',
-  'Back 30 seconds',
-  'Back 15 seconds',
-  'Forward 15 seconds',
-  'Forward 30 seconds',
+  skipLabels.first,
   PlaybackControl.pauseLabel,
+  skipLabels.last,
 ];
 
 List<String> _traversal(WidgetTester tester) => [
@@ -99,9 +97,8 @@ void main() {
     final announced = recordAnnouncements(tester);
     final platformCalls = recordPlatformCalls(tester);
 
-    await tester.tap(find.text('+15 s'));
-    await tester.pump();
-    expect(announced, [AdjustTimeRow.movedTo(seconds(57))]);
+    await skipBy(tester, 5);
+    expect(announced, ['Moved to 0:00:47']);
     expect(platformCalls, isEmpty);
     expect(app.tapFeedback.tapCount, 1);
 
@@ -126,8 +123,7 @@ void main() {
     for (var tap = 0; tap < 5; tap++) {
       await tester.tap(tap.isEven ? _pause : _play);
       await tester.pump();
-      await tester.tap(find.text('+15 s'));
-      await tester.pump();
+      await skipBy(tester, 5);
     }
     await tester.fling(topBlock, const Offset(0, -600), 2000);
     await tester.pumpAndSettle();
@@ -136,7 +132,7 @@ void main() {
     expect(tester.getRect(bottomBlock), before);
     expect(app.clock.isRunning, isFalse);
     expect(_play, findsOneWidget);
-    expect(find.text('Elapsed 0:01:57'), findsOneWidget);
+    expect(find.text('Elapsed 0:01:07'), findsOneWidget);
   });
 
   testWidgets('AC-15: the controls never move while the timer ticks', (
