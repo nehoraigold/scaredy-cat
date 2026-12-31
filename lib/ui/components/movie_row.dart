@@ -1,10 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/domain/movie.dart';
+import 'package:scaredy_cat/domain/scare_level.dart';
 import 'package:scaredy_cat/ui/components/app_glyph.dart';
 import 'package:scaredy_cat/ui/components/card_row_ink.dart';
 import 'package:scaredy_cat/ui/components/glyph_icon.dart';
 import 'package:scaredy_cat/ui/formatting/detail_separator.dart';
 import 'package:scaredy_cat/ui/formatting/format_scare_count.dart';
+import 'package:scaredy_cat/ui/formatting/scare_level_label.dart';
 import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
@@ -22,15 +24,18 @@ class MovieRow extends StatelessWidget {
 
   final Movie movie;
 
-  /// Without it, only a movie with no jump scares still says so.
+  /// Without it, a movie with jump scares shows its scare level instead.
   final bool showsScareCount;
   final VoidCallback onTap;
 
   List<String> get _details => [
     ?movie.year,
-    if (showsScareCount || movie.jumpScares.isEmpty)
-      formatScareCount(movie.jumpScares.length),
+    _scareAmount(movie.jumpScares.length),
   ];
+
+  String _scareAmount(int scares) => showsScareCount || scares == 0
+      ? formatScareCount(scares)
+      : ScareLevelLabel.of(ScareLevel.of(scares));
 
   @override
   Widget build(BuildContext context) {
@@ -76,13 +81,12 @@ class MovieRow extends StatelessWidget {
         movie.title,
         style: AppContentTypography.rowTitle.copyWith(color: colors.onSurface),
       ),
-      if (_details.isNotEmpty)
-        Text(
-          _details.join(DetailSeparator.visible),
-          style: AppContentTypography.rowDetail.copyWith(
-            color: colors.onSurfaceVariant,
-          ),
+      Text(
+        _details.join(DetailSeparator.visible),
+        style: AppContentTypography.rowDetail.copyWith(
+          color: colors.onSurfaceVariant,
         ),
+      ),
     ],
   );
 }

@@ -7,6 +7,7 @@ import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
+import '../press_look_probe.dart';
 import 'component_harness.dart';
 
 const _title = 'Version';
@@ -48,6 +49,20 @@ void main() {
     await tester.longPress(_row, warnIfMissed: false);
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('#470 AC-13: a held row looks the same as at rest and has no tap '
+      'action', (tester) async {
+    final semantics = tester.ensureSemantics();
+    await _pumpRow(tester);
+    final atRest = await paintedPixels(tester, _row);
+
+    final press = await holdAt(tester, tester.getCenter(_row));
+
+    expect(await looksLike(tester, _row, atRest), isTrue);
+    expect(tester.getSemantics(_row), isSemantics(hasTapAction: false));
+    await release(tester, press);
+    semantics.dispose();
   });
 
   testWidgets('AC-23: one node reads the title then the value, not a button', (

@@ -2,7 +2,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/app_card.dart';
 import 'package:scaredy_cat/ui/components/divided_card.dart';
-import 'package:scaredy_cat/ui/components/pressed_fill.dart';
 import 'package:scaredy_cat/ui/components/section_heading.dart';
 import 'package:scaredy_cat/ui/components/settings_row.dart';
 import 'package:scaredy_cat/ui/components/settings_section_view.dart';
@@ -11,7 +10,6 @@ import 'package:scaredy_cat/ui/components/settings_switch_row.dart';
 import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
 import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
 
-import '../pressed_fill_probe.dart';
 import 'component_harness.dart';
 
 const _help = 'Help text';
@@ -72,17 +70,11 @@ void main() {
         matching: find.byType(DecoratedBox),
       ),
     );
-    bool isInside(DecoratedBox box, Type type) => find
-        .ancestor(of: find.byWidget(box), matching: find.byType(type))
+    bool isInSwitch(DecoratedBox box) => find
+        .ancestor(of: find.byWidget(box), matching: find.byType(SettingsSwitch))
         .evaluate()
         .isNotEmpty;
-    final ownDecoration = boxes.where(
-      (box) => !isInside(box, SettingsSwitch) && !isInside(box, PressedFill),
-    );
-    expect(ownDecoration, isEmpty);
-    // The pressed fill paints nothing at rest.
-    final fill = pressedFillIn(find.byType(SettingsRow));
-    expect(paintedFillColor(tester, fill).a, 0);
+    expect(boxes.where((box) => !isInSwitch(box)), isEmpty);
   });
 
   testWidgets('AC-4: the first row is 78 and a row after a line is 77 plus '

@@ -1,31 +1,14 @@
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/movie_row.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 
-import '../../fakes/movie_builder.dart';
-import '../../fakes/scare_at.dart';
 import '../large_text_phone.dart';
 import 'movies_list_spoiler_harness.dart';
 import 'movies_screen_harness.dart';
 
-const _labelsWithCounts = [
-  'Alien, 1979, 7 jump scares',
-  'One Shot, 2001, 1 jump scare',
-  'Untitled Tape, 12 jump scares',
-  'Quiet Film, 2018, No jump scares',
-  'Silent Reel, No jump scares',
-];
-const _labelsWithoutCounts = [
-  'Alien, 1979',
-  'One Shot, 2001',
-  'Untitled Tape',
-  'Quiet Film, 2018, No jump scares',
-  'Silent Reel, No jump scares',
-];
-
-/// In every title of `spoilerMovies`, so a search for it lists them all.
-const _queryMatchingAll = 'e';
+/// The Movie page's caption for its level, which a row leaves out.
+final _levelCaption = RegExp('scare level', caseSensitive: false);
 
 final _row = find.byType(MovieRow);
 
@@ -43,61 +26,84 @@ void _expectRowsHeardAs(WidgetTester tester, List<String> labels) {
   }
 }
 
-void _expectNoCountHeard() {
-  expect(find.semantics.byLabel(scareCount), findsNothing);
-  expect(find.semantics.byValue(scareCount), findsNothing);
-  expect(find.semantics.byHint(scareCount), findsNothing);
+void _expectNotHeard(Pattern words) {
+  expect(find.semantics.byLabel(words), findsNothing);
+  expect(find.semantics.byValue(words), findsNothing);
+  expect(find.semantics.byHint(words), findsNothing);
 }
 
 void main() {
-  testWidgets('#121 AC-12: on, the list and search results are heard with no '
-      'count', (tester) async {
+  testWidgets('#121 AC-12, #469 AC-7: on, the list and search results are '
+      'heard with levels and no count', (tester) async {
+    void expectLevelsHeard() {
+      _expectRowsHeardAs(tester, labelsWithLevels);
+      _expectNotHeard(scareCount);
+      _expectNotHeard(_levelCaption);
+    }
+
     final semantics = tester.ensureSemantics();
     await pumpSpoilerMovies(tester, stored: true);
-    _expectRowsHeardAs(tester, _labelsWithoutCounts);
-    _expectNoCountHeard();
+    expectLevelsHeard();
 
-    await searchMovies(tester, _queryMatchingAll);
+    await searchMovies(tester, queryMatchingAll);
 
-    _expectRowsHeardAs(tester, _labelsWithoutCounts);
-    _expectNoCountHeard();
+    expectLevelsHeard();
     semantics.dispose();
   });
 
-  testWidgets('#121 AC-13: off, the counts are heard', (tester) async {
-    final semantics = tester.ensureSemantics();
-    await pumpSpoilerMovies(tester, stored: false);
+  for (final stored in [null, false]) {
+    testWidgets('#121 AC-13, #469 AC-6: with $stored stored, the list and '
+        'search results are heard with counts and no level', (tester) async {
+      final semantics = tester.ensureSemantics();
+      await pumpSpoilerMovies(tester, stored: stored);
+      _expectRowsHeardAs(tester, labelsWithCounts);
+      _expectNotHeard(scareLevelWord);
 
-    _expectRowsHeardAs(tester, _labelsWithCounts);
-    semantics.dispose();
-  });
+      await searchMovies(tester, queryMatchingAll);
 
-  testWidgets('#121 AC-14: on, a title-only row keeps its height and centers '
-      'its one text', (tester) async {
+      _expectRowsHeardAs(tester, labelsWithCounts);
+      _expectNotHeard(scareLevelWord);
+      semantics.dispose();
+    });
+  }
+
+  testWidgets('#121 AC-14: on, a row with no year keeps its height and '
+      'centers its two lines', (tester) async {
     await pumpSpoilerMovies(tester, stored: true, movies: [untitledTape]);
 
-    final title = find.descendant(of: _row, matching: find.byType(Text));
-    expect(title, findsOneWidget);
+    final title = tester.getRect(find.text(untitledTape.title));
+    final level = tester.getRect(find.text('Relentless'));
     expect(tester.getSize(_row).height, AppSizes.movieRowMinHeight);
     expect(
-      tester.getCenter(title).dy,
+      title.expandToInclude(level).center.dy,
       moreOrLessEquals(tester.getCenter(_row).dy),
     );
   });
 
-  testWidgets('#121 AC-14: on, a long title-only row fits at 2x text on '
-      '320 dp', (tester) async {
-    useLargeTextOnPhone(tester, surface: const Size(320, 640));
-    final longTitle = buildMovie(
-      title: List.filled(12, 'Longtitle').join(' '),
-      jumpScares: [scareAt(seconds(1))],
-    );
+  for (final (year, detail) in [
+    ('1979', '1979 · Relentless'),
+    (null, 'Relentless'),
+  ]) {
+    testWidgets('#121 AC-14, #469 AC-15: on, a long title with year $year '
+        'keeps its whole level line at 2x text on 320 dp', (tester) async {
+      useLargeTextOnPhone(tester, surface: const Size(320, 640));
+      final longTitle = movieWithScares(
+        List.filled(12, 'Longtitle').join(' '),
+        year: year,
+        scares: 15,
+      );
 
-    await pumpSpoilerMovies(tester, stored: true, movies: [longTitle]);
+      await pumpSpoilerMovies(tester, stored: true, movies: [longTitle]);
 
-    expect(movieRowTexts(tester), [
-      [longTitle.title],
-    ]);
-    expect(tester.takeException(), isNull);
-  });
+      expect(tester.takeException(), isNull);
+      expect(movieRowTexts(tester), [
+        [longTitle.title, detail],
+      ]);
+      final line = find.text(detail);
+      final paragraph = tester.renderObject<RenderParagraph>(line);
+      expect(paragraph.didExceedMaxLines, isFalse);
+      final row = tester.getRect(_row);
+      expect(row.expandToInclude(tester.getRect(line)), row);
+    });
+  }
 }

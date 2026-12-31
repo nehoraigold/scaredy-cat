@@ -63,15 +63,17 @@ The menu card is left out when no area shows.
 - `TabTitle`: a tab screen's title in `tabTitle` (`onSurface`), a header for screen readers.
 - `SettingsSectionView`: a sentence-case `SectionHeading` with `headingTop` above, `headingBottom` below and `headingInset` at the start, or, with no title, only `sectionGap` above, then one `DividedCard` of its rows with full-width hairlines.
   Each row is at least `settingRowHeight` high counting the hairline above it (the mockup's rows are border-box), so a row after a line is 1 dp shorter.
-- `SettingsRow`: the shell of every setting, a `CardRowInk` row with `settingRowVertical` above and below and `settingRowSide` at the sides: the title in `settingTitle` (`onSurface`) over optional help text in `settingHelp` (`onSurfaceVariant`, wrapping) with `rowTextGap`, then `settingRowGap` and the control, vertically centered.
+- `SettingsRow`: the shell of every setting, a row with `settingRowVertical` above and below and `settingRowSide` at the sides: the title in `settingTitle` (`onSurface`) over optional help text in `settingHelp` (`onSurfaceVariant`, wrapping) with `rowTextGap`, then `settingRowGap` and the control, vertically centered.
   It grows with large text.
   The whole row is the only tap target, silent and with no splash, and screen readers hear it as one node: title, help text, then the control's state.
+  It is a `CardRowInk` with its pressed fill, except on/off rows, which have no pressed fill (#470).
   Later control kinds reuse this shell.
 - `SettingsSwitch`: the on/off control, never Material's `Switch`.
   A `switchTrack` capsule with `switchPadding` inside and a `switchEdge` edge drawn inside it, `primary` fill and edge when on, `outline` fill and `onSurfaceVariant` edge when off, and a white `switchThumb` capsule at the end when on and the start when off (so it flips in right-to-left text).
   The thumb slides and the colors fade over `quick` with `standard`, instant with reduce-motion (T10 of #220).
   It keeps its size at large text, reports its toggled state, and takes no taps itself.
 - `SettingsSwitchRow`: a `SettingsRow` with a `SettingsSwitch`. A tap anywhere on the row flips it once.
+  Pressing or holding it draws no pressed fill.
 - `SettingsInfoRow`: a read-only fact, the `SettingsRow` shell with no ink, no pressed state and no tap: the title in `settingTitle`, then the value in `settingHelp` (`onSurfaceVariant`), end-aligned and taking at most half the row's free width, wrapping beyond that (never truncated).
   Screen readers hear one node, the title then the value, not a button (#373).
 - `ChoiceSelector`: one choice out of a few, side by side, in the style of "Warn me" (#72).
