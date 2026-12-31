@@ -2,17 +2,22 @@ import 'package:scaredy_cat/domain/movies/movie.dart';
 import 'package:scaredy_cat/ui/formatting/describe_duration.dart';
 import 'package:scaredy_cat/ui/formatting/detail_separator.dart';
 import 'package:scaredy_cat/ui/formatting/format_runtime.dart';
+import 'package:scaredy_cat/ui/formatting/genre_names.dart';
 import 'package:scaredy_cat/ui/formatting/movie_detail_line.dart';
+import 'package:scaredy_cat/ui/formatting/rating_label.dart';
 
-/// Builds the detail lines shown under a movie's title: year and runtime,
-/// then the director. A missing detail is left out, and so is an empty line.
+/// Builds the detail lines shown under a movie's title: year, runtime and
+/// age rating, then the director, then the genres. A missing detail is left
+/// out, and so is an empty line.
 abstract final class MovieDetailLines {
   static const directedByPrefix = 'Directed by ';
 
   static List<MovieDetailLine> of(Movie movie) {
+    final genres = GenreNames.of(movie.genres);
     return [
-      ?_yearAndRuntime(movie.year, _wholeMinutes(movie.runtime)),
+      ?_yearRuntimeAndRating(movie),
       ?_directedBy(movie.director),
+      ?_joined(visible: genres, spoken: genres),
     ];
   }
 
@@ -22,10 +27,22 @@ abstract final class MovieDetailLines {
     return MovieDetailLine(visible: text, spoken: text);
   }
 
-  static MovieDetailLine? _yearAndRuntime(String? year, Duration? runtime) {
-    if (year == null && runtime == null) return null;
-    final visible = [?year, if (runtime != null) formatRuntime(runtime)];
-    final spoken = [?year, if (runtime != null) describeDuration(runtime)];
+  static MovieDetailLine? _yearRuntimeAndRating(Movie movie) {
+    final Movie(:year, :certification) = movie;
+    final runtime = _wholeMinutes(movie.runtime);
+    final rating = certification == null ? null : RatingLabel.of(certification);
+    return _joined(
+      visible: [?year, if (runtime != null) formatRuntime(runtime), ?rating],
+      spoken: [?year, if (runtime != null) describeDuration(runtime), ?rating],
+    );
+  }
+
+  /// One line from its parts, or null when there are none.
+  static MovieDetailLine? _joined({
+    required List<String> visible,
+    required List<String> spoken,
+  }) {
+    if (visible.isEmpty) return null;
     return MovieDetailLine(
       visible: visible.join(DetailSeparator.visible),
       spoken: spoken.join(DetailSeparator.spoken),

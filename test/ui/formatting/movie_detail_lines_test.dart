@@ -3,6 +3,7 @@ import 'package:scaredy_cat/domain/movies/movie.dart';
 import 'package:scaredy_cat/ui/formatting/detail_separator.dart';
 import 'package:scaredy_cat/ui/formatting/movie_detail_lines.dart';
 
+import '../../fakes/full_movie.dart';
 import '../../fakes/movie_builder.dart';
 
 const _runtime = Duration(hours: 1, minutes: 52);
@@ -79,4 +80,40 @@ void main() {
   test('AC-13: a year that is not a plain number is shown as given', () {
     expect(_visible(buildMovie(year: '1963–1964')), ['1963–1964']);
   });
+
+  test('#407 AC-10: every detail gives three lines', () {
+    final movie = buildFullMovie();
+
+    expect(_visible(movie), fullMovieLines);
+    expect(_spoken(movie), fullMovieSpokenLines);
+  });
+
+  for (final (name, movie, lines) in [
+    ('a rating only', buildMovie(certification: 'R'), ['Rated R']),
+    (
+      'a year and a rating',
+      buildMovie(year: '1979', certification: 'R'),
+      ['1979 · Rated R'],
+    ),
+    (
+      'a runtime under 1 minute and a rating',
+      buildMovie(runtime: const Duration(seconds: 59), certification: 'R'),
+      ['Rated R'],
+    ),
+    (
+      'genres only',
+      buildMovie(genres: ['horror', 'drama']),
+      ['Horror · Drama'],
+    ),
+    (
+      'a director and genres',
+      buildMovie(director: 'Ridley Scott', genres: ['horror']),
+      ['Directed by Ridley Scott', 'Horror'],
+    ),
+    ('a cut only', buildMovie(cut: 'Theatrical'), <String>[]),
+  ]) {
+    test('#407 AC-11: $name leaves no empty part or line', () {
+      expect(_visible(movie), lines);
+    });
+  }
 }

@@ -30,6 +30,9 @@ abstract final class MovieJsonDecoder {
       jumpScares: _decodeJumpScares(fields['jumpScares']),
       runtime: _decodeRuntime(JsonField.optionalString(fields, 'runtime')),
       contentLabels: ContentLabelJsonDecoder.decode(fields['contentLabels']),
+      genres: JsonField.textList(fields, 'genres'),
+      certification: JsonField.optionalText(fields, 'certification'),
+      cut: JsonField.optionalText(fields, 'cut'),
     ),
     _ => throw const FormatException(
       'A movie must be an object with a string "title"',
