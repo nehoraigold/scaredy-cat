@@ -1,6 +1,6 @@
 import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/application/warnings/warning_test_countdown.dart';
+import 'package:scaredy_cat/application/warnings/warning_test_clock.dart';
 import 'package:scaredy_cat/domain/warnings/warning_test_deadline.dart';
 
 const _second = Duration(seconds: 1);
@@ -8,10 +8,10 @@ const _ms = Duration(milliseconds: 1);
 const _length = Duration(seconds: 10);
 const _lead = Duration(seconds: 2);
 
-/// A countdown on fake_async time that records each tick's secondChanged.
+/// A test clock on fake_async time that records each tick's secondChanged.
 class _Rig {
   _Rig(this.async) {
-    countdown = WarningTestCountdown(
+    clock = WarningTestClock(
       now: _now,
       onTick: ({required secondChanged}) {
         ticks.add(secondChanged);
@@ -23,7 +23,7 @@ class _Rig {
   static final _start = DateTime.utc(2026, 12, 29, 20);
 
   final FakeAsync async;
-  late final WarningTestCountdown countdown;
+  late final WarningTestClock clock;
   final ticks = <bool>[];
   void Function()? onTick;
   Duration _jumped = Duration.zero;
@@ -34,13 +34,13 @@ class _Rig {
   void jump(Duration by) => _jumped += by;
 
   /// Starts with the deadline [_length] from now.
-  void start() => countdown.start(WarningTestDeadline(_now().add(_length)));
+  void start() => clock.start(WarningTestDeadline(_now().add(_length)));
 
   void expectStopped() {
     expect(async.periodicTimerCount, 0);
-    expect(countdown.secondsLeft, 0);
-    expect(countdown.hasPassed, isFalse);
-    expect(countdown.isWithin(const Duration(hours: 1)), isFalse);
+    expect(clock.secondsLeft, 0);
+    expect(clock.hasPassed, isFalse);
+    expect(clock.isWithin(const Duration(hours: 1)), isFalse);
   }
 }
 
@@ -49,20 +49,20 @@ void _inRig(void Function(_Rig rig) body) =>
 
 void main() {
   group('AC-5:', () {
-    test('a new countdown is stopped', () {
+    test('a new clock is stopped', () {
       _inRig((rig) => rig.expectStopped());
     });
 
     test('starting shows the full time at once, then ticks each second', () {
       _inRig((rig) {
         rig.start();
-        expect(rig.countdown.secondsLeft, 10);
+        expect(rig.clock.secondsLeft, 10);
         expect(rig.ticks, isEmpty);
         expect(rig.async.periodicTimerCount, 1);
 
         rig.async.elapse(_second);
         expect(rig.ticks, [true]);
-        expect(rig.countdown.secondsLeft, 9);
+        expect(rig.clock.secondsLeft, 9);
       });
     });
   });
@@ -75,7 +75,7 @@ void main() {
           ..jump(const Duration(seconds: 5));
         rig.async.elapse(_second);
 
-        expect(rig.countdown.secondsLeft, 4);
+        expect(rig.clock.secondsLeft, 4);
         expect(rig.ticks, [true]);
       });
     });
@@ -87,7 +87,7 @@ void main() {
           ..jump(-_second);
         rig.async.elapse(_second);
 
-        expect(rig.countdown.secondsLeft, 10);
+        expect(rig.clock.secondsLeft, 10);
         expect(rig.ticks, [false]);
       });
     });
@@ -99,10 +99,10 @@ void main() {
         rig
           ..start()
           ..jump(_length - _lead - _ms);
-        expect(rig.countdown.isWithin(_lead), isFalse);
+        expect(rig.clock.isWithin(_lead), isFalse);
 
         rig.jump(_ms);
-        expect(rig.countdown.isWithin(_lead), isTrue);
+        expect(rig.clock.isWithin(_lead), isTrue);
       });
     });
 
@@ -111,10 +111,10 @@ void main() {
         rig
           ..start()
           ..jump(_length - _ms);
-        expect(rig.countdown.hasPassed, isFalse);
+        expect(rig.clock.hasPassed, isFalse);
 
         rig.jump(_ms);
-        expect(rig.countdown.hasPassed, isTrue);
+        expect(rig.clock.hasPassed, isTrue);
       });
     });
 
@@ -122,11 +122,11 @@ void main() {
       _inRig((rig) {
         rig.start();
         rig.async.elapse(_length);
-        expect(rig.countdown.secondsLeft, 0);
+        expect(rig.clock.secondsLeft, 0);
         rig.ticks.clear();
 
         rig.async.elapse(_second * 3);
-        expect(rig.countdown.secondsLeft, 0);
+        expect(rig.clock.secondsLeft, 0);
         expect(rig.ticks, [false, false, false]);
       });
     });
@@ -137,10 +137,10 @@ void main() {
       _inRig((rig) {
         rig.start();
         rig.async.elapse(_second);
-        rig.countdown.stop();
+        rig.clock.stop();
         rig.expectStopped();
 
-        rig.countdown.stop();
+        rig.clock.stop();
         rig.async.elapse(_length);
         rig.expectStopped();
         expect(rig.ticks, hasLength(1));
@@ -150,7 +150,7 @@ void main() {
     test('works from inside onTick', () {
       _inRig((rig) {
         rig
-          ..onTick = rig.countdown.stop
+          ..onTick = rig.clock.stop
           ..start();
         rig.async.elapse(_length);
 
@@ -163,10 +163,10 @@ void main() {
       _inRig((rig) {
         rig.start();
         rig.async.elapse(_second * 3);
-        rig.countdown.stop();
+        rig.clock.stop();
 
         rig.start();
-        expect(rig.countdown.secondsLeft, 10);
+        expect(rig.clock.secondsLeft, 10);
         expect(rig.async.periodicTimerCount, 1);
       });
     });
@@ -178,7 +178,7 @@ void main() {
       rig.async.elapse(_second * 3);
 
       rig.start();
-      expect(rig.countdown.secondsLeft, 10);
+      expect(rig.clock.secondsLeft, 10);
       expect(rig.async.periodicTimerCount, 1);
     });
   });

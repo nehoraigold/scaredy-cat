@@ -4,8 +4,8 @@ import 'package:scaredy_cat/domain/warnings/warning_test_deadline.dart';
 
 /// Counts down to a sent test's deadline. Reads the wall clock on every tick,
 /// never counting ticks, because iOS suspends timers while the app is hidden.
-class WarningTestCountdown {
-  WarningTestCountdown({required this._now, required this._onTick});
+class WarningTestClock {
+  WarningTestClock({required this._now, required this._onTick});
 
   static const _tick = Duration(seconds: 1);
 

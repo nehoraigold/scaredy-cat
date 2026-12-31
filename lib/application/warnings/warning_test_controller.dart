@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:scaredy_cat/application/settings/settings_save_status.dart';
-import 'package:scaredy_cat/application/warnings/warning_test_countdown.dart';
+import 'package:scaredy_cat/application/warnings/warning_test_clock.dart';
 import 'package:scaredy_cat/application/warnings/warning_test_result_preference.dart';
 import 'package:scaredy_cat/application/warnings/warning_test_step.dart';
 import 'package:scaredy_cat/domain/device/app_visibility.dart';
@@ -41,7 +41,7 @@ class WarningTestController extends ChangeNotifier {
   final WarningTestResultPreference _result;
   final SettingsSaveStatus _saveStatus;
   final DateTime Function() _now;
-  late final _countdown = WarningTestCountdown(now: _now, onTick: _onTick);
+  late final _clock = WarningTestClock(now: _now, onTick: _onTick);
   WarningTestStep _step = WarningTestStep.start;
   WarningTestResult _answer = WarningTestResult.notTested;
   bool _isSending = false;
@@ -49,7 +49,7 @@ class WarningTestController extends ChangeNotifier {
 
   WarningTestStep get step => _step;
 
-  int get secondsLeft => _countdown.secondsLeft;
+  int get secondsLeft => _clock.secondsLeft;
 
   /// The answer given this visit, which a failed save never reverts.
   WarningTestResult get givenAnswer => _answer;
@@ -68,7 +68,7 @@ class WarningTestController extends ChangeNotifier {
     }
     _isSending = false;
     if (_isDisposed) return _sender.cancel();
-    _countdown.start(deadline);
+    _clock.start(deadline);
     _setStep(WarningTestStep.waiting);
   }
 
@@ -89,7 +89,7 @@ class WarningTestController extends ChangeNotifier {
   }
 
   void _onTick({required bool secondChanged}) {
-    if (_visibility.isVisible && _countdown.isWithin(foregroundCancelLead)) {
+    if (_visibility.isVisible && _clock.isWithin(foregroundCancelLead)) {
       unawaited(_stopWaiting(WarningTestStep.appWasOpen));
     } else if (secondChanged) {
       notifyListeners();
@@ -98,8 +98,8 @@ class WarningTestController extends ChangeNotifier {
 
   void _onVisibilityChanged() {
     if (_step != WarningTestStep.waiting || !_visibility.isVisible) return;
-    if (_countdown.hasPassed) {
-      _countdown.stop();
+    if (_clock.hasPassed) {
+      _clock.stop();
       _setStep(WarningTestStep.question);
     } else {
       unawaited(_stopWaiting(WarningTestStep.cameBackEarly));
@@ -108,7 +108,7 @@ class WarningTestController extends ChangeNotifier {
 
   Future<void> _stopWaiting(WarningTestStep next) async {
     if (_step != WarningTestStep.waiting) return;
-    _countdown.stop();
+    _clock.stop();
     _setStep(next);
     await _sender.cancel();
   }
@@ -122,7 +122,7 @@ class WarningTestController extends ChangeNotifier {
   void dispose() {
     _isDisposed = true;
     if (_step == WarningTestStep.waiting) unawaited(_sender.cancel());
-    _countdown.stop();
+    _clock.stop();
     _visibility.dispose();
     super.dispose();
   }
