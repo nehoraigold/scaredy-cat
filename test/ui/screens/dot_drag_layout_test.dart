@@ -35,7 +35,42 @@ List<Rect> _pinnedAndRing(WidgetTester tester) => [
   tester.getRect(bottomBlock),
 ];
 
+/// Pulls the dial down past its top and lets go, so it starts to bounce back.
+Future<void> _pullPastTop(WidgetTester tester) async {
+  await tester.drag(find.byType(TimerRing), const Offset(0, 120));
+  await tester.pump();
+  expect(topBlockPosition(tester).pixels, isNegative);
+}
+
 void main() {
+  for (final wait in const [0, 100, 200, 300]) {
+    testWidgets(
+      '#404 AC-31: on iOS, the dot can be grabbed $wait ms into the bounce '
+      'back from a pull past the top',
+      (tester) async {
+        await startOnPhone(
+          tester,
+          minutes(2),
+          movie: longMovie,
+          size: const Size(320, 480),
+        );
+        final before = _pinnedAndRing(tester);
+        await _pullPastTop(tester);
+        await tester.pump(Duration(milliseconds: wait));
+
+        final finger = await DotFinger.hold(tester);
+        expect(tester.takeException(), isNull);
+        expect(isHeld(tester), isTrue);
+        expect(_pinnedAndRing(tester), before);
+
+        await finger.release();
+        expectNotHeld(tester);
+        expect(timerPositionOf(tester), minutes(2));
+      },
+      variant: TargetPlatformVariant.only(TargetPlatform.iOS),
+    );
+  }
+
   for (final (size, textScale, isScrolled) in const [
     (phone, 1.0, false),
     (phone, 2.0, false),

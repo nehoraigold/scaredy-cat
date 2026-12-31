@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:scaredy_cat/application/playback_controller.dart';
@@ -29,13 +31,15 @@ class MovieTimerDial extends StatefulWidget {
   final PlaybackController playback;
   final TimerVisibility visibility;
 
+  /// Beside everything on the timer but the dial itself, whose dot has a halo
+  /// and a grab circle that reach into the sides.
+  static const sides = EdgeInsets.symmetric(horizontal: AppSpacing.screenEdge);
+
   @override
   State<MovieTimerDial> createState() => _MovieTimerDialState();
 }
 
 class _MovieTimerDialState extends State<MovieTimerDial> {
-  static const _sides = EdgeInsets.symmetric(horizontal: AppSpacing.screenEdge);
-
   final _scroll = ScrollController();
 
   @override
@@ -50,7 +54,7 @@ class _MovieTimerDialState extends State<MovieTimerDial> {
     return LayoutBuilder(
       builder: (context, constraints) {
         final geometry = TimerDialGeometry.fit(
-          _sides.deflateSize(constraints.biggest),
+          MovieTimerDial.sides.deflateSize(constraints.biggest),
           detailsHeight: NextScareDetails.heightKept(
             MediaQuery.textScalerOf(context),
           ),
@@ -124,9 +128,10 @@ class _MovieTimerDialState extends State<MovieTimerDial> {
   }
 
   // Dragging past a scare with a shorter description would otherwise scroll
-  // the ring from under the finger.
+  // the ring from under the finger. The offset is negative while iOS bounces
+  // back from a pull past the top.
   double _kept(bool isHeld) =>
-      isHeld && _scroll.hasClients ? _scroll.offset : 0;
+      isHeld && _scroll.hasClients ? max(0, _scroll.offset) : 0;
 
   static Widget? _description(
     TimerReading reading,
@@ -134,6 +139,9 @@ class _MovieTimerDialState extends State<MovieTimerDial> {
   ) {
     final description = reading.nextJumpScare?.description ?? '';
     if (!visibility.showsDescription || description.trim().isEmpty) return null;
-    return Padding(padding: _sides, child: NextScareDetails(description));
+    return Padding(
+      padding: MovieTimerDial.sides,
+      child: NextScareDetails(description),
+    );
   }
 }

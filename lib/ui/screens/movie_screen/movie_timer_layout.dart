@@ -38,10 +38,6 @@ class MovieTimerLayout extends StatelessWidget {
     bottom: AppSpacing.timerBottom,
   );
 
-  /// Not round the dial, whose dot has a halo and a grab circle that reach
-  /// into the sides.
-  static const _sides = EdgeInsets.symmetric(horizontal: AppSpacing.screenEdge);
-
   // The constraints give the height inside the safe areas. MediaQuery can't:
   // the SafeArea above has already removed the insets from it.
   @override
@@ -62,10 +58,13 @@ class MovieTimerLayout extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Padding(padding: _sides, child: _header(context, titleMaxLines)),
+              Padding(
+                padding: MovieTimerDial.sides,
+                child: _header(context, titleMaxLines),
+              ),
               Expanded(child: MovieTimerDial(playback, visibility: visibility)),
               Padding(
-                padding: _sides,
+                padding: MovieTimerDial.sides,
                 child: FadeSwitcher(child: _bottomBlock(context)),
               ),
             ],
