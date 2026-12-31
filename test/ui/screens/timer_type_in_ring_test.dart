@@ -44,7 +44,11 @@ Future<List<Rect>> _readoutRects(
   );
   useSurface(tester, phone, textScale: 1);
   await tester.pumpAndSettle();
-  expect(find.text(doorSlams), findsOneWidget);
+  expectDetails(
+    tester,
+    icon: type == JumpScareType.unknown ? null : type,
+    description: doorSlams,
+  );
   final rects = [
     for (final text in [PlaybackPhaseLabel.next, '00:20', 'Elapsed 0:00:10'])
       tester.getRect(find.text(text)),
