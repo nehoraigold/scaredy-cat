@@ -31,6 +31,9 @@ Part of the [design system](../../DESIGN.md), which has the rules for every scre
     The "Close search" button has the Close glyph.
     The now-playing bar and tabs stay hidden until search closes.
     Typing filters the list by title as before; no match shows the confused-cat empty state.
+    While the keyboard is up, the empty state (also with no movies at all) drops the cat and starts with its title `AppNoMoviesLayout.topKeyboardUp` below the header, so "Search all years" stays in view; at large text it scrolls (#481).
+    It switches at once in both directions, with no animation, and "up" means the keyboard takes any space, so a hardware keyboard changes nothing.
+    With the keyboard down, the cat sits `AppNoMoviesLayout.top` below the header.
     Close, or system Back, closes search and clears the query, and leaves Movies selected, never the tab search was opened from.
     Search stays open, with its query, while a movie opened from the results is on screen.
   - **Refresh** (backend builds only; D1 and D2 of #266): the loaded list can be pulled down (bouncing overscroll on both platforms) to download the list again, and only there, never on the loading or error views.
