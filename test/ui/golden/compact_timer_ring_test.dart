@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/domain/jump_scares/jump_scare_type.dart';
+import 'package:scaredy_cat/domain/movies/movie.dart';
 import 'package:scaredy_cat/ui/formatting/playback_phase_label.dart';
 
 import '../screens/compact_timer_harness.dart';
@@ -11,11 +12,11 @@ import '../timer_harness.dart';
 import 'golden_scare_description.dart';
 
 /// Scares with a long, a short and a blank description, then none at all.
-final _movie = movieOfScares([
+Movie _scaresUnder(String title) => movieOfScares([
   (30, longestBundledDescription, JumpScareType.major),
   (60, 'Boo', JumpScareType.minor),
   (90, ' ', JumpScareType.major),
-], title: compactTitle);
+], title: title);
 
 /// Pumps the change, and the fade, which follows it a frame later.
 Future<void> _pumpChange(WidgetTester tester) async {
@@ -35,7 +36,7 @@ void main() {
         tester,
         width: width,
         textScale: textScale,
-        movie: _movie,
+        movie: _scaresUnder(compactTitle),
       );
       final before = _ringAndControls(tester);
 
@@ -78,20 +79,58 @@ void main() {
     });
   }
 
-  for (final (width, textScale, gap, side) in [
-    (360.0, 1.3, 12, 240),
-    (360.0, 2.0, 8, 240),
-    (320.0, 1.3, 16, 241),
-    (320.0, 2.0, 8, 240),
-  ]) {
-    testWidgets('#476 AC-10: at ${textScale}x and $width wide the ring is '
-        '$side, $gap below the header', (tester) async {
-      await showCompactTimer(tester, width: width, textScale: textScale);
+  for (final textScale in [1.3, 2.0]) {
+    testWidgets('#492 AC-5: at ${textScale}x under "Jaws" the ring and the '
+        'controls never move through every scare, while paused or as '
+        'Spoiler-free is switched', (tester) async {
+      final app = await showCompactTimer(
+        tester,
+        textScale: textScale,
+        movie: _scaresUnder('Jaws'),
+        second: 0,
+      );
+      final before = _ringAndControls(tester);
+      final spoilerFree = spoilerFreeOf(tester);
 
-      final ring = ringRect(tester);
-      expect(ring.width, closeTo(side, 1));
-      expect(ring.height, ring.width);
-      expect(gapAboveRing(tester), closeTo(gap, 1));
+      // 30 is exactly on the first scare's time.
+      for (final second in [10, 25, 30, 40, 70, 95]) {
+        await tickToSecond(tester, app, second);
+        expect(_ringAndControls(tester), before, reason: '$second s');
+
+        await tapPlaybackControl(tester);
+        expect(find.text(PlaybackPhaseLabel.paused), findsOneWidget);
+        expect(_ringAndControls(tester), before, reason: 'paused at $second');
+
+        for (final value in [true, false]) {
+          await spoilerFree.choose(value: value);
+          await _pumpChange(tester);
+          expect(_ringAndControls(tester), before, reason: '$value, $second s');
+        }
+        await tapPlaybackControl(tester);
+      }
+      expect(find.text(PlaybackPhaseLabel.noMore), findsOneWidget);
     });
+  }
+
+  for (final (:width, :textScale) in compactViews) {
+    final (gap, side) = textScale < 2 ? (16, 246) : (8, 240);
+    for (final title in [...shortTitles, compactTitle, longTitle]) {
+      testWidgets('#476 AC-10, #492 AC-11: at ${textScale}x and $width wide, '
+          'under "$title", the ring is $side, $gap below the header', (
+        tester,
+      ) async {
+        await showCompactTimer(
+          tester,
+          width: width,
+          textScale: textScale,
+          movie: longestDescribed(title: title),
+        );
+
+        final ring = ringRect(tester);
+        expect(ring.width, closeTo(side, 1));
+        expect(ring.height, ring.width);
+        expect(gapAboveRing(tester), closeTo(gap, 1));
+      });
+    }
   }
 }

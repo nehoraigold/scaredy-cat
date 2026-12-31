@@ -1,7 +1,10 @@
 import 'package:scaredy_cat/composition_root/background_warnings_factory.dart';
+import 'package:scaredy_cat/composition_root/device_ports.dart';
+import 'package:scaredy_cat/composition_root/haptic_ports.dart';
 import 'package:scaredy_cat/composition_root/movie_list_sources.dart';
 import 'package:scaredy_cat/composition_root/movie_list_sources_factory.dart';
 import 'package:scaredy_cat/composition_root/movie_payload_store_factory.dart';
+import 'package:scaredy_cat/composition_root/playback_timers.dart';
 import 'package:scaredy_cat/composition_root/scaredy_cat_app.dart';
 import 'package:scaredy_cat/composition_root/startup_inputs.dart';
 import 'package:scaredy_cat/data/build_info/build_info_defines.dart';
@@ -26,32 +29,27 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// widget instead of running it, so a test can build the app main() runs.
 abstract final class ScaredyCatAppFactory {
   static ScaredyCatApp create(StartupInputs inputs) {
-    final hapticDevice = PlatformHapticDevice(
-      platform: inputs.platform,
-      isWeb: inputs.isWeb,
-    );
     final backgroundWarnings = BackgroundWarningsFactory.create(
       platform: inputs.platform,
       isWeb: inputs.isWeb,
     );
     return ScaredyCatApp(
       movieListSources: _movieListSources(inputs),
-      createPlaybackClock: inputs.createPlaybackClock,
-      jumpScareAlert: HapticJumpScareAlert(hapticDevice),
-      hapticDevice: hapticDevice,
-      tapFeedback: const HapticTapFeedback(),
-      backgroundWarningPermission: backgroundWarnings.permission,
-      backgroundWarningScheduler: backgroundWarnings.scheduler,
-      warningTestSender: backgroundWarnings.testSender,
-      warningDestination: backgroundWarnings.destination,
-      createAppVisibility: LifecycleAppVisibility.new,
-      createAppUse: LifecycleAppUse.new,
-      createAutoEndTimer: AsyncOneShotTimer.new,
+      playbackTimers: PlaybackTimers(
+        createClock: inputs.createPlaybackClock,
+        createAutoEndTimer: AsyncOneShotTimer.new,
+      ),
+      haptics: _haptics(inputs),
+      device: const DevicePorts(
+        createAppVisibility: LifecycleAppVisibility.new,
+        createAppUse: LifecycleAppUse.new,
+        screenWakeLock: WakelockPlusScreenWakeLock(),
+      ),
+      backgroundWarnings: backgroundWarnings,
       preferenceStore: SharedPreferencesStore(
         SharedPreferencesAsync(),
         isWeb: inputs.isWeb,
       ),
-      screenWakeLock: const WakelockPlusScreenWakeLock(),
       settingsMenu: _settingsMenu(inputs, backgroundWarnings.destination),
       buildInfo: _buildInfo(inputs),
     );
@@ -66,6 +64,18 @@ abstract final class ScaredyCatAppFactory {
         createStore: () => MoviePayloadStoreFactory.create(isWeb: inputs.isWeb),
         now: DateTime.now,
       );
+
+  static HapticPorts _haptics(StartupInputs inputs) {
+    final device = PlatformHapticDevice(
+      platform: inputs.platform,
+      isWeb: inputs.isWeb,
+    );
+    return HapticPorts(
+      device: device,
+      jumpScareAlert: HapticJumpScareAlert(device),
+      tapFeedback: const HapticTapFeedback(),
+    );
+  }
 
   static SettingsMenu _settingsMenu(
     StartupInputs inputs,

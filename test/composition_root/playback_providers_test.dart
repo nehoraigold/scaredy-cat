@@ -11,8 +11,8 @@ import 'package:scaredy_cat/domain/warnings/warning_lead_time.dart';
 import 'package:scaredy_cat/ui/app_shell.dart';
 
 import '../fakes/fake_app_use.dart';
-import '../fakes/fake_one_shot_timer.dart';
 import '../fakes/fake_playback_clock.dart';
+import '../fakes/fake_ports.dart';
 import '../fakes/in_memory_preference_store.dart';
 import '../fakes/recording_jump_scare_alert.dart';
 import '../fakes/recording_tap_feedback.dart';
@@ -64,11 +64,10 @@ void main() {
             create: (_) => ScareFilterPreference(InMemoryPreferenceStore()),
           ),
           ...PlaybackProviders.build(
-            createClock: () => clock,
+            timers: FakePorts.playbackTimers(createClock: () => clock),
             alert: RecordingJumpScareAlert(),
             tapFeedback: RecordingTapFeedback(),
             createAppUse: FakeAppUse.new,
-            createAutoEndTimer: FakeOneShotTimer.new,
           ),
         ],
         child: Builder(

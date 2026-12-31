@@ -120,7 +120,7 @@ Settings is a menu of SettingsAreas built once at startup by SettingsMenu.of fro
 
 A Settings area leaves out a background-warning row through SettingsPlatform.warningDestination, never by checking the platform (why: #356).
 
-A setting's state holder extends StoredChoice with its PreferenceFormat, the one implementation of the save contract and its load and save races (why: #250, #72).
+A setting's state holder extends StoredChoice with its PreferenceFormat, the one implementation of the save contract and its load and save races; its provider is built only with SettingProvider, which starts its load (why: #250, #72, #494).
 
 A setting's "follow the default" option (such as Auto) is stored as no value, through StoredChoice.choose(value: null) and PreferenceStore.remove, never as a third stored value, so earlier choices load unchanged (why: #305).
 
@@ -167,6 +167,8 @@ The launch splash is native only, generated from tool/splash/ with flutter_nativ
 main() only runs ScaredyCatAppFactory.create(StartupInputs.fromPlatform()): the platform, the --dart-define values and the resources tests can't use for real reach the object graph only through StartupInputs, so tests build the same app main() runs (why: #358).
 
 The composition root injects a factory for each collaborator a state holder owns and disposes, so a remounted provider never receives a disposed instance (why: #18).
+
+ScaredyCatApp takes its platform ports in immutable groups, one per topic, that only lib/composition_root/ uses: a provider group takes a whole group only when it uses every member, and state holders take single ports (why: #494).
 
 Platform side effects (time, haptics, network, storage) always sit behind a domain interface, so tests can substitute fakes.
 
@@ -325,6 +327,8 @@ CI fails when line coverage of all of `lib/` falls below the ratcheting gate in 
 Shared docs and tests never list every file, class, component, screen or token: tests scan folders, coverage imports are generated (`test/generated/`, gitignored) and checked by `tool/check_coverage.dart`, and docs hold purpose and rules while values stay in code (why: #126).
 
 Tests build a Movie only through buildMovie in test/fakes/movie_builder.dart, passing just the fields they're about, so a new Movie field changes one test file; test/movie_builder_rules_test.dart rejects any other Movie(...) call under test/ (why: #291).
+
+Tests build ScaredyCatApp only through buildApp or, to watch or drive its fakes, AppHarness, and port groups only through FakePorts, so a new port changes one file of fakes (why: #494).
 
 The `pubspec.yaml` SDK lower bounds (Dart `^3.13.0`, Flutter `>=3.47.0`) match the oldest SDK the dependency graph needs, and they rise only in a dedicated PR because the language version drives formatting and lints (why: #11).
 

@@ -96,7 +96,10 @@ void main() {
       secondMount.movieListSources.reader,
       same(firstMount.movieListSources.reader),
     );
-    expect(secondMount.jumpScareAlert, same(firstMount.jumpScareAlert));
+    expect(
+      secondMount.haptics.jumpScareAlert,
+      same(firstMount.haptics.jumpScareAlert),
+    );
     expect(find.text(SampleMovies.haunting.title), findsOneWidget);
   });
 

@@ -8,12 +8,13 @@ import '../screens/timer_fade_harness.dart';
 import 'golden_scare_description.dart';
 import 'golden_test_case.dart';
 
-/// Plays a movie on 360×640 to [second]; its major scare at 1:05 has the
-/// longest bundled description.
+/// Plays a movie on 360×640 to [second]; its major scare at 1:05 has
+/// [description].
 Future<void> _playTo(
   WidgetTester tester,
   int second, {
   String title = 'The Haunting',
+  String description = longestBundledDescription,
   bool bars = false,
   bool spoilerFree = false,
   double textScale = 1,
@@ -22,7 +23,7 @@ Future<void> _playTo(
     tester,
     second,
     movie: movieOfScares([
-      (65, longestBundledDescription, JumpScareType.major),
+      (65, description, JumpScareType.major),
     ], title: title),
     spoilerFree: spoilerFree,
   );
@@ -31,8 +32,8 @@ Future<void> _playTo(
   await tester.pumpAndSettle();
 }
 
-/// The small-phone states of #460 and #476. On the mockups' phone the type and the
-/// description are in `movie_screen_playing.png`.
+/// The small-phone states of #460, #476 and #492. On the mockups' phone the
+/// type and the description are in `movie_screen_playing.png`.
 void main() {
   testGolden(
     '#460 AC-29: with both bars, a title over 1 line and the longest '
@@ -80,12 +81,27 @@ void main() {
   );
 
   testGolden(
-    '#476: with both bars at 2x under a title of short words, which is drawn '
-    'bigger, the first line still shows, fading',
+    '#492 AC-14: with both bars at 2x under a title of short words, the first '
+    'line shows and the second is cut under the fade',
     goldenFile: 'goldens/short_timer_2x_text_bars_short_title.png',
     subject: find.byType(MovieScreen),
     pumpState: (tester) =>
         _playTo(tester, 23, title: 'Jaws', bars: true, textScale: 2),
+  );
+
+  testGolden(
+    '#492 AC-14: with both bars at 2x under a title of short words, a '
+    'one-word description shows with no fade',
+    goldenFile: 'goldens/short_timer_2x_text_bars_one_word.png',
+    subject: find.byType(MovieScreen),
+    pumpState: (tester) => _playTo(
+      tester,
+      23,
+      title: 'Jaws',
+      description: 'Boo',
+      bars: true,
+      textScale: 2,
+    ),
   );
 
   testGolden(

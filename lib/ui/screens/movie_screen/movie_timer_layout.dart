@@ -42,19 +42,16 @@ class MovieTimerLayout extends StatelessWidget {
   // the SafeArea above has already removed the insets from it.
   @override
   Widget build(BuildContext context) => LayoutBuilder(
-    builder: (context, constraints) {
-      final isShort = constraints.maxHeight < AppTimerLayout.shortHeight;
-      return _content(
-        context,
-        titleMaxLines: isShort || _isLargeText(context) ? 1 : 2,
-        isCompact: constraints.maxHeight < AppTimerLayout.oneRowHeight,
-      );
-    },
+    builder: (context, constraints) => _content(
+      context,
+      isShort: constraints.maxHeight < AppTimerLayout.shortHeight,
+      isCompact: constraints.maxHeight < AppTimerLayout.oneRowHeight,
+    ),
   );
 
   Widget _content(
     BuildContext context, {
-    required int titleMaxLines,
+    required bool isShort,
     required bool isCompact,
   }) => TimerHoldGuard(
     child: Padding(
@@ -64,7 +61,7 @@ class MovieTimerLayout extends StatelessWidget {
         children: [
           Padding(
             padding: MovieTimerDial.sides,
-            child: _header(context, titleMaxLines),
+            child: _header(context, isShort: isShort),
           ),
           Expanded(
             child: MovieTimerDial(
@@ -84,9 +81,12 @@ class MovieTimerLayout extends StatelessWidget {
     ),
   );
 
-  Widget _header(BuildContext context, int titleMaxLines) => TimerHeader(
+  Widget _header(BuildContext context, {required bool isShort}) => TimerHeader(
     title: title,
-    maxLines: titleMaxLines,
+    maxLines: isShort || _isLargeText(context) ? 1 : 2,
+    maxTextScale: isShort
+        ? AppTimerLayout.shortTitleMaxTextScale
+        : double.infinity,
     onEndMovie: _onEndMovie(context),
   );
 

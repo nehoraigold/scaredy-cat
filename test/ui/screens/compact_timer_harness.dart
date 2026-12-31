@@ -1,4 +1,3 @@
-import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/domain/jump_scares/jump_scare_type.dart';
@@ -7,6 +6,7 @@ import 'package:scaredy_cat/ui/components/next_scare_details.dart';
 import 'package:scaredy_cat/ui/components/timer_ring.dart';
 
 import '../app_harness.dart';
+import '../drawn_text.dart';
 import '../golden/golden_scare_description.dart';
 import 'bottom_fade_harness.dart';
 import 'movie_timer_harness.dart';
@@ -21,9 +21,15 @@ const compactViews = [
   (width: 320.0, textScale: 2.0),
 ];
 
-/// The mockups' title. At 2x its long word shrinks it, and so the header; a
-/// title of short words like "Jaws" leaves the description 20 less.
+/// The mockups' title.
 const compactTitle = 'The Haunting';
+
+/// Titles whose words fit the header at any text size, so only the short
+/// screen's cap keeps them from growing with it.
+const shortTitles = ['Jaws', 'It', 'The Ring'];
+
+/// Too long for one line at any text size.
+const longTitle = 'The Texas Chainsaw Massacre: The Beginning';
 
 /// A 3:00 long movie whose scare at 0:30 has the longest bundled description.
 Movie longestDescribed({String title = compactTitle}) => movieOfScares([
@@ -71,29 +77,12 @@ double gapAboveRing(WidgetTester tester) =>
     ringRect(tester).top - tester.getRect(dialArea).top;
 
 /// Where the description's lines are drawn, from the first to the last.
-List<Rect> _descriptionLines(WidgetTester tester) {
-  final text = tester.renderObject<RenderParagraph>(
-    find.descendant(
-      of: find.byType(NextScareDetails),
-      matching: find.byType(RichText),
-    ),
-  );
-  final boxes = text.getBoxesForSelection(
-    TextSelection(baseOffset: 0, extentOffset: text.text.toPlainText().length),
-  );
-  return [
-    for (final box in boxes)
-      box.toRect().shift(text.localToGlobal(Offset.zero)),
-  ];
-}
+List<Rect> descriptionLines() =>
+    drawnLines(drawnTextIn(find.byType(NextScareDetails)));
 
-Rect firstDescriptionLine(WidgetTester tester) =>
-    _descriptionLines(tester).first;
-
-Rect lastDescriptionLine(WidgetTester tester) => _descriptionLines(tester).last;
-
-/// The description shows as much as fits at [textScale]: all of it at 1.3x,
-/// and at 2x its first line, clear of the fade that shows there's more.
+/// The longest description shows as much as fits at [textScale]: all of it at
+/// 1.3x, and at 2x its first line, clear of the fade, and the top of its
+/// second, which with the fade shows there's more.
 void expectDescriptionShows(WidgetTester tester, {required double textScale}) {
   if (textScale < 2) {
     expectDialFits(tester);
@@ -101,11 +90,10 @@ void expectDescriptionShows(WidgetTester tester, {required double textScale}) {
     return;
   }
   expectDialFades(tester);
-  final area = tester.getRect(dialArea);
-  final line = firstDescriptionLine(tester);
-  expect(line.top, greaterThanOrEqualTo(ringRect(tester).bottom));
-  expect(line.bottom, lessThanOrEqualTo(area.bottom));
-  expect(line.center.dy, lessThan(fadeRectIn(tester, dialArea).top));
+  final [first, second, ...] = descriptionLines();
+  expect(first.top, greaterThanOrEqualTo(ringRect(tester).bottom));
+  expect(first.bottom, lessThanOrEqualTo(fadeRectIn(tester, dialArea).top));
+  expect(second.top, lessThan(tester.getRect(dialArea).bottom));
 }
 
 /// Nothing under the ring suggests there's more to see.

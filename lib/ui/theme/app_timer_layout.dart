@@ -14,6 +14,10 @@ abstract final class AppTimerLayout {
   /// Under this height inside the safe areas, the title keeps to 1 line.
   static const double shortHeight = 600;
 
+  /// How far the title grows with the text size under [shortHeight], so the
+  /// description keeps its room.
+  static const double shortTitleMaxTextScale = 1;
+
   /// Under this height inside the safe areas, the adjust-time buttons stay in
   /// one row at large text, so the description has room to show.
   static const double oneRowHeight = 624;
