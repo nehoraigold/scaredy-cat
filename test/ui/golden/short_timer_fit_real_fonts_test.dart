@@ -1,5 +1,4 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/domain/jump_scare_type.dart';
 import 'package:scaredy_cat/ui/components/playback_control.dart';
 import 'package:scaredy_cat/ui/components/timer_ring.dart';
