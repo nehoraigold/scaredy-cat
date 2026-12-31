@@ -3,7 +3,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/application/playback/playback_status.dart';
 import 'package:scaredy_cat/domain/jump_scares/jump_scare.dart';
 import 'package:scaredy_cat/domain/jump_scares/jump_scare_type.dart';
-import 'package:scaredy_cat/ui/components/adjust_time_button.dart';
 import 'package:scaredy_cat/ui/components/app_glyph.dart';
 import 'package:scaredy_cat/ui/components/glass_icon_button.dart';
 import 'package:scaredy_cat/ui/components/jump_scare_tile.dart';
@@ -13,6 +12,7 @@ import 'package:scaredy_cat/ui/components/now_playing_toggle.dart';
 import 'package:scaredy_cat/ui/components/primary_action_button.dart';
 import 'package:scaredy_cat/ui/components/secondary_action_button.dart';
 import 'package:scaredy_cat/ui/components/settings_row.dart';
+import 'package:scaredy_cat/ui/components/skip_button.dart';
 import 'package:scaredy_cat/ui/theme/app_glass_colors.dart';
 import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
 
@@ -42,15 +42,15 @@ final _cardRows = <Type, Widget>{
   JumpScareTile: const JumpScareTile(_scare, showsTime: true),
 };
 
-/// Each glass control, by its type.
-final _glassControls = <Type, Widget>{
+/// Each control that fades in `surfaceHigh`, by its type.
+final _surfaceHighControls = <Type, Widget>{
   GlassIconButton: GlassIconButton(
     glyph: AppGlyph.back,
     semanticLabel: 'Back',
     onPressed: () {},
   ),
-  AdjustTimeButton: AdjustTimeButton(
-    offset: const Duration(seconds: 15),
+  SkipButton: SkipButton(
+    offset: const Duration(seconds: 5),
     onPressed: () {},
   ),
 };
@@ -74,7 +74,8 @@ void main() {
     });
   }
 
-  for (final MapEntry(key: type, value: control) in _glassControls.entries) {
+  for (final MapEntry(key: type, value: control)
+      in _surfaceHighControls.entries) {
     testWidgets('AC-2b: a pressed $type fades surfaceHigh in and out over '
         'quick', (tester) async {
       await pumpComponent(tester, control);

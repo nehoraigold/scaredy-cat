@@ -8,6 +8,7 @@ import 'package:scaredy_cat/ui/theme/app_motion.dart';
 
 import '../../fakes/long_movies.dart';
 import '../app_harness.dart';
+import '../components/skip_button_finders.dart';
 import '../find_back_button.dart';
 import '../record_platform_messages.dart';
 import 'dot_drag_harness.dart';
@@ -20,8 +21,8 @@ final _ring = find.semantics.byLabel(TimerRing.semanticsLabel);
 
 /// Where a second finger could land, by name.
 Map<String, Offset> _otherPlaces(WidgetTester tester) => {
-  'back 30 s': tester.getCenter(find.text('−30 s')),
-  'forward 30 s': tester.getCenter(find.text('+30 s')),
+  'the back arrow': tester.getCenter(skipBack),
+  'the forward arrow': tester.getCenter(skipForward),
   'pause': tester.getCenter(find.byType(PlaybackControl)),
   'the menu': tester.getCenter(endMenu),
   'Back': tester.getCenter(screenBackButton),
@@ -48,7 +49,7 @@ bool _offers(SemanticsNode node, SemanticsAction action) =>
     node.getSemanticsData().hasAction(action);
 
 void main() {
-  testWidgets('#404 AC-26: while held, a second finger does nothing anywhere', (
+  testWidgets('#404 AC-26, #505 AC-21: while held, a second finger does nothing anywhere', (
     tester,
   ) async {
     final app = await startOnPhone(tester, minutes(25));
@@ -65,9 +66,13 @@ void main() {
     await finger.turn(0.1);
     await finger.release();
     expect(app.clock.elapsed, minutes(35));
+
+    await skipBy(tester, 5);
+    await skipBy(tester, -10);
+    expect(app.clock.elapsed, minutes(34, 55));
   });
 
-  testWidgets('#404 AC-27: a second finger already down before the grab does '
+  testWidgets('#404 AC-27, #505 AC-21: a second finger already down before the grab does '
       'nothing when it lifts', (tester) async {
     final app = await startOnPhone(tester, minutes(25));
 

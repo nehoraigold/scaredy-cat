@@ -52,9 +52,9 @@ void main() {
 
   testWidgets('AC-13: a move onto the end removes it', (tester) async {
     final app = await SavedSessionApp.watching(tester);
-    await app.playTo(tester, seconds(590));
+    await app.playTo(tester, seconds(597));
 
-    await app.adjust(tester, '+15 s');
+    await app.adjust(tester, 5);
     expect(await app.saved(), isNull);
 
     app.harness.autoEndTimer.fire();

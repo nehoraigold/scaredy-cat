@@ -11,6 +11,7 @@ import '../../fakes/long_movies.dart';
 import '../../fakes/movie_builder.dart';
 import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
+import '../components/skip_button_finders.dart';
 import '../timer_harness.dart';
 import '../watch_movie.dart';
 import 'dot_drag_harness.dart';
@@ -40,12 +41,10 @@ final _typed = buildMovie(
   ],
 );
 
-final _buttonLabels = {'−30 s', '−15 s', '+15 s', '+30 s'};
-
 /// Checks that the timer shows the dragged [time] and nothing about a scare,
 /// to eyes or to screen readers.
 void _expectOnlyElapsed(WidgetTester tester, String time) {
-  expect(timerTexts().where((text) => !_buttonLabels.contains(text)), [
+  expect(timerTexts().where((text) => text != skipNumber), [
     'Boo',
     'Elapsed',
     time,
