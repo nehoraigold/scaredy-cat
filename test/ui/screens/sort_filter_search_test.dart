@@ -1,5 +1,4 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/movie_search_field.dart';
 import 'package:scaredy_cat/ui/screens/movies_screen.dart';
 import 'package:scaredy_cat/ui/screens/movies_screen/no_movies_view.dart';

@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/sort_filter_sheet.dart';
+import 'package:scaredy_cat/ui/screens/movies_screen.dart';
 
 import '../../fakes/sort_filter_movies.dart';
 import '../navigation/tab_state_harness.dart';
@@ -154,7 +155,7 @@ void main() {
       expect(moviesScrollOffset(tester), 0);
     }
     final primary = PrimaryScrollController.of(
-      tester.element(moviesScrollable),
+      tester.element(find.byType(MoviesScreen)),
     );
     expect(primary.positions, contains(position));
   });
