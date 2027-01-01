@@ -8,6 +8,7 @@ import 'package:scaredy_cat/domain/playback/skip_amount.dart';
 import 'package:scaredy_cat/domain/playback/skip_direction.dart';
 import 'package:scaredy_cat/ui/components/motion/fade_rise_transition.dart';
 import 'package:scaredy_cat/ui/components/playback/step_picker.dart';
+import 'package:scaredy_cat/ui/components/playback/step_picker_size.dart';
 import 'package:scaredy_cat/ui/components/screen_parts/announce_if_current.dart';
 import 'package:scaredy_cat/ui/components/screen_parts/outside_use_region.dart';
 import 'package:scaredy_cat/ui/formatting/playback/skip_amount_labels.dart';
@@ -78,43 +79,49 @@ class _StepPickerHostState extends State<StepPickerHost> {
     onPopInvokedWithResult: (didPop, _) {
       if (!didPop) _close();
     },
-    child: Stack(
-      fit: StackFit.passthrough,
-      children: [
-        widget.builder(_open),
-        Positioned(
-          left: widget.aboveArrows.left,
-          right: widget.aboveArrows.right,
-          bottom: widget.aboveArrows.bottom,
-          // Outside the switcher, which keeps a leaving picker as it was: a
-          // region inside it would still take the taps around it.
-          child: OutsideUseRegion(
-            isOpen: _direction != null,
-            groupId: TimerHeader.tapGroup,
-            onOutsideUse: _close,
-            child: _switcher(context),
-          ),
-        ),
-      ],
+    child: LayoutBuilder(
+      builder: (context, constraints) =>
+          _stacked(StepPickerSize.forHeight(constraints.maxHeight)),
     ),
   );
 
-  Widget _switcher(BuildContext context) {
+  Widget _stacked(StepPickerSize size) => Stack(
+    fit: StackFit.passthrough,
+    children: [
+      widget.builder(_open),
+      Positioned(
+        left: widget.aboveArrows.left,
+        right: widget.aboveArrows.right,
+        bottom: widget.aboveArrows.bottom,
+        // Outside the switcher, which keeps a leaving picker as it was: a
+        // region inside it would still take the taps around it.
+        child: OutsideUseRegion(
+          isOpen: _direction != null,
+          groupId: TimerHeader.tapGroup,
+          onOutsideUse: _close,
+          child: _switcher(size),
+        ),
+      ),
+    ],
+  );
+
+  Widget _switcher(StepPickerSize size) {
     final direction = _direction;
     return AnimatedSwitcher(
       duration: AppMotion.duration(context, AppMotion.quick),
       transitionBuilder: FadeRiseTransition.builder,
       child: direction == null
           ? const SizedBox.shrink()
-          : _pickerRow(context, direction),
+          : _pickerRow(direction, size),
     );
   }
 
-  Widget _pickerRow(BuildContext context, SkipDirection direction) {
+  Widget _pickerRow(SkipDirection direction, StepPickerSize size) {
     final preference = watchSkipAmount(context, direction);
     final picker = StepPicker(
       direction: direction,
       selected: preference.amount,
+      size: size,
       onPicked: (amount) => _pick(direction, preference, amount),
       onClose: _close,
     );
