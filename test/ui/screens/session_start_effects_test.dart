@@ -68,18 +68,16 @@ void main() {
       backgroundAccess: BackgroundWarningAccess.allowed,
     );
     await tester.tap(watchButton);
-    final tappedAt = DateTime.now();
 
     app.appUse.leave();
     await tester.pumpAndSettle();
 
     // Each warning comes 3 s before its scare.
-    final pending = app.backgroundWarningScheduler.pending;
-    expect(pending, hasLength(2));
-    for (final (index, second) in [597, 897].indexed) {
-      final off = pending[index].difference(tappedAt) - seconds(second);
-      expect(off.abs(), lessThan(seconds(5)));
-    }
+    final tappedAt = app.wallClock.current;
+    expect(app.backgroundWarningScheduler.pending, [
+      tappedAt.add(seconds(597)),
+      tappedAt.add(seconds(897)),
+    ]);
   });
 
   testWidgets('#524 AC-21: a remount restores the timer Watch Movie started', (

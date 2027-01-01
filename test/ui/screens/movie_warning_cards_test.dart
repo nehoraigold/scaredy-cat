@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/domain/warnings/background_warning_access.dart';
 import 'package:scaredy_cat/domain/warnings/warning_destination.dart';
+import 'package:scaredy_cat/ui/components/jump_scares/no_jump_scares_card.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 
 import '../../fakes/in_memory_preference_store.dart';
@@ -51,12 +52,17 @@ void main() {
     testWidgets('#524 AC-23: two quick taps ask once, and ${result.name} '
         'replaces the card', (tester) async {
       final app = await openWarnedMovie(tester, backgroundAccess: _notAsked);
-      app.backgroundWarningPermission.accessAfterRequest = result;
+      // Pending, because the viewer can't answer the prompt between the taps.
+      app.backgroundWarningPermission
+        ..accessAfterRequest = result
+        ..isPending = true;
       await tester.ensureVisible(turnOnButton);
       await tester.pumpAndSettle();
 
       await tester.tap(turnOnButton);
       await tester.tap(turnOnButton, warnIfMissed: false);
+      await tester.pump();
+      app.backgroundWarningPermission.answer();
       await tester.pumpAndSettle();
 
       expect(app.backgroundWarningPermission.requests, 1);
@@ -153,7 +159,11 @@ void main() {
       backgroundAccess: _notAsked,
     );
 
-    expect(warningCards, findsNothing);
+    // The page's own "No jump scares" card is a StatusCard too.
+    expect(find.byType(NoJumpScaresCard), findsOneWidget);
+    for (final card in [vibrationCard, permissionCard, offerCard]) {
+      expect(card, findsNothing);
+    }
     expect(app.backgroundWarningPermission.checks, 0);
   });
 
