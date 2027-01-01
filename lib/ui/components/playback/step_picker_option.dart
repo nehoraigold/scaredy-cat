@@ -26,7 +26,8 @@ class StepPickerOption extends StatelessWidget {
   final StepPickerSize size;
   final VoidCallback onTap;
 
-  /// Whether a pressing or sliding finger is over it. Only drawn, never announced.
+  /// Whether a pressing or sliding finger is over it. Only drawn, never
+  /// announced.
   final bool isMarked;
 
   static final _round = BorderRadius.circular(AppRadius.capsule);
