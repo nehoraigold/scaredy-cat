@@ -8,9 +8,9 @@ import 'package:scaredy_cat/ui/components/playback/skip_arrow.dart';
 import 'package:scaredy_cat/ui/components/playback/skip_hint_dots.dart';
 import 'package:scaredy_cat/ui/formatting/playback/skip_amount_labels.dart';
 import 'package:scaredy_cat/ui/formatting/playback/time_move_labels.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/app_radius.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
-import 'package:scaredy_cat/ui/theme/app_timer_colors.dart';
 import 'package:scaredy_cat/ui/theme/app_timer_layout.dart';
 
 /// Moves the timer by [offset]: a [SkipArrow] with no surface behind it. Its
@@ -80,6 +80,6 @@ class SkipButton extends StatelessWidget {
   );
 
   Color _arrowColor(BuildContext context) => onPressed == null
-      ? AppTimerColors.skipDisabled
+      ? AppLook.of(context).timer.skipDisabled
       : Theme.of(context).colorScheme.onSurface;
 }

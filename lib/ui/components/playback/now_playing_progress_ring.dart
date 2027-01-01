@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/theme/app_glass_colors.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/app_now_playing_layout.dart';
 
 /// The now-playing bar's small ring showing how far the movie is: a light
@@ -19,16 +20,20 @@ class NowPlayingProgressRing extends StatelessWidget {
     child: SizedBox.square(
       dimension: AppNowPlayingLayout.nowPlayingRing,
       child: CustomPaint(
-        painter: _RingPainter(progress.clamp(0, 1).toDouble()),
+        painter: _RingPainter(
+          progress: progress.clamp(0, 1).toDouble(),
+          colors: AppLook.of(context).glass,
+        ),
       ),
     ),
   );
 }
 
 class _RingPainter extends CustomPainter {
-  const _RingPainter(this.progress);
+  const _RingPainter({required this.progress, required this.colors});
 
   final double progress;
+  final AppGlassColors colors;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -39,18 +44,18 @@ class _RingPainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeWidth = AppNowPlayingLayout.nowPlayingRingStroke
       ..strokeCap = StrokeCap.round;
-    canvas.drawCircle(center, radius, stroke(AppGlassColors.ringTrack));
+    canvas.drawCircle(center, radius, stroke(colors.ringTrack));
     if (progress == 0) return;
     canvas.drawArc(
       Rect.fromCircle(center: center, radius: radius),
       -pi / 2,
       2 * pi * progress,
       false,
-      stroke(AppGlassColors.onAccentMuted),
+      stroke(colors.onAccentMuted),
     );
   }
 
   @override
   bool shouldRepaint(_RingPainter oldDelegate) =>
-      oldDelegate.progress != progress;
+      oldDelegate.progress != progress || oldDelegate.colors != colors;
 }

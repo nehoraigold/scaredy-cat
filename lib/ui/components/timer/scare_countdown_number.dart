@@ -3,6 +3,7 @@ import 'package:scaredy_cat/domain/playback/scare_countdown.dart';
 import 'package:scaredy_cat/domain/warnings/scare_filter.dart';
 import 'package:scaredy_cat/ui/formatting/durations/format_duration.dart';
 import 'package:scaredy_cat/ui/formatting/playback/playback_phase_label.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 import 'package:scaredy_cat/ui/theme/app_typography.dart';
 
@@ -39,7 +40,9 @@ class ScareCountdownNumber extends StatelessWidget {
       child: ExcludeSemantics(
         child: FittedBox(
           fit: BoxFit.scaleDown,
+          // Keyed so that a new look shows at once instead of fading in.
           child: AnimatedDefaultTextStyle(
+            key: ObjectKey(AppLook.of(context)),
             duration: AppMotion.duration(context, AppMotion.fade),
             style: theme.textTheme.displayLarge!
                 .merge(_size)

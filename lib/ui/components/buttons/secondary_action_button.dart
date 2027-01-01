@@ -4,6 +4,7 @@ import 'package:scaredy_cat/ui/components/buttons/pressed_button_style.dart';
 import 'package:scaredy_cat/ui/components/buttons/secondary_action_size.dart';
 import 'package:scaredy_cat/ui/components/glyphs/app_glyph.dart';
 import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/app_radius.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
@@ -34,7 +35,7 @@ class SecondaryActionButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) => OutlinedButton(
     onPressed: onPressed,
-    style: _style(Theme.of(context)),
+    style: _style(context),
     clipBehavior: PressedButtonStyle.clipBehavior,
     child: ButtonLabel(
       label: label,
@@ -47,17 +48,21 @@ class SecondaryActionButton extends StatelessWidget {
     AppRadius.capsule,
   );
 
-  ButtonStyle _style(ThemeData theme) => PressedButtonStyle.fill(
-    color: AppSurfaceColors.secondaryPressed,
-    borderRadius: _borderRadius,
-  ).merge(_ownStyle(theme));
+  ButtonStyle _style(BuildContext context) {
+    final surface = AppLook.of(context).surface;
+    return PressedButtonStyle.fill(
+      color: surface.secondaryPressed,
+      borderRadius: _borderRadius,
+    ).merge(_ownStyle(Theme.of(context), surface));
+  }
 
-  ButtonStyle _ownStyle(ThemeData theme) => OutlinedButton.styleFrom(
-    backgroundColor: AppSurfaceColors.secondaryFill,
-    foregroundColor: theme.colorScheme.onSurface,
-    side: const BorderSide(color: AppSurfaceColors.secondaryEdge),
-    minimumSize: Size.fromHeight(size.minHeight),
-    shape: RoundedRectangleBorder(borderRadius: _borderRadius),
-    textStyle: AppContentTypography.buttonLabel(theme, size.labelStyle),
-  );
+  ButtonStyle _ownStyle(ThemeData theme, AppSurfaceColors surface) =>
+      OutlinedButton.styleFrom(
+        backgroundColor: surface.secondaryFill,
+        foregroundColor: theme.colorScheme.onSurface,
+        side: BorderSide(color: surface.secondaryEdge),
+        minimumSize: Size.fromHeight(size.minHeight),
+        shape: RoundedRectangleBorder(borderRadius: _borderRadius),
+        textStyle: AppContentTypography.buttonLabel(theme, size.labelStyle),
+      );
 }

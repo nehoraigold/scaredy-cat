@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/theme/app_colors.dart';
+import 'package:scaredy_cat/ui/theme/app_palette.dart';
 
-/// The app's only [ColorScheme], built role by role from [AppColors] and
+/// A look's [ColorScheme], built role by role from its [AppPalette] and
 /// never seeded, so no Material default drifts to a seed-derived color.
 ///
 /// `primary` is the violet fill behind white text. Accent text and icons
@@ -11,26 +11,26 @@ abstract final class AppColorScheme {
   /// steps, and the one floating surface uses `AppElevation`.
   static const Color _none = Color(0x00000000);
 
-  static const ColorScheme dark = ColorScheme(
+  static ColorScheme from(AppPalette palette) => ColorScheme(
     brightness: Brightness.dark,
-    primary: AppColors.accentFill,
-    onPrimary: AppColors.textPrimary,
-    secondary: AppColors.accent,
-    onSecondary: AppColors.background,
-    tertiary: AppColors.nameAccent,
-    onTertiary: AppColors.background,
-    error: AppColors.error,
-    onError: AppColors.background,
-    surface: AppColors.background,
-    surfaceContainerLowest: AppColors.background,
-    surfaceContainerLow: AppColors.surface,
-    surfaceContainer: AppColors.surface,
-    surfaceContainerHigh: AppColors.surface,
-    surfaceContainerHighest: AppColors.surfaceHigh,
-    onSurface: AppColors.textPrimary,
-    onSurfaceVariant: AppColors.textMuted,
-    outline: AppColors.outline,
-    outlineVariant: AppColors.outline,
+    primary: palette.accentFill,
+    onPrimary: palette.textPrimary,
+    secondary: palette.accent,
+    onSecondary: palette.background,
+    tertiary: palette.nameAccent,
+    onTertiary: palette.background,
+    error: palette.error,
+    onError: palette.background,
+    surface: palette.background,
+    surfaceContainerLowest: palette.background,
+    surfaceContainerLow: palette.surface,
+    surfaceContainer: palette.surface,
+    surfaceContainerHigh: palette.surface,
+    surfaceContainerHighest: palette.surfaceHigh,
+    onSurface: palette.textPrimary,
+    onSurfaceVariant: palette.textMuted,
+    outline: palette.outline,
+    outlineVariant: palette.outline,
     surfaceTint: _none,
     shadow: _none,
   );

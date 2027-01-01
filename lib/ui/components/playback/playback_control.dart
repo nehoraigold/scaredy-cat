@@ -3,8 +3,7 @@ import 'package:scaredy_cat/ui/components/cards/raised_surface.dart';
 import 'package:scaredy_cat/ui/components/glyphs/app_glyph.dart';
 import 'package:scaredy_cat/ui/components/glyphs/glyph_icon.dart';
 import 'package:scaredy_cat/ui/components/motion/fade_switcher.dart';
-import 'package:scaredy_cat/ui/theme/app_elevation.dart';
-import 'package:scaredy_cat/ui/theme/app_gradients.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/app_radius.dart';
 import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
 import 'package:scaredy_cat/ui/theme/app_timer_layout.dart';
@@ -33,8 +32,8 @@ class PlaybackControl extends StatelessWidget {
   // raised surface's gradient, as on `PrimaryActionButton`.
   @override
   Widget build(BuildContext context) => RaisedSurface(
-    gradient: AppGradients.primaryButton,
-    depth: AppElevation.button,
+    gradient: AppLook.of(context).gradients.primaryButton,
+    depth: AppLook.of(context).elevation.button,
     borderRadius: _round,
     child: SizedBox.square(
       dimension: AppTimerLayout.playbackControl,

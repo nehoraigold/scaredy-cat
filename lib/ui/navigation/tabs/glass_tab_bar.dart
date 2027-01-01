@@ -4,7 +4,7 @@ import 'package:scaredy_cat/ui/components/glass/glass_surface.dart';
 import 'package:scaredy_cat/ui/components/glass/glass_tab.dart';
 import 'package:scaredy_cat/ui/components/glass/glass_tint.dart';
 import 'package:scaredy_cat/ui/navigation/tabs/app_destination.dart';
-import 'package:scaredy_cat/ui/theme/app_glass_colors.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/app_radius.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
@@ -27,14 +27,6 @@ class GlassTabBar extends StatelessWidget {
 
   static final _capsule = BorderRadius.circular(AppRadius.capsule);
 
-  static const _pill = BoxDecoration(
-    color: AppGlassColors.tabPill,
-    borderRadius: AppRadius.tabPillCorners,
-  );
-
-  // Padded inside the edge, as CSS pads inside a border.
-  static final _edge = GlassTint.plain.edge.width;
-
   final List<AppDestination> destinations;
 
   /// The selected tab, for screen readers.
@@ -45,29 +37,38 @@ class GlassTabBar extends StatelessWidget {
   final ValueChanged<int> onSelected;
 
   @override
-  Widget build(BuildContext context) => GlassSurface(
-    borderRadius: _capsule,
-    child: ConstrainedBox(
-      constraints: const BoxConstraints(minHeight: AppSizes.dock),
-      child: Padding(
-        padding: EdgeInsets.all(AppSpacing.tabBarPadding + _edge),
-        child: IntrinsicHeight(
-          child: AnimatedBuilder(
-            animation: position,
-            builder: (_, _) => _pillAndTabs(position.value),
+  Widget build(BuildContext context) {
+    final look = AppLook.of(context);
+    final pill = BoxDecoration(
+      color: look.glass.tabPill,
+      borderRadius: AppRadius.tabPillCorners,
+    );
+    // Padded inside the edge, as CSS pads inside a border.
+    final edge = GlassTint.plain.edgeIn(look).width;
+    return GlassSurface(
+      borderRadius: _capsule,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: AppSizes.dock),
+        child: Padding(
+          padding: EdgeInsets.all(AppSpacing.tabBarPadding + edge),
+          child: IntrinsicHeight(
+            child: AnimatedBuilder(
+              animation: position,
+              builder: (_, _) => _pillAndTabs(position.value, pill),
+            ),
           ),
         ),
       ),
-    ),
-  );
+    );
+  }
 
-  Widget _pillAndTabs(double shown) => Stack(
+  Widget _pillAndTabs(double shown, BoxDecoration pill) => Stack(
     children: [
       Positioned.fill(
         child: CellPill(
           cell: shown,
           count: destinations.length,
-          decoration: _pill,
+          decoration: pill,
         ),
       ),
       Row(children: _tabs(shown)),

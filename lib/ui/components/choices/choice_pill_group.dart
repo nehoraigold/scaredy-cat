@@ -3,8 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/choices/selectable_capsule.dart';
 import 'package:scaredy_cat/ui/components/glyphs/app_glyph.dart';
 import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
-import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
 
 /// One choice out of several, as pills that wrap under a [title]. The
 /// selected pill has a check, so it never relies on color. Screen readers
@@ -38,7 +38,7 @@ class ChoicePillGroup extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: AppSpacing.rowGap,
       children: [
-        ExcludeSemantics(child: _title()),
+        ExcludeSemantics(child: _title(context)),
         Wrap(
           spacing: AppSpacing.sm,
           runSpacing: AppSpacing.sm,
@@ -50,10 +50,10 @@ class ChoicePillGroup extends StatelessWidget {
     ),
   );
 
-  Widget _title() => Text(
+  Widget _title(BuildContext context) => Text(
     title,
     style: AppContentTypography.sheetBody.copyWith(
-      color: AppSurfaceColors.sheetBody,
+      color: AppLook.of(context).surface.sheetBody,
     ),
   );
 

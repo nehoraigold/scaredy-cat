@@ -3,7 +3,7 @@ import 'package:scaredy_cat/ui/components/buttons/primary_action_button.dart';
 import 'package:scaredy_cat/ui/components/buttons/secondary_action_button.dart';
 import 'package:scaredy_cat/ui/components/sheets/sheet_shell.dart';
 import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
-import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 
 /// A [SheetShell] that asks before something the viewer can't undo. The safe
 /// choice has the primary fill.
@@ -34,7 +34,7 @@ class ConfirmSheet extends StatelessWidget {
     body: Text(
       body,
       style: AppContentTypography.sheetBody.copyWith(
-        color: AppSurfaceColors.sheetBody,
+        color: AppLook.of(context).surface.sheetBody,
       ),
     ),
     actions: [

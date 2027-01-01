@@ -5,8 +5,8 @@ import 'package:scaredy_cat/ui/components/warnings/notification_status_card.dart
 import 'package:scaredy_cat/ui/screens/warning_test_screen/warning_test_actions.dart';
 import 'package:scaredy_cat/ui/screens/warning_test_screen/warning_test_steps_card.dart';
 import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
-import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
 import 'package:scaredy_cat/ui/theme/app_warning_test_layout.dart';
 import 'package:scaredy_cat/ui/theme/app_warning_test_typography.dart';
 
@@ -57,7 +57,7 @@ class WarningTestStart extends StatelessWidget {
         child: Text(
           intro,
           style: AppContentTypography.instruction.copyWith(
-            color: AppSurfaceColors.instruction,
+            color: AppLook.of(context).surface.instruction,
           ),
         ),
       ),

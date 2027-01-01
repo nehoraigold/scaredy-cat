@@ -25,9 +25,9 @@ class DividedSliverCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) => DecoratedSliver(
     decoration: BoxDecoration(
-      gradient: AppCard.gradient,
+      gradient: AppCard.gradientOf(context),
       borderRadius: AppCard.borderRadius,
-      boxShadow: AppCard.depth.shadow,
+      boxShadow: AppCard.depthOf(context).shadow,
     ),
     sliver: SliverList.builder(itemCount: itemCount, itemBuilder: _item),
   );
@@ -45,17 +45,18 @@ class DividedSliverCard extends StatelessWidget {
     if (corners == BorderRadius.zero) return row;
     return ClipRRect(
       borderRadius: corners,
-      child: index == 0 ? _highlighted(row, corners) : row,
+      child: index == 0 ? _highlighted(context, row, corners) : row,
     );
   }
 
-  Widget _highlighted(Widget row, BorderRadius corners) => CustomPaint(
-    foregroundPainter: TopEdgeHighlightPainter(
-      borderRadius: corners,
-      color: AppCard.depth.highlight,
-    ),
-    child: row,
-  );
+  Widget _highlighted(BuildContext context, Widget row, BorderRadius corners) =>
+      CustomPaint(
+        foregroundPainter: TopEdgeHighlightPainter(
+          borderRadius: corners,
+          color: AppCard.depthOf(context).highlight,
+        ),
+        child: row,
+      );
 
   BorderRadius _cornersOf(int index) {
     final card = AppCard.borderRadius;

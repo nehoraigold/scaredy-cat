@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/theme/app_gradients.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 import 'package:scaredy_cat/ui/theme/app_timer_layout.dart';
 
@@ -33,7 +33,7 @@ class StepOptionMarker extends StatelessWidget {
       child: DecoratedBox(
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          gradient: AppGradients.sheet.scale(progress),
+          gradient: AppLook.of(context).gradients.sheet.scale(progress),
           border: Border.all(
             color: ring.withValues(alpha: progress),
             width: AppTimerLayout.skipOptionRing,

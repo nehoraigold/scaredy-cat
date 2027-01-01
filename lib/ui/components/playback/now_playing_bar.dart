@@ -10,6 +10,7 @@ import 'package:scaredy_cat/ui/components/playback/now_playing_value.dart';
 import 'package:scaredy_cat/ui/components/screen_parts/announce_if_current.dart';
 import 'package:scaredy_cat/ui/formatting/playback/now_playing_semantics_label.dart';
 import 'package:scaredy_cat/ui/formatting/playback/playback_phase_label.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/app_now_playing_layout.dart';
 import 'package:scaredy_cat/ui/theme/app_radius.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
@@ -61,7 +62,6 @@ class NowPlayingBar extends StatefulWidget {
 
 class _NowPlayingBarState extends State<NowPlayingBar> {
   static final _radius = BorderRadius.circular(AppRadius.capsule);
-  static final _edge = GlassTint.accent.edge.width;
   static const _textPadding = EdgeInsets.symmetric(
     vertical: AppNowPlayingLayout.nowPlayingVertical,
   );
@@ -106,7 +106,7 @@ class _NowPlayingBarState extends State<NowPlayingBar> {
           constraints: const BoxConstraints(
             minHeight: AppNowPlayingLayout.nowPlayingBarHeight,
           ),
-          child: _content(),
+          child: _content(context),
         ),
       ),
     ),
@@ -114,31 +114,36 @@ class _NowPlayingBarState extends State<NowPlayingBar> {
 
   // Padded inside the edge, as CSS pads inside a border. The toggle's box
   // fills a 58 dp bar, so only the text and the value are padded vertically.
-  Widget _content() => Padding(
-    padding: EdgeInsetsDirectional.fromSTEB(
-      AppNowPlayingLayout.nowPlayingStart + _edge,
-      _edge,
-      AppNowPlayingLayout.nowPlayingEnd + _edge,
-      _edge,
-    ),
-    child: Row(
-      spacing: AppNowPlayingLayout.nowPlayingGap,
-      children: [
-        NowPlayingToggle(
-          progress: widget.progress,
-          isPlaying: widget.phase != PlaybackPhase.paused,
-          onPressed: widget.onTogglePlayback,
+  Widget _content(BuildContext context) {
+    final edge = GlassTint.accent.edgeIn(AppLook.of(context)).width;
+    return Padding(
+      padding: EdgeInsetsDirectional.fromSTEB(
+        AppNowPlayingLayout.nowPlayingStart + edge,
+        edge,
+        AppNowPlayingLayout.nowPlayingEnd + edge,
+        edge,
+      ),
+      child: _row(),
+    );
+  }
+
+  Widget _row() => Row(
+    spacing: AppNowPlayingLayout.nowPlayingGap,
+    children: [
+      NowPlayingToggle(
+        progress: widget.progress,
+        isPlaying: widget.phase != PlaybackPhase.paused,
+        onPressed: widget.onTogglePlayback,
+      ),
+      Expanded(
+        child: _padded(
+          NowPlayingTitleBlock(label: _label, title: widget.title),
         ),
-        Expanded(
-          child: _padded(
-            NowPlayingTitleBlock(label: _label, title: widget.title),
-          ),
-        ),
-        _padded(
-          NowPlayingValue(phase: widget.phase, countdown: widget.countdown),
-        ),
-      ],
-    ),
+      ),
+      _padded(
+        NowPlayingValue(phase: widget.phase, countdown: widget.countdown),
+      ),
+    ],
   );
 
   // The bar's own label already says what the text and the value show.

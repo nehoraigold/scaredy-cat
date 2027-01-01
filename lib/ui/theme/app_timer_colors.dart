@@ -1,23 +1,27 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/theme/app_colors.dart';
+import 'package:scaredy_cat/ui/theme/app_palette.dart';
 
 /// The colors drawn on the timer that have no `ColorScheme` role, from the
 /// redesign's exact values. The ring's arc is `AppGradients.timerRing`.
-abstract final class AppTimerColors {
-  static const Color track = AppColors.ringTrack;
+final class AppTimerColors {
+  const AppTimerColors(this._palette);
+
+  final AppPalette _palette;
+
+  Color get track => _palette.outline;
 
   /// The dot at the ring's tip, and the same dot when a scare is imminent.
-  static const Color dot = AppColors.timerDot;
-  static const Color dotImminent = AppColors.accent;
+  Color get dot => _palette.timerDot;
+  Color get dotImminent => _palette.accent;
 
   /// A jump scare's mark, for both types: its size tells them apart.
-  static const Color mark = AppColors.textPrimary;
+  Color get mark => _palette.textPrimary;
 
   /// The edge of a dot that can be dragged, and what surrounds it while it's
   /// held.
-  static const Color knobRim = AppColors.textPrimary;
-  static const Color knobHalo = AppColors.knobHalo;
+  Color get knobRim => _palette.textPrimary;
+  Color get knobHalo => _palette.knobHalo;
 
   /// A skip arrow that can't be tapped, and its number.
-  static const Color skipDisabled = AppColors.skipDisabled;
+  Color get skipDisabled => _palette.skipDisabled;
 }

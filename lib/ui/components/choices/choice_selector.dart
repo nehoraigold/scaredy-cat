@@ -4,10 +4,10 @@ import 'package:scaredy_cat/ui/components/choices/choice_selector_option.dart';
 import 'package:scaredy_cat/ui/components/choices/sliding_pill.dart';
 import 'package:scaredy_cat/ui/components/text/longest_word_fit.dart';
 import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/app_radius.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
-import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
 
 /// One choice out of a few, side by side in a dark capsule track, with a
 /// [SlidingPill] behind the selected option. Screen readers hear one radio
@@ -45,12 +45,12 @@ class ChoiceSelector extends StatelessWidget {
     child: Container(
       padding: const EdgeInsets.all(AppSpacing.selectorTrackPadding),
       decoration: BoxDecoration(
-        color: AppSurfaceColors.selectorTrack,
+        color: AppLook.of(context).surface.selectorTrack,
         borderRadius: _capsule,
       ),
       foregroundDecoration: BoxDecoration(
         border: Border.all(
-          color: AppSurfaceColors.selectorEdge,
+          color: AppLook.of(context).surface.selectorEdge,
           width: AppSizes.selectorEdge,
         ),
         borderRadius: _capsule,

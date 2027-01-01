@@ -8,9 +8,9 @@ import 'package:scaredy_cat/ui/formatting/jump_scares/format_scare_count.dart';
 import 'package:scaredy_cat/ui/formatting/jump_scares/scare_level_label.dart';
 import 'package:scaredy_cat/ui/formatting/text/detail_separator.dart';
 import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
-import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
 
 /// One movie in the Movies card, as a row that opens the movie when tapped
 /// anywhere on it.
@@ -45,7 +45,7 @@ class MovieRow extends StatelessWidget {
       label: [movie.title, ..._details].join(DetailSeparator.spoken),
       onTap: onTap,
       excludeSemantics: true,
-      child: CardRowInk(onTap: onTap, child: _row(Theme.of(context))),
+      child: CardRowInk(onTap: onTap, child: _row(context)),
     );
   }
 
@@ -56,17 +56,17 @@ class MovieRow extends StatelessWidget {
     AppSpacing.rowVertical,
   );
 
-  Widget _row(ThemeData theme) => ConstrainedBox(
+  Widget _row(BuildContext context) => ConstrainedBox(
     constraints: const BoxConstraints(minHeight: AppSizes.movieRowMinHeight),
     child: Padding(
       padding: _padding,
       child: Row(
         spacing: AppSpacing.rowGap,
         children: [
-          Expanded(child: _text(theme.colorScheme)),
-          const GlyphIcon(
+          Expanded(child: _text(Theme.of(context).colorScheme)),
+          GlyphIcon(
             AppGlyph.rowChevron,
-            color: AppSurfaceColors.chevron,
+            color: AppLook.of(context).surface.chevron,
             size: AppSizes.rowChevron,
           ),
         ],

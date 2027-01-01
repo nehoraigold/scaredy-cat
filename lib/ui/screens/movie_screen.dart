@@ -17,7 +17,7 @@ import 'package:scaredy_cat/ui/screens/movie_screen/movie_idle_layout.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/movie_timer_layout.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/session_start.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/timer_handover.dart';
-import 'package:scaredy_cat/ui/theme/app_gradients.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 
 class MovieScreen extends StatelessWidget {
   final Movie movie;
@@ -41,7 +41,7 @@ class MovieScreen extends StatelessWidget {
     return TimerHandover(
       showsTimer: showsTimer,
       child: showsTimer
-          ? _timer(playback, visibility.timer)
+          ? _timer(context, playback, visibility.timer)
           : _page(context, visibility.moviePage),
     );
   }
@@ -57,7 +57,11 @@ class MovieScreen extends StatelessWidget {
         ),
       );
 
-  Widget _timer(PlaybackController playback, TimerVisibility visibility) {
+  Widget _timer(
+    BuildContext context,
+    PlaybackController playback,
+    TimerVisibility visibility,
+  ) {
     final layout = MovieTimerLayout(
       movie.title,
       playback,
@@ -67,7 +71,7 @@ class MovieScreen extends StatelessWidget {
       movie: movie,
       child: Scaffold(
         body: ScreenBackground(
-          gradient: AppGradients.timerBackground,
+          gradient: AppLook.of(context).gradients.timerBackground,
           child: SafeArea(child: layout),
         ),
       ),

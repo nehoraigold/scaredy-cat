@@ -3,6 +3,7 @@ import 'package:scaredy_cat/ui/components/glyphs/app_glyph.dart';
 import 'package:scaredy_cat/ui/components/glyphs/glyph_icon.dart';
 import 'package:scaredy_cat/ui/theme/app_glass_colors.dart';
 import 'package:scaredy_cat/ui/theme/app_glass_typography.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
 /// A tab's glyph over its label. Color and weight follow [selection], from 0
@@ -22,7 +23,7 @@ class GlassTabContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = _color(selection);
+    final color = _color(AppLook.of(context).glass);
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       spacing: AppSpacing.tabIconGap,
@@ -44,14 +45,10 @@ class GlassTabContent extends StatelessWidget {
 
   // The ends return the tokens themselves, so a tab at rest paints exactly
   // as before the cross-fade existed.
-  static Color _color(double selection) => switch (selection) {
-    0.0 => AppGlassColors.tabUnselected,
-    1.0 => AppGlassColors.tabSelected,
-    _ => Color.lerp(
-      AppGlassColors.tabUnselected,
-      AppGlassColors.tabSelected,
-      selection,
-    )!,
+  Color _color(AppGlassColors colors) => switch (selection) {
+    0.0 => colors.tabUnselected,
+    1.0 => colors.tabSelected,
+    _ => Color.lerp(colors.tabUnselected, colors.tabSelected, selection)!,
   };
 
   static TextStyle _style(double selection) => switch (selection) {

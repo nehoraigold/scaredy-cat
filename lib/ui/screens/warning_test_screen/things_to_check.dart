@@ -6,8 +6,8 @@ import 'package:scaredy_cat/ui/components/screen_parts/section_heading.dart';
 import 'package:scaredy_cat/ui/screens/warning_test_screen/fix_check.dart';
 import 'package:scaredy_cat/ui/screens/warning_test_screen/fix_checks.dart';
 import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
-import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
 import 'package:scaredy_cat/ui/theme/app_warning_test_layout.dart';
 
 /// The "Things to check" heading over one card of closed rows, each opening
@@ -47,15 +47,17 @@ class ThingsToCheck extends StatelessWidget {
         child: Semantics(container: true, child: const SectionHeading(heading)),
       ),
       DividedCard(
-        children: [for (final check in FixChecks.of(destination)) _row(check)],
+        children: [
+          for (final check in FixChecks.of(destination)) _row(context, check),
+        ],
       ),
     ],
   );
 
-  Widget _row(FixCheck check) => ExpandableCardRow(
+  Widget _row(BuildContext context, FixCheck check) => ExpandableCardRow(
     semanticsLabel: check.title,
     header: (chevron) => _header(check.title, chevron),
-    body: Padding(padding: _linesPadding, child: _lines(check.lines)),
+    body: Padding(padding: _linesPadding, child: _lines(context, check.lines)),
   );
 
   Widget _header(String title, Widget chevron) => ConstrainedBox(
@@ -83,7 +85,7 @@ class ThingsToCheck extends StatelessWidget {
     ),
   );
 
-  static Widget _lines(List<String> lines) => Column(
+  static Widget _lines(BuildContext context, List<String> lines) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     spacing: AppWarningTestLayout.fixLineGap,
     children: [
@@ -91,7 +93,7 @@ class ThingsToCheck extends StatelessWidget {
         Text(
           line,
           style: AppContentTypography.statusMessage.copyWith(
-            color: AppSurfaceColors.testDetail,
+            color: AppLook.of(context).surface.testDetail,
           ),
         ),
     ],

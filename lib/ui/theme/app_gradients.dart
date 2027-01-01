@@ -1,89 +1,86 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/theme/app_colors.dart';
+import 'package:scaredy_cat/ui/theme/app_palette.dart';
 import 'package:scaredy_cat/ui/theme/ellipse_gradient_transform.dart';
 
-/// The gradients, built only from [AppColors]. Widgets read gradients only
-/// from here, the way they read colors only through the `ColorScheme`.
-abstract final class AppGradients {
+/// A look's gradients, built only from its [AppPalette], and the masks, which
+/// are the same in every look.
+final class AppGradients {
+  AppGradients(this._palette);
+
+  final AppPalette _palette;
+
   /// A violet light that fades to near-black: an ellipse 120% of the width
   /// by 46% of the height, centered at the top.
-  static const Gradient background = RadialGradient(
+  late final Gradient background = RadialGradient(
     center: Alignment.topCenter,
     radius: 1,
     colors: [
-      AppColors.backgroundGlow,
-      AppColors.backgroundMid,
-      AppColors.background,
+      _palette.backgroundGlow,
+      _palette.backgroundMid,
+      _palette.background,
     ],
-    stops: [0, 0.55, 1],
-    transform: EllipseGradientTransform(Alignment.topCenter, 1.2, 0.46),
+    stops: const [0, 0.55, 1],
+    transform: const EllipseGradientTransform(Alignment.topCenter, 1.2, 0.46),
   );
 
   /// Much fainter than [background], so the timer stays about as dark as
   /// a movie theater needs: an ellipse 110% of the width by 40% of the
   /// height, centered at the top.
-  static const Gradient timerBackground = RadialGradient(
+  late final Gradient timerBackground = RadialGradient(
     center: Alignment.topCenter,
     radius: 1,
-    colors: [AppColors.timerGlow, AppColors.background],
-    stops: [0, 1],
-    transform: EllipseGradientTransform(Alignment.topCenter, 1.1, 0.4),
+    colors: [_palette.timerGlow, _palette.background],
+    stops: const [0, 1],
+    transform: const EllipseGradientTransform(Alignment.topCenter, 1.1, 0.4),
   );
 
-  static const Gradient card = LinearGradient(
-    begin: Alignment.topCenter,
-    end: Alignment.bottomCenter,
-    colors: [AppColors.surfaceHigh, AppColors.surface],
-  );
+  late final Gradient card = _vertical(_palette.surfaceHigh, _palette.surface);
 
   /// The Switch movie sheet.
-  static const Gradient sheet = LinearGradient(
-    begin: Alignment.topCenter,
-    end: Alignment.bottomCenter,
-    colors: [AppColors.sheetTop, AppColors.sheetBottom],
+  late final Gradient sheet = _vertical(
+    _palette.sheetTop,
+    _palette.sheetBottom,
   );
 
-  static const Gradient primaryButton = LinearGradient(
-    begin: Alignment.topCenter,
-    end: Alignment.bottomCenter,
-    colors: [AppColors.accentFill, AppColors.accentFillDeep],
+  late final Gradient primaryButton = _vertical(
+    _palette.accentFill,
+    _palette.accentFillDeep,
   );
 
   /// The tab bar, round buttons and search field, over a backdrop blur.
-  static const Gradient glass = LinearGradient(
-    begin: Alignment.topCenter,
-    end: Alignment.bottomCenter,
-    colors: [AppColors.glass, AppColors.glassDeep],
-  );
+  late final Gradient glass = _vertical(_palette.glass, _palette.glassDeep);
 
   /// [glass] without see-through, for when the blur is off.
-  static const Gradient glassSolid = card;
+  Gradient get glassSolid => card;
 
   /// The now-playing bar: brighter violet, so it stands apart from the list.
-  static const Gradient glassAccent = LinearGradient(
-    begin: Alignment.topCenter,
-    end: Alignment.bottomCenter,
-    colors: [AppColors.glassAccent, AppColors.glassAccentDeep],
+  late final Gradient glassAccent = _vertical(
+    _palette.glassAccent,
+    _palette.glassAccentDeep,
   );
 
-  static const Gradient glassAccentSolid = LinearGradient(
-    begin: Alignment.topCenter,
-    end: Alignment.bottomCenter,
-    colors: [AppColors.glassAccentSolid, AppColors.glassAccentDeepSolid],
+  late final Gradient glassAccentSolid = _vertical(
+    _palette.glassAccentSolid,
+    _palette.glassAccentDeepSolid,
   );
 
   /// The dark fade over the content and under the bottom bars, so the glass
   /// stays readable over bright rows.
-  static const Gradient bottomFade = LinearGradient(
-    begin: Alignment.topCenter,
-    end: Alignment.bottomCenter,
-    colors: [AppColors.bottomFadeTop, AppColors.bottomFadeBottom],
+  late final Gradient bottomFade = _vertical(
+    _palette.bottomFadeTop,
+    _palette.bottomFadeBottom,
   );
 
-  static const Gradient timerRing = LinearGradient(
+  late final Gradient timerRing = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [AppColors.ringStart, AppColors.ringEnd],
+    colors: [_palette.ringStart, _palette.ringEnd],
+  );
+
+  static LinearGradient _vertical(Color top, Color bottom) => LinearGradient(
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    colors: [top, bottom],
   );
 
   /// A `BlendMode.dstIn` mask that keeps content up to [opaqueUntil] and
