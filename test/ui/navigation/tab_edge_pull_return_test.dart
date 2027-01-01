@@ -9,7 +9,6 @@ import 'now_playing_harness.dart';
 import 'search_from_any_tab_harness.dart';
 import 'tab_edge_pull_harness.dart';
 import 'tab_motion_harness.dart';
-import 'tab_slide_harness.dart';
 import 'tab_state_harness.dart';
 import 'tab_swipe_harness.dart';
 
