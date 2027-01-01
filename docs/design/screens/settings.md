@@ -9,8 +9,10 @@ Then the menu: an untitled `SettingsSectionView` holding one `SettingsAreaRow` p
 An area with no settings on this platform is hidden.
 A row opens its area's screen.
 The menu card is left out when no area shows.
-- **About card:** always last, in its own untitled `SettingsSectionView` (so `sectionGap` above it): one `SettingsAreaRow` with the About glyph, the title "About" and the running version as its summary ("Version 0.0.1", or "Version unknown" so the row keeps its size).
-  It opens About.
+- **About card:** always last and on every platform, in its own untitled `SettingsSectionView` (so `sectionGap` above it), with two `SettingsAreaRow`s.
+  The first has the `help` glyph, the title "How it works" and no summary, and opens the [walkthrough](walkthrough.md) (#547).
+  The second has the About glyph, the title "About" and the running version as its summary ("Version 0.0.1", or "Version unknown" so the row keeps its size), and opens About.
+  The `help` glyph is a question mark in a ring the size of the About glyph's.
 - **No areas** (on a platform where no area shows): the title, then only the About card. There is no empty state.
 - **General** (every platform, the `gear` glyph, first in the menu): its summary is "Spoiler-free" while that setting is on, and none while off (#422).
   Its screen has one untitled section with one `SettingsSwitchRow`, "Spoiler-free", help text "Show only what you need to brace for the next scare", on by default, and a choice is kept across restarts (#523).

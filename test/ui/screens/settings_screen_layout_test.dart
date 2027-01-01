@@ -64,7 +64,9 @@ void main() {
   });
 
   testWidgets('#248 AC-2: the About card is the last, 26 below the areas card, '
-      '20 in from each side, with one 78 dp row', (tester) async {
+      '20 in from each side, with two rows, each 78 high counting the line', (
+    tester,
+  ) async {
     await pumpSettings(tester, mockupSettingsMenu);
 
     final areas = tester.getRect(find.byType(DividedCard).first);
@@ -72,7 +74,7 @@ void main() {
     expect(about.top - areas.bottom, 26);
     expect(about.left, 20);
     expect(tester.getSize(find.byType(SettingsScreen)).width - about.right, 20);
-    expect(about.height, 78);
+    expect(about.height, 2 * 78);
     expect(tester.getRect(find.byType(DividedCard).last), about);
   });
 

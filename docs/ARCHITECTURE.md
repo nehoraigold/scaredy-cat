@@ -120,7 +120,7 @@ State holders in `application/` are `ChangeNotifier`s exposed with `provider`, a
 
 An application class that reads another state holder takes a narrow Listenable interface that lives beside it in application/, never the concrete class; when the concrete class can't implement it, an adapter in lib/composition_root/ does (why: #338).
 
-Widgets in lib/ui/components/ take data and callbacks through their constructors and never read providers; only screens, NowPlayingSlot, MovieSearchDock, MovieSearchButton, ReduceMotionOverride, and the setting rows and area summaries in lib/ui/settings/ read state holders (why: #51, #70, #71, #200, #225, #247).
+Widgets in lib/ui/components/ take data and callbacks through their constructors and never read providers; only screens, NowPlayingSlot, MovieSearchDock, MovieSearchButton, ReduceMotionOverride, and the setting rows, area summaries and save error card in lib/ui/settings/ read state holders (why: #51, #70, #71, #200, #225, #247, #547).
 
 Settings is a menu of SettingsAreas built once at startup by SettingsMenu.of from settingsAreaBuilders and the SettingsPlatform, and each area opens the shared SettingsAreaScreen; an area or setting never changes the menu or that screen, values persist only through the PreferenceStore built in ScaredyCatAppFactory, a failed read means the default, except for a switch that sends data from the phone, where it means off (StoredChoice.onReadFailed), and a failed write reverts the value and is reported only through SettingsSaveStatus (why: #71, #247, #543).
 
@@ -142,7 +142,9 @@ A movie's description is optional and comes only from the backend, never from as
 
 A Settings row is a SettingsRow inside its section's DividedCard, the whole row is its only tap target, and an on/off setting draws SettingsSwitch, never Material's Switch (why: #203); a setting with more than two choices is a SettingsSelectorRow, whose ChoiceSelector options are its only tap targets (why: #305); a read-only row is a SettingsInfoRow and has no tap target (why: #373).
 
-The now-playing bar appears only through NowPlayingSlot, which AppShell shows above the navigation bar, and NowPlayingScreenFrame shows at the bottom of every pushed screen with no tab bar (another movie's Movie screen, every Settings area screen and About); the playing movie's screen and the warning test screen never show it (why: #70, #164, #247, #248, #298, #356).
+The now-playing bar appears only through NowPlayingSlot, which AppShell shows above the navigation bar, and NowPlayingScreenFrame shows at the bottom of every pushed screen with no tab bar (another movie's Movie screen, every Settings area screen and About); the playing movie's screen, the warning test screen and the walkthrough never show it (why: #70, #164, #247, #248, #298, #356, #547).
+
+A pushed screen whose buttons float over its scrolling content is built on DockedActionsFrame and has no now-playing bar (why: #547).
 
 Movie search state lives only in MovieSearch; while it is open MovieSearchDock replaces AppShell's whole bottom bar, now-playing included, Back closes it, and closing clears the query (why: #200).
 
@@ -241,6 +243,8 @@ A lazy list is one DividedSliverCard instead, the only other place that draws th
 An expandable card row is built only with ExpandableCardRow, which alone owns the toggle, its reduce-motion timing, the reveal into view and the row's one expanded-state node (why: #356).
 
 Movie, the timer, Settings area screens and About start with ScreenHeader, the only back button, which pops with Navigator.maybePop (why: #201, #247, #248). Only the timer replaces that through ScreenHeader.onBack, with Navigator.pop, so "<" leaves in one tap while system Back first closes an open menu or step picker (why: #312, #403).
+
+The walkthrough is the one pushed screen without ScreenHeader: its WalkthroughHeader has no title, and its Back, like system Back, goes to the previous step; every step change goes through WalkthroughProgress.show (why: #547).
 
 Redesigned widgets draw icons only as AppGlyph paths copied from the mockups, never Material icons, and the bottom bars are our own widgets (GlassTabBar, GlassTab), never Material's NavigationBar (why: #200, #201).
 

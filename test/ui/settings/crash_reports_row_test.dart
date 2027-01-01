@@ -2,10 +2,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/screen_parts/section_heading.dart';
 import 'package:scaredy_cat/ui/components/settings/settings_switch_row.dart';
-import 'package:scaredy_cat/ui/screens/settings_area_screen/settings_save_error_card.dart';
 import 'package:scaredy_cat/ui/settings/crash_reports_row.dart';
 import 'package:scaredy_cat/ui/settings/settings_area_builders.dart';
 import 'package:scaredy_cat/ui/settings/settings_menu.dart';
+import 'package:scaredy_cat/ui/settings/settings_save_error_card.dart';
 
 import '../../fakes/in_memory_preference_store.dart';
 import '../../fakes/settings_platforms.dart';

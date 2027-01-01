@@ -37,6 +37,11 @@ Part of the [design system](../DESIGN.md), which has the rules for every screen.
   An optional trailing widget sits after the title, `headerGap` from it and top-aligned with Back; it fades in and out, and without one the title keeps the full width.
   Only the timer uses it, for a `backButton` square kept empty under the "…" menu.
   A `wrapTitle` builder can wrap the title, as the timer's `EndFadeMask` does.
+- `DockedActionsFrame`: the frame of a pushed screen whose buttons float over its content, used by the warning test and the walkthrough.
+  On the `ScreenBackground`, a header and content scroll together, `headerTop` below the top safe area and `screenEdge` from the sides, under a full-height `BottomFade`.
+  The buttons sit in `FloatingBottomBar`, `dockEdge` from the sides, and never move while the content scrolls.
+  At the end of the scroll, the content ends `screenEdge` clear of the buttons.
+  It has no now-playing bar.
 - `SkipButton`: moves the timer back or forward by the seconds in it, with no surface behind it.
   It is a `skipButton` target with a `SkipArrow` in the middle: the `skipBack` (counterclockwise) or `skipForward` (clockwise) glyph at `skipGlyph`, and inside it the number in `skipAmount`, with no unit.
   The number is centered on the arc and scales down to stay inside `skipNumberIn`, so it grows less than the text setting.
