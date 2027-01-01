@@ -5,10 +5,11 @@ on:
   push:
     branches: [main]
 
-# Only PR runs cancel older runs. Each push to main must finish, because it is the only run that tests the merged code.
+# A PR's new push cancels its older run. Each push to main gets a group of its own, so nothing cancels it:
+# it is the only run that tests the merged code. A shared group would still cancel all but one waiting run.
 concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
+  cancel-in-progress: true
 
 # CI runs code from the PR branch, so its token gets read access only.
 permissions:
