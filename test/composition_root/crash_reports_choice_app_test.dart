@@ -1,12 +1,19 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/application/settings/crash_reports_preference.dart';
+import 'package:scaredy_cat/application/settings/spoiler_free_preference.dart';
 import 'package:scaredy_cat/data/diagnostics/diagnostic_report_codec.dart';
 import 'package:scaredy_cat/data/diagnostics/preference_report_store.dart';
+import 'package:scaredy_cat/ui/screens/settings_screen.dart';
+import 'package:scaredy_cat/ui/settings/general_area.dart';
 
 import '../fakes/held_read_preference_store.dart';
 import '../fakes/in_memory_preference_store.dart';
+import '../fakes/read_recording_preference_store.dart';
 import '../fakes/report_builder.dart';
+import '../ui/app_harness.dart';
+import '../ui/screens/settings_screen_harness.dart';
 import '../ui/settings/crash_reports_harness.dart';
+import '../ui/settings/display_motion_harness.dart';
 
 /// What an earlier run left: one report not sent, and the switch as [isOn].
 Map<String, Object> _left({bool? isOn}) => {
@@ -82,6 +89,20 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(settings.sender.requests, isEmpty);
+  });
+
+  testWidgets('#543 AC-42: a build with no backend never reads the '
+      'choice', (tester) async {
+    final store = ReadRecordingPreferenceStore();
+    final app = AppHarness(const [], preferenceStore: store)
+      ..settingsMenu = shippedMenu;
+
+    await app.pump(tester);
+    await tapBarTab(tester, SettingsScreen.heading);
+    await openArea(tester, GeneralArea.title);
+
+    expect(store.readKeys, contains(SpoilerFreePreference.key));
+    expect(store.readKeys, isNot(contains(CrashReportsPreference.key)));
   });
 
   testWidgets('a remounted app listens to a new error source', (tester) async {
