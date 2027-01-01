@@ -62,9 +62,15 @@ class NowPlayingBar extends StatefulWidget {
 
 class _NowPlayingBarState extends State<NowPlayingBar> {
   static final _radius = BorderRadius.circular(AppRadius.capsule);
+  static const _contentPadding = EdgeInsetsDirectional.only(
+    start: AppNowPlayingLayout.nowPlayingStart,
+    end: AppNowPlayingLayout.nowPlayingEnd,
+  );
   static const _textPadding = EdgeInsets.symmetric(
     vertical: AppNowPlayingLayout.nowPlayingVertical,
   );
+
+  double get _edge => GlassTint.accent.edgeIn(AppLook.of(context)).width;
 
   String get _label => _labelOf(widget);
 
@@ -106,7 +112,7 @@ class _NowPlayingBarState extends State<NowPlayingBar> {
           constraints: const BoxConstraints(
             minHeight: AppNowPlayingLayout.nowPlayingBarHeight,
           ),
-          child: _content(context),
+          child: _content(),
         ),
       ),
     ),
@@ -114,36 +120,26 @@ class _NowPlayingBarState extends State<NowPlayingBar> {
 
   // Padded inside the edge, as CSS pads inside a border. The toggle's box
   // fills a 58 dp bar, so only the text and the value are padded vertically.
-  Widget _content(BuildContext context) {
-    final edge = GlassTint.accent.edgeIn(AppLook.of(context)).width;
-    return Padding(
-      padding: EdgeInsetsDirectional.fromSTEB(
-        AppNowPlayingLayout.nowPlayingStart + edge,
-        edge,
-        AppNowPlayingLayout.nowPlayingEnd + edge,
-        edge,
-      ),
-      child: _row(),
-    );
-  }
-
-  Widget _row() => Row(
-    spacing: AppNowPlayingLayout.nowPlayingGap,
-    children: [
-      NowPlayingToggle(
-        progress: widget.progress,
-        isPlaying: widget.phase != PlaybackPhase.paused,
-        onPressed: widget.onTogglePlayback,
-      ),
-      Expanded(
-        child: _padded(
-          NowPlayingTitleBlock(label: _label, title: widget.title),
+  Widget _content() => Padding(
+    padding: _contentPadding + EdgeInsetsDirectional.all(_edge),
+    child: Row(
+      spacing: AppNowPlayingLayout.nowPlayingGap,
+      children: [
+        NowPlayingToggle(
+          progress: widget.progress,
+          isPlaying: widget.phase != PlaybackPhase.paused,
+          onPressed: widget.onTogglePlayback,
         ),
-      ),
-      _padded(
-        NowPlayingValue(phase: widget.phase, countdown: widget.countdown),
-      ),
-    ],
+        Expanded(
+          child: _padded(
+            NowPlayingTitleBlock(label: _label, title: widget.title),
+          ),
+        ),
+        _padded(
+          NowPlayingValue(phase: widget.phase, countdown: widget.countdown),
+        ),
+      ],
+    ),
   );
 
   // The bar's own label already says what the text and the value show.

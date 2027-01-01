@@ -33,7 +33,8 @@ Every piece of knowledge has one home. Formatting, parsing, constants, theme val
 - **No magic values.** Durations, sizes, colors and strings go in named constants or the theme.
   - Design values live only in lib/ui/theme/ as token classes (AppSpacing, AppRadius, AppSizes, AppColors, AppGradients, AppTypography, AppMotion) or ThemeData; test/design_token_rules_test.dart rejects Colors.*, font family strings and numeric spacing, size or radius literals elsewhere in lib/ui/ (why: #21).
   - A new spacing or size token that only one screen or component uses goes in that screen's or component's App…Layout class, never in AppSpacing or AppSizes, which hold the scale and what several of them share (why: #486).
-  - The ColorScheme is AppColorScheme.dark, built explicitly from AppColors and never seeded; widgets read colors only through it and gradients only through AppGradients, and test/design_token_rules_test.dart rejects AppColors outside lib/ui/theme/ (why: #50, #199).
+  - Colors, gradients, shadows and edges come from one AppLook in the ThemeData, derived from one AppPalette whose defaults are today's AppColors; widgets read them only through AppLook.of(context) and its ColorScheme, painters take them as parameters and compare them in shouldRepaint, and test/design_token_rules_test.dart rejects anything in lib/ outside lib/ui/theme/ that bypasses it (why: #50, #199, #541).
+  - A change of look shows in one frame: an implicit animation that takes a color is keyed by the look, and AppTheme gives Material buttons no animation (why: #541).
   - Bundled fonts live in assets/fonts/<family>/ with their license file, and only AppTypography names a font family (why: #199).
   - Display-font styles are built only through AppTypography's display factory, which sets opsz to the font size (clamped 12–96) and wght to the weight via DisplayAxes; never change a display style's fontSize with copyWith (why: #245).
   - A jump scare type's label, icon and color come only from JumpScareTypeStyle, and an icon always has its word beside it, so color is never the only difference between types (why: #104, #108).
@@ -157,7 +158,7 @@ Opening a movie's screen never changes playback: only Watch Movie (SessionStart.
 
 Starting a movie never goes through a screen, sheet or prompt, except SwitchMovieSheet: what the viewer should know first is a card on the Movie page, in MovieWarningCards (why: #524).
 
-Every bottom sheet is built on SheetShell, which alone calls showModalBottomSheet and closes a sheet only once (why: #394).
+Every bottom sheet is built on SheetShell, which alone pushes SheetRoute and closes a sheet only once (why: #394).
 
 A session ends only through MovieSelection.clear(), which PlaybackController follows by resetting: End movie (after EndMovieSheet) and Back to movies call it through SessionExit after the route's exit transition, and SessionAutoEnd calls it SessionAutoEnd.delay after playback finishes (why: #191).
 
@@ -217,7 +218,7 @@ The time to the next jump scare and whether it is imminent come only from `Scare
 
 The timer's phase comes only from PlaybackPhase.of and its label only from PlaybackPhaseLabel, so the countdown hero and the now-playing bar always agree (why: #70).
 
-Glass and its shadow are drawn only by GlassSurface: a grouped backdrop blur then saturation, or a solid fill when MediaQuery.highContrastOf is set; glass tints are the mockups' exact opacities, the text on them is checked by test against the brightest blurred content a tab can put behind them; every other shadow and top-edge highlight comes from an AppElevation SurfaceDepth drawn by RaisedSurface, and ColorScheme.shadow stays transparent (why: #70, #200, #201).
+Glass and its shadow are drawn only by GlassSurface: a grouped backdrop blur then saturation, or a solid fill when MediaQuery.highContrastOf is set; glass tints are the mockups' exact opacities, the text on them is checked by test against the brightest blurred content a tab can put behind them; every other shadow and top-edge highlight comes from a SurfaceDepth in the look's AppElevation drawn by RaisedSurface, and ColorScheme.shadow stays transparent (why: #70, #200, #201).
 
 A tappable GlassSurface adds no semantics of its own: its caller wraps it in a labeled Semantics with the same onTap (why: #282).
 
@@ -236,7 +237,7 @@ Content that fades and rises in uses FadeRiseTransition, and a state swap that o
 Pressed states are drawn by PressedFill (through SilentTapTarget or PressedButtonStyle), never by InkWell's highlight or a button's pressed overlay, whose fade is fixed at 200 ms and ignores reduce motion; only SilentTapTarget builds an InkWell (why: #220, #283).
 
 The card look comes only from AppCard, and a list is one DividedCard with hairline dividers, never a card per row (why: #201). Summary and Jump scares on the Movie page are each one ExpandableSectionCard, an AppCard whose ExpandableCardRow opens the section's body (why: #422, #365).
-A lazy list is one DividedSliverCard instead, the only other place that draws the card look: a lazy sliver can't sit inside RaisedSurface, so it paints AppCard.gradient, AppCard.borderRadius and AppCard.depth on a DecoratedSliver, with TopEdgeHighlightPainter on its first row (why: #326).
+A lazy list is one DividedSliverCard instead, the only other place that draws the card look: a lazy sliver can't sit inside RaisedSurface, so it paints AppCard.gradientOf, AppCard.borderRadius and AppCard.depthOf on a DecoratedSliver, with TopEdgeHighlightPainter on its first row (why: #326).
 An expandable card row is built only with ExpandableCardRow, which alone owns the toggle, its reduce-motion timing, the reveal into view and the row's one expanded-state node (why: #356).
 
 Movie, the timer, Settings area screens and About start with ScreenHeader, the only back button, which pops with Navigator.maybePop (why: #201, #247, #248). Only the timer replaces that through ScreenHeader.onBack, with Navigator.pop, so "<" leaves in one tap while system Back first closes an open menu or step picker (why: #312, #403).

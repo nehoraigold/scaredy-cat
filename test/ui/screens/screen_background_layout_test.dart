@@ -17,10 +17,16 @@ import '../watch_movie.dart';
 final _movie = SampleMovies.haunting;
 
 /// The [ScreenBackground] that is the nearest ancestor of [content].
-ScreenBackground _backgroundOf(WidgetTester tester, Finder content) =>
-    tester.widget<ScreenBackground>(
-      find.ancestor(of: content, matching: find.byType(ScreenBackground)).first,
-    );
+Finder _backgroundOf(Finder content) =>
+    find.ancestor(of: content, matching: find.byType(ScreenBackground)).first;
+
+/// The gradient that [background] paints.
+Gradient? _paintedBy(WidgetTester tester, Finder background) {
+  final box = tester.widget<DecoratedBox>(
+    find.descendant(of: background, matching: find.byType(DecoratedBox)).first,
+  );
+  return (box.decoration as BoxDecoration).gradient;
+}
 
 /// Checks that [screen]'s background paints [gradient], sits outside every
 /// [SafeArea] and reaches the top of the viewport.
@@ -28,7 +34,7 @@ void _expectBackground(WidgetTester tester, Finder screen, Gradient gradient) {
   final background = find
       .descendant(of: screen, matching: find.byType(ScreenBackground))
       .first;
-  expect(tester.widget<ScreenBackground>(background).gradient, gradient);
+  expect(_paintedBy(tester, background), gradient);
   expect(
     find.ancestor(of: background, matching: find.byType(SafeArea)),
     findsNothing,
@@ -131,14 +137,14 @@ void main() {
     ).pump(tester);
     final error = find.byType(MovieLoadErrorView);
     expect(
-      _backgroundOf(tester, error).gradient,
+      _paintedBy(tester, _backgroundOf(error)),
       AppLook.standard.gradients.background,
     );
 
     await AppHarness(const []).pump(tester);
     final empty = find.byType(StatusView);
     expect(
-      _backgroundOf(tester, empty).gradient,
+      _paintedBy(tester, _backgroundOf(empty)),
       AppLook.standard.gradients.background,
     );
   });
