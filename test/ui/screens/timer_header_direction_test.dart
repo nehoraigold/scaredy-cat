@@ -16,11 +16,7 @@ Future<void> _pump(WidgetTester tester, TextDirection direction) =>
         textDirection: direction,
         child: SizedBox(
           width: phoneWidth,
-          child: TimerHeader(
-            title: 'The Haunting',
-            maxLines: 2,
-            onEndMovie: () {},
-          ),
+          child: TimerHeader(title: 'The Haunting', onEndMovie: () {}),
         ),
       ),
     );

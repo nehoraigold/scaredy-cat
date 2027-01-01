@@ -9,24 +9,15 @@ import 'package:scaredy_cat/ui/components/screen_parts/screen_header.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
+import 'package:scaredy_cat/ui/theme/app_timer_layout.dart';
 
 /// The timer's `ScreenHeader` with the "…" menu over its end. The open
 /// capsule floats over the title instead of taking its room, so opening and
 /// closing it never moves anything.
 class TimerHeader extends StatefulWidget {
-  const TimerHeader({
-    required this.title,
-    required this.maxLines,
-    this.maxTextScale = double.infinity,
-    this.onEndMovie,
-    super.key,
-  });
+  const TimerHeader({required this.title, this.onEndMovie, super.key});
 
   final String title;
-  final int maxLines;
-
-  /// How far the title grows with the user's text size.
-  final double maxTextScale;
 
   /// Called when End movie is tapped. Null shows no menu (a finished movie).
   final VoidCallback? onEndMovie;
@@ -96,7 +87,7 @@ class _TimerHeaderState extends State<TimerHeader>
 
   Widget _header() => ScreenHeader(
     title: widget.title,
-    maxLines: widget.maxLines,
+    maxLines: AppTimerLayout.titleMaxLines,
     trailing: widget.onEndMovie == null
         ? null
         : const SizedBox.square(dimension: AppSizes.backButton),
@@ -107,7 +98,7 @@ class _TimerHeaderState extends State<TimerHeader>
       inset: _maskInset,
       fadeWidth: AppSizes.menuTitleFade,
       child: MediaQuery.withClampedTextScaling(
-        maxScaleFactor: widget.maxTextScale,
+        maxScaleFactor: AppTimerLayout.titleMaxTextScale,
         child: title,
       ),
     ),

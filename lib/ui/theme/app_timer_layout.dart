@@ -12,12 +12,12 @@ abstract final class AppTimerLayout {
   /// How many lines of description the ring leaves room for under it.
   static const int descriptionLines = 2;
 
-  /// Under this height inside the safe areas, the title keeps to 1 line.
-  static const double shortHeight = 600;
+  /// How many lines the title takes before it ellipsizes.
+  static const int titleMaxLines = 2;
 
-  /// How far the title grows with the text size under [shortHeight], so the
-  /// description keeps its room.
-  static const double shortTitleMaxTextScale = 1;
+  /// How far the title grows with the text size: its normal size, so a long
+  /// one fits and the description keeps its room.
+  static const double titleMaxTextScale = 1;
 
   /// The fade over the bottom edge while there's more to scroll to.
   static const double detailsFade = 32;

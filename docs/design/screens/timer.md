@@ -8,7 +8,7 @@ Part of the [design system](../../DESIGN.md), which has the rules for every scre
   Between them, `MovieTimerDial` holds the ring, with the next scare's type inside it and its description in the space under it.
   The ring is centered and as large as fits up to `timerRing`, while leaving `md` above it and, below it, room for `descriptionLines` lines of description at the user's text size with `xs` above and below.
   On a small screen it gets smaller, and moves up from the center, only as far as that needs.
-  Its size and place depend only on the screen and the text size, never on the scare or the Spoiler-free setting, so it doesn't move mid-movie or hint at a hidden description.
+  Its size and place depend only on the screen, the text size and how many lines the title takes, never on the scare or the Spoiler-free setting, so it doesn't move mid-movie or hint at a hidden description.
   The `TimerRing` has a `timerRingStroke` track in `AppTimerColors.track` at `timerRingRadius`, the `timerRing` gradient arc clockwise from 12 o'clock with round caps (none at 0%), and a dot at its tip, `dot` orange, or `dotImminent` lilac while the countdown is imminent.
   A dot that can be dragged is a knob: `knobRadius` with a white `knobRim` centered on its edge.
   A finished movie, and one with no runtime while spoiler-free is on, keep the plain `timerDotRadius` dot, which can't be dragged.
@@ -33,9 +33,9 @@ Part of the [design system](../../DESIGN.md), which has the rules for every scre
   "No more warnings" and the finished state show no type and no description.
   The type, the description and the fade change as cuts, and a change of the Spoiler-free setting applies to a running timer at once.
   Screen readers hear the ring's progress, "Minor scare" or "Major scare", the label, the countdown, the elapsed time, then the description; the type and the description aren't announced when they change, and a hidden description is not in the semantics tree.
-  `typeBox`, `descriptionLines`, `shortHeight`, `shortTitleMaxTextScale`, `detailsFade` and the sizes of the skip arrows and their `StepPicker` are in `AppTimerLayout`.
-  The title keeps at most 2 lines, ellipsized, and 1 line from `largeTextScale` text or when the height inside the safe areas is under `shortHeight`.
-  Under `shortHeight` it also grows no further than `shortTitleMaxTextScale`, its normal size, so the description keeps its room at large text; smaller text still makes it smaller.
+  `typeBox`, `descriptionLines`, `titleMaxLines`, `titleMaxTextScale`, `detailsFade` and the sizes of the skip arrows and their `StepPicker` are in `AppTimerLayout`.
+  The title keeps at most `titleMaxLines` lines, ellipsized, at every screen and text size.
+  It grows no further than `titleMaxTextScale`, its normal size, so a long title fits and the description keeps its room at large text; smaller text still makes it smaller.
   The bottom block is one row within thumb reach, at any text size: a back `SkipButton`, the round `PlaybackControl` and a forward `SkipButton`.
   `PlaybackControl` is centered: an 88 `playbackControl` circle, a `RaisedSurface` with the `primaryButton` gradient and `AppElevation.button`, and the white Pause or Play glyph at `playbackControlIcon`.
   Each arrow is centered in the space on its side, at least `sm` from `PlaybackControl` as drawn, and moves the timer by the seconds in it, 5 until the viewer changes it.
@@ -61,7 +61,7 @@ Part of the [design system](../../DESIGN.md), which has the rules for every scre
   The scare list is hidden while the timer runs.
   Screen readers hear the countdown in words ("42 seconds to the next scare"), and only label changes are announced.
   Finished starts when elapsed time reaches the movie's runtime; a movie with no runtime in its data has no finished state.
-  Finished shows the `checkCircle` glyph in `accent` at `statusIcon` under the label instead of the number, with an `md` gap above and below it that shrinks before the text or the glyph when space is short, a full ring with the orange dot at 12 o'clock, and replaces the whole bottom block (the arrows and the control) with a "Back to movies" `PrimaryActionButton`, pinned in the same place.
+  Finished shows the `checkCircle` glyph in `accent` at `statusIcon` under the label instead of the number, with an `md` gap above and below it that shrinks first when space is short (then the text scales down, and the glyph keeps its size), a full ring with the orange dot at 12 o'clock, and replaces the whole bottom block (the arrows and the control) with a "Back to movies" `PrimaryActionButton`, pinned in the same place.
 - **Choosing how far an arrow moves:** holding an arrow for a standard long press (500 ms) opens its `StepPicker` above it, with one light haptic, also while a tap on that arrow is disabled.
   Lifting the finger doesn't move the timer.
   Picking 5, 15 or 30 sets only that arrow, closes the picker and announces "Back button skips 15 seconds", with no haptic and without moving the timer.
