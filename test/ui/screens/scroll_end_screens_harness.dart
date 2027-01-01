@@ -5,16 +5,14 @@ import 'package:scaredy_cat/ui/components/scrolling/scroll_end_clearance.dart';
 import 'package:scaredy_cat/ui/components/status/status_view.dart';
 import 'package:scaredy_cat/ui/screens/about_screen.dart';
 import 'package:scaredy_cat/ui/screens/movies_screen.dart';
-import 'package:scaredy_cat/ui/screens/ready_screen/ready_checks.dart';
-import 'package:scaredy_cat/ui/screens/ready_screen/ready_layout.dart';
 import 'package:scaredy_cat/ui/screens/settings_area_screen.dart';
 import 'package:scaredy_cat/ui/screens/settings_screen.dart';
 import 'package:scaredy_cat/ui/screens/settings_screen/about_menu_card.dart';
 import 'package:scaredy_cat/ui/settings/settings_menu.dart';
 
+import '../../fakes/sample_movies.dart';
 import '../app_harness.dart';
 import 'about_screen_harness.dart';
-import 'ready_screen_harness.dart';
 import 'settings_screen_harness.dart';
 
 /// One screen whose scroll view ends with [scrollEndClearance]: how to open
@@ -53,7 +51,7 @@ final scrollEndScreens = <ScrollEndScreen>[
   ),
   (
     name: 'Movies',
-    open: (tester) => AppHarness([readyMovie]).pump(tester),
+    open: (tester) => AppHarness([SampleMovies.haunting]).pump(tester),
     screen: MoviesScreen,
     last: find.byType(MovieRow).last,
     endPadding: (tester) => _lastSliverPadding(tester, MoviesScreen),
@@ -67,13 +65,6 @@ final scrollEndScreens = <ScrollEndScreen>[
     screen: SettingsAreaScreen,
     last: find.text('$_areaTitle section row 1'),
     endPadding: (tester) => _scrollViewPadding(tester, SettingsAreaScreen),
-  ),
-  (
-    name: 'Ready',
-    open: openReady,
-    screen: ReadyLayout,
-    last: find.byType(ReadyChecks),
-    endPadding: (tester) => _scrollViewPadding(tester, ReadyLayout),
   ),
 ];
 

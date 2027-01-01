@@ -3,7 +3,6 @@ import 'package:scaredy_cat/domain/jump_scares/jump_scare_type.dart';
 import 'package:scaredy_cat/ui/components/playback/now_playing_bar.dart';
 import 'package:scaredy_cat/ui/formatting/playback/playback_phase_label.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/scare_list_card.dart';
-import 'package:scaredy_cat/ui/screens/ready_screen.dart';
 
 import '../fakes/long_movies.dart';
 import '../fakes/movie_payloads.dart';
@@ -93,13 +92,7 @@ void main() {
     await _tap(tester, find.text(_haunting));
     await _expectMoviePageHides(tester);
 
-    await openReadyScreen(tester);
-    expect(
-      textsIn(tester, find.byType(ReadyScreen)),
-      everyElement(isNot(contains(_scareDetails))),
-    );
-
-    await _tap(tester, find.text(ReadyScreen.startLabel));
+    await watchMovie(tester);
     app.clock.tickAt(minutes(9));
     await tester.pumpAndSettle();
     _expectTimerHides(

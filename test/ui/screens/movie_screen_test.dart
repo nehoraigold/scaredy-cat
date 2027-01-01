@@ -3,7 +3,6 @@ import 'package:scaredy_cat/domain/movies/movie.dart';
 import 'package:scaredy_cat/ui/components/jump_scares/no_jump_scares_card.dart';
 import 'package:scaredy_cat/ui/components/timer/scare_countdown_hero.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
-import 'package:scaredy_cat/ui/screens/ready_screen.dart';
 
 import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
@@ -105,25 +104,20 @@ void main() {
     expect(find.byType(NoJumpScaresCard), findsOneWidget);
   });
 
-  testWidgets(
-    'E-4 and #110 E-6: double-tapping Watch Movie opens one Ready screen',
-    (tester) async {
-      final app = await _open(tester, _outOfOrder);
+  testWidgets('E-4 and #110 E-6: double-tapping Watch Movie starts one timer', (
+    tester,
+  ) async {
+    final app = await _open(tester, _outOfOrder);
 
-      await tester.tap(find.text(_watchMovie));
-      await tester.tap(find.text(_watchMovie), warnIfMissed: false);
-      await tester.pumpAndSettle();
-      expect(find.byType(ReadyScreen), findsOneWidget);
-      await tester.tap(find.text(ReadyScreen.startLabel));
-      await tester.pumpAndSettle();
+    await tester.tap(find.text(_watchMovie));
+    await tester.tap(find.text(_watchMovie), warnIfMissed: false);
+    await tester.pumpAndSettle();
 
-      expect(tester.takeException(), isNull);
-      expect(find.byType(ReadyScreen), findsNothing);
-      expect(find.byType(ScareCountdownHero), findsOneWidget);
-      expect(app.createdClocks, hasLength(1));
-      expect(app.clock.isRunning, isTrue);
-    },
-  );
+    expect(tester.takeException(), isNull);
+    expect(find.byType(ScareCountdownHero), findsOneWidget);
+    expect(app.createdClocks, hasLength(1));
+    expect(app.clock.isRunning, isTrue);
+  });
 
   testWidgets('AC-9: MovieScreen', (tester) async {
     await expectRendersCleanly(

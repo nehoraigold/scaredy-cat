@@ -7,7 +7,7 @@ import 'package:scaredy_cat/ui/components/jump_scares/scare_summary.dart';
 import 'package:scaredy_cat/ui/components/movies/movie_details.dart';
 import 'package:scaredy_cat/ui/components/playback/playback_control.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
-import 'package:scaredy_cat/ui/screens/ready_screen.dart';
+import 'package:scaredy_cat/ui/screens/movie_screen/movie_timer_layout.dart';
 
 import '../../fakes/movie_builder.dart';
 import '../app_harness.dart';
@@ -79,14 +79,6 @@ void main() {
     }
   });
 
-  testWidgets('AC-22: Ready has no details', (tester) async {
-    await _open(tester, _detailed);
-    await openReadyScreen(tester);
-
-    expect(find.byType(ReadyScreen), findsOneWidget);
-    expect(_details, findsNothing);
-  });
-
   testWidgets('AC-22: playing and paused have no details', (tester) async {
     await startTimer(tester, _detailed, elapsed: const Duration(minutes: 1));
     expect(_details, findsNothing);
@@ -127,10 +119,10 @@ void main() {
     expect(_textsIn(tester, _details), ['1963']);
   });
 
-  testWidgets('AC-28: Watch Movie still opens Ready', (tester) async {
+  testWidgets('AC-28: Watch Movie still starts the timer', (tester) async {
     await _open(tester, _detailed);
-    await openReadyScreen(tester);
+    await watchMovie(tester);
 
-    expect(find.byType(ReadyScreen), findsOneWidget);
+    expect(find.byType(MovieTimerLayout), findsOneWidget);
   });
 }

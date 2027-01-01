@@ -7,7 +7,6 @@ import 'package:scaredy_cat/domain/movies/movie.dart';
 import 'package:scaredy_cat/ui/components/jump_scares/no_jump_scares_card.dart';
 import 'package:scaredy_cat/ui/components/movies/movie_row.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
-import 'package:scaredy_cat/ui/screens/ready_screen.dart';
 
 import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
@@ -22,7 +21,6 @@ T _read<T>(WidgetTester tester) =>
     tester.element(find.byType(MaterialApp)).read<T>();
 
 void _expectNothingStarted(WidgetTester tester, AppHarness app) {
-  expect(find.byType(ReadyScreen), findsNothing);
   expect(find.byType(MovieScreen), findsOneWidget);
   expect(_read<MovieSelection>(tester).value, isNull);
   expect(_read<PlaybackController>(tester).isPlaying, isFalse);

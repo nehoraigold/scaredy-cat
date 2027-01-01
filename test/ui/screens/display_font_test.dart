@@ -5,7 +5,6 @@ import 'package:scaredy_cat/ui/components/jump_scares/scare_summary.dart';
 import 'package:scaredy_cat/ui/components/screen_parts/app_header.dart';
 import 'package:scaredy_cat/ui/components/timer/scare_countdown_hero.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
-import 'package:scaredy_cat/ui/screens/ready_screen.dart';
 import 'package:scaredy_cat/ui/theme/app_typography.dart';
 
 import '../../fakes/sample_movies.dart';
@@ -49,22 +48,6 @@ void main() {
     expect(_family(tester, _in(ScareSummary, find.text('1')).first), _display);
     expect(_family(tester, find.text(MovieScreen.watchHint)), isNot(_display));
     expect(_family(tester, find.text(MovieScreen.watchLabel)), isNot(_display));
-  });
-
-  testWidgets('#199 AC-17: the Ready title is display, the body is not', (
-    tester,
-  ) async {
-    await _openMovie(tester);
-    await openReadyScreen(tester);
-
-    expect(
-      _family(tester, _in(ReadyScreen, find.text(_movie.title))),
-      _display,
-    );
-    expect(
-      _family(tester, find.text(ReadyScreen.instruction)),
-      isNot(_display),
-    );
   });
 
   testWidgets('#199 AC-17: the timer countdown is display, the label and '

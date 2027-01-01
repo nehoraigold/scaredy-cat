@@ -2,7 +2,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/domain/jump_scares/jump_scare.dart';
 import 'package:scaredy_cat/ui/components/playback/now_playing_bar.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
-import 'package:scaredy_cat/ui/screens/ready_screen.dart';
 
 import '../fakes/scare_at.dart';
 import 'app_harness.dart';
@@ -15,7 +14,6 @@ import 'watch_movie.dart';
 
 /// What a viewer saw and was warned about while watching [mixedMovie].
 typedef _Watch = ({
-  List<String?> ready,
   List<String?> timer,
   List<String?> bar,
   List<JumpScare> alerts,
@@ -55,10 +53,7 @@ Future<_Watch> _watchThrough(
   required bool spoilerFree,
 }) async {
   final app = await openMoviePage(tester, mixedMovie, spoilerFree: spoilerFree);
-  await openReadyScreen(tester);
-  final ready = textsIn(tester, find.byType(ReadyScreen));
-  await tester.tap(find.text(ReadyScreen.startLabel));
-  await tester.pumpAndSettle();
+  await watchMovie(tester);
   final timer = <String?>[];
   for (final second in [5, 28, 30, 40]) {
     app.clock.tickAt(seconds(second));
@@ -69,13 +64,7 @@ Future<_Watch> _watchThrough(
   await app.systemBack(tester);
   final bar = textsIn(tester, find.byType(NowPlayingBar));
   await app.unmount(tester);
-  return (
-    ready: ready,
-    timer: timer,
-    bar: bar,
-    alerts: app.alert.warned,
-    plan: plan,
-  );
+  return (timer: timer, bar: bar, alerts: app.alert.warned, plan: plan);
 }
 
 /// Plays [mixedMovie] past its first scare, then opens General over it.
@@ -98,8 +87,6 @@ void main() {
     final off = await _watchThrough(tester, spoilerFree: false);
     final on = await _watchThrough(tester, spoilerFree: true);
 
-    expect(off.ready, isNotEmpty);
-    expect(on.ready, off.ready);
     final descriptions = {
       for (final scare in mixedMovie.jumpScares) scare.description,
     };

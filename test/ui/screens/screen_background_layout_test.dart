@@ -7,7 +7,6 @@ import 'package:scaredy_cat/ui/components/movies/movie_row.dart';
 import 'package:scaredy_cat/ui/components/screen_parts/screen_background.dart';
 import 'package:scaredy_cat/ui/components/status/status_view.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
-import 'package:scaredy_cat/ui/screens/ready_screen.dart';
 import 'package:scaredy_cat/ui/theme/app_gradients.dart';
 
 import '../../fakes/fake_movie_reader.dart';
@@ -75,17 +74,6 @@ void main() {
     );
   });
 
-  testWidgets('#199 AC-5: the Ready screen paints it too', (tester) async {
-    await _openMovie(tester);
-    await openReadyScreen(tester);
-
-    _expectBackground(
-      tester,
-      find.byType(ReadyScreen),
-      AppGradients.background,
-    );
-  });
-
   testWidgets('#199 AC-6: the timer paints the fainter timer gradient', (
     tester,
   ) async {
@@ -114,8 +102,8 @@ void main() {
     expectSurface(AppShell);
     await app.openMovie(tester, _movie.title);
     expectSurface(MovieScreen);
-    await openReadyScreen(tester);
-    expectSurface(ReadyScreen);
+    await watchMovie(tester);
+    expectSurface(MovieScreen);
   });
 
   testWidgets('#199 E-2: a pushed route is opaque mid-transition', (

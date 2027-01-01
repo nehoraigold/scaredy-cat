@@ -5,18 +5,16 @@ import 'package:scaredy_cat/ui/components/warnings/notification_status_message.d
 import '../../fakes/sample_movies.dart';
 
 void main() {
-  test('AC-29: each shown state has its copy, unsupported has none', () {
-    expect(
-      NotificationStatusMessage.of(BackgroundWarningAccess.unsupported),
-      isNull,
-    );
+  test('AC-29: each shown state has its copy, the others have none', () {
+    for (final access in [
+      BackgroundWarningAccess.unsupported,
+      BackgroundWarningAccess.allowed,
+    ]) {
+      expect(NotificationStatusMessage.of(access), isNull, reason: access.name);
+    }
     expect(
       NotificationStatusMessage.of(BackgroundWarningAccess.notRequested),
       NotificationStatusMessage.notRequested,
-    );
-    expect(
-      NotificationStatusMessage.of(BackgroundWarningAccess.allowed),
-      NotificationStatusMessage.allowed,
     );
     expect(
       NotificationStatusMessage.of(BackgroundWarningAccess.denied),
@@ -26,7 +24,6 @@ void main() {
 
   test('AC-29: only denied is a warning', () {
     expect(NotificationStatusMessage.notRequested.isWarning, isFalse);
-    expect(NotificationStatusMessage.allowed.isWarning, isFalse);
     expect(NotificationStatusMessage.denied.isWarning, isTrue);
   });
 
@@ -34,7 +31,6 @@ void main() {
     final copy = [
       NotificationStatusMessage.turnOnLabel,
       NotificationStatusMessage.notRequested.text,
-      NotificationStatusMessage.allowed.text,
       NotificationStatusMessage.denied.text,
     ];
     for (final movie in SampleMovies.two) {

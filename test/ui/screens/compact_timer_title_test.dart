@@ -12,7 +12,6 @@ import '../timer_harness.dart';
 import 'compact_timer_harness.dart';
 import 'end_movie_harness.dart';
 import 'next_scare_harness.dart';
-import 'ready_screen_harness.dart' show openReady;
 import 'timer_fade_harness.dart';
 
 const _shortScreen = Size(360, 640);
@@ -118,15 +117,6 @@ void main() {
     final app = AppHarness([movie]);
     await app.pump(tester);
     await app.openMovie(tester, movie.title);
-    fakeSystemBars(tester);
-    await showOn(tester, _shortScreen, textScale: 2);
-
-    expect(drawnScale(drawnTitle()), 2);
-  });
-
-  testWidgets("#492 AC-9: on a short screen Ready's title follows the text "
-      'size', (tester) async {
-    await openReady(tester, movie: threeScares());
     fakeSystemBars(tester);
     await showOn(tester, _shortScreen, textScale: 2);
 

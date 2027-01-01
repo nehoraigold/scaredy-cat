@@ -3,7 +3,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/movies/content_label_sheet.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/movie_idle_layout.dart';
-import 'package:scaredy_cat/ui/screens/ready_screen.dart';
 
 import '../../fakes/platform_call_recorder.dart';
 import '../../fakes/reduce_motion_settings.dart';
@@ -90,16 +89,16 @@ void main() {
     expect(_page, findsOneWidget);
   });
 
-  testWidgets('#394 AC-29: Watch Movie, then the tags in the same frame, '
-      'opens only Ready', (tester) async {
+  testWidgets('#394 AC-29: the tags, then Watch Movie in the same frame, '
+      'opens only the sheet', (tester) async {
     await openLabelsPage(tester, manyNames);
 
-    await tester.tap(_watch);
-    await tester.tap(labelTags, warnIfMissed: false);
+    await tester.tap(labelTags);
+    await tester.tap(_watch, warnIfMissed: false);
     await tester.pumpAndSettle();
 
-    expect(find.byType(ReadyScreen), findsOneWidget);
-    expect(labelSheet, findsNothing);
+    expect(labelSheet, findsOneWidget);
+    expect(playbackOf(tester).hasStarted, isFalse);
   });
 
   testWidgets('#394 AC-30: opening and closing the sheet is silent', (

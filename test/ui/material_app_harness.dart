@@ -23,6 +23,7 @@ import 'package:scaredy_cat/domain/spoilers/scare_visibility.dart';
 import 'package:scaredy_cat/domain/warnings/background_warning_permission.dart';
 import 'package:scaredy_cat/domain/warnings/scare_filter.dart';
 import 'package:scaredy_cat/domain/warnings/warning_destination.dart';
+import 'package:scaredy_cat/ui/navigation/routes/start_background_warning_check.dart';
 
 import '../fakes/fake_app_use.dart';
 import '../fakes/fake_background_warning_permission.dart';
@@ -47,8 +48,8 @@ final testMovie = buildMovie(
 /// Pumps [child] inside a `material_ui` [MaterialApp] that provides
 /// [selection], [movieSearch] (a new closed one by default), [buildInfo],
 /// [scareVisibility], the [MovieResults] of [movies], a [PlaybackController]
-/// over fakes and Ready's warning test offer inputs (no background warnings),
-/// and returns that controller.
+/// over fakes and what the Movie page's warning cards read (no background
+/// warnings), and returns that controller.
 ///
 /// The providers get these objects through `.value` so they never dispose
 /// what they didn't create. The harness disposes what it builds after the
@@ -93,6 +94,7 @@ Future<PlaybackController> pumpInMaterialApp(
         Provider<BackgroundWarningPermission>.value(
           value: FakeBackgroundWarningPermission(),
         ),
+        ChangeNotifierProvider(create: startBackgroundWarningCheck),
         Provider<WarningDestination>.value(value: WarningDestination.none),
         Provider<ScareVisibility>.value(value: scareVisibility),
         ChangeNotifierProvider(create: (_) => MovieSortFilter()),

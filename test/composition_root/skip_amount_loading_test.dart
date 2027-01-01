@@ -1,7 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/application/playback/back_skip_preference.dart';
 import 'package:scaredy_cat/application/playback/forward_skip_preference.dart';
-import 'package:scaredy_cat/ui/screens/ready_screen.dart';
 
 import '../fakes/read_recording_preference_store.dart';
 import '../ui/app_harness.dart';
@@ -14,8 +13,7 @@ import 'restoring_app.dart';
 Future<List<String>> _firstNumbers(WidgetTester tester, AppHarness app) async {
   await app.pump(tester);
   await app.openMovie(tester, withRuntime.title);
-  await openReadyScreen(tester);
-  await tester.tap(find.text(ReadyScreen.startLabel));
+  await tester.tap(watchButton);
   await tester.pump();
   final numbers = skipNumbers(tester);
   await tester.pumpAndSettle();
