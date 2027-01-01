@@ -1,5 +1,6 @@
 import 'package:scaredy_cat/composition_root/background_warnings_factory.dart';
 import 'package:scaredy_cat/composition_root/device_ports.dart';
+import 'package:scaredy_cat/composition_root/diagnostics_ports_factory.dart';
 import 'package:scaredy_cat/composition_root/haptic_ports.dart';
 import 'package:scaredy_cat/composition_root/movie_list_sources.dart';
 import 'package:scaredy_cat/composition_root/movie_list_sources_factory.dart';
@@ -33,6 +34,11 @@ abstract final class ScaredyCatAppFactory {
       platform: inputs.platform,
       isWeb: inputs.isWeb,
     );
+    final preferenceStore = SharedPreferencesStore(
+      SharedPreferencesAsync(),
+      isWeb: inputs.isWeb,
+    );
+    final buildInfo = _buildInfo(inputs);
     return ScaredyCatApp(
       movieListSources: _movieListSources(inputs),
       playbackTimers: PlaybackTimers(
@@ -46,12 +52,14 @@ abstract final class ScaredyCatAppFactory {
         screenWakeLock: WakelockPlusScreenWakeLock(),
       ),
       backgroundWarnings: backgroundWarnings,
-      preferenceStore: SharedPreferencesStore(
-        SharedPreferencesAsync(),
-        isWeb: inputs.isWeb,
+      preferenceStore: preferenceStore,
+      diagnostics: DiagnosticsPortsFactory.create(
+        inputs,
+        preferenceStore: preferenceStore,
+        buildInfo: buildInfo,
       ),
       settingsMenu: _settingsMenu(inputs, backgroundWarnings.destination),
-      buildInfo: _buildInfo(inputs),
+      buildInfo: buildInfo,
     );
   }
 

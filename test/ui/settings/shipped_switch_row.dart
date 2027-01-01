@@ -1,8 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:scaredy_cat/application/settings/crash_reports_preference.dart';
 import 'package:scaredy_cat/application/settings/keep_screen_on_preference.dart';
 import 'package:scaredy_cat/application/settings/spoiler_free_preference.dart';
 import 'package:scaredy_cat/ui/components/settings/settings_switch.dart';
 import 'package:scaredy_cat/ui/screens/settings_screen.dart';
+import 'package:scaredy_cat/ui/settings/crash_reports_row.dart';
 import 'package:scaredy_cat/ui/settings/display_motion_area.dart';
 import 'package:scaredy_cat/ui/settings/general_area.dart';
 import 'package:scaredy_cat/ui/settings/keep_screen_on_row.dart';
@@ -11,7 +13,7 @@ import 'package:scaredy_cat/ui/settings/spoiler_free_row.dart';
 import '../../fakes/in_memory_preference_store.dart';
 import '../app_harness.dart';
 import '../screens/settings_screen_harness.dart';
-import 'display_motion_harness.dart';
+import 'crash_reports_harness.dart';
 
 /// An on/off row of the shipped Settings menu, and how to reach it.
 class ShippedSwitchRow {
@@ -38,6 +40,13 @@ class ShippedSwitchRow {
       confirmsTap: false,
       type: KeepScreenOnRow,
     ),
+    ShippedSwitchRow._(
+      title: CrashReportsRow.title,
+      areaTitle: GeneralArea.title,
+      preferenceKey: CrashReportsPreference.key,
+      confirmsTap: false,
+      type: CrashReportsRow,
+    ),
   ];
 
   /// Inside the row's padding and the card's rounded corner.
@@ -56,13 +65,13 @@ class ShippedSwitchRow {
   Finder get _switch =>
       find.descendant(of: finder, matching: find.byType(SettingsSwitch));
 
-  /// Pumps the app with the shipped menu and only the row's value saved, as
-  /// [stored], null for never chosen, then opens the row's area with the row
-  /// in view.
+  /// Pumps the app with the menu of a build with a backend, which has every
+  /// row, and only the row's value saved, as [stored], null for never chosen,
+  /// then opens the row's area with the row in view.
   Future<AppHarness> open(WidgetTester tester, {bool? stored}) async {
     final store = InMemoryPreferenceStore({preferenceKey: ?stored});
     final app = AppHarness(const [], preferenceStore: store)
-      ..settingsMenu = shippedMenu;
+      ..settingsMenu = backendMenu;
     await app.pump(tester);
     await tapBarTab(tester, SettingsScreen.heading);
     await openArea(tester, areaTitle);

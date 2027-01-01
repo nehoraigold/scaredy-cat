@@ -122,7 +122,7 @@ An application class that reads another state holder takes a narrow Listenable i
 
 Widgets in lib/ui/components/ take data and callbacks through their constructors and never read providers; only screens, NowPlayingSlot, MovieSearchDock, MovieSearchButton, ReduceMotionOverride, and the setting rows and area summaries in lib/ui/settings/ read state holders (why: #51, #70, #71, #200, #225, #247).
 
-Settings is a menu of SettingsAreas built once at startup by SettingsMenu.of from settingsAreaBuilders and the SettingsPlatform, and each area opens the shared SettingsAreaScreen; an area or setting never changes the menu or that screen, values persist only through the PreferenceStore built in ScaredyCatAppFactory, a failed read means the default, and a failed write reverts the value and is reported only through SettingsSaveStatus (why: #71, #247).
+Settings is a menu of SettingsAreas built once at startup by SettingsMenu.of from settingsAreaBuilders and the SettingsPlatform, and each area opens the shared SettingsAreaScreen; an area or setting never changes the menu or that screen, values persist only through the PreferenceStore built in ScaredyCatAppFactory, a failed read means the default, except for a switch that sends data from the phone, where it means off (StoredChoice.onReadFailed), and a failed write reverts the value and is reported only through SettingsSaveStatus (why: #71, #247, #543).
 
 A Settings area leaves out a background-warning row through SettingsPlatform.warningDestination, never by checking the platform (why: #356).
 
@@ -269,6 +269,7 @@ flowchart LR
     app -- reads when BACKEND_URL is unset --> bundled
     app -- GET /v1/movies over HTTPS --> backend
     backend -- JSON: movies and jump scare times --> app
+    app -- POST /v1/diagnostics: crash reports, unless turned off --> backend
     app -- saves each good download, shows it at launch --> saved
     app -- vibrates at each jump scare --> haptics
     app -- schedules warnings while not in use and playing --> notifications
@@ -287,7 +288,9 @@ Movie data, bundled or from the backend, is an object whose "movies" key (define
 
 The backend URL is build-time configuration (--dart-define=BACKEND_URL) holding only the backend's address, checked by BackendUri.parse at startup: HTTPS only, absolute, with a host, no query or fragment, and no version path segment. A set but invalid value fails fast (why: #4, #292).
 
-Each backend API version has one home in lib/data/ (MovieApiV1: its path and its decoder) and nothing outside lib/data/ names it; within a version only optional fields are added, the decoder ignores unknown keys, and a saved movie list keeps the version that wrote it and is read only through that version's decoder (why: #292).
+Each version of a backend endpoint has one home in lib/data/ (MovieApiV1, DiagnosticsApiV1) and nothing outside lib/data/ names it; within a version only optional fields are added, the decoder ignores unknown keys, and a saved movie list keeps the version that wrote it and is read only through that version's decoder (why: #292, #543).
+
+A diagnostic report holds only an error's type, the library and action names written in code, stack frames, the platform and the build, chosen only by ErrorReportBuilder and DiagnosticReportCodec: never an error's message or context, an ID or a time. It waits in a ReportQueue, which holds only what its switch allows, and ReportDelivery sends it only while no movie plays; a failure to save or send one is never reported (why: #543).
 
 In backend builds the movie list on screen changes only through MovieListController.load (launch, Try again), refresh (pull to refresh, Update movie list) and showLatest (reopen, via MovieListReopenRefresh); a download is saved, through MoviePayloadStore, only by StoredMovieDownloadCache after it decodes, an automatic download is held until the next reopen, a failed download reaches the user only as one MovieRefreshNotice through RefreshFailureReporter, shown once by the Movies tab, and the bundled list is never a fallback (why: #327, #266).
 

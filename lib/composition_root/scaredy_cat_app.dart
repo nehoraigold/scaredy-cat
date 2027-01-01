@@ -6,6 +6,8 @@ import 'package:scaredy_cat/composition_root/app_home.dart';
 import 'package:scaredy_cat/composition_root/background_warning_ports.dart';
 import 'package:scaredy_cat/composition_root/background_warning_providers.dart';
 import 'package:scaredy_cat/composition_root/device_ports.dart';
+import 'package:scaredy_cat/composition_root/diagnostics_ports.dart';
+import 'package:scaredy_cat/composition_root/diagnostics_providers.dart';
 import 'package:scaredy_cat/composition_root/haptic_ports.dart';
 import 'package:scaredy_cat/composition_root/keep_screen_on_providers.dart';
 import 'package:scaredy_cat/composition_root/movie_list_providers.dart';
@@ -31,6 +33,7 @@ class ScaredyCatApp extends StatelessWidget {
     required this.device,
     required this.backgroundWarnings,
     required this.preferenceStore,
+    this.diagnostics,
     this.buildInfo = BuildInfo.unknown,
     this.settingsMenu = SettingsMenu.empty,
     this.now = DateTime.now,
@@ -46,6 +49,9 @@ class ScaredyCatApp extends StatelessWidget {
   /// Where settings persist. Each setting's state holder is built from it
   /// here, so the one store created at startup is the only one.
   final PreferenceStore preferenceStore;
+
+  /// Null in a build with no backend, which makes no reports.
+  final DiagnosticsPorts? diagnostics;
 
   /// Which build is running, shown on About.
   final BuildInfo buildInfo;
@@ -73,6 +79,11 @@ class ScaredyCatApp extends StatelessWidget {
           tapFeedback: haptics.tapFeedback,
           createAppUse: device.createAppUse,
         ),
+        if (diagnostics case final ports?)
+          ...DiagnosticsProviders.build(
+            ports: ports,
+            createAppVisibility: device.createAppVisibility,
+          ),
         ...KeepScreenOnProviders.build(
           preferenceStore: preferenceStore,
           wakeLock: device.screenWakeLock,
