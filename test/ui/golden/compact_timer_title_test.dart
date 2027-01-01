@@ -5,7 +5,7 @@ import 'package:scaredy_cat/ui/components/playback/playback_control.dart';
 import '../../fakes/scare_at.dart';
 import '../components/skip_button_finders.dart';
 import '../drawn_text.dart';
-import '../navigation/shared_header_harness.dart' show headerTitle;
+import '../header_title.dart';
 import '../screens/compact_timer_harness.dart';
 import '../screens/movie_timer_harness.dart';
 import '../screens/next_scare_harness.dart';

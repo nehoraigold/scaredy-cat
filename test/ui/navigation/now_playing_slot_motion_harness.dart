@@ -32,10 +32,13 @@ double barOpacity(WidgetTester tester, [Finder? bar]) => tester
 
 Animation<double> barAnimation(WidgetTester tester, [Finder? bar]) => tester
     .widget<FadeRiseTransition>(
-      find.ancestor(
-        of: bar ?? firstBar,
-        matching: find.byType(FadeRiseTransition),
-      ),
+      // The nearest, because a Movie screen fades as a whole too.
+      find
+          .ancestor(
+            of: bar ?? firstBar,
+            matching: find.byType(FadeRiseTransition),
+          )
+          .first,
     )
     .animation;
 

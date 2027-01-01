@@ -45,13 +45,9 @@ void main() {
     }
   });
 
-  test('#217 AC-6: the Watch Movie and Start buttons draw the Play glyph', () {
-    for (final path in [
-      'ui/screens/movie_screen/movie_watch_action.dart',
-      'ui/screens/ready_screen.dart',
-    ]) {
-      expect(_sources[path], contains('glyph: AppGlyph.play'), reason: path);
-      expect(_sources[path], isNot(contains('play_arrow')), reason: path);
-    }
+  test('#217 AC-6: the Watch Movie button draws the Play glyph', () {
+    final source = _sources['ui/screens/movie_screen/movie_watch_action.dart'];
+    expect(source, contains('glyph: AppGlyph.play'));
+    expect(source, isNot(contains('play_arrow')));
   });
 }

@@ -9,7 +9,6 @@ import '../app_harness.dart';
 import '../navigation/now_playing_harness.dart';
 import '../timer_harness.dart';
 import '../watch_movie.dart';
-import 'movie_page_harness.dart';
 import 'movie_summary_harness.dart';
 import 'movies_screen_harness.dart';
 

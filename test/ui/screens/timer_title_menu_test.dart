@@ -7,7 +7,7 @@ import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 
 import '../drawn_text.dart';
 import '../find_back_button.dart';
-import '../navigation/shared_header_harness.dart' show headerTitle;
+import '../header_title.dart';
 import 'compact_timer_harness.dart';
 import 'end_movie_harness.dart';
 import 'timer_title_harness.dart';

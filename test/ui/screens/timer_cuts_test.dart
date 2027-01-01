@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/motion/fade_rise_transition.dart';
 import 'package:scaredy_cat/ui/components/timer/timer_ring.dart';
+import 'package:scaredy_cat/ui/screens/movie_screen/movie_timer_layout.dart';
 
 import '../../fakes/scare_at.dart';
 import 'timer_phase_motion_harness.dart';
@@ -40,25 +41,27 @@ void main() {
     }
   });
 
-  testWidgets('AC-22: the ring and countdown are never inside a fade', (
-    tester,
-  ) async {
+  // The screen as a whole fades in when the timer starts (#524), so only the
+  // fades inside the timer count: those could run as the time changes.
+  testWidgets('AC-22: the ring and countdown are never inside a fade of the '
+      "timer's own", (tester) async {
     final app = await startTimer(tester);
     app.clock.tickAt(seconds(30));
     await tester.pump();
 
     final ring = find.byType(TimerRing);
-    expect(
-      find.ancestor(of: ring, matching: find.byType(FadeRiseTransition)),
-      findsNothing,
+    final timerFades = find.descendant(
+      of: find.byType(MovieTimerLayout),
+      matching: find.byType(FadeRiseTransition),
     );
-    expect(
-      find.ancestor(
-        of: find.text('00:30'),
-        matching: find.byType(FadeRiseTransition),
-      ),
-      findsNothing,
-    );
+    for (final shown in [ring, find.text('00:30')]) {
+      expect(shown, findsOneWidget);
+      expect(
+        find.descendant(of: timerFades, matching: shown),
+        findsNothing,
+        reason: '$shown',
+      );
+    }
     expect(tester.widget<TimerRing>(ring).progress, 30 / 200);
   });
 }

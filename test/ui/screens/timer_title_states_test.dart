@@ -6,7 +6,7 @@ import 'package:scaredy_cat/ui/formatting/playback/playback_phase_label.dart';
 
 import '../app_harness.dart';
 import '../drawn_text.dart';
-import '../navigation/shared_header_harness.dart' show headerTitle;
+import '../header_title.dart';
 import '../timer_harness.dart';
 import 'compact_timer_harness.dart';
 import 'dot_drag_harness.dart';

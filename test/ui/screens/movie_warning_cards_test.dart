@@ -1,132 +1,203 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/domain/warnings/background_warning_access.dart';
-import 'package:scaredy_cat/ui/components/status/status_message.dart';
-import 'package:scaredy_cat/ui/components/timer/scare_countdown_hero.dart';
-import 'package:scaredy_cat/ui/components/warnings/notification_status_card.dart';
-import 'package:scaredy_cat/ui/components/warnings/notification_status_message.dart';
+import 'package:scaredy_cat/domain/warnings/warning_destination.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 
+import '../../fakes/in_memory_preference_store.dart';
+import '../../fakes/movie_builder.dart';
+import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
-import '../find_back_button.dart';
+import '../settings/general_harness.dart' show storeSpoilerFree;
 import '../watch_movie.dart';
-import 'ready_screen_harness.dart';
+import 'movie_page_harness.dart';
+import 'movie_summary_harness.dart' show bottomOf, summaryCard, topOf;
+import 'movie_warning_cards_harness.dart';
 
-final _turnOn = find.text(NotificationStatusMessage.turnOnLabel);
-final _card = find.byType(NotificationStatusCard);
+const _notAsked = BackgroundWarningAccess.notRequested;
+const _allowed = BackgroundWarningAccess.allowed;
+const _denied = BackgroundWarningAccess.denied;
 
-void _expectShows(StatusMessage message) =>
-    expect(find.text(message.text), findsOneWidget);
-
-Future<void> _visitReadyAgain(WidgetTester tester) async {
-  await tapAndSettle(tester, screenBackButton);
-  await tapAndSettle(tester, find.text(MovieScreen.watchLabel));
-}
+final _second = movieWithScaresAt('Second', [seconds(5)]);
 
 void main() {
-  testWidgets('AC-23: not asked shows the copy and the button', (tester) async {
-    final app = await openReady(
+  testWidgets('#524 AC-22: on a new install the card that turns warnings on '
+      'sits between the Watch Movie hint and Summary', (tester) async {
+    final app = await openWarnedMovie(
       tester,
-      backgroundAccess: BackgroundWarningAccess.notRequested,
+      app: AppHarness([
+        warnedMovie,
+      ], preferenceStore: InMemoryPreferenceStore()),
+      backgroundAccess: _notAsked,
     );
 
-    _expectShows(NotificationStatusMessage.notRequested);
-    expect(_turnOn, findsOneWidget);
+    expect(notAskedText, findsOneWidget);
+    expect(turnOnButton, findsOneWidget);
+    expect(
+      topOf(tester, permissionCard),
+      greaterThan(bottomOf(tester, find.text(MovieScreen.watchHint))),
+    );
+    expect(
+      bottomOf(tester, permissionCard),
+      lessThan(topOf(tester, summaryCard)),
+    );
     expect(app.backgroundWarningPermission.requests, 0);
   });
 
-  for (final result in [
-    BackgroundWarningAccess.allowed,
-    BackgroundWarningAccess.denied,
+  for (final (result, replacement) in [
+    (_allowed, offerCard),
+    (_denied, deniedText),
   ]) {
-    testWidgets('AC-23: tapping the button asks once, then ${result.name}', (
-      tester,
-    ) async {
-      final app = await openReady(
-        tester,
-        backgroundAccess: BackgroundWarningAccess.notRequested,
-      );
+    testWidgets('#524 AC-23: two quick taps ask once, and ${result.name} '
+        'replaces the card', (tester) async {
+      final app = await openWarnedMovie(tester, backgroundAccess: _notAsked);
       app.backgroundWarningPermission.accessAfterRequest = result;
+      await tester.ensureVisible(turnOnButton);
+      await tester.pumpAndSettle();
 
-      await tapAndSettle(tester, _turnOn);
+      await tester.tap(turnOnButton);
+      await tester.tap(turnOnButton, warnIfMissed: false);
+      await tester.pumpAndSettle();
 
       expect(app.backgroundWarningPermission.requests, 1);
-      _expectShows(NotificationStatusMessage.of(result)!);
-      expect(_turnOn, findsNothing);
+      expect(replacement, findsOneWidget);
+      expect(warningCards, findsOneWidget);
+      expect(turnOnButton, findsNothing);
     });
   }
 
-  testWidgets('AC-25: unsupported shows no card', (tester) async {
-    await openReady(tester);
+  testWidgets('#524 AC-24: a denial shows on every movie page, with no button '
+      'or popup', (tester) async {
+    final app = AppHarness([warnedMovie, _second]);
+    await openWarnedMovie(tester, app: app, backgroundAccess: _denied);
 
-    expect(_card, findsNothing);
+    for (final next in [_second.title, null]) {
+      expect(deniedText, findsOneWidget);
+      expect(
+        find.descendant(
+          of: permissionCard,
+          matching: find.bySubtype<ButtonStyleButton>(),
+        ),
+        findsNothing,
+      );
+      expect(find.byType(SnackBar), findsNothing);
+      expect(find.byType(Dialog), findsNothing);
+      if (next == null) break;
+      await app.systemBack(tester);
+      await app.openMovie(tester, next);
+    }
   });
 
-  testWidgets('AC-25: no card and no spinner while the check runs', (
+  testWidgets('#524 AC-25: once allowed and Not now is tapped, no card shows', (
     tester,
   ) async {
-    final app = AppHarness([readyMovie]);
-    app.backgroundWarningPermission
-      ..access = BackgroundWarningAccess.notRequested
-      ..isPending = true;
-    await app.pump(tester);
-    await app.openMovie(tester, readyMovie.title);
-    await openReadyScreen(tester);
+    await openWarnedMovie(tester, backgroundAccess: _allowed);
+    await tapAndSettle(tester, notNowButton);
 
-    expect(_card, findsNothing);
+    expect(warningCards, findsNothing);
+    expect(find.textContaining('Background warnings are on'), findsNothing);
+  });
+
+  for (final isUnavailable in [false, true]) {
+    testWidgets('#524 AC-27: on web and desktop only the vibration card can '
+        'show (unavailable: $isUnavailable)', (tester) async {
+      await openWarnedMovie(
+        tester,
+        isUnavailable: isUnavailable,
+        destination: WarningDestination.none,
+      );
+
+      expect(permissionCard, findsNothing);
+      expect(offerCard, findsNothing);
+      expect(vibrationCard, isUnavailable ? findsOneWidget : findsNothing);
+    });
+  }
+
+  testWidgets('#524 AC-28: while the check runs no card and no spinner shows, '
+      'and a denial flashes no offer', (tester) async {
+    final app = AppHarness([warnedMovie]);
+    app.backgroundWarningPermission.isPending = true;
+    await openWarnedMovie(tester, app: app, backgroundAccess: _denied);
+    expect(warningCards, findsNothing);
     expect(find.byType(CircularProgressIndicator), findsNothing);
 
     app.backgroundWarningPermission.answer();
-    await tester.pumpAndSettle();
+    do {
+      await tester.pump(const Duration(milliseconds: 16));
+      expect(offerCard, findsNothing);
+    } while (tester.hasRunningAnimations);
+    expect(deniedText, findsOneWidget);
+  });
 
-    expect(_card, findsOneWidget);
+  testWidgets('#524 AC-31: each visit reads the permission again', (
+    tester,
+  ) async {
+    final app = await openWarnedMovie(tester, backgroundAccess: _denied);
+    expect(deniedText, findsOneWidget);
+
+    app.backgroundWarningPermission.access = _allowed;
+    await app.systemBack(tester);
+    await app.openMovie(tester, warnedMovie.title);
+
+    expect(app.backgroundWarningPermission.checks, 2);
+    expect(permissionCard, findsNothing);
+    expect(offerCard, findsOneWidget);
+  });
+
+  testWidgets('#524 AC-32: a movie with no scares shows no card and never '
+      'checks the permission', (tester) async {
+    final app = await openWarnedMovie(
+      tester,
+      movie: buildMovie(title: 'Calm'),
+      isUnavailable: true,
+      backgroundAccess: _notAsked,
+    );
+
+    expect(warningCards, findsNothing);
+    expect(app.backgroundWarningPermission.checks, 0);
+  });
+
+  testWidgets('#524 AC-33: the cards are the same with Spoiler-free on and '
+      'off', (tester) async {
+    final shown = <bool, List<List<String?>>>{};
+    for (final spoilerFree in [true, false]) {
+      final app = AppHarness([warnedMovie]);
+      await storeSpoilerFree(app, value: spoilerFree);
+      await openWarnedMovie(
+        tester,
+        app: app,
+        isUnavailable: true,
+        backgroundAccess: _notAsked,
+      );
+      shown[spoilerFree] = [
+        for (final card in [vibrationCard, permissionCard])
+          textsIn(tester, card),
+      ];
+      await app.unmount(tester);
+    }
+
+    expect(shown[true], everyElement(isNotEmpty));
+    expect(shown[true], shown[false]);
   });
 
   for (final access in BackgroundWarningAccess.values) {
-    testWidgets('AC-26, #188 AC-2: Start works with no test step when '
-        '${access.name}', (tester) async {
-      final app = await openReady(tester, backgroundAccess: access);
+    for (final isUnavailable in [false, true]) {
+      testWidgets('#524 AC-5: Watch Movie starts a timer with no card when '
+          '${access.name} (vibration unavailable: $isUnavailable)', (
+        tester,
+      ) async {
+        final app = await openWarnedMovie(
+          tester,
+          backgroundAccess: access,
+          isUnavailable: isUnavailable,
+        );
 
-      await tapAndSettle(tester, startButton);
+        await watchMovie(tester);
 
-      expect(app.clock.isRunning, isTrue);
-      expect(find.byType(ScareCountdownHero), findsOneWidget);
-      expect(_card, findsNothing);
-    });
+        expect(playbackOf(tester).isPlaying, isTrue);
+        expect(warningCards, findsNothing);
+        expect(app.backgroundWarningPermission.requests, 0);
+      });
+    }
   }
-
-  testWidgets('AC-27: each Ready visit checks again', (tester) async {
-    final app = await openReady(
-      tester,
-      backgroundAccess: BackgroundWarningAccess.denied,
-    );
-    _expectShows(NotificationStatusMessage.denied);
-
-    app.backgroundWarningPermission.access = BackgroundWarningAccess.allowed;
-    await _visitReadyAgain(tester);
-
-    expect(app.backgroundWarningPermission.checks, 2);
-    _expectShows(NotificationStatusMessage.allowed);
-  });
-
-  testWidgets('AC-28: a denial shows at once and on later visits, no popup', (
-    tester,
-  ) async {
-    final app = await openReady(
-      tester,
-      backgroundAccess: BackgroundWarningAccess.notRequested,
-    );
-    app.backgroundWarningPermission.accessAfterRequest =
-        BackgroundWarningAccess.denied;
-
-    await tapAndSettle(tester, _turnOn);
-    _expectShows(NotificationStatusMessage.denied);
-    expect(find.byType(SnackBar), findsNothing);
-    expect(find.byType(Dialog), findsNothing);
-
-    await _visitReadyAgain(tester);
-
-    _expectShows(NotificationStatusMessage.denied);
-    expect(_turnOn, findsNothing);
-  });
 }
