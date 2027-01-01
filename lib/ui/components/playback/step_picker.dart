@@ -2,6 +2,8 @@ import 'package:flutter/rendering.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/domain/playback/skip_amount.dart';
 import 'package:scaredy_cat/domain/playback/skip_direction.dart';
+import 'package:scaredy_cat/ui/components/buttons/hold_slide.dart';
+import 'package:scaredy_cat/ui/components/buttons/press_slide_detector.dart';
 import 'package:scaredy_cat/ui/components/cards/raised_surface.dart';
 import 'package:scaredy_cat/ui/components/playback/step_picker_option.dart';
 import 'package:scaredy_cat/ui/components/playback/step_picker_size.dart';
@@ -20,6 +22,7 @@ class StepPicker extends StatefulWidget {
     required this.selected,
     required this.marked,
     required this.size,
+    required this.onPress,
     required this.onPicked,
     required this.onClose,
     super.key,
@@ -28,9 +31,14 @@ class StepPicker extends StatefulWidget {
   final SkipDirection direction;
   final SkipAmount selected;
 
-  /// The option under a sliding finger, drawn bigger and over the others.
+  /// The option under a pressing or sliding finger, drawn bigger and over the
+  /// others.
   final SkipAmount? marked;
   final StepPickerSize size;
+
+  /// Called when a finger touches an option. What it returns follows the
+  /// finger; with null, the finger can only tap.
+  final HoldStart onPress;
 
   /// Also called for [selected].
   final ValueChanged<SkipAmount> onPicked;
@@ -89,7 +97,7 @@ class _StepPickerState extends State<StepPicker> {
         Positioned.fill(child: _surface),
         Padding(
           padding: const EdgeInsets.all(AppSpacing.xs),
-          child: _options(),
+          child: PressSlideDetector(onPress: widget.onPress, child: _options()),
         ),
       ],
     ),

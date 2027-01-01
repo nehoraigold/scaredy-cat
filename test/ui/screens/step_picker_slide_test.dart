@@ -94,4 +94,19 @@ void main() {
     expect(it.marks, [SkipAmount.fifteenSeconds]);
     expect(it.picks, isEmpty);
   });
+
+  for (final (name, finish) in <(String, void Function(StepPickerSlide))>[
+    ('lifts', (slide) => slide.release()),
+    ('is cancelled', (slide) => slide.cancel()),
+    ('loses its picker', (slide) => slide.end()),
+  ]) {
+    test('has ended once the finger $name', () {
+      it.slide.moveTo(_onFifteen);
+      expect(it.slide.hasEnded, isFalse);
+
+      finish(it.slide);
+
+      expect(it.slide.hasEnded, isTrue);
+    });
+  }
 }

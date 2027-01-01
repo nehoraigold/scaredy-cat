@@ -1,16 +1,12 @@
-import 'package:flutter/gestures.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/cards/raised_surface.dart';
 import 'package:scaredy_cat/ui/components/playback/playback_control.dart';
 import 'package:scaredy_cat/ui/components/timer/timer_ring.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
-import 'package:scaredy_cat/ui/theme/app_spacing.dart';
-import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
 
 import '../../fakes/scare_at.dart';
 import '../components/skip_button_finders.dart';
-import '../pressed_fill_probe.dart';
 import 'skip_arrows_harness.dart';
 import 'step_picker_harness.dart';
 import 'step_picker_slide_harness.dart';
@@ -80,16 +76,8 @@ void main() {
 
   for (final (name, place) in <(String, Offset Function(WidgetTester))>[
     ('the arrow', (tester) => tester.getCenter(skipBack)),
-    (
-      "the capsule's padding",
-      (tester) =>
-          tester.getRect(stepPicker).centerLeft +
-          const Offset(AppSpacing.xs / 2, 0),
-    ),
-    (
-      'just beside the capsule, where 15 reaches',
-      (tester) => tester.getRect(stepPicker).centerLeft - const Offset(2, 0),
-    ),
+    ("the capsule's padding", capsulePadding),
+    ('just beside the capsule, where 15 reaches', besideCapsule),
     ('far away', (tester) => tester.getCenter(skipForward)),
   ]) {
     testWidgets('#526 AC-11: moving from an option to $name marks nothing', (
@@ -105,24 +93,6 @@ void main() {
       expectMarked(tester, null);
     });
   }
-
-  testWidgets('#526 AC-15: pressing an option with a new touch only fills it, '
-      'and lifting picks it', (tester) async {
-    await startSkippingAt(tester, seconds(90));
-    await holdArrow(tester, skipBack);
-
-    final press = await tester.press(stepOption(15));
-    await tester.pump(kLongPressTimeout);
-    await tester.pumpAndSettle();
-    expect(
-      paintedFillColor(tester, pressedFillIn(stepOption(15))),
-      AppSurfaceColors.rowPressed,
-    );
-    expectMarked(tester, null);
-
-    await press.lift(tester);
-    expect(skipNumbers(tester), ['15', '5']);
-  });
 
   testWidgets('#526 AC-16: a picked option leaves as it was marked, and the '
       'next picker opens with none marked', (tester) async {

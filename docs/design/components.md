@@ -49,8 +49,8 @@ Part of the [design system](../DESIGN.md), which has the rules for every screen.
   A `capsule` `RaisedSurface` with the `sheet` gradient and `AppElevation.sheet`, `xs` inside its edge, holds three round `skipOption` options: 30, 15 and 5 from top to bottom, so the smallest is nearest the thumb.
   Each option is the button's `SkipArrow` at `skipOptionGlyph` with its number in `skipOptionAmount`, and no dots; the current one is `onPrimary` on a `primary` circle, the others `onSurface`.
   Its `StepPickerSize` is compact when the height inside the safe areas is under `compactPickerHeight`, at any width or text size: `compactSkipOption` options with `compactSkipOptionGlyph` arrows, and nothing else changes.
-  Pressed, a `rowPressed` circle fades in over `quick`.
-  Marked, under a sliding finger, an option also grows by `skipOptionGrowth` with a `secondary` ring, `skipOptionRing` wide before it grows, just outside its circle.
+  Pressed by a second finger, an option only gets a `rowPressed` circle, which fades in over `quick`.
+  Marked, under the pressing or sliding finger, an option also grows by `skipOptionGrowth` with a `secondary` ring, `skipOptionRing` wide before it grows, just outside its circle.
   It's opaque (the `sheet` gradient, or `primary` for the current one), drawn over its neighbors and past the capsule's edge, and nothing else moves.
   Growing, shrinking, the ring and the fill run together over `quick` with `standard`, continue from the current size when the finger turns back, and cut under reduce-motion.
   The marked option stays marked while the picker leaves, and screen readers don't hear the mark.

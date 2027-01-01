@@ -4,8 +4,8 @@ import 'package:flutter/foundation.dart';
 import 'package:scaredy_cat/domain/playback/skip_amount.dart';
 import 'package:scaredy_cat/ui/components/buttons/hold_slide.dart';
 
-/// The finger that opened a `StepPicker`: marks the amount under it and picks
-/// that amount when it lifts.
+/// The finger that opened a `StepPicker`, or that pressed one of its options
+/// later: marks the amount under it and picks that amount when it lifts.
 class StepPickerSlide implements HoldSlide {
   StepPickerSlide({
     required this._amountAt,
@@ -24,6 +24,9 @@ class StepPickerSlide implements HoldSlide {
 
   /// The amount that lifting the finger now would pick.
   SkipAmount? get marked => _marked;
+
+  /// Whether the finger lifted, was cancelled or lost its picker.
+  bool get hasEnded => _hasEnded;
 
   /// From now on the finger does nothing. Call it when the picker closes.
   void end() => _hasEnded = true;

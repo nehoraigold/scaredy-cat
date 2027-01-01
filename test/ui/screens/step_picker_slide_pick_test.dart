@@ -1,7 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/application/playback/back_skip_preference.dart';
-import 'package:scaredy_cat/application/playback/forward_skip_preference.dart';
 
 import '../../fakes/platform_call_recorder.dart';
 import '../../fakes/scare_at.dart';
@@ -13,17 +11,8 @@ import 'skip_arrows_harness.dart';
 import 'step_picker_harness.dart';
 import 'step_picker_slide_harness.dart';
 
-const _savedNames = {15: 'fifteenSeconds', 30: 'thirtySeconds'};
-
-/// Each arrow with where its amount is saved, which way it moves the timer and
-/// what screen readers call it.
-final _arrows = [
-  (skipBack, BackSkipPreference.key, -1, 'Back'),
-  (skipForward, ForwardSkipPreference.key, 1, 'Forward'),
-];
-
 void main() {
-  for (final (index, (arrow, key, sign, name)) in _arrows.indexed) {
+  for (final (index, (arrow, key, sign, name)) in savedArrows.indexed) {
     for (final isPaused in [false, true]) {
       for (final step in [15, 30]) {
         testWidgets('#526 AC-1: $name held, slid onto $step and released, '
@@ -39,7 +28,7 @@ void main() {
           final numbers = ['5', '5']..[index] = '$step';
           expect(stepPicker, findsNothing);
           expect(timerState(tester, app), [seconds(90), !isPaused, numbers]);
-          expect(store.calls, [_savedNames[step]]);
+          expect(store.calls, [savedStepNames[step]]);
           expect(announced, ['$name button skips $step seconds']);
 
           await tester.tap(arrow);
@@ -104,7 +93,7 @@ void main() {
       await finger.lift(tester);
 
       expect(skipNumbers(tester), ['15', '5']);
-      expect(store.calls, [_savedNames[15]]);
+      expect(store.calls, [savedStepNames[15]]);
       expect(announced, ['Back button skips 15 seconds']);
       expect(app.clock.elapsed, seconds(90));
     });

@@ -4,14 +4,34 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/application/playback/back_skip_preference.dart';
 import 'package:scaredy_cat/application/playback/forward_skip_preference.dart';
 import 'package:scaredy_cat/ui/components/playback/skip_arrow.dart';
+import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 import 'package:scaredy_cat/ui/theme/app_timer_layout.dart';
 
 import '../app_harness.dart';
+import '../components/skip_button_finders.dart';
 import '../record_platform_messages.dart';
 import 'step_picker_harness.dart';
 
 /// The picker's options, from top to bottom.
 const stepsInOrder = [30, 15, 5];
+
+/// How the amounts that aren't the standard one are saved, by seconds.
+const savedStepNames = {15: 'fifteenSeconds', 30: 'thirtySeconds'};
+
+/// Each arrow with where its amount is saved, which way it moves the timer and
+/// what screen readers call it.
+final savedArrows = [
+  (skipBack, BackSkipPreference.key, -1, 'Back'),
+  (skipForward, ForwardSkipPreference.key, 1, 'Forward'),
+];
+
+/// A place on the open picker, beside its options.
+Offset capsulePadding(WidgetTester tester) =>
+    tester.getRect(stepPicker).centerLeft + const Offset(AppSpacing.xs / 2, 0);
+
+/// A place just outside the open picker, where a marked option reaches.
+Offset besideCapsule(WidgetTester tester) =>
+    tester.getRect(stepPicker).centerLeft - const Offset(2, 0);
 
 /// Holds [arrow] until its picker has opened, and keeps the finger down.
 Future<TestGesture> holdOpen(WidgetTester tester, Finder arrow) async {
