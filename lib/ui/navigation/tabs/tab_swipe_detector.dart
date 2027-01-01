@@ -2,8 +2,8 @@ import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Reports sideways drags on [child] toward the next tab, already flipped for
-/// right-to-left text: moves in dp, with the page width, and the release in
-/// dp/s.
+/// right-to-left text: the start and the moves, in dp, with the page width, and
+/// the release in dp/s.
 class TabSwipeDetector extends StatelessWidget {
   const TabSwipeDetector({
     required this.enabled,
@@ -20,7 +20,7 @@ class TabSwipeDetector extends StatelessWidget {
   /// False while swiping is off: no drag is reported at all.
   final bool enabled;
   final VoidCallback onDown;
-  final VoidCallback onStart;
+  final void Function({required double pageWidth}) onStart;
   final void Function(double distance, {required double pageWidth}) onMove;
   final ValueChanged<double> onRelease;
 
@@ -41,7 +41,9 @@ class TabSwipeDetector extends StatelessWidget {
       excludeFromSemantics: true,
       dragStartBehavior: DragStartBehavior.down,
       onHorizontalDragDown: enabled ? (_) => onDown() : null,
-      onHorizontalDragStart: enabled ? (_) => onStart() : null,
+      onHorizontalDragStart: enabled
+          ? (_) => onStart(pageWidth: context.size!.width)
+          : null,
       onHorizontalDragUpdate: enabled
           ? (details) => _move(context, details)
           : null,

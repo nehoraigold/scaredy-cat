@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/theme/app_glass_colors.dart';
+import 'package:scaredy_cat/ui/theme/app_motion.dart';
 
 import 'tab_motion_harness.dart';
 import 'tab_swipe_harness.dart';
@@ -81,7 +82,7 @@ void main() {
     expectAtRestOn(tester, 'Settings');
   });
 
-  testWidgets('AC-5: a fling right on Movies does not move', (tester) async {
+  testWidgets('AC-5: a fling right on Movies stays there', (tester) async {
     await pumpSwipeApp(tester);
 
     await flingPages(tester, 80, 1000);
@@ -89,13 +90,15 @@ void main() {
     expectAtRestOn(tester, 'Movies');
   });
 
-  testWidgets('AC-6: a drag toward nothing never moves the page', (
-    tester,
-  ) async {
+  testWidgets('AC-6: a drag toward nothing gives only a little and never '
+      'changes the tab', (tester) async {
     await pumpSwipeApp(tester);
 
     var gesture = await holdSwipe(tester, 0.6);
-    expect(screenLeft(tester, 'Movies'), 0);
+    expect(
+      screenLeft(tester, 'Movies'),
+      inExclusiveRange(0, AppMotion.slideOffset),
+    );
     expect(shownTabs(), ['Movies']);
     await gesture.up();
     await tester.pumpAndSettle();
@@ -103,7 +106,10 @@ void main() {
 
     await slowSwipe(tester, -0.6);
     gesture = await holdSwipe(tester, -0.6);
-    expect(screenLeft(tester, 'Settings'), 0);
+    expect(
+      screenLeft(tester, 'Settings'),
+      inExclusiveRange(-AppMotion.slideOffset, 0),
+    );
     expect(shownTabs(), ['Settings']);
     await gesture.up();
     await tester.pumpAndSettle();

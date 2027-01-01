@@ -113,6 +113,8 @@ Screens below the shell open as routes pushed on the root `Navigator`, never by 
 Screens are pushed only as ScreenSlideRoute, never MaterialPageRoute: it owns the push transition, its reduce-motion durations and the iOS edge swipe (EdgeSwipeBack) (why: #229). Only a timer restored at launch cuts in (cutsIn) (why: #402).
 Every bottom-navigation tab stays mounted in SwipeableTabPages, Offstage and with tickers off while fully off screen, so switching never loses a tab's state; only TabSlideController moves the tab position: a tab tap slides it over (only the search button cuts), a horizontal swipe moves it with the finger and settles by TabSwipeRelease; a tab is built lazily only if its own plan needs it (why: #67, #228, #375, #424).
 
+Past either end of the tabs only the pages move, by TabEdgePull and through TabSlideController.pagesPosition; the pill and the tabs' selected look read TabSlideController.position, which never leaves the tabs (why: #545).
+
 State holders in `application/` are `ChangeNotifier`s exposed with `provider`, and get their dependencies through constructors (why: #2).
 
 An application class that reads another state holder takes a narrow Listenable interface that lives beside it in application/, never the concrete class; when the concrete class can't implement it, an adapter in lib/composition_root/ does (why: #338).
@@ -241,7 +243,7 @@ Movie, the timer, Settings area screens and About start with ScreenHeader, the o
 
 Redesigned widgets draw icons only as AppGlyph paths copied from the mockups, never Material icons, and the bottom bars are our own widgets (GlassTabBar, GlassTab), never Material's NavigationBar (why: #200, #201).
 
-The selected-tab pill is one CellPill behind GlassTabBar's tabs, and it and the tabs' selected look read the same tab position TabSlideController owns, so pill and page always agree; never drawn by each GlassTab (why: #228, #375, #424).
+The selected-tab pill is one CellPill behind GlassTabBar's tabs, and it and the tabs' selected look read the same tab position TabSlideController owns, so pill and page agree everywhere but past the ends; never drawn by each GlassTab (why: #228, #375, #424).
 
 Whether a movie is over comes only from `MovieEnd`: its optional runtime, never earlier than the last jump scare, and a movie with no runtime never finishes on its own (why: #106).
 
