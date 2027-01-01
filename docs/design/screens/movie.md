@@ -7,7 +7,7 @@ Part of the [design system](../../DESIGN.md), which has the rules for every scre
   At most 3 genres show, in the order sent, with the first letter of each word capitalized (#407).
   A missing detail (blank text, or a runtime under 1 minute) is left out, and a movie with none has no block and no gap.
   Screen readers hear each line once, with a comma for the dot.
-  Idle only, never on Ready or the timer.
+  Idle only, never on the timer.
   When the movie has content labels, such as "gore", `ContentLabelTags` follows, `AppContentLabelLayout.top` below the details (or the title, if there are none).
   They look the same with spoiler-free on or off, because they say nothing about when or where, and a movie with none has no tags and no gap (#394).
   They too are idle only.
@@ -19,6 +19,7 @@ Part of the [design system](../../DESIGN.md), which has the rules for every scre
   When the movie's cut is known, the cut note follows, laid out like the hint but in `onSurface`: "Scare times match this cut: Theatrical", with the cut's name as the data sends it.
   An unknown cut shows nothing: the app never says or assumes one (#407).
   The details and the cut note look the same with spoiler-free on or off, can't be tapped, and are idle only.
+  Any warning cards follow (see "Warning cards" below), `stackGap` below and `stackGap` apart.
   Then, after `headingTop`, the section cards, `stackGap` apart: Summary when the movie has a description, then the scare list.
   Each is an `ExpandableSectionCard`: one `AppCard` holding one `ExpandableCardRow`, whose header is its heading (`sectionHeading`) and the chevron, at least `scareRowHeight` high, `rowStart` in from both sides, and at least `sm` from the top and bottom when it wraps at large text.
   Opening or closing one never scrolls the page, has no haptic and leaves the other as it was, and its state isn't saved.
@@ -45,8 +46,25 @@ Part of the [design system](../../DESIGN.md), which has the rules for every scre
     It stays hidden until tapped so the list never spoils the movie.
     With spoiler-free on there is no time, and nothing else differs (#498).
     Screen readers hear the type and the time ("Minor, 0:14:29"), or only the type with spoiler-free on.
+- **Starting the timer:** Watch Movie starts it at once, running at 0:00:00, with no screen, sheet or OS prompt in between, except `SwitchMovieSheet` (#524).
+  The hint under it is where the viewer is told to wait until the movie itself begins.
+  The page cross-fades to the running timer over `fade`, with no slide (a cut with reduce-motion), and no now-playing bar shows for that movie meanwhile.
+  A double tap starts it once and leaves it playing: the timer ignores touches for the first 300 ms.
+  Screen readers hear "Timer started" once, because no new screen opens to tell them.
+  Tapped too early, the viewer pauses, moves back to 0:00:00 and presses Play when the movie begins.
+- **Warning cards** (`MovieWarningCards`, #524): what the viewer should know about warnings before they start, below Watch Movie so it never moves when a card appears.
+  None of them stops Watch Movie from working, and the timer has none.
+  They look the same with spoiler-free on or off, show while another movie plays or has finished too, and a movie with no scares has none.
+  First, where the phone can't vibrate, a warning `StatusCard` with the `scareWarning` glyph and `HapticStatusMessage.unavailable`.
+  Then at most one of these:
+  - `NotificationStatusCard`, while background warnings are not asked for or denied, on every movie's page.
+  - `WarningTestOfferCard` (#188), only through `WarningTestOffer.isDue`: where background warnings arrive, once they're allowed, while no test has been answered and "Not now" was never tapped.
+    "Test warnings" opens the warning test over the page; once it's answered (felt or not), no movie offers it again.
+    "Not now" hides it at once and for good; if saving that fails, it stays hidden until the app restarts, with no error.
+
+  Each visit reads the permission again, and until it's read neither of the two shows, with no gap or spinner.
 - **Browsing mid-movie:** opening another movie never touches the timer.
   Its screen is the idle Movie layout with the now-playing bar.
-  While a movie plays or is paused, Watch Movie there opens `SwitchMovieSheet` first; once it has finished, or when nothing plays, Watch Movie goes straight to Ready.
+  While a movie plays or is paused, Watch Movie there opens `SwitchMovieSheet` first; once it has finished, or when nothing plays, Watch Movie starts the timer.
   - `SwitchMovieSheet`: a `ConfirmSheet`: the heading "Stop the current movie?", the body "Warnings for <playing title> will stop, and this movie will start from 0:00." (no scare details), the safe choice "Keep current movie", and the other "Stop and watch this one".
-    Switching ends the current session at once and opens Ready for the new movie.
+    Switching ends the current session and starts the new movie's timer at once.

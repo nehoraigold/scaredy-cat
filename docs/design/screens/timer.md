@@ -94,6 +94,13 @@ Part of the [design system](../../DESIGN.md), which has the rules for every scre
   With the End movie menu open, a press on the dot only closes the menu.
   Screen reader users take the 5-minute steps above instead.
   The knob's sizes are in `AppTimerLayout` and scale with the ring, except `knobTarget`.
+- **Background warnings:** the warning itself is drawn by the OS: the title "Jump scare coming up", no body, never the scare's type, time or description, the same text on the lock screen, and no badge.
+  On Android it uses the "Jump scare warnings" channel ("Quiet buzz at each jump scare"), silent, with vibration and no lights.
+  iOS plays a bundled silent sound, never the default one, because a soundless iOS notification doesn't vibrate: the viewer feels the buzz and hears nothing, with the ringer on or in silent mode.
+  So the iOS permission prompt still asks for alerts and sound, since turning off the app's sounds in iOS Settings also stops the vibration.
+  While the app is in use it vibrates as usual and shows no notification.
+  Under the app switcher, Control Center or a system prompt, the notification warns instead.
+  A scare that passed while the app wasn't in use never buzzes on return.
 - **Closed app and launch:** a running movie carries on when the app is closed, by the phone or by a swipe from the app switcher.
   While it's closed, a playing movie sends one notification for each remaining scare, with the viewer's lead time and Major-only setting; a paused, ended or finished one sends none.
   Reopening the app, from its icon or from a warning, opens that movie's timer, one Back from Movies, wherever the viewer was before.

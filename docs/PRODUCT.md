@@ -34,7 +34,6 @@ What each screen should show once built (decided in #108):
 | Movies list | Title, year and a rough scare level, no scare count. "No jump scares" still shows. | Exact count instead of the scare level |
 | Movie page | Poster, description and details, a rough scare level, and the scare list collapsed with no count | Exact counts instead of the scare level, and the list open |
 | Movie page, opened scare list | Intensity only, in order, each description hidden until tapped | Adds the time of each scare |
-| Ready | No scare information | Same |
 | Timer | Countdown to the next scare and its intensity | Adds the next scare's description, always visible, and tick marks for all scares on the ring |
 | Timer, while dragging the dot | Elapsed time only; the countdown returns on release | Live countdown and tick marks |
 | Now-playing bar | Countdown to the next scare | Same |
