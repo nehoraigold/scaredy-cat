@@ -107,6 +107,28 @@ void main() {
     expect(searchOf(tester).isOpen, isTrue);
   });
 
+  searchClosers.forEach((closer, close) {
+    testWidgets('#546 AC-16: $closer clears the query and shows the full list '
+        'in the first frame, and search reopens empty', (tester) async {
+      usePhone(tester);
+      await AppHarness(SampleMovies.two).pump(tester);
+      await searchMovies(tester, 'haunt');
+      expect(shownTitles(tester), [SampleMovies.haunting.title]);
+
+      await close(tester);
+
+      expect(searchField, findsOneWidget, reason: 'still closing');
+      expect(searchOf(tester).query, isEmpty);
+      expect(shownTitles(tester), [
+        for (final movie in SampleMovies.two) movie.title,
+      ]);
+
+      await tester.pumpAndSettle();
+      await openSearch(tester);
+      expect(searchFieldText(tester), isEmpty);
+    });
+  });
+
   testWidgets('#546 AC-2: the parts are laid out from the phone\'s edges', (
     tester,
   ) async {
