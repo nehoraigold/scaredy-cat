@@ -68,7 +68,7 @@ Part of the [design system](../../DESIGN.md), which has the rules for every scre
   Letting go anywhere else, or a touch the system cancels, picks nothing and leaves the picker open.
   A press that starts on the capsule's edge marks and picks nothing, wherever it slides.
   One finger at a time marks: the one that opened the picker until it lifts, then the first to press an option, and once the picker closes it does nothing more.
-  Another finger's tap on a different option still picks it.
+  Another finger's tap on an option still picks it, except on the one the first finger pressed, where it does nothing until that finger lifts.
   Lifting the finger never moves the timer.
   Picking 5, 15 or 30 sets only that arrow, closes the picker and announces "Back button skips 15 seconds", with no haptic and without moving the timer.
   Each arrow keeps its number for every movie and after the app restarts; a number that is missing or can't be read is 5, and one that can't be saved applies until the app closes, with no message.
