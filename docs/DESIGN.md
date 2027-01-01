@@ -163,6 +163,7 @@ Severity and state are never color alone: they always come with a label or an ic
   The one exception to "never blocks input": the timer ignores touches for 300 ms after Watch Movie starts it, so a double tap can't pause it, and reduce-motion keeps that (#524).
   The countdown digits, rings, scare icons and cats never animate, except that the countdown's color change to `error` at 10 s fades over `AppMotion.fade` (owner, #230), and the halo round the timer's held dot fades over `AppMotion.quick` (#404).
   The one exception to "no idle motion" is continuous motion while waiting for the network: the stepping loading dots (`dotStep`, #326) and the turning pull-to-refresh arrow (`refreshTurn`, #266), both of which hold still under reduce-motion.
+  The one exception to "no scale-up": the `StepPicker` option under a sliding finger grows by `skipOptionGrowth` over `AppMotion.quick`, and shrinks back when the finger leaves it (owner, #526).
   The approved transition table (T1–T13) is in the design spec on issue #220, except that the `error` change fades (above) and that in T3 a pushed screen enters over `screenEnter` and leaves over `screenExit` (owner, PR #273).
   Motion is reduced when the in-app Reduce motion value is on: the user's On or Off or, with Auto (the default), the system Reduce Motion / Remove animations value.
   It is applied once at the app root by overriding the `MediaQuery` values `AppMotion.isReduced` reads; no widget reads the setting itself.
