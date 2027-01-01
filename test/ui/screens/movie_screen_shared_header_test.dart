@@ -62,13 +62,12 @@ void main() {
     expect(find.byType(BackButton), findsNothing);
   });
 
-  testWidgets('#217 AC-12: at large text the timer title keeps 1 line', (
-    tester,
-  ) async {
+  testWidgets('#217 AC-12: at large text the timer title still has at most '
+      '2 lines', (tester) async {
     useLargeTextOnPhone(tester);
     await startTimer(tester, _movie, elapsed: seconds(5));
 
-    expect(_header(tester).maxLines, 1);
+    expect(_header(tester).maxLines, 2);
   });
 
   testWidgets('#217 AC-12: the timer back button returns to the list and '

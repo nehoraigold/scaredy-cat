@@ -61,7 +61,7 @@ Part of the [design system](../../DESIGN.md), which has the rules for every scre
   The scare list is hidden while the timer runs.
   Screen readers hear the countdown in words ("42 seconds to the next scare"), and only label changes are announced.
   Finished starts when elapsed time reaches the movie's runtime; a movie with no runtime in its data has no finished state.
-  Finished shows the `checkCircle` glyph in `accent` at `statusIcon` under the label instead of the number, with an `md` gap above and below it that shrinks before the text or the glyph when space is short, a full ring with the orange dot at 12 o'clock, and replaces the whole bottom block (the arrows and the control) with a "Back to movies" `PrimaryActionButton`, pinned in the same place.
+  Finished shows the `checkCircle` glyph in `accent` at `statusIcon` under the label instead of the number, with an `md` gap above and below it that shrinks first when space is short (then the text scales down, and the glyph keeps its size), a full ring with the orange dot at 12 o'clock, and replaces the whole bottom block (the arrows and the control) with a "Back to movies" `PrimaryActionButton`, pinned in the same place.
 - **Choosing how far an arrow moves:** holding an arrow for a standard long press (500 ms) opens its `StepPicker` above it, with one light haptic, also while a tap on that arrow is disabled.
   Lifting the finger doesn't move the timer.
   Picking 5, 15 or 30 sets only that arrow, closes the picker and announces "Back button skips 15 seconds", with no haptic and without moving the timer.
