@@ -3,8 +3,31 @@ description: Installs the pinned Flutter version used by every workflow. Bump it
 runs:
   using: composite
   steps:
-    - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
-      with:
+    # Installs Flutter without a third-party action: the repo requires every
+    # action, nested ones included, to be pinned to a full commit SHA (#565).
+    - name: Pick the Flutter install
+      id: pin
+      shell: bash
+      env:
         flutter-version: 3.50.4
-        channel: stable
-        cache: true
+      run: '"$GITHUB_ACTION_PATH/paths.sh" "$(printenv flutter-version)"'
+
+    - name: Cache Flutter
+      uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+      with:
+        path: ${{ steps.pin.outputs.flutter-root }}
+        key: flutter-${{ runner.os }}-${{ runner.arch }}-${{ steps.pin.outputs.version }}
+
+    - name: Cache pub dependencies
+      uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+      with:
+        path: ${{ steps.pin.outputs.pub-cache }}
+        key: flutter-pub-${{ runner.os }}-${{ runner.arch }}-${{ steps.pin.outputs.version }}-${{ hashFiles('**/pubspec.lock') }}
+
+    - name: Install Flutter
+      shell: bash
+      env:
+        FLUTTER_VERSION: ${{ steps.pin.outputs.version }}
+        FLUTTER_ROOT: ${{ steps.pin.outputs.flutter-root }}
+        PUB_CACHE: ${{ steps.pin.outputs.pub-cache }}
+      run: '"$GITHUB_ACTION_PATH/install.sh"'
