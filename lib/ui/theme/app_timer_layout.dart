@@ -52,8 +52,10 @@ abstract final class AppTimerLayout {
   static const double skipOptionGlyph = 48;
 
   /// Below this height inside the safe areas the `StepPicker` is compact, so
-  /// it stays clear of the countdown: its options' tap target and arrow.
+  /// it stays clear of the countdown.
   static const double compactPickerHeight = 680;
+
+  /// A compact option's round tap target, and the arrow in it.
   static const double compactSkipOption = 48;
   static const double compactSkipOptionGlyph = 40;
 
