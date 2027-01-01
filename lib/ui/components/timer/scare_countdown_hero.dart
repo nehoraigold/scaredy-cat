@@ -48,7 +48,8 @@ class ScareCountdownHero extends StatelessWidget {
   );
 
   /// The check keeps its size, so once its gaps are gone the two lines share
-  /// what it leaves of [height] and scale down to fit.
+  /// what it leaves of [height] and scale down to fit. While the label
+  /// cross-fades, the old one can be taller than the new one.
   double _maxLineHeight(double height) =>
       _isFinished ? (height - AppSizes.statusIcon) / 2 : double.infinity;
 

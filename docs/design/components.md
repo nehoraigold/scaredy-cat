@@ -31,7 +31,7 @@ Part of the [design system](../DESIGN.md), which has the rules for every screen.
   Movies, More, Play and Pause are filled, and every other glyph is stroked with round caps.
   A tab's glyph doesn't change when it is selected.
 - `ScreenHeader`: the top of Movie, Ready, the timer, each Settings area and About.
-  A `backButton` round glass button with the Back glyph, labeled with the platform's "Back" and popping like system Back (once only, even for two taps in one frame), then `headerGap`, then the title in `headlineLarge`, start-aligned and announced as a heading, with `titleVertical` above and below; it wraps between words and scales down until its longest word fits, and the timer limits it to 2 lines (1 at large text, or when the height inside the safe areas is under `shortHeight`, where it also doesn't grow with text size), ellipsized.
+  A `backButton` round glass button with the Back glyph, labeled with the platform's "Back" and popping like system Back (once only, even for two taps in one frame), then `headerGap`, then the title in `headlineLarge`, start-aligned and announced as a heading, with `titleVertical` above and below; it wraps between words and scales down until its longest word fits, and the timer limits it to `titleMaxLines` lines, ellipsized, at every screen and text size, and grows it no further than `titleMaxTextScale`.
   When the movie has details, `MovieDetails` follows after `detailTop`.
   An optional widget sits below the details, in line with the title; only Movie uses it, for `ContentLabelTags`.
   An optional trailing widget sits after the title, `headerGap` from it and top-aligned with Back; it fades in and out, and without one the title keeps the full width.
