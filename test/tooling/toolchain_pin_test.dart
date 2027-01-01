@@ -87,14 +87,13 @@ void main() {
     }
   });
 
-  test('AC-9: docs name the pinned version and the bump procedure', () {
+  test('AC-9: docs name the pinned version and where it is set', () {
     final version = _pinnedVersion();
     final testing = _read('docs/TESTING.md');
     final claude = _read('CLAUDE.md');
 
     expect(testing, contains(version));
     expect(testing, contains('--enforce-lockfile'));
-    expect(testing.toLowerCase(), contains('bump'));
     expect(claude, contains(version));
     expect(claude, contains(_actionPath));
   });

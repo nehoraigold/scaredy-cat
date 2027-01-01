@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/application/settings/spoiler_free_preference.dart';
 import 'package:scaredy_cat/composition_root/device_ports.dart';
 import 'package:scaredy_cat/composition_root/movie_list_sources.dart';
 import 'package:scaredy_cat/composition_root/scaredy_cat_app.dart';
@@ -30,6 +31,9 @@ import '../fakes/recording_warning_test_sender.dart';
 import '../fakes/test_movie_list_sources.dart';
 
 /// [ScaredyCatApp] built over fakes, so tests control time and observe alerts.
+/// Unless a test passes a store, the viewer has turned Spoiler-free off, so
+/// every screen shows all it can. A fresh install is
+/// `preferenceStore: InMemoryPreferenceStore()`.
 class AppHarness {
   AppHarness(List<Movie> movies, {InMemoryPreferenceStore? preferenceStore})
     : this.reading(
@@ -38,7 +42,9 @@ class AppHarness {
       );
 
   AppHarness.reading(this.reader, {InMemoryPreferenceStore? preferenceStore})
-    : preferenceStore = preferenceStore ?? InMemoryPreferenceStore();
+    : preferenceStore =
+          preferenceStore ??
+          InMemoryPreferenceStore({SpoilerFreePreference.key: false});
 
   final FakeMovieReader reader;
   final alert = RecordingJumpScareAlert();

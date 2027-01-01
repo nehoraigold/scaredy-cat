@@ -13,10 +13,10 @@ The menu card is left out when no area shows.
   It opens About.
 - **No areas** (on a platform where no area shows): the title, then only the About card. There is no empty state.
 - **General** (every platform, the `gear` glyph, first in the menu): its summary is "Spoiler-free" while that setting is on, and none while off (#422).
-  Its screen has one untitled section with one `SettingsSwitchRow`, "Spoiler-free", help text "Show only what you need to brace for the next scare", off by default and kept across restarts.
+  Its screen has one untitled section with one `SettingsSwitchRow`, "Spoiler-free", help text "Show only what you need to brace for the next scare", on by default, and a choice is kept across restarts (#523).
   Each flip gives one light haptic and no sound; no other setting has a haptic.
   A change applies at once, with no restart; what it hides on Movie is in [movie](movie.md).
-  Until the saved choice is read at startup, the app shows only what spoiler-free shows, while the switch itself shows off.
+  Until the saved choice is read at startup, or if it can't be, the app shows only what spoiler-free shows, and the switch and summary show on.
   The `gear` glyph is an outline with 8 teeth around a round hole.
 - **Warnings** (every platform, the `vibrate` glyph): its summary is the lead time, "At scare", "3 s before", "5 s before" or "10 s before", then " · Major only" under Major only ("3 s before · Major only").
   Its screen has an untitled section with two `SettingsSelectorRow`s.

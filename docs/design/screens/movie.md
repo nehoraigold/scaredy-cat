@@ -11,7 +11,7 @@ Part of the [design system](../../DESIGN.md), which has the rules for every scre
   When the movie has content labels, such as "gore", `ContentLabelTags` follows, `AppContentLabelLayout.top` below the details (or the title, if there are none).
   They look the same with spoiler-free on or off, because they say nothing about when or where, and a movie with none has no tags and no gap (#394).
   They too are idle only.
-  What follows depends on the Spoiler-free setting (Settings › General, off by default; #422), and whatever it hides is not read out by screen readers either.
+  What follows depends on the Spoiler-free setting (Settings › General, on by default; #422, #523), and whatever it hides is not read out by screen readers either.
   Then, after `headerBottom`, with spoiler-free off, the `ScareSummary`: one horizontal `DividedCard` of three equal cells (total, major, minor, derived from the scares), each `statVertical` above and below, its number in `statNumber` (white) over its label in `statLabel` (`onSurfaceVariant`) with `statGap`, one merged node for screen readers, and scaled down rather than broken at large text.
   With spoiler-free on, the `ScareLevelCard` takes its place, with no counts: an `AppCard` with one cell of the same layout, the level over "Scare level", which screen readers hear as one node ("Scare level: Moderate").
   The level counts every scare, whatever its type and whatever "Warn me about" says: **Tame** for 1–5, **Moderate** for 6–14, **Relentless** for 15 or more.

@@ -75,11 +75,27 @@ void main() {
     pumpState: (tester) => pumpGeneralMenu(tester, stored: true),
   );
 
-  for (final (name, stored) in [('off', null), ('on', true)]) {
+  testGolden(
+    '#523 AC-21: the Settings menu on a fresh install, as with it on',
+    goldenFile: 'goldens/settings_menu_spoiler_free.png',
+    subject: find.byType(SettingsScreen),
+    pumpState: pumpGeneralMenu,
+  );
+
+  for (final (id, name, stored) in [
+    ('#422 AC-36, #523 AC-22', 'off', false),
+    ('#422 AC-36', 'on', true),
+  ]) {
     testGolden(
-      '#422 AC-36: General with spoiler-free $name',
+      '$id: General with spoiler-free $name',
       goldenFile: 'goldens/general_spoiler_free_$name.png',
       pumpState: (tester) => pumpGeneral(tester, stored: stored),
     );
   }
+
+  testGolden(
+    '#523 AC-20: General on a fresh install, as with spoiler-free on',
+    goldenFile: 'goldens/general_spoiler_free_on.png',
+    pumpState: pumpGeneral,
+  );
 }
