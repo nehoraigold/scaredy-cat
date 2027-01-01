@@ -2,14 +2,14 @@
 
 Part of the [design system](../../DESIGN.md), which has the rules for every screen. Write one sentence per line.
 
-- **Tab bar** (`TabDock`): our own `GlassTabBar`, a floating capsule `GlassSurface` at least `dock` high, inset by `dockEdge` on each side, with the shell's one `dockAction` (the round search button) beside it after a `dockGap` on every tab, so the bar is the same size on every tab.
+- **Tab bar** (`GlassTabBar`): our own floating capsule `GlassSurface` at least `dock` high, inset by `dockEdge` on each side, with the round search button beside it after a `dockGap` on every tab, so the bar is the same size on every tab.
   Inside its edge and `tabBarPadding`, the tabs (`GlassTab`) share the width equally: each is its glyph over its label with a `tabIconGap`, centered.
   The selected tab fills its whole cell with a `tabPill` pill (`tabPill` radius) and is `tabSelected` with `tabLabelSelected`; the others are `tabUnselected` with `tabLabel`, so selection shows by the pill and weight, not color alone.
   Tab labels stop growing at `tabLabelMaxTextScale`, as Material's tab bar did.
   A tab tap slides the pages sideways like a completed swipe, with the pill and labels following the same position (`move`, `standard`).
   A tap on the other tab mid-slide turns the slide around from where it is, a tap on the tab it's heading to does nothing, and a touch grabs the pages as during a swipe settle.
   Under reduce motion a tap is a cut.
-  The search button cuts to Movies as search opens, without a slide.
+  The search button slides to Movies in the same way as search opens (see Search in [movies](movies.md)).
   A sideways drag on the pages (#375) moves them 1:1 with the finger, with the pill and labels following the same position; on release they settle on the next tab over `move` with `standard` if the drag passed `tabSwipeCommit` (half the width) or the release speed passed `tabSwipeFlingVelocity` (700 dp/s) toward it, and otherwise spring back.
   Past either end, only the tab pages' content follows the finger, by `slideOffset × d ÷ (d + slideOffset)`, where `d` is the finger's distance past the point where the pages stopped.
   On release it returns to rest over `move` with `standard`, with no overshoot, while the pill, labels, bars and background stay still and the selected tab doesn't change.

@@ -137,6 +137,20 @@ void main() {
     expect(searchOf(tester).isOpen, isTrue);
   });
 
+  testWidgets('#546 AC-18: while opening, a tap on a leaving tab doesn\'t '
+      'open the movie behind it', (tester) async {
+    usePhone(tester);
+    await AppHarness(scrollableMovies).pump(tester);
+    await tapSearchButton(tester);
+    await tester.pump(ms(20));
+
+    await tester.tapAt(tester.getCenter(inBar(find.text('Settings'))));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(MovieScreen), findsNothing);
+    expect(searchOf(tester).isOpen, isTrue);
+  });
+
   testWidgets('#546 AC-19: while closing, a tap on Settings slides there as '
       'the bar goes on closing', (tester) async {
     usePhone(tester);

@@ -24,7 +24,11 @@ Part of the [design system](../DESIGN.md), which has the rules for every screen.
   When the platform asks for more contrast (iOS Increase Contrast, Android high-contrast text) it paints the tint's solid twin with no blur, since Flutter has no "reduce transparency" flag.
   Given `onTap`, the whole shape is one silent tap target with no splash, pressed `surfaceHigh` in the shape, fading over `quick`.
   It knows nothing about what it holds.
+- `GlassFade`: fades the glass below it by fading each of its layers: the shadow, the strength of the blur and the saturation, and the tint with what it holds.
+  Glass never fades under an `Opacity` or a `FadeTransition`, which drop its blur until the fade ends and then pop it back (#546).
 - `GlassIconButton`: a round `GlassSurface`, `dock` wide and high by default (`backButton` in `ScreenHeader`), with one white (`onSurface`) glyph, and a button label for screen readers.
+  Its glyph can fade on its own while the glass stays.
+  The search button beside the tab bar is one button with two roles, "Search movies" and "Close search", and draws only the Close glyph: the search glyph moves between it and the field, so the bar draws that one.
 - `GlyphIcon`: one `AppGlyph` at a given size (`dockIcon` by default), scaled from the glyph's own view box.
   Redesigned widgets draw the redesign's own glyphs from the mockups' SVG paths, never Material icons.
   Each glyph is named where it's used.

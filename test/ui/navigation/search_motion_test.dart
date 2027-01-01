@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/navigation/bottom_bar/search_transition.dart';
 
 import '../../fakes/sample_movies.dart';
 import '../app_harness.dart';
@@ -61,6 +62,29 @@ void main() {
         },
       );
     });
+  });
+
+  testWidgets('#546 AC-3: each part is drawn as visible as the transition '
+      'says', (tester) async {
+    usePhone(tester);
+    await playThenLeave(tester);
+    await tapSearchButton(tester);
+
+    for (final elapsed in [ms(20), ms(30), ms(50)]) {
+      await tester.pump(elapsed);
+      final look = barLook(tester);
+      final transition = SearchTransition(searchProgress(tester), isOpen: true);
+      for (final (part, opacity) in [
+        ('close glyph', transition.closeGlyphOpacity),
+        ('field', transition.fieldOpacity),
+        ('text', transition.textOpacity),
+        ('tab bar', transition.closedBarsOpacity),
+        ('now playing', transition.closedBarsOpacity),
+      ]) {
+        expect(look['$part opacity'], closeTo(opacity, 1e-6), reason: part);
+      }
+    }
+    await tester.pumpAndSettle();
   });
 
   testWidgets('#546 AC-5: from Settings the bar and the pages move together', (

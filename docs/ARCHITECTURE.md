@@ -112,7 +112,7 @@ A lib/ folder that directly holds more than about 20 Dart files is a cue for the
 
 Screens below the shell open as routes pushed on the root `Navigator`, never by swapping widgets in place, and bottom-navigation tabs are a list of `AppDestination`s, never a `switch` (why: #20).
 Screens are pushed only as ScreenSlideRoute, never MaterialPageRoute: it owns the push transition, its reduce-motion durations and the iOS edge swipe (EdgeSwipeBack) (why: #229). Only a timer restored at launch cuts in (cutsIn) (why: #402).
-Every bottom-navigation tab stays mounted in SwipeableTabPages, Offstage and with tickers off while fully off screen, so switching never loses a tab's state; only TabSlideController moves the tab position: a tab tap slides it over (only the search button cuts), a horizontal swipe moves it with the finger and settles by TabSwipeRelease; a tab is built lazily only if its own plan needs it (why: #67, #228, #375, #424).
+Every bottom-navigation tab stays mounted in SwipeableTabPages, Offstage and with tickers off while fully off screen, so switching never loses a tab's state; only TabSlideController moves the tab position: a tab tap or the search button slides it over, a horizontal swipe moves it with the finger and settles by TabSwipeRelease; a tab is built lazily only if its own plan needs it (why: #67, #228, #375, #424, #546).
 
 Past either end of the tabs only the pages move, by TabEdgePull and through TabSlideController.pagesPosition; the pill and the tabs' selected look read TabSlideController.position, which never leaves the tabs (why: #545).
 
@@ -144,11 +144,11 @@ A Settings row is a SettingsRow inside its section's DividedCard, the whole row 
 
 The now-playing bar appears only through NowPlayingSlot, which AppShell shows above the navigation bar, and NowPlayingScreenFrame shows at the bottom of every pushed screen with no tab bar (another movie's Movie screen, every Settings area screen and About); the playing movie's screen and the warning test screen never show it (why: #70, #164, #247, #248, #298, #356).
 
-Movie search state lives only in MovieSearch; while it is open MovieSearchDock replaces AppShell's whole bottom bar, now-playing included, Back closes it, and closing clears the query (why: #200).
+Movie search state lives only in MovieSearch; MovieSearchDock is the app's whole bottom bar and moves between its closed and open layouts with one progress value, every part's place coming from SearchDockGeometry and its opacity from SearchTransition; Back closes search, and closing clears the query (why: #200, #546).
 
 What the Movies tab lists, and the sorts and decades it offers, come only from MovieResults, computed from the list, the search, MovieSortFilter and ScareVisibility; the UI shows its applied choice, never MovieSortFilter's own, so a sort that spoiler-free hides can't show, and a new sort is a new MovieSort value with its comparator (why: #364).
 
-AppShell has one dockAction, shown beside the tab bar on every tab, and gives it a HomeTab (the first destination) to select; the search button selects Movies in the same frame as it opens search, and closing search never restores the earlier tab (why: #216).
+AppShell builds its bottom bar only through bottomBar, which gets the tab bar and a HomeTab (the first destination) to select; the search button selects Movies in the same frame as it opens search, and closing search never restores the earlier tab (why: #216, #546).
 
 Tab screens and pushed screens with no tab bar scroll behind a floating bottom bar placed by FloatingBottomBar under BottomFade (Scaffold.extendBody): no bottom SafeArea, but the scroll view ends with scrollEndClearance(context) of padding; every screen in NowPlayingScreenFrame gets the scroll-aware fade (ScrollAwareBottomFade), so it never covers the end of the content (why: #200, #201, #294, #302, #537).
 
@@ -219,6 +219,8 @@ The time to the next jump scare and whether it is imminent come only from `Scare
 The timer's phase comes only from PlaybackPhase.of and its label only from PlaybackPhaseLabel, so the countdown hero and the now-playing bar always agree (why: #70).
 
 Glass and its shadow are drawn only by GlassSurface: a grouped backdrop blur then saturation, or a solid fill when MediaQuery.highContrastOf is set; glass tints are the mockups' exact opacities, the text on them is checked by test against the brightest blurred content a tab can put behind them; every other shadow and top-edge highlight comes from a SurfaceDepth in the look's AppElevation drawn by RaisedSurface, and ColorScheme.shadow stays transparent (why: #70, #200, #201).
+
+Glass fades only through GlassFade, which GlassSurface applies to each of its layers, never under an Opacity or FadeTransition, which drop its blur until the fade ends (why: #546).
 
 A tappable GlassSurface adds no semantics of its own: its caller wraps it in a labeled Semantics with the same onTap (why: #282).
 

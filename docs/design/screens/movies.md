@@ -27,9 +27,15 @@ Part of the [design system](../../DESIGN.md), which has the rules for every scre
   - **Search:** a round glass "Search movies" `GlassIconButton` sits beside the tab bar on every tab, so the bar keeps one width.
     The "Search movies" button has the Search glyph.
     On Settings it also has the screen-reader hint "Opens the Movies tab".
-    Tapping it selects Movies (if another tab shows) and, in the same frame, swaps the whole bottom bar (`MovieSearchDock`, fading with `AppMotion`, instant with reduce-motion) for a glass capsule `MovieSearchField` (`dock` high, `searchFieldPadding` at the ends, a white search glyph, a `searchFieldGap`, then `searchInput` text in white with the hint "Search movies" in `onSurfaceVariant`, focused at once so the keyboard opens) and a round "Close search" button, above the keyboard.
-    The "Close search" button has the Close glyph.
-    The now-playing bar and tabs stay hidden until search closes.
+    Tapping it selects Movies (if another tab shows) and, in the same frame, starts to open the bottom bar (`MovieSearchDock`) into search.
+    Open, it is a glass capsule `MovieSearchField` (`dock` high, `searchFieldPadding` at the ends, a white search glyph, a `searchFieldGap`, then `searchInput` text in white with the hint "Search movies" in `onSurfaceVariant`, focused at once so the keyboard opens) in the tab bar's place, and the same round button, now "Close search" with the Close glyph, above the keyboard.
+    The now-playing bar and tabs are gone until search closes.
+    Opening and closing are one motion over `move` with `standard`, both ways: the search glyph glides between the button and its place in the field, unrolling the field behind it, and the field pushes the tab bar away by clipping it, never squeezing the tabs (#546).
+    The button never moves, and its Close glyph, the field, the field's text, and the tab bar with the now-playing bar fade over the parts of the motion in `AppSearchMotion`.
+    The row stays against the bottom of the bar throughout, so only the keyboard moves it up or down.
+    A tap mid-motion turns it around from where it is, and what a tap does follows the search state at once.
+    What is leaving takes no taps and leaves semantics at once, and a field reopened while the last one leaves is new: empty and focused.
+    Under reduce-motion it is a cut.
     Typing filters the list by title as before; no match shows the confused-cat empty state.
     While the keyboard is up, the empty state (also with no movies at all) drops the cat and starts with its title `AppNoMoviesLayout.topKeyboardUp` below the header, so "Search all years" stays in view; at large text it scrolls (#481).
     It switches at once in both directions, with no animation, and "up" means the keyboard takes any space, so a hardware keyboard changes nothing.
