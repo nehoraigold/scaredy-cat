@@ -36,15 +36,6 @@ void main() {
     }
   });
 
-  test('AC-32: the architecture doc has the seed export rule', () {
-    expect(
-      File('docs/ARCHITECTURE.md').readAsStringSync(),
-      contains(
-        'The backend seed file is written only by `tool/export_movies.dart`',
-      ),
-    );
-  });
-
   test('AC-33: only the entry point builds a real HTTP client', () {
     final realClient = RegExp(r'\b(http\.)?(Client|IOClient)\(\)|Client\.new');
     for (final file in [

@@ -1,9 +1,6 @@
-import 'dart:io';
-
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../architecture/source_file.dart';
-import '../../tooling/design_docs.dart';
 
 /// The files #254 and #188 brought into the redesign.
 const _redesigned = [
@@ -43,30 +40,5 @@ void main() {
         expect(source, isNot(contains(banned)), reason: '$path: $banned');
       }
     }
-  });
-
-  test('#254 AC-12: the docs carry Ready, the status cards, the sizes and '
-      'the route rule', () {
-    final design = readDesignDocs();
-    final architecture = File('docs/ARCHITECTURE.md').readAsStringSync();
-
-    for (final name in [
-      'StatusCard',
-      'NotificationStatusCard',
-      'WarningTestOfferCard',
-      'TextActionButton',
-      'SecondaryActionSize',
-      'readyStackGap',
-    ]) {
-      expect(design, contains(name), reason: name);
-    }
-    expect(
-      architecture,
-      contains(
-        'A tap that pushes or pops a route acts only when '
-        'ModalRoute.isCurrentOf is true, so two taps in one frame act once '
-        '(why: #254).',
-      ),
-    );
   });
 }

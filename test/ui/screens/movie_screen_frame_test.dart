@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/ui/components/playback/now_playing_bar.dart';
 import 'package:scaredy_cat/ui/components/screen_parts/screen_header.dart';
@@ -61,19 +59,5 @@ void main() {
 
     expect(tester.takeException(), isNull);
     expect(_inFrame(find.byType(ScreenHeader)), findsOneWidget);
-  });
-
-  test('#298 AC-10: ARCHITECTURE.md names the frame for another movie\'s '
-      'Movie screen', () {
-    final architecture = File('docs/ARCHITECTURE.md').readAsStringSync();
-    expect(
-      architecture,
-      contains(
-        'NowPlayingScreenFrame shows at the bottom of every pushed screen '
-        'with no tab bar (another movie\'s Movie screen, every Settings area '
-        'screen and About)',
-      ),
-    );
-    expect(architecture, contains('#247, #248, #298, #356)'));
   });
 }

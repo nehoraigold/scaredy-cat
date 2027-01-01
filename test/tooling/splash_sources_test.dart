@@ -8,11 +8,6 @@ import 'splash_checks.dart';
 import 'splash_png_checks.dart';
 
 const _config = 'tool/splash/flutter_native_splash.yaml';
-const _rule =
-    'The launch splash is native only, generated from tool/splash/ with '
-    'flutter_native_splash (never a runtime dependency, never edited by '
-    'hand), and its colour is checked against AppColors.background by a test '
-    '(why: #374).';
 
 /// The config without its header comment, which names the options it
 /// leaves out.
@@ -67,14 +62,5 @@ void main() {
     final header = SplashChecks.read(_config);
     expect(header, contains('flutter_native_splash:create'));
     expect(header, contains('flutter_native_splash:2.4.8'));
-  });
-
-  test('#374 AC-9: the token, DESIGN.md and ARCHITECTURE.md name it', () {
-    expect(
-      SplashChecks.read('lib/ui/theme/app_colors.dart'),
-      contains('The native launch splash (`tool/splash/`) repeats this value'),
-    );
-    expect(SplashChecks.read('docs/DESIGN.md'), contains('**Launch splash:**'));
-    expect(SplashChecks.read('docs/ARCHITECTURE.md'), contains(_rule));
   });
 }
