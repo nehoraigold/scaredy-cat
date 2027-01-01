@@ -63,10 +63,12 @@ Part of the [design system](../../DESIGN.md), which has the rules for every scre
   Finished starts when elapsed time reaches the movie's runtime; a movie with no runtime in its data has no finished state.
   Finished shows the `checkCircle` glyph in `accent` at `statusIcon` under the label instead of the number, with an `md` gap above and below it that shrinks first when space is short (then the text scales down, and the glyph keeps its size), a full ring with the orange dot at 12 o'clock, and replaces the whole bottom block (the arrows and the control) with a "Back to movies" `PrimaryActionButton`, pinned in the same place.
 - **Choosing how far an arrow moves:** holding an arrow for a standard long press (500 ms) opens its `StepPicker` above it, with one light haptic, also while a tap on that arrow is disabled.
-  The viewer then picks in one of two ways: lift the finger and tap an option, or slide the same finger onto one and let go (#526).
-  While the finger slides, the option under it is marked, and it's always the one letting go picks; an option's target is the same square a tap uses, at any size it's drawn.
+  The viewer then picks in one of two ways: slide the same finger onto an option and let go (#526), or lift it, press an option and let go, sliding to another first if they like (#533).
+  Both work the same: the option under the finger is marked, from the moment a press touches it, and it's always the one letting go picks; an option's target is the same square at any size it's drawn.
   Letting go anywhere else, or a touch the system cancels, picks nothing and leaves the picker open.
-  Only the finger whose hold opened the picker can slide, and once the picker closes it does nothing more.
+  A press that starts on the capsule's edge marks and picks nothing, wherever it slides.
+  One finger at a time marks: the one that opened the picker until it lifts, then the first to press an option, and once the picker closes it does nothing more.
+  Another finger's tap on a different option still picks it.
   Lifting the finger never moves the timer.
   Picking 5, 15 or 30 sets only that arrow, closes the picker and announces "Back button skips 15 seconds", with no haptic and without moving the timer.
   Each arrow keeps its number for every movie and after the app restarts; a number that is missing or can't be read is 5, and one that can't be saved applies until the app closes, with no message.
