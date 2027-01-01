@@ -5,9 +5,9 @@ import 'package:scaredy_cat/application/settings/crash_reports_preference.dart';
 import 'package:scaredy_cat/domain/diagnostics/diagnostic_report.dart';
 import 'package:scaredy_cat/domain/diagnostics/error_source.dart';
 
-/// Queues the errors of an [ErrorSource] while Crash reports is on, and is the
-/// only reader of that switch here. Until the saved choice is known, it holds
-/// them in memory.
+/// Queues the errors of an [ErrorSource] while Crash reports is on. It alone
+/// decides that, so the queue and the delivery never read the switch. Until
+/// the saved choice is known, it holds the errors in memory.
 class CrashReportRecorder {
   CrashReportRecorder({
     required this._source,
