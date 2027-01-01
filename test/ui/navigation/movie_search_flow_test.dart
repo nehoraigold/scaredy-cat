@@ -52,7 +52,11 @@ void main() {
     expect(input.focusNode.hasFocus, isTrue);
     expect(_closeButton, findsOneWidget);
     expect(find.byType(GlassTabBar), findsNothing);
-    expect(find.bySemanticsLabel(MovieSearchField.hint), findsNothing);
+    expect(
+      find.descendant(of: _searchButton, matching: _closeButton),
+      findsOneWidget,
+      reason: 'the search button is now the close button',
+    );
   });
 
   testWidgets('AC-14: the field sits above the keyboard, or above the home '
