@@ -47,7 +47,7 @@ class MovieScreen extends StatelessWidget {
   }
 
   Widget _page(BuildContext context, MoviePageVisibility visibility) =>
-      NowPlayingScreenFrame.scrollAwareFade(
+      NowPlayingScreenFrame(
         ownMovie: movie,
         builder: (_) => MovieIdleLayout(
           movie,

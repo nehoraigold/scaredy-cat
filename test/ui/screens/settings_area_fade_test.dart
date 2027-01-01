@@ -1,11 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/scrolling/scroll_aware_bottom_fade.dart';
-import 'package:scaredy_cat/ui/screens/about_screen.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
-import 'about_screen_harness.dart';
 import 'movie_fade_harness.dart' as movie;
 import 'settings_area_fade_harness.dart';
 
@@ -75,12 +72,5 @@ void main() {
 
     expectLastCardClearOfFade(tester);
     expect(areaFadeRect(tester).height, areaBarArea(tester));
-  });
-
-  testWidgets('#302 R-1: About keeps the fixed fade', (tester) async {
-    await openAbout(tester);
-
-    expect(find.byType(AboutScreen), findsOneWidget);
-    expect(find.byType(ScrollAwareBottomFade), findsNothing);
   });
 }

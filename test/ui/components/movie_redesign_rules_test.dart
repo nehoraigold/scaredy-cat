@@ -53,7 +53,7 @@ void main() {
   test('AC-1 (#298): the idle Movie screen is built by '
       'NowPlayingScreenFrame', () {
     final movie = _sources['ui/screens/movie_screen.dart'];
-    expect(movie, contains('NowPlayingScreenFrame.scrollAwareFade('));
+    expect(movie, contains('NowPlayingScreenFrame('));
     for (final chrome in [
       'FloatingBottomBar(',
       'NowPlayingSlot(',
