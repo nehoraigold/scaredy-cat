@@ -56,6 +56,7 @@ Part of the [design system](../DESIGN.md), which has the rules for every screen.
   Closed, a `backButton` round glass button with the More glyph (three dots), heard as "More options".
   Open, the same glass widens from its end to `endMovieMenuWidth` by `backButton`, labeled "End movie" (`md` inside at the sides, scaling down at large text), heard as "End movie" with a dismiss action that closes it.
   The width moves over `move` on `standard`, and the dots and label cross-fade over `fade`.
+  `endMovieMenuWidth`, and the `menuTitleFade` below, are in `AppTimerLayout`.
 - `EndFadeMask`: fades the end of the timer's title while the menu is open.
   The title is hidden for the `endMovieMenuWidth − backButton − headerGap` the capsule covers, and fades over `menuTitleFade` before that.
   The mask slides with the menu's width, and the title's layout never changes.
@@ -97,6 +98,7 @@ Part of the [design system](../DESIGN.md), which has the rules for every screen.
   Screen readers hear the tags as one node.
 - `SheetShell`: the surface, padding and motion of every bottom sheet, with a heading, a body and full-width actions.
   `ConfirmSheet` below describes them.
+  Its spacing is in `AppSheetLayout`.
   A sheet can change its `gap` between blocks, its `bodyBottom` extra below the body and its `textInset`: `SortFilterSheet` has `lg`, 0 and 0.
 - `SelectableCapsule`: the look that a `ChoicePillGroup`'s pills and the `SortFilterButton` share: a `capsule` as wide as its content and at least `choicePill` high, with a 1 dp edge, `md` inside at the sides, and an optional glyph at `choiceGlyph` with `sm` before the `selectorLabel` label.
   Plain, it is `secondaryFill` with a `secondaryEdge` and white text; selected, its fill and edge are `primary` and its glyph and label `onPrimary`, fading over `quick`.

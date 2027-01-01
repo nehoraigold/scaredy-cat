@@ -5,6 +5,7 @@ import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
 import 'package:scaredy_cat/ui/theme/app_elevation.dart';
 import 'package:scaredy_cat/ui/theme/app_gradients.dart';
 import 'package:scaredy_cat/ui/theme/app_radius.dart';
+import 'package:scaredy_cat/ui/theme/app_sheet_layout.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
@@ -49,13 +50,13 @@ void main() {
     expect(AppSpacing.statVertical, 16);
     expect(AppSpacing.statGap, 2);
     expect(AppSpacing.scareRowGap, 14);
-    expect(AppSpacing.sheetEdge, 8);
-    expect(AppSpacing.sheetTop, 28);
-    expect(AppSpacing.sheetSide, 20);
-    expect(AppSpacing.sheetBottom, 24);
-    expect(AppSpacing.sheetGap, 14);
-    expect(AppSpacing.sheetTextInset, 4);
-    expect(AppSpacing.sheetBodyBottom, 8);
+    expect(AppSheetLayout.sheetEdge, 8);
+    expect(AppSheetLayout.sheetTop, 28);
+    expect(AppSheetLayout.sheetSide, 20);
+    expect(AppSheetLayout.sheetBottom, 24);
+    expect(AppSheetLayout.sheetGap, 14);
+    expect(AppSheetLayout.sheetTextInset, 4);
+    expect(AppSheetLayout.sheetBodyBottom, 8);
   });
 
   test('#201: the Movie and sheet type are the mockup values', () {

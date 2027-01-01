@@ -10,8 +10,8 @@ import 'package:scaredy_cat/ui/components/playback/now_playing_value.dart';
 import 'package:scaredy_cat/ui/components/screen_parts/announce_if_current.dart';
 import 'package:scaredy_cat/ui/formatting/playback/now_playing_semantics_label.dart';
 import 'package:scaredy_cat/ui/formatting/playback/playback_phase_label.dart';
+import 'package:scaredy_cat/ui/theme/app_now_playing_layout.dart';
 import 'package:scaredy_cat/ui/theme/app_radius.dart';
-import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
 /// A glanceable bar for the movie that is playing: its title and the time to
@@ -63,7 +63,7 @@ class _NowPlayingBarState extends State<NowPlayingBar> {
   static final _radius = BorderRadius.circular(AppRadius.capsule);
   static final _edge = GlassTint.accent.edge.width;
   static const _textPadding = EdgeInsets.symmetric(
-    vertical: AppSpacing.nowPlayingVertical,
+    vertical: AppNowPlayingLayout.nowPlayingVertical,
   );
 
   String get _label => _labelOf(widget);
@@ -104,7 +104,7 @@ class _NowPlayingBarState extends State<NowPlayingBar> {
         onTap: widget.onTap,
         child: ConstrainedBox(
           constraints: const BoxConstraints(
-            minHeight: AppSizes.nowPlayingBarHeight,
+            minHeight: AppNowPlayingLayout.nowPlayingBarHeight,
           ),
           child: _content(),
         ),
@@ -116,13 +116,13 @@ class _NowPlayingBarState extends State<NowPlayingBar> {
   // fills a 58 dp bar, so only the text and the value are padded vertically.
   Widget _content() => Padding(
     padding: EdgeInsetsDirectional.fromSTEB(
-      AppSpacing.nowPlayingStart + _edge,
+      AppNowPlayingLayout.nowPlayingStart + _edge,
       _edge,
-      AppSpacing.nowPlayingEnd + _edge,
+      AppNowPlayingLayout.nowPlayingEnd + _edge,
       _edge,
     ),
     child: Row(
-      spacing: AppSpacing.nowPlayingGap,
+      spacing: AppNowPlayingLayout.nowPlayingGap,
       children: [
         NowPlayingToggle(
           progress: widget.progress,

@@ -1,7 +1,7 @@
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/ui/formatting/playback/playback_phase_label.dart';
-import 'package:scaredy_cat/ui/theme/app_sizes.dart';
+import 'package:scaredy_cat/ui/theme/app_timer_layout.dart';
 
 import '../../fakes/scare_at.dart';
 import '../screens/timer_ring_harness.dart';
@@ -46,7 +46,7 @@ void main() {
     expect(drawnStyle(tester, '1:23:45').fontSize, 80);
     expect(
       _naturalWidth(tester, number),
-      lessThan(AppSizes.timerReadout.width),
+      lessThan(AppTimerLayout.timerReadout.width),
     );
     _expectUnscaled(tester, number);
   });

@@ -4,7 +4,7 @@ import 'package:scaredy_cat/ui/theme/app_elevation.dart';
 import 'package:scaredy_cat/ui/theme/app_gradients.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 import 'package:scaredy_cat/ui/theme/app_radius.dart';
-import 'package:scaredy_cat/ui/theme/app_spacing.dart';
+import 'package:scaredy_cat/ui/theme/app_sheet_layout.dart';
 import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
 import 'package:scaredy_cat/ui/theme/app_typography.dart';
 
@@ -16,9 +16,9 @@ class SheetShell extends StatelessWidget {
     required this.heading,
     required this.body,
     required this.actions,
-    this.gap = AppSpacing.sheetGap,
-    this.bodyBottom = AppSpacing.sheetBodyBottom,
-    this.textInset = AppSpacing.sheetTextInset,
+    this.gap = AppSheetLayout.sheetGap,
+    this.bodyBottom = AppSheetLayout.sheetBodyBottom,
+    this.textInset = AppSheetLayout.sheetTextInset,
     super.key,
   });
 
@@ -73,17 +73,17 @@ class SheetShell extends StatelessWidget {
         );
 
   static const _edge = EdgeInsets.fromLTRB(
-    AppSpacing.sheetEdge,
+    AppSheetLayout.sheetEdge,
     0,
-    AppSpacing.sheetEdge,
-    AppSpacing.sheetEdge,
+    AppSheetLayout.sheetEdge,
+    AppSheetLayout.sheetEdge,
   );
 
   static const _padding = EdgeInsets.fromLTRB(
-    AppSpacing.sheetSide,
-    AppSpacing.sheetTop,
-    AppSpacing.sheetSide,
-    AppSpacing.sheetBottom,
+    AppSheetLayout.sheetSide,
+    AppSheetLayout.sheetTop,
+    AppSheetLayout.sheetSide,
+    AppSheetLayout.sheetBottom,
   );
 
   // The sheet floats over the home indicator area, as in the mockup; its

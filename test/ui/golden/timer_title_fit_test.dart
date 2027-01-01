@@ -6,8 +6,8 @@ import 'package:scaredy_cat/data/movies/bundled_movie_reader.dart';
 import 'package:scaredy_cat/data/movies/movie_json_decoder.dart';
 import 'package:scaredy_cat/ui/components/glyphs/app_glyph.dart';
 import 'package:scaredy_cat/ui/formatting/playback/playback_phase_label.dart';
-import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
+import 'package:scaredy_cat/ui/theme/app_timer_layout.dart';
 
 import '../drawn_text.dart';
 import '../find_glyph.dart';
@@ -92,7 +92,7 @@ void main() {
       expect(drawnScale(drawnTitle()), 1);
       expect(
         tester.getSize(findGlyph(AppGlyph.checkCircle)),
-        const Size.square(AppSizes.statusIcon),
+        const Size.square(AppTimerLayout.statusIcon),
       );
     });
   }

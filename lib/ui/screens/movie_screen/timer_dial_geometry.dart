@@ -1,8 +1,8 @@
 import 'dart:math';
 import 'dart:ui';
 
-import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
+import 'package:scaredy_cat/ui/theme/app_timer_layout.dart';
 
 /// Where the timer ring goes in the space between the header and the
 /// controls: centered and as large as fits, but smaller or higher when the
@@ -22,8 +22,8 @@ final class TimerDialGeometry {
     final ring = min(
       space.width,
       (space.height - _minGap - kept).floorToDouble().clamp(
-        AppSizes.timerRingMin,
-        AppSizes.timerRing,
+        AppTimerLayout.timerRingMin,
+        AppTimerLayout.timerRing,
       ),
     );
     final free = space.height - ring;

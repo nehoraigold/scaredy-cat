@@ -7,6 +7,7 @@ import 'package:scaredy_cat/ui/components/playback/playback_control.dart';
 import 'package:scaredy_cat/ui/components/timer/timer_ring.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
+import 'package:scaredy_cat/ui/theme/app_timer_layout.dart';
 
 import '../../fakes/scare_at.dart';
 import '../components/skip_button_finders.dart';
@@ -69,7 +70,7 @@ void main() {
 
     expect(tester.takeException(), isNull);
     final capsule = tester.getRect(endMenu);
-    expect(capsule.width, AppSizes.endMovieMenuWidth);
+    expect(capsule.width, AppTimerLayout.endMovieMenuWidth);
     final label = tester.getRect(
       find.descendant(
         of: endMenu,
@@ -89,7 +90,7 @@ void main() {
 
     await tester.tap(endMenu);
     await tester.pump();
-    expect(tester.getSize(endMenu).width, AppSizes.endMovieMenuWidth);
+    expect(tester.getSize(endMenu).width, AppTimerLayout.endMovieMenuWidth);
     expect(mask.progress.value, 1);
     expect(find.text(EndMovieMenuButton.endLabel), findsOneWidget);
 
@@ -111,7 +112,7 @@ void main() {
 
     final width = tester.getSize(endMenu).width;
     expect(width, greaterThan(AppSizes.backButton));
-    expect(width, lessThan(AppSizes.endMovieMenuWidth));
+    expect(width, lessThan(AppTimerLayout.endMovieMenuWidth));
   });
 
   testWidgets('E-11: the open capsule covers the last 62 dp of a long title, '
@@ -121,10 +122,12 @@ void main() {
 
     final mask = tester.widget<EndFadeMask>(_mask);
     const inset =
-        AppSizes.endMovieMenuWidth - AppSizes.backButton - AppSpacing.headerGap;
+        AppTimerLayout.endMovieMenuWidth -
+        AppSizes.backButton -
+        AppSpacing.headerGap;
     expect(mask.inset, inset);
     expect(inset, 62);
-    expect(mask.fadeWidth, AppSizes.menuTitleFade);
+    expect(mask.fadeWidth, AppTimerLayout.menuTitleFade);
     final title = tester.getRect(_mask);
     expect(title.right - tester.getRect(endMenu).left, inset);
     final stops = mask.gradientAt(width: title.width, progress: 1).stops!;

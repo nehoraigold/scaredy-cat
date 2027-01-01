@@ -77,7 +77,7 @@ The direction comes from `docs/design/inspiration/DESIGN_DIRECTION.md`, adopted 
 
 Each class below has one purpose line, then one line per rule that holds on every screen.
 What a token is for on one screen goes in that screen's file, and on a shared widget in [components](design/components.md), so adding a token doesn't change this list.
-A class that only one screen uses, such as `AppWarningTestLayout`, is described only in that screen's file.
+A class that only one screen or component uses, such as `AppWarningTestLayout` or `AppSheetLayout`, is described only where that screen or component is.
 
 - `AppSpacing`: the spacing scale (`xs` up to `xl`) and the layout roles built on it.
 - `AppRadius`: corner radii, by kind of surface.
@@ -154,7 +154,7 @@ Severity and state are never color alone: they always come with a label or an ic
   `background` is the gradient on every screen except the timer.
   `timerBackground` is the timer's, and much fainter.
   Scaffolds stay an opaque `background`, so a pushed screen never shows the one below during the transition.
-- **Spacing and radius:** `AppSpacing` and `AppRadius` only.
+- **Spacing and radius:** only from `AppSpacing`, `AppRadius` and the layout classes.
   **Elevation:** screens stay flat.
   Glass floats: the tab bar, the round glass buttons, the search field and the now-playing bar, all drawn by `GlassSurface`.
   Redesigned cards, primary buttons and the Switch movie sheet are raised, opaque surfaces drawn by `RaisedSurface`.

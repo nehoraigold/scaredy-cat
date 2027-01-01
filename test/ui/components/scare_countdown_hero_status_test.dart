@@ -4,7 +4,7 @@ import 'package:scaredy_cat/application/playback/playback_status.dart';
 import 'package:scaredy_cat/ui/components/glyphs/app_glyph.dart';
 import 'package:scaredy_cat/ui/components/glyphs/glyph_icon.dart';
 import 'package:scaredy_cat/ui/formatting/playback/playback_phase_label.dart';
-import 'package:scaredy_cat/ui/theme/app_sizes.dart';
+import 'package:scaredy_cat/ui/theme/app_timer_layout.dart';
 
 import '../find_glyph.dart';
 import 'component_harness.dart';
@@ -41,7 +41,7 @@ void main() {
     final icon = tester.widget<GlyphIcon>(_checkIcon);
     final scheme = appTheme(tester, _checkIcon).colorScheme;
     expect(icon.color, scheme.secondary);
-    expect(icon.size, const Size.square(AppSizes.statusIcon));
+    expect(icon.size, const Size.square(AppTimerLayout.statusIcon));
   });
 
   testWidgets('AC-8: the labels are live regions; the check is hidden', (

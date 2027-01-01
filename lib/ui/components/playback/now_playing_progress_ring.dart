@@ -2,7 +2,7 @@ import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/theme/app_glass_colors.dart';
-import 'package:scaredy_cat/ui/theme/app_sizes.dart';
+import 'package:scaredy_cat/ui/theme/app_now_playing_layout.dart';
 
 /// The now-playing bar's small ring showing how far the movie is: a light
 /// arc, clockwise from the top with round caps, on a faint track.
@@ -17,7 +17,7 @@ class NowPlayingProgressRing extends StatelessWidget {
   @override
   Widget build(BuildContext context) => ExcludeSemantics(
     child: SizedBox.square(
-      dimension: AppSizes.nowPlayingRing,
+      dimension: AppNowPlayingLayout.nowPlayingRing,
       child: CustomPaint(
         painter: _RingPainter(progress.clamp(0, 1).toDouble()),
       ),
@@ -33,11 +33,11 @@ class _RingPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final center = size.center(Offset.zero);
-    const radius = AppSizes.nowPlayingRingRadius;
+    const radius = AppNowPlayingLayout.nowPlayingRingRadius;
     Paint stroke(Color color) => Paint()
       ..color = color
       ..style = PaintingStyle.stroke
-      ..strokeWidth = AppSizes.nowPlayingRingStroke
+      ..strokeWidth = AppNowPlayingLayout.nowPlayingRingStroke
       ..strokeCap = StrokeCap.round;
     canvas.drawCircle(center, radius, stroke(AppGlassColors.ringTrack));
     if (progress == 0) return;

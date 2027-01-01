@@ -7,7 +7,7 @@ import 'package:scaredy_cat/ui/screens/movie_screen/movie_timer_controls.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/movie_timer_dial.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/movie_timer_layout.dart';
 import 'package:scaredy_cat/ui/screens/ready_screen.dart';
-import 'package:scaredy_cat/ui/theme/app_sizes.dart';
+import 'package:scaredy_cat/ui/theme/app_timer_layout.dart';
 
 import '../app_harness.dart';
 
@@ -75,8 +75,8 @@ Future<AppHarness> startTimerThenResize(
 }
 
 /// The space between the pinned header and the pinned controls. It scrolls
-/// only when the ring at `AppSizes.timerRingMin`, or the next scare's details
-/// under it, don't fit.
+/// only when the ring at `AppTimerLayout.timerRingMin`, or the next scare's
+/// details under it, don't fit.
 final topBlock = find.descendant(
   of: find.byType(MovieTimerDial),
   matching: find.byType(Scrollable),
@@ -96,7 +96,7 @@ void expectNothingScrolls(WidgetTester tester) {
   expect(topBlockPosition(tester).maxScrollExtent, 0);
   expect(
     tester.getSize(find.byType(TimerRing)).shortestSide,
-    greaterThanOrEqualTo(AppSizes.timerRingMin),
+    greaterThanOrEqualTo(AppTimerLayout.timerRingMin),
   );
 }
 
@@ -107,7 +107,7 @@ void expectRingAndControlsShow(WidgetTester tester) {
   expect(topBlockPosition(tester).pixels, 0);
   final ring = tester.getRect(find.byType(TimerRing));
   expect(tester.getRect(topBlock).intersect(ring), ring);
-  expect(ring.shortestSide, greaterThanOrEqualTo(AppSizes.timerRingMin));
+  expect(ring.shortestSide, greaterThanOrEqualTo(AppTimerLayout.timerRingMin));
   expect(bottomBlock, findsOneWidget);
   expectFullyOnScreen(tester, bottomBlock);
 }

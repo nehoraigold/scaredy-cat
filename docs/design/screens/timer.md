@@ -33,7 +33,7 @@ Part of the [design system](../../DESIGN.md), which has the rules for every scre
   "No more warnings" and the finished state show no type and no description.
   The type, the description and the fade change as cuts, and a change of the Spoiler-free setting applies to a running timer at once.
   Screen readers hear the ring's progress, "Minor scare" or "Major scare", the label, the countdown, the elapsed time, then the description; the type and the description aren't announced when they change, and a hidden description is not in the semantics tree.
-  `typeBox`, `descriptionLines`, `titleMaxLines`, `titleMaxTextScale`, `detailsFade` and the sizes of the skip arrows and their `StepPicker` are in `AppTimerLayout`.
+  `typeBox`, `timerScareIcon`, `descriptionLines`, `titleMaxLines`, `titleMaxTextScale`, `detailsFade`, `timerBottom` and the sizes of the ring, the readout, the finished check, `PlaybackControl`, the skip arrows and their `StepPicker` are in `AppTimerLayout`.
   The title keeps at most `titleMaxLines` lines, ellipsized, at every screen and text size.
   It grows no further than `titleMaxTextScale`, its normal size, so a long title fits and the description keeps its room at large text; smaller text still makes it smaller.
   The bottom block is one row within thumb reach, at any text size: a back `SkipButton`, the round `PlaybackControl` and a forward `SkipButton`.

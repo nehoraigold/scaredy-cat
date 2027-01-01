@@ -5,8 +5,8 @@ import 'package:scaredy_cat/ui/components/screen_parts/screen_header.dart';
 import 'package:scaredy_cat/ui/components/timer/next_scare_details.dart';
 import 'package:scaredy_cat/ui/components/timer/timer_ring.dart';
 import 'package:scaredy_cat/ui/formatting/playback/playback_phase_label.dart';
-import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
+import 'package:scaredy_cat/ui/theme/app_timer_layout.dart';
 
 import '../fake_system_insets.dart';
 import '../timer_harness.dart' show tapPlaybackControl;
@@ -199,7 +199,7 @@ void main() {
       final controls = tester.getRect(bottomBlock);
       final ring = _ring(tester);
       final description = find.text(sixLines);
-      expect(ring.size, const Size.square(AppSizes.timerRingMin));
+      expect(ring.size, const Size.square(AppTimerLayout.timerRingMin));
       expect(_details(tester).top, ring.bottom);
       expect(tester.getRect(description).top - ring.bottom, AppSpacing.xs);
 

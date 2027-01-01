@@ -16,7 +16,7 @@ import 'package:scaredy_cat/ui/screens/movie_screen/beside_playback_control.dart
 import 'package:scaredy_cat/ui/screens/movie_screen/timer_header.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/watch_skip_amount.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
-import 'package:scaredy_cat/ui/theme/app_sizes.dart';
+import 'package:scaredy_cat/ui/theme/app_timer_layout.dart';
 
 /// Floats the `StepPicker` of a held skip arrow over the timer, so nothing on
 /// it moves. It isn't an `Overlay`, so the picker slides away with the screen.
@@ -128,7 +128,7 @@ class _StepPickerHostState extends State<StepPickerHost> {
     return BesidePlaybackControl(
       key: ValueKey(direction),
       back: direction == SkipDirection.back ? picker : null,
-      middle: const SizedBox(width: AppSizes.playbackControl),
+      middle: const SizedBox(width: AppTimerLayout.playbackControl),
       forward: direction == SkipDirection.forward ? picker : null,
     );
   }

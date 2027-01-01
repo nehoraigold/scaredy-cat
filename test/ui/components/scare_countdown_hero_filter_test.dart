@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/application/playback/playback_status.dart';
 import 'package:scaredy_cat/domain/warnings/scare_filter.dart';
 import 'package:scaredy_cat/ui/formatting/playback/playback_phase_label.dart';
-import 'package:scaredy_cat/ui/theme/app_sizes.dart';
+import 'package:scaredy_cat/ui/theme/app_timer_layout.dart';
 
 import '../../fakes/reduce_motion_settings.dart';
 import '../navigation/screen_slide_harness.dart';
@@ -81,7 +81,7 @@ void main() {
 
     expect(tester.takeException(), isNull);
     final label = tester.getRect(find.text(PlaybackPhaseLabel.nextMajor));
-    expect(label.width, lessThanOrEqualTo(AppSizes.timerReadout.width));
+    expect(label.width, lessThanOrEqualTo(AppTimerLayout.timerReadout.width));
     expect(tester.widget<Text>(find.byType(Text).first).maxLines, 1);
   });
 }

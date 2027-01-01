@@ -38,11 +38,12 @@ class MovieTimerLayout extends StatelessWidget {
 
   static const _padding = EdgeInsets.only(
     top: AppSpacing.headerTop,
-    bottom: AppSpacing.timerBottom,
+    bottom: AppTimerLayout.timerBottom,
   );
 
   static final _aboveArrows = MovieTimerDial.sides.copyWith(
-    bottom: AppSpacing.timerBottom + AppTimerLayout.skipButton + AppSpacing.sm,
+    bottom:
+        AppTimerLayout.timerBottom + AppTimerLayout.skipButton + AppSpacing.sm,
   );
 
   @override

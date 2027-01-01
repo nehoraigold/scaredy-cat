@@ -6,7 +6,7 @@ import 'package:scaredy_cat/ui/components/glyphs/glyph_icon.dart';
 import 'package:scaredy_cat/ui/components/playback/playback_control.dart';
 import 'package:scaredy_cat/ui/theme/app_elevation.dart';
 import 'package:scaredy_cat/ui/theme/app_gradients.dart';
-import 'package:scaredy_cat/ui/theme/app_sizes.dart';
+import 'package:scaredy_cat/ui/theme/app_timer_layout.dart';
 
 import '../find_glyph.dart';
 import 'component_harness.dart';
@@ -34,10 +34,13 @@ void _expectShowsPlay({required bool play}) {
 }
 
 void _expectSizes(WidgetTester tester) {
-  expect(tester.getSize(_control), const Size.square(AppSizes.playbackControl));
+  expect(
+    tester.getSize(_control),
+    const Size.square(AppTimerLayout.playbackControl),
+  );
   expect(
     tester.getSize(find.byType(GlyphIcon)),
-    const Size.square(AppSizes.playbackControlIcon),
+    const Size.square(AppTimerLayout.playbackControlIcon),
   );
   final button = tester.widget<IconButton>(find.byType(IconButton));
   expect(button.style!.shape!.resolve({}), const CircleBorder());
@@ -89,7 +92,7 @@ void main() {
     await _pumpControl(tester, isPlaying: false, onPressed: () {});
 
     _expectSizes(tester);
-    expect(AppSizes.playbackControl, 88);
+    expect(AppTimerLayout.playbackControl, 88);
   });
 
   testWidgets('AC-12: keeps its size at 2x text', (tester) async {

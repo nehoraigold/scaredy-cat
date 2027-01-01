@@ -6,8 +6,8 @@ import 'package:scaredy_cat/ui/components/motion/fade_switcher.dart';
 import 'package:scaredy_cat/ui/theme/app_elevation.dart';
 import 'package:scaredy_cat/ui/theme/app_gradients.dart';
 import 'package:scaredy_cat/ui/theme/app_radius.dart';
-import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
+import 'package:scaredy_cat/ui/theme/app_timer_layout.dart';
 
 /// The round play/pause toggle: a raised violet circle with a white glyph.
 /// It draws what [isPlaying] says and keeps no state of its own, so the
@@ -37,11 +37,11 @@ class PlaybackControl extends StatelessWidget {
     depth: AppElevation.button,
     borderRadius: _round,
     child: SizedBox.square(
-      dimension: AppSizes.playbackControl,
+      dimension: AppTimerLayout.playbackControl,
       child: IconButton.filled(
         onPressed: onPressed,
         tooltip: isPlaying ? pauseLabel : playLabel,
-        iconSize: AppSizes.playbackControlIcon,
+        iconSize: AppTimerLayout.playbackControlIcon,
         style: IconButton.styleFrom(
           shape: const CircleBorder(),
           backgroundColor: AppSurfaceColors.raisedButtonFill,
@@ -59,7 +59,7 @@ class PlaybackControl extends StatelessWidget {
       glyph,
       key: ValueKey(glyph),
       color: Theme.of(context).colorScheme.onPrimary,
-      size: const Size.square(AppSizes.playbackControlIcon),
+      size: const Size.square(AppTimerLayout.playbackControlIcon),
     );
   }
 }
