@@ -64,6 +64,8 @@ The developer implements each case as a test whose name includes its ID (`'AC-1:
 
 Every PR and every push to `main` runs these jobs in parallel: `lint`, the `test` shards (after a few seconds of `plan-shards`), `android-build` and `browser-tests`. When `lint` and the shards finish, `verify` merges the coverage and runs the gate (why: #232).
 
+A new push to a PR cancels that PR's older CI run. Each push to `main` gets a concurrency group of its own (`github.sha`), so a later merge can't cancel it: with "require branches to be up to date" off, it's the only run that tests the merged code. `ios-build.yml` does the same, and `test/tooling/ci_concurrency_test.dart` checks both (why: #552).
+
 Every job starts with `flutter pub get --enforce-lockfile`, which fails if `pubspec.lock` can't satisfy `pubspec.yaml` with the pinned SDK. It doesn't check the lockfile's `sdks:` section: the unchanged-files check does.
 
 **`lint`:**

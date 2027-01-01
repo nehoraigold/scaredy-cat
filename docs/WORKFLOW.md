@@ -115,8 +115,6 @@ When a PR opens or gets new commits, its approval labels are cleared and reviewe
 | architect | `docs/ARCHITECTURE.md` rules, layering, interfaces, line-level bugs, security, reliability | every PR |
 | designer | Matches the design spec and the design docs (`docs/DESIGN.md` and the files it lists), golden images, accessibility | PRs that touch `lib/ui/`, `lib/screens/`, `lib/components/` |
 
-The human can also mention `@claude` in any comment for a one-off question or task (`claude.yml`).
-
 The `require-reviews` job in `agent-review.yml` fails if a reviewer that should run doesn't start or, on an agent PR, doesn't approve. So an unreviewed commit never looks green. The one case it can't see is a PR that changes the workflows its reviewers run (see "Platform changes").
 
 To skip the agent reviewers on a PR (for example the human's own workflow changes), add the `no-agent-review` label before it opens or before the next push.
