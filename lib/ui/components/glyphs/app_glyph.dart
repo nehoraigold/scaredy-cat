@@ -31,6 +31,7 @@ enum AppGlyph {
   gear(SettingsGlyphPaths.gear, strokeWidth: 1.9),
   moon(SettingsGlyphPaths.moon, strokeWidth: 1.9),
   wrench(SettingsGlyphPaths.wrench, strokeWidth: 1.9),
+  help(SettingsGlyphPaths.help, strokeWidth: 1.9),
   refresh(MoviesGlyphPaths.refresh, strokeWidth: 2.2),
   sortFilter(MoviesGlyphPaths.sortFilter, strokeWidth: 2.2),
   check(MoviesGlyphPaths.check, strokeWidth: 2.4),

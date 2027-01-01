@@ -63,6 +63,16 @@ abstract final class SettingsGlyphPaths {
     ..relativeLineTo(-3.76, 3.76)
     ..close();
 
+  /// `circle(12, 12, r 8.5)`, `M9.6 9.8A2.4 2.4 0 0 1 13.4 11.9Q12 12.6 12
+  /// 13.8` and `M12 16.4v.1`: a question mark in a ring.
+  static Path help() => Path()
+    ..addOval(Rect.fromCircle(center: const Offset(12, 12), radius: 8.5))
+    ..moveTo(9.6, 9.8)
+    ..arcToPoint(const Offset(13.4, 11.9), radius: const Radius.circular(2.4))
+    ..quadraticBezierTo(12, 12.6, 12, 13.8)
+    ..moveTo(12, 16.4)
+    ..relativeLineTo(0, 0.1);
+
   /// `M20 14.2A8.3 8.3 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2z`. The large arc
   /// is drawn round its circle at (12, 12) with `arcTo`, which splits it
   /// into quarter turns, so the path's bounds stay inside the view box.

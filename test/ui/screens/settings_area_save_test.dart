@@ -5,8 +5,8 @@ import 'package:scaredy_cat/ui/components/glyphs/app_glyph.dart';
 import 'package:scaredy_cat/ui/components/glyphs/glyph_icon.dart';
 import 'package:scaredy_cat/ui/components/settings/settings_switch.dart';
 import 'package:scaredy_cat/ui/components/status/status_card.dart';
-import 'package:scaredy_cat/ui/screens/settings_area_screen/settings_save_error_card.dart';
 import 'package:scaredy_cat/ui/settings/settings_menu.dart';
+import 'package:scaredy_cat/ui/settings/settings_save_error_card.dart';
 import 'package:scaredy_cat/ui/settings/settings_section.dart';
 
 import '../../fakes/in_memory_preference_store.dart';

@@ -6,12 +6,12 @@ import 'package:scaredy_cat/domain/warnings/warning_test_result.dart';
 import 'package:scaredy_cat/ui/components/buttons/primary_action_button.dart';
 import 'package:scaredy_cat/ui/components/logo/logo_expression.dart';
 import 'package:scaredy_cat/ui/components/logo/scaredy_cat_logo.dart';
-import 'package:scaredy_cat/ui/screens/settings_area_screen/settings_save_error_card.dart';
 import 'package:scaredy_cat/ui/screens/warning_test_screen/things_to_check.dart';
 import 'package:scaredy_cat/ui/screens/warning_test_screen/warning_test_actions.dart';
 import 'package:scaredy_cat/ui/screens/warning_test_screen/warning_test_content.dart';
 import 'package:scaredy_cat/ui/screens/warning_test_screen/warning_test_countdown.dart';
 import 'package:scaredy_cat/ui/screens/warning_test_screen/warning_test_messages.dart';
+import 'package:scaredy_cat/ui/settings/settings_save_error_card.dart';
 
 import '../app_harness.dart';
 import 'warning_test_harness.dart';
