@@ -4,7 +4,7 @@ import 'package:scaredy_cat/ui/components/playback/now_playing_progress_ring.dar
 import 'package:scaredy_cat/ui/components/timer/timer_ring_painter.dart';
 import 'package:scaredy_cat/ui/theme/app_look.dart';
 
-import 'look_switch_app.dart';
+import 'look_switch.dart';
 import 'made_up_palette.dart';
 
 TimerRingPainter _timerRing(AppLook look) =>

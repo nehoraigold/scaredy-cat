@@ -39,10 +39,6 @@ class GlassTabBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final look = AppLook.of(context);
-    final pill = BoxDecoration(
-      color: look.glass.tabPill,
-      borderRadius: AppRadius.tabPillCorners,
-    );
     // Padded inside the edge, as CSS pads inside a border.
     final edge = GlassTint.plain.edgeIn(look).width;
     return GlassSurface(
@@ -51,14 +47,20 @@ class GlassTabBar extends StatelessWidget {
         constraints: const BoxConstraints(minHeight: AppSizes.dock),
         child: Padding(
           padding: EdgeInsets.all(AppSpacing.tabBarPadding + edge),
-          child: IntrinsicHeight(
-            child: AnimatedBuilder(
-              animation: position,
-              builder: (_, _) => _pillAndTabs(position.value, pill),
-            ),
-          ),
+          child: IntrinsicHeight(child: _following(look.glass.tabPill)),
         ),
       ),
+    );
+  }
+
+  Widget _following(Color pillColor) {
+    final pill = BoxDecoration(
+      color: pillColor,
+      borderRadius: AppRadius.tabPillCorners,
+    );
+    return AnimatedBuilder(
+      animation: position,
+      builder: (_, _) => _pillAndTabs(position.value, pill),
     );
   }
 
