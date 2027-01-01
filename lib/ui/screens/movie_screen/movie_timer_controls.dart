@@ -3,11 +3,12 @@ import 'package:provider/provider.dart';
 import 'package:scaredy_cat/application/playback/playback_controller.dart';
 import 'package:scaredy_cat/domain/haptics/tap_feedback.dart';
 import 'package:scaredy_cat/domain/playback/skip_direction.dart';
+import 'package:scaredy_cat/ui/components/buttons/hold_slide.dart';
 import 'package:scaredy_cat/ui/components/playback/playback_control.dart';
 import 'package:scaredy_cat/ui/components/playback/skip_button.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/adjust_and_announce.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/beside_playback_control.dart';
-import 'package:scaredy_cat/ui/screens/movie_screen/watch_skip_amount.dart';
+import 'package:scaredy_cat/ui/screens/movie_screen/skip_amount_of.dart';
 
 /// The timer's pinned bottom block: play/pause between the arrows that move
 /// the time back and forward, each by its own saved amount. Each tap gets the
@@ -22,8 +23,8 @@ class MovieTimerControls extends StatelessWidget {
 
   final PlaybackController playback;
 
-  /// Called when an arrow is held.
-  final ValueChanged<SkipDirection> onChangeSkip;
+  /// Called when an arrow is held. What it returns follows the finger.
+  final HoldSlide? Function(SkipDirection) onChangeSkip;
 
   @override
   Widget build(BuildContext context) => BesidePlaybackControl(

@@ -24,11 +24,11 @@ const compactViews = [
 /// The mockups' title.
 const compactTitle = 'The Haunting';
 
-/// Titles whose words fit the header at any text size, so only the short
-/// screen's cap keeps them from growing with it.
+/// On one line on every phone, and their words would still fit the header at
+/// larger text, so only the title's cap keeps them from growing with it.
 const shortTitles = ['Jaws', 'It', 'The Ring'];
 
-/// Too long for one line at any text size.
+/// Longer than 2 lines on every phone.
 const longTitle = 'The Texas Chainsaw Massacre: The Beginning';
 
 /// A 3:00 long movie whose scare at 0:30 has the longest bundled description.
@@ -36,12 +36,13 @@ Movie longestDescribed({String title = compactTitle}) => movieOfScares([
   (30, longestBundledDescription, JumpScareType.major),
 ], title: title);
 
-/// Starts [movie]'s timer, moves it to [second] and shows it on a phone 640
-/// high with both bars, so 568 is left inside the safe areas.
+/// Starts [movie]'s timer, moves it to [second] and shows it on a phone with
+/// both bars, which leave 72 less than [height] inside the safe areas.
 Future<AppHarness> showCompactTimer(
   WidgetTester tester, {
   required double textScale,
   double width = 360,
+  double height = 640,
   Movie? movie,
   int second = 10,
   bool spoilerFree = false,
@@ -55,7 +56,7 @@ Future<AppHarness> showCompactTimer(
     majorOnly: majorOnly,
   );
   fakeSystemBars(tester);
-  await showOn(tester, Size(width, 640), textScale: textScale);
+  await showOn(tester, Size(width, height), textScale: textScale);
   app.tapFeedback.reset();
   return app;
 }

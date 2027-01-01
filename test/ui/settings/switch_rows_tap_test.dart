@@ -23,13 +23,13 @@ Future<void> _makeScrollable(WidgetTester tester, ShippedSwitchRow row) async {
   await tester.pumpAndSettle();
 }
 
-void _expectUntouched(
+Future<void> _expectUntouched(
   WidgetTester tester,
   AppHarness app,
   ShippedSwitchRow row,
-) {
+) async {
   expect(row.value(tester), isFalse);
-  expect(app.preferenceStore.containsKey(row.preferenceKey), isFalse);
+  expect(await row.savedValue(app), isFalse);
   expect(app.tapFeedback.tapCount, 0);
 }
 
@@ -38,7 +38,7 @@ void main() {
     for (final spot in _spots) {
       testWidgets('#470 AC-4: a tap on the $spot of ${row.title} flips it once '
           'and saves it', (tester) async {
-        final app = await row.open(tester);
+        final app = await row.open(tester, stored: false);
 
         for (final expected in [true, false]) {
           await tester.tapAt(row.spots(tester)[spot]!);
@@ -52,7 +52,7 @@ void main() {
 
     testWidgets('#470 AC-5: five quick taps on ${row.title} flip it five '
         'times and save the last value', (tester) async {
-      final app = await row.open(tester);
+      final app = await row.open(tester, stored: false);
 
       final shown = <bool>[];
       for (var tap = 0; tap < 5; tap++) {
@@ -69,7 +69,7 @@ void main() {
 
     testWidgets('#470 AC-6: a press on ${row.title} that scrolls the screen '
         'flips nothing', (tester) async {
-      final app = await row.open(tester);
+      final app = await row.open(tester, stored: false);
       await _makeScrollable(tester, row);
       final top = tester.getTopLeft(row.finder).dy;
 
@@ -83,12 +83,12 @@ void main() {
       expect(tester.getTopLeft(row.finder).dy, isNot(top), reason: 'scrolled');
       await release(tester, press);
 
-      _expectUntouched(tester, app, row);
+      await _expectUntouched(tester, app, row);
     });
 
     testWidgets('#470 AC-6: a press on ${row.title} released outside it flips '
         'nothing', (tester) async {
-      final app = await row.open(tester);
+      final app = await row.open(tester, stored: false);
 
       final press = await holdAt(
         tester,
@@ -99,7 +99,7 @@ void main() {
       );
       await release(tester, press);
 
-      _expectUntouched(tester, app, row);
+      await _expectUntouched(tester, app, row);
     });
 
     testWidgets('#470 AC-7: holding ${row.title} is silent, and its release '
@@ -107,7 +107,7 @@ void main() {
       tester,
     ) async {
       final calls = PlatformCallRecorder.start(tester);
-      final app = await row.open(tester);
+      final app = await row.open(tester, stored: false);
       void expectSilence() {
         expect(calls.sounds, 0);
         expect(calls.haptics, isEmpty);

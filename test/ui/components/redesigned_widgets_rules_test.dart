@@ -1,0 +1,53 @@
+import 'package:flutter_test/flutter_test.dart';
+
+import '../../architecture/source_file.dart';
+
+/// The widgets #217 redesigned, which must draw only `AppGlyph`s.
+const _redesigned = [
+  'ui/components/cards/app_card.dart',
+  'ui/components/cards/divided_card.dart',
+  'ui/components/glass/glass_icon_button.dart',
+  'ui/components/glyphs/glyph_icon.dart',
+  'ui/components/movies/movie_details.dart',
+  'ui/components/buttons/primary_action_button.dart',
+  'ui/components/cards/raised_surface.dart',
+  'ui/components/screen_parts/screen_header.dart',
+  'ui/components/buttons/secondary_action_button.dart',
+];
+
+/// These screens must start with `ScreenHeader`.
+const _headerScreens = [
+  'ui/screens/movie_screen/movie_idle_layout.dart',
+  'ui/screens/movie_screen/timer_header.dart',
+];
+
+final _sources = {
+  for (final file in SourceFile.allUnder('lib')) file.libPath: file.source,
+};
+
+void main() {
+  test('#217 AC-6: the redesigned widgets reference no Material icons and '
+      'no stock back button', () {
+    for (final path in _redesigned) {
+      final source = _sources[path]!;
+      expect(source, isNot(contains('BackButton')), reason: path);
+      if (path == 'ui/components/buttons/secondary_action_button.dart') {
+        continue;
+      }
+      expect(source, isNot(contains('Icons.')), reason: path);
+    }
+  });
+
+  test('#217 AC-6: Movie and the timer use ScreenHeader, never BackButton', () {
+    for (final path in _headerScreens) {
+      expect(_sources[path], contains('ScreenHeader('), reason: path);
+      expect(_sources[path], isNot(contains('BackButton')), reason: path);
+    }
+  });
+
+  test('#217 AC-6: the Watch Movie button draws the Play glyph', () {
+    final source = _sources['ui/screens/movie_screen/movie_watch_action.dart'];
+    expect(source, contains('glyph: AppGlyph.play'));
+    expect(source, isNot(contains('play_arrow')));
+  });
+}

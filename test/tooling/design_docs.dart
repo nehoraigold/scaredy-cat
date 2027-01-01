@@ -4,12 +4,6 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'markdown_links.dart';
 
-/// The design system as one text: `docs/DESIGN.md` and the files it links to.
-String readDesignDocs() => [
-  'docs/DESIGN.md',
-  ...designDocPaths(),
-].map((path) => File(path).readAsStringSync()).join('\n');
-
 /// `docs/design/components.md` and every `.md` file under
 /// `docs/design/screens/`, sorted.
 List<String> designDocPaths() => [

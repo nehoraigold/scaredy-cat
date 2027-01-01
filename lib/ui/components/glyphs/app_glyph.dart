@@ -2,10 +2,10 @@ import 'dart:ui';
 
 import 'package:scaredy_cat/ui/components/glyphs/glyph_paths.dart';
 import 'package:scaredy_cat/ui/components/glyphs/movies_glyph_paths.dart';
-import 'package:scaredy_cat/ui/components/glyphs/ready_glyph_paths.dart';
 import 'package:scaredy_cat/ui/components/glyphs/scare_glyph_paths.dart';
 import 'package:scaredy_cat/ui/components/glyphs/settings_glyph_paths.dart';
 import 'package:scaredy_cat/ui/components/glyphs/skip_glyph_paths.dart';
+import 'package:scaredy_cat/ui/components/glyphs/warning_glyph_paths.dart';
 
 /// The redesign's own icons, drawn from the mockups' SVG paths on each
 /// glyph's [viewBox]: filled when [strokeWidth] is null, otherwise stroked
@@ -26,8 +26,8 @@ enum AppGlyph {
   collapse(GlyphPaths.collapse, strokeWidth: 2.4),
   scareWarning(GlyphPaths.scareWarning, strokeWidth: 1.9),
   scareWarningMajor(ScareGlyphPaths.major),
-  bell(ReadyGlyphPaths.bell, strokeWidth: 1.8),
-  vibrate(ReadyGlyphPaths.vibrate, strokeWidth: 2),
+  bell(WarningGlyphPaths.bell, strokeWidth: 1.8),
+  vibrate(WarningGlyphPaths.vibrate, strokeWidth: 2),
   gear(SettingsGlyphPaths.gear, strokeWidth: 1.9),
   moon(SettingsGlyphPaths.moon, strokeWidth: 1.9),
   wrench(SettingsGlyphPaths.wrench, strokeWidth: 1.9),

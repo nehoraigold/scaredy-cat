@@ -26,6 +26,16 @@ void main() {
     },
   );
 
+  test('it starts with the values already saved, in its own copy', () async {
+    const saved = {'k': false};
+    final store = InMemoryPreferenceStore(saved);
+
+    expect(await store.readBool('k'), isFalse);
+
+    await store.writeBool('k', value: true);
+    expect(saved, {'k': false});
+  });
+
   test('ints round-trip, and an unwritten key is null', () async {
     expect(await store.readInt('n'), isNull);
 

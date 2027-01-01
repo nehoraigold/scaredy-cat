@@ -5,6 +5,7 @@ import 'package:scaredy_cat/application/settings/scare_filter_preference.dart';
 import 'package:scaredy_cat/domain/jump_scares/jump_scare_type.dart';
 import 'package:scaredy_cat/domain/warnings/scare_filter.dart';
 import 'package:scaredy_cat/ui/formatting/playback/playback_phase_label.dart';
+import 'package:scaredy_cat/ui/screens/movie_screen/session_start.dart';
 
 import '../../fakes/movie_builder.dart';
 import '../../fakes/scare_at.dart';
@@ -31,6 +32,8 @@ void main() {
       'shell, not while the movie screen covers it', (tester) async {
     final announced = recordAnnouncements(tester);
     await playThenLeave(tester, movie: _movie);
+    expect(announced, [SessionStart.announcement]);
+    announced.clear();
 
     await _choose(tester, ScareFilter.majorOnly);
     expect(announced, [PlaybackPhaseLabel.nextMajor]);

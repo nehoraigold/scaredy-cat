@@ -17,7 +17,7 @@ final _arrows = Column(
             SkipButton(
               offset: seconds(offset),
               onPressed: onPressed,
-              onHold: () {},
+              onHold: () => null,
             ),
         ],
       ),

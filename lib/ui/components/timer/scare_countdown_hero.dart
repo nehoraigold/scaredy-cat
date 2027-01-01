@@ -8,8 +8,8 @@ import 'package:scaredy_cat/ui/components/motion/fade_switcher.dart';
 import 'package:scaredy_cat/ui/components/timer/elapsed_line.dart';
 import 'package:scaredy_cat/ui/components/timer/scare_countdown_number.dart';
 import 'package:scaredy_cat/ui/formatting/playback/playback_phase_label.dart';
-import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
+import 'package:scaredy_cat/ui/theme/app_timer_layout.dart';
 import 'package:scaredy_cat/ui/theme/app_timer_typography.dart';
 
 /// The timer's readout inside its ring: a label, the time to the next jump
@@ -39,29 +39,43 @@ class ScareCountdownHero extends StatelessWidget {
   /// text or the check does.
   static const _finishedGap = Flexible(child: SizedBox(height: AppSpacing.md));
 
+  bool get _isFinished => phase == PlaybackPhase.finished;
+
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) =>
+        _rows(BoxConstraints(maxHeight: _maxLineHeight(constraints.maxHeight))),
+  );
+
+  /// The check keeps its size, so once its gaps are gone the two lines share
+  /// what it leaves of [height] and scale down to fit. While the label
+  /// cross-fades, the old one can be taller than the new one.
+  double _maxLineHeight(double height) =>
+      _isFinished ? (height - AppTimerLayout.statusIcon) / 2 : double.infinity;
+
+  Widget _rows(BoxConstraints line) {
     final countdown = this.countdown;
-    final isFinished = phase == PlaybackPhase.finished;
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        FadeSwitcher(
-          child: _HeroLabel(
-            PlaybackPhaseLabel.of(phase, scareFilter: scareFilter),
-            isImminent: phase == PlaybackPhase.imminent,
-            key: _fadeGroupOf(phase),
-          ),
-        ),
-        if (isFinished) ...const [_finishedGap, _FinishedIcon(), _finishedGap],
-        if (!isFinished && countdown != null)
+        ConstrainedBox(constraints: line, child: _label()),
+        if (_isFinished) ...const [_finishedGap, _FinishedIcon(), _finishedGap],
+        if (!_isFinished && countdown != null)
           Flexible(
             child: ScareCountdownNumber(countdown, scareFilter: scareFilter),
           ),
-        ElapsedLine(elapsed),
+        ConstrainedBox(constraints: line, child: ElapsedLine(elapsed)),
       ],
     );
   }
+
+  Widget _label() => FadeSwitcher(
+    child: _HeroLabel(
+      PlaybackPhaseLabel.of(phase, scareFilter: scareFilter),
+      isImminent: phase == PlaybackPhase.imminent,
+      key: _fadeGroupOf(phase),
+    ),
+  );
 
   // Pause, resume, finishing and a scare filter change cross-fade the label;
   // the changes while running, such as the red "Jump scare now", stay cuts.
@@ -112,7 +126,7 @@ class _FinishedIcon extends StatelessWidget {
     child: GlyphIcon(
       AppGlyph.checkCircle,
       color: Theme.of(context).colorScheme.secondary,
-      size: const Size.square(AppSizes.statusIcon),
+      size: const Size.square(AppTimerLayout.statusIcon),
     ),
   );
 }

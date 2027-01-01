@@ -1,6 +1,4 @@
 /// The background warning test screen's spacing and sizes, from its mockups.
-/// Apart from `AppSpacing` and `AppSizes` only to keep those files within the
-/// size limit.
 abstract final class AppWarningTestLayout {
   /// The Start steps card: inside its top and bottom, inside its sides, and
   /// between its steps.

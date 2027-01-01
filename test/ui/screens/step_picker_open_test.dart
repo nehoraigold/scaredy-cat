@@ -9,9 +9,6 @@ import 'step_picker_harness.dart';
 
 const _justShort = Duration(milliseconds: 1);
 
-/// 0:00 is both its start and its end, so neither arrow can move.
-final _nowhereToGo = movieWithScaresAt('Opening', [Duration.zero]);
-
 void main() {
   for (final (name, arrow) in skipArrows) {
     for (final isPaused in [false, true]) {
@@ -67,33 +64,7 @@ void main() {
     expect(stepPicker, findsNothing);
   });
 
-  testWidgets('#403 AC-2: sliding onto an option and lifting there picks '
-      'nothing', (tester) async {
-    final app = await startSkippingAt(tester, seconds(90));
-    final before = timerState(tester, app);
-    final finger = await tester.press(skipBack);
-    await tester.pump(kLongPressTimeout);
-    await tester.pumpAndSettle();
-
-    await finger.moveTo(tester.getCenter(stepOption(30)));
-    await finger.up();
-    await tester.pumpAndSettle();
-
-    expect(selectedStep(tester), 5);
-    expect(timerState(tester, app), before);
-  });
-
-  for (final (state, start, movie, arrows) in [
-    ('back at 0:00', Duration.zero, withRuntime, [skipBack]),
-    (
-      'back at 0.6 s',
-      const Duration(milliseconds: 600),
-      withRuntime,
-      [skipBack],
-    ),
-    ('forward at the last scare', seconds(120), noRuntime, [skipForward]),
-    ('both arrows', Duration.zero, _nowhereToGo, [skipBack, skipForward]),
-  ]) {
+  for (final (state, start, movie, arrows) in disabledArrows) {
     testWidgets('#403 AC-3: $state, disabled, shows no press and ignores a tap '
         'but opens its picker when held', (tester) async {
       final app = await startSkippingAt(tester, start, movie: movie);

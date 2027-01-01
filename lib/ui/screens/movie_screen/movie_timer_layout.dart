@@ -7,6 +7,7 @@ import 'package:scaredy_cat/application/playback/playback_drag_controller.dart';
 import 'package:scaredy_cat/application/playback/playback_status.dart';
 import 'package:scaredy_cat/domain/playback/skip_direction.dart';
 import 'package:scaredy_cat/domain/spoilers/timer_visibility.dart';
+import 'package:scaredy_cat/ui/components/buttons/hold_slide.dart';
 import 'package:scaredy_cat/ui/components/buttons/primary_action_button.dart';
 import 'package:scaredy_cat/ui/components/motion/fade_switcher.dart';
 import 'package:scaredy_cat/ui/components/playback/end_movie_sheet.dart';
@@ -18,7 +19,6 @@ import 'package:scaredy_cat/ui/screens/movie_screen/timer_header.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/timer_hold_guard.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 import 'package:scaredy_cat/ui/theme/app_timer_layout.dart';
-import 'package:scaredy_cat/ui/theme/app_typography.dart';
 
 /// `MovieScreen` once the timer has started: the header and the bottom block
 /// are pinned, in thumb reach at any text size, and the ring fills the space
@@ -39,34 +39,25 @@ class MovieTimerLayout extends StatelessWidget {
 
   static const _padding = EdgeInsets.only(
     top: AppSpacing.headerTop,
-    bottom: AppSpacing.timerBottom,
+    bottom: AppTimerLayout.timerBottom,
   );
 
   static final _aboveArrows = MovieTimerDial.sides.copyWith(
-    bottom: AppSpacing.timerBottom + AppTimerLayout.skipButton + AppSpacing.sm,
+    bottom:
+        AppTimerLayout.timerBottom + AppTimerLayout.skipButton + AppSpacing.sm,
   );
 
-  // The constraints give the height inside the safe areas. MediaQuery can't:
-  // the SafeArea above has already removed the insets from it.
   @override
-  Widget build(BuildContext context) => LayoutBuilder(
-    builder: (context, constraints) => _content(
-      context,
-      isShort: constraints.maxHeight < AppTimerLayout.shortHeight,
+  Widget build(BuildContext context) => TimerHoldGuard(
+    child: StepPickerHost(
+      canOpen: _canChangeSkip(context),
+      aboveArrows: _aboveArrows,
+      builder: (changeSkip) => _stacked(
+        header: TimerHeader(title: title, onEndMovie: _onEndMovie(context)),
+        bottomBlock: _bottomBlock(context, changeSkip),
+      ),
     ),
   );
-
-  Widget _content(BuildContext context, {required bool isShort}) =>
-      TimerHoldGuard(
-        child: StepPickerHost(
-          canOpen: _canChangeSkip(context),
-          aboveArrows: _aboveArrows,
-          builder: (changeSkip) => _stacked(
-            header: _header(context, isShort: isShort),
-            bottomBlock: _bottomBlock(context, changeSkip),
-          ),
-        ),
-      );
 
   Widget _stacked({required Widget header, required Widget bottomBlock}) =>
       Padding(
@@ -94,23 +85,11 @@ class MovieTimerLayout extends StatelessWidget {
 
   bool get _isFinished => playback.status == PlaybackStatus.finished;
 
-  Widget _header(BuildContext context, {required bool isShort}) => TimerHeader(
-    title: title,
-    maxLines: isShort || _isLargeText(context) ? 1 : 2,
-    maxTextScale: isShort
-        ? AppTimerLayout.shortTitleMaxTextScale
-        : double.infinity,
-    onEndMovie: _onEndMovie(context),
-  );
-
-  static bool _isLargeText(BuildContext context) =>
-      MediaQuery.textScalerOf(context).scale(1) >= AppTypography.largeTextScale;
-
   /// "Back to movies" once the movie is over, otherwise play/pause between
   /// the skip arrows.
   Widget _bottomBlock(
     BuildContext context,
-    ValueChanged<SkipDirection> changeSkip,
+    HoldSlide? Function(SkipDirection) changeSkip,
   ) {
     if (_isFinished) {
       return PrimaryActionButton(

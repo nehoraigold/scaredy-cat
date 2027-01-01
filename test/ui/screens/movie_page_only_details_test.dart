@@ -1,7 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/ui/formatting/playback/playback_phase_label.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
-import 'package:scaredy_cat/ui/screens/ready_screen.dart';
 
 import '../../fakes/full_movie.dart';
 import '../../fakes/movie_builder.dart';
@@ -39,17 +38,6 @@ void main() {
     await tester.enterText(movieSearchInput, movie.title);
     await tester.pumpAndSettle();
     expect(movieRowLabels(tester).single, startsWith(movie.title));
-    expectNoPageOnlyDetail();
-    handle.dispose();
-  });
-
-  testWidgets('#407 AC-18: Ready shows none of the details', (tester) async {
-    final handle = tester.ensureSemantics();
-    await openMoviePage(tester, buildFullMovie(), spoilerFree: false);
-
-    await openReadyScreen(tester);
-
-    expect(find.byType(ReadyScreen), findsOneWidget);
     expectNoPageOnlyDetail();
     handle.dispose();
   });

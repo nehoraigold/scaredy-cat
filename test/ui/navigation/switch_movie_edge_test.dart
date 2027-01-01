@@ -5,7 +5,6 @@ import 'package:scaredy_cat/ui/components/jump_scares/jump_scare_tile.dart';
 import 'package:scaredy_cat/ui/components/jump_scares/no_jump_scares_card.dart';
 import 'package:scaredy_cat/ui/components/playback/switch_movie_sheet.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
-import 'package:scaredy_cat/ui/screens/ready_screen.dart';
 
 import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
@@ -26,17 +25,17 @@ const _backgroundAndBack = [
 ];
 
 void main() {
-  testWidgets('EC-1: a double tap on switch opens one Ready', (tester) async {
+  testWidgets('EC-1: a double tap on switch starts B once', (tester) async {
     await openSheetOverOther(tester);
 
     await tester.tap(_switchButton);
     await tester.tap(_switchButton, warnIfMissed: false);
-    await tester.pumpAndSettle();
+    await settleTimerStart(tester);
 
-    expect(readyScreen, findsOneWidget);
+    expectOtherPlaying(tester);
     await tester.tap(screenBackButton);
     await tester.pumpAndSettle();
-    expect(shownMovie(tester), same(otherMovie));
+    expect(find.byType(MovieScreen), findsNothing);
   });
 
   testWidgets('EC-2: A ending while the sheet is open still switches', (
@@ -49,11 +48,10 @@ void main() {
     await chooseOnSwitchSheet(tester);
 
     expect(tester.takeException(), isNull);
-    expect(tester.widget<ReadyScreen>(readyScreen).movie, same(otherMovie));
-    expect(playbackOf(tester).status, PlaybackStatus.notStarted);
+    expectOtherPlaying(tester);
   });
 
-  testWidgets('EC-3: a switch after B is gone pushes nothing', (tester) async {
+  testWidgets('EC-3: a switch after B is gone starts nothing', (tester) async {
     await openSheetOverOther(tester);
     final screen = tester.element(find.byType(MovieScreen));
     Navigator.of(screen).removeRoute(ModalRoute.of(screen)!);
@@ -62,7 +60,7 @@ void main() {
     await chooseOnSwitchSheet(tester);
 
     expect(tester.takeException(), isNull);
-    expect(readyScreen, findsNothing);
+    expect(selectionOf(tester).value, same(nowPlayingMovie));
     expect(playbackOf(tester).status, PlaybackStatus.playing);
   });
 
@@ -71,16 +69,14 @@ void main() {
   ) async {
     final app = AppHarness([nowPlayingMovie, otherMovie]);
     await app.pump(tester);
-    await app.openMovie(tester, nowPlayingMovie.title);
-    await openReadyScreen(tester);
-    await app.systemBack(tester);
-    await app.systemBack(tester);
     await app.openMovie(tester, otherMovie.title);
+    selectionOf(tester).select(nowPlayingMovie);
+    await tester.pumpAndSettle();
 
-    await openReadyScreen(tester);
+    await watchMovie(tester);
 
     expect(switchSheet, findsNothing);
-    expect(selectionOf(tester).value, same(otherMovie));
+    expectOtherPlaying(tester);
   });
 
   testWidgets('EC-6: browsing B then C and switching leaves only C', (
@@ -100,7 +96,7 @@ void main() {
     await chooseOnSwitchSheet(tester);
 
     expect(selectionOf(tester).value, same(third));
-    expect(playbackOf(tester).status, PlaybackStatus.notStarted);
+    expect(playbackOf(tester).status, PlaybackStatus.playing);
     expect(app.createdClocks, hasLength(1));
   });
 
@@ -113,8 +109,6 @@ void main() {
 
     await openSwitchSheet(tester);
     await chooseOnSwitchSheet(tester);
-    await tester.tap(find.text(ReadyScreen.startLabel));
-    await tester.pumpAndSettle();
     app.clock.tickAt(seconds(9));
     await tester.pump();
 
@@ -155,7 +149,6 @@ void main() {
     await tester.tap(find.byType(NoJumpScaresCard));
     await tester.pumpAndSettle();
     expect(switchSheet, findsNothing);
-    expect(find.byType(ReadyScreen), findsNothing);
     expect(playbackOf(tester).status, PlaybackStatus.playing);
     expect(selectionOf(tester).value, same(nowPlayingMovie));
   });

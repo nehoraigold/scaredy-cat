@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/domain/movies/movie_data_source.dart';
 import 'package:scaredy_cat/domain/warnings/warning_destination.dart';
 import 'package:scaredy_cat/ui/settings/settings_platform.dart';
 
@@ -14,6 +15,18 @@ abstract final class SettingsPlatforms {
     platform: TargetPlatform.android,
     isWeb: false,
     warningDestination: WarningDestination.phone,
+  );
+  static const androidWithBackend = SettingsPlatform(
+    platform: TargetPlatform.android,
+    isWeb: false,
+    warningDestination: WarningDestination.phone,
+    dataSource: MovieDataSource.backend('api.example.com'),
+  );
+  static const webWithBackend = SettingsPlatform(
+    platform: TargetPlatform.android,
+    isWeb: true,
+    warningDestination: WarningDestination.none,
+    dataSource: MovieDataSource.backend('api.example.com'),
   );
   static const web = SettingsPlatform(
     platform: TargetPlatform.android,

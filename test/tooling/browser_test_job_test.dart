@@ -121,6 +121,5 @@ void main() {
     expect(testing, contains('flutter test --platform chrome'));
     expect(testing, contains('--wasm'));
     expect(testing, contains(_listTool));
-    expect(testing, contains('empty scan fails the job'));
   });
 }

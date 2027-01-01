@@ -2,7 +2,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/domain/movies/movie.dart';
 import 'package:scaredy_cat/ui/components/movies/movie_row.dart';
 import 'package:scaredy_cat/ui/formatting/playback/playback_phase_label.dart';
-import 'package:scaredy_cat/ui/screens/ready_screen.dart';
 
 import '../../fakes/movie_builder.dart';
 import '../../fakes/scare_at.dart';
@@ -10,7 +9,6 @@ import '../app_harness.dart';
 import '../navigation/now_playing_harness.dart';
 import '../timer_harness.dart';
 import '../watch_movie.dart';
-import 'movie_page_harness.dart';
 import 'movie_summary_harness.dart';
 import 'movies_screen_harness.dart';
 
@@ -54,17 +52,6 @@ void main() {
 
     expect(nowPlayingBar, findsNothing);
     expect(summaryText, findsOneWidget);
-  });
-
-  testWidgets('#365 AC-28: Ready shows no Summary', (tester) async {
-    final handle = tester.ensureSemantics();
-    await openMoviePage(tester, _shortMovie(), spoilerFree: false);
-
-    await openReadyScreen(tester);
-
-    expect(find.byType(ReadyScreen), findsOneWidget);
-    _expectNoSummary();
-    handle.dispose();
   });
 
   testWidgets('#365 AC-28: the timer shows no Summary while playing, paused '

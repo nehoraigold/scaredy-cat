@@ -1,13 +1,24 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 import 'package:scaredy_cat/domain/movies/movie.dart';
 import 'package:scaredy_cat/ui/navigation/routes/screen_slide_route.dart';
+import 'package:scaredy_cat/ui/navigation/routes/start_background_warning_check.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 
 /// The page that shows one movie, pushed over the app shell. Opening it
 /// never changes playback: only Watch Movie does.
+///
+/// Each visit gets its own background warning check, disposed with the route.
+/// It's created only once the page builds its warning cards, so opening a
+/// timer never reads the permission.
 class MovieRoute extends ScreenSlideRoute<void> {
   MovieRoute._(Movie movie, {super.cutsIn})
-    : super(builder: (_) => MovieScreen(movie));
+    : super(
+        builder: (_) => ChangeNotifierProvider(
+          create: startBackgroundWarningCheck,
+          child: MovieScreen(movie),
+        ),
+      );
 
   /// Pushes [movie]'s screen, unless this context's route is no longer on
   /// top.

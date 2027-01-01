@@ -11,6 +11,7 @@ import 'package:scaredy_cat/ui/settings/settings_area_builders.dart';
 import 'package:scaredy_cat/ui/settings/settings_menu.dart';
 import 'package:scaredy_cat/ui/settings/settings_platform.dart';
 
+import '../../fakes/in_memory_preference_store.dart';
 import '../../fakes/platform_call_recorder.dart';
 import '../../fakes/settings_platforms.dart';
 import '../screens/movie_page_harness.dart';
@@ -40,8 +41,14 @@ void main() {
   for (final MapEntry(key: name, value: platform) in _platforms.entries) {
     for (final mode in BuildMode.values) {
       testWidgets('#422 AC-8: on $name in a ${mode.name} build, General is '
-          'first with one Spoiler-free switch, off', (tester) async {
-        await pumpSettings(tester, _shipped(platform, mode));
+          'first with one Spoiler-free switch, on until chosen', (
+        tester,
+      ) async {
+        await pumpSettings(
+          tester,
+          _shipped(platform, mode),
+          preferenceStore: InMemoryPreferenceStore(),
+        );
 
         final rows = tester
             .widgetList<SettingsAreaRow>(find.byType(SettingsAreaRow))
@@ -59,14 +66,14 @@ void main() {
           find.text('Show only what you need to brace for the next scare'),
           findsOneWidget,
         );
-        expect(spoilerFreeValue(tester), isFalse);
+        expect(spoilerFreeValue(tester), isTrue);
       });
     }
   }
 
   testWidgets('#422 AC-9: the menu row says Spoiler-free only while it is '
       'on', (tester) async {
-    final app = await pumpGeneralMenu(tester);
+    final app = await pumpGeneralMenu(tester, stored: false);
     expect(generalSummary(tester), isNull);
 
     for (final expected in ['Spoiler-free', null]) {
@@ -87,7 +94,7 @@ void main() {
         'a restart', (tester) async {
       final app = await pumpGeneral(
         tester,
-        stored: turnedOn ? null : true,
+        stored: !turnedOn,
         movies: [mixedMovie],
       );
       await tapSpoilerFree(tester);
@@ -111,7 +118,7 @@ void main() {
     testWidgets('#422 AC-11: each tap on the $name flips it once with one '
         'confirmed tap and no sound', (tester) async {
       final calls = PlatformCallRecorder.start(tester);
-      final app = await pumpGeneral(tester);
+      final app = await pumpGeneral(tester, stored: false);
 
       for (final (index, expected) in [true, false].indexed) {
         await tester.tap(target);
@@ -129,7 +136,7 @@ void main() {
   testWidgets('#422 AC-11: two quick taps confirm twice and store off', (
     tester,
   ) async {
-    final app = await pumpGeneral(tester);
+    final app = await pumpGeneral(tester, stored: false);
 
     // A frame apart, before the switch has finished moving.
     await tester.tap(find.text('Spoiler-free'));

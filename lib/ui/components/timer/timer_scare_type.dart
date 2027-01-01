@@ -3,7 +3,6 @@ import 'package:scaredy_cat/domain/jump_scares/jump_scare_type.dart';
 import 'package:scaredy_cat/ui/components/glyphs/glyph_icon.dart';
 import 'package:scaredy_cat/ui/components/jump_scares/jump_scare_type_style.dart';
 import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
-import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 import 'package:scaredy_cat/ui/theme/app_timer_layout.dart';
 
@@ -40,7 +39,7 @@ class TimerScareType extends StatelessWidget {
       GlyphIcon(
         style.glyph,
         color: style.color(colors),
-        size: const Size.square(AppSizes.timerScareIcon),
+        size: const Size.square(AppTimerLayout.timerScareIcon),
       ),
       Text(
         style.label,

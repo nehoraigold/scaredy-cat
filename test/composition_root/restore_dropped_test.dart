@@ -153,7 +153,9 @@ void main() {
       await _expectOpensOnMovies(tester, app);
     });
 
-    testWidgets('Watch Movie on another movie, without Start', (tester) async {
+    testWidgets('Watch Movie on another movie, whose session does', (
+      tester,
+    ) async {
       final other = movieWithScaresAt('Movie B', [firstScare]);
       final app = await _restored(
         tester,
@@ -165,8 +167,10 @@ void main() {
       await chooseOnSwitchSheet(tester);
 
       await app.relaunch(tester);
+      await tester.pumpAndSettle();
 
-      await _expectOpensOnMovies(tester, app);
+      expect(timer, findsOneWidget);
+      expect(selectionOf(tester).value, same(other));
     });
   });
 }

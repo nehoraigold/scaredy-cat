@@ -6,8 +6,8 @@ import 'package:scaredy_cat/ui/components/screen_parts/screen_background.dart';
 import 'package:scaredy_cat/ui/components/screen_parts/screen_header.dart';
 import 'package:scaredy_cat/ui/components/timer/timer_ring.dart';
 import 'package:scaredy_cat/ui/theme/app_gradients.dart';
-import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
+import 'package:scaredy_cat/ui/theme/app_timer_layout.dart';
 
 import '../../fakes/scare_at.dart';
 import '../fake_system_insets.dart';
@@ -51,7 +51,7 @@ void main() {
     expect(tester.takeException(), isNull);
     expect(
       tester.getSize(find.byType(TimerRing)),
-      const Size.square(AppSizes.timerRingMin),
+      const Size.square(AppTimerLayout.timerRingMin),
     );
     await tester.drag(topBlock, const Offset(0, -1000));
     await tester.pumpAndSettle();
@@ -66,7 +66,10 @@ void main() {
     final app = await startOnMockupPhone(tester, _conjuring);
     app.clock.tickAt(seconds(30));
     await tester.pump();
-    expect(tester.getSize(find.byType(TimerRing)).width, AppSizes.timerRing);
+    expect(
+      tester.getSize(find.byType(TimerRing)).width,
+      AppTimerLayout.timerRing,
+    );
 
     useSurface(tester, phone, textScale: 1);
     await tester.pumpAndSettle();

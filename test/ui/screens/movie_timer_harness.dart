@@ -2,14 +2,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/domain/movies/movie.dart';
 import 'package:scaredy_cat/ui/components/timer/timer_ring.dart';
-import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/movie_timer_controls.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/movie_timer_dial.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/movie_timer_layout.dart';
-import 'package:scaredy_cat/ui/screens/ready_screen.dart';
-import 'package:scaredy_cat/ui/theme/app_sizes.dart';
+import 'package:scaredy_cat/ui/theme/app_timer_layout.dart';
 
 import '../app_harness.dart';
+import '../watch_movie.dart';
 
 const phone = Size(360, 640);
 
@@ -32,9 +31,9 @@ void useSurface(
   addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
 }
 
-/// Opens [movie], starts its timer through the Ready screen, and moves the
-/// clock to [elapsed]. Scrolls only on the screens before the timer. The tap
-/// count starts back at zero, so tests count only timer-control taps.
+/// Opens [movie], starts its timer with Watch Movie, and moves the clock to
+/// [elapsed]. Scrolls only on the Movie page. The tap count starts back at
+/// zero, so tests count only timer-control taps.
 Future<AppHarness> startTimer(
   WidgetTester tester,
   Movie movie, {
@@ -43,20 +42,14 @@ Future<AppHarness> startTimer(
   final app = AppHarness([movie]);
   await app.pump(tester);
   await app.openMovie(tester, movie.title);
-  await tester.scrollUntilVisible(find.text(MovieScreen.watchLabel), 100);
-  await _tapReachable(tester, find.text(MovieScreen.watchLabel));
-  await _tapReachable(tester, find.text(ReadyScreen.startLabel));
+  await tester.scrollUntilVisible(watchButton, 100);
+  await tester.ensureVisible(watchButton);
+  await tester.pumpAndSettle();
+  await watchMovie(tester);
   app.tapFeedback.reset();
   app.clock.tickAt(elapsed);
   await tester.pumpAndSettle();
   return app;
-}
-
-Future<void> _tapReachable(WidgetTester tester, Finder finder) async {
-  await tester.ensureVisible(finder);
-  await tester.pumpAndSettle();
-  await tester.tap(finder);
-  await tester.pumpAndSettle();
 }
 
 /// Starts the timer at the default surface, then switches to [size] at 2x
@@ -75,8 +68,8 @@ Future<AppHarness> startTimerThenResize(
 }
 
 /// The space between the pinned header and the pinned controls. It scrolls
-/// only when the ring at `AppSizes.timerRingMin`, or the next scare's details
-/// under it, don't fit.
+/// only when the ring at `AppTimerLayout.timerRingMin`, or the next scare's
+/// details under it, don't fit.
 final topBlock = find.descendant(
   of: find.byType(MovieTimerDial),
   matching: find.byType(Scrollable),
@@ -96,7 +89,7 @@ void expectNothingScrolls(WidgetTester tester) {
   expect(topBlockPosition(tester).maxScrollExtent, 0);
   expect(
     tester.getSize(find.byType(TimerRing)).shortestSide,
-    greaterThanOrEqualTo(AppSizes.timerRingMin),
+    greaterThanOrEqualTo(AppTimerLayout.timerRingMin),
   );
 }
 
@@ -107,7 +100,7 @@ void expectRingAndControlsShow(WidgetTester tester) {
   expect(topBlockPosition(tester).pixels, 0);
   final ring = tester.getRect(find.byType(TimerRing));
   expect(tester.getRect(topBlock).intersect(ring), ring);
-  expect(ring.shortestSide, greaterThanOrEqualTo(AppSizes.timerRingMin));
+  expect(ring.shortestSide, greaterThanOrEqualTo(AppTimerLayout.timerRingMin));
   expect(bottomBlock, findsOneWidget);
   expectFullyOnScreen(tester, bottomBlock);
 }

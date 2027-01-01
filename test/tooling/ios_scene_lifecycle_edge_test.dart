@@ -26,17 +26,6 @@ void main() {
       containsAll(_keysBeforeMigration),
     );
   });
-
-  test('E-6: the docs record the scene rule and the bump step', () {
-    expect(
-      _read('docs/ARCHITECTURE.md'),
-      contains(
-        'UIScene lifecycle (SceneDelegate, the Info.plist scene manifest, '
-        'plugins registered in didInitializeImplicitFlutterEngine)',
-      ),
-    );
-    expect(_read('docs/TESTING.md'), contains('the iOS scene setup'));
-  });
 }
 
 const _keysBeforeMigration = [

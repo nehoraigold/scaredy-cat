@@ -8,7 +8,6 @@ class SilentTapTarget extends StatefulWidget {
   const SilentTapTarget({
     required this.onTap,
     required this.builder,
-    this.onLongPress,
     this.borderRadius,
     this.excludeFromSemantics = false,
     super.key,
@@ -16,9 +15,6 @@ class SilentTapTarget extends StatefulWidget {
 
   /// Null disables the tap and the pressed state.
   final VoidCallback? onTap;
-
-  /// Works even when [onTap] is null.
-  final VoidCallback? onLongPress;
 
   /// The shape of the hover and focus highlights.
   final BorderRadius? borderRadius;
@@ -32,7 +28,7 @@ class SilentTapTarget extends StatefulWidget {
 class _SilentTapTargetState extends State<SilentTapTarget> {
   bool _isHighlighted = false;
 
-  // InkWell also highlights a press that can only become a long press.
+  // The tap can be disabled while a finger is down.
   bool get _isPressed => _isHighlighted && widget.onTap != null;
 
   void _onHighlightChanged(bool isHighlighted) =>
@@ -43,7 +39,6 @@ class _SilentTapTargetState extends State<SilentTapTarget> {
     type: MaterialType.transparency,
     child: InkWell(
       onTap: widget.onTap,
-      onLongPress: widget.onLongPress,
       borderRadius: widget.borderRadius,
       enableFeedback: false,
       excludeFromSemantics: widget.excludeFromSemantics,

@@ -35,9 +35,14 @@ abstract class StoredChoice<T extends Object> extends ChangeNotifier {
       final stored = await _format.read(_store, _key);
       if (_choiceCount == countAtStart) _apply(stored);
     } on PreferenceReadFailure {
-      return;
+      onReadFailed();
     }
   }
+
+  /// Called when the stored choice can't be read. A setting overrides it only
+  /// if that must not count as never chosen.
+  @protected
+  void onReadFailed() {}
 
   /// Applies and notifies, then saves: a value is written, and null removes
   /// the key. On a [PreferenceWriteFailure] it reverts, unless a newer choice

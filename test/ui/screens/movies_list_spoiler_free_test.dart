@@ -72,27 +72,28 @@ const _rowsAfterRefresh = [
 ];
 
 void main() {
-  testWidgets('#121 AC-3, AC-4: on, rows show the level instead of the count, '
-      'and a movie with no scares still says so', (tester) async {
-    await pumpSpoilerMovies(tester, stored: true);
-
-    expect(movieRowTexts(tester), rowsWithLevels);
-    expectNoScareCount();
-  });
-
-  for (final stored in [null, false]) {
-    testWidgets('#121 AC-5, #469 AC-6: with $stored stored, the list and '
-        'search results show the count and no level', (tester) async {
+  for (final stored in [null, true]) {
+    testWidgets('#121 AC-3, AC-4: with $stored stored, rows show the level '
+        'instead of the count, and a movie with no scares still says '
+        'so', (tester) async {
       await pumpSpoilerMovies(tester, stored: stored);
-      expect(movieRowTexts(tester), rowsWithCounts);
-      expectNoScareLevel();
 
-      await searchMovies(tester, queryMatchingAll);
-
-      expect(movieRowTexts(tester), rowsWithCounts);
-      expectNoScareLevel();
+      expect(movieRowTexts(tester), rowsWithLevels);
+      expectNoScareCount();
     });
   }
+
+  testWidgets('#121 AC-5, #469 AC-6: off, the list and search results show '
+      'the count and no level', (tester) async {
+    await pumpSpoilerMovies(tester, stored: false);
+    expect(movieRowTexts(tester), rowsWithCounts);
+    expectNoScareLevel();
+
+    await searchMovies(tester, queryMatchingAll);
+
+    expect(movieRowTexts(tester), rowsWithCounts);
+    expectNoScareLevel();
+  });
 
   testWidgets('#121 AC-6, #469 AC-2: on, search results and the restored list '
       'show levels and no count after every keystroke', (tester) async {

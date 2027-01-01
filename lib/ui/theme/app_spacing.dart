@@ -32,18 +32,6 @@ abstract final class AppSpacing {
   static const double tabBarPadding = xs;
   static const double tabIconGap = 2;
 
-  /// Inside the now-playing bar: before the ring's tap box, after the time,
-  /// above and below the text, and between the box, the text and the time.
-  /// The 48 dp box adds 6 on each side of the 36 dp ring, so the ring and
-  /// the text sit where they would with 12 before and after the ring.
-  static const double nowPlayingStart = 6;
-  static const double nowPlayingEnd = 20;
-  static const double nowPlayingVertical = 6;
-  static const double nowPlayingGap = 6;
-
-  /// Between the now-playing bar's label and its title.
-  static const double nowPlayingLabelGap = 1;
-
   /// Inside the search field's ends, and between its icon and its text.
   static const double searchFieldPadding = screenEdge;
   static const double searchFieldGap = 12;
@@ -114,23 +102,10 @@ abstract final class AppSpacing {
   /// In a jump scare row: between its glyphs and texts.
   static const double scareRowGap = 14;
 
-  /// The Switch movie sheet: from the screen's sides and bottom, inside its
-  /// top, sides and bottom, between its blocks, in from the text's sides,
-  /// and extra below the body.
-  static const double sheetEdge = 8;
-  static const double sheetTop = 28;
-  static const double sheetSide = 20;
-  static const double sheetBottom = 24;
-  static const double sheetGap = 14;
-  static const double sheetTextInset = 4;
-  static const double sheetBodyBottom = 8;
-
-  /// On Ready: above, beside and below the instruction, and between the
-  /// status cards.
+  /// Above, beside and below the instruction at the top of the warning test.
   static const double instructionTop = 16;
   static const double instructionInset = 4;
   static const double instructionBottom = 20;
-  static const double readyStackGap = 14;
 
   /// In a status card: inside its edge, between its glyph and text and
   /// between its message and action.
@@ -142,8 +117,4 @@ abstract final class AppSpacing {
   static const double aboutBodyTop = 28;
   static const double aboutBodyBottom = 20;
   static const double aboutBuildInfoTop = xl;
-
-  /// Below the timer's play/pause control, above the bottom safe area: the
-  /// mockups' 44 minus their 34 dp home indicator.
-  static const double timerBottom = 10;
 }

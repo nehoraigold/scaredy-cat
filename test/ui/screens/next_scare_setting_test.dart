@@ -1,7 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/application/settings/spoiler_free_preference.dart';
 import 'package:scaredy_cat/domain/jump_scares/jump_scare_type.dart';
-import 'package:scaredy_cat/ui/screens/ready_screen.dart';
 import 'package:scaredy_cat/ui/settings/general_area.dart';
 import 'package:scaredy_cat/ui/settings/spoiler_free_row.dart';
 
@@ -40,8 +39,7 @@ Future<(AppHarness, HeldReadPreferenceStore)> _startWhileReading(
   final app = AppHarness([movie], preferenceStore: store);
   await app.pump(tester);
   await app.openMovie(tester, movie.title);
-  await openReadyScreen(tester);
-  await tester.tap(find.text(ReadyScreen.startLabel));
+  await tester.tap(watchButton);
   await pumpEachFrame(tester, _expectNoDescription);
   app.clock.tickAt(seconds(10));
   await pumpEachFrame(tester, _expectNoDescription);

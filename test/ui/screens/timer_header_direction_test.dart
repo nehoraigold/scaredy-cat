@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/motion/end_fade_mask.dart';
 import 'package:scaredy_cat/ui/components/playback/end_movie_menu_button.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/timer_header.dart';
-import 'package:scaredy_cat/ui/theme/app_sizes.dart';
+import 'package:scaredy_cat/ui/theme/app_timer_layout.dart';
 
 import '../components/component_harness.dart';
 
@@ -16,11 +16,7 @@ Future<void> _pump(WidgetTester tester, TextDirection direction) =>
         textDirection: direction,
         child: SizedBox(
           width: phoneWidth,
-          child: TimerHeader(
-            title: 'The Haunting',
-            maxLines: 2,
-            onEndMovie: () {},
-          ),
+          child: TimerHeader(title: 'The Haunting', onEndMovie: () {}),
         ),
       ),
     );
@@ -36,7 +32,7 @@ void main() {
       await tester.pumpAndSettle();
       final open = tester.getRect(_menu);
 
-      expect(open.width, AppSizes.endMovieMenuWidth);
+      expect(open.width, AppTimerLayout.endMovieMenuWidth);
       final isRtl = direction == TextDirection.rtl;
       expect(
         isRtl ? open.left : open.right,

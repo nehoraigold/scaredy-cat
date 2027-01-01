@@ -12,7 +12,7 @@ import 'package:scaredy_cat/ui/components/timer/next_scare_details.dart';
 import 'package:scaredy_cat/ui/components/timer/timer_ring.dart';
 import 'package:scaredy_cat/ui/components/timer/timer_scare_type.dart';
 import 'package:scaredy_cat/ui/formatting/playback/playback_phase_label.dart';
-import 'package:scaredy_cat/ui/theme/app_sizes.dart';
+import 'package:scaredy_cat/ui/theme/app_timer_layout.dart';
 
 import '../../fakes/scare_at.dart';
 import '../components/skip_button_finders.dart';
@@ -52,7 +52,7 @@ void main() {
     final ring = tester.getRect(find.byType(TimerRing));
     final header = tester.getRect(find.byType(ScreenHeader));
     final button = tester.getRect(find.byType(PrimaryActionButton));
-    expect(ring.size, const Size.square(AppSizes.timerRing));
+    expect(ring.size, const Size.square(AppTimerLayout.timerRing));
     expect(ring.top - header.bottom, closeTo(button.top - ring.bottom, 0.5));
   });
 

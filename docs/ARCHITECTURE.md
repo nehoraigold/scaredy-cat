@@ -32,6 +32,7 @@ Every piece of knowledge has one home. Formatting, parsing, constants, theme val
 - **Minimal comments.** Code explains *what*; a comment may explain *why* when the reason isn't obvious. No commented-out code, no `TODO`s without an issue number, no doc comments that restate the name.
 - **No magic values.** Durations, sizes, colors and strings go in named constants or the theme.
   - Design values live only in lib/ui/theme/ as token classes (AppSpacing, AppRadius, AppSizes, AppColors, AppGradients, AppTypography, AppMotion) or ThemeData; test/design_token_rules_test.dart rejects Colors.*, font family strings and numeric spacing, size or radius literals elsewhere in lib/ui/ (why: #21).
+  - A new spacing or size token that only one screen or component uses goes in that screen's or component's App…Layout class, never in AppSpacing or AppSizes, which hold the scale and what several of them share (why: #486).
   - The ColorScheme is AppColorScheme.dark, built explicitly from AppColors and never seeded; widgets read colors only through it and gradients only through AppGradients, and test/design_token_rules_test.dart rejects AppColors outside lib/ui/theme/ (why: #50, #199).
   - Bundled fonts live in assets/fonts/<family>/ with their license file, and only AppTypography names a font family (why: #199).
   - Display-font styles are built only through AppTypography's display factory, which sets opsz to the font size (clamped 12–96) and wght to the weight via DisplayAxes; never change a display style's fontSize with copyWith (why: #245).
@@ -109,9 +110,10 @@ lib/ui/components/, lib/ui/navigation/ and lib/ui/formatting/ hold only subfolde
 A lib/ folder that directly holds more than about 20 Dart files is a cue for the architect to consider reorganizing it, not a hard limit (why: #457).
 
 Screens below the shell open as routes pushed on the root `Navigator`, never by swapping widgets in place, and bottom-navigation tabs are a list of `AppDestination`s, never a `switch` (why: #20).
-Screens are pushed only as ScreenSlideRoute, never MaterialPageRoute: it owns the push transition, its reduce-motion durations and the iOS edge swipe (EdgeSwipeBack), and a screen that hands over to the one below pops with ScreenSlideRoute.popInPlace (why: #229). Only a timer restored at launch cuts in (cutsIn) (why: #402).
-Only the idle Movie header and Ready's share an element across a push, through ScreenHeader.sharedTag (a Hero per part with Flutter's default flight, which measures the header inside the route's slide, so it never follows it); no other route uses Hero (why: #278).
+Screens are pushed only as ScreenSlideRoute, never MaterialPageRoute: it owns the push transition, its reduce-motion durations and the iOS edge swipe (EdgeSwipeBack) (why: #229). Only a timer restored at launch cuts in (cutsIn) (why: #402).
 Every bottom-navigation tab stays mounted in SwipeableTabPages, Offstage and with tickers off while fully off screen, so switching never loses a tab's state; only TabSlideController moves the tab position: a tab tap slides it over (only the search button cuts), a horizontal swipe moves it with the finger and settles by TabSwipeRelease; a tab is built lazily only if its own plan needs it (why: #67, #228, #375, #424).
+
+Past either end of the tabs only the pages move, by TabEdgePull and through TabSlideController.pagesPosition; the pill and the tabs' selected look read TabSlideController.position, which never leaves the tabs (why: #545).
 
 State holders in `application/` are `ChangeNotifier`s exposed with `provider`, and get their dependencies through constructors (why: #2).
 
@@ -119,7 +121,7 @@ An application class that reads another state holder takes a narrow Listenable i
 
 Widgets in lib/ui/components/ take data and callbacks through their constructors and never read providers; only screens, NowPlayingSlot, MovieSearchDock, MovieSearchButton, ReduceMotionOverride, and the setting rows and area summaries in lib/ui/settings/ read state holders (why: #51, #70, #71, #200, #225, #247).
 
-Settings is a menu of SettingsAreas built once at startup by SettingsMenu.of from settingsAreaBuilders and the SettingsPlatform, and each area opens the shared SettingsAreaScreen; an area or setting never changes the menu or that screen, values persist only through the PreferenceStore built in ScaredyCatAppFactory, a failed read means the default, and a failed write reverts the value and is reported only through SettingsSaveStatus (why: #71, #247).
+Settings is a menu of SettingsAreas built once at startup by SettingsMenu.of from settingsAreaBuilders and the SettingsPlatform, and each area opens the shared SettingsAreaScreen; an area or setting never changes the menu or that screen, values persist only through the PreferenceStore built in ScaredyCatAppFactory, a failed read means the default, except for a switch that sends data from the phone, where it means off (StoredChoice.onReadFailed), and a failed write reverts the value and is reported only through SettingsSaveStatus (why: #71, #247, #543).
 
 A Settings area leaves out a background-warning row through SettingsPlatform.warningDestination, never by checking the platform (why: #356).
 
@@ -129,7 +131,7 @@ A setting's "follow the default" option (such as Auto) is stored as no value, th
 
 A saved choice that isn't a setting (Not now on the warning test offer, each skip arrow's number) is saved through StoredChoice.keep: when saving fails it still applies until the app closes, and nothing is reported (why: #403).
 
-What a screen may reveal about jump scares comes only from ScareVisibility, one value per screen with a flag for each thing it can hide; spoiler-free on and off are its two presets, it is the spoiler-free one until the saved choice is read, and only lib/composition_root/ and lib/ui/settings/ use SpoilerFreePreference, so no screen or component checks the mode (why: #422).
+What a screen may reveal about jump scares comes only from ScareVisibility, one value per screen with a flag for each thing it can hide; spoiler-free on and off are its two presets, it is the spoiler-free one unless the saved choice is off, so a missing, unread or unreadable choice never shows a spoiler, and only lib/composition_root/ and lib/ui/settings/ use SpoilerFreePreference, so no screen or component checks the mode (why: #422, #523).
 
 A movie's content labels are optional and about the whole movie: the decoder skips categories the app doesn't know, an empty set means unlabeled, and nothing in the app says or implies that a movie lacks something (why: #394).
 
@@ -147,11 +149,13 @@ What the Movies tab lists, and the sorts and decades it offers, come only from M
 
 AppShell has one dockAction, shown beside the tab bar on every tab, and gives it a HomeTab (the first destination) to select; the search button selects Movies in the same frame as it opens search, and closing search never restores the earlier tab (why: #216).
 
-Tab screens and pushed screens with no tab bar scroll behind a floating bottom bar placed by FloatingBottomBar under BottomFade (Scaffold.extendBody): no bottom SafeArea, but the scroll view ends with scrollEndClearance(context) of padding; Movie and Settings areas, whose lists end only the bar area above the edge, use the scroll-aware fade (ScrollAwareBottomFade, through NowPlayingScreenFrame.scrollAwareFade for frame users) so it never covers their last row (why: #200, #201, #294, #302).
+Tab screens and pushed screens with no tab bar scroll behind a floating bottom bar placed by FloatingBottomBar under BottomFade (Scaffold.extendBody): no bottom SafeArea, but the scroll view ends with scrollEndClearance(context) of padding; every screen in NowPlayingScreenFrame gets the scroll-aware fade (ScrollAwareBottomFade), so it never covers the end of the content (why: #200, #201, #294, #302, #537).
 
 Content that expands inside a scroll view under the floating bottom bar scrolls itself into view once fully open through revealInScrollView, which keeps it clear of the same scrollEndClearance the scroll view ends with; the Movie page's section cards (ExpandableSectionCard) are the exception and never scroll the page (why: #328, #422, #365).
 
-Opening a movie's screen never changes playback: only Watch Movie (ReadyRoute.open) and SessionRestorer select a movie, Watch Movie asks first through SwitchMovieSheet while another movie plays or is paused, and a Movie screen's layout comes only from SessionOwnership (why: #164, #402).
+Opening a movie's screen never changes playback: only Watch Movie (SessionStart.watch, which selects and starts in one step) and SessionRestorer select a movie, Watch Movie asks first through SwitchMovieSheet while another movie plays or is paused, and a Movie screen's layout comes only from SessionOwnership (why: #164, #402, #524).
+
+Starting a movie never goes through a screen, sheet or prompt, except SwitchMovieSheet: what the viewer should know first is a card on the Movie page, in MovieWarningCards (why: #524).
 
 Every bottom sheet is built on SheetShell, which alone calls showModalBottomSheet and closes a sheet only once (why: #394).
 
@@ -185,7 +189,7 @@ Background jump scare warnings go only through BackgroundWarningScheduler, which
 
 Where background warnings can arrive comes only from WarningRouting.destination, built once in the composition root; other code reads the injected WarningDestination and never checks the platform for it (why: #355).
 
-Ready offers the warning test only through WarningTestOffer.isDue, and Not now is a nudge, not a setting: a failed save hides the offer until the app restarts and reports nothing (why: #188).
+The Movie page offers the warning test only through WarningTestOffer.isDue, and Not now is a nudge, not a setting: a failed save hides the offer until the app restarts and reports nothing (why: #188).
 
 Which jump scares warn is decided only by ScareFilter, through PlaybackController.warningSchedule; the countdown, in-app and background warnings all read that schedule, never the movie's full one (why: #249).
 
@@ -217,7 +221,7 @@ Glass and its shadow are drawn only by GlassSurface: a grouped backdrop blur the
 
 A tappable GlassSurface adds no semantics of its own: its caller wraps it in a labeled Semantics with the same onTap (why: #282).
 
-A control that closes on an outside tap uses TapRegion(consumeOutsideTaps: true), not a full-screen barrier, so the tap does nothing else; a control that must still act on that tap joins the region's groupId (why: #312).
+A control that closes when anything outside it is used is wrapped in OutsideUseRegion, not a full-screen barrier: a touch outside does nothing else, and a screen reader's action also acts, because Flutter can't consume it; a control that must still act on that touch joins the region's groupId through a TapRegion (why: #312, #514).
 
 Widgets learn about reduce motion only from AppMotion.duration and AppMotion.isReduced, which count either MediaQuery.disableAnimationsOf (Android) or MediaQuery.reduceMotionOf (iOS) and are the only readers of both (checked by test/design_token_rules_test.dart), so an in-app setting overrides them once at the root by setting both flags (why: #227).
 
@@ -235,11 +239,11 @@ The card look comes only from AppCard, and a list is one DividedCard with hairli
 A lazy list is one DividedSliverCard instead, the only other place that draws the card look: a lazy sliver can't sit inside RaisedSurface, so it paints AppCard.gradient, AppCard.borderRadius and AppCard.depth on a DecoratedSliver, with TopEdgeHighlightPainter on its first row (why: #326).
 An expandable card row is built only with ExpandableCardRow, which alone owns the toggle, its reduce-motion timing, the reveal into view and the row's one expanded-state node (why: #356).
 
-Movie, Ready, the timer, Settings area screens and About start with ScreenHeader, the only back button, which pops with Navigator.maybePop (why: #201, #247, #248). Only the timer replaces that through ScreenHeader.onBack, with Navigator.pop, so "<" leaves in one tap while system Back first closes an open menu or step picker (why: #312, #403).
+Movie, the timer, Settings area screens and About start with ScreenHeader, the only back button, which pops with Navigator.maybePop (why: #201, #247, #248). Only the timer replaces that through ScreenHeader.onBack, with Navigator.pop, so "<" leaves in one tap while system Back first closes an open menu or step picker (why: #312, #403).
 
 Redesigned widgets draw icons only as AppGlyph paths copied from the mockups, never Material icons, and the bottom bars are our own widgets (GlassTabBar, GlassTab), never Material's NavigationBar (why: #200, #201).
 
-The selected-tab pill is one CellPill behind GlassTabBar's tabs, and it and the tabs' selected look read the same tab position TabSlideController owns, so pill and page always agree; never drawn by each GlassTab (why: #228, #375, #424).
+The selected-tab pill is one CellPill behind GlassTabBar's tabs, and it and the tabs' selected look read the same tab position TabSlideController owns, so pill and page agree everywhere but past the ends; never drawn by each GlassTab (why: #228, #375, #424).
 
 Whether a movie is over comes only from `MovieEnd`: its optional runtime, never earlier than the last jump scare, and a movie with no runtime never finishes on its own (why: #106).
 
@@ -264,6 +268,7 @@ flowchart LR
     app -- reads when BACKEND_URL is unset --> bundled
     app -- GET /v1/movies over HTTPS --> backend
     backend -- JSON: movies and jump scare times --> app
+    app -- POST /v1/diagnostics: crash reports, unless turned off --> backend
     app -- saves each good download, shows it at launch --> saved
     app -- vibrates at each jump scare --> haptics
     app -- schedules warnings while not in use and playing --> notifications
@@ -282,7 +287,9 @@ Movie data, bundled or from the backend, is an object whose "movies" key (define
 
 The backend URL is build-time configuration (--dart-define=BACKEND_URL) holding only the backend's address, checked by BackendUri.parse at startup: HTTPS only, absolute, with a host, no query or fragment, and no version path segment. A set but invalid value fails fast (why: #4, #292).
 
-Each backend API version has one home in lib/data/ (MovieApiV1: its path and its decoder) and nothing outside lib/data/ names it; within a version only optional fields are added, the decoder ignores unknown keys, and a saved movie list keeps the version that wrote it and is read only through that version's decoder (why: #292).
+Each version of a backend endpoint has one home in lib/data/ (MovieApiV1, DiagnosticsApiV1) and nothing outside lib/data/ names it; within a version only optional fields are added, the decoder ignores unknown keys, and a saved movie list keeps the version that wrote it and is read only through that version's decoder (why: #292, #543).
+
+A diagnostic report holds only an error's type, the library and action names written in code, stack frames, the platform and the build, chosen only by ErrorReportBuilder and DiagnosticReportCodec: never an error's message or context, an ID or a time. It waits in a ReportQueue, which holds only what its switch allows, and ReportDelivery sends it only while no movie plays; a failure to save or send one is never reported (why: #543).
 
 In backend builds the movie list on screen changes only through MovieListController.load (launch, Try again), refresh (pull to refresh, Update movie list) and showLatest (reopen, via MovieListReopenRefresh); a download is saved, through MoviePayloadStore, only by StoredMovieDownloadCache after it decodes, an automatic download is held until the next reopen, a failed download reaches the user only as one MovieRefreshNotice through RefreshFailureReporter, shown once by the Movies tab, and the bundled list is never a fallback (why: #327, #266).
 
@@ -336,6 +343,8 @@ CI fails when line coverage of all of `lib/` falls below the ratcheting gate in 
 Shared docs and tests never list every file, class, component, screen or token: tests scan folders, coverage imports are generated (`test/generated/`, gitignored) and checked by `tool/check_coverage.dart`, and docs hold purpose and rules while values stay in code (why: #126).
 
 A test never checks only that something a finished change removed is still gone, unless a tool can bring it back, and never lists which files have adopted a shared component; the PR that makes the change shows it instead (why: #495).
+
+A test never checks a doc's wording, only a value the doc shares with code, config or another file, or how the docs are organized; the PR's reviewers check that a new rule is recorded (why: #500).
 
 Tests build a Movie only through buildMovie in test/fakes/movie_builder.dart, passing just the fields they're about, so a new Movie field changes one test file; test/movie_builder_rules_test.dart rejects any other Movie(...) call under test/ (why: #291).
 

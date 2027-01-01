@@ -1,46 +1,48 @@
-import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/ui/components/glyphs/app_glyph.dart';
 import 'package:scaredy_cat/ui/components/playback/skip_button.dart';
+import 'package:scaredy_cat/ui/components/playback/step_picker_option.dart';
+import 'package:scaredy_cat/ui/components/playback/step_picker_size.dart';
 
 import '../../fakes/scare_at.dart';
 import '../components/component_harness.dart';
-import '../find_glyph.dart';
-
-/// From the arc's center to the inner edge of its stroke.
-const _insideRadius = 25.0 - 2;
+import 'number_in_arrow.dart';
 
 // Lives here for this folder's real fonts, which decide what fits.
 void main() {
-  for (final textScale in [1.0, 2.0, 3.1]) {
-    for (final number in [5, 15, 30]) {
+  for (final number in [5, 15, 30]) {
+    for (final textScale in [1.0, 2.0, 3.1]) {
       testWidgets('#505 AC-26: at ${textScale}x $number stays on one line, '
           'inside the arrow', (tester) async {
         await pumpComponent(
           tester,
-          SkipButton(offset: seconds(-number), onPressed: () {}, onHold: () {}),
+          SkipButton(
+            offset: seconds(-number),
+            onPressed: () {},
+            onHold: () => null,
+          ),
           textScale: textScale,
         );
 
-        final text = find.text('$number');
-        final paragraph = tester.renderObject<RenderParagraph>(text);
-        final drawn = paragraph.getBoxesForSelection(
-          TextSelection(baseOffset: 0, extentOffset: '$number'.length),
-        );
-        expect(drawn, hasLength(1));
-        expect(paragraph.didExceedMaxLines, isFalse);
+        expectInsideBackArrow(tester, '$number');
+      });
+    }
 
-        final arrow = tester.getRect(findGlyph(AppGlyph.skipBack));
-        final arc = arrow.topLeft + const Offset(32, 34);
-        final box = tester.getRect(text);
-        for (final corner in [
-          box.topLeft,
-          box.topRight,
-          box.bottomLeft,
-          box.bottomRight,
-        ]) {
-          expect((corner - arc).distance, lessThan(_insideRadius));
-        }
+    for (final textScale in [1.0, 2.0]) {
+      testWidgets('#517 AC-14: at ${textScale}x $number stays on one line, '
+          'inside the arrow of a compact option', (tester) async {
+        await pumpComponent(
+          tester,
+          StepPickerOption(
+            offset: seconds(-number),
+            label: '$number seconds',
+            isSelected: false,
+            size: StepPickerSize.compact,
+            onTap: () {},
+          ),
+          textScale: textScale,
+        );
+
+        expectInsideBackArrow(tester, '$number');
       });
     }
   }

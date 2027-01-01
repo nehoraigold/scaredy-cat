@@ -4,12 +4,15 @@ import 'package:scaredy_cat/domain/warnings/warning_destination.dart';
 import 'fake_app_use.dart';
 import 'fake_app_visibility.dart';
 import 'fake_background_warning_permission.dart';
+import 'fake_error_source.dart';
 import 'fake_one_shot_timer.dart';
 import 'fake_playback_clock.dart';
 import 'fake_ports.dart';
+import 'in_memory_report_store.dart';
 import 'recording_background_warning_scheduler.dart';
 import 'recording_haptic_device.dart';
 import 'recording_jump_scare_alert.dart';
+import 'recording_report_sender.dart';
 import 'recording_screen_wake_lock.dart';
 import 'recording_tap_feedback.dart';
 import 'recording_warning_test_sender.dart';
@@ -56,6 +59,21 @@ void main() {
       expect(device.createAppVisibility, same(createAppVisibility));
       expect(device.createAppUse, same(createAppUse));
       expect(device.screenWakeLock, same(screenWakeLock));
+    });
+
+    test('diagnostics', () {
+      FakeErrorSource createErrorSource() => FakeErrorSource();
+      final store = InMemoryReportStore();
+      final sender = RecordingReportSender();
+      final ports = FakePorts.diagnostics(
+        createErrorSource: createErrorSource,
+        store: store,
+        sender: sender,
+      );
+
+      expect(ports.createErrorSource, same(createErrorSource));
+      expect(ports.store, same(store));
+      expect(ports.sender, same(sender));
     });
 
     test('backgroundWarnings', () {
@@ -106,6 +124,15 @@ void main() {
         isNot(same(first.createAppVisibility())),
       );
       expect(first.createAppUse(), isNot(same(first.createAppUse())));
+    });
+
+    test('diagnostics, which creates a new source per call', () {
+      final first = FakePorts.diagnostics();
+      final second = FakePorts.diagnostics();
+
+      expect(first.createErrorSource(), isNot(same(first.createErrorSource())));
+      expect(first.store, isNot(same(second.store)));
+      expect(first.sender, isNot(same(second.sender)));
     });
 
     test('backgroundWarnings, which arrive nowhere', () {

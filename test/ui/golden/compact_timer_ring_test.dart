@@ -114,12 +114,16 @@ void main() {
   }
 
   for (final (:width, :textScale) in compactViews) {
-    final side = switch ((width, textScale)) {
-      (320, _) => 280,
-      (_, < 2) => 320,
-      _ => 295,
-    };
     for (final title in [...shortTitles, compactTitle, longTitle]) {
+      final hasTwoLines =
+          title == longTitle || (title == compactTitle && width == 320);
+      final side = switch ((width, textScale)) {
+        (_, 2) when hasTwoLines => 261,
+        (320, _) => 280,
+        (_, 2) => 295,
+        _ when hasTwoLines => 292,
+        _ => 320,
+      };
       testWidgets('#476 AC-10, #492 AC-11, #505 AC-27: at ${textScale}x and '
           '$width wide, under "$title", the ring is $side, at least 16 below '
           'the header, over the description', (tester) async {

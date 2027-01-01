@@ -2,14 +2,14 @@
 
 Part of the [design system](../../DESIGN.md), which has the rules for every screen. Write one sentence per line.
 
-- **Warning test** (pushed over Warnings, #356, or over Ready from its offer, #188): `headerTop` below the top safe area, `screenEdge` sides, then `ScreenHeader` "Test warnings".
+- **Warning test** (pushed over Warnings, #356, or over a movie's page from its offer, #188): `headerTop` below the top safe area, `screenEdge` sides, then `ScreenHeader` "Test warnings".
   The step's content scrolls behind the `BottomFade` and its buttons, which float in `FloatingBottomBar` `dockEdge` from the sides, `dockGap` apart, primary first; there is no now-playing bar.
   Secondary buttons are `regular` (`actionButton` high), not the mockup's 54 dp, so every button is at least 56 dp.
   A new step fades over `fade` (a cut with reduce-motion) and is heard once as a live region.
   Each visit starts at Start and reads the permission again; leaving while waiting cancels the test.
   A failed save of the answer shows the save error card on Warnings.
   The values come from `AppWarningTestLayout` and `AppWarningTestTypography`.
-  - **Start:** the intro "Check that you will feel a warning with your phone locked." (as Ready's instruction), an `AppCard` of three numbered steps ("Tap Send test warning.", "Lock your phone.", "Wait about 10 seconds."; each number in `secondary` on a round `stepBadge`, not read out), then the note "Silent mode is fine.
+  - **Start:** the intro "Check that you will feel a warning with your phone locked." in `instruction` (`AppSurfaceColors.instruction`) with `instructionTop` above, `instructionInset` at the sides and `instructionBottom` below, an `AppCard` of three numbered steps ("Tap Send test warning.", "Lock your phone.", "Wait about 10 seconds."; each number in `secondary` on a round `stepBadge`, not read out), then the note "Silent mode is fine.
     Focus or Do Not Disturb must be off." in `note` (`onSurfaceVariant`).
     Primary "Send test warning" once notifications are allowed.
     While the permission is read there's no button; while notifications are not asked or denied, the `NotificationStatusCard` follows, `sectionGap` below, and there's no Send.

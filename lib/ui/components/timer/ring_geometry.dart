@@ -1,7 +1,6 @@
 import 'dart:ui';
 
 import 'package:scaredy_cat/ui/components/timer/ring_turns.dart';
-import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_timer_layout.dart';
 import 'package:scaredy_cat/ui/theme/app_warning_test_layout.dart';
 
@@ -20,18 +19,18 @@ final class RingGeometry {
 
   /// The timer's ring, with the dot at its tip.
   static const timer = RingGeometry(
-    viewBox: AppSizes.timerRing,
-    radius: AppSizes.timerRingRadius,
-    stroke: AppSizes.timerRingStroke,
-    dotRadius: AppSizes.timerDotRadius,
+    viewBox: AppTimerLayout.timerRing,
+    radius: AppTimerLayout.timerRingRadius,
+    stroke: AppTimerLayout.timerRingStroke,
+    dotRadius: AppTimerLayout.timerDotRadius,
   );
 
   /// The timer's ring while its dot can be dragged: a knob, with a halo while
   /// it's held.
   static const timerWithKnob = RingGeometry(
-    viewBox: AppSizes.timerRing,
-    radius: AppSizes.timerRingRadius,
-    stroke: AppSizes.timerRingStroke,
+    viewBox: AppTimerLayout.timerRing,
+    radius: AppTimerLayout.timerRingRadius,
+    stroke: AppTimerLayout.timerRingStroke,
     dotRadius: AppTimerLayout.knobRadius,
     dotRim: AppTimerLayout.knobRim,
     haloRadius: AppTimerLayout.knobHalo,

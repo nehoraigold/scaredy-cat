@@ -5,8 +5,8 @@ import 'package:scaredy_cat/ui/components/buttons/primary_action_button.dart';
 import 'package:scaredy_cat/ui/components/jump_scares/no_jump_scares_card.dart';
 import 'package:scaredy_cat/ui/components/jump_scares/scare_summary.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
+import 'package:scaredy_cat/ui/screens/movie_screen/movie_timer_layout.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/scare_list_card.dart';
-import 'package:scaredy_cat/ui/screens/ready_screen.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
 import '../../fakes/full_movie.dart';
@@ -124,17 +124,22 @@ void main() {
   });
 
   testWidgets('#407 AC-20: tapping the note does nothing, and a double tap on '
-      'Watch Movie still opens Ready once', (tester) async {
-    await openMoviePage(tester, buildFullMovie(), spoilerFree: false);
+      'Watch Movie still starts the timer once', (tester) async {
+    final app = await openMoviePage(
+      tester,
+      buildFullMovie(),
+      spoilerFree: false,
+    );
 
     await tester.tap(cutNote);
     await tester.pumpAndSettle();
     expect(find.byType(MovieScreen), findsOneWidget);
-    expect(find.byType(ReadyScreen), findsNothing);
+    expect(find.byType(MovieTimerLayout), findsNothing);
 
     await tester.tap(_watch);
     await tester.tap(_watch, warnIfMissed: false);
     await tester.pumpAndSettle();
-    expect(find.byType(ReadyScreen, skipOffstage: false), findsOneWidget);
+    expect(find.byType(MovieTimerLayout), findsOneWidget);
+    expect(app.tapFeedback.tapCount, 1);
   });
 }

@@ -7,7 +7,7 @@ enum SessionOwnership {
   /// The session is this movie's and has started: its screen shows the timer.
   own,
 
-  /// Nothing is playing or paused: Watch Movie goes straight to Ready.
+  /// Nothing is playing or paused: Watch Movie starts the timer.
   free,
 
   /// Another movie is playing or paused: Watch Movie asks first.

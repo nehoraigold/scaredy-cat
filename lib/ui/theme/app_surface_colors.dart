@@ -29,7 +29,7 @@ abstract final class AppSurfaceColors {
   static const Color sheetBody = AppColors.sheetBody;
   static const Color scrim = AppColors.scrim;
 
-  /// Ready's instruction: the same color as the sheet body.
+  /// The warning test's instruction: the same color as the sheet body.
   static const Color instruction = AppColors.sheetBody;
 
   /// A `ChoiceSelector`'s track, the edge just inside it, and the label of

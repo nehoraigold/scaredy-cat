@@ -2,7 +2,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/ui/components/movies/movie_row.dart';
 import 'package:scaredy_cat/ui/components/playback/playback_control.dart';
 import 'package:scaredy_cat/ui/formatting/playback/playback_phase_label.dart';
-import 'package:scaredy_cat/ui/screens/ready_screen.dart';
 
 import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
@@ -20,7 +19,7 @@ void _expectNoLabels(String where) {
 }
 
 void main() {
-  testWidgets('#394 AC-14: Ready and the timer never show or say a label', (
+  testWidgets('#394 AC-14: the timer never shows or says a label', (
     tester,
   ) async {
     final handle = tester.ensureSemantics();
@@ -30,11 +29,7 @@ void main() {
     await app.openMovie(tester, movie.title);
     expect(labelTags, findsOneWidget);
 
-    await openReadyScreen(tester);
-    _expectNoLabels('Ready');
-
-    await tester.tap(find.text(ReadyScreen.startLabel));
-    await tester.pumpAndSettle();
+    await watchMovie(tester);
     expect(find.byTooltip(PlaybackControl.pauseLabel), findsOneWidget);
     _expectNoLabels('playing');
 

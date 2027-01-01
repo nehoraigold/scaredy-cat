@@ -54,7 +54,7 @@ abstract final class JumpScareNotification {
     title: title,
   );
 
-  /// Asks for no permission: the viewer asks from the Ready screen.
+  /// Asks for no permission: the viewer asks from a warning card.
   static const initialization = InitializationSettings(
     android: AndroidInitializationSettings('@mipmap/ic_launcher'),
     iOS: DarwinInitializationSettings(

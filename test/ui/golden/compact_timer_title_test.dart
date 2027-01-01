@@ -5,11 +5,12 @@ import 'package:scaredy_cat/ui/components/playback/playback_control.dart';
 import '../../fakes/scare_at.dart';
 import '../components/skip_button_finders.dart';
 import '../drawn_text.dart';
-import '../navigation/shared_header_harness.dart' show headerTitle;
+import '../header_title.dart';
 import '../screens/compact_timer_harness.dart';
 import '../screens/movie_timer_harness.dart';
 import '../screens/next_scare_harness.dart';
 import '../screens/timer_fade_harness.dart';
+import '../screens/timer_title_harness.dart';
 
 /// Wider than the header at its normal size.
 const _longWord = 'Supercalifragilisticexpialidocious';
@@ -70,7 +71,7 @@ void main() {
     }
   }
 
-  testWidgets('#492 AC-10: at 2x a long title takes one line and ends in an '
+  testWidgets('#492 AC-10: at 2x a long title takes 2 lines and ends in an '
       'ellipsis, and screen readers get all of it as a header', (tester) async {
     final semantics = tester.ensureSemantics();
     await showCompactTimer(
@@ -79,8 +80,7 @@ void main() {
       movie: longestDescribed(title: longTitle),
     );
 
-    expect(lineCount(drawnTitle()), 1);
-    expect(drawnTitle().didExceedMaxLines, isTrue);
+    expectTitleCutOff();
     expect(
       tester.getSemantics(headerTitle),
       isSemantics(label: longTitle, isHeader: true),

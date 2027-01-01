@@ -1,31 +1,13 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/application/playback/back_skip_preference.dart';
 import 'package:scaredy_cat/ui/formatting/playback/playback_phase_label.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
 import '../../fakes/scare_at.dart';
-import '../../fakes/watched_key_preference_store.dart';
-import '../app_harness.dart';
 import '../components/skip_button_finders.dart';
 import '../record_platform_messages.dart';
 import '../timer_harness.dart';
-import '../watch_movie.dart';
 import 'skip_arrows_harness.dart';
 import 'step_picker_harness.dart';
-
-/// The timer over a store that records what's saved for the back arrow.
-Future<(AppHarness, WatchedKeyPreferenceStore)> _startWatchingSaves(
-  WidgetTester tester,
-) async {
-  final store = WatchedKeyPreferenceStore(BackSkipPreference.key);
-  final app = AppHarness([withRuntime], preferenceStore: store);
-  await app.pump(tester);
-  await app.openMovie(tester, withRuntime.title);
-  await watchMovie(tester);
-  await tickTo(tester, app, seconds(90));
-  app.tapFeedback.reset();
-  return (app, store);
-}
 
 void main() {
   for (final (index, (name, arrow)) in skipArrows.indexed) {
@@ -147,7 +129,7 @@ void main() {
   testWidgets('#403 AC-10: the current number only closes the picker', (
     tester,
   ) async {
-    final (app, store) = await _startWatchingSaves(tester);
+    final (app, store) = await startWatchingSaves(tester);
     final before = timerState(tester, app);
     await holdArrow(tester, skipBack);
     app.tapFeedback.reset();
@@ -166,7 +148,7 @@ void main() {
   testWidgets(
     '#403 AC-11: a double tap on an option saves and announces once',
     (tester) async {
-      final (app, store) = await _startWatchingSaves(tester);
+      final (app, store) = await startWatchingSaves(tester);
       await holdArrow(tester, skipBack);
       final announced = recordAnnouncements(tester);
       final option = tester.getCenter(stepOption(30));

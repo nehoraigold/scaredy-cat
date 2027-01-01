@@ -1,5 +1,7 @@
 import 'package:flutter/semantics.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/components/buttons/hold_slide.dart';
+import 'package:scaredy_cat/ui/components/buttons/hold_slide_detector.dart';
 import 'package:scaredy_cat/ui/components/buttons/pressed_fill.dart';
 import 'package:scaredy_cat/ui/components/buttons/silent_tap_target.dart';
 import 'package:scaredy_cat/ui/components/playback/skip_arrow.dart';
@@ -29,8 +31,10 @@ class SkipButton extends StatelessWidget {
   /// Null renders the button disabled.
   final VoidCallback? onPressed;
 
-  /// Called on a long press, also while the button is disabled.
-  final VoidCallback onHold;
+  /// Called on a long press, also while the button is disabled. What it
+  /// returns follows the finger, or is cancelled at once for a screen reader's
+  /// long press, which has none.
+  final HoldStart onHold;
 
   // The hold is also a custom action, because iOS ignores the hint.
   @override
@@ -39,20 +43,25 @@ class SkipButton extends StatelessWidget {
     enabled: onPressed != null,
     label: TimeMoveLabels.by(offset),
     onTap: onPressed,
-    onLongPress: onHold,
+    onLongPress: _holdWithoutFinger,
     onLongPressHint: SkipAmountLabels.change,
     customSemanticsActions: {
-      const CustomSemanticsAction(label: SkipAmountLabels.change): onHold,
+      const CustomSemanticsAction(label: SkipAmountLabels.change):
+          _holdWithoutFinger,
     },
     excludeSemantics: true,
-    child: SilentTapTarget(
-      onTap: onPressed,
-      onLongPress: onHold,
-      borderRadius: _round,
-      excludeFromSemantics: true,
-      builder: _target,
+    child: HoldSlideDetector(
+      onHold: onHold,
+      child: SilentTapTarget(
+        onTap: onPressed,
+        borderRadius: _round,
+        excludeFromSemantics: true,
+        builder: _target,
+      ),
     ),
   );
+
+  void _holdWithoutFinger() => onHold()?.cancel();
 
   Widget _target(BuildContext context, bool isPressed) => PressedFill(
     isPressed: isPressed,

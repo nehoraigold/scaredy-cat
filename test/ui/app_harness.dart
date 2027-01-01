@@ -1,6 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/application/settings/spoiler_free_preference.dart';
+import 'package:scaredy_cat/composition_root/background_warning_ports.dart';
 import 'package:scaredy_cat/composition_root/device_ports.dart';
+import 'package:scaredy_cat/composition_root/diagnostics_ports.dart';
+import 'package:scaredy_cat/composition_root/haptic_ports.dart';
 import 'package:scaredy_cat/composition_root/movie_list_sources.dart';
 import 'package:scaredy_cat/composition_root/scaredy_cat_app.dart';
 import 'package:scaredy_cat/data/device/lifecycle_app_use.dart';
@@ -30,6 +34,9 @@ import '../fakes/recording_warning_test_sender.dart';
 import '../fakes/test_movie_list_sources.dart';
 
 /// [ScaredyCatApp] built over fakes, so tests control time and observe alerts.
+/// Unless a test passes a store, the viewer has turned Spoiler-free off, so
+/// every screen shows all it can. A fresh install is
+/// `preferenceStore: InMemoryPreferenceStore()`.
 class AppHarness {
   AppHarness(List<Movie> movies, {InMemoryPreferenceStore? preferenceStore})
     : this.reading(
@@ -38,7 +45,9 @@ class AppHarness {
       );
 
   AppHarness.reading(this.reader, {InMemoryPreferenceStore? preferenceStore})
-    : preferenceStore = preferenceStore ?? InMemoryPreferenceStore();
+    : preferenceStore =
+          preferenceStore ??
+          InMemoryPreferenceStore({SpoilerFreePreference.key: false});
 
   final FakeMovieReader reader;
   final alert = RecordingJumpScareAlert();
@@ -70,6 +79,14 @@ class AppHarness {
   /// Set it before [pump] to follow the test binding's app lifecycle, like
   /// the shipped app, instead of [visibility] and [appUse].
   bool usesRealLifecycle = false;
+
+  /// How the app records and sends its errors. Null, as in a build with no
+  /// backend, records nothing. Set it before [pump].
+  DiagnosticsPorts? diagnostics;
+
+  /// Set it before [pump] to vibrate, notify and report errors as this app
+  /// does, instead of through the fakes.
+  ScaredyCatApp? shipped;
 
   /// Every visibility the app has asked for, oldest first.
   final createdVisibilities = <FakeAppVisibility>[];
@@ -106,22 +123,27 @@ class AppHarness {
       createClock: createClock,
       createAutoEndTimer: _createAutoEndTimer,
     ),
-    haptics: FakePorts.haptics(
-      device: hapticDevice,
-      jumpScareAlert: alert,
-      tapFeedback: tapFeedback,
-    ),
+    haptics: shipped?.haptics ?? _haptics(),
     device: _device(),
-    backgroundWarnings: FakePorts.backgroundWarnings(
-      permission: backgroundWarningPermission,
-      scheduler: backgroundWarningScheduler,
-      testSender: warningTestSender,
-      destination: warningDestination,
-    ),
+    backgroundWarnings: shipped?.backgroundWarnings ?? _backgroundWarnings(),
     preferenceStore: preferenceStore,
+    diagnostics: diagnostics ?? shipped?.diagnostics,
     buildInfo: buildInfo,
     settingsMenu: settingsMenu,
     now: wallClock.call,
+  );
+
+  HapticPorts _haptics() => FakePorts.haptics(
+    device: hapticDevice,
+    jumpScareAlert: alert,
+    tapFeedback: tapFeedback,
+  );
+
+  BackgroundWarningPorts _backgroundWarnings() => FakePorts.backgroundWarnings(
+    permission: backgroundWarningPermission,
+    scheduler: backgroundWarningScheduler,
+    testSender: warningTestSender,
+    destination: warningDestination,
   );
 
   DevicePorts _device() => FakePorts.device(

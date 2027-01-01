@@ -125,18 +125,10 @@ void main() {
     expect(text, isNot(contains('flutter test')));
   });
 
-  test('AC-24: the testing doc describes the sharded layout', () {
+  test('AC-24: the testing doc names the shard tools', () {
     final testing = File('docs/TESTING.md').readAsStringSync();
 
     expect(testing, contains('tool/list_test_shard.dart'));
     expect(testing, contains('tool/merge_coverage.dart'));
-    expect(testing, contains('needs no CI edit'));
-    expect(
-      testing,
-      contains(
-        'CI splits test files across shards, so every test file must pass '
-        'when run on its own (why: #232).',
-      ),
-    );
   });
 }

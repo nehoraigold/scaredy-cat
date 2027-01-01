@@ -1,7 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/application/playback/playback_status.dart';
 import 'package:scaredy_cat/ui/components/playback/switch_movie_sheet.dart';
-import 'package:scaredy_cat/ui/screens/ready_screen.dart';
 
 import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
@@ -23,7 +22,7 @@ void main() {
 
       expect(find.text(SwitchMovieSheet.heading), findsOneWidget);
       expect(find.text(SwitchMovieSheet.body('Movie A')), findsOneWidget);
-      expect(readyScreen, findsNothing);
+      expect(selectionOf(tester).value, same(nowPlayingMovie));
     });
   }
 
@@ -56,13 +55,12 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(switchSheet, findsNothing);
-      expect(readyScreen, findsNothing);
       expect(shownMovie(tester), same(otherMovie));
       _expectAUntouched(tester, PlaybackStatus.playing);
     });
   }
 
-  testWidgets('AC-10: Stop and watch this one ends A and opens Ready for B', (
+  testWidgets('AC-10: Stop and watch this one ends A and starts B', (
     tester,
   ) async {
     final app = await openSheetOverOther(tester);
@@ -72,18 +70,14 @@ void main() {
     await tester.pump();
 
     expect(switchSheet, findsNothing);
-    expect(tester.widget<ReadyScreen>(readyScreen).movie, same(otherMovie));
-    expect(selectionOf(tester).value, same(otherMovie));
-    expect(playbackOf(tester).status, PlaybackStatus.notStarted);
+    expectOtherPlaying(tester);
     expect(app.alert.warned, isEmpty);
   });
 
-  testWidgets('AC-11: Start after a switch runs B from 0:00', (tester) async {
+  testWidgets('AC-11: after a switch B runs from 0:00', (tester) async {
     final app = await openSheetOverOther(tester);
     await chooseOnSwitchSheet(tester);
 
-    await tester.tap(find.text(ReadyScreen.startLabel));
-    await tester.pumpAndSettle();
     expect(find.text('Elapsed 0:00:00'), findsOneWidget);
     app.clock.tickAt(seconds(9));
     await tester.pump();
@@ -101,22 +95,22 @@ void main() {
     await app.openMovie(tester, otherMovie.title);
     expect(find.text('The movie is over'), findsOneWidget);
 
-    await openSwitchSheet(tester);
+    await watchMovie(tester);
 
     expect(switchSheet, findsNothing);
-    expect(tester.widget<ReadyScreen>(readyScreen).movie, same(otherMovie));
+    expectOtherPlaying(tester);
   });
 
-  testWidgets('AC-15: with nothing playing, Watch Movie opens Ready', (
+  testWidgets('AC-15: with nothing playing, Watch Movie starts at once', (
     tester,
   ) async {
     final app = AppHarness([nowPlayingMovie, otherMovie]);
     await app.pump(tester);
     await app.openMovie(tester, otherMovie.title);
 
-    await openReadyScreen(tester);
+    await watchMovie(tester);
 
     expect(switchSheet, findsNothing);
-    expect(readyScreen, findsOneWidget);
+    expectOtherPlaying(tester);
   });
 }

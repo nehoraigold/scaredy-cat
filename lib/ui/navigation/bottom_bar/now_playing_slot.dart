@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:scaredy_cat/application/movies/movie_selection.dart';
 import 'package:scaredy_cat/application/playback/playback_controller.dart';
 import 'package:scaredy_cat/application/playback/playback_phase.dart';
+import 'package:scaredy_cat/domain/movies/movie.dart';
 import 'package:scaredy_cat/ui/components/motion/fade_rise_transition.dart';
 import 'package:scaredy_cat/ui/components/motion/reducible_animated_size.dart';
 import 'package:scaredy_cat/ui/components/motion/sized_to_incoming_layout.dart';
@@ -14,10 +15,18 @@ import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 /// The now-playing bar while a movie is playing, paused or finished, and
 /// nothing otherwise. The bar fades in rising and leaves by fading only.
 class NowPlayingSlot extends StatelessWidget {
-  const NowPlayingSlot({this.gapBelow = AppSpacing.dockGap, super.key});
+  const NowPlayingSlot({
+    this.gapBelow = AppSpacing.dockGap,
+    this.ownMovie,
+    super.key,
+  });
 
   /// See [NowPlayingBar.gapBelow].
   final double gapBelow;
+
+  /// The movie whose own screen this is. It gets no bar here, because once it
+  /// plays, its timer takes this screen over. Null on every other screen.
+  final Movie? ownMovie;
 
   // The bar owns its margin, so the margin grows and collapses with it.
   @override
@@ -40,7 +49,9 @@ class NowPlayingSlot extends StatelessWidget {
     final movie = context.watch<MovieSelection>().value;
     final countdown = playback.countdown;
     final phase = PlaybackPhase.of(playback.status, countdown);
-    if (movie == null || phase == PlaybackPhase.notStarted) {
+    if (movie == null ||
+        identical(movie, ownMovie) ||
+        phase == PlaybackPhase.notStarted) {
       return const SizedBox.shrink();
     }
     return NowPlayingBar(

@@ -11,18 +11,23 @@ Part of the [design system](../../DESIGN.md), which has the rules for every scre
   Under reduce motion a tap is a cut.
   The search button cuts to Movies as search opens, without a slide.
   A sideways drag on the pages (#375) moves them 1:1 with the finger, with the pill and labels following the same position; on release they settle on the next tab over `move` with `standard` if the drag passed `tabSwipeCommit` (half the width) or the release speed passed `tabSwipeFlingVelocity` (700 dp/s) toward it, and otherwise spring back.
-  No wrap, bounce or haptic at the ends; only a drag that starts mostly horizontal is taken; swiping is off while search is open; a touch during a settle grabs the page; under reduce motion a swipe cuts on release.
+  Past either end, only the tab pages' content follows the finger, by `slideOffset × d ÷ (d + slideOffset)`, where `d` is the finger's distance past the point where the pages stopped.
+  On release it returns to rest over `move` with `standard`, with no overshoot, while the pill, labels, bars and background stay still and the selected tab doesn't change.
+  Reversing unwinds the pull before the pages move.
+  No wrap or haptic at the ends, and under reduce motion nothing moves or fades there.
+  Only a drag that starts mostly horizontal is taken; swiping is off while search is open; a touch during a settle grabs the page; under reduce motion a swipe cuts on release.
   A touch that grabs a slide or a settle and strays no more than `tabSwipeSlop` (8 dp) sideways counts as a still touch: on release the pages finish where they were heading.
   The bars stay fixed, and a page fully off screen is offstage.
   Each tab is a silent tap target (no splash), and screen readers hear one selectable button per tab ("Movies, Tab 1 of 3").
   On iOS the bars' bottom edge sits `iosHomeIndicatorOverlap` into the home indicator inset (26 above the edge with a 34 inset); elsewhere they stay clear of the whole system inset; never less than `floatingBarGap` above the edge, and `sm` above the keyboard while one shows.
-  A dark `bottomFade`, full width, lies over the content and under the bars, and ignores touches: `bottomFadeHeight` high on the tabs, Ready and About, and on Movie and Settings areas the bar area plus the list still below the screen, capped at `bottomFadeHeight` (`BottomFade.barArea`), so it follows both the scroll and the bar as it comes and goes.
+  A dark `bottomFade`, full width, lies over the content and under the bars, and ignores touches: `bottomFadeHeight` high on the tabs, and on Movie, Settings areas and About the bar area plus the content still below the screen, capped at `bottomFadeHeight` (`BottomFade.barArea`), so it follows both the scroll and the bar as it comes and goes.
   Tab screens scroll behind the whole bottom bar (the now-playing bar and the tab bar) and pad their ends so the last row still scrolls clear of it.
 - **Now-playing bar** (`NowPlayingBar`): on every tab, above the tab bar, and at the bottom of another movie's screen, while a movie is playing, paused or finished; hidden when idle and on the playing movie's own screen.
   A tap from another movie's screen replaces that screen with the playing movie's, so Back goes to the list.
   It floats: an `accent` `GlassSurface` with `capsule` radius (a pill), inset by `dockEdge` on each side, with a `floatingBarGap` margin above it and a `dockGap` between it and the tab bar (none on a movie's screen, which has no tab bar, so the bar sits where the tab bar would).
   Both screens place it with `FloatingBottomBar`.
   The bar owns that margin, so a hidden bar leaves no gap.
+  Its `nowPlaying…` spacing and sizes below are in `AppNowPlayingLayout`; `nowPlayingLabel` and `nowPlayingTitle` are text styles and are not.
   Inside its edge, with `nowPlayingStart` and `nowPlayingEnd` padding, `nowPlayingVertical` above and below the text and the value, and `nowPlayingGap` gaps: on the left, `NowPlayingToggle`, a `nowPlayingToggle` (48 dp) square tap box centered on a small `NowPlayingProgressRing` (`nowPlayingRing` box, a `nowPlayingRingStroke` arc at `nowPlayingRingRadius` in `onAccentMuted`, clockwise from the top with round caps, on a faint `ringTrack`; the movie's progress from `PlaybackController.progress`) with the `pause` glyph while playing or the `play` glyph while paused inside it (`nowPlayingToggleIcon`, white `onSurface`, swapping with the `AppMotion` fade).
   The box adds 6 dp around the ring, so the ring and the text sit where 12 dp of padding would put them, and it needs no vertical padding to fit the bar.
   Tapping anywhere in the box toggles playback in place through `PlaybackController.toggle`, the timer's own call, and never opens the timer; pressed is a faint `ringTrack` disc on the ring, fading over `quick`, with no splash, haptic or sound.

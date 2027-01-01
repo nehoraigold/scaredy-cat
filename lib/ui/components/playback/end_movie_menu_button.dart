@@ -9,6 +9,7 @@ import 'package:scaredy_cat/ui/components/motion/fade_switcher.dart';
 import 'package:scaredy_cat/ui/theme/app_radius.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
+import 'package:scaredy_cat/ui/theme/app_timer_layout.dart';
 
 /// The timer header's round "…" glass button, which widens from its end
 /// into the End movie capsule as [openness] goes from 0 to 1.
@@ -59,7 +60,7 @@ class EndMovieMenuButton extends StatelessWidget {
   Widget _sized(BuildContext context, Widget? child) => SizedBox(
     width: lerpDouble(
       AppSizes.backButton,
-      AppSizes.endMovieMenuWidth,
+      AppTimerLayout.endMovieMenuWidth,
       openness.value,
     ),
     height: AppSizes.backButton,
@@ -71,8 +72,8 @@ class EndMovieMenuButton extends StatelessWidget {
   Widget _label() => const OverflowBox(
     key: ValueKey(endLabel),
     alignment: AlignmentDirectional.centerEnd,
-    minWidth: AppSizes.endMovieMenuWidth,
-    maxWidth: AppSizes.endMovieMenuWidth,
+    minWidth: AppTimerLayout.endMovieMenuWidth,
+    maxWidth: AppTimerLayout.endMovieMenuWidth,
     child: Center(child: GlassCapsuleLabel(endLabel, padding: _labelPadding)),
   );
 

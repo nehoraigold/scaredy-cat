@@ -5,6 +5,7 @@ import 'package:scaredy_cat/ui/components/glyphs/app_glyph.dart';
 import 'package:scaredy_cat/ui/theme/app_elevation.dart';
 import 'package:scaredy_cat/ui/theme/app_glass_colors.dart';
 import 'package:scaredy_cat/ui/theme/app_glass_typography.dart';
+import 'package:scaredy_cat/ui/theme/app_now_playing_layout.dart';
 import 'package:scaredy_cat/ui/theme/app_radius.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
@@ -49,23 +50,25 @@ void main() {
   });
 
   test('#200: the now-playing bar is the mockup values', () {
-    expect(AppSizes.nowPlayingBarHeight, 58);
+    expect(AppNowPlayingLayout.nowPlayingBarHeight, 58);
     // #252: the toggle's 48 dp box supplies 6 of the mockup's 12 on each
     // side of the ring.
     const toggleMargin =
-        (AppSizes.nowPlayingToggle - AppSizes.nowPlayingRing) / 2;
-    expect(AppSpacing.nowPlayingStart, 6);
-    expect(AppSpacing.nowPlayingStart + toggleMargin, 12);
-    expect(AppSpacing.nowPlayingEnd, 20);
-    expect(AppSpacing.nowPlayingVertical, 6);
-    expect(AppSpacing.nowPlayingGap, 6);
-    expect(AppSpacing.nowPlayingGap + toggleMargin, 12);
-    expect(AppSizes.nowPlayingToggle, 48);
-    expect(AppSizes.nowPlayingToggleIcon, 20);
-    expect(AppSpacing.nowPlayingLabelGap, 1);
-    expect(AppSizes.nowPlayingRing, 36);
-    expect(AppSizes.nowPlayingRingRadius, 15);
-    expect(AppSizes.nowPlayingRingStroke, 4);
+        (AppNowPlayingLayout.nowPlayingToggle -
+            AppNowPlayingLayout.nowPlayingRing) /
+        2;
+    expect(AppNowPlayingLayout.nowPlayingStart, 6);
+    expect(AppNowPlayingLayout.nowPlayingStart + toggleMargin, 12);
+    expect(AppNowPlayingLayout.nowPlayingEnd, 20);
+    expect(AppNowPlayingLayout.nowPlayingVertical, 6);
+    expect(AppNowPlayingLayout.nowPlayingGap, 6);
+    expect(AppNowPlayingLayout.nowPlayingGap + toggleMargin, 12);
+    expect(AppNowPlayingLayout.nowPlayingToggle, 48);
+    expect(AppNowPlayingLayout.nowPlayingToggleIcon, 20);
+    expect(AppNowPlayingLayout.nowPlayingLabelGap, 1);
+    expect(AppNowPlayingLayout.nowPlayingRing, 36);
+    expect(AppNowPlayingLayout.nowPlayingRingRadius, 15);
+    expect(AppNowPlayingLayout.nowPlayingRingStroke, 4);
     expect(AppGlassColors.onAccentMuted, _css(0xEBDBF9, 1));
     expect(AppGlassColors.ringTrack, _css(0xEBDBF9, 0.24));
   });

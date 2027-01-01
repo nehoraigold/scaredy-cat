@@ -1,7 +1,6 @@
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
-/// The Movies empty state's place on the screen. Apart from `AppSpacing` only
-/// to keep that file within the size limit.
+/// The Movies empty state's place on the screen.
 abstract final class AppNoMoviesLayout {
   /// From the header to the cat.
   static const double top = 110;

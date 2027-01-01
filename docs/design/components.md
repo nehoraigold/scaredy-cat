@@ -30,8 +30,8 @@ Part of the [design system](../DESIGN.md), which has the rules for every screen.
   Each glyph is named where it's used.
   Movies, More, Play and Pause are filled, and every other glyph is stroked with round caps.
   A tab's glyph doesn't change when it is selected.
-- `ScreenHeader`: the top of Movie, Ready, the timer, each Settings area and About.
-  A `backButton` round glass button with the Back glyph, labeled with the platform's "Back" and popping like system Back (once only, even for two taps in one frame), then `headerGap`, then the title in `headlineLarge`, start-aligned and announced as a heading, with `titleVertical` above and below; it wraps between words and scales down until its longest word fits, and the timer limits it to 2 lines (1 at large text, or when the height inside the safe areas is under `shortHeight`, where it also doesn't grow with text size), ellipsized.
+- `ScreenHeader`: the top of Movie, the timer, each Settings area and About.
+  A `backButton` round glass button with the Back glyph, labeled with the platform's "Back" and popping like system Back (once only, even for two taps in one frame), then `headerGap`, then the title in `headlineLarge`, start-aligned and announced as a heading, with `titleVertical` above and below; it wraps between words and scales down until its longest word fits, and the timer limits it to `titleMaxLines` lines, ellipsized, at every screen and text size, and grows it no further than `titleMaxTextScale`.
   When the movie has details, `MovieDetails` follows after `detailTop`.
   An optional widget sits below the details, in line with the title; only Movie uses it, for `ContentLabelTags`.
   An optional trailing widget sits after the title, `headerGap` from it and top-aligned with Back; it fades in and out, and without one the title keeps the full width.
@@ -43,18 +43,24 @@ Part of the [design system](../DESIGN.md), which has the rules for every screen.
   Arrow and number are white (`onSurface`), or `AppTimerColors.skipDisabled` when disabled.
   `SkipHintDots`, three `skipHintDot` dots in `onSurfaceVariant`, `xs` apart, sit centered `xs` above the target's bottom edge and mark it as holdable; they never dim or animate, and don't move the arrow.
   Pressed, a `surfaceHigh` circle the size of the target fades in over `quick`, `kPressTimeout` (100 ms) into the press, because a tap and a hold share the target; a disabled one shows none.
-  A long press calls `onHold`, also while a tap is disabled.
+  A long press calls `onHold`, also while a tap is disabled, and the `HoldSlide` it returns then follows that finger until it lifts.
   Screen readers hear one button, such as "Back 5 seconds" or "Forward 5 seconds", with the long-press hint "change skip amount" and an action of the same name, because iOS ignores the hint; a disabled one keeps both.
 - `StepPicker`: chooses the seconds in one `SkipButton`, floating `sm` above it and centered on it.
   A `capsule` `RaisedSurface` with the `sheet` gradient and `AppElevation.sheet`, `xs` inside its edge, holds three round `skipOption` options: 30, 15 and 5 from top to bottom, so the smallest is nearest the thumb.
   Each option is the button's `SkipArrow` at `skipOptionGlyph` with its number in `skipOptionAmount`, and no dots; the current one is `onPrimary` on a `primary` circle, the others `onSurface`.
-  Pressed, a `rowPressed` circle fades in over `quick`.
+  Its `StepPickerSize` is compact when the height inside the safe areas is under `compactPickerHeight`, at any width or text size: `compactSkipOption` options with `compactSkipOptionGlyph` arrows, and nothing else changes.
+  Pressed by a second finger, an option only gets a `rowPressed` circle, which fades in over `quick`.
+  Marked, under the pressing or sliding finger, an option also grows by `skipOptionGrowth` with a `secondary` ring, `skipOptionRing` wide before it grows, just outside its circle.
+  It's opaque (the `sheet` gradient, or `primary` for the current one), drawn over its neighbors and past the capsule's edge, and nothing else moves.
+  Growing, shrinking, the ring and the fill run together over `quick` with `standard`, continue from the current size when the finger turns back, and cut under reduce-motion.
+  The marked option stays marked while the picker leaves, and screen readers don't hear the mark.
   Screen readers hear a radio group, "Skip back by" or "Skip forward by", with "30 seconds", "15 seconds" and "5 seconds" and the current one checked; it takes focus when it opens and has a dismiss action.
 - `GlassCapsuleLabel`: one line of `capsuleLabel` in white that scales down rather than grow past its room, used by `EndMovieMenuButton`.
 - `EndMovieMenuButton`: the timer header's menu.
   Closed, a `backButton` round glass button with the More glyph (three dots), heard as "More options".
   Open, the same glass widens from its end to `endMovieMenuWidth` by `backButton`, labeled "End movie" (`md` inside at the sides, scaling down at large text), heard as "End movie" with a dismiss action that closes it.
   The width moves over `move` on `standard`, and the dots and label cross-fade over `fade`.
+  `endMovieMenuWidth`, and the `menuTitleFade` below, are in `AppTimerLayout`.
 - `EndFadeMask`: fades the end of the timer's title while the menu is open.
   The title is hidden for the `endMovieMenuWidth − backButton − headerGap` the capsule covers, and fades over `menuTitleFade` before that.
   The mask slides with the menu's width, and the title's layout never changes.
@@ -65,7 +71,7 @@ Part of the [design system](../DESIGN.md), which has the rules for every screen.
   Its `SecondaryActionSize` sets a minimum height and label: `regular` (`actionButton`, `button`) below a primary, as on the Switch movie sheet; `inCard` (`secondaryActionInCard`, `secondaryButton`) inside a `StatusCard`.
   Pressed, a `secondaryPressed` fill fades in over `quick`, with no ripple.
   Never `accent` text on `background`.
-- `TextActionButton`: a full-width, text-weight action with no fill or edge, such as Ready's "Not now": a centered `textAction` label in `secondary`, at least `textAction` (44) high, which is iOS's minimum target, so it doesn't pad to Material's 48.
+- `TextActionButton`: a full-width, text-weight action with no fill or edge, such as `WarningTestOfferCard`'s "Not now": a centered `textAction` label in `secondary`, at least `textAction` (44) high, which is iOS's minimum target, so it doesn't pad to Material's 48.
   Silent, and it grows with large text.
 - `StatusCard`: an `AppCard` with `statusCardPadding` inside and `statusCardGap` between the message and its optional action.
   The message is a `statusCardIcon` glyph, top-aligned, then `statusCardGap`, then the words in `statusMessage`.
@@ -76,12 +82,13 @@ Part of the [design system](../DESIGN.md), which has the rules for every screen.
   The card slides to its new height over `move` with `standard`, growing and shrinking, so the cards below move with it.
   All of it is instant with reduce-motion.
   This replaces T12 of the #220 motion spec for status cards (owner, PR #257).
-- `NotificationStatusCard`: a `StatusCard` for background warnings (#141).
-  Its glyph is `bell` when not asked and on, and `scareWarning` (warning) when denied.
+- `NotificationStatusCard`: a `StatusCard` for background warnings that are off (#141).
+  Its glyph is `bell` when not asked, and `scareWarning` (warning) when denied.
   Not asked shows an `inCard` `SecondaryActionButton` "Turn on background warnings", the only way the OS permission prompt appears.
-  Allowed ("Background warnings are on. You will still be warned if you leave the app or lock the screen.") has no action.
   Denied is the warning, and it is also the one-time notice: no snackbar or dialog.
-  The card stays hidden while the permission is read, and on the web and desktop, which have no background warnings.
+  There is no card once they're allowed, while the permission is read, or on the web and desktop, which have no background warnings.
+- `WarningTestOfferCard` (#188): a `StatusCard` with the `vibrate` glyph and "Make sure you will feel warnings with your phone locked.", whose action is an `inCard` `SecondaryActionButton` "Test warnings" then, `xs` below, a `TextActionButton` "Not now".
+  When it shows is in [movie](screens/movie.md).
 - `ContentLabelTags`: a movie's content labels as wrapping tags, one per category in an order the app fixes, two rows at most.
   - **Tag** (`ContentLabelTag`): one line of lowercase text in `contentLabel` (`secondary`) on `contentLabelFill`, with `AppRadius.contentLabel` corners.
     Its spacing, inside and between tags, is in `AppContentLabelLayout`.
@@ -96,6 +103,7 @@ Part of the [design system](../DESIGN.md), which has the rules for every screen.
   Screen readers hear the tags as one node.
 - `SheetShell`: the surface, padding and motion of every bottom sheet, with a heading, a body and full-width actions.
   `ConfirmSheet` below describes them.
+  Its spacing is in `AppSheetLayout`.
   A sheet can change its `gap` between blocks, its `bodyBottom` extra below the body and its `textInset`: `SortFilterSheet` has `lg`, 0 and 0.
 - `SelectableCapsule`: the look that a `ChoicePillGroup`'s pills and the `SortFilterButton` share: a `capsule` as wide as its content and at least `choicePill` high, with a 1 dp edge, `md` inside at the sides, and an optional glyph at `choiceGlyph` with `sm` before the `selectorLabel` label.
   Plain, it is `secondaryFill` with a `secondaryEdge` and white text; selected, its fill and edge are `primary` and its glyph and label `onPrimary`, fading over `quick`.

@@ -5,7 +5,7 @@ import 'package:scaredy_cat/domain/jump_scares/jump_scare_type.dart';
 import 'package:scaredy_cat/domain/movies/movie.dart';
 import 'package:scaredy_cat/ui/components/screen_parts/screen_header.dart';
 import 'package:scaredy_cat/ui/components/timer/timer_ring.dart';
-import 'package:scaredy_cat/ui/theme/app_sizes.dart';
+import 'package:scaredy_cat/ui/theme/app_timer_layout.dart';
 
 import '../app_harness.dart';
 import 'bottom_fade_harness.dart';
@@ -42,7 +42,7 @@ Future<AppHarness> _show(
 
 void _expectSmallestRing(WidgetTester tester) => expect(
   tester.getSize(find.byType(TimerRing)),
-  const Size.square(AppSizes.timerRingMin),
+  const Size.square(AppTimerLayout.timerRingMin),
 );
 
 // AC-1, AC-2, AC-6 and AC-12 are in

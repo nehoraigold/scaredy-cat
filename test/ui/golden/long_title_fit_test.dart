@@ -1,10 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 
 import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
 import '../screens/movie_timer_harness.dart';
-import '../watch_movie.dart';
 
 final _long = movieWithScaresAt(
   'The Texas Chainsaw Massacre: The Beginning of the End of Everything',
@@ -35,17 +33,6 @@ void main() {
   ) async {
     final app = await _pumpAt2x(tester);
     await app.openMovie(tester, _long.title);
-
-    expect(tester.takeException(), isNull);
-  });
-
-  testWidgets('#245 AC-11: a long title at 2x on Ready does not overflow', (
-    tester,
-  ) async {
-    final app = await _pumpAt2x(tester);
-    await app.openMovie(tester, _long.title);
-    await tester.scrollUntilVisible(find.text(MovieScreen.watchLabel), 100);
-    await openReadyScreen(tester);
 
     expect(tester.takeException(), isNull);
   });

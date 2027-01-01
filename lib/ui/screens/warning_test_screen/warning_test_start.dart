@@ -48,12 +48,6 @@ class WarningTestStart extends StatelessWidget {
     0,
   );
 
-  /// The access in which no test can be sent, so Start shows its card.
-  static const blockedAccess = {
-    BackgroundWarningAccess.notRequested,
-    BackgroundWarningAccess.denied,
-  };
-
   @override
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -83,7 +77,7 @@ class WarningTestStart extends StatelessWidget {
 
   Widget? _notificationCard() {
     final access = this.access;
-    if (access == null || !blockedAccess.contains(access)) return null;
+    if (access == null || !access.isOff) return null;
     return Padding(
       padding: const EdgeInsets.only(top: AppSpacing.sectionGap),
       child: NotificationStatusCard(access: access, onTurnOn: onTurnOn),

@@ -4,7 +4,7 @@ import 'package:scaredy_cat/application/settings/spoiler_free_preference.dart';
 import 'package:scaredy_cat/ui/components/jump_scares/scare_level_card.dart';
 import 'package:scaredy_cat/ui/components/jump_scares/scare_summary.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
-import 'package:scaredy_cat/ui/screens/ready_screen.dart';
+import 'package:scaredy_cat/ui/screens/movie_screen/movie_timer_layout.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 
 import '../../fakes/held_read_preference_store.dart';
@@ -139,8 +139,8 @@ void main() {
     expect(summaryText, findsNothing);
   });
 
-  testWidgets('#365 AC-26: Summary then a double tap on Watch Movie opens '
-      'Ready once', (tester) async {
+  testWidgets('#365 AC-26: Summary then a double tap on Watch Movie starts '
+      'the timer once', (tester) async {
     final app = await openMoviePage(
       tester,
       describedMovie(),
@@ -153,10 +153,10 @@ void main() {
     await tester.tap(watch, warnIfMissed: false);
     await tester.pumpAndSettle();
 
-    expect(find.byType(ReadyScreen, skipOffstage: false), findsOneWidget);
+    expect(find.byType(MovieTimerLayout), findsOneWidget);
+    expect(app.tapFeedback.tapCount, 1);
     await app.systemBack(tester);
-    expect(find.byType(ReadyScreen, skipOffstage: false), findsNothing);
-    expect(find.byType(MovieScreen), findsOneWidget);
+    expect(find.byType(MovieScreen, skipOffstage: false), findsNothing);
   });
 
   testWidgets('#365 AC-30: an open Summary stays open when the saved '

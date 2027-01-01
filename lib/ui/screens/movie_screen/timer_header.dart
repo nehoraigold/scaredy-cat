@@ -4,28 +4,20 @@ import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/motion/end_fade_mask.dart';
 import 'package:scaredy_cat/ui/components/motion/fade_switcher.dart';
 import 'package:scaredy_cat/ui/components/playback/end_movie_menu_button.dart';
+import 'package:scaredy_cat/ui/components/screen_parts/outside_use_region.dart';
 import 'package:scaredy_cat/ui/components/screen_parts/screen_header.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
+import 'package:scaredy_cat/ui/theme/app_timer_layout.dart';
 
 /// The timer's `ScreenHeader` with the "…" menu over its end. The open
 /// capsule floats over the title instead of taking its room, so opening and
 /// closing it never moves anything.
 class TimerHeader extends StatefulWidget {
-  const TimerHeader({
-    required this.title,
-    required this.maxLines,
-    this.maxTextScale = double.infinity,
-    this.onEndMovie,
-    super.key,
-  });
+  const TimerHeader({required this.title, this.onEndMovie, super.key});
 
   final String title;
-  final int maxLines;
-
-  /// How far the title grows with the user's text size.
-  final double maxTextScale;
 
   /// Called when End movie is tapped. Null shows no menu (a finished movie).
   final VoidCallback? onEndMovie;
@@ -42,7 +34,9 @@ class _TimerHeaderState extends State<TimerHeader>
     with SingleTickerProviderStateMixin {
   /// How far the open capsule reaches over the title's end.
   static const _maskInset =
-      AppSizes.endMovieMenuWidth - AppSizes.backButton - AppSpacing.headerGap;
+      AppTimerLayout.endMovieMenuWidth -
+      AppSizes.backButton -
+      AppSpacing.headerGap;
 
   late final _controller = AnimationController(vsync: this);
   late final _openness = CurvedAnimation(
@@ -95,7 +89,7 @@ class _TimerHeaderState extends State<TimerHeader>
 
   Widget _header() => ScreenHeader(
     title: widget.title,
-    maxLines: widget.maxLines,
+    maxLines: AppTimerLayout.titleMaxLines,
     trailing: widget.onEndMovie == null
         ? null
         : const SizedBox.square(dimension: AppSizes.backButton),
@@ -104,24 +98,22 @@ class _TimerHeaderState extends State<TimerHeader>
     wrapTitle: (title) => EndFadeMask(
       progress: _openness,
       inset: _maskInset,
-      fadeWidth: AppSizes.menuTitleFade,
+      fadeWidth: AppTimerLayout.menuTitleFade,
       child: MediaQuery.withClampedTextScaling(
-        maxScaleFactor: widget.maxTextScale,
+        maxScaleFactor: AppTimerLayout.titleMaxTextScale,
         child: title,
       ),
     ),
   );
 
-  // The outside tap is consumed, so it only closes the menu. "<" is in the
-  // group, so it isn't outside.
+  // "<" is in the group, so it isn't outside.
   Widget _menu() {
     final onEndMovie = widget.onEndMovie;
     if (onEndMovie == null) return const SizedBox.shrink();
-    return TapRegion(
+    return OutsideUseRegion(
+      isOpen: _isOpen,
       groupId: TimerHeader.tapGroup,
-      enabled: _isOpen,
-      consumeOutsideTaps: true,
-      onTapOutside: (_) => _setOpen(isOpen: false),
+      onOutsideUse: () => _setOpen(isOpen: false),
       child: EndMovieMenuButton(
         openness: _openness,
         isOpen: _isOpen,

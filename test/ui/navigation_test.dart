@@ -30,7 +30,7 @@ void main() {
       expect(find.byType(MovieScreen), findsOneWidget);
       expect(selection.value, isNull);
 
-      await openReadyScreen(tester);
+      await watchMovie(tester);
       expect(selection.value, same(testMovie));
     });
 
