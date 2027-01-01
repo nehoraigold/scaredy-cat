@@ -120,7 +120,7 @@ class _LabelsPage extends StatelessWidget {
   final List<String> names;
 
   @override
-  Widget build(BuildContext context) => NowPlayingScreenFrame.scrollAwareFade(
+  Widget build(BuildContext context) => NowPlayingScreenFrame(
     builder: (_) => MovieIdleLayout(
       movie,
       contentLabels: names,

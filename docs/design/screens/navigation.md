@@ -16,7 +16,7 @@ Part of the [design system](../../DESIGN.md), which has the rules for every scre
   The bars stay fixed, and a page fully off screen is offstage.
   Each tab is a silent tap target (no splash), and screen readers hear one selectable button per tab ("Movies, Tab 1 of 3").
   On iOS the bars' bottom edge sits `iosHomeIndicatorOverlap` into the home indicator inset (26 above the edge with a 34 inset); elsewhere they stay clear of the whole system inset; never less than `floatingBarGap` above the edge, and `sm` above the keyboard while one shows.
-  A dark `bottomFade`, full width, lies over the content and under the bars, and ignores touches: `bottomFadeHeight` high on the tabs and About, and on Movie and Settings areas the bar area plus the list still below the screen, capped at `bottomFadeHeight` (`BottomFade.barArea`), so it follows both the scroll and the bar as it comes and goes.
+  A dark `bottomFade`, full width, lies over the content and under the bars, and ignores touches: `bottomFadeHeight` high on the tabs, and on Movie, Settings areas and About the bar area plus the content still below the screen, capped at `bottomFadeHeight` (`BottomFade.barArea`), so it follows both the scroll and the bar as it comes and goes.
   Tab screens scroll behind the whole bottom bar (the now-playing bar and the tab bar) and pad their ends so the last row still scrolls clear of it.
 - **Now-playing bar** (`NowPlayingBar`): on every tab, above the tab bar, and at the bottom of another movie's screen, while a movie is playing, paused or finished; hidden when idle and on the playing movie's own screen.
   A tap from another movie's screen replaces that screen with the playing movie's, so Back goes to the list.

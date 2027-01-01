@@ -25,7 +25,7 @@ class SettingsAreaScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) =>
-      NowPlayingScreenFrame.scrollAwareFade(builder: _content);
+      NowPlayingScreenFrame(builder: _content);
 
   Widget _content(BuildContext context) {
     return SafeArea(
