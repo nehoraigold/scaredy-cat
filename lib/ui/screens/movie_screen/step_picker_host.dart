@@ -60,16 +60,12 @@ class _StepPickerHostState extends State<StepPickerHost> {
   HoldSlide? _open(SkipDirection direction) {
     if (!widget.canOpen || _direction != null) return null;
     context.read<TapFeedback>().confirmTap();
-    final slide = StepPickerSlide(
+    setState(() => _direction = direction);
+    return _slide = StepPickerSlide(
       amountAt: _amountAt,
       onMarked: () => setState(() {}),
       onPicked: (amount) => _pick(direction, amount),
     );
-    setState(() {
-      _direction = direction;
-      _slide = slide;
-    });
-    return slide;
   }
 
   SkipAmount? _amountAt(Offset globalPosition) => StepPicker.amountAt(
