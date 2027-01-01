@@ -1,7 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/application/diagnostics/report_queue.dart';
+import 'package:scaredy_cat/data/diagnostics/preference_report_store.dart';
 import 'package:scaredy_cat/domain/diagnostics/diagnostic_report.dart';
 
+import '../fakes/gated_preference_store.dart';
 import '../fakes/in_memory_report_store.dart';
 import '../fakes/report_builder.dart';
 
@@ -29,6 +31,21 @@ void main() {
     expect(queue.unsent, [report]);
     expect(store.saved, [report]);
     expect(newReportCalls, 1);
+  });
+
+  test('#543 AC-25: a delete waits for a save that is still running, so a slow '
+      'save never brings reports back', () async {
+    final slowStore = GatedPreferenceStore();
+    ReportQueue(PreferenceReportStore(slowStore))
+      ..add(buildReport())
+      ..clear();
+    await pumpEventQueue();
+    expect(slowStore.written, [isA<String>()]);
+
+    slowStore.pendingWrites.single.complete();
+    await pumpEventQueue();
+
+    expect(slowStore.written, [isA<String>(), null]);
   });
 
   test('#543 AC-26: a clear during a load drops the loaded reports', () async {

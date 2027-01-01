@@ -13,7 +13,7 @@ import 'startup_harness.dart';
 void main() {
   testWidgets('#543 AC-1, AC-17: on a fresh install, an error is sent to the '
       'backend once, without opening Settings', (tester) async {
-    final app = CrashReportsApp();
+    final app = CrashReportsApp()..harness.buildName = '1.2.3';
     await app.start(tester);
 
     await raiseError(tester, StateError('a bug'));
@@ -28,6 +28,7 @@ void main() {
       'library': 'a test',
       'frames': isEmpty,
       'platform': 'web',
+      'version': '1.2.3',
     });
     expect(await app.savedQueue(), isNull);
   });
