@@ -2,8 +2,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:scaredy_cat/application/settings/reduce_motion_preference.dart';
-import 'package:scaredy_cat/ui/screens/settings_area_screen/settings_save_error_card.dart';
 import 'package:scaredy_cat/ui/settings/reduce_motion_override.dart';
+import 'package:scaredy_cat/ui/settings/settings_save_error_card.dart';
 
 import '../../fakes/gated_preference_store.dart';
 import '../../fakes/in_memory_preference_store.dart';

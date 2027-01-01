@@ -15,7 +15,7 @@ const _redesigned = [
   'ui/components/status/status_card.dart',
   'ui/components/status/status_message.dart',
   'ui/screens/movie_screen/movie_warning_cards.dart',
-  'ui/screens/settings_area_screen/settings_save_error_card.dart',
+  'ui/settings/settings_save_error_card.dart',
 ];
 
 final _sources = {

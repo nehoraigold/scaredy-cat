@@ -17,6 +17,7 @@ This file has the rules for every screen. The rest is split up, so that you read
 | [navigation](design/screens/navigation.md) | The tab bar and the now-playing bar |
 | [settings](design/screens/settings.md) | The Settings menu, its areas and their rows |
 | [warning test](design/screens/warning-test.md) | The background warning test |
+| [walkthrough](design/screens/walkthrough.md) | How it works, in three steps |
 | [about](design/screens/about.md) | About |
 
 Describe each thing in one file only, and write one sentence per line: Git merges by line, so long lines conflict. Add a new screen as a new file and a row here.
@@ -41,14 +42,14 @@ The app bundles only the **no-fur** version (`scaredycat_<expression>.svg`), bec
 Its face is see-through, so it only sits on `background` (near-black) or the dark violet screen background gradient, never on a card or a light fill.
 - Movie and the timer show no logo, so the timer stays glanceable.
 - **Expressions in the app** (peeking right and exasperated stay unused):
-  - Normal: the Movies header.
+  - Normal: the Movies header, and the walkthrough's first step.
   - Peeking: Movies loading.
   - Confused: Movies empty (no search match or an empty list), and the warning test's question.
   - Frustrated: Movies error and offline.
   - Happy: About, and the warning test's "You're set".
 - **`ScaredyCatLogo`** is the only component that draws it, from a `LogoExpression` and an `AppSizes` size, which never scales with text:
   - `logoMark`: beside the name.
-  - `logoStatus`: in the Movies loading, error and empty states.
+  - `logoStatus`: in the Movies loading, error and empty states, and the walkthrough's first step.
   - `logoHero`: on About.
 - **Always decorative:** hidden from screen readers, because the text beside it says everything. An error is never shown by the cat alone.
 - **Dark theater:** static, never animated or glowing, no shadow, never on a light fill.
@@ -173,7 +174,7 @@ Severity and state are never color alone: they always come with a label or an ic
   Motion is reduced when the in-app Reduce motion value is on: the user's On or Off or, with Auto (the default), the system Reduce Motion / Remove animations value.
   It is applied once at the app root by overriding the `MediaQuery` values `AppMotion.isReduced` reads; no widget reads the setting itself.
   Reduce motion never changes the vibration at scares.
-  **Haptics:** at each scare, plus a light tap on grabbing the timer's dot and each time it's dragged to the start or the end (#404), when holding a skip arrow opens its picker (#403; picking adds none), and on play/pause, the skip arrows, Watch Movie and the Spoiler-free switch (#422) (one per accepted tap, whether the timer starts or the Switch movie sheet opens; the sheet's buttons and every other setting add none; no sound anywhere; the iOS background warning plays a bundled silent sound so that it vibrates).
+  **Haptics:** at each scare and on each tap of the walkthrough's "Try a warning" (the same vibration, #547), plus a light tap on grabbing the timer's dot and each time it's dragged to the start or the end (#404), when holding a skip arrow opens its picker (#403; picking adds none), and on play/pause, the skip arrows, Watch Movie and the Spoiler-free switch (#422) (one per accepted tap, whether the timer starts or the Switch movie sheet opens; the sheet's buttons and every other setting add none; no sound anywhere; the iOS background warning plays a bundled silent sound so that it vibrates).
 - **Icons:** redesigned widgets use `AppGlyph`s only.
   Jump scare types have two glyphs: a minor scare is the `scareWarning` outline in `secondary`, and a major scare is the filled `scareWarningMajor` in `error`.
   The shape differs as well as the color, and the glyph always has its word beside it; on the timer, screen readers hear "Minor scare" or "Major scare".
@@ -185,9 +186,10 @@ Severity and state are never color alone: they always come with a label or an ic
 |---|---|---|
 | Movies | Search and pick a movie (search opens here from any tab) | loading, error/offline, empty search, list; in backend builds also pulling, refreshing and the refresh failure notice |
 | Movie | Scare summary, scare list, warning cards and Watch | idle (background warnings not asked or denied; the offer to test them, once; vibration unavailable), playing, paused, finished |
-| Settings | Pick an area of settings, or open About | no areas, menu |
+| Settings | Pick an area of settings, or open How it works or About | no areas, menu |
 | Settings area | Adjust one area; each change saves at once | sections, save error |
 | Warning test (pushed from Warnings) | Check that a background warning is felt with the phone locked | start, permission unknown, notifications off, waiting, question, felt, not felt, app still open, came back early, send error |
+| Walkthrough (pushed from Settings) | Learn how the app works, and feel a warning | step 1 (not tried, tried, vibration unavailable), step 2, step 3 (switch on, off, save error) |
 | About (pushed from Settings) | App info | — |
 
 **Layouts (target):** every screen has `screenEdge` on each side and `stackGap` between blocks, with `AppHeader` or a back row on top.

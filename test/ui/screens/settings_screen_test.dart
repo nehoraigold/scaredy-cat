@@ -18,6 +18,9 @@ import '../find_glyph.dart';
 import 'settings_mockup_menu.dart';
 import 'settings_screen_harness.dart';
 
+/// The rows of the last card, which every menu has.
+const _aboutCardTitles = [AboutMenuCard.howItWorksTitle, AboutMenuCard.title];
+
 List<SettingsAreaRow> _rows(WidgetTester tester) =>
     tester.widgetList<SettingsAreaRow>(find.byType(SettingsAreaRow)).toList();
 
@@ -28,7 +31,9 @@ Finder _inRow(String title, Finder finder) => find.descendant(
 
 void main() {
   testWidgets('AC-1: one row per area, in order, each with its glyph, title '
-      'and chevron, in one card, then About in its own', (tester) async {
+      'and chevron, in one card, then How it works and About in their own', (
+    tester,
+  ) async {
     await pumpSettings(tester, mockupSettingsMenu);
 
     expect(find.byType(DividedCard), findsNWidgets(2));
@@ -36,12 +41,13 @@ void main() {
       'Warnings',
       'Spoilers',
       'Display & Motion',
-      AboutMenuCard.title,
+      ..._aboutCardTitles,
     ]);
     expect(_rows(tester).map((row) => row.glyph), [
       AppGlyph.vibrate,
       AppGlyph.gear,
       AppGlyph.moon,
+      AppGlyph.help,
       AppGlyph.about,
     ]);
     for (final title in ['Warnings', 'Spoilers', 'Display & Motion']) {
@@ -120,7 +126,7 @@ void main() {
     expect(find.byType(StatusView), findsNothing);
     expect(find.text('Nothing to adjust yet'), findsNothing);
     expect(find.byType(DividedCard), findsOneWidget);
-    expect(_rows(tester).map((row) => row.title), [AboutMenuCard.title]);
+    expect(_rows(tester).map((row) => row.title), _aboutCardTitles);
     expect(find.byType(StatusCard), findsNothing);
     expect(find.text(SettingsScreen.heading), findsWidgets);
   });
@@ -133,7 +139,7 @@ void main() {
     await pumpSettings(tester, menu);
 
     expect(find.byType(StatusView), findsNothing);
-    expect(_rows(tester).map((row) => row.title), [AboutMenuCard.title]);
+    expect(_rows(tester).map((row) => row.title), _aboutCardTitles);
   });
 
   testWidgets('AC-11: the menu shows no save error card', (tester) async {
@@ -159,8 +165,8 @@ void main() {
 
     await app.systemBack(tester);
     expect(find.byType(SettingsAreaScreen), findsNothing);
-    // The menu's three areas, then About.
-    expect(find.byType(SettingsAreaRow).hitTestable(), findsNWidgets(4));
+    // The menu's three areas, then How it works and About.
+    expect(find.byType(SettingsAreaRow).hitTestable(), findsNWidgets(5));
   });
 
   testWidgets('E-12: the default app builds without a backend and shows the '

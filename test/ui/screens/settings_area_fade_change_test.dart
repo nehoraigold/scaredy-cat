@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/screens/settings_area_screen/settings_save_error_card.dart';
+import 'package:scaredy_cat/ui/settings/settings_save_error_card.dart';
 import 'package:scaredy_cat/ui/settings/settings_section.dart';
 
 import '../navigation/now_playing_slot_motion_harness.dart';

@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/application/settings/keep_screen_on_preference.dart';
-import 'package:scaredy_cat/ui/screens/settings_area_screen/settings_save_error_card.dart';
 import 'package:scaredy_cat/ui/settings/display_motion_area.dart';
+import 'package:scaredy_cat/ui/settings/settings_save_error_card.dart';
 
 import '../../fakes/settings_platforms.dart';
 import '../app_harness.dart';
