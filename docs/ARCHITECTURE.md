@@ -32,6 +32,7 @@ Every piece of knowledge has one home. Formatting, parsing, constants, theme val
 - **Minimal comments.** Code explains *what*; a comment may explain *why* when the reason isn't obvious. No commented-out code, no `TODO`s without an issue number, no doc comments that restate the name.
 - **No magic values.** Durations, sizes, colors and strings go in named constants or the theme.
   - Design values live only in lib/ui/theme/ as token classes (AppSpacing, AppRadius, AppSizes, AppColors, AppGradients, AppTypography, AppMotion) or ThemeData; test/design_token_rules_test.dart rejects Colors.*, font family strings and numeric spacing, size or radius literals elsewhere in lib/ui/ (why: #21).
+  - A new spacing or size token that only one screen or component uses goes in that screen's or component's App…Layout class, never in AppSpacing or AppSizes, which hold the scale and what several of them share (why: #486).
   - The ColorScheme is AppColorScheme.dark, built explicitly from AppColors and never seeded; widgets read colors only through it and gradients only through AppGradients, and test/design_token_rules_test.dart rejects AppColors outside lib/ui/theme/ (why: #50, #199).
   - Bundled fonts live in assets/fonts/<family>/ with their license file, and only AppTypography names a font family (why: #199).
   - Display-font styles are built only through AppTypography's display factory, which sets opsz to the font size (clamped 12–96) and wght to the weight via DisplayAxes; never change a display style's fontSize with copyWith (why: #245).

@@ -6,8 +6,8 @@ import 'package:scaredy_cat/ui/components/timer/elapsed_line.dart';
 import 'package:scaredy_cat/ui/components/timer/scare_countdown_hero.dart';
 import 'package:scaredy_cat/ui/components/timer/timer_ring.dart';
 import 'package:scaredy_cat/ui/formatting/playback/playback_phase_label.dart';
-import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
+import 'package:scaredy_cat/ui/theme/app_timer_layout.dart';
 
 import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
@@ -36,10 +36,10 @@ List<Rect> _readoutRows(WidgetTester tester) => [
 void _expectFinishedFits(WidgetTester tester) {
   expect(tester.takeException(), isNull);
   final [label, check, elapsed] = _readoutRows(tester);
-  expect(check.size, const Size.square(AppSizes.statusIcon));
+  expect(check.size, const Size.square(AppTimerLayout.statusIcon));
   expect(
     tester.widget<GlyphIcon>(findGlyph(AppGlyph.checkCircle)).size,
-    const Size.square(AppSizes.statusIcon),
+    const Size.square(AppTimerLayout.statusIcon),
   );
   for (final gap in [check.top - label.bottom, elapsed.top - check.bottom]) {
     expect(gap, inInclusiveRange(0, AppSpacing.md));
@@ -92,7 +92,7 @@ void main() {
 
     expect(
       tester.getSize(find.byType(TimerRing)),
-      const Size.square(AppSizes.timerRingMin),
+      const Size.square(AppTimerLayout.timerRingMin),
     );
     _expectFinishedFits(tester);
   });

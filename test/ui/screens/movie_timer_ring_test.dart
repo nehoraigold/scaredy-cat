@@ -8,7 +8,7 @@ import 'package:scaredy_cat/ui/components/screen_parts/screen_header.dart';
 import 'package:scaredy_cat/ui/components/timer/scare_countdown_hero.dart';
 import 'package:scaredy_cat/ui/components/timer/timer_ring.dart';
 import 'package:scaredy_cat/ui/formatting/playback/playback_phase_label.dart';
-import 'package:scaredy_cat/ui/theme/app_sizes.dart';
+import 'package:scaredy_cat/ui/theme/app_timer_layout.dart';
 
 import '../../fakes/scare_at.dart';
 import '../find_glyph.dart';
@@ -36,11 +36,11 @@ void main() {
     final ring = tester.getRect(find.byType(TimerRing));
     final header = tester.getRect(find.byType(ScreenHeader));
     final controls = tester.getRect(bottomBlock);
-    expect(ring.size, const Size.square(AppSizes.timerRing));
+    expect(ring.size, const Size.square(AppTimerLayout.timerRing));
     expect(ring.center.dx, mockupSize.width / 2);
     expect(ring.top - header.bottom, closeTo(controls.top - ring.bottom, 0.5));
     final readout = tester.getRect(find.byType(ScareCountdownHero));
-    expect(readout.size, AppSizes.timerReadout);
+    expect(readout.size, AppTimerLayout.timerReadout);
     expect(readout.center, ring.center);
   });
 
@@ -119,7 +119,7 @@ void main() {
     expect(find.text(PlaybackPhaseLabel.paused), findsOneWidget);
     expect(drawnStyle(tester, '00:42').color, _colors(tester).onSurface);
     final play = tester.widget<GlyphIcon>(findGlyph(AppGlyph.play));
-    expect(play.size, const Size.square(AppSizes.playbackControlIcon));
+    expect(play.size, const Size.square(AppTimerLayout.playbackControlIcon));
     expect(find.byTooltip(PlaybackControl.playLabel), findsOneWidget);
     expect(find.text('Elapsed 0:36:24'), findsOneWidget);
     expect(ringPainter(tester).progress, closeTo(2184 / 6720, 0.0001));

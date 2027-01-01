@@ -7,7 +7,7 @@ import 'package:scaredy_cat/ui/components/timer/scare_countdown_hero.dart';
 import 'package:scaredy_cat/ui/components/timer/timer_ring.dart';
 import 'package:scaredy_cat/ui/formatting/playback/playback_phase_label.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
-import 'package:scaredy_cat/ui/theme/app_spacing.dart';
+import 'package:scaredy_cat/ui/theme/app_timer_layout.dart';
 
 import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
@@ -79,7 +79,7 @@ void main() {
 
     final screenBottom = tester.getBottomLeft(find.byType(MovieScreen)).dy;
     final controlRect = tester.getRect(control);
-    expect(screenBottom - controlRect.bottom, AppSpacing.timerBottom);
+    expect(screenBottom - controlRect.bottom, AppTimerLayout.timerBottom);
     expect(
       controlRect.top,
       greaterThan(tester.getRect(find.byType(TimerRing)).bottom),

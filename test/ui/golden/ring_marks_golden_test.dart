@@ -6,7 +6,7 @@ import 'package:scaredy_cat/domain/jump_scares/jump_scare_type.dart';
 import 'package:scaredy_cat/domain/movies/movie.dart';
 import 'package:scaredy_cat/ui/components/timer/timer_ring.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
-import 'package:scaredy_cat/ui/theme/app_sizes.dart';
+import 'package:scaredy_cat/ui/theme/app_timer_layout.dart';
 
 import '../../fakes/movie_builder.dart';
 import '../screens/movie_timer_harness.dart';
@@ -82,7 +82,10 @@ Future<void> _playOnSmallestRing(WidgetTester tester) async {
   fakeSystemBars(tester);
   useSurface(tester, _shortestPhone);
   await tester.pumpAndSettle();
-  expect(tester.getSize(find.byType(TimerRing)).width, AppSizes.timerRingMin);
+  expect(
+    tester.getSize(find.byType(TimerRing)).width,
+    AppTimerLayout.timerRingMin,
+  );
 }
 
 // Spoiler-free on is `movie_screen_playing_spoiler_free.png`.

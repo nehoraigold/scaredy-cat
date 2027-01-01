@@ -4,8 +4,8 @@ import 'package:scaredy_cat/domain/jump_scares/jump_scare_type.dart';
 import 'package:scaredy_cat/domain/playback/scare_mark.dart';
 import 'package:scaredy_cat/ui/components/timer/timer_ring_painter.dart';
 import 'package:scaredy_cat/ui/theme/app_gradients.dart';
-import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_timer_colors.dart';
+import 'package:scaredy_cat/ui/theme/app_timer_layout.dart';
 
 import '../theme/contrast_ratio.dart';
 import 'drawn_ring.dart';
@@ -52,7 +52,7 @@ void main() {
       }
     });
 
-    for (final side in [175.0, AppSizes.timerRingMin]) {
+    for (final side in [175.0, AppTimerLayout.timerRingMin]) {
       test('#405 AC-10: on a ring of $side a ${type.name} mark scales', () {
         final ring = _drawn([_mark(0.25, type)], side: side);
 

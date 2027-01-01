@@ -5,7 +5,7 @@ import 'package:scaredy_cat/application/playback/playback_status.dart';
 import 'package:scaredy_cat/domain/playback/scare_countdown.dart';
 import 'package:scaredy_cat/domain/warnings/scare_filter.dart';
 import 'package:scaredy_cat/ui/components/timer/scare_countdown_hero.dart';
-import 'package:scaredy_cat/ui/theme/app_sizes.dart';
+import 'package:scaredy_cat/ui/theme/app_timer_layout.dart';
 
 import '../../fakes/scare_at.dart';
 import 'component_harness.dart';
@@ -21,7 +21,7 @@ Widget heroInReadout(
   Duration elapsed = Duration.zero,
   ScareFilter scareFilter = ScareFilter.all,
 }) => SizedBox.fromSize(
-  size: AppSizes.timerReadout,
+  size: AppTimerLayout.timerReadout,
   child: ScareCountdownHero(
     phase: PlaybackPhase.of(status, countdown),
     countdown: countdown,

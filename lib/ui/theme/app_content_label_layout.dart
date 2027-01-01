@@ -1,7 +1,6 @@
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
-/// The spacing of a movie's content label tags. Apart from `AppSpacing` only
-/// to keep that file within the size limit.
+/// The spacing of a movie's content label tags.
 abstract final class AppContentLabelLayout {
   /// Inside a tag: its sides, and its top and bottom.
   static const double tagSide = 10;

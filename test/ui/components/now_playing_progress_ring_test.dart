@@ -5,7 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/application/playback/playback_status.dart';
 import 'package:scaredy_cat/ui/components/playback/now_playing_progress_ring.dart';
 import 'package:scaredy_cat/ui/theme/app_glass_colors.dart';
-import 'package:scaredy_cat/ui/theme/app_sizes.dart';
+import 'package:scaredy_cat/ui/theme/app_now_playing_layout.dart';
 
 import 'component_harness.dart';
 import 'now_playing_bar_harness.dart';
@@ -18,9 +18,9 @@ final _painted = find.descendant(
 /// The track: the full circle in the faint color.
 PaintPattern _track() => paints
   ..circle(
-    radius: AppSizes.nowPlayingRingRadius,
+    radius: AppNowPlayingLayout.nowPlayingRingRadius,
     color: AppGlassColors.ringTrack,
-    strokeWidth: AppSizes.nowPlayingRingStroke,
+    strokeWidth: AppNowPlayingLayout.nowPlayingRingStroke,
     style: PaintingStyle.stroke,
   );
 
@@ -36,7 +36,7 @@ void _expectShown(double shown) {
       startAngle: -pi / 2,
       sweepAngle: 2 * pi * shown,
       color: AppGlassColors.onAccentMuted,
-      strokeWidth: AppSizes.nowPlayingRingStroke,
+      strokeWidth: AppNowPlayingLayout.nowPlayingRingStroke,
       strokeCap: StrokeCap.round,
     ),
   );
@@ -60,7 +60,7 @@ void main() {
 
     expect(
       tester.getSize(find.byType(NowPlayingProgressRing)),
-      const Size.square(AppSizes.nowPlayingRing),
+      const Size.square(AppNowPlayingLayout.nowPlayingRing),
     );
     expect(
       find.descendant(

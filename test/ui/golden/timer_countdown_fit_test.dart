@@ -6,7 +6,7 @@ import 'package:scaredy_cat/domain/playback/scare_countdown.dart';
 import 'package:scaredy_cat/domain/warnings/scare_filter.dart';
 import 'package:scaredy_cat/ui/components/playback/now_playing_bar.dart';
 import 'package:scaredy_cat/ui/components/timer/timer_ring.dart';
-import 'package:scaredy_cat/ui/theme/app_sizes.dart';
+import 'package:scaredy_cat/ui/theme/app_timer_layout.dart';
 
 import '../../fakes/scare_at.dart';
 import '../screens/movie_timer_harness.dart';
@@ -26,7 +26,7 @@ void _expectOneLine(WidgetTester tester, Finder text) {
 /// The drawn text is no wider than the ring's inside and sits within it.
 void _expectInsideRing(WidgetTester tester, Finder text) {
   final ring = tester.getRect(find.byType(TimerRing));
-  final inside = ring.deflate(AppSizes.timerRingStroke);
+  final inside = ring.deflate(AppTimerLayout.timerRingStroke);
   final drawn = tester.getRect(text);
   expect(drawn.width, lessThanOrEqualTo(inside.width));
   expect(drawn.left, greaterThanOrEqualTo(inside.left));

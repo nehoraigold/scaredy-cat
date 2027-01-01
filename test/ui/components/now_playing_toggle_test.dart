@@ -9,8 +9,7 @@ import 'package:scaredy_cat/ui/components/glyphs/app_glyph.dart';
 import 'package:scaredy_cat/ui/components/playback/now_playing_progress_ring.dart';
 import 'package:scaredy_cat/ui/components/playback/now_playing_title_block.dart';
 import 'package:scaredy_cat/ui/components/playback/now_playing_toggle.dart';
-import 'package:scaredy_cat/ui/theme/app_sizes.dart';
-import 'package:scaredy_cat/ui/theme/app_spacing.dart';
+import 'package:scaredy_cat/ui/theme/app_now_playing_layout.dart';
 
 import '../pressed_fill_probe.dart';
 import '../record_platform_messages.dart';
@@ -66,7 +65,7 @@ void main() {
         onToggle: () => toggles++,
       );
       final box = tester.getRect(_toggle);
-      expect(box.size, const Size.square(AppSizes.nowPlayingToggle));
+      expect(box.size, const Size.square(AppNowPlayingLayout.nowPlayingToggle));
 
       const inset = Offset(2, 2);
       for (final corner in [
@@ -98,8 +97,8 @@ void main() {
     expect(
       card.height,
       max(
-        AppSizes.nowPlayingBarHeight,
-        text + 2 * AppSpacing.nowPlayingVertical + 2 * edge,
+        AppNowPlayingLayout.nowPlayingBarHeight,
+        text + 2 * AppNowPlayingLayout.nowPlayingVertical + 2 * edge,
       ),
     );
   });
@@ -129,7 +128,7 @@ void main() {
 
     expect(tester.takeException(), isNull);
     final box = tester.getRect(_toggle);
-    expect(box.size, const Size.square(AppSizes.nowPlayingToggle));
+    expect(box.size, const Size.square(AppNowPlayingLayout.nowPlayingToggle));
     final ring = tester.getRect(find.byType(NowPlayingProgressRing));
     expect(ring.center, box.center);
   });

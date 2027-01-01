@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/application/playback/playback_status.dart';
 import 'package:scaredy_cat/ui/components/glass/glass_surface.dart';
 import 'package:scaredy_cat/ui/components/playback/now_playing_bar.dart';
-import 'package:scaredy_cat/ui/theme/app_sizes.dart';
+import 'package:scaredy_cat/ui/theme/app_now_playing_layout.dart';
 
 import 'component_harness.dart';
 import 'now_playing_bar_harness.dart';
@@ -30,7 +30,10 @@ void main() {
 
     final card = tester.getRect(_card);
     expect(card.width, greaterThanOrEqualTo(phoneWidth - 2 * 16));
-    expect(card.height, greaterThanOrEqualTo(AppSizes.nowPlayingBarHeight));
+    expect(
+      card.height,
+      greaterThanOrEqualTo(AppNowPlayingLayout.nowPlayingBarHeight),
+    );
     expect(_margins(tester), const EdgeInsets.fromLTRB(16, 12, 16, 10));
     final node = tester.getSemantics(find.bySemanticsLabel(playingLabel));
     expect(node.rect.size, card.size);

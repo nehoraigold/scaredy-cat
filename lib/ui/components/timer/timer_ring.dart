@@ -4,8 +4,8 @@ import 'package:scaredy_cat/ui/components/timer/progress_step.dart';
 import 'package:scaredy_cat/ui/components/timer/ring_geometry.dart';
 import 'package:scaredy_cat/ui/components/timer/timer_ring_painter.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
-import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
+import 'package:scaredy_cat/ui/theme/app_timer_layout.dart';
 
 /// The timer's progress ring around its readout. It fills the square box it
 /// is given and scales the ring and the readout box with it, so [child]
@@ -61,7 +61,8 @@ class TimerRing extends StatelessWidget {
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, constraints) {
       final side = constraints.biggest.shortestSide;
-      final readout = AppSizes.timerReadout * (side / AppSizes.timerRing);
+      final readout =
+          AppTimerLayout.timerReadout * (side / AppTimerLayout.timerRing);
       return Stack(
         alignment: Alignment.center,
         children: [

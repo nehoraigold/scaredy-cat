@@ -8,8 +8,8 @@ import 'package:scaredy_cat/ui/components/motion/fade_switcher.dart';
 import 'package:scaredy_cat/ui/components/timer/elapsed_line.dart';
 import 'package:scaredy_cat/ui/components/timer/scare_countdown_number.dart';
 import 'package:scaredy_cat/ui/formatting/playback/playback_phase_label.dart';
-import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
+import 'package:scaredy_cat/ui/theme/app_timer_layout.dart';
 import 'package:scaredy_cat/ui/theme/app_timer_typography.dart';
 
 /// The timer's readout inside its ring: a label, the time to the next jump
@@ -51,7 +51,7 @@ class ScareCountdownHero extends StatelessWidget {
   /// what it leaves of [height] and scale down to fit. While the label
   /// cross-fades, the old one can be taller than the new one.
   double _maxLineHeight(double height) =>
-      _isFinished ? (height - AppSizes.statusIcon) / 2 : double.infinity;
+      _isFinished ? (height - AppTimerLayout.statusIcon) / 2 : double.infinity;
 
   Widget _rows(BoxConstraints line) {
     final countdown = this.countdown;
@@ -126,7 +126,7 @@ class _FinishedIcon extends StatelessWidget {
     child: GlyphIcon(
       AppGlyph.checkCircle,
       color: Theme.of(context).colorScheme.secondary,
-      size: const Size.square(AppSizes.statusIcon),
+      size: const Size.square(AppTimerLayout.statusIcon),
     ),
   );
 }

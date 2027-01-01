@@ -5,8 +5,8 @@ import 'package:scaredy_cat/ui/components/glyphs/app_glyph.dart';
 import 'package:scaredy_cat/ui/components/glyphs/glyph_icon.dart';
 import 'package:scaredy_cat/ui/components/playback/playback_control.dart';
 import 'package:scaredy_cat/ui/components/playback/skip_button.dart';
-import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
+import 'package:scaredy_cat/ui/theme/app_timer_layout.dart';
 
 import '../../fakes/scare_at.dart';
 import '../components/skip_button_finders.dart';
@@ -42,7 +42,7 @@ void main() {
     final app = await startOnMockupPhone(tester, _movie, elapsed: seconds(5));
 
     final control = tester.getRect(_control);
-    expect(control.size, const Size.square(AppSizes.playbackControl));
+    expect(control.size, const Size.square(AppTimerLayout.playbackControl));
     expect(control.center.dx, mockupSize.width / 2);
 
     await tester.tap(_control);
@@ -61,7 +61,7 @@ void main() {
       await startTimer(tester, _movie, elapsed: seconds(30));
 
       final control = tester.getRect(_control);
-      expect(control.size, const Size.square(AppSizes.playbackControl));
+      expect(control.size, const Size.square(AppTimerLayout.playbackControl));
       expect(control.center.dx, phone.width / 2);
       expect(find.byType(SkipButton), findsNWidgets(2));
       final [back, forward] = [

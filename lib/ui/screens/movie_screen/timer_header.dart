@@ -34,7 +34,9 @@ class _TimerHeaderState extends State<TimerHeader>
     with SingleTickerProviderStateMixin {
   /// How far the open capsule reaches over the title's end.
   static const _maskInset =
-      AppSizes.endMovieMenuWidth - AppSizes.backButton - AppSpacing.headerGap;
+      AppTimerLayout.endMovieMenuWidth -
+      AppSizes.backButton -
+      AppSpacing.headerGap;
 
   late final _controller = AnimationController(vsync: this);
   late final _openness = CurvedAnimation(
@@ -96,7 +98,7 @@ class _TimerHeaderState extends State<TimerHeader>
     wrapTitle: (title) => EndFadeMask(
       progress: _openness,
       inset: _maskInset,
-      fadeWidth: AppSizes.menuTitleFade,
+      fadeWidth: AppTimerLayout.menuTitleFade,
       child: MediaQuery.withClampedTextScaling(
         maxScaleFactor: AppTimerLayout.titleMaxTextScale,
         child: title,

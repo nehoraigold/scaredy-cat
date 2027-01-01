@@ -3,9 +3,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/theme/app_colors.dart';
 import 'package:scaredy_cat/ui/theme/app_elevation.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
-import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 import 'package:scaredy_cat/ui/theme/app_theme.dart';
+import 'package:scaredy_cat/ui/theme/app_timer_layout.dart';
 
 const _palette = {
   'background': (AppColors.background, Color(0xFF08060C)),
@@ -38,15 +38,20 @@ void main() {
   });
 
   test('#202: the timer ring, readout, control and bottom spacing', () {
-    expect(AppSizes.timerRing, 350);
-    expect(AppSizes.timerRingRadius, 163);
-    expect(AppSizes.timerRingStroke, 12);
-    expect(AppSizes.timerDotRadius, 10);
-    expect(AppSizes.timerReadout, const Size(270, 160));
-    expect(AppSizes.timerRingMin, 240);
-    expect(AppSizes.playbackControl, 88);
-    expect(AppSizes.playbackControlIcon, 40);
-    expect(AppSpacing.timerBottom, 10);
+    expect(AppTimerLayout.timerRing, 350);
+    expect(AppTimerLayout.timerRingRadius, 163);
+    expect(AppTimerLayout.timerRingStroke, 12);
+    expect(AppTimerLayout.timerDotRadius, 10);
+    expect(AppTimerLayout.timerReadout, const Size(270, 160));
+    expect(AppTimerLayout.timerRingMin, 240);
+    expect(AppTimerLayout.playbackControl, 88);
+    expect(AppTimerLayout.playbackControlIcon, 40);
+    expect(AppTimerLayout.timerBottom, 10);
+  });
+
+  test('#486 AC-2: the End movie capsule and the title fade before it', () {
+    expect(AppTimerLayout.endMovieMenuWidth, 124);
+    expect(AppTimerLayout.menuTitleFade, 28);
   });
 
   test('AC-5: spacing and sizes are unchanged', () {
@@ -57,7 +62,7 @@ void main() {
     expect(AppSpacing.xl, 32);
     expect(AppSpacing.screenEdge, 20);
     expect(AppSpacing.stackGap, 16);
-    expect(AppSizes.statusIcon, 48);
+    expect(AppTimerLayout.statusIcon, 48);
     expect(AppMotion.fade, const Duration(milliseconds: 150));
     expect(AppMotion.screenEnter, const Duration(milliseconds: 350));
     expect(AppMotion.screenExit, const Duration(milliseconds: 250));

@@ -1,8 +1,6 @@
 import 'dart:ui';
 
 abstract final class AppSizes {
-  static const double statusIcon = 48;
-
   /// Minimums: the primary and secondary buttons grow with large text.
   static const double actionButton = 58;
 
@@ -22,18 +20,10 @@ abstract final class AppSizes {
   /// The round glass back button in `ScreenHeader`.
   static const double backButton = 48;
 
-  /// The timer header's "…" button opened into its End movie capsule. Its
-  /// label scales down to fit at any text size.
-  static const double endMovieMenuWidth = 124;
-
-  /// How far the title fades out just before the opened End movie capsule.
-  static const double menuTitleFade = 28;
-
   /// The strip along a pushed screen's start edge where the iOS back swipe
   /// begins, as wide as Cupertino's.
   static const double backSwipeEdge = 20;
-  static const double playbackControl = 88;
-  static const double playbackControlIcon = 40;
+
   static const double statusCardIcon = 30;
   static const double logoMark = 56;
 
@@ -80,19 +70,6 @@ abstract final class AppSizes {
   static const double choicePill = 48;
   static const double choiceGlyph = 20;
 
-  /// A minimum: the bar grows with large text.
-  static const double nowPlayingBarHeight = 58;
-
-  /// The now-playing bar's progress ring: its box, the radius to the middle
-  /// of its stroke, and the stroke.
-  static const double nowPlayingRing = 36;
-  static const double nowPlayingRingRadius = 15;
-  static const double nowPlayingRingStroke = 4;
-
-  /// The play/pause tap box centered on the now-playing ring, and its glyph.
-  static const double nowPlayingToggle = 48;
-  static const double nowPlayingToggleIcon = 20;
-
   /// The height of the floating tab bar and the round glass buttons beside
   /// it, which are this wide too. A minimum: the tab bar grows with text.
   static const double dock = 64;
@@ -102,24 +79,6 @@ abstract final class AppSizes {
 
   /// How far the dark fade behind the bottom bars reaches up the screen.
   static const double bottomFadeHeight = 200;
-
-  /// The timer ring on a 390-wide phone: its square box, the radius to the
-  /// middle of its stroke, the stroke, and the dot at its tip. A smaller box
-  /// scales all of them, and [timerReadout], like an SVG view box.
-  static const double timerRing = 350;
-  static const double timerRingRadius = 163;
-  static const double timerRingStroke = 12;
-  static const double timerDotRadius = 10;
-
-  /// The box for the label, countdown and elapsed time, centered in the
-  /// ring: the largest rectangle of the readout's shape inside the stroke.
-  static const Size timerReadout = Size(270, 160);
-
-  /// Below this, the timer ring stops shrinking and the space scrolls.
-  static const double timerRingMin = 240;
-
-  /// The next jump scare's icon inside the timer ring.
-  static const double timerScareIcon = 32;
 
   /// The pull-to-refresh arrow, how far a pull arms it, and the space the
   /// list stays pushed down by while it refreshes.

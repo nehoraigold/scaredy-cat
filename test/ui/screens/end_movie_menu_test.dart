@@ -9,6 +9,7 @@ import 'package:scaredy_cat/ui/components/screen_parts/screen_header.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 import 'package:scaredy_cat/ui/screens/movies_screen.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
+import 'package:scaredy_cat/ui/theme/app_timer_layout.dart';
 
 import '../../fakes/scare_at.dart';
 import '../components/skip_button_finders.dart';
@@ -61,7 +62,7 @@ void main() {
     expect(_more, findsNothing);
     expect(
       tester.getSize(endMenu),
-      const Size(AppSizes.endMovieMenuWidth, AppSizes.backButton),
+      const Size(AppTimerLayout.endMovieMenuWidth, AppSizes.backButton),
     );
   });
 

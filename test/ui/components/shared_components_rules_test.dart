@@ -15,7 +15,7 @@ void main() {
   test('AC-20: the new sizes stay at or above the spec tap targets', () {
     expect(AppSizes.actionButton, greaterThanOrEqualTo(56));
     expect(AppTimerLayout.skipButton, greaterThanOrEqualTo(56));
-    expect(AppSizes.playbackControl, greaterThanOrEqualTo(72));
+    expect(AppTimerLayout.playbackControl, greaterThanOrEqualTo(72));
   });
 
   test('AC-21: onPrimary on primary, the only pair used, reaches 4.5:1', () {
