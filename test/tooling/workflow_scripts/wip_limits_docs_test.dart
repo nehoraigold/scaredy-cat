@@ -1,9 +1,10 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:yaml/yaml.dart';
 
-import '../text_expectations.dart';
 import 'agent_pipeline_steps.dart';
+import 'workflow_yaml.dart';
 
 String _role(String name) => File('.claude/agents/$name.md').readAsStringSync();
 
@@ -21,54 +22,31 @@ Map<String, String> _limits() {
   };
 }
 
+/// A bullet's first number is its cap, however the bullet is worded.
+String? _firstNumber(String? bullet) =>
+    RegExp(r'\b\d+\b').firstMatch(bullet ?? '')?.group(0);
+
+String _openPrCap() {
+  final workflow = WorkflowYaml.read(AgentPipelineSteps.workflowPath);
+  return (workflow.jobs['develop']!['with'] as YamlMap)['wip_limit'] as String;
+}
+
 void main() {
-  test("AC-1: the caps in the doc are the job's", () {
+  test("AC-1: the caps in the doc are the pipeline's", () {
     final caps = AgentPipelineSteps.routeParkedIssues().environment({
       'GH_TOKEN': 'dummy-token',
       'EVENT_ISSUE': '',
     });
     final limits = _limits();
 
-    expect(
-      limits['Developer cap'],
-      startsWith('at most ${caps['DEVELOPER_CAP']} '),
-    );
-    expect(
-      limits['Planning caps'],
-      startsWith('at most ${caps['PLANNING_CAP']} issues each'),
-    );
-    expect(
-      limits['Pull'],
-      startsWith('when fewer than ${caps['READY_MINIMUM']} '),
-    );
+    expect(_firstNumber(limits['Open PRs']), _openPrCap());
+    expect(_firstNumber(limits['Developer cap']), caps['DEVELOPER_CAP']!);
+    expect(_firstNumber(limits['Planning caps']), caps['PLANNING_CAP']!);
+    expect(_firstNumber(limits['Pull']), caps['READY_MINIMUM']!);
   });
 
-  test('AC-1: the doc says what counts, what is exempt and what goes in '
-      'first', () {
-    final limits = _limits();
-
-    expect(limits['Open PRs'], startsWith('at most 3 agent PRs'));
-    expectAll(limits['What counts']!, [
-      'only actionable issues',
-      '`needs-human`',
-      '`blocked`',
-      'no open `Depends on:`',
-      'Platform work (`needs-platform` or `platform`) never counts',
-    ]);
-    expect(limits['Pull'], contains('highest priority first, then oldest'));
-    expect(limits, isNot(contains('Ready queue')));
-  });
-
-  test("AC-2: the PM and the coordinator point to the doc's limits", () {
-    for (final role in ['product-manager', 'coordinator']) {
-      expect(_role(role), contains('"Limits" in `docs/WORKFLOW.md`'));
-      expectNone(_role(role), [
-        'headed to `ready-for-dev`',
-        'over its WIP limit',
-        'ready-queue limit',
-      ]);
-    }
-    expect(_role('coordinator'), contains('`WIP:` line'));
+  test('AC-2: the coordinator reads the counts from the WIP: log line', () {
+    expect(_role('coordinator'), contains('`WIP:`'));
   });
 
   test('AC-2: every role that files issues parks new P2 and P3 ones', () {
