@@ -52,7 +52,7 @@ final _surfaceHighControls = <Type, Widget>{
   SkipButton: SkipButton(
     offset: const Duration(seconds: 5),
     onPressed: () {},
-    onHold: () {},
+    onHold: () => null,
   ),
 };
 

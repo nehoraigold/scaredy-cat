@@ -79,6 +79,11 @@ abstract final class AppTimerLayout {
   static const double skipOption = 64;
   static const double skipOptionGlyph = 48;
 
+  /// How much bigger an option is drawn under a sliding finger, and the ring
+  /// just outside its circle, which grows with it.
+  static const double skipOptionGrowth = 1.25;
+  static const double skipOptionRing = 3;
+
   /// Below this height inside the safe areas the `StepPicker` is compact, so
   /// it stays clear of the countdown.
   static const double compactPickerHeight = 680;

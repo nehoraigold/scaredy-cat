@@ -36,7 +36,7 @@ Future<List<int>> _pump(
     SkipButton(
       offset: seconds(offset),
       onPressed: isEnabled ? () => taps.add(offset) : null,
-      onHold: () {},
+      onHold: () => null,
     ),
   );
   return taps;

@@ -123,7 +123,7 @@ void main() {
           SkipButton(
             offset: const Duration(seconds: 5),
             onPressed: null,
-            onHold: () {},
+            onHold: () => null,
           ),
         ],
       ),

@@ -4,6 +4,7 @@ import 'package:scaredy_cat/ui/components/timer/elapsed_line.dart';
 
 import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
+import '../components/skip_button_finders.dart';
 import '../timer_harness.dart';
 
 final _scares = [seconds(60), seconds(120)];
@@ -13,6 +14,18 @@ final withRuntime = movieWithScaresAt('R', _scares, runtime: seconds(180));
 
 /// The same scares in a movie that doesn't say how long it is.
 final noRuntime = movieWithScaresAt('N', _scares);
+
+/// 0:00 is both its start and its end, so neither arrow can move.
+final _nowhereToGo = movieWithScaresAt('Opening', [Duration.zero]);
+
+/// Each way a tap on an arrow is disabled, as `(name, position, movie,
+/// arrows)`.
+final disabledArrows = [
+  ('back at 0:00', Duration.zero, withRuntime, [skipBack]),
+  ('back at 0.6 s', const Duration(milliseconds: 600), withRuntime, [skipBack]),
+  ('forward at the last scare', seconds(120), noRuntime, [skipForward]),
+  ('both arrows', Duration.zero, _nowhereToGo, [skipBack, skipForward]),
+];
 
 /// Starts [movie]'s timer and moves it straight to [position], so a scare
 /// long before it never warned.

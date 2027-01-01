@@ -8,6 +8,9 @@ import 'package:scaredy_cat/domain/playback/skip_amount.dart';
 import 'package:scaredy_cat/ui/components/playback/step_picker.dart';
 import 'package:scaredy_cat/ui/components/playback/step_picker_option.dart';
 
+import '../../fakes/in_memory_preference_store.dart';
+import '../../fakes/scare_at.dart';
+import '../../fakes/watched_key_preference_store.dart';
 import '../app_harness.dart';
 import '../components/skip_button_finders.dart';
 import '../timer_harness.dart';
@@ -88,6 +91,25 @@ Future<void> storeSteps(AppHarness app, {int? back, int? forward}) async {
   }
 }
 
+/// The timer at 1:30 with both arrows set to [current] seconds, over a store
+/// that records what's saved from then on for the arrow with [key].
+Future<(AppHarness, WatchedKeyPreferenceStore)> startWatchingSaves(
+  WidgetTester tester, {
+  String key = BackSkipPreference.key,
+  int current = 5,
+}) async {
+  final store = WatchedKeyPreferenceStore(key);
+  final app = await startWithSteps(
+    tester,
+    seconds(90),
+    back: current,
+    forward: current,
+    preferenceStore: store,
+  );
+  store.calls.clear();
+  return (app, store);
+}
+
 /// [startSkippingAt] with the arrows set to [back] and [forward] seconds.
 Future<AppHarness> startWithSteps(
   WidgetTester tester,
@@ -95,9 +117,10 @@ Future<AppHarness> startWithSteps(
   int back = 5,
   int forward = 5,
   Movie? movie,
+  InMemoryPreferenceStore? preferenceStore,
 }) async {
   final shown = movie ?? withRuntime;
-  final app = AppHarness([shown]);
+  final app = AppHarness([shown], preferenceStore: preferenceStore);
   await storeSteps(app, back: back, forward: forward);
   await app.pump(tester);
   await app.openMovie(tester, shown.title);
