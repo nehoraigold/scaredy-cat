@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/movies/movie_row.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
-import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
 
 import '../../fakes/movie_builder.dart';
 import '../pressed_fill_probe.dart';
@@ -38,7 +38,10 @@ void main() {
 
       final fill = pressedFillIn(row);
       expect(tester.getRect(fill), rowRect);
-      expect(paintedFillColor(tester, fill), AppSurfaceColors.rowPressed);
+      expect(
+        paintedFillColor(tester, fill),
+        AppLook.standard.surface.rowPressed,
+      );
 
       await press.up();
       await tester.pumpAndSettle();

@@ -7,7 +7,7 @@ import 'package:scaredy_cat/ui/components/movies/movie_row.dart';
 import 'package:scaredy_cat/ui/components/screen_parts/screen_background.dart';
 import 'package:scaredy_cat/ui/components/status/status_view.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
-import 'package:scaredy_cat/ui/theme/app_gradients.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 
 import '../../fakes/fake_movie_reader.dart';
 import '../../fakes/sample_movies.dart';
@@ -61,7 +61,11 @@ void main() {
   ) async {
     await AppHarness(SampleMovies.two).pump(tester);
 
-    _expectBackground(tester, find.byType(AppShell), AppGradients.background);
+    _expectBackground(
+      tester,
+      find.byType(AppShell),
+      AppLook.standard.gradients.background,
+    );
   });
 
   testWidgets('#199 AC-5: the idle Movie screen paints it too', (tester) async {
@@ -70,7 +74,7 @@ void main() {
     _expectBackground(
       tester,
       find.byType(MovieScreen),
-      AppGradients.background,
+      AppLook.standard.gradients.background,
     );
   });
 
@@ -83,7 +87,7 @@ void main() {
     _expectBackground(
       tester,
       find.byType(MovieScreen),
-      AppGradients.timerBackground,
+      AppLook.standard.gradients.timerBackground,
     );
   });
 
@@ -126,10 +130,16 @@ void main() {
       FakeMovieReader.failing(const MovieNetworkFailure()),
     ).pump(tester);
     final error = find.byType(MovieLoadErrorView);
-    expect(_backgroundOf(tester, error).gradient, AppGradients.background);
+    expect(
+      _backgroundOf(tester, error).gradient,
+      AppLook.standard.gradients.background,
+    );
 
     await AppHarness(const []).pump(tester);
     final empty = find.byType(StatusView);
-    expect(_backgroundOf(tester, empty).gradient, AppGradients.background);
+    expect(
+      _backgroundOf(tester, empty).gradient,
+      AppLook.standard.gradients.background,
+    );
   });
 }

@@ -49,7 +49,8 @@ final testMovie = buildMovie(
 /// [selection], [movieSearch] (a new closed one by default), [buildInfo],
 /// [scareVisibility], the [MovieResults] of [movies], a [PlaybackController]
 /// over fakes and what the Movie page's warning cards read (no background
-/// warnings), and returns that controller.
+/// warnings), and returns that controller. [builder] is the [MaterialApp]'s,
+/// such as a [Theme] above its Navigator.
 ///
 /// The providers get these objects through `.value` so they never dispose
 /// what they didn't create. The harness disposes what it builds after the
@@ -62,6 +63,7 @@ Future<PlaybackController> pumpInMaterialApp(
   BuildInfo buildInfo = BuildInfo.unknown,
   ScareVisibility scareVisibility = ScareVisibility.everything,
   List<Movie> movies = const [],
+  TransitionBuilder? builder,
 }) async {
   final movieSelection = selection ?? _ownedSelection();
   final playback = PlaybackController(
@@ -112,7 +114,10 @@ Future<PlaybackController> pumpInMaterialApp(
           create: (_) => WarningTestOfferDismissal(InMemoryPreferenceStore()),
         ),
       ],
-      child: MaterialApp(home: Scaffold(body: child)),
+      child: MaterialApp(
+        builder: builder,
+        home: Scaffold(body: child),
+      ),
     ),
   );
   return playback;

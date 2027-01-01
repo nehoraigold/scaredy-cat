@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scaredy_cat/ui/theme/app_color_scheme.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_timer_layout.dart';
 
@@ -19,7 +19,7 @@ void main() {
   });
 
   test('AC-21: onPrimary on primary, the only pair used, reaches 4.5:1', () {
-    const scheme = AppColorScheme.dark;
+    final scheme = AppLook.standard.colorScheme;
 
     expect(
       contrastRatio(scheme.onPrimary, scheme.primary),

@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/glyphs/app_glyph.dart';
 import 'package:scaredy_cat/ui/components/timer/timer_ring.dart';
 import 'package:scaredy_cat/ui/components/timer/timer_ring_painter.dart';
-import 'package:scaredy_cat/ui/theme/app_gradients.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/ellipse_gradient_transform.dart';
 
 import 'component_harness.dart';
@@ -137,7 +137,8 @@ void main() {
   });
 
   test('AC-30: the timer background is the radial #180B2C to #08060C', () {
-    const background = AppGradients.timerBackground as RadialGradient;
+    final background =
+        AppLook.standard.gradients.timerBackground as RadialGradient;
 
     expect(background.center, Alignment.topCenter);
     expect(background.radius, 1);

@@ -1,13 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/glass/glass_tint.dart';
-import 'package:scaredy_cat/ui/theme/app_color_scheme.dart';
-import 'package:scaredy_cat/ui/theme/app_glass_colors.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 
 import 'contrast_ratio.dart';
 import 'glass_backdrops.dart';
 
-const _scheme = AppColorScheme.dark;
+final _scheme = AppLook.standard.colorScheme;
 const _minimum = 4.5;
 
 /// The owner's exception for the imminent now-playing time only: it keeps the
@@ -21,8 +20,8 @@ const _imminentTimeMinimum = 3.6;
 /// time.
 final _foregrounds = <GlassTint, Map<String, (Color, double)>>{
   GlassTint.plain: {
-    'tabSelected': (AppGlassColors.tabSelected, _minimum),
-    'tabUnselected': (AppGlassColors.tabUnselected, _minimum),
+    'tabSelected': (AppLook.standard.glass.tabSelected, _minimum),
+    'tabUnselected': (AppLook.standard.glass.tabUnselected, _minimum),
     'onSurface': (_scheme.onSurface, _minimum),
     'hint (onSurfaceVariant)': (_scheme.onSurfaceVariant, _minimum),
     // #266 AC-50: the refresh failure notice's glyph and words.
@@ -30,7 +29,7 @@ final _foregrounds = <GlassTint, Map<String, (Color, double)>>{
   },
   GlassTint.accent: {
     'onSurface': (_scheme.onSurface, _minimum),
-    'onAccentMuted': (AppGlassColors.onAccentMuted, _minimum),
+    'onAccentMuted': (AppLook.standard.glass.onAccentMuted, _minimum),
     'secondary': (_scheme.secondary, _minimum),
     'imminent time (error)': (_scheme.error, _imminentTimeMinimum),
   },
@@ -75,10 +74,10 @@ void main() {
 
   test('AC-33: the translucent tints are see-through, the solid ones not', () {
     for (final tint in GlassTint.values) {
-      for (final stop in tint.gradient.colors) {
+      for (final stop in tint.gradientIn(AppLook.standard).colors) {
         expect(stop.a, inExclusiveRange(0, 1));
       }
-      for (final stop in tint.solidGradient.colors) {
+      for (final stop in tint.solidGradientIn(AppLook.standard).colors) {
         expect(stop.a, 1);
       }
     }

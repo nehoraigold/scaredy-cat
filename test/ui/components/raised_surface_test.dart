@@ -3,8 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/cards/app_card.dart';
 import 'package:scaredy_cat/ui/components/cards/raised_surface.dart';
 import 'package:scaredy_cat/ui/components/cards/top_edge_highlight_painter.dart';
-import 'package:scaredy_cat/ui/theme/app_elevation.dart';
-import 'package:scaredy_cat/ui/theme/app_gradients.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/app_radius.dart';
 
 import 'component_harness.dart';
@@ -35,25 +34,25 @@ void main() {
     await pumpComponent(
       tester,
       RaisedSurface(
-        gradient: AppGradients.primaryButton,
-        depth: AppElevation.button,
+        gradient: AppLook.standard.gradients.primaryButton,
+        depth: AppLook.standard.elevation.button,
         borderRadius: _radius,
         child: const SizedBox(width: 200, height: 58),
       ),
     );
 
     final [outer, fill] = _decorations(tester);
-    expect(outer.boxShadow, AppElevation.button.shadow);
+    expect(outer.boxShadow, AppLook.standard.elevation.button.shadow);
     expect(outer.boxShadow!.single.blurStyle, BlurStyle.outer);
     expect(outer.borderRadius, _radius);
-    expect(fill.gradient, AppGradients.primaryButton);
+    expect(fill.gradient, AppLook.standard.gradients.primaryButton);
     expect(fill.border, isNull, reason: 'a raised surface has no edge');
     expect(
       tester.widget<ClipRRect>(find.byType(ClipRRect)).borderRadius,
       _radius,
     );
     final highlight = _highlight(tester);
-    expect(highlight.color, AppElevation.button.highlight);
+    expect(highlight.color, AppLook.standard.elevation.button.highlight);
     expect(highlight.borderRadius, _radius);
     expect(highlight.inset, 0);
     expect(find.byType(BackdropFilter), findsNothing);
@@ -67,8 +66,8 @@ void main() {
     );
 
     final surface = tester.widget<RaisedSurface>(_surface);
-    expect(surface.gradient, AppGradients.card);
-    expect(surface.depth, AppElevation.card);
+    expect(surface.gradient, AppLook.standard.gradients.card);
+    expect(surface.depth, AppLook.standard.elevation.card);
     expect(surface.borderRadius, BorderRadius.circular(26));
     expect(AppCard.borderRadius, _radius);
     final clip = find.descendant(
@@ -85,9 +84,9 @@ void main() {
 
   test('#217 AC-4: every raised depth casts its shadow outside the shape', () {
     for (final depth in [
-      AppElevation.card,
-      AppElevation.button,
-      AppElevation.glass,
+      AppLook.standard.elevation.card,
+      AppLook.standard.elevation.button,
+      AppLook.standard.elevation.glass,
     ]) {
       expect(depth.shadow.single.blurStyle, BlurStyle.outer);
     }
@@ -103,21 +102,21 @@ void main() {
 
     expect(
       find.descendant(of: _surface, matching: find.byType(CustomPaint)).first,
-      paints..path(color: AppElevation.card.highlight),
+      paints..path(color: AppLook.standard.elevation.card.highlight),
     );
   });
 
   test('the highlight repaints only when its shape or color changes', () {
     final painter = TopEdgeHighlightPainter(
       borderRadius: _radius,
-      color: AppElevation.card.highlight,
+      color: AppLook.standard.elevation.card.highlight,
     );
 
     expect(
       painter.shouldRepaint(
         TopEdgeHighlightPainter(
           borderRadius: _radius,
-          color: AppElevation.card.highlight,
+          color: AppLook.standard.elevation.card.highlight,
         ),
       ),
       isFalse,
@@ -126,7 +125,7 @@ void main() {
       painter.shouldRepaint(
         TopEdgeHighlightPainter(
           borderRadius: _radius,
-          color: AppElevation.button.highlight,
+          color: AppLook.standard.elevation.button.highlight,
         ),
       ),
       isTrue,
@@ -135,7 +134,7 @@ void main() {
       painter.shouldRepaint(
         TopEdgeHighlightPainter(
           borderRadius: _radius,
-          color: AppElevation.card.highlight,
+          color: AppLook.standard.elevation.card.highlight,
           inset: 1,
         ),
       ),

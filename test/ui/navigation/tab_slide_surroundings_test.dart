@@ -4,8 +4,8 @@ import 'package:scaredy_cat/ui/components/movies/movie_search_field.dart';
 import 'package:scaredy_cat/ui/components/screen_parts/screen_background.dart';
 import 'package:scaredy_cat/ui/components/scrolling/bottom_fade.dart';
 import 'package:scaredy_cat/ui/navigation/tabs/glass_tab_bar.dart';
-import 'package:scaredy_cat/ui/theme/app_glass_colors.dart';
 import 'package:scaredy_cat/ui/theme/app_glass_typography.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 
 import '../../fakes/reduce_motion_settings.dart';
@@ -36,7 +36,7 @@ List<bool> _selectedInSemantics(WidgetTester tester) => [
 /// The tab's label looks fully selected.
 void _expectSelectedLabel(WidgetTester tester, String tab) {
   final label = tester.widget<Text>(inBar(find.text(tab))).style!;
-  expect(label.color, AppGlassColors.tabSelected);
+  expect(label.color, AppLook.standard.glass.tabSelected);
   expect(label.fontWeight, AppGlassTypography.tabLabelSelected.fontWeight);
 }
 

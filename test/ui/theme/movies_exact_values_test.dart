@@ -4,12 +4,11 @@ import 'package:scaredy_cat/ui/app_name.dart';
 import 'package:scaredy_cat/ui/components/glyphs/app_glyph.dart';
 import 'package:scaredy_cat/ui/components/logo/scaredy_cat_logo.dart';
 import 'package:scaredy_cat/ui/components/screen_parts/app_header.dart';
-import 'package:scaredy_cat/ui/theme/app_color_scheme.dart';
 import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/app_no_movies_layout.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
-import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
 import 'package:scaredy_cat/ui/theme/app_typography.dart';
 
 import '../components/component_harness.dart';
@@ -20,8 +19,8 @@ Color _css(int rgb, double opacity) =>
 
 void main() {
   test('#218: the Movies colors are the mockup values', () {
-    expect(AppSurfaceColors.chevron, const Color(0xFF9A8BB0));
-    expect(AppSurfaceColors.rowPressed, _css(0xD4B5F7, 0.17));
+    expect(AppLook.standard.surface.chevron, const Color(0xFF9A8BB0));
+    expect(AppLook.standard.surface.rowPressed, _css(0xD4B5F7, 0.17));
   });
 
   test('#218: the Movies sizes and spacing are the mockup values', () {
@@ -87,8 +86,8 @@ void main() {
       if (span is TextSpan && span.text == appNameAccent) accent = span;
       return accent == null;
     });
-    expect(accent!.style!.color, AppColorScheme.dark.tertiary);
-    expect(AppColorScheme.dark.tertiary, const Color(0xFFA865FF));
+    expect(accent!.style!.color, AppLook.standard.colorScheme.tertiary);
+    expect(AppLook.standard.colorScheme.tertiary, const Color(0xFFA865FF));
     expect(
       tester.getTopLeft(find.byType(RichText)).dx -
           tester.getTopRight(find.byType(ScaredyCatLogo)).dx,

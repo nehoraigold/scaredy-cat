@@ -9,9 +9,9 @@ import 'package:scaredy_cat/ui/components/movies/movie_row.dart';
 import 'package:scaredy_cat/ui/components/movies/movie_search_field.dart';
 import 'package:scaredy_cat/ui/components/screen_parts/section_heading.dart';
 import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/app_radius.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
-import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
 
 import '../../fakes/sample_movies.dart';
 import '../find_glyph.dart';
@@ -38,7 +38,7 @@ void main() {
     expect(detail.style!.fontSize, AppContentTypography.rowDetail.fontSize);
     expect(detail.style!.color, colors.onSurfaceVariant);
     final chevron = tester.widget<GlyphIcon>(findGlyph(AppGlyph.rowChevron));
-    expect(chevron.color, AppSurfaceColors.chevron);
+    expect(chevron.color, AppLook.standard.surface.chevron);
     expect(chevron.size, const Size(9, 15));
   });
 

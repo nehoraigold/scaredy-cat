@@ -1,11 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/theme/app_color_scheme.dart';
 import 'package:scaredy_cat/ui/theme/app_colors.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/app_theme.dart';
 import 'package:scaredy_cat/ui/theme/app_typography.dart';
 
-const _scheme = AppColorScheme.dark;
+final _scheme = AppLook.standard.colorScheme;
 
 /// The tech plan's role-to-palette mapping.
 final _mapping = <String, (Color, Color)>{

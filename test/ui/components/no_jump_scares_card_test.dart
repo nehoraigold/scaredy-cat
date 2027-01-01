@@ -4,7 +4,7 @@ import 'package:scaredy_cat/ui/components/glyphs/app_glyph.dart';
 import 'package:scaredy_cat/ui/components/glyphs/glyph_icon.dart';
 import 'package:scaredy_cat/ui/components/jump_scares/no_jump_scares_card.dart';
 import 'package:scaredy_cat/ui/components/status/status_card.dart';
-import 'package:scaredy_cat/ui/theme/app_gradients.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 
 import '../theme/contrast_ratio.dart';
 import 'component_harness.dart';
@@ -68,7 +68,8 @@ void main() {
     final color = tester.widget<Text>(_text).style!.color!;
 
     expect(color, scheme.onSurface);
-    for (final fill in (AppGradients.card as LinearGradient).colors) {
+    for (final fill
+        in (AppLook.standard.gradients.card as LinearGradient).colors) {
       expect(contrastRatio(color, fill), greaterThanOrEqualTo(4.5));
     }
   });

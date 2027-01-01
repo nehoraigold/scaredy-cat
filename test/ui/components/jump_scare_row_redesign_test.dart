@@ -7,7 +7,7 @@ import 'package:scaredy_cat/ui/components/glyphs/app_glyph.dart';
 import 'package:scaredy_cat/ui/components/glyphs/glyph_icon.dart';
 import 'package:scaredy_cat/ui/components/jump_scares/jump_scare_tile.dart';
 import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
-import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 
 import 'component_harness.dart';
 
@@ -149,7 +149,8 @@ void main() {
     );
     final lines = find.byWidgetPredicate(
       (widget) =>
-          widget is ColoredBox && widget.color == AppSurfaceColors.hairline,
+          widget is ColoredBox &&
+          widget.color == AppLook.standard.surface.hairline,
     );
     expect(lines, findsNWidgets(2));
     final card = tester.getRect(find.byType(DividedCard));

@@ -5,7 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/settings/settings_row.dart';
 import 'package:scaredy_cat/ui/components/settings/settings_switch_row.dart';
-import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 
 import '../press_look_probe.dart';
 import '../pressed_fill_probe.dart';
@@ -131,7 +131,7 @@ void main() {
 
     expect(
       paintedFillColor(tester, pressedFillIn(_row)),
-      AppSurfaceColors.rowPressed,
+      AppLook.standard.surface.rowPressed,
     );
     await release(tester, press);
   });

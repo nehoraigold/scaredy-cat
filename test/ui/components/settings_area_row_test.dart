@@ -5,7 +5,7 @@ import 'package:scaredy_cat/ui/components/glyphs/glyph_icon.dart';
 import 'package:scaredy_cat/ui/components/glyphs/glyph_tile.dart';
 import 'package:scaredy_cat/ui/components/settings/settings_area_row.dart';
 import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
-import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 
 import '../find_glyph.dart';
 import 'component_harness.dart';
@@ -56,7 +56,7 @@ void main() {
     expect(glyph.size, const Size.square(24));
     expect(
       tester.widget<GlyphIcon>(findGlyph(AppGlyph.rowChevron)).color,
-      AppSurfaceColors.chevron,
+      AppLook.standard.surface.chevron,
     );
   });
 

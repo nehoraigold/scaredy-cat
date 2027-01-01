@@ -8,7 +8,7 @@ import 'package:scaredy_cat/ui/components/settings/settings_section_view.dart';
 import 'package:scaredy_cat/ui/components/settings/settings_switch.dart';
 import 'package:scaredy_cat/ui/components/settings/settings_switch_row.dart';
 import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
-import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 
 import 'component_harness.dart';
 
@@ -36,7 +36,8 @@ Future<void> _pumpSection(
 );
 
 Finder _hairlines() => find.byWidgetPredicate(
-  (widget) => widget is ColoredBox && widget.color == AppSurfaceColors.hairline,
+  (widget) =>
+      widget is ColoredBox && widget.color == AppLook.standard.surface.hairline,
 );
 
 double _rowHeight(WidgetTester tester, int number) =>

@@ -5,9 +5,9 @@ import 'package:scaredy_cat/ui/components/glyphs/app_glyph.dart';
 import 'package:scaredy_cat/ui/components/glyphs/glyph_icon.dart';
 import 'package:scaredy_cat/ui/components/movies/movie_row.dart';
 import 'package:scaredy_cat/ui/components/screen_parts/screen_background.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
-import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
 
 import '../../fakes/movie_builder.dart';
 import 'golden_frame.dart';
@@ -40,18 +40,18 @@ DividedCard _card(List<Movie> movies) => DividedCard(
 
 final _cases = <String, Widget>{
   'movie_rows': _card([_alien, _jaws]),
-  'glyph_row_chevron': const Row(
+  'glyph_row_chevron': Row(
     mainAxisAlignment: MainAxisAlignment.center,
     spacing: 24,
     children: [
       GlyphIcon(
         AppGlyph.rowChevron,
-        color: AppSurfaceColors.chevron,
-        size: Size(54, 90),
+        color: AppLook.standard.surface.chevron,
+        size: const Size(54, 90),
       ),
       GlyphIcon(
         AppGlyph.rowChevron,
-        color: AppSurfaceColors.chevron,
+        color: AppLook.standard.surface.chevron,
         size: AppSizes.rowChevron,
       ),
     ],

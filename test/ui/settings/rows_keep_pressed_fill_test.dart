@@ -2,7 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/ui/components/choices/choice_selector_option.dart';
 import 'package:scaredy_cat/ui/components/settings/settings_area_row.dart';
 import 'package:scaredy_cat/ui/settings/general_area.dart';
-import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 
 import '../press_look_probe.dart';
 import '../pressed_fill_probe.dart';
@@ -20,7 +20,7 @@ Future<TestGesture> _expectFillsWhileHeld(
   final press = await holdAt(tester, tester.getCenter(row));
 
   final fill = pressedFillIn(row);
-  expect(paintedFillColor(tester, fill), AppSurfaceColors.rowPressed);
+  expect(paintedFillColor(tester, fill), AppLook.standard.surface.rowPressed);
   expect(await looksLike(tester, row, atRest), isFalse);
   return press;
 }

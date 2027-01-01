@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/theme/app_glass_colors.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 
 import 'tab_motion_harness.dart';
@@ -12,11 +12,11 @@ Color _labelColor(WidgetTester tester, String tab) =>
 bool _colorIsBetween(Color color) =>
     isBetween(
       color.r,
-      AppGlassColors.tabUnselected.r,
-      AppGlassColors.tabSelected.r,
+      AppLook.standard.glass.tabUnselected.r,
+      AppLook.standard.glass.tabSelected.r,
     ) &&
-    color != AppGlassColors.tabUnselected &&
-    color != AppGlassColors.tabSelected;
+    color != AppLook.standard.glass.tabUnselected &&
+    color != AppLook.standard.glass.tabSelected;
 
 void main() {
   testWidgets('AC-1: dragging left past half on Movies settles on Settings', (

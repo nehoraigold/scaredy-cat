@@ -3,8 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/glass/glass_tint.dart';
 import 'package:scaredy_cat/ui/components/glyphs/app_glyph.dart';
 import 'package:scaredy_cat/ui/theme/app_elevation.dart';
-import 'package:scaredy_cat/ui/theme/app_glass_colors.dart';
 import 'package:scaredy_cat/ui/theme/app_glass_typography.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/app_now_playing_layout.dart';
 import 'package:scaredy_cat/ui/theme/app_radius.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
@@ -17,21 +17,30 @@ Color _css(int rgb, double opacity) =>
 
 void main() {
   test('#200: the glass tints and edges are the mockup values', () {
-    expect(GlassTint.plain.gradient.colors, [
+    expect(GlassTint.plain.gradientIn(AppLook.standard).colors, [
       _css(0x5C308E, 0.52),
       _css(0x201133, 0.66),
     ]);
-    expect(GlassTint.accent.gradient.colors, [
+    expect(GlassTint.accent.gradientIn(AppLook.standard).colors, [
       _css(0x8038E4, 0.52),
       _css(0x4A1C8E, 0.68),
     ]);
-    expect(GlassTint.plain.edge.color, _css(0xFFFFFF, 0.14));
-    expect(GlassTint.accent.edge.color, _css(0xD4B5F7, 0.34));
-    expect(GlassTint.plain.edge.width, 1);
-    expect(AppElevation.glass.highlight, _css(0xFFFFFF, 0.20));
+    expect(
+      GlassTint.plain.edgeIn(AppLook.standard).color,
+      _css(0xFFFFFF, 0.14),
+    );
+    expect(
+      GlassTint.accent.edgeIn(AppLook.standard).color,
+      _css(0xD4B5F7, 0.34),
+    );
+    expect(GlassTint.plain.edgeIn(AppLook.standard).width, 1);
+    expect(AppLook.standard.elevation.glass.highlight, _css(0xFFFFFF, 0.20));
     expect(AppElevation.glassBlurSigma, 20);
     expect(AppElevation.glassSaturation, 1.8);
-    expect(AppElevation.glass.shadow.single.color, _css(0x000000, 0.45));
+    expect(
+      AppLook.standard.elevation.glass.shadow.single.color,
+      _css(0x000000, 0.45),
+    );
   });
 
   test('#200: the tab bar, buttons and search field are the mockup values', () {
@@ -42,9 +51,9 @@ void main() {
     expect(AppSizes.dockIcon, 24);
     expect(AppSpacing.dockEdge, 16);
     expect(AppSpacing.dockGap, 10);
-    expect(AppGlassColors.tabPill, _css(0xD4B5F7, 0.17));
-    expect(AppGlassColors.tabSelected, _css(0xE3CCFB, 1));
-    expect(AppGlassColors.tabUnselected, _css(0xEBE4F2, 1));
+    expect(AppLook.standard.glass.tabPill, _css(0xD4B5F7, 0.17));
+    expect(AppLook.standard.glass.tabSelected, _css(0xE3CCFB, 1));
+    expect(AppLook.standard.glass.tabUnselected, _css(0xEBE4F2, 1));
     expect(AppSpacing.searchFieldPadding, 20);
     expect(AppSpacing.searchFieldGap, 12);
   });
@@ -69,8 +78,8 @@ void main() {
     expect(AppNowPlayingLayout.nowPlayingRing, 36);
     expect(AppNowPlayingLayout.nowPlayingRingRadius, 15);
     expect(AppNowPlayingLayout.nowPlayingRingStroke, 4);
-    expect(AppGlassColors.onAccentMuted, _css(0xEBDBF9, 1));
-    expect(AppGlassColors.ringTrack, _css(0xEBDBF9, 0.24));
+    expect(AppLook.standard.glass.onAccentMuted, _css(0xEBDBF9, 1));
+    expect(AppLook.standard.glass.ringTrack, _css(0xEBDBF9, 0.24));
   });
 
   test('#200: the text on the bars is the mockup type', () {
