@@ -1,12 +1,10 @@
 import 'dart:convert';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/data/diagnostics/preference_report_store.dart';
-import 'package:scaredy_cat/data/playback/preference_saved_session_store.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../fakes/movie_payloads.dart';
@@ -76,9 +74,6 @@ class CrashReportsApp {
 
   Future<String?> savedQueue() =>
       SharedPreferencesAsync().getString(PreferenceReportStore.key);
-
-  Future<String?> savedSession() =>
-      SharedPreferencesAsync().getString(PreferenceSavedSessionStore.key);
 }
 
 /// Reports [error] the way Flutter does, and takes it back from the test

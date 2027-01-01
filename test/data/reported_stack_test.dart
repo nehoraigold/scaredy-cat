@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/data/diagnostics/error_report_builder.dart';
 import 'package:scaredy_cat/data/diagnostics/reported_stack.dart';
+import 'package:scaredy_cat/data/platform_errors/platform_failure_details.dart';
 import 'package:scaredy_cat/domain/build_info/build_info.dart';
 
 List<String> _framesOf(String stack) =>
@@ -58,17 +59,20 @@ void main() {
           platform: 'ios',
           build: BuildInfo.unknown,
         ).reported(
-          FlutterErrorDetails(
+          PlatformFailureDetails(
             exception: StateError(''),
-            library: long,
             stack: StackTrace.fromString(
               '#0      $long (package:scaredy_cat/main.dart:1:1)',
             ),
+            library: long,
+            action: long,
+            isWarningFailure: false,
           ),
         );
 
     expect(report.frames.single, 'a' * 200);
     expect(report.library, 'a' * 200);
+    expect(report.action, 'a' * 200);
   });
 
   for (final (name, stack) in [

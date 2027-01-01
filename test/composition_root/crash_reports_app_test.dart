@@ -4,9 +4,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/application/settings/crash_reports_preference.dart';
 import 'package:scaredy_cat/data/playback/preference_saved_session_store.dart';
 
+import '../application/crash_reports_rig.dart';
 import '../fakes/movie_payloads.dart';
 import '../fakes/report_builder.dart';
-import '../application/crash_reports_rig.dart';
 import 'crash_reports_app.dart';
 import 'startup_harness.dart';
 
