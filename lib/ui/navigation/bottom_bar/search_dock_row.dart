@@ -95,8 +95,7 @@ class SearchDockRow extends StatelessWidget {
     key: ValueKey(part),
     start: start,
     width: width,
-    top: 0,
-    bottom: 0,
+    height: AppSizes.dock,
     child: child,
   );
 
