@@ -18,7 +18,6 @@ class WalkthroughScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final progress = context.watch<WalkthroughProgress>();
-    final trial = context.watch<WarningTrial>();
     final onBack = _backFrom(progress);
     return PopScope(
       canPop: onBack == null,
@@ -27,10 +26,7 @@ class WalkthroughScreen extends StatelessWidget {
       },
       child: DockedActionsFrame(
         header: WalkthroughHeader(step: progress.step, onBack: onBack),
-        content: ScrollToTopOn(
-          listenable: progress,
-          child: WalkthroughContent(step: progress.step, trial: trial),
-        ),
+        content: _content(progress, context.watch<WarningTrial>()),
         actions: WalkthroughActions(
           next: progress.step.next,
           onNext: progress.show,
@@ -39,6 +35,12 @@ class WalkthroughScreen extends StatelessWidget {
       ),
     );
   }
+
+  static Widget _content(WalkthroughProgress progress, WarningTrial trial) =>
+      ScrollToTopOn(
+        listenable: progress,
+        child: WalkthroughContent(step: progress.step, trial: trial),
+      );
 
   /// Null on the first step.
   static VoidCallback? _backFrom(WalkthroughProgress progress) =>

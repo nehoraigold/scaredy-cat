@@ -7,7 +7,7 @@ import 'package:scaredy_cat/ui/components/status/status_message.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
-/// Above the sections while the last settings change failed to save, with a
+/// Above the settings while the last settings change failed to save, with a
 /// section heading's space above it. It fades in and out, instantly with
 /// reduce-motion.
 class SettingsSaveErrorCard extends StatelessWidget {
