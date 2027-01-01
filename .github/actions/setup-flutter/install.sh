@@ -27,12 +27,15 @@ release_entry() {
   curl -fsSL --retry 3 "$base_url/releases_$(platform).json" |
     jq -er --arg v "$FLUTTER_VERSION" --arg a "$(dart_arch)" \
       '[.releases[] | select(.version == $v and .channel == "stable" and .dart_sdk_arch == $a)][0]
+       // error("no stable Flutter \($v) for \($a)")
        | "\(.archive) \(.sha256)"'
 }
 
 download_and_extract() {
-  local archive sha256 file parent
-  read -r archive sha256 < <(release_entry)
+  local entry archive sha256 file parent
+  # A plain assignment, not read < <(...), so set -e stops on jq's error.
+  entry="$(release_entry)"
+  read -r archive sha256 <<< "$entry"
   file="$RUNNER_TEMP/${archive##*/}"
   curl -fsSL --retry 3 -o "$file" "$base_url/$archive"
   echo "$sha256  $file" | shasum -a 256 -c -

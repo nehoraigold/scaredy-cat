@@ -9,6 +9,8 @@ runs:
       id: pin
       shell: bash
       env:
+        # Keep this exact key and form: tests, deploy-ios and the agent roles
+        # find the pin by grepping for it, hence printenv below.
         flutter-version: 3.50.4
       run: '"$GITHUB_ACTION_PATH/paths.sh" "$(printenv flutter-version)"'
 
