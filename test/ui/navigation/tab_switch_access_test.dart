@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/glass/glass_tab.dart';
-import 'package:scaredy_cat/ui/navigation/bottom_bar/movie_search_dock.dart';
+import 'package:scaredy_cat/ui/navigation/bottom_bar/movie_search_button.dart';
 import 'package:scaredy_cat/ui/screens/settings_screen/about_menu_card.dart';
 import 'package:scaredy_cat/ui/theme/app_glass_typography.dart';
 import 'package:scaredy_cat/ui/theme/app_look.dart';
@@ -68,7 +68,7 @@ void main() {
       expect(isShown('Settings'), isFalse);
       expect(isShown('Movies'), isTrue);
 
-      await tester.tap(find.bySemanticsLabel(MovieSearchDock.closeLabel));
+      await tester.tap(find.bySemanticsLabel(MovieSearchButton.closeLabel));
       await tester.pump();
       expect(pillRect(tester), cellRect(tester, 'Movies'));
     });
@@ -91,19 +91,18 @@ void main() {
     expect(isShown('Settings'), isFalse);
   });
 
-  testWidgets('AC-10: search from Settings shows Movies at once, and the '
+  testWidgets('AC-10, #546: search from Settings settles on Movies, and the '
       'returning bar has its pill on Movies at once', (tester) async {
     await _pumpApp(tester);
     await startSwitchTo(tester, 'Settings');
     await tester.pumpAndSettle();
 
     await tester.tap(searchButton);
-    await tester.pump();
+    await tester.pumpAndSettle();
     expect(isShown('Movies'), isTrue);
     expect(isShown('Settings'), isFalse);
-    await tester.pumpAndSettle();
 
-    await tester.tap(find.bySemanticsLabel(MovieSearchDock.closeLabel));
+    await tester.tap(find.bySemanticsLabel(MovieSearchButton.closeLabel));
     await tester.pump();
     expect(pillRect(tester), cellRect(tester, 'Movies'));
   });

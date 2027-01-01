@@ -52,7 +52,7 @@ void main() {
     expect(input.focusNode.hasFocus, isTrue);
     expect(_closeButton, findsOneWidget);
     expect(find.byType(GlassTabBar), findsNothing);
-    expect(_searchButton, findsNothing);
+    expect(find.bySemanticsLabel(MovieSearchField.hint), findsNothing);
   });
 
   testWidgets('AC-14: the field sits above the keyboard, or above the home '

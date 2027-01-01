@@ -30,7 +30,8 @@ void main() {
   for (final (index, past) in [(0, -1), (1, 1)]) {
     testWidgets('AC-4: pulled past tab $index, only the pages position leaves '
         'the tabs, and listeners hear nothing', (tester) async {
-      final slide = create(tester)..cutTo(index);
+      final slide = create(tester)..slideTo(index);
+      await tester.pumpAndSettle();
       var heard = 0;
       slide
         ..addListener(() => heard++)

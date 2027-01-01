@@ -5,6 +5,7 @@ import 'package:scaredy_cat/ui/components/glyphs/app_glyph.dart';
 import 'package:scaredy_cat/ui/navigation/tabs/app_destination.dart';
 import 'package:scaredy_cat/ui/navigation/tabs/glass_tab_bar.dart';
 import 'package:scaredy_cat/ui/navigation/tabs/home_tab.dart';
+import 'package:scaredy_cat/ui/navigation/tabs/tab_bar_builder.dart';
 
 import 'material_app_harness.dart';
 
@@ -16,21 +17,27 @@ AppDestination _fake(String label) => AppDestination(
 
 final _tabs = [_fake('Home'), _fake('Other')];
 
-const _actionKey = Key('dock action');
+const _actionKey = Key('action');
 
-/// The [HomeTab] the shell handed its dock action on the last build.
+/// The [HomeTab] the shell handed its bottom bar on the last build.
 late HomeTab _home;
 
-Widget _recordingAction(HomeTab home) {
+/// The tab bar with an action beside it.
+Widget _recordingBar(HomeTab home, TabBarBuilder tabBar) {
   _home = home;
-  return const SizedBox.square(key: _actionKey, dimension: 48);
+  return Row(
+    children: [
+      Expanded(child: tabBar()),
+      const SizedBox.square(key: _actionKey, dimension: 48),
+    ],
+  );
 }
 
 int _selectedIndex(WidgetTester tester) =>
     tester.widget<GlassTabBar>(find.byType(GlassTabBar)).selectedIndex;
 
 void main() {
-  testWidgets('AC-17: with no dock action the tab bar shows alone', (
+  testWidgets('AC-17: with no bottom bar given the tab bar shows alone', (
     tester,
   ) async {
     await pumpInMaterialApp(tester, AppShell(destinations: _tabs));
@@ -39,22 +46,17 @@ void main() {
     expect(find.byKey(_actionKey), findsNothing);
   });
 
-  testWidgets('AC-1: the dock action shows beside the tab bar on every tab', (
-    tester,
-  ) async {
+  testWidgets('AC-1: the given bottom bar shows on every tab', (tester) async {
     await pumpInMaterialApp(
       tester,
-      AppShell(destinations: _tabs, dockAction: _recordingAction),
+      AppShell(destinations: _tabs, bottomBar: _recordingBar),
     );
 
     for (final tab in _tabs) {
       await tester.tap(find.text(tab.label));
       await tester.pump();
       final bar = tester.getRect(find.byType(GlassTabBar));
-      expect(
-        tester.getRect(find.byKey(_actionKey)).left,
-        greaterThan(bar.right),
-      );
+      expect(tester.getRect(find.byKey(_actionKey)).left, bar.right);
     }
   });
 
@@ -62,7 +64,7 @@ void main() {
       'is selected', (tester) async {
     await pumpInMaterialApp(
       tester,
-      AppShell(destinations: _tabs, dockAction: _recordingAction),
+      AppShell(destinations: _tabs, bottomBar: _recordingBar),
     );
     expect(_home.label, 'Home');
     expect(_home.isSelected, isTrue);
@@ -74,19 +76,22 @@ void main() {
     expect(_home.isSelected, isFalse);
   });
 
-  testWidgets('AC-22: selecting home from another tab shows home; again '
-      'changes nothing', (tester) async {
+  testWidgets('AC-22, #546: selecting home from another tab slides to it; '
+      'again changes nothing', (tester) async {
     await pumpInMaterialApp(
       tester,
-      AppShell(destinations: _tabs, dockAction: _recordingAction),
+      AppShell(destinations: _tabs, bottomBar: _recordingBar),
     );
     await tester.tap(find.text('Other'));
-    await tester.pump();
+    await tester.pumpAndSettle();
 
     _home.select();
     await tester.pump();
     expect(_selectedIndex(tester), 0);
+    expect(find.text('Other screen'), findsOneWidget, reason: 'still sliding');
+    await tester.pumpAndSettle();
     expect(find.text('Home screen'), findsOneWidget);
+    expect(find.text('Other screen'), findsNothing);
 
     _home.select();
     await tester.pump();

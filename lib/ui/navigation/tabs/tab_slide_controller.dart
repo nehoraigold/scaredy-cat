@@ -59,14 +59,6 @@ class TabSlideController extends ChangeNotifier {
     unawaited(_settleOn(index));
   }
 
-  /// Selects tab [index] and shows it at once.
-  void cutTo(int index) {
-    _touch = _Touch.none;
-    _target = index;
-    _pages.value = index.toDouble();
-    _select(index);
-  }
-
   /// A touch grabs a slide under way where it is.
   void hold() {
     if (!_pages.isAnimating) return;

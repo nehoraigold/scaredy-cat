@@ -14,6 +14,7 @@ class GlassIconButton extends StatelessWidget {
     required this.onPressed,
     this.dimension = AppSizes.dock,
     this.semanticHint,
+    this.glyphOpacity = 1,
     super.key,
   });
 
@@ -26,6 +27,9 @@ class GlassIconButton extends StatelessWidget {
 
   /// Read after the label, such as where the button takes the user.
   final String? semanticHint;
+
+  /// How visible the glyph is. The glass under it stays as it is.
+  final double glyphOpacity;
 
   @override
   Widget build(BuildContext context) => Semantics(
@@ -42,10 +46,12 @@ class GlassIconButton extends StatelessWidget {
         child: Center(
           child: GlyphIcon(
             glyph,
-            color: Theme.of(context).colorScheme.onSurface,
+            color: _faded(Theme.of(context).colorScheme.onSurface),
           ),
         ),
       ),
     ),
   );
+
+  Color _faded(Color color) => color.withValues(alpha: color.a * glyphOpacity);
 }

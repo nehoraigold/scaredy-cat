@@ -1,78 +1,123 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:scaredy_cat/application/movies/movie_search.dart';
-import 'package:scaredy_cat/ui/components/glass/glass_icon_button.dart';
-import 'package:scaredy_cat/ui/components/glyphs/app_glyph.dart';
-import 'package:scaredy_cat/ui/components/movies/movie_search_field.dart';
+import 'package:scaredy_cat/ui/components/glass/glass_fade.dart';
+import 'package:scaredy_cat/ui/components/motion/inert_when.dart';
+import 'package:scaredy_cat/ui/navigation/bottom_bar/search_dock_row.dart';
+import 'package:scaredy_cat/ui/navigation/bottom_bar/search_transition.dart';
+import 'package:scaredy_cat/ui/navigation/tabs/home_tab.dart';
+import 'package:scaredy_cat/ui/navigation/tabs/tab_bar_builder.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
-/// The app's bottom bar: [closed] (the now-playing bar and tab bar) while
-/// search is closed, and the search field with a close button while it is
-/// open. System Back closes search before it leaves the app.
-class MovieSearchDock extends StatelessWidget {
-  const MovieSearchDock({required this.closed, super.key});
+/// The app's bottom bar: [nowPlaying] above the tab bar and the search button
+/// while search is closed, and the search field and the same button, now
+/// Close, while it is open. One progress value moves every part between the
+/// two, so a change of mind turns it around where it is. System Back closes
+/// search before it leaves the app.
+class MovieSearchDock extends StatefulWidget {
+  const MovieSearchDock({
+    required this.home,
+    required this.nowPlaying,
+    required this.tabBar,
+    super.key,
+  });
 
-  static const closeLabel = 'Close search';
-
-  final Widget closed;
+  final HomeTab home;
+  final Widget nowPlaying;
+  final TabBarBuilder tabBar;
 
   @override
-  Widget build(BuildContext context) {
-    final search = context.watch<MovieSearch>();
-    return PopScope(
-      canPop: !search.isOpen,
-      onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) search.close();
-      },
-      child: AnimatedSwitcher(
-        duration: AppMotion.duration(context, AppMotion.fade),
-        transitionBuilder: _fadeAsNewChild,
-        child: search.isOpen
-            ? _FocusableWhileOpen(child: _searchRow(search))
-            : closed,
-      ),
-    );
+  State<MovieSearchDock> createState() => _MovieSearchDockState();
+}
+
+class _MovieSearchDockState extends State<MovieSearchDock>
+    with SingleTickerProviderStateMixin {
+  late MovieSearch _search;
+  late bool _isOpen;
+  late final AnimationController _progress;
+  int _opening = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _isOpen = context.read<MovieSearch>().isOpen;
+    _progress = AnimationController(vsync: this, value: _isOpen ? 1 : 0);
   }
 
-  // Unlike the default, this doesn't key the fade by the child's key, so
-  // reopening during the fade builds a new field, which takes focus, instead
-  // of reusing the outgoing one, which has released it.
-  static Widget _fadeAsNewChild(Widget child, Animation<double> animation) =>
-      FadeTransition(opacity: animation, child: child);
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _search = context.watch<MovieSearch>();
+    if (_search.isOpen == _isOpen) return;
+    _isOpen = _search.isOpen;
+    if (_isOpen) _opening++;
+    _moveTo(_isOpen ? 1 : 0);
+  }
 
-  Widget _searchRow(MovieSearch search) => Padding(
-    padding: const EdgeInsets.fromLTRB(
-      AppSpacing.dockEdge,
-      AppSpacing.floatingBarGap,
-      AppSpacing.dockEdge,
-      0,
+  // One curve both ways, so turning around never jumps.
+  void _moveTo(double target) => unawaited(
+    _progress.animateTo(
+      target,
+      duration: AppMotion.duration(context, AppMotion.move),
+      curve: AppMotion.standard,
     ),
-    child: Row(
-      spacing: AppSpacing.dockGap,
+  );
+
+  @override
+  void dispose() {
+    _progress.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => PopScope(
+    canPop: !_isOpen,
+    onPopInvokedWithResult: (didPop, _) {
+      if (!didPop) _search.close();
+    },
+    child: AnimatedBuilder(
+      animation: _progress,
+      builder: (_, _) =>
+          _bar(SearchTransition(_progress.value, isOpen: _isOpen)),
+    ),
+  );
+
+  // The now-playing bar brings its own gap above it, and the open bar needs
+  // one. It goes above everything, where adding it moves nothing. The keys
+  // keep the row, and the focus in it, as the now-playing bar leaves.
+  Widget _bar(SearchTransition transition) => Padding(
+    padding: EdgeInsets.only(
+      top: transition.isOpen ? AppSpacing.floatingBarGap : AppSpacing.none,
+    ),
+    child: Column(
+      mainAxisSize: MainAxisSize.min,
       children: [
-        Expanded(child: MovieSearchField(onChanged: search.updateQuery)),
-        GlassIconButton(
-          glyph: AppGlyph.close,
-          semanticLabel: closeLabel,
-          onPressed: search.close,
-        ),
+        if (transition.hasClosedBars)
+          KeyedSubtree(
+            key: const ValueKey(#nowPlaying),
+            child: _nowPlaying(transition),
+          ),
+        KeyedSubtree(key: const ValueKey(#row), child: _row(transition)),
       ],
     ),
   );
-}
 
-/// The outgoing search row stays mounted for the whole fade. Releasing its
-/// focus as soon as search closes starts the keyboard closing in the same
-/// frame, so the bar slides down while it fades instead of after it.
-class _FocusableWhileOpen extends StatelessWidget {
-  const _FocusableWhileOpen({required this.child});
+  Widget _nowPlaying(SearchTransition transition) => GlassFade(
+    opacity: transition.closedBarsOpacity,
+    child: InertWhen(isInert: transition.isOpen, child: widget.nowPlaying),
+  );
 
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) => ExcludeFocus(
-    excluding: !context.select((MovieSearch search) => search.isOpen),
-    child: child,
+  Widget _row(SearchTransition transition) => Padding(
+    padding: const EdgeInsets.symmetric(horizontal: AppSpacing.dockEdge),
+    child: SearchDockRow(
+      transition: transition,
+      opening: _opening,
+      home: widget.home,
+      tabBar: widget.tabBar,
+      onQueryChanged: _search.updateQuery,
+    ),
   );
 }

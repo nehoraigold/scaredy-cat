@@ -26,9 +26,9 @@ Future<MovieSelection> pumpMoviesScreen(
       children: [
         Expanded(child: MoviesScreen()),
         MovieSearchDock(
-          closed: MovieSearchButton(
-            home: HomeTab(label: 'Movies', isSelected: true, select: _stay),
-          ),
+          home: HomeTab(label: 'Movies', isSelected: true, select: _stay),
+          nowPlaying: SizedBox.shrink(),
+          tabBar: _noTabs,
         ),
       ],
     ),
@@ -40,6 +40,8 @@ Future<MovieSelection> pumpMoviesScreen(
 
 // The screen is pumped alone, so it is always the selected home tab.
 void _stay() {}
+
+Widget _noTabs({double? contentWidth}) => const SizedBox.shrink();
 
 /// The text field inside the open search field.
 final movieSearchInput = find.descendant(
@@ -56,7 +58,7 @@ Future<void> openSearch(WidgetTester tester) async {
 
 /// Taps the close button and waits for the bar to come back.
 Future<void> closeSearch(WidgetTester tester) async {
-  await tester.tap(find.bySemanticsLabel(MovieSearchDock.closeLabel));
+  await tester.tap(find.bySemanticsLabel(MovieSearchButton.closeLabel));
   await tester.pumpAndSettle();
 }
 

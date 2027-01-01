@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/choices/cell_pill.dart';
+import 'package:scaredy_cat/ui/components/glass/fixed_width_content.dart';
 import 'package:scaredy_cat/ui/components/glass/glass_surface.dart';
 import 'package:scaredy_cat/ui/components/glass/glass_tab.dart';
 import 'package:scaredy_cat/ui/components/glass/glass_tint.dart';
@@ -22,6 +23,7 @@ class GlassTabBar extends StatelessWidget {
     required this.selectedIndex,
     required this.position,
     required this.onSelected,
+    this.contentWidth,
     super.key,
   });
 
@@ -36,6 +38,10 @@ class GlassTabBar extends StatelessWidget {
   final Animation<double> position;
   final ValueChanged<int> onSelected;
 
+  /// How wide the tabs are laid out, from the bar's start; the bar clips what
+  /// doesn't fit. Null for as wide as the bar.
+  final double? contentWidth;
+
   @override
   Widget build(BuildContext context) {
     final look = AppLook.of(context);
@@ -43,11 +49,14 @@ class GlassTabBar extends StatelessWidget {
     final edge = GlassTint.plain.edgeIn(look).width;
     return GlassSurface(
       borderRadius: _capsule,
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(minHeight: AppSizes.dock),
-        child: Padding(
-          padding: EdgeInsets.all(AppSpacing.tabBarPadding + edge),
-          child: IntrinsicHeight(child: _following(look.glass.tabPill)),
+      child: FixedWidthContent(
+        width: contentWidth,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: AppSizes.dock),
+          child: Padding(
+            padding: EdgeInsets.all(AppSpacing.tabBarPadding + edge),
+            child: IntrinsicHeight(child: _following(look.glass.tabPill)),
+          ),
         ),
       ),
     );

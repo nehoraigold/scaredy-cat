@@ -43,19 +43,19 @@ void main() {
   });
 
   for (final tab in otherTabs) {
-    testWidgets('AC-3, AC-4: search from $tab selects Movies and opens '
-        'search in one frame', (tester) async {
+    testWidgets('AC-3, AC-4, #546: search from $tab selects Movies and opens '
+        'search in one frame, then slides to it', (tester) async {
       await AppHarness(SampleMovies.two).pump(tester);
       await tapTab(tester, tab);
 
       await tester.tap(searchButton);
       await tester.pump();
 
-      expect(shownTab(tester), 0);
+      expect(selectedTab(tester), 0);
       expect(find.byType(MovieSearchField), findsOneWidget);
-      expect(moviesTabBars(tester), isEmpty);
 
       await tester.pumpAndSettle();
+      expect(shownTab(tester), 0);
       expect(find.byType(GlassTabBar), findsNothing);
       expect(searchFieldFocused(tester), isTrue);
     });

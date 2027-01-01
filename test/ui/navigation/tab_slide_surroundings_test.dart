@@ -61,24 +61,21 @@ void main() {
   final searchFrom = <String, Future<void> Function(WidgetTester)>{
     'at rest on Settings': (tester) => tapTab(tester, 'Settings'),
     'mid-slide to Settings': (tester) => slideFor(tester, 'Settings', ms(60)),
-    'mid-slide to Movies': (tester) async {
-      await tapTab(tester, 'Settings');
-      await slideFor(tester, 'Movies', ms(60));
-    },
   };
   searchFrom.forEach((name, reachState) {
-    testWidgets('AC-10: search $name cuts to Movies as it opens', (
-      tester,
-    ) async {
+    testWidgets('AC-10, #546 AC-5: search $name slides to Movies as a tap on '
+        'its tab does', (tester) async {
       await pumpSwipeApp(tester);
       await reachState(tester);
+      final start = pagePosition(tester);
 
       await tester.tap(searchButton);
       await tester.pump();
       expect(find.byType(MovieSearchField), findsOneWidget);
+      expect(selectedTab(tester), 0);
       for (var time = Duration.zero; time < AppMotion.move; time += ms(16)) {
-        expect(shownTabs(), ['Movies']);
-        expect(screenLeft(tester, 'Movies'), 0);
+        final expected = slidePosition(time, from: start, to: 0);
+        expect(pagePosition(tester), atPosition(expected), reason: '$time');
         await tester.pump(ms(16));
       }
 
@@ -86,6 +83,25 @@ void main() {
       await closeSearch(tester);
       expectAtRestOn(tester, 'Movies');
     });
+  });
+
+  testWidgets('AC-10, #546 AC-5: search mid-slide to Movies leaves the slide '
+      'as it was', (tester) async {
+    await pumpSwipeApp(tester);
+    await tapTab(tester, 'Settings');
+    await slideFor(tester, 'Movies', ms(60));
+
+    await tester.tap(searchButton);
+    await tester.pump();
+    for (var time = ms(60); time < AppMotion.move; time += ms(16)) {
+      final expected = slidePosition(time, from: 1, to: 0);
+      expect(pagePosition(tester), atPosition(expected), reason: '$time');
+      await tester.pump(ms(16));
+    }
+
+    await tester.pumpAndSettle();
+    await closeSearch(tester);
+    expectAtRestOn(tester, 'Movies');
   });
 
   testWidgets('AC-11: a tap selects the tab for screen readers at once, and '

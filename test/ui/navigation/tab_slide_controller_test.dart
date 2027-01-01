@@ -65,28 +65,13 @@ void main() {
     expect(slide.position.value, 1);
   });
 
-  testWidgets('a cut cancels a slide and selects in the same call', (
-    tester,
-  ) async {
-    final slide = create(tester)..slideTo(1);
-    await run(tester, AppMotion.move ~/ 2);
-
-    slide.cutTo(0);
-    expect(slide.position.value, 0);
-    expect(slide.selectedIndex, 0);
-    await settle(tester);
-
-    expect(slide.position.value, 0);
-    expect(slide.selectedIndex, 0);
-  });
-
-  testWidgets('a cut wins over a zero-length slide asked for just before it', (
+  testWidgets('the last of two zero-length slides asked for at once wins', (
     tester,
   ) async {
     slideDuration = Duration.zero;
     final slide = create(tester)
       ..slideTo(1)
-      ..cutTo(0);
+      ..slideTo(0);
 
     await settle(tester);
 

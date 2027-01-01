@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/app_shell.dart';
 import 'package:scaredy_cat/ui/components/glass/glass_tab.dart';
 import 'package:scaredy_cat/ui/components/glyphs/app_glyph.dart';
+import 'package:scaredy_cat/ui/navigation/bottom_bar/floating_bottom_bar.dart';
 import 'package:scaredy_cat/ui/navigation/tabs/app_destination.dart';
 import 'package:scaredy_cat/ui/navigation/tabs/glass_tab_bar.dart';
 import 'package:scaredy_cat/ui/screens/movies_screen.dart';
@@ -68,28 +69,35 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('E-7: nothing shows above the bar unless given, and the body '
-      'runs behind it', (tester) async {
+  testWidgets('E-7: the bottom bar is the tab bar alone unless given, and the '
+      'body runs behind it', (tester) async {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(MaterialApp(home: AppShell(destinations: _two)));
     final plainBar = tester.getRect(find.byType(GlassTabBar));
     expect(tester.widget<Scaffold>(find.byType(Scaffold)).extendBody, isTrue);
-    final bottomSlot = find
-        .ancestor(of: find.byType(GlassTabBar), matching: find.byType(Column))
-        .first;
-    expect(tester.getSize(bottomSlot).height, plainBar.height);
+    expect(
+      tester.getTopLeft(find.byType(FloatingBottomBar)).dy,
+      plainBar.top,
+      reason: 'nothing above the tab bar',
+    );
 
     await tester.pumpWidget(
       MaterialApp(
         home: AppShell(
           destinations: _two,
-          aboveNavigationBar: const SizedBox(height: 10, child: Text('Above')),
+          bottomBar: (_, tabBar) => Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const SizedBox(height: 10, child: Text('Above')),
+              tabBar(),
+            ],
+          ),
         ),
       ),
     );
 
-    expect(tester.getRect(find.byType(GlassTabBar)), plainBar);
+    expect(tester.getRect(find.byType(GlassTabBar)).top, plainBar.top);
     expect(tester.getBottomLeft(find.text('Above')).dy, plainBar.top);
   });
 
