@@ -33,39 +33,39 @@ void _expectNotHeard(Pattern words) {
 }
 
 void main() {
-  testWidgets('#121 AC-12, #469 AC-7: on, the list and search results are '
-      'heard with levels and no count', (tester) async {
-    void expectLevelsHeard() {
-      _expectRowsHeardAs(tester, labelsWithLevels);
-      _expectNotHeard(scareCount);
-      _expectNotHeard(_levelCaption);
-    }
+  for (final stored in [null, true]) {
+    testWidgets('#121 AC-12, #469 AC-7: with $stored stored, the list and '
+        'search results are heard with levels and no count', (tester) async {
+      void expectLevelsHeard() {
+        _expectRowsHeardAs(tester, labelsWithLevels);
+        _expectNotHeard(scareCount);
+        _expectNotHeard(_levelCaption);
+      }
 
-    final semantics = tester.ensureSemantics();
-    await pumpSpoilerMovies(tester, stored: true);
-    expectLevelsHeard();
-
-    await searchMovies(tester, queryMatchingAll);
-
-    expectLevelsHeard();
-    semantics.dispose();
-  });
-
-  for (final stored in [null, false]) {
-    testWidgets('#121 AC-13, #469 AC-6: with $stored stored, the list and '
-        'search results are heard with counts and no level', (tester) async {
       final semantics = tester.ensureSemantics();
       await pumpSpoilerMovies(tester, stored: stored);
-      _expectRowsHeardAs(tester, labelsWithCounts);
-      _expectNotHeard(scareLevelWord);
+      expectLevelsHeard();
 
       await searchMovies(tester, queryMatchingAll);
 
-      _expectRowsHeardAs(tester, labelsWithCounts);
-      _expectNotHeard(scareLevelWord);
+      expectLevelsHeard();
       semantics.dispose();
     });
   }
+
+  testWidgets('#121 AC-13, #469 AC-6: off, the list and search results are '
+      'heard with counts and no level', (tester) async {
+    final semantics = tester.ensureSemantics();
+    await pumpSpoilerMovies(tester, stored: false);
+    _expectRowsHeardAs(tester, labelsWithCounts);
+    _expectNotHeard(scareLevelWord);
+
+    await searchMovies(tester, queryMatchingAll);
+
+    _expectRowsHeardAs(tester, labelsWithCounts);
+    _expectNotHeard(scareLevelWord);
+    semantics.dispose();
+  });
 
   testWidgets('#121 AC-14: on, a row with no year keeps its height and '
       'centers its two lines', (tester) async {

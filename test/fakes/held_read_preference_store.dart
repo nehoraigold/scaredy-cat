@@ -5,7 +5,7 @@ import 'in_memory_preference_store.dart';
 /// An in-memory store that holds back the reads of [heldKey] until
 /// [release], so a test can act while only that setting is still unknown.
 class HeldReadPreferenceStore extends InMemoryPreferenceStore {
-  HeldReadPreferenceStore(this.heldKey);
+  HeldReadPreferenceStore(this.heldKey, [super.saved]);
 
   final String heldKey;
   final _released = Completer<void>();

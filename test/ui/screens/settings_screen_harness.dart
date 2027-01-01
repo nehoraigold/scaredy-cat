@@ -15,6 +15,7 @@ import 'package:scaredy_cat/ui/settings/settings_area.dart';
 import 'package:scaredy_cat/ui/settings/settings_menu.dart';
 import 'package:scaredy_cat/ui/settings/settings_section.dart';
 
+import '../../fakes/in_memory_preference_store.dart';
 import '../../fakes/sample_setting.dart';
 import '../app_harness.dart';
 
@@ -82,9 +83,11 @@ Future<AppHarness> pumpSettings(
   WidgetTester tester,
   SettingsMenu menu, {
   List<Movie> movies = const [],
+  InMemoryPreferenceStore? preferenceStore,
   Widget Function(Widget app)? above,
 }) async {
-  final app = AppHarness(movies)..settingsMenu = menu;
+  final app = AppHarness(movies, preferenceStore: preferenceStore)
+    ..settingsMenu = menu;
   await tester.pumpWidget(above?.call(app.build()) ?? app.build());
   await tester.pump();
   await tapBarTab(tester, SettingsScreen.heading);

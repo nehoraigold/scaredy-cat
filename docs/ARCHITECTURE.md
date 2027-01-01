@@ -129,7 +129,7 @@ A setting's "follow the default" option (such as Auto) is stored as no value, th
 
 A saved choice that isn't a setting (Not now on the warning test offer, each skip arrow's number) is saved through StoredChoice.keep: when saving fails it still applies until the app closes, and nothing is reported (why: #403).
 
-What a screen may reveal about jump scares comes only from ScareVisibility, one value per screen with a flag for each thing it can hide; spoiler-free on and off are its two presets, it is the spoiler-free one until the saved choice is read, and only lib/composition_root/ and lib/ui/settings/ use SpoilerFreePreference, so no screen or component checks the mode (why: #422).
+What a screen may reveal about jump scares comes only from ScareVisibility, one value per screen with a flag for each thing it can hide; spoiler-free on and off are its two presets, it is the spoiler-free one unless the saved choice is off, so a missing, unread or unreadable choice never shows a spoiler, and only lib/composition_root/ and lib/ui/settings/ use SpoilerFreePreference, so no screen or component checks the mode (why: #422, #523).
 
 A movie's content labels are optional and about the whole movie: the decoder skips categories the app doesn't know, an empty set means unlabeled, and nothing in the app says or implies that a movie lacks something (why: #394).
 

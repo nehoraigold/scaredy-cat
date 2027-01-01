@@ -14,14 +14,14 @@ People who are scared of horror movies can still watch them with friends, becaus
 ## How it works today
 
 1. Browse or search the movie list. It comes from data bundled with the app, or from the backend when a build configures one.
-2. Open a movie to see its jump scares (timestamp, major/minor, description).
+2. Open a movie to see its jump scares (major/minor and description, plus the timestamp with Spoiler-free off).
 3. Tap **Watch Movie** when the movie starts. A timer runs, and the phone vibrates at each jump scare.
 4. Pause or resume to stay in sync.
 
 ## Product principles
 
 1. **Usable in a dark theater.** It must be glanceable, low-brightness, silent and operable one-handed. Haptics come before visuals.
-2. **The viewer decides how much to know.** Spoiler-free is a setting, off by default. On, the app tells the viewer only what they need to brace for the next scare. Off, it also shows counts, times and the next scare's description. Warnings are identical in both modes. See "Spoiler-free" below.
+2. **The viewer decides how much to know.** Spoiler-free is a setting, on by default. On, the app tells the viewer only what they need to brace for the next scare. Off, it also shows counts, times and the next scare's description. Warnings are identical in both modes. See "Spoiler-free" below.
 3. **Trust comes from accuracy.** A warning that comes too late is worse than none. Staying in sync is a core feature, not a detail.
 4. **Simple first.** Every feature must justify the complexity it adds.
 
@@ -29,7 +29,7 @@ People who are scared of horror movies can still watch them with friends, becaus
 
 What each screen should show once built (decided in #108):
 
-| Screen | On | Off (default) |
+| Screen | On (default) | Off |
 |---|---|---|
 | Movies list | Title, year and a rough scare level, no scare count. "No jump scares" still shows. | Exact count instead of the scare level |
 | Movie page | Poster, description and details, a rough scare level, and the scare list collapsed with no count | Exact counts instead of the scare level, and the list open |

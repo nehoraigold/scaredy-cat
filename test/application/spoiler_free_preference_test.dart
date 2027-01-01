@@ -7,6 +7,10 @@ import 'package:scaredy_cat/domain/storage/preference_store_failure.dart';
 import '../fakes/gated_preference_store.dart';
 import '../fakes/in_memory_preference_store.dart';
 
+/// The key every version saves under. Spelled out, so renaming the constant
+/// fails here instead of losing viewers' choices.
+const _key = 'spoiler_free';
+
 SpoilerFreePreference _preference(PreferenceStore store) {
   final preference = SpoilerFreePreference(store);
   addTearDown(preference.dispose);
@@ -20,40 +24,78 @@ List<ScareVisibility> _record(SpoilerFreePreference preference) {
   return seen;
 }
 
+void _expectOn(SpoilerFreePreference preference) {
+  expect(preference.isOn, isTrue);
+  expect(preference.visibility, ScareVisibility.spoilerFree);
+}
+
+void _expectOff(SpoilerFreePreference preference) {
+  expect(preference.isOn, isFalse);
+  expect(preference.visibility, ScareVisibility.everything);
+}
+
 void main() {
-  for (final (stored, visibility, isOn) in [
-    (null, ScareVisibility.everything, false),
-    (true, ScareVisibility.spoilerFree, true),
-    (false, ScareVisibility.everything, false),
-  ]) {
-    test('#422 AC-3: with $stored stored, it hides everything until the read '
-        'ends, then notifies', () async {
+  test('#523 AC-1: never chosen means on, before and after the read, and '
+      'saves nothing', () async {
+    final store = InMemoryPreferenceStore();
+    final preference = _preference(store);
+    final seen = _record(preference);
+    _expectOn(preference);
+
+    await preference.load();
+
+    _expectOn(preference);
+    expect(seen, isEmpty);
+    expect(store.containsKey(_key), isFalse);
+  });
+
+  for (final stored in [false, true]) {
+    test('#422 AC-3, #523 AC-2: with $stored saved, it is on until the read '
+        'ends, then follows it', () async {
       final store = GatedPreferenceStore();
       final preference = _preference(store);
       final seen = _record(preference);
 
       final load = preference.load();
-      expect(preference.visibility, ScareVisibility.spoilerFree);
-      expect(preference.isOn, isFalse);
+      _expectOn(preference);
       expect(seen, isEmpty);
 
       store.pendingReads.single.complete(stored);
       await load;
-      expect(preference.visibility, visibility);
-      expect(preference.isOn, isOn);
-      expect(seen.last, visibility);
+      stored ? _expectOn(preference) : _expectOff(preference);
+      expect(seen, everyElement(preference.visibility));
+      if (!stored) expect(seen, isNotEmpty);
     });
   }
 
-  test('#422 AC-4: a failed read means off and notifies', () async {
-    final preference = _preference(InMemoryPreferenceStore()..failReads = true);
+  test('#422 AC-4, #523 AC-3: a failed read means on, and keeps a saved '
+      'off', () async {
+    final store = InMemoryPreferenceStore({_key: false})..failReads = true;
+    final preference = _preference(store);
     final seen = _record(preference);
 
     await preference.load();
 
-    expect(preference.isOn, isFalse);
-    expect(preference.visibility, ScareVisibility.everything);
-    expect(seen, [ScareVisibility.everything]);
+    _expectOn(preference);
+    expect(seen, isEmpty);
+    store.failReads = false;
+    expect(await store.readBool(_key), isFalse);
+  });
+
+  test('#523 AC-4: never chosen, a failed save of off brings on back, saves '
+      'nothing and rethrows', () async {
+    final store = InMemoryPreferenceStore();
+    final preference = _preference(store);
+    await preference.load();
+    store.failWrites = true;
+
+    await expectLater(
+      preference.choose(value: false),
+      throwsA(isA<PreferenceWriteFailure>()),
+    );
+
+    _expectOn(preference);
+    expect(store.containsKey(_key), isFalse);
   });
 
   for (final chosen in [true, false]) {
@@ -61,32 +103,44 @@ void main() {
         'and beats the stored ${!chosen}', () async {
       final store = GatedPreferenceStore();
       final preference = _preference(store);
-      final expected = ScareVisibility.preset(isSpoilerFree: chosen);
+      final expectChosen = chosen ? _expectOn : _expectOff;
       final load = preference.load();
 
       final choose = preference.choose(value: chosen);
-      expect(preference.visibility, expected);
+      expectChosen(preference);
 
       store.pendingReads.single.complete(!chosen);
       store.pendingWrites.single.complete();
       await Future.wait([load, choose]);
-      expect(preference.visibility, expected);
-      expect(preference.isOn, chosen);
+      expectChosen(preference);
     });
   }
+
+  test('#523 AC-5: choosing off before a read that finds nothing stays '
+      'off', () async {
+    final store = GatedPreferenceStore();
+    final preference = _preference(store);
+    final load = preference.load();
+
+    final choose = preference.choose(value: false);
+    store.pendingReads.single.complete(null);
+    store.pendingWrites.single.complete();
+    await Future.wait([load, choose]);
+
+    _expectOff(preference);
+  });
 
   test('#422 AC-6: a choice applies before its write ends', () async {
     final store = GatedPreferenceStore();
     final preference = _preference(store);
 
-    final choose = preference.choose(value: true);
+    final choose = preference.choose(value: false);
 
-    expect(preference.visibility, ScareVisibility.spoilerFree);
-    expect(preference.isOn, isTrue);
-    expect(store.written, [true]);
+    _expectOff(preference);
+    expect(store.written, [false]);
     store.pendingWrites.single.complete();
     await choose;
-    expect(preference.isOn, isTrue);
+    _expectOff(preference);
   });
 
   test('#422 AC-6: on and off are both stored under spoiler_free', () async {
@@ -94,15 +148,15 @@ void main() {
     final preference = _preference(store);
 
     await preference.choose(value: true);
-    expect(await store.readBool('spoiler_free'), isTrue);
+    expect(await store.readBool(_key), isTrue);
 
     await preference.choose(value: false);
-    expect(await store.readBool('spoiler_free'), isFalse);
+    expect(await store.readBool(_key), isFalse);
   });
 
   test('#422 AC-6: a failed write brings the old value back and '
       'rethrows', () async {
-    final store = InMemoryPreferenceStore();
+    final store = InMemoryPreferenceStore({_key: false});
     final preference = _preference(store);
     await preference.load();
     store.failWrites = true;
@@ -112,8 +166,7 @@ void main() {
       throwsA(isA<PreferenceWriteFailure>()),
     );
 
-    expect(preference.isOn, isFalse);
-    expect(preference.visibility, ScareVisibility.everything);
+    _expectOff(preference);
   });
 
   test('#422 AC-6: an older failed write never reverts a newer '
@@ -128,8 +181,7 @@ void main() {
     store.pendingWrites.last.complete();
     await newer;
 
-    expect(preference.isOn, isFalse);
-    expect(preference.visibility, ScareVisibility.everything);
+    _expectOff(preference);
   });
 
   test('#422 AC-7: a read that ends after dispose throws nothing', () async {

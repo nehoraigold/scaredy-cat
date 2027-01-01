@@ -25,6 +25,7 @@ class StartupHarness {
     this.backendUrl = '',
     List<int>? bundledMovies,
     MockClientHandler? backend,
+    this.savedPreferences = const {},
   }) : bundle = FakeAssetBundle({
          BundledMovieReader.defaultAssetKey: ?bundledMovies,
        }),
@@ -35,6 +36,9 @@ class StartupHarness {
   final String backendUrl;
   final FakeAssetBundle bundle;
   final MockClientHandler _backend;
+
+  /// What an earlier version of the app left in the phone's preferences.
+  final Map<String, Object> savedPreferences;
 
   /// The build stamp: the Flutter tool's version values and the
   /// `--dart-define` commit and time. Set it before [start].
@@ -82,8 +86,8 @@ class StartupHarness {
   bool _isPlatformReady = false;
 
   /// Builds a new app from [inputs] and pumps it until the list settles. The
-  /// first call installs empty preferences, which later calls keep, as an app
-  /// restart does.
+  /// first call installs [savedPreferences], and later calls keep whatever is
+  /// saved by then, as an app restart does.
   Future<void> start(WidgetTester tester) async {
     if (!_isPlatformReady) await _setUpPlatform();
     await tester.pumpWidget(ScaredyCatAppFactory.create(inputs));
@@ -92,7 +96,9 @@ class StartupHarness {
 
   Future<void> _setUpPlatform() async {
     _isPlatformReady = true;
-    useSharedPreferencesPlatform(InMemorySharedPreferencesAsync.empty());
+    useSharedPreferencesPlatform(
+      InMemorySharedPreferencesAsync.withData({...savedPreferences}),
+    );
     await initializeDateFormatting();
     final isPhone =
         platform == TargetPlatform.android || platform == TargetPlatform.iOS;
