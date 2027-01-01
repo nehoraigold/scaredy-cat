@@ -63,4 +63,17 @@ void main() {
       await openEndMenu(tester);
     },
   );
+
+  testGolden(
+    '#510 AC-4: finished at 2x under a 2-line title, the lines scale down '
+    'around the check',
+    goldenFile: 'goldens/timer_title_finished_2x.png',
+    subject: find.byType(MovieScreen),
+    pumpState: (tester) => showCompactTimer(
+      tester,
+      textScale: 2,
+      movie: longestDescribed(title: 'The Blair Witch Project'),
+      second: 180,
+    ),
+  );
 }
