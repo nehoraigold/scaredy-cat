@@ -54,35 +54,10 @@ class SearchDockRow extends StatelessWidget {
 
   // The magnifying glass is last, so it stays above the glass it crosses.
   List<Widget> _parts(BuildContext context, SearchDockGeometry geometry) => [
-    if (transition.hasClosedBars)
-      _place(
-        _Part.tabBar,
-        start: 0,
-        width: geometry.tabBarWidth,
-        child: _tabBar(geometry.restingWidth),
-      ),
-    if (transition.hasField)
-      _place(
-        (_Part.field, opening),
-        start: geometry.fieldStart,
-        width: geometry.fieldWidth,
-        child: _field(geometry.restingWidth),
-      ),
-    _place(
-      _Part.button,
-      start: geometry.buttonStart,
-      width: AppSizes.dock,
-      child: MovieSearchButton(
-        home: home,
-        closeGlyphOpacity: transition.closeGlyphOpacity,
-      ),
-    ),
-    _place(
-      _Part.magnifyingGlass,
-      start: geometry.glyphStart,
-      width: AppSizes.dockIcon,
-      child: _magnifyingGlass(context),
-    ),
+    if (transition.hasClosedBars) _tabBar(geometry),
+    if (transition.hasField) _field(geometry),
+    _button(geometry),
+    _magnifyingGlass(context, geometry),
   ];
 
   // Every part has a key, so none remounts as another comes or goes.
@@ -99,32 +74,60 @@ class SearchDockRow extends StatelessWidget {
     child: child,
   );
 
-  Widget _tabBar(double contentWidth) => GlassFade(
-    opacity: transition.closedBarsOpacity,
-    child: InertWhen(
-      isInert: transition.isOpen,
-      child: tabBar(contentWidth: contentWidth),
-    ),
-  );
-
-  Widget _field(double contentWidth) => GlassFade(
-    opacity: transition.fieldOpacity,
-    child: InertWhen(
-      isInert: !transition.isOpen,
-      child: MovieSearchField(
-        onChanged: onQueryChanged,
-        contentWidth: contentWidth,
-        textOpacity: transition.textOpacity,
+  Widget _tabBar(SearchDockGeometry geometry) => _place(
+    _Part.tabBar,
+    start: 0,
+    width: geometry.tabBarWidth,
+    child: GlassFade(
+      opacity: transition.closedBarsOpacity,
+      child: InertWhen(
+        isInert: transition.isOpen,
+        child: tabBar(contentWidth: geometry.restingWidth),
       ),
     ),
   );
 
+  Widget _field(SearchDockGeometry geometry) => _place(
+    (_Part.field, opening),
+    start: geometry.fieldStart,
+    width: geometry.fieldWidth,
+    child: GlassFade(
+      opacity: transition.fieldOpacity,
+      child: InertWhen(
+        isInert: !transition.isOpen,
+        child: MovieSearchField(
+          onChanged: onQueryChanged,
+          contentWidth: geometry.restingWidth,
+          textOpacity: transition.textOpacity,
+        ),
+      ),
+    ),
+  );
+
+  Widget _button(SearchDockGeometry geometry) => _place(
+    _Part.button,
+    start: geometry.buttonStart,
+    width: AppSizes.dock,
+    child: MovieSearchButton(
+      home: home,
+      closeGlyphOpacity: transition.closeGlyphOpacity,
+    ),
+  );
+
   // Its painter would otherwise take the taps meant for the button.
-  static Widget _magnifyingGlass(BuildContext context) => IgnorePointer(
-    child: Center(
-      child: GlyphIcon(
-        AppGlyph.search,
-        color: Theme.of(context).colorScheme.onSurface,
+  static Widget _magnifyingGlass(
+    BuildContext context,
+    SearchDockGeometry geometry,
+  ) => _place(
+    _Part.magnifyingGlass,
+    start: geometry.glyphStart,
+    width: AppSizes.dockIcon,
+    child: IgnorePointer(
+      child: Center(
+        child: GlyphIcon(
+          AppGlyph.search,
+          color: Theme.of(context).colorScheme.onSurface,
+        ),
       ),
     ),
   );
