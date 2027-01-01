@@ -5,7 +5,6 @@ import 'package:scaredy_cat/ui/app_shell.dart';
 import 'package:scaredy_cat/ui/components/playback/switch_movie_sheet.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 import 'package:scaredy_cat/ui/screens/movies_screen.dart';
-import 'package:scaredy_cat/ui/screens/ready_screen.dart';
 
 import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
@@ -74,8 +73,6 @@ void main() {
     await openSwitchSheet(tester);
     expect(find.byType(SwitchMovieSheet), findsOneWidget);
     await chooseOnSwitchSheet(tester);
-    await tester.tap(find.text(ReadyScreen.startLabel));
-    await tester.pumpAndSettle();
 
     expect(selectionOf(tester).value, same(_other));
   });

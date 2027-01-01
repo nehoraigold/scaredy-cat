@@ -4,7 +4,6 @@ import 'package:scaredy_cat/domain/movies/movie.dart';
 import 'package:scaredy_cat/ui/components/movies/movie_row.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 import 'package:scaredy_cat/ui/screens/movies_screen.dart';
-import 'package:scaredy_cat/ui/screens/ready_screen.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 
 import '../app_harness.dart';
@@ -44,8 +43,7 @@ Future<void> _expectSlidesInOver(
 }
 
 void main() {
-  testWidgets('AC-4: Movies → Movie → Ready each slide in over a still '
-      'screen', (tester) async {
+  testWidgets('AC-4: Movie slides in over a still Movies', (tester) async {
     await AppHarness([nowPlayingMovie]).pump(tester);
     final movies = find.byType(MoviesScreen);
     final listRect = tester.getRect(movies);
@@ -56,15 +54,6 @@ void main() {
       entering: _movieScreen,
       below: movies,
       restingBelow: listRect,
-    );
-
-    final movieRect = tester.getRect(_movieScreen);
-    await _tapToPush(tester, find.text(MovieScreen.watchLabel));
-    await _expectSlidesInOver(
-      tester,
-      entering: find.byType(ReadyScreen),
-      below: _movieScreen,
-      restingBelow: movieRect,
     );
   });
 

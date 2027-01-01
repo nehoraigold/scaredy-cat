@@ -1,8 +1,8 @@
 import 'dart:ui';
 
-/// The paths behind the `AppGlyph`s that only Ready draws, copied from its
+/// The paths behind the warning cards' `AppGlyph`s, copied from their
 /// mockup's SVG. Kept apart from `GlyphPaths` so each file stays small.
-abstract final class ReadyGlyphPaths {
+abstract final class WarningGlyphPaths {
   /// `M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15zM10 20.5h4`. Its arc has SVG
   /// sweep flag 1, which is clockwise, so it runs over the top.
   static Path bell() => Path()

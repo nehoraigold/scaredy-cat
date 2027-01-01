@@ -2,7 +2,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../drawn_text.dart';
-import '../navigation/shared_header_harness.dart' show headerTitle;
+import '../header_title.dart';
 
 /// Longer than 2 lines on every phone, in both the test and the real font.
 const veryLongTitle =

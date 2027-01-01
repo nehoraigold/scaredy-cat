@@ -110,8 +110,7 @@ lib/ui/components/, lib/ui/navigation/ and lib/ui/formatting/ hold only subfolde
 A lib/ folder that directly holds more than about 20 Dart files is a cue for the architect to consider reorganizing it, not a hard limit (why: #457).
 
 Screens below the shell open as routes pushed on the root `Navigator`, never by swapping widgets in place, and bottom-navigation tabs are a list of `AppDestination`s, never a `switch` (why: #20).
-Screens are pushed only as ScreenSlideRoute, never MaterialPageRoute: it owns the push transition, its reduce-motion durations and the iOS edge swipe (EdgeSwipeBack), and a screen that hands over to the one below pops with ScreenSlideRoute.popInPlace (why: #229). Only a timer restored at launch cuts in (cutsIn) (why: #402).
-Only the idle Movie header and Ready's share an element across a push, through ScreenHeader.sharedTag (a Hero per part with Flutter's default flight, which measures the header inside the route's slide, so it never follows it); no other route uses Hero (why: #278).
+Screens are pushed only as ScreenSlideRoute, never MaterialPageRoute: it owns the push transition, its reduce-motion durations and the iOS edge swipe (EdgeSwipeBack) (why: #229). Only a timer restored at launch cuts in (cutsIn) (why: #402).
 Every bottom-navigation tab stays mounted in SwipeableTabPages, Offstage and with tickers off while fully off screen, so switching never loses a tab's state; only TabSlideController moves the tab position: a tab tap slides it over (only the search button cuts), a horizontal swipe moves it with the finger and settles by TabSwipeRelease; a tab is built lazily only if its own plan needs it (why: #67, #228, #375, #424).
 
 State holders in `application/` are `ChangeNotifier`s exposed with `provider`, and get their dependencies through constructors (why: #2).
@@ -152,7 +151,9 @@ Tab screens and pushed screens with no tab bar scroll behind a floating bottom b
 
 Content that expands inside a scroll view under the floating bottom bar scrolls itself into view once fully open through revealInScrollView, which keeps it clear of the same scrollEndClearance the scroll view ends with; the Movie page's section cards (ExpandableSectionCard) are the exception and never scroll the page (why: #328, #422, #365).
 
-Opening a movie's screen never changes playback: only Watch Movie (ReadyRoute.open) and SessionRestorer select a movie, Watch Movie asks first through SwitchMovieSheet while another movie plays or is paused, and a Movie screen's layout comes only from SessionOwnership (why: #164, #402).
+Opening a movie's screen never changes playback: only Watch Movie (SessionStart.watch, which selects and starts in one step) and SessionRestorer select a movie, Watch Movie asks first through SwitchMovieSheet while another movie plays or is paused, and a Movie screen's layout comes only from SessionOwnership (why: #164, #402, #524).
+
+Starting a movie never goes through a screen, sheet or prompt, except SwitchMovieSheet: what the viewer should know first is a card on the Movie page, in MovieWarningCards (why: #524).
 
 Every bottom sheet is built on SheetShell, which alone calls showModalBottomSheet and closes a sheet only once (why: #394).
 
@@ -186,7 +187,7 @@ Background jump scare warnings go only through BackgroundWarningScheduler, which
 
 Where background warnings can arrive comes only from WarningRouting.destination, built once in the composition root; other code reads the injected WarningDestination and never checks the platform for it (why: #355).
 
-Ready offers the warning test only through WarningTestOffer.isDue, and Not now is a nudge, not a setting: a failed save hides the offer until the app restarts and reports nothing (why: #188).
+The Movie page offers the warning test only through WarningTestOffer.isDue, and Not now is a nudge, not a setting: a failed save hides the offer until the app restarts and reports nothing (why: #188).
 
 Which jump scares warn is decided only by ScareFilter, through PlaybackController.warningSchedule; the countdown, in-app and background warnings all read that schedule, never the movie's full one (why: #249).
 
@@ -236,7 +237,7 @@ The card look comes only from AppCard, and a list is one DividedCard with hairli
 A lazy list is one DividedSliverCard instead, the only other place that draws the card look: a lazy sliver can't sit inside RaisedSurface, so it paints AppCard.gradient, AppCard.borderRadius and AppCard.depth on a DecoratedSliver, with TopEdgeHighlightPainter on its first row (why: #326).
 An expandable card row is built only with ExpandableCardRow, which alone owns the toggle, its reduce-motion timing, the reveal into view and the row's one expanded-state node (why: #356).
 
-Movie, Ready, the timer, Settings area screens and About start with ScreenHeader, the only back button, which pops with Navigator.maybePop (why: #201, #247, #248). Only the timer replaces that through ScreenHeader.onBack, with Navigator.pop, so "<" leaves in one tap while system Back first closes an open menu or step picker (why: #312, #403).
+Movie, the timer, Settings area screens and About start with ScreenHeader, the only back button, which pops with Navigator.maybePop (why: #201, #247, #248). Only the timer replaces that through ScreenHeader.onBack, with Navigator.pop, so "<" leaves in one tap while system Back first closes an open menu or step picker (why: #312, #403).
 
 Redesigned widgets draw icons only as AppGlyph paths copied from the mockups, never Material icons, and the bottom bars are our own widgets (GlassTabBar, GlassTab), never Material's NavigationBar (why: #200, #201).
 

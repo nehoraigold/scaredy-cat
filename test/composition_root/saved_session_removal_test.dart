@@ -6,7 +6,6 @@ import 'package:provider/provider.dart';
 import 'package:scaredy_cat/application/settings/warning_lead_time_preference.dart';
 import 'package:scaredy_cat/domain/warnings/warning_lead_time.dart';
 import 'package:scaredy_cat/ui/components/playback/switch_movie_sheet.dart';
-import 'package:scaredy_cat/ui/screens/ready_screen.dart';
 
 import '../fakes/scare_at.dart';
 import '../ui/screens/end_movie_harness.dart';
@@ -78,7 +77,7 @@ void main() {
     expect(await app.saved(), isNull);
   });
 
-  testWidgets('AC-15: switching movies removes the old session, cancelling '
+  testWidgets('AC-15: switching movies replaces the old session, cancelling '
       'keeps it', (tester) async {
     final other = movieWithScaresAt('Movie B', [seconds(90)]);
     final app = await SavedSessionApp.watching(tester, others: [other]);
@@ -94,18 +93,13 @@ void main() {
 
     await openSwitchSheet(tester);
     await chooseOnSwitchSheet(tester);
-    expect(await app.saved(), isNull);
-
-    await tester.tap(find.text(ReadyScreen.startLabel));
-    await tester.pumpAndSettle();
     expect((await app.saved())?.movieId, other.id);
   });
 
-  testWidgets('AC-16: Ready is never saved', (tester) async {
+  testWidgets('AC-16: a movie page is never saved', (tester) async {
     final app = SavedSessionApp();
     await app.harness.pump(tester);
     await app.harness.openMovie(tester, sessionMovie.title);
-    await openReadyScreen(tester);
 
     unawaited(
       tester

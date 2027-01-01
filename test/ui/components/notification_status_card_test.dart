@@ -30,7 +30,6 @@ Finder get _liveRegion => find.descendant(
 
 const _shown = [
   BackgroundWarningAccess.notRequested,
-  BackgroundWarningAccess.allowed,
   BackgroundWarningAccess.denied,
 ];
 
@@ -93,16 +92,21 @@ void main() {
     );
   });
 
-  testWidgets('AC-25: unsupported shows no card', (tester) async {
-    await _pumpCard(tester, BackgroundWarningAccess.unsupported);
+  for (final access in [
+    BackgroundWarningAccess.unsupported,
+    BackgroundWarningAccess.allowed,
+  ]) {
+    testWidgets('AC-25: ${access.name} shows no card', (tester) async {
+      await _pumpCard(tester, access);
 
-    expect(find.byType(StatusCard), findsNothing);
-  });
+      expect(find.byType(StatusCard), findsNothing);
+    });
+  }
 
   testWidgets('AC-30: at 200% text it wraps and the button is 56 dp+', (
     tester,
   ) async {
-    // The Ready screen scrolls, so the card may grow past one screen.
+    // The Movie page scrolls, so the card may grow past one screen.
     await pumpComponent(
       tester,
       SingleChildScrollView(

@@ -30,7 +30,7 @@ Part of the [design system](../DESIGN.md), which has the rules for every screen.
   Each glyph is named where it's used.
   Movies, More, Play and Pause are filled, and every other glyph is stroked with round caps.
   A tab's glyph doesn't change when it is selected.
-- `ScreenHeader`: the top of Movie, Ready, the timer, each Settings area and About.
+- `ScreenHeader`: the top of Movie, the timer, each Settings area and About.
   A `backButton` round glass button with the Back glyph, labeled with the platform's "Back" and popping like system Back (once only, even for two taps in one frame), then `headerGap`, then the title in `headlineLarge`, start-aligned and announced as a heading, with `titleVertical` above and below; it wraps between words and scales down until its longest word fits, and the timer limits it to `titleMaxLines` lines, ellipsized, at every screen and text size, and grows it no further than `titleMaxTextScale`.
   When the movie has details, `MovieDetails` follows after `detailTop`.
   An optional widget sits below the details, in line with the title; only Movie uses it, for `ContentLabelTags`.
@@ -67,7 +67,7 @@ Part of the [design system](../DESIGN.md), which has the rules for every screen.
   Its `SecondaryActionSize` sets a minimum height and label: `regular` (`actionButton`, `button`) below a primary, as on the Switch movie sheet; `inCard` (`secondaryActionInCard`, `secondaryButton`) inside a `StatusCard`.
   Pressed, a `secondaryPressed` fill fades in over `quick`, with no ripple.
   Never `accent` text on `background`.
-- `TextActionButton`: a full-width, text-weight action with no fill or edge, such as Ready's "Not now": a centered `textAction` label in `secondary`, at least `textAction` (44) high, which is iOS's minimum target, so it doesn't pad to Material's 48.
+- `TextActionButton`: a full-width, text-weight action with no fill or edge, such as `WarningTestOfferCard`'s "Not now": a centered `textAction` label in `secondary`, at least `textAction` (44) high, which is iOS's minimum target, so it doesn't pad to Material's 48.
   Silent, and it grows with large text.
 - `StatusCard`: an `AppCard` with `statusCardPadding` inside and `statusCardGap` between the message and its optional action.
   The message is a `statusCardIcon` glyph, top-aligned, then `statusCardGap`, then the words in `statusMessage`.
@@ -78,12 +78,13 @@ Part of the [design system](../DESIGN.md), which has the rules for every screen.
   The card slides to its new height over `move` with `standard`, growing and shrinking, so the cards below move with it.
   All of it is instant with reduce-motion.
   This replaces T12 of the #220 motion spec for status cards (owner, PR #257).
-- `NotificationStatusCard`: a `StatusCard` for background warnings (#141).
-  Its glyph is `bell` when not asked and on, and `scareWarning` (warning) when denied.
+- `NotificationStatusCard`: a `StatusCard` for background warnings that are off (#141).
+  Its glyph is `bell` when not asked, and `scareWarning` (warning) when denied.
   Not asked shows an `inCard` `SecondaryActionButton` "Turn on background warnings", the only way the OS permission prompt appears.
-  Allowed ("Background warnings are on. You will still be warned if you leave the app or lock the screen.") has no action.
   Denied is the warning, and it is also the one-time notice: no snackbar or dialog.
-  The card stays hidden while the permission is read, and on the web and desktop, which have no background warnings.
+  There is no card once they're allowed, while the permission is read, or on the web and desktop, which have no background warnings.
+- `WarningTestOfferCard` (#188): a `StatusCard` with the `vibrate` glyph and "Make sure you will feel warnings with your phone locked.", whose action is an `inCard` `SecondaryActionButton` "Test warnings" then, `xs` below, a `TextActionButton` "Not now".
+  When it shows is in [movie](screens/movie.md).
 - `ContentLabelTags`: a movie's content labels as wrapping tags, one per category in an order the app fixes, two rows at most.
   - **Tag** (`ContentLabelTag`): one line of lowercase text in `contentLabel` (`secondary`) on `contentLabelFill`, with `AppRadius.contentLabel` corners.
     Its spacing, inside and between tags, is in `AppContentLabelLayout`.

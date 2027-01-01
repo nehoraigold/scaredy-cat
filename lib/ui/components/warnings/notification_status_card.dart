@@ -5,9 +5,9 @@ import 'package:scaredy_cat/ui/components/buttons/secondary_action_size.dart';
 import 'package:scaredy_cat/ui/components/status/status_card.dart';
 import 'package:scaredy_cat/ui/components/warnings/notification_status_message.dart';
 
-/// Says in words whether the phone warns while the app is hidden, and until
+/// Says in words that the phone won't warn while the app is hidden, and until
 /// the viewer has been asked, offers to turn that on. Shows nothing where
-/// the platform has no background warnings.
+/// background warnings are on or the platform has none.
 class NotificationStatusCard extends StatelessWidget {
   const NotificationStatusCard({
     required this.access,

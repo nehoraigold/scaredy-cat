@@ -11,13 +11,12 @@ const _child = SizedBox.square(key: pageKey, dimension: 10);
 
 Future<AnimationController> _pump(
   WidgetTester tester, {
-  required bool slidesOut,
   bool isTracking = false,
 }) async {
   final controller = AnimationController(
     vsync: tester,
     duration: AppMotion.screenEnter,
-    reverseDuration: AppMotion.fade,
+    reverseDuration: AppMotion.screenExit,
     value: 1,
   );
   addTearDown(controller.dispose);
@@ -31,7 +30,6 @@ Future<AnimationController> _pump(
           builder: (_, _) => ScreenSlideTransition(
             animation: controller,
             isTracking: isTracking,
-            slidesOut: slidesOut,
             child: _child,
           ),
         ),
@@ -42,34 +40,20 @@ Future<AnimationController> _pump(
 }
 
 void main() {
-  testWidgets('AC-6: with slidesOut false, leaving only fades', (tester) async {
-    final controller = await _pump(tester, slidesOut: false);
-
-    unawaited(controller.reverse());
-    await tester.pump();
-    for (var frame = 0; frame < 4; frame++) {
-      await tester.pump(AppMotion.fade ~/ 4);
-      expect(slideOffset(tester, page), 0);
-    }
-    expect(slideOpacity(tester, page), 0);
-    await tester.pumpAndSettle();
-  });
-
-  testWidgets('AC-6: with slidesOut false, entering still slides', (
-    tester,
-  ) async {
-    final controller = await _pump(tester, slidesOut: false);
+  testWidgets('AC-6: entering slides in from the offset', (tester) async {
+    final controller = await _pump(tester);
 
     controller.value = 0;
     unawaited(controller.forward());
     await tester.pump();
     expect(slideOffset(tester, page), AppMotion.slideOffset);
     await tester.pumpAndSettle();
+    expect(slideOffset(tester, page), 0);
   });
 
   testWidgets('AC-8: while tracking, opacity and offset follow the value '
       'linearly', (tester) async {
-    final controller = await _pump(tester, slidesOut: true, isTracking: true);
+    final controller = await _pump(tester, isTracking: true);
 
     controller.value = 0.25;
     await tester.pump();

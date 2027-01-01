@@ -12,27 +12,33 @@ import 'package:scaredy_cat/domain/warnings/warning_destination.dart';
 import 'package:scaredy_cat/ui/components/status/status_card.dart';
 import 'package:scaredy_cat/ui/components/warnings/haptic_status_message.dart';
 import 'package:scaredy_cat/ui/components/warnings/notification_status_card.dart';
+import 'package:scaredy_cat/ui/components/warnings/warning_test_offer_card.dart';
 import 'package:scaredy_cat/ui/navigation/routes/warning_test_route.dart';
-import 'package:scaredy_cat/ui/screens/ready_screen/warning_test_offer_card.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
-/// Ready's checks: the vibration card where the phone can't vibrate, the
-/// background warning card where it applies, and the one-time offer to test
-/// background warnings.
-class ReadyChecks extends StatelessWidget {
-  const ReadyChecks({super.key});
+/// What the viewer should know about warnings before starting a movie: that
+/// the phone can't vibrate, that background warnings are off, or the one-time
+/// offer to test them. With nothing to say it takes no space, its gap above
+/// included.
+class MovieWarningCards extends StatelessWidget {
+  const MovieWarningCards({super.key});
 
   @override
   Widget build(BuildContext context) {
     final notifications = context.watch<BackgroundWarningCheck>();
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: AppSpacing.readyStackGap,
-      children: [
-        if (context.read<HapticDevice>().isUnavailable) _unavailableCard,
-        ?_notificationCard(notifications),
-        if (_isOfferDue(context, notifications.access)) _offerCard(context),
-      ],
+    final cards = [
+      if (context.read<HapticDevice>().isUnavailable) _unavailableCard,
+      ?_notificationCard(notifications),
+      if (_isOfferDue(context, notifications.access)) _offerCard(context),
+    ];
+    if (cards.isEmpty) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: AppSpacing.stackGap),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: AppSpacing.stackGap,
+        children: cards,
+      ),
     );
   }
 
@@ -41,13 +47,10 @@ class ReadyChecks extends StatelessWidget {
     stateKey: HapticStatusMessage.unavailable,
   );
 
-  // Hidden, gap included, until the first check answers, so the card never
-  // flickers, and on platforms without background warnings.
+  // Hidden until the first check answers, so the card never flickers.
   static Widget? _notificationCard(BackgroundWarningCheck check) {
     final access = check.access;
-    if (access == null || access == BackgroundWarningAccess.unsupported) {
-      return null;
-    }
+    if (access == null || !access.isOff) return null;
     return NotificationStatusCard(access: access, onTurnOn: check.request);
   }
 

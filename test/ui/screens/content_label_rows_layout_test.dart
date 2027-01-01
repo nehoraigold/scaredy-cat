@@ -4,9 +4,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/formatting/movies/content_label_rows.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
-import 'package:scaredy_cat/ui/screens/ready_screen.dart';
 import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
 
+import '../navigation/now_playing_harness.dart' show playbackOf;
 import '../pressed_fill_probe.dart';
 import 'content_labels_harness.dart';
 import 'movie_timer_harness.dart';
@@ -89,7 +89,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(watch);
       await tester.pumpAndSettle();
-      expect(find.byType(ReadyScreen), findsOneWidget);
+      expect(playbackOf(tester).isPlaying, isTrue);
       expect(tester.takeException(), isNull);
     });
   }

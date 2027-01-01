@@ -7,7 +7,7 @@ abstract final class AppSizes {
   /// The secondary button's height inside a status card. A minimum too.
   static const double secondaryActionInCard = 48;
 
-  /// A text-weight action's minimum height, such as Ready's "Not now".
+  /// A text-weight action's minimum height, such as "Not now".
   static const double textAction = 44;
 
   /// The glyph beside a primary button's label, and a secondary button's.

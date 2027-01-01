@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 import 'package:scaredy_cat/domain/jump_scares/jump_scare.dart';
 import 'package:scaredy_cat/domain/movies/content_label.dart';
 import 'package:scaredy_cat/domain/movies/movie.dart';
@@ -10,9 +11,10 @@ import 'package:scaredy_cat/ui/components/movies/content_label_sheet.dart';
 import 'package:scaredy_cat/ui/components/movies/content_label_tag.dart';
 import 'package:scaredy_cat/ui/components/movies/content_label_tags.dart';
 import 'package:scaredy_cat/ui/navigation/bottom_bar/now_playing_screen_frame.dart';
-import 'package:scaredy_cat/ui/navigation/routes/ready_route.dart';
 import 'package:scaredy_cat/ui/navigation/routes/screen_slide_route.dart';
+import 'package:scaredy_cat/ui/navigation/routes/start_background_warning_check.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/movie_idle_layout.dart';
+import 'package:scaredy_cat/ui/screens/movie_screen/session_start.dart';
 
 import '../../fakes/movie_builder.dart';
 import '../../fakes/scare_at.dart';
@@ -78,7 +80,12 @@ Future<void> pushLabelsPage(WidgetTester tester, List<String> names) async {
   final navigator = tester.state<NavigatorState>(find.byType(Navigator).first);
   unawaited(
     navigator.push(
-      ScreenSlideRoute<void>(builder: (_) => _LabelsPage(goreMovie(), names)),
+      ScreenSlideRoute<void>(
+        builder: (_) => ChangeNotifierProvider(
+          create: startBackgroundWarningCheck,
+          child: _LabelsPage(goreMovie(), names),
+        ),
+      ),
     ),
   );
   await tester.pumpAndSettle();
@@ -118,7 +125,8 @@ class _LabelsPage extends StatelessWidget {
       movie,
       contentLabels: names,
       visibility: ScareVisibility.everything.moviePage,
-      onWatch: () => ReadyRoute.open(context, movie),
+      onWatch: () => unawaited(SessionStart.watch(context, movie)),
     ),
+    ownMovie: movie,
   );
 }

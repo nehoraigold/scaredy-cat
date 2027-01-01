@@ -12,7 +12,7 @@ import 'package:scaredy_cat/ui/components/screen_parts/section_heading.dart';
 import 'package:scaredy_cat/ui/components/scrolling/bottom_fade.dart';
 import 'package:scaredy_cat/ui/navigation/tabs/glass_tab_bar.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
-import 'package:scaredy_cat/ui/screens/ready_screen.dart';
+import 'package:scaredy_cat/ui/screens/movie_screen/movie_timer_layout.dart';
 
 import '../../fakes/movie_builder.dart';
 import '../../fakes/scare_at.dart';
@@ -77,7 +77,7 @@ void main() {
     );
   });
 
-  testWidgets('AC-26: a double tap on Watch Movie opens Ready once', (
+  testWidgets('AC-26: a double tap on Watch Movie leaves one running timer', (
     tester,
   ) async {
     await _open(tester, _withScares);
@@ -86,7 +86,8 @@ void main() {
     await tester.tap(find.byType(PrimaryActionButton), warnIfMissed: false);
     await tester.pumpAndSettle();
 
-    expect(find.byType(ReadyScreen), findsOneWidget);
+    expect(find.byType(MovieTimerLayout), findsOneWidget);
+    expect(playbackOf(tester).isPlaying, isTrue);
   });
 
   testWidgets('AC-25: on Movie the now-playing bar sits where the tab bar '

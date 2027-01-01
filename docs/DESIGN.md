@@ -12,9 +12,8 @@ This file has the rules for every screen. The rest is split up, so that you read
 |---|---|
 | [components](design/components.md) | Surfaces, buttons, headers, status views, status cards, expandable rows, confirm sheets and other shared widgets |
 | [movies](design/screens/movies.md) | The Movies list, search and refresh |
-| [movie](design/screens/movie.md) | A movie's screen, its jump scare list, and switching movies |
-| [ready](design/screens/ready.md) | Ready and its status cards |
-| [timer](design/screens/timer.md) | The timer, and ending a movie |
+| [movie](design/screens/movie.md) | A movie's screen, its warning cards, its jump scare list, and switching movies |
+| [timer](design/screens/timer.md) | The timer, background warnings, and ending a movie |
 | [navigation](design/screens/navigation.md) | The tab bar and the now-playing bar |
 | [settings](design/screens/settings.md) | The Settings menu, its areas and their rows |
 | [warning test](design/screens/warning-test.md) | The background warning test |
@@ -31,7 +30,7 @@ The app is used **in a dark movie theater, mid-movie, often while scared**. That
 - **Large touch targets:** at least 48×48 dp, operable by feel.
 - **Silent.**
   Haptics only, never sound: no tap or long-press anywhere plays a system sound.
-  There is no sound anywhere: the iOS background warning plays a bundled silent sound so that it vibrates (see Ready).
+  There is no sound anywhere: the iOS background warning plays a bundled silent sound so that it vibrates (see [timer](design/screens/timer.md)).
 - **Spoilers follow the setting.** What each screen may reveal is under "Spoiler-free" in `docs/PRODUCT.md`.
 - **The app keeps its current name**, and its logo is the ScaredyCat cat (see Logo).
 
@@ -40,7 +39,7 @@ The app is used **in a dark movie theater, mid-movie, often while scared**. That
 The artwork lives in `docs/design/logo/`: seven expressions, each in three versions.
 The app bundles only the **no-fur** version (`scaredycat_<expression>.svg`), because every screen is dark.
 Its face is see-through, so it only sits on `background` (near-black) or the dark violet screen background gradient, never on a card or a light fill.
-- Movie, Ready and the timer show no logo, so the timer stays glanceable.
+- Movie and the timer show no logo, so the timer stays glanceable.
 - **Expressions in the app** (peeking right and exasperated stay unused):
   - Normal: the Movies header.
   - Peeking: Movies loading.
@@ -161,14 +160,14 @@ Severity and state are never color alone: they always come with a label or an ic
   Cards and panels not redesigned yet stay flat, with surface steps and `outline` borders.
 - **Motion:** short and quiet, 120–350 ms, never decorative: opacity and small position shifts only, no bounce, scale-up, glow or idle motion, and nothing brighter at its peak than at rest.
   It confirms a change the user caused or a phase change, never blocks input (a new tap retargets a running transition), and is an instant cut under reduce-motion.
+  The one exception to "never blocks input": the timer ignores touches for 300 ms after Watch Movie starts it, so a double tap can't pause it, and reduce-motion keeps that (#524).
   The countdown digits, rings, scare icons and cats never animate, except that the countdown's color change to `error` at 10 s fades over `AppMotion.fade` (owner, #230), and the halo round the timer's held dot fades over `AppMotion.quick` (#404).
   The one exception to "no idle motion" is continuous motion while waiting for the network: the stepping loading dots (`dotStep`, #326) and the turning pull-to-refresh arrow (`refreshTurn`, #266), both of which hold still under reduce-motion.
   The approved transition table (T1–T13) is in the design spec on issue #220, except that the `error` change fades (above) and that in T3 a pushed screen enters over `screenEnter` and leaves over `screenExit` (owner, PR #273).
-  The back button and title shared by Movie and Ready stay still and opaque while Ready enters and leaves; the rest of the page follows T3 (#278).
   Motion is reduced when the in-app Reduce motion value is on: the user's On or Off or, with Auto (the default), the system Reduce Motion / Remove animations value.
   It is applied once at the app root by overriding the `MediaQuery` values `AppMotion.isReduced` reads; no widget reads the setting itself.
   Reduce motion never changes the vibration at scares.
-  **Haptics:** at each scare, plus a light tap on grabbing the timer's dot and each time it's dragged to the start or the end (#404), when holding a skip arrow opens its picker (#403; picking adds none), and on play/pause, the skip arrows, Watch Movie and the Spoiler-free switch (#422) (one per accepted tap, whether Ready or the Switch movie sheet opens; the sheet's buttons and every other setting add none; no sound anywhere; the iOS background warning plays a bundled silent sound so that it vibrates; Start has no haptic).
+  **Haptics:** at each scare, plus a light tap on grabbing the timer's dot and each time it's dragged to the start or the end (#404), when holding a skip arrow opens its picker (#403; picking adds none), and on play/pause, the skip arrows, Watch Movie and the Spoiler-free switch (#422) (one per accepted tap, whether the timer starts or the Switch movie sheet opens; the sheet's buttons and every other setting add none; no sound anywhere; the iOS background warning plays a bundled silent sound so that it vibrates).
 - **Icons:** redesigned widgets use `AppGlyph`s only.
   Jump scare types have two glyphs: a minor scare is the `scareWarning` outline in `secondary`, and a major scare is the filled `scareWarningMajor` in `error`.
   The shape differs as well as the color, and the glyph always has its word beside it; on the timer, screen readers hear "Minor scare" or "Major scare".
@@ -179,8 +178,7 @@ Severity and state are never color alone: they always come with a label or an ic
 | Screen | Purpose | States to design |
 |---|---|---|
 | Movies | Search and pick a movie (search opens here from any tab) | loading, error/offline, empty search, list; in backend builds also pulling, refreshing and the refresh failure notice |
-| Movie | Scare summary, scare list and Watch | idle, playing, paused, finished |
-| Ready | Start the timer when the movie itself begins | background warnings not asked, on, off; the offer to test them (once); vibration unavailable |
+| Movie | Scare summary, scare list, warning cards and Watch | idle (background warnings not asked or denied; the offer to test them, once; vibration unavailable), playing, paused, finished |
 | Settings | Pick an area of settings, or open About | no areas, menu |
 | Settings area | Adjust one area; each change saves at once | sections, save error |
 | Warning test (pushed from Warnings) | Check that a background warning is felt with the phone locked | start, permission unknown, notifications off, waiting, question, felt, not felt, app still open, came back early, send error |

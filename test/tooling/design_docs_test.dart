@@ -7,12 +7,12 @@ import 'markdown_links.dart';
 
 const _components = 'docs/design/components.md';
 const _movie = 'docs/design/screens/movie.md';
-const _ready = 'docs/design/screens/ready.md';
-const _paths = [_components, _movie, _ready];
+const _timer = 'docs/design/screens/timer.md';
+const _paths = [_components, _movie, _timer];
 
 const _componentsRow = '| [components](design/components.md) | Widgets |';
 const _movieRow = '| [movie](design/screens/movie.md) | Movie |';
-const _readyRow = '| [ready](design/screens/ready.md) | Ready |';
+const _timerRow = '| [timer](design/screens/timer.md) | Timer |';
 
 String _filesSection(List<String> lines) =>
     ['# Design', '## Files', ...lines, '## Tokens'].join('\n');
@@ -22,7 +22,7 @@ void main() {
     final paths = designDocPaths();
     final design = File('docs/DESIGN.md').readAsStringSync();
 
-    expect(paths, containsAll([_components, _ready]));
+    expect(paths, containsAll([_components, _timer]));
     expect(paths, [...paths]..sort());
     expect(paths, everyElement(endsWith('.md')));
     expect(docsMissingFromFilesTable(design, paths), isEmpty);
@@ -32,10 +32,10 @@ void main() {
     List<String> missingWith(List<String> rows) =>
         docsMissingFromFilesTable(_filesSection(rows), _paths);
 
-    expect(missingWith([_componentsRow, _movieRow, _readyRow]), isEmpty);
-    expect(missingWith([_componentsRow, _movieRow]), [_ready]);
-    expect(missingWith([_componentsRow]), [_movie, _ready]);
-    expect(missingWith([_movieRow, _readyRow]), [_components]);
+    expect(missingWith([_componentsRow, _movieRow, _timerRow]), isEmpty);
+    expect(missingWith([_componentsRow, _movieRow]), [_timer]);
+    expect(missingWith([_componentsRow]), [_movie, _timer]);
+    expect(missingWith([_movieRow, _timerRow]), [_components]);
   });
 
   test('#397 AC-13: a link outside the Files table does not count', () {

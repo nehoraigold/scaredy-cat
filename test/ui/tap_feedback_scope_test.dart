@@ -6,7 +6,6 @@ import 'package:scaredy_cat/ui/components/status/status_view.dart';
 import 'package:scaredy_cat/ui/navigation/tabs/app_destinations.dart';
 import 'package:scaredy_cat/ui/navigation/tabs/glass_tab_bar.dart';
 import 'package:scaredy_cat/ui/screens/movies_screen.dart';
-import 'package:scaredy_cat/ui/screens/ready_screen.dart';
 
 import '../fakes/platform_call_recorder.dart';
 import '../fakes/scare_at.dart';
@@ -26,8 +25,8 @@ Future<void> _tapNav(WidgetTester tester, String label) async {
 
 void main() {
   testWidgets(
-    'AC-8, E-7: navigation, movie cards and Start give no haptic; only '
-    'Watch Movie does',
+    'AC-8, E-7: navigation and movie cards give no haptic; only Watch Movie '
+    'does',
     (tester) async {
       final app = AppHarness([_movie]);
       await app.pump(tester);
@@ -36,10 +35,7 @@ void main() {
       await _tapNav(tester, appDestinations[0].label);
       await app.openMovie(tester, _movie.title);
       expect(app.tapFeedback.tapCount, 0);
-      await openReadyScreen(tester);
-      expect(app.tapFeedback.tapCount, 1);
-      await tester.tap(find.text(ReadyScreen.startLabel));
-      await tester.pumpAndSettle();
+      await watchMovie(tester);
 
       expect(app.tapFeedback.tapCount, 1);
     },

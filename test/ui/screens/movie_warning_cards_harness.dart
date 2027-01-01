@@ -1,24 +1,26 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
-import 'package:provider/provider.dart';
-import 'package:scaredy_cat/application/playback/playback_controller.dart';
 import 'package:scaredy_cat/domain/jump_scares/jump_scare.dart';
 import 'package:scaredy_cat/domain/jump_scares/jump_scare_type.dart';
 import 'package:scaredy_cat/domain/movies/movie.dart';
 import 'package:scaredy_cat/domain/warnings/background_warning_access.dart';
 import 'package:scaredy_cat/domain/warnings/warning_destination.dart';
 import 'package:scaredy_cat/ui/components/status/status_card.dart';
-import 'package:scaredy_cat/ui/components/status/status_message.dart';
-import 'package:scaredy_cat/ui/screens/ready_screen.dart';
-import 'package:scaredy_cat/ui/screens/ready_screen/warning_test_offer_card.dart';
+import 'package:scaredy_cat/ui/components/warnings/haptic_status_message.dart';
+import 'package:scaredy_cat/ui/components/warnings/notification_status_card.dart';
+import 'package:scaredy_cat/ui/components/warnings/notification_status_message.dart';
+import 'package:scaredy_cat/ui/components/warnings/warning_test_offer_card.dart';
 
 import '../../fakes/movie_builder.dart';
 import '../app_harness.dart';
-import '../find_glyph.dart';
-import '../watch_movie.dart';
 
-final readyMovie = buildMovie(
+export '../navigation/now_playing_harness.dart' show playbackOf;
+
+/// A movie that fills every part of its page, so a test sees the cards
+/// between the others.
+final warnedMovie = buildMovie(
   title: 'The Haunting',
+  cut: 'Theatrical',
+  description: 'Guests spend a night in an old house.',
   jumpScares: const [
     JumpScare(
       time: Duration(seconds: 5),
@@ -28,12 +30,12 @@ final readyMovie = buildMovie(
   ],
 );
 
-/// Opens [movie] in the full app over fakes and taps Watch Movie, so the
-/// Ready screen is on top. [isUnavailable] sets the fake device first,
-/// [backgroundAccess] what the background warning check reports, and
-/// [destination] where background warnings arrive. Pass [app] to set up
-/// anything else, such as stored preferences, before it pumps.
-Future<AppHarness> openReady(
+/// Opens [movie]'s page in the full app over fakes. [isUnavailable] sets
+/// whether the phone can't vibrate, [backgroundAccess] what the background
+/// warning check reports, and [destination] where background warnings arrive.
+/// Pass [app] to set up anything else, such as stored preferences, before it
+/// pumps.
+Future<AppHarness> openWarnedMovie(
   WidgetTester tester, {
   bool isUnavailable = false,
   Movie? movie,
@@ -42,14 +44,13 @@ Future<AppHarness> openReady(
   WarningDestination destination = WarningDestination.phone,
   AppHarness? app,
 }) async {
-  final shown = movie ?? readyMovie;
+  final shown = movie ?? warnedMovie;
   final harness = app ?? AppHarness([shown]);
   harness.hapticDevice.isUnavailable = isUnavailable;
   harness.backgroundWarningPermission.access = backgroundAccess;
   harness.warningDestination = destination;
   await harness.pump(tester);
   await harness.openMovie(tester, shown.title);
-  await openReadyScreen(tester);
   return harness;
 }
 
@@ -69,23 +70,19 @@ void _failMissedTaps() {
   addTearDown(() => WidgetController.hitTestWarningShouldBeFatal = wasFatal);
 }
 
-final startButton = find.text(ReadyScreen.startLabel);
 final offerCard = find.byType(WarningTestOfferCard);
 final testWarningsButton = find.text(WarningTestOfferCard.testLabel);
 final notNowButton = find.text(WarningTestOfferCard.notNowLabel);
 
-PlaybackController playbackOf(WidgetTester tester) =>
-    tester.element(find.byType(MaterialApp)).read<PlaybackController>();
+final permissionCard = find.byType(NotificationStatusCard);
+final turnOnButton = find.text(NotificationStatusMessage.turnOnLabel);
+final notAskedText = find.text(NotificationStatusMessage.notRequested.text);
+final deniedText = find.text(NotificationStatusMessage.denied.text);
 
-/// Expects one status card to show [message]'s words and glyph.
-void expectCardShows(StatusMessage message) {
-  final card = find.ancestor(
-    of: find.text(message.text),
-    matching: find.byType(StatusCard),
-  );
-  expect(card, findsOneWidget);
-  expect(
-    find.descendant(of: card, matching: findGlyph(message.glyph)),
-    findsOneWidget,
-  );
-}
+final vibrationCard = find.ancestor(
+  of: find.text(HapticStatusMessage.unavailable.text),
+  matching: find.byType(StatusCard),
+);
+
+/// Any of the warning cards.
+final warningCards = find.byType(StatusCard);

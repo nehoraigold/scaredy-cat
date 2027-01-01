@@ -15,15 +15,16 @@ import 'package:scaredy_cat/ui/components/scrolling/scroll_end_clearance.dart';
 import 'package:scaredy_cat/ui/formatting/movies/movie_detail_lines.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/movie_cut_note.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/movie_summary_card.dart';
+import 'package:scaredy_cat/ui/screens/movie_screen/movie_warning_cards.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/movie_watch_action.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/scare_list_card.dart';
 import 'package:scaredy_cat/ui/theme/app_content_label_layout.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
 /// Movie before it's watched: the header, the scare counts or rough level,
-/// Watch Movie and its hint, the cut the scare times match and what the movie
-/// is about when they're known, and the scares as one card of rows, revealing
-/// only what [visibility] allows. A movie with no scares shows a card saying
+/// Watch Movie and its hint, the cut the scare times match when it's known,
+/// any warning cards, what the movie is about when that's known, and the
+/// scares as one card of rows, revealing only what [visibility] allows. A movie with no scares shows a card saying
 /// so instead, because there is nothing to start. It scrolls behind the
 /// floating bottom bar and ends clear of it.
 class MovieIdleLayout extends StatelessWidget {
@@ -61,7 +62,6 @@ class MovieIdleLayout extends StatelessWidget {
               title: movie.title,
               details: MovieDetailLines.of(movie),
               belowDetails: contentLabels.isEmpty ? null : _labels(context),
-              sharedTag: movie,
             ),
             const SizedBox(height: AppSpacing.headerBottom),
             ...tally.isEmpty ? _nothingToWatchFor() : _watchable(tally),
@@ -108,6 +108,7 @@ class MovieIdleLayout extends StatelessWidget {
     const SizedBox(height: AppSpacing.stackGap),
     MovieWatchAction(onWatch: onWatch),
     if (movie.cut case final cut?) MovieCutNote.scareTimes(cut),
+    const MovieWarningCards(),
     const SizedBox(height: AppSpacing.headingTop),
     if (movie.description case final description?) ...[
       _summary(description),

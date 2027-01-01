@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/application/playback/playback_status.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/movie_timer_layout.dart';
+import 'package:scaredy_cat/ui/screens/movie_screen/session_start.dart';
 import 'package:scaredy_cat/ui/screens/movies_screen.dart';
 
 import '../../fakes/scare_at.dart';
@@ -97,6 +98,8 @@ void main() {
   ) async {
     final announced = recordAnnouncements(tester);
     final app = await playThenLeave(tester);
+    expect(announced, [SessionStart.announcement]);
+    announced.clear();
 
     app.clock.tickAt(seconds(121));
     await tester.pumpAndSettle();

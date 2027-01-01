@@ -2,7 +2,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'navigation/shared_header_harness.dart' show headerTitle;
+import 'header_title.dart';
 
 /// The one text inside [widget], as it's drawn.
 RenderParagraph drawnTextIn(Finder widget) =>

@@ -8,15 +8,13 @@ const _redesigned = [
   'ui/components/warnings/haptic_status_message.dart',
   'ui/components/warnings/notification_status_card.dart',
   'ui/components/warnings/notification_status_message.dart',
-  'ui/components/glyphs/ready_glyph_paths.dart',
+  'ui/components/warnings/warning_test_offer_card.dart',
+  'ui/components/glyphs/warning_glyph_paths.dart',
   'ui/components/buttons/secondary_action_button.dart',
   'ui/components/buttons/secondary_action_size.dart',
   'ui/components/status/status_card.dart',
   'ui/components/status/status_message.dart',
-  'ui/screens/ready_screen.dart',
-  'ui/screens/ready_screen/ready_checks.dart',
-  'ui/screens/ready_screen/ready_layout.dart',
-  'ui/screens/ready_screen/warning_test_offer_card.dart',
+  'ui/screens/movie_screen/movie_warning_cards.dart',
   'ui/screens/settings_area_screen/settings_save_error_card.dart',
 ];
 

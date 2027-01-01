@@ -1,12 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/ui/components/logo/scaredy_cat_logo.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
-import 'package:scaredy_cat/ui/screens/ready_screen.dart';
 
 import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
 import '../timer_harness.dart';
-import '../watch_movie.dart';
 
 final _runtime = seconds(180);
 final _movie = movieWithScaresAt('Two Scares', [
@@ -26,16 +24,6 @@ void main() {
       await app.openMovie(tester, _movie.title);
 
       expect(find.byType(MovieScreen), findsOneWidget);
-      expect(_visibleLogo, findsNothing);
-    });
-
-    testWidgets('on the Ready screen', (tester) async {
-      final app = AppHarness([_movie]);
-      await app.pump(tester);
-      await app.openMovie(tester, _movie.title);
-      await openReadyScreen(tester);
-
-      expect(find.byType(ReadyScreen), findsOneWidget);
       expect(_visibleLogo, findsNothing);
     });
 
