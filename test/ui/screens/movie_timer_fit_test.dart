@@ -5,7 +5,7 @@ import 'package:scaredy_cat/ui/components/playback/playback_control.dart';
 import 'package:scaredy_cat/ui/components/screen_parts/screen_background.dart';
 import 'package:scaredy_cat/ui/components/screen_parts/screen_header.dart';
 import 'package:scaredy_cat/ui/components/timer/timer_ring.dart';
-import 'package:scaredy_cat/ui/theme/app_gradients.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 import 'package:scaredy_cat/ui/theme/app_timer_layout.dart';
 
@@ -105,7 +105,7 @@ void main() {
     final background = tester.widget<ScreenBackground>(
       find.byType(ScreenBackground),
     );
-    expect(background.gradient, AppGradients.timerBackground);
+    expect(background.gradient, AppLook.standard.gradients.timerBackground);
     expect(background.gradient, isA<RadialGradient>());
     expect(find.byType(LinearProgressIndicator), findsNothing);
   });

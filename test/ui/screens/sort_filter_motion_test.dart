@@ -1,15 +1,14 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/theme/app_color_scheme.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
-import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
 
 import '../../fakes/reduce_motion_settings.dart';
 import '../settings/display_motion_harness.dart';
 import 'sort_filter_harness.dart';
 
-const _plain = AppSurfaceColors.secondaryFill;
-final _selected = AppColorScheme.dark.primary;
+final _plain = AppLook.standard.surface.secondaryFill;
+final _selected = AppLook.standard.colorScheme.primary;
 
 /// The fill drawn now behind the pill labeled [label].
 Color _fillOf(WidgetTester tester, String label) {

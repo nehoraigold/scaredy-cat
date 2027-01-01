@@ -5,7 +5,7 @@ import '../../architecture/source_file.dart';
 
 const _glassFile = 'ui/components/glass/glass_surface.dart';
 final _blur = RegExp(r'BackdropFilter|ImageFilter\.blur');
-final _shadow = RegExp(r'AppElevation\.glass\b');
+final _shadow = RegExp(r'elevation\.glass\b');
 
 final _sources = SourceFile.allUnder('lib');
 

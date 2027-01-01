@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/theme/app_about_typography.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
-import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
 import 'package:scaredy_cat/ui/theme/app_theme.dart';
 
 void _expectStyle(
@@ -19,7 +19,7 @@ void _expectStyle(
 
 void main() {
   test('#204 AC-19: the About colors are the mockup values', () {
-    expect(AppSurfaceColors.aboutBody, const Color(0xFFE6DDF0));
+    expect(AppLook.standard.surface.aboutBody, const Color(0xFFE6DDF0));
     expect(
       AppTheme.build().colorScheme.onSurfaceVariant,
       const Color(0xFFB3A6C6),

@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/cards/app_card.dart';
 import 'package:scaredy_cat/ui/components/cards/divided_sliver_card.dart';
 import 'package:scaredy_cat/ui/components/cards/top_edge_highlight_painter.dart';
-import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 
 import 'component_harness.dart';
 
@@ -11,7 +11,8 @@ const _rowHeight = 70.0;
 const _indent = 18.0;
 
 final _hairlines = find.byWidgetPredicate(
-  (widget) => widget is ColoredBox && widget.color == AppSurfaceColors.hairline,
+  (widget) =>
+      widget is ColoredBox && widget.color == AppLook.standard.surface.hairline,
   description: 'hairline',
 );
 
@@ -106,10 +107,11 @@ void main() {
     await _pump(tester, 2);
 
     final sliver = tester.widget<DecoratedSliver>(find.byType(DecoratedSliver));
+    final context = tester.element(find.byType(DividedSliverCard));
     final decoration = sliver.decoration as BoxDecoration;
-    expect(decoration.gradient, AppCard.gradient);
+    expect(decoration.gradient, AppCard.gradientOf(context));
     expect(decoration.borderRadius, AppCard.borderRadius);
-    expect(decoration.boxShadow, AppCard.depth.shadow);
+    expect(decoration.boxShadow, AppCard.depthOf(context).shadow);
   });
 
   testWidgets('#326 AC-27: no items builds no rows and throws nothing', (

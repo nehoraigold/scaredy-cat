@@ -5,6 +5,7 @@ import 'package:scaredy_cat/ui/components/cards/card_row_ink.dart';
 import 'package:scaredy_cat/ui/components/movies/movie_row.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 import 'package:scaredy_cat/ui/screens/movies_screen.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
 
@@ -66,7 +67,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(
       paintedFillColor(tester, pressedFillIn(row)),
-      AppSurfaceColors.rowPressed,
+      AppLook.standard.surface.rowPressed,
     );
     await press.up();
   });

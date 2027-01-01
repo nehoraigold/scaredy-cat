@@ -1,11 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/cards/raised_surface.dart';
-import 'package:scaredy_cat/ui/theme/app_elevation.dart';
-import 'package:scaredy_cat/ui/theme/app_gradients.dart';
+import 'package:scaredy_cat/ui/components/sheets/sheet_route.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 import 'package:scaredy_cat/ui/theme/app_radius.dart';
 import 'package:scaredy_cat/ui/theme/app_sheet_layout.dart';
-import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
 import 'package:scaredy_cat/ui/theme/app_typography.dart';
 
 /// The look and motion of every bottom sheet: a raised surface floating just
@@ -42,15 +41,13 @@ class SheetShell extends StatelessWidget {
   /// Shows [sheet], which builds a [SheetShell]. Answers what [close] was
   /// given, or null after a tap outside, a swipe down or going back.
   static Future<T?> show<T>(BuildContext context, {required Widget sheet}) =>
-      showModalBottomSheet<T>(
-        context: context,
-        useSafeArea: true,
-        isScrollControlled: true,
-        barrierLabel: dismissLabel,
-        barrierColor: AppSurfaceColors.scrim,
-        backgroundColor: AppSurfaceColors.sheetFill,
-        sheetAnimationStyle: _animation(context),
-        builder: (_) => sheet,
+      Navigator.of(context).push(
+        SheetRoute<T>.from(
+          context,
+          barrierLabel: dismissLabel,
+          sheetAnimationStyle: _animation(context),
+          builder: (_) => sheet,
+        ),
       );
 
   /// Closes the sheet around [context]. Once the sheet has closed, a second
@@ -92,8 +89,8 @@ class SheetShell extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
     padding: _edge,
     child: RaisedSurface(
-      gradient: AppGradients.sheet,
-      depth: AppElevation.sheet,
+      gradient: AppLook.of(context).gradients.sheet,
+      depth: AppLook.of(context).elevation.sheet,
       borderRadius: borderRadius,
       child: SingleChildScrollView(padding: _padding, child: _content(context)),
     ),

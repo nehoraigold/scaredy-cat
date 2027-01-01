@@ -4,11 +4,11 @@ import 'package:scaredy_cat/ui/components/buttons/silent_tap_target.dart';
 import 'package:scaredy_cat/ui/components/glyphs/app_glyph.dart';
 import 'package:scaredy_cat/ui/components/glyphs/glyph_icon.dart';
 import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 import 'package:scaredy_cat/ui/theme/app_radius.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
-import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
 
 /// A capsule as wide as its [label], after an optional [glyph], that fills
 /// with the primary color while [isSelected]. It grows with large text.
@@ -39,22 +39,15 @@ class SelectableCapsule extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
+    final surface = AppLook.of(context).surface;
     return ExcludeSemantics(
       child: TweenAnimationBuilder<double>(
         tween: Tween(end: isSelected ? 1 : 0),
         duration: AppMotion.duration(context, AppMotion.quick),
         curve: AppMotion.standard,
         builder: (_, selection, _) => _capsule(
-          fill: _between(
-            AppSurfaceColors.secondaryFill,
-            colors.primary,
-            selection,
-          ),
-          edge: _between(
-            AppSurfaceColors.secondaryEdge,
-            colors.primary,
-            selection,
-          ),
+          fill: _between(surface.secondaryFill, colors.primary, selection),
+          edge: _between(surface.secondaryEdge, colors.primary, selection),
           ink: _between(colors.onSurface, colors.onPrimary, selection),
         ),
       ),
@@ -79,9 +72,9 @@ class SelectableCapsule extends StatelessWidget {
     child: SilentTapTarget(
       onTap: onTap,
       borderRadius: _borderRadius,
-      builder: (_, isPressed) => PressedFill(
+      builder: (context, isPressed) => PressedFill(
         isPressed: isPressed,
-        color: AppSurfaceColors.secondaryPressed,
+        color: AppLook.of(context).surface.secondaryPressed,
         borderRadius: _borderRadius,
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: AppSizes.choicePill),

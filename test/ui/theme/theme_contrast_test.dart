@@ -1,17 +1,15 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/theme/app_color_scheme.dart';
-import 'package:scaredy_cat/ui/theme/app_gradients.dart';
-import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 
 import 'contrast_ratio.dart';
 
-const _scheme = AppColorScheme.dark;
+final _scheme = AppLook.standard.colorScheme;
 const _textMinimum = 4.5;
 const _fillMinimum = 3.0;
 
 /// The brightest part of the screen background: the top of its gradient.
-final _gradientTop = AppGradients.background.colors.first;
+final _gradientTop = AppLook.standard.gradients.background.colors.first;
 
 final _surfaces = <String, Color>{
   'surface': _scheme.surface,
@@ -59,7 +57,7 @@ void main() {
   test('#199 AC-19: white text on the violet fill and its gradient', () {
     for (final fill in [
       _scheme.primary,
-      ...AppGradients.primaryButton.colors,
+      ...AppLook.standard.gradients.primaryButton.colors,
     ]) {
       final ratio = contrastRatio(_scheme.onPrimary, fill);
 
@@ -70,7 +68,7 @@ void main() {
 
   test('#217 AC-42: white, muted, lilac and red text reach 4.5:1 on the '
       "card gradient's lightest stop", () {
-    final cardTop = AppGradients.card.colors.first;
+    final cardTop = AppLook.standard.gradients.card.colors.first;
     for (final MapEntry(key: name, value: text) in {
       'onSurface': _scheme.onSurface,
       'onSurfaceVariant': _scheme.onSurfaceVariant,
@@ -90,7 +88,7 @@ void main() {
 
   test('#202 AC-45: the timer label, number and elapsed line reach 4.5:1 on '
       "the timer background's lightest stop", () {
-    final glow = AppGradients.timerBackground.colors.first;
+    final glow = AppLook.standard.gradients.timerBackground.colors.first;
     for (final MapEntry(key: name, value: text) in {
       'onSurface': _scheme.onSurface,
       'onSurfaceVariant': _scheme.onSurfaceVariant,
@@ -108,7 +106,10 @@ void main() {
 
   test('#217 AC-42: the secondary button label reaches 4.5:1 on its fill '
       'over the background gradient top', () {
-    final fill = Color.alphaBlend(AppSurfaceColors.secondaryFill, _gradientTop);
+    final fill = Color.alphaBlend(
+      AppLook.standard.surface.secondaryFill,
+      _gradientTop,
+    );
 
     expect(
       contrastRatio(_scheme.onSurface, fill),
@@ -118,18 +119,21 @@ void main() {
 
   test("#201 AC-42: the sheet's body and heading reach 4.5:1 on its "
       'lightest stop', () {
-    final sheetTop = AppGradients.sheet.colors.first;
+    final sheetTop = AppLook.standard.gradients.sheet.colors.first;
 
-    for (final text in [AppSurfaceColors.sheetBody, _scheme.onSurface]) {
+    for (final text in [
+      AppLook.standard.surface.sheetBody,
+      _scheme.onSurface,
+    ]) {
       expect(contrastRatio(text, sheetTop), greaterThanOrEqualTo(_textMinimum));
     }
     expect(sheetTop, const Color(0xFF321D4D));
   });
 
   test("#364 AC-57: Reset and the pills' labels reach 4.5:1 on the sheet", () {
-    final sheetTop = AppGradients.sheet.colors.first;
+    final sheetTop = AppLook.standard.gradients.sheet.colors.first;
     final plainPill = Color.alphaBlend(
-      AppSurfaceColors.secondaryFill,
+      AppLook.standard.surface.secondaryFill,
       sheetTop,
     );
     final pairs = {
@@ -152,15 +156,18 @@ void main() {
   // Only the page has a pressed tag: the sheet's tags aren't tappable.
   test('#394 AC-38: a content label reaches 4.5:1 on its tag over the page '
       'and the sheet, and on the pressed tag', () {
-    const fill = AppSurfaceColors.contentLabelFill;
+    final fill = AppLook.standard.surface.contentLabelFill;
     final onPage = Color.alphaBlend(fill, _gradientTop);
     final backgrounds = {
       'the page': onPage,
       'the page, pressed': Color.alphaBlend(
-        AppSurfaceColors.rowPressed,
+        AppLook.standard.surface.rowPressed,
         onPage,
       ),
-      'the sheet': Color.alphaBlend(fill, AppGradients.sheet.colors.first),
+      'the sheet': Color.alphaBlend(
+        fill,
+        AppLook.standard.gradients.sheet.colors.first,
+      ),
     };
 
     backgrounds.forEach((name, background) {

@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/cards/app_card.dart';
 import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
-import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/app_warning_test_layout.dart';
 import 'package:scaredy_cat/ui/theme/app_warning_test_typography.dart';
 
@@ -19,7 +19,7 @@ class WarningTestStepsCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
+    final look = AppLook.of(context);
     return AppCard(
       child: Padding(
         padding: _padding,
@@ -28,23 +28,23 @@ class WarningTestStepsCard extends StatelessWidget {
           spacing: AppWarningTestLayout.stepGap,
           children: [
             for (final (index, step) in steps.indexed)
-              _step(colors, index + 1, step),
+              _step(look, index + 1, step),
           ],
         ),
       ),
     );
   }
 
-  static Widget _step(ColorScheme colors, int number, String text) => Row(
+  static Widget _step(AppLook look, int number, String text) => Row(
     crossAxisAlignment: CrossAxisAlignment.start,
     spacing: AppWarningTestLayout.stepBadgeGap,
     children: [
-      ExcludeSemantics(child: _badge(colors, number)),
+      ExcludeSemantics(child: _badge(look, number)),
       Expanded(
         child: Text(
           text,
           style: AppContentTypography.statusMessage.copyWith(
-            color: colors.onSurface,
+            color: look.colorScheme.onSurface,
           ),
         ),
       ),
@@ -52,12 +52,12 @@ class WarningTestStepsCard extends StatelessWidget {
   );
 
   // The number scales down rather than spill out of its fixed badge.
-  static Widget _badge(ColorScheme colors, int number) => SizedBox.square(
+  static Widget _badge(AppLook look, int number) => SizedBox.square(
     dimension: AppWarningTestLayout.stepBadge,
     child: DecoratedBox(
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: AppSurfaceColors.stepBadge,
+        color: look.surface.stepBadge,
       ),
       child: Center(
         child: FittedBox(
@@ -65,7 +65,7 @@ class WarningTestStepsCard extends StatelessWidget {
           child: Text(
             '$number',
             style: AppWarningTestTypography.stepNumber.copyWith(
-              color: colors.secondary,
+              color: look.colorScheme.secondary,
             ),
           ),
         ),

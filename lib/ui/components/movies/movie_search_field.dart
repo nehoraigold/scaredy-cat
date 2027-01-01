@@ -4,6 +4,7 @@ import 'package:scaredy_cat/ui/components/glass/glass_tint.dart';
 import 'package:scaredy_cat/ui/components/glyphs/app_glyph.dart';
 import 'package:scaredy_cat/ui/components/glyphs/glyph_icon.dart';
 import 'package:scaredy_cat/ui/theme/app_glass_typography.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/app_radius.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
@@ -22,6 +23,7 @@ class MovieSearchField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
+    final edge = GlassTint.plain.edgeIn(AppLook.of(context)).width;
     return ConstrainedBox(
       constraints: const BoxConstraints(minHeight: AppSizes.dock),
       child: GlassSurface(
@@ -29,8 +31,7 @@ class MovieSearchField extends StatelessWidget {
         child: Padding(
           // Inside the edge, as CSS pads inside a border.
           padding: EdgeInsets.symmetric(
-            horizontal:
-                AppSpacing.searchFieldPadding + GlassTint.plain.edge.width,
+            horizontal: AppSpacing.searchFieldPadding + edge,
           ),
           child: Row(
             spacing: AppSpacing.searchFieldGap,

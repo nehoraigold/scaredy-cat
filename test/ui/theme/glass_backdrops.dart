@@ -3,6 +3,7 @@ import 'package:scaredy_cat/ui/components/glass/glass_tint.dart';
 import 'package:scaredy_cat/ui/components/glass/saturation_matrix.dart';
 import 'package:scaredy_cat/ui/theme/app_colors.dart';
 import 'package:scaredy_cat/ui/theme/app_elevation.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 
 /// How much of the blur's reach white text can cover. The brightest rows
 /// on any tab are movie cards: a 17 dp white title and a muted line in a
@@ -41,7 +42,8 @@ Color saturated(Color content) {
 List<Color> glassBackdropsOf(GlassTint tint, {Color? content}) {
   final behind = saturated(content ?? brightestBlurredContent);
   return [
-    for (final stop in tint.gradient.colors) Color.alphaBlend(stop, behind),
-    ...tint.solidGradient.colors,
+    for (final stop in tint.gradientIn(AppLook.standard).colors)
+      Color.alphaBlend(stop, behind),
+    ...tint.solidGradientIn(AppLook.standard).colors,
   ];
 }

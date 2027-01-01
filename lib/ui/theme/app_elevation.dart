@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/theme/app_colors.dart';
+import 'package:scaredy_cat/ui/theme/app_palette.dart';
 import 'package:scaredy_cat/ui/theme/surface_depth.dart';
 
 /// Depth for glass and for the raised opaque surfaces. Shadows bypass
@@ -10,57 +10,61 @@ import 'package:scaredy_cat/ui/theme/surface_depth.dart';
 /// does, so it never darkens see-through glass and agrees with CSS at the
 /// rounded corners. Each blur radius is (CSS blur / 2 − 0.5) / 0.57735, the
 /// sigma Flutter derives from it, so it matches the mockup's CSS blur.
-abstract final class AppElevation {
+final class AppElevation {
+  AppElevation(this._palette);
+
+  final AppPalette _palette;
+
   /// Glass floats above scrolling content: CSS `0 10px 28px`.
-  static const SurfaceDepth glass = SurfaceDepth(
+  late final SurfaceDepth glass = SurfaceDepth(
     shadow: [
       BoxShadow(
-        color: AppColors.shadow,
+        color: _palette.shadow,
         blurRadius: 23.4,
-        offset: Offset(0, 10),
+        offset: const Offset(0, 10),
         blurStyle: BlurStyle.outer,
       ),
     ],
-    highlight: AppColors.glassHighlight,
+    highlight: _palette.glassHighlight,
   );
 
   /// A card on the background: CSS `0 16px 36px`.
-  static const SurfaceDepth card = SurfaceDepth(
+  late final SurfaceDepth card = SurfaceDepth(
     shadow: [
       BoxShadow(
-        color: AppColors.cardShadow,
+        color: _palette.cardShadow,
         blurRadius: 30.3,
-        offset: Offset(0, 16),
+        offset: const Offset(0, 16),
         blurStyle: BlurStyle.outer,
       ),
     ],
-    highlight: AppColors.cardHighlight,
+    highlight: _palette.cardHighlight,
   );
 
   /// A primary button: CSS `0 10px 24px`.
-  static const SurfaceDepth button = SurfaceDepth(
+  late final SurfaceDepth button = SurfaceDepth(
     shadow: [
       BoxShadow(
-        color: AppColors.shadow,
+        color: _palette.shadow,
         blurRadius: 19.9,
-        offset: Offset(0, 10),
+        offset: const Offset(0, 10),
         blurStyle: BlurStyle.outer,
       ),
     ],
-    highlight: AppColors.buttonHighlight,
+    highlight: _palette.buttonHighlight,
   );
 
   /// The Switch movie sheet, shadowed upward: CSS `0 -10px 40px`.
-  static const SurfaceDepth sheet = SurfaceDepth(
+  late final SurfaceDepth sheet = SurfaceDepth(
     shadow: [
       BoxShadow(
-        color: AppColors.sheetShadow,
+        color: _palette.sheetShadow,
         blurRadius: 33.8,
-        offset: Offset(0, -10),
+        offset: const Offset(0, -10),
         blurStyle: BlurStyle.outer,
       ),
     ],
-    highlight: AppColors.sheetHighlight,
+    highlight: _palette.sheetHighlight,
   );
 
   /// How far down the top-edge highlight reaches: CSS `inset 0 1px 0`.
@@ -74,8 +78,8 @@ abstract final class AppElevation {
   static const double glassSaturation = 1.8;
 
   /// The thin edge round plain glass, and round the now-playing bar.
-  static const BorderSide glassEdge = BorderSide(color: AppColors.glassEdge);
-  static const BorderSide glassAccentEdge = BorderSide(
-    color: AppColors.glassAccentEdge,
+  late final BorderSide glassEdge = BorderSide(color: _palette.glassEdge);
+  late final BorderSide glassAccentEdge = BorderSide(
+    color: _palette.glassAccentEdge,
   );
 }

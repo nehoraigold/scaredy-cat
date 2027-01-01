@@ -4,7 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/application/playback/playback_status.dart';
 import 'package:scaredy_cat/ui/components/playback/now_playing_progress_ring.dart';
-import 'package:scaredy_cat/ui/theme/app_glass_colors.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/app_now_playing_layout.dart';
 
 import 'component_harness.dart';
@@ -19,7 +19,7 @@ final _painted = find.descendant(
 PaintPattern _track() => paints
   ..circle(
     radius: AppNowPlayingLayout.nowPlayingRingRadius,
-    color: AppGlassColors.ringTrack,
+    color: AppLook.standard.glass.ringTrack,
     strokeWidth: AppNowPlayingLayout.nowPlayingRingStroke,
     style: PaintingStyle.stroke,
   );
@@ -35,7 +35,7 @@ void _expectShown(double shown) {
     _track()..arc(
       startAngle: -pi / 2,
       sweepAngle: 2 * pi * shown,
-      color: AppGlassColors.onAccentMuted,
+      color: AppLook.standard.glass.onAccentMuted,
       strokeWidth: AppNowPlayingLayout.nowPlayingRingStroke,
       strokeCap: StrokeCap.round,
     ),
@@ -74,12 +74,12 @@ void main() {
 
   test('#200: the track is lighter than the bar, and fainter than the arc', () {
     expect(
-      AppGlassColors.ringTrack.a,
-      lessThan(AppGlassColors.onAccentMuted.a),
+      AppLook.standard.glass.ringTrack.a,
+      lessThan(AppLook.standard.glass.onAccentMuted.a),
     );
     expect(
-      AppGlassColors.ringTrack.withValues(alpha: 1),
-      AppGlassColors.onAccentMuted,
+      AppLook.standard.glass.ringTrack.withValues(alpha: 1),
+      AppLook.standard.glass.onAccentMuted,
     );
   });
 

@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/playback/switch_movie_sheet.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
-import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
 
 import '../../fakes/reduce_motion_settings.dart';
 import 'switch_movie_sheet_harness.dart';
@@ -55,8 +55,11 @@ void main() {
     final restingTop = _sheetTop(tester);
     expect(midwayTop, inExclusiveRange(restingTop, screenBottom));
     expect(lateTop, greaterThan(restingTop));
-    expect(midwayScrim, inExclusiveRange(0, AppSurfaceColors.scrim.a));
-    expect(_scrimAlpha(tester), closeTo(AppSurfaceColors.scrim.a, 1e-9));
+    expect(midwayScrim, inExclusiveRange(0, AppLook.standard.surface.scrim.a));
+    expect(
+      _scrimAlpha(tester),
+      closeTo(AppLook.standard.surface.scrim.a, 1e-9),
+    );
     await tester.pumpAndSettle();
     expect(_sheetTop(tester), restingTop);
   });
@@ -141,7 +144,10 @@ void main() {
 
       await tester.tap(find.text(openSheetLabel));
       await tester.pump();
-      expect(_scrimAlpha(tester), closeTo(AppSurfaceColors.scrim.a, 1e-9));
+      expect(
+        _scrimAlpha(tester),
+        closeTo(AppLook.standard.surface.scrim.a, 1e-9),
+      );
       final firstTop = _sheetTop(tester);
       await tester.pumpAndSettle();
       expect(_sheetTop(tester), firstTop);

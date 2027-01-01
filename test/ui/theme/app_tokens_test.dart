@@ -1,25 +1,25 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/theme/app_colors.dart';
-import 'package:scaredy_cat/ui/theme/app_elevation.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 import 'package:scaredy_cat/ui/theme/app_theme.dart';
 import 'package:scaredy_cat/ui/theme/app_timer_layout.dart';
 
-const _palette = {
-  'background': (AppColors.background, Color(0xFF08060C)),
-  'surface': (AppColors.surface, Color(0xFF190F28)),
-  'surfaceHigh': (AppColors.surfaceHigh, Color(0xFF27173C)),
-  'outline': (AppColors.outline, Color(0xFF2A1D3B)),
-  'accentFill': (AppColors.accentFill, Color(0xFF9042F5)),
-  'accent': (AppColors.accent, Color(0xFFD4B5F7)),
-  'nameAccent': (AppColors.nameAccent, Color(0xFFA865FF)),
-  'textPrimary': (AppColors.textPrimary, Color(0xFFFFFFFF)),
-  'textMuted': (AppColors.textMuted, Color(0xFFB3A6C6)),
-  'error': (AppColors.error, Color(0xFFFF8A8A)),
-  'timerDot': (AppColors.timerDot, Color(0xFFFFC857)),
-  'ringTrack': (AppColors.ringTrack, Color(0xFF2A1D3B)),
+final _palette = {
+  'background': (AppColors.background, const Color(0xFF08060C)),
+  'surface': (AppColors.surface, const Color(0xFF190F28)),
+  'surfaceHigh': (AppColors.surfaceHigh, const Color(0xFF27173C)),
+  'outline': (AppColors.outline, const Color(0xFF2A1D3B)),
+  'accentFill': (AppColors.accentFill, const Color(0xFF9042F5)),
+  'accent': (AppColors.accent, const Color(0xFFD4B5F7)),
+  'nameAccent': (AppColors.nameAccent, const Color(0xFFA865FF)),
+  'textPrimary': (AppColors.textPrimary, const Color(0xFFFFFFFF)),
+  'textMuted': (AppColors.textMuted, const Color(0xFFB3A6C6)),
+  'error': (AppColors.error, const Color(0xFFFF8A8A)),
+  'timerDot': (AppColors.timerDot, const Color(0xFFFFC857)),
+  'ringTrack': (AppLook.standard.timer.track, const Color(0xFF2A1D3B)),
 };
 
 void main() {
@@ -70,7 +70,7 @@ void main() {
 
   test('AC-16, #200: the floating shadow, outside the shape only, and the '
       'floating bar gap', () {
-    expect(AppElevation.glass.shadow, const [
+    expect(AppLook.standard.elevation.glass.shadow, const [
       BoxShadow(
         color: AppColors.shadow,
         blurRadius: 23.4,

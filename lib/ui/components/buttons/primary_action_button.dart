@@ -4,8 +4,7 @@ import 'package:scaredy_cat/ui/components/buttons/pressed_button_style.dart';
 import 'package:scaredy_cat/ui/components/cards/raised_surface.dart';
 import 'package:scaredy_cat/ui/components/glyphs/app_glyph.dart';
 import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
-import 'package:scaredy_cat/ui/theme/app_elevation.dart';
-import 'package:scaredy_cat/ui/theme/app_gradients.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/app_radius.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
@@ -37,7 +36,7 @@ class PrimaryActionButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final button = FilledButton(
       onPressed: onPressed,
-      style: _style(Theme.of(context)),
+      style: _style(context),
       clipBehavior: PressedButtonStyle.clipBehavior,
       child: ButtonLabel(
         label: label,
@@ -46,9 +45,10 @@ class PrimaryActionButton extends StatelessWidget {
       ),
     );
     if (onPressed == null) return button;
+    final look = AppLook.of(context);
     return RaisedSurface(
-      gradient: AppGradients.primaryButton,
-      depth: AppElevation.button,
+      gradient: look.gradients.primaryButton,
+      depth: look.elevation.button,
       borderRadius: borderRadius,
       child: button,
     );
@@ -56,10 +56,10 @@ class PrimaryActionButton extends StatelessWidget {
 
   // Only the enabled fill is set, so a disabled button keeps the plain
   // Material disabled look.
-  ButtonStyle _style(ThemeData theme) => PressedButtonStyle.fill(
-    color: AppSurfaceColors.primaryPressed,
+  ButtonStyle _style(BuildContext context) => PressedButtonStyle.fill(
+    color: AppLook.of(context).surface.primaryPressed,
     borderRadius: borderRadius,
-  ).merge(_ownStyle(theme));
+  ).merge(_ownStyle(Theme.of(context)));
 
   ButtonStyle _ownStyle(ThemeData theme) => FilledButton.styleFrom(
     backgroundColor: AppSurfaceColors.raisedButtonFill,

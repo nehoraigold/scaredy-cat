@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/screen_parts/screen_background.dart';
-import 'package:scaredy_cat/ui/theme/app_gradients.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 
 import 'component_harness.dart';
 
@@ -23,7 +23,7 @@ void main() {
   ) async {
     await pumpComponent(tester, const ScreenBackground(child: Text('Hi')));
 
-    expect(_painted(tester), AppGradients.background);
+    expect(_painted(tester), AppLook.standard.gradients.background);
     expect(find.text('Hi'), findsOneWidget);
   });
 
@@ -55,13 +55,13 @@ void main() {
   ) async {
     await pumpComponent(
       tester,
-      const ScreenBackground(
-        gradient: AppGradients.timerBackground,
-        child: Text('Hi'),
+      ScreenBackground(
+        gradient: AppLook.standard.gradients.timerBackground,
+        child: const Text('Hi'),
       ),
     );
 
-    expect(_painted(tester), AppGradients.timerBackground);
+    expect(_painted(tester), AppLook.standard.gradients.timerBackground);
     expect(find.text('Hi'), findsOneWidget);
   });
 }

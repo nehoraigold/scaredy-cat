@@ -8,8 +8,7 @@ import 'package:scaredy_cat/ui/components/cards/raised_surface.dart';
 import 'package:scaredy_cat/ui/components/playback/step_picker_option.dart';
 import 'package:scaredy_cat/ui/components/playback/step_picker_size.dart';
 import 'package:scaredy_cat/ui/formatting/playback/skip_amount_labels.dart';
-import 'package:scaredy_cat/ui/theme/app_elevation.dart';
-import 'package:scaredy_cat/ui/theme/app_gradients.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/app_radius.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
@@ -66,9 +65,9 @@ class StepPicker extends StatefulWidget {
 class _StepPickerState extends State<StepPicker> {
   // Behind the options rather than around them: it clips its child, and the
   // marked option reaches past its edge.
-  static final _surface = RaisedSurface(
-    gradient: AppGradients.sheet,
-    depth: AppElevation.sheet,
+  static Widget _surface(AppLook look) => RaisedSurface(
+    gradient: look.gradients.sheet,
+    depth: look.elevation.sheet,
     borderRadius: BorderRadius.circular(AppRadius.capsule),
     child: const SizedBox.expand(),
   );
@@ -94,7 +93,7 @@ class _StepPickerState extends State<StepPicker> {
     onDismiss: widget.onClose,
     child: Stack(
       children: [
-        Positioned.fill(child: _surface),
+        Positioned.fill(child: _surface(AppLook.of(context))),
         Padding(
           padding: const EdgeInsets.all(AppSpacing.xs),
           child: PressSlideDetector(onPress: widget.onPress, child: _options()),

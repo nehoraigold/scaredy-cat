@@ -2,7 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/glyphs/glyph_icon.dart';
 import 'package:scaredy_cat/ui/formatting/playback/playback_phase_label.dart';
-import 'package:scaredy_cat/ui/theme/app_timer_colors.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 
 import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
@@ -34,8 +34,8 @@ Future<void> _expectDisabled(
   expect(announced, isEmpty);
   T drawn<T extends Widget>() =>
       tester.widget<T>(find.descendant(of: arrow, matching: find.byType(T)));
-  expect(drawn<GlyphIcon>().color, AppTimerColors.skipDisabled);
-  expect(drawn<Text>().style!.color, AppTimerColors.skipDisabled);
+  expect(drawn<GlyphIcon>().color, AppLook.standard.timer.skipDisabled);
+  expect(drawn<Text>().style!.color, AppLook.standard.timer.skipDisabled);
   expect(
     tester.getSemantics(find.bySemanticsLabel(label)),
     isSemantics(

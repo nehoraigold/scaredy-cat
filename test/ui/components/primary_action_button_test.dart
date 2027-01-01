@@ -4,10 +4,10 @@ import 'package:scaredy_cat/ui/components/buttons/primary_action_button.dart';
 import 'package:scaredy_cat/ui/components/glyphs/app_glyph.dart';
 import 'package:scaredy_cat/ui/components/glyphs/glyph_icon.dart';
 import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/app_radius.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
-import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
 
 import '../find_glyph.dart';
 import '../pressed_fill_probe.dart';
@@ -121,7 +121,7 @@ void main() {
     final press = await tester.startGesture(tester.getCenter(_button));
     await tester.pumpAndSettle();
     final pressed = paintedFillColor(tester, pressedFillIn(_button));
-    expect(pressed, AppSurfaceColors.primaryPressed);
+    expect(pressed, AppLook.standard.surface.primaryPressed);
     expect(pressed.a, greaterThan(0));
     await press.up();
     await tester.pumpAndSettle();

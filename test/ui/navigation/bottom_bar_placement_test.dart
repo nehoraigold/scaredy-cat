@@ -5,7 +5,7 @@ import 'package:scaredy_cat/ui/components/glyphs/app_glyph.dart';
 import 'package:scaredy_cat/ui/navigation/tabs/app_destination.dart';
 import 'package:scaredy_cat/ui/navigation/tabs/glass_tab_bar.dart';
 import 'package:scaredy_cat/ui/navigation/tabs/swipeable_tab_pages.dart';
-import 'package:scaredy_cat/ui/theme/app_gradients.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 
 import '../fake_system_insets.dart';
 
@@ -22,7 +22,7 @@ final _fade = find.byWidgetPredicate(
   (widget) =>
       widget is DecoratedBox &&
       (widget.decoration as BoxDecoration?)?.gradient ==
-          AppGradients.bottomFade,
+          AppLook.standard.gradients.bottomFade,
 );
 
 /// Pumps the shell with [systemInset] at the bottom and returns how far the
@@ -87,7 +87,7 @@ void main() {
   });
 
   test('#200: the fade runs from clear to 78% of the background', () {
-    const fade = AppGradients.bottomFade as LinearGradient;
+    final fade = AppLook.standard.gradients.bottomFade as LinearGradient;
     expect(fade.begin, Alignment.topCenter);
     expect(fade.colors.first, const Color(0x0008060C));
     expect(fade.colors.last, const Color(0xC708060C));

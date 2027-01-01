@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/theme/app_glass_colors.dart';
 import 'package:scaredy_cat/ui/theme/app_glass_typography.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 import 'package:scaredy_cat/ui/theme/app_now_playing_layout.dart';
 
@@ -32,7 +32,7 @@ class NowPlayingTitleBlock extends StatelessWidget {
           label,
           key: ValueKey(label),
           style: AppGlassTypography.nowPlayingLabel.copyWith(
-            color: AppGlassColors.onAccentMuted,
+            color: AppLook.of(context).glass.onAccentMuted,
           ),
         ),
       ),

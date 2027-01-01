@@ -7,7 +7,7 @@ import 'package:scaredy_cat/ui/components/movies/movie_row.dart';
 import 'package:scaredy_cat/ui/components/screen_parts/screen_background.dart';
 import 'package:scaredy_cat/ui/components/status/status_view.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
-import 'package:scaredy_cat/ui/theme/app_gradients.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 
 import '../../fakes/fake_movie_reader.dart';
 import '../../fakes/sample_movies.dart';
@@ -17,10 +17,16 @@ import '../watch_movie.dart';
 final _movie = SampleMovies.haunting;
 
 /// The [ScreenBackground] that is the nearest ancestor of [content].
-ScreenBackground _backgroundOf(WidgetTester tester, Finder content) =>
-    tester.widget<ScreenBackground>(
-      find.ancestor(of: content, matching: find.byType(ScreenBackground)).first,
-    );
+Finder _backgroundOf(Finder content) =>
+    find.ancestor(of: content, matching: find.byType(ScreenBackground)).first;
+
+/// The gradient that [background] paints.
+Gradient? _paintedBy(WidgetTester tester, Finder background) {
+  final box = tester.widget<DecoratedBox>(
+    find.descendant(of: background, matching: find.byType(DecoratedBox)).first,
+  );
+  return (box.decoration as BoxDecoration).gradient;
+}
 
 /// Checks that [screen]'s background paints [gradient], sits outside every
 /// [SafeArea] and reaches the top of the viewport.
@@ -28,7 +34,7 @@ void _expectBackground(WidgetTester tester, Finder screen, Gradient gradient) {
   final background = find
       .descendant(of: screen, matching: find.byType(ScreenBackground))
       .first;
-  expect(tester.widget<ScreenBackground>(background).gradient, gradient);
+  expect(_paintedBy(tester, background), gradient);
   expect(
     find.ancestor(of: background, matching: find.byType(SafeArea)),
     findsNothing,
@@ -61,7 +67,11 @@ void main() {
   ) async {
     await AppHarness(SampleMovies.two).pump(tester);
 
-    _expectBackground(tester, find.byType(AppShell), AppGradients.background);
+    _expectBackground(
+      tester,
+      find.byType(AppShell),
+      AppLook.standard.gradients.background,
+    );
   });
 
   testWidgets('#199 AC-5: the idle Movie screen paints it too', (tester) async {
@@ -70,7 +80,7 @@ void main() {
     _expectBackground(
       tester,
       find.byType(MovieScreen),
-      AppGradients.background,
+      AppLook.standard.gradients.background,
     );
   });
 
@@ -83,7 +93,7 @@ void main() {
     _expectBackground(
       tester,
       find.byType(MovieScreen),
-      AppGradients.timerBackground,
+      AppLook.standard.gradients.timerBackground,
     );
   });
 
@@ -126,10 +136,16 @@ void main() {
       FakeMovieReader.failing(const MovieNetworkFailure()),
     ).pump(tester);
     final error = find.byType(MovieLoadErrorView);
-    expect(_backgroundOf(tester, error).gradient, AppGradients.background);
+    expect(
+      _paintedBy(tester, _backgroundOf(error)),
+      AppLook.standard.gradients.background,
+    );
 
     await AppHarness(const []).pump(tester);
     final empty = find.byType(StatusView);
-    expect(_backgroundOf(tester, empty).gradient, AppGradients.background);
+    expect(
+      _paintedBy(tester, _backgroundOf(empty)),
+      AppLook.standard.gradients.background,
+    );
   });
 }

@@ -3,6 +3,7 @@ import 'package:scaredy_cat/domain/playback/scare_mark.dart';
 import 'package:scaredy_cat/ui/components/timer/progress_step.dart';
 import 'package:scaredy_cat/ui/components/timer/ring_geometry.dart';
 import 'package:scaredy_cat/ui/components/timer/timer_ring_painter.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 import 'package:scaredy_cat/ui/theme/app_timer_layout.dart';
@@ -88,16 +89,18 @@ class TimerRing extends StatelessWidget {
     child: TweenAnimationBuilder(
       tween: Tween<double>(end: isHeld ? 1 : 0),
       duration: AppMotion.duration(context, AppMotion.quick),
-      builder: (_, haloOpacity, _) =>
-          CustomPaint(painter: _painter(haloOpacity)),
+      builder: (context, haloOpacity, _) =>
+          CustomPaint(painter: _painter(AppLook.of(context), haloOpacity)),
     ),
   );
 
-  TimerRingPainter _painter(double haloOpacity) => TimerRingPainter(
-    progress: progress,
-    isImminent: isImminent,
-    geometry: canDrag ? RingGeometry.timerWithKnob : RingGeometry.timer,
-    marks: marks,
-    haloOpacity: haloOpacity,
-  );
+  TimerRingPainter _painter(AppLook look, double haloOpacity) =>
+      TimerRingPainter(
+        progress: progress,
+        isImminent: isImminent,
+        look: look,
+        geometry: canDrag ? RingGeometry.timerWithKnob : RingGeometry.timer,
+        marks: marks,
+        haloOpacity: haloOpacity,
+      );
 }

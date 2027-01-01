@@ -48,12 +48,44 @@ const _allowedLines = [
   'minHeight: AppSizes.actionButton,',
   'width: double.infinity,',
   'color: Theme.of(context).colorScheme.primary,',
-  'colorScheme: AppColorScheme.dark,',
   'final ColorScheme scheme = theme.colorScheme;',
   "static const message = 'Loading movies...';",
   'fontFamily: theme.textTheme.bodyLarge?.fontFamily,',
-  'gradient: AppGradients.primaryButton,',
+  'gradient: AppLook.of(context).gradients.primaryButton,',
   'final Gradient gradient;',
+];
+
+/// With no widget import, so the color rules don't depend on one.
+const _checkedEverywhere = [
+  'composition_root/a.dart',
+  'application/a.dart',
+  'ui/formatting/a.dart',
+];
+
+const _bypassLines = [
+  'color: Colors.red,',
+  'color: AppColors.accent,',
+  'const AppPalette(accent: a);',
+  'colorScheme: AppColorScheme.from(palette),',
+  'color: AppLook.standard.surface.hairline,',
+  'final look = AppLook(palette);',
+  'final colors = AppSurfaceColors(palette);',
+  'final colors = AppGlassColors(palette);',
+  'final colors = AppTimerColors(palette);',
+  'final gradients = AppGradients(palette);',
+  'final elevation = AppElevation(palette);',
+  'color: const Color(0xFF9042F5),',
+  'color: Color.fromARGB(255, r, g, b),',
+  'boxShadow: [BoxShadow(color: color)],',
+  'gradient: LinearGradient(colors: [a, b]),',
+];
+
+const _lookLines = [
+  'color: AppLook.of(context).surface.hairline,',
+  'backgroundColor: AppSurfaceColors.sheetFill,',
+  'shader: AppGradients.endFade(opaqueUntil: a, clearFrom: b),',
+  'shape.shift(AppElevation.highlightOffset);',
+  'theme: AppTheme.build(),',
 ];
 
 void main() {
@@ -99,17 +131,33 @@ void main() {
       'lib/ui/components/a.dart:2: $line',
     ]);
     expect(problemsOf('ui/theme/app_color_scheme.dart', line), isEmpty);
-    expect(
-      problemsOf('ui/a.dart', 'colorScheme: AppColorScheme.dark,'),
-      isEmpty,
-    );
   });
 
-  test('AC-3b: literals outside lib/ui/ are not checked', () {
+  test('AC-3b: sizes outside lib/ui/ are not checked', () {
     const source = 'const delay = Duration(seconds: 5);\nconst _max = 3;';
 
     expect(problemsOf('application/a.dart', source), isEmpty);
     expect(problemsOf('data/a.dart', 'width: 300,'), isEmpty);
+  });
+
+  test('#541 AC-15: a color that bypasses the look is reported in every '
+      'lib/ file outside lib/ui/theme/', () {
+    for (final line in _bypassLines) {
+      for (final libPath in _checkedEverywhere) {
+        expect(_check.problemsIn([planted(libPath, line)]), [
+          'lib/$libPath:1: $line',
+        ], reason: '$line in $libPath');
+      }
+      expect(problemsOf('ui/theme/a.dart', line), isEmpty, reason: line);
+    }
+  });
+
+  test('#541 AC-15: reading the look and its constants passes', () {
+    for (final line in _lookLines) {
+      for (final libPath in _checkedEverywhere) {
+        expect(problemsOf(libPath, line), isEmpty, reason: line);
+      }
+    }
   });
 
   test('E-2: no files and an empty lib/ui/ give no problems', () {

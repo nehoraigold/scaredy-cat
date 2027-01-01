@@ -4,8 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/timer/timer_ring.dart';
 import 'package:scaredy_cat/ui/components/timer/timer_ring_painter.dart';
-import 'package:scaredy_cat/ui/theme/app_gradients.dart';
-import 'package:scaredy_cat/ui/theme/app_timer_colors.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 
 import 'component_harness.dart';
 
@@ -42,7 +41,7 @@ PaintPattern _track({double scale = 1}) => paints
     radius: 163 * scale,
     strokeWidth: 12 * scale,
     style: PaintingStyle.stroke,
-    color: AppTimerColors.track,
+    color: AppLook.standard.timer.track,
   );
 
 PaintPattern _arc(double progress) => _track()
@@ -96,6 +95,7 @@ void main() {
       final dot = TimerRingPainter(
         progress: progress,
         isImminent: false,
+        look: AppLook.standard,
       ).dotCenter(_circle);
       expect(dot.dx, closeTo(x, 0.1), reason: '$progress');
       expect(dot.dy, closeTo(y, 0.1), reason: '$progress');
@@ -108,22 +108,23 @@ void main() {
     await _pumpRing(tester, 0.325);
     expect(
       _painted,
-      _arc(0.325)..circle(radius: 10, color: AppTimerColors.dot),
+      _arc(0.325)..circle(radius: 10, color: AppLook.standard.timer.dot),
     );
 
     await _pumpRing(tester, 0.325, isImminent: true);
     expect(
       _painted,
-      _arc(0.325)..circle(radius: 10, color: AppTimerColors.dotImminent),
+      _arc(0.325)
+        ..circle(radius: 10, color: AppLook.standard.timer.dotImminent),
     );
-    expect(AppTimerColors.dot, const Color(0xFFFFC857));
-    expect(AppTimerColors.dotImminent, const Color(0xFFD4B5F7));
-    expect(AppTimerColors.track, const Color(0xFF2A1D3B));
+    expect(AppLook.standard.timer.dot, const Color(0xFFFFC857));
+    expect(AppLook.standard.timer.dotImminent, const Color(0xFFD4B5F7));
+    expect(AppLook.standard.timer.track, const Color(0xFF2A1D3B));
   });
 
   test('AC-6: the arc gradient runs #9D51FA to #7C32EF, top-left to '
       'bottom-right of the turned canvas', () {
-    const gradient = AppGradients.timerRing as LinearGradient;
+    final gradient = AppLook.standard.gradients.timerRing as LinearGradient;
 
     expect(gradient.colors, const [Color(0xFF9D51FA), Color(0xFF7C32EF)]);
     expect(gradient.begin, Alignment.topLeft);
@@ -141,7 +142,11 @@ void main() {
 
   test('AC-8: it repaints only when progress or imminence changes', () {
     TimerRingPainter ring(double progress, {bool isImminent = false}) =>
-        TimerRingPainter(progress: progress, isImminent: isImminent);
+        TimerRingPainter(
+          progress: progress,
+          isImminent: isImminent,
+          look: AppLook.standard,
+        );
 
     expect(ring(0.5).shouldRepaint(ring(0.5)), isFalse);
     expect(ring(0.5).shouldRepaint(ring(0.6)), isTrue);

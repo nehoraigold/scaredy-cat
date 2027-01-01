@@ -1,9 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
-/// The palette. This file is the only home of its values: `docs/DESIGN.md`
-/// describes the token classes only. Widgets don't read it directly: they
-/// get colors through [ColorScheme], which `AppColorScheme` builds from it,
-/// and gradients through `AppGradients`.
+/// The raw values of today's look. This file is their only home:
+/// `docs/DESIGN.md` describes the token classes only. Only `AppPalette` reads
+/// it, for its defaults: widgets get every color through `AppLook`.
 abstract final class AppColors {
   /// The native launch splash (`tool/splash/`) repeats this value, because
   /// native files can't read Dart; a test fails until both change together.
@@ -26,8 +25,6 @@ abstract final class AppColors {
 
   /// The one orange: the dot at the tip of the timer ring.
   static const Color timerDot = Color(0xFFFFC857);
-
-  static const Color ringTrack = outline;
 
   /// Round the timer's dot while it's held: [textPrimary] at 20%.
   static const Color knobHalo = Color(0x33FFFFFF);

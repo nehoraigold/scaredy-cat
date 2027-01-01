@@ -2,8 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/cards/raised_surface.dart';
 import 'package:scaredy_cat/ui/components/playback/switch_movie_sheet.dart';
-import 'package:scaredy_cat/ui/theme/app_elevation.dart';
-import 'package:scaredy_cat/ui/theme/app_gradients.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
 
 import 'component_harness.dart';
@@ -42,12 +41,12 @@ void main() {
     expect(rect.bottom, _phone.height - 8);
     final raised = tester.widget<RaisedSurface>(_surface);
     expect(raised.borderRadius, BorderRadius.circular(38));
-    expect(raised.gradient, AppGradients.sheet);
-    expect(raised.depth, AppElevation.sheet);
+    expect(raised.gradient, AppLook.standard.gradients.sheet);
+    expect(raised.depth, AppLook.standard.elevation.sheet);
     final barriers = tester.widgetList<ModalBarrier>(find.byType(ModalBarrier));
     expect(barriers.map((barrier) => barrier.color), [
       null,
-      AppSurfaceColors.scrim,
+      AppLook.standard.surface.scrim,
     ]);
     final sheet = tester.widget<BottomSheet>(find.byType(BottomSheet));
     expect(sheet.shape, isNull);

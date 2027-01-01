@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 import 'package:scaredy_cat/ui/theme/app_radius.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
@@ -18,7 +19,9 @@ class SettingsSwitch extends StatelessWidget {
     final duration = AppMotion.duration(context, AppMotion.quick);
     return Semantics(
       toggled: value,
+      // Keyed so that a new look shows at once instead of fading in.
       child: AnimatedContainer(
+        key: ObjectKey(AppLook.of(context)),
         duration: duration,
         curve: AppMotion.standard,
         width: AppSizes.switchTrack.width,

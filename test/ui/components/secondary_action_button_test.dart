@@ -5,9 +5,9 @@ import 'package:scaredy_cat/ui/components/buttons/secondary_action_size.dart';
 import 'package:scaredy_cat/ui/components/glyphs/app_glyph.dart';
 import 'package:scaredy_cat/ui/components/glyphs/glyph_icon.dart';
 import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/app_radius.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
-import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
 
 import '../find_glyph.dart';
 import 'component_harness.dart';
@@ -158,8 +158,11 @@ void main() {
     expect(tester.getSize(_button).width, phoneWidth);
     expect(tester.getSize(_button).height, AppSizes.actionButton);
     expect(AppSizes.actionButton, 58);
-    expect(style.backgroundColor?.resolve({}), AppSurfaceColors.secondaryFill);
-    expect(side?.color, AppSurfaceColors.secondaryEdge);
+    expect(
+      style.backgroundColor?.resolve({}),
+      AppLook.standard.surface.secondaryFill,
+    );
+    expect(side?.color, AppLook.standard.surface.secondaryEdge);
     expect(side?.width, 1);
     expect(style.foregroundColor?.resolve({}), scheme.onSurface);
     expect(

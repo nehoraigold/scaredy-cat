@@ -1,12 +1,16 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/theme/app_color_scheme.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/app_typography.dart';
 
 /// The app's [ThemeData], in one place so the app and golden tests share it.
 abstract final class AppTheme {
-  static ThemeData build() => ThemeData(
+  /// The theme of [look], or of [AppLook.standard] when it's null.
+  static ThemeData build({AppLook? look}) => _themeOf(look ?? AppLook.standard);
+
+  static ThemeData _themeOf(AppLook look) => ThemeData(
     useMaterial3: true,
-    colorScheme: AppColorScheme.dark,
+    colorScheme: look.colorScheme,
+    extensions: [look],
     textTheme: AppTypography.textTheme,
     filledButtonTheme: const FilledButtonThemeData(style: _silent),
     elevatedButtonTheme: const ElevatedButtonThemeData(style: _silent),
@@ -19,5 +23,11 @@ abstract final class AppTheme {
 
   // Android's tap feedback is a click sound and its long-press feedback is
   // the same buzz as a scare alert; the app must stay silent in a theater.
-  static const _silent = ButtonStyle(enableFeedback: false);
+  //
+  // With no animation, a button's label and edge take a new look's colors at
+  // once instead of fading to them.
+  static const _silent = ButtonStyle(
+    enableFeedback: false,
+    animationDuration: Duration.zero,
+  );
 }
