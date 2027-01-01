@@ -27,6 +27,8 @@ class PlatformHapticDevice implements HapticDevice {
 
   @override
   void vibrate() => unawaited(
-    HapticFeedback.vibrate().catchError(reportHapticFailure('vibrating')),
+    HapticFeedback.vibrate().catchError(
+      reportHapticFailure('vibrating', isWarningFailure: true),
+    ),
   );
 }
