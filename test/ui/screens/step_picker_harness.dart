@@ -16,6 +16,10 @@ import 'skip_arrows_harness.dart';
 
 final stepPicker = find.byType(StepPicker);
 
+/// How big the whole picker is on a short screen, and on any other.
+const compactPicker = Size(56, 152);
+const regularPicker = Size(72, 200);
+
 /// Each arrow with its name, as `(name, arrow)`.
 final skipArrows = [('back', skipBack), ('forward', skipForward)];
 

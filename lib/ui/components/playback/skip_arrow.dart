@@ -13,10 +13,13 @@ class SkipArrow extends StatelessWidget {
     : _glyph = AppTimerLayout.skipGlyph,
       _amountStyle = AppTimerTypography.skipAmount;
 
-  /// Smaller, in the `StepPicker`.
-  const SkipArrow.option(this.offset, {required this.color, super.key})
-    : _glyph = AppTimerLayout.skipOptionGlyph,
-      _amountStyle = AppTimerTypography.skipOptionAmount;
+  /// Smaller, in the `StepPicker`, which picks the arrow's size.
+  const SkipArrow.option(
+    this.offset, {
+    required this._glyph,
+    required this.color,
+    super.key,
+  }) : _amountStyle = AppTimerTypography.skipOptionAmount;
 
   final Duration offset;
   final Color color;

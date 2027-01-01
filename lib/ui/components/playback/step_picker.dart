@@ -4,6 +4,7 @@ import 'package:scaredy_cat/domain/playback/skip_amount.dart';
 import 'package:scaredy_cat/domain/playback/skip_direction.dart';
 import 'package:scaredy_cat/ui/components/cards/raised_surface.dart';
 import 'package:scaredy_cat/ui/components/playback/step_picker_option.dart';
+import 'package:scaredy_cat/ui/components/playback/step_picker_size.dart';
 import 'package:scaredy_cat/ui/formatting/playback/skip_amount_labels.dart';
 import 'package:scaredy_cat/ui/theme/app_elevation.dart';
 import 'package:scaredy_cat/ui/theme/app_gradients.dart';
@@ -17,6 +18,7 @@ class StepPicker extends StatefulWidget {
   const StepPicker({
     required this.direction,
     required this.selected,
+    required this.size,
     required this.onPicked,
     required this.onClose,
     super.key,
@@ -24,6 +26,7 @@ class StepPicker extends StatefulWidget {
 
   final SkipDirection direction;
   final SkipAmount selected;
+  final StepPickerSize size;
 
   /// Never called for [selected].
   final ValueChanged<SkipAmount> onPicked;
@@ -79,6 +82,7 @@ class _StepPickerState extends State<StepPicker> {
       offset: widget.direction.offsetOf(amount),
       label: SkipAmountLabels.option(amount),
       isSelected: isSelected,
+      size: widget.size,
       onTap: isSelected ? widget.onClose : () => widget.onPicked(amount),
     );
   }

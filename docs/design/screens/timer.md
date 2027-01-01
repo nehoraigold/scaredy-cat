@@ -67,6 +67,8 @@ Part of the [design system](../../DESIGN.md), which has the rules for every scre
   Picking 5, 15 or 30 sets only that arrow, closes the picker and announces "Back button skips 15 seconds", with no haptic and without moving the timer.
   Each arrow keeps its number for every movie and after the app restarts; a number that is missing or can't be read is 5, and one that can't be saved applies until the app closes, with no message.
   The picker overlays the screen, so nothing moves; it covers part of the ring and the start of the description.
+  It stays clear of the countdown's digits, which is why it's compact on a short screen: its top is never above the line they stand on.
+  Under 544 dp inside the safe areas, such as 320×568 with both a status and a navigation bar, it can still cover a little of them under a 2-line title.
   It fades and rises in over `quick`, and only fades out.
   While it's open the timer keeps running and warnings still vibrate.
   It closes without a change on a tap on the current number or anywhere else, which does nothing else, except "<", which leaves the timer in one tap.
