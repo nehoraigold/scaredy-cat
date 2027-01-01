@@ -102,12 +102,10 @@ abstract final class AppSpacing {
   /// In a jump scare row: between its glyphs and texts.
   static const double scareRowGap = 14;
 
-  /// On Ready: above, beside and below the instruction, and between the
-  /// status cards.
+  /// Above, beside and below the instruction at the top of the warning test.
   static const double instructionTop = 16;
   static const double instructionInset = 4;
   static const double instructionBottom = 20;
-  static const double readyStackGap = 14;
 
   /// In a status card: inside its edge, between its glyph and text and
   /// between its message and action.

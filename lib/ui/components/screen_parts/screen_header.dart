@@ -18,7 +18,6 @@ class ScreenHeader extends StatelessWidget {
     this.details = const <MovieDetailLine>[],
     this.belowDetails,
     this.maxLines,
-    this.sharedTag,
     this.trailing,
     this.wrapTitle,
     this.wrapBack,
@@ -35,12 +34,8 @@ class ScreenHeader extends StatelessWidget {
   /// Null lets the title wrap freely. Otherwise it ellipsizes.
   final int? maxLines;
 
-  /// When set, the back button and title stay still across a push to or
-  /// from another route whose header has the same tag. Null shares nothing.
-  final Object? sharedTag;
-
   /// Shown after the title, at the row's end; it fades in and out as it
-  /// comes and goes. It is never shared by [sharedTag].
+  /// comes and goes.
   final Widget? trailing;
 
   /// Wraps the title, for example in a mask. Null shows it as is.
@@ -60,17 +55,13 @@ class ScreenHeader extends StatelessWidget {
   Widget build(BuildContext context) => Row(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      _shared(_HeaderPart.back, _backButton(context)),
+      _backButton(context),
       const SizedBox(width: AppSpacing.headerGap),
       Expanded(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            _shared(_HeaderPart.title, _title(context)),
-            ..._details(),
-            ?belowDetails,
-          ],
+          children: [_title(context), ..._details(), ?belowDetails],
         ),
       ),
       _trailing(),
@@ -86,14 +77,6 @@ class ScreenHeader extends StatelessWidget {
           ? const SizedBox.shrink()
           : Padding(padding: _trailingGap, child: trailing),
     );
-  }
-
-  // One copy flies on top, still and opaque, while the rest of the incoming
-  // screen slides and fades; it also follows the iOS back swipe.
-  Widget _shared(_HeaderPart part, Widget child) {
-    final tag = sharedTag;
-    if (tag == null) return child;
-    return Hero(tag: (tag, part), transitionOnUserGestures: true, child: child);
   }
 
   Widget _backButton(BuildContext context) {
@@ -141,5 +124,3 @@ class ScreenHeader extends StatelessWidget {
     ],
   ];
 }
-
-enum _HeaderPart { back, title }

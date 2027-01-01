@@ -118,10 +118,11 @@ abstract final class AppContentTypography {
     letterSpacing: 0,
   );
 
-  /// A text-weight action's label, such as Ready's "Not now".
+  /// A text-weight action's label, such as "Not now".
   static final textAction = scareMeta.copyWith(fontWeight: FontWeight.w600);
 
-  /// Ready's instruction under its header: the same type as [sheetBody].
+  /// The warning test's instruction under its header: the same type as
+  /// [sheetBody].
   static const TextStyle instruction = sheetBody;
 
   /// A status card's message.

@@ -8,7 +8,6 @@ class ScreenSlideTransition extends StatelessWidget {
   const ScreenSlideTransition({
     required this.animation,
     required this.isTracking,
-    required this.slidesOut,
     required this.child,
     super.key,
   });
@@ -21,9 +20,6 @@ class ScreenSlideTransition extends StatelessWidget {
   /// linearly instead of easing.
   final bool isTracking;
 
-  /// False when the screen hands over to the one below: leaving only fades.
-  final bool slidesOut;
-
   final Widget child;
 
   @override
@@ -32,9 +28,8 @@ class ScreenSlideTransition extends StatelessWidget {
     final opacity = isTracking
         ? animation.value
         : FadeProgress.opacity(animation.value, isLeaving: isLeaving);
-    final slides = slidesOut || !isLeaving;
     return Transform.translate(
-      offset: Offset(slides ? _offset(context, opacity) : 0, 0),
+      offset: Offset(_offset(context, opacity), 0),
       child: Opacity(
         opacity: opacity,
         alwaysIncludeSemantics: true,

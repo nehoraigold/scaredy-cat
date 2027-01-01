@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/domain/movies/movie.dart';
 import 'package:scaredy_cat/ui/components/playback/now_playing_bar.dart';
 import 'package:scaredy_cat/ui/components/screen_parts/screen_background.dart';
 import 'package:scaredy_cat/ui/components/scrolling/bottom_fade.dart';
@@ -11,13 +12,15 @@ import 'package:scaredy_cat/ui/navigation/bottom_bar/now_playing_slot.dart';
 /// bottom. The default fade is the fixed [BottomFade].
 class NowPlayingScreenFrame extends StatelessWidget {
   const NowPlayingScreenFrame({required this.builder, super.key})
-    : _fadeFollowsScroll = false;
+    : ownMovie = null,
+      _fadeFollowsScroll = false;
 
   /// Lays the content under a fade that follows how much of it is still
   /// below the screen ([ScrollAwareBottomFade]), as on Movie. The content
   /// must be a single scroll view, whose scroll notifications drive the fade.
   const NowPlayingScreenFrame.scrollAwareFade({
     required this.builder,
+    this.ownMovie,
     super.key,
   }) : _fadeFollowsScroll = true;
 
@@ -26,6 +29,9 @@ class NowPlayingScreenFrame extends StatelessWidget {
   /// counts the now-playing bar in the inset; the screen's own doesn't.
   final WidgetBuilder builder;
 
+  /// See [NowPlayingSlot.ownMovie].
+  final Movie? ownMovie;
+
   final bool _fadeFollowsScroll;
 
   @override
@@ -33,8 +39,8 @@ class NowPlayingScreenFrame extends StatelessWidget {
     extendBody: true,
     body: ScreenBackground(child: _content()),
     // There is no tab bar, so the now-playing bar sits where it would.
-    bottomNavigationBar: const FloatingBottomBar(
-      child: NowPlayingSlot(gapBelow: NowPlayingBar.noGap),
+    bottomNavigationBar: FloatingBottomBar(
+      child: NowPlayingSlot(gapBelow: NowPlayingBar.noGap, ownMovie: ownMovie),
     ),
   );
 

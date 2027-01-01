@@ -7,8 +7,8 @@ import 'package:scaredy_cat/ui/components/status/status_card.dart';
 import 'package:scaredy_cat/ui/components/status/status_message.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
-/// Ready's one-time offer to test background warnings: the only place that
-/// knows its words.
+/// The one-time offer to test background warnings: the only place that knows
+/// its words.
 class WarningTestOfferCard extends StatelessWidget {
   const WarningTestOfferCard({
     required this.onTest,

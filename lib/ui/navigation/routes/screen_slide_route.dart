@@ -20,27 +20,14 @@ class ScreenSlideRoute<T> extends PageRoute<T> {
   /// still slides out.
   final bool cutsIn;
 
-  bool _slidesOut = true;
-
-  /// Pops [context]'s route by fading only, for a screen that hands over to
-  /// the one below it (Ready → timer). Plain [Navigator.pop] for other
-  /// routes.
-  static void popInPlace(BuildContext context) {
-    final route = ModalRoute.of(context);
-    if (route is ScreenSlideRoute) route._slidesOut = false;
-    Navigator.of(context).pop();
-  }
-
   @override
   Duration get transitionDuration => cutsIn
       ? Duration.zero
       : AppMotion.duration(navigator!.context, AppMotion.screenEnter);
 
   @override
-  Duration get reverseTransitionDuration => AppMotion.duration(
-    navigator!.context,
-    _slidesOut ? AppMotion.screenExit : AppMotion.fade,
-  );
+  Duration get reverseTransitionDuration =>
+      AppMotion.duration(navigator!.context, AppMotion.screenExit);
 
   // The controller reads the durations once, when the route is installed, so
   // they are read again here: a reduce-motion change since then applies to
@@ -90,7 +77,6 @@ class ScreenSlideRoute<T> extends PageRoute<T> {
   ) => ScreenSlideTransition(
     animation: animation,
     isTracking: popGestureInProgress,
-    slidesOut: _slidesOut,
     child: EdgeSwipeBack(route: this, child: child),
   );
 

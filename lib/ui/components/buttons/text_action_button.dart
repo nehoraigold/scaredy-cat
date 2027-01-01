@@ -2,8 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 
-/// A full-width, text-weight action with no fill or edge, such as Ready's
-/// "Not now": a lilac label, centered.
+/// A full-width, text-weight action with no fill or edge, such as the warning
+/// test offer's "Not now": a lilac label, centered.
 ///
 /// The height is a minimum, so large text grows the button instead of
 /// clipping the label. It stays silent through the theme's button style.

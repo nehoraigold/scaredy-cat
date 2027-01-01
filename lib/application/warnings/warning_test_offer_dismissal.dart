@@ -1,8 +1,8 @@
 import 'package:scaredy_cat/application/settings/preference_format.dart';
 import 'package:scaredy_cat/application/settings/stored_choice.dart';
 
-/// Whether the viewer tapped "Not now" on Ready's offer to test background
-/// warnings.
+/// Whether the viewer tapped "Not now" on the Movie page's offer to test
+/// background warnings.
 final class WarningTestOfferDismissal extends StoredChoice<bool> {
   WarningTestOfferDismissal(super.store)
     : super(key: key, format: PreferenceFormat.onOff);
