@@ -1,4 +1,4 @@
-import 'package:flutter/semantics.dart';
+import 'package:flutter/rendering.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/domain/playback/skip_amount.dart';
 import 'package:scaredy_cat/domain/playback/skip_direction.dart';
@@ -18,6 +18,7 @@ class StepPicker extends StatefulWidget {
   const StepPicker({
     required this.direction,
     required this.selected,
+    required this.marked,
     required this.size,
     required this.onPicked,
     required this.onClose,
@@ -26,20 +27,43 @@ class StepPicker extends StatefulWidget {
 
   final SkipDirection direction;
   final SkipAmount selected;
+
+  /// The option under a sliding finger, drawn bigger and over the others.
+  final SkipAmount? marked;
   final StepPickerSize size;
 
-  /// Never called for [selected].
+  /// Also called for [selected].
   final ValueChanged<SkipAmount> onPicked;
 
-  /// Called for [selected], and when a screen reader dismisses the picker.
+  /// Called when a screen reader dismisses the picker.
   final VoidCallback onClose;
+
+  /// The option that a tap at [globalPosition] would pick, in the picker
+  /// somewhere inside [area].
+  static SkipAmount? amountAt(RenderBox area, Offset globalPosition) {
+    final hits = BoxHitTestResult();
+    area.hitTest(hits, position: area.globalToLocal(globalPosition));
+    return hits.path
+        .map((hit) => hit.target)
+        .whereType<RenderMetaData>()
+        .map((target) => target.metaData)
+        .whereType<SkipAmount>()
+        .firstOrNull;
+  }
 
   @override
   State<StepPicker> createState() => _StepPickerState();
 }
 
 class _StepPickerState extends State<StepPicker> {
-  static final _capsule = BorderRadius.circular(AppRadius.capsule);
+  // Behind the options rather than around them: it clips its child, and the
+  // marked option reaches past its edge.
+  static final _surface = RaisedSurface(
+    gradient: AppGradients.sheet,
+    depth: AppElevation.sheet,
+    borderRadius: BorderRadius.circular(AppRadius.capsule),
+    child: const SizedBox.expand(),
+  );
 
   @override
   void initState() {
@@ -60,30 +84,48 @@ class _StepPickerState extends State<StepPicker> {
     role: SemanticsRole.radioGroup,
     label: SkipAmountLabels.choice(widget.direction),
     onDismiss: widget.onClose,
-    child: RaisedSurface(
-      gradient: AppGradients.sheet,
-      depth: AppElevation.sheet,
-      borderRadius: _capsule,
-      child: Padding(
-        padding: const EdgeInsets.all(AppSpacing.xs),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            for (final amount in SkipAmount.values.reversed) _option(amount),
-          ],
+    child: Stack(
+      children: [
+        Positioned.fill(child: _surface),
+        Padding(
+          padding: const EdgeInsets.all(AppSpacing.xs),
+          child: _options(),
         ),
-      ),
+      ],
     ),
   );
 
-  Widget _option(SkipAmount amount) {
-    final isSelected = amount == widget.selected;
-    return StepPickerOption(
-      offset: widget.direction.offsetOf(amount),
-      label: SkipAmountLabels.option(amount),
-      isSelected: isSelected,
-      size: widget.size,
-      onTap: isSelected ? widget.onClose : () => widget.onPicked(amount),
+  Widget _options() {
+    final option = widget.size.option;
+    return SizedBox(
+      width: option,
+      height: option * SkipAmount.values.length,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          for (final amount in _paintOrder)
+            Positioned(
+              key: ValueKey(amount),
+              bottom: option * amount.index,
+              child: MetaData(metaData: amount, child: _option(amount)),
+            ),
+        ],
+      ),
     );
   }
+
+  /// The marked option last, so it's drawn over both neighbors.
+  List<SkipAmount> get _paintOrder => [
+    ...SkipAmount.values.where((amount) => amount != widget.marked),
+    ?widget.marked,
+  ];
+
+  Widget _option(SkipAmount amount) => StepPickerOption(
+    offset: widget.direction.offsetOf(amount),
+    label: SkipAmountLabels.option(amount),
+    isSelected: amount == widget.selected,
+    isMarked: amount == widget.marked,
+    size: widget.size,
+    onTap: () => widget.onPicked(amount),
+  );
 }

@@ -3,8 +3,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
 /// Motion tokens. Motion is short, quiet and never decorative: opacity and
-/// small position shifts only, with no bounce. Widgets get every duration
-/// through [duration], so reduced motion drops them all in one place.
+/// small position shifts only, with no bounce, except where `docs/DESIGN.md`
+/// says so. Widgets get every duration through [duration], so reduced motion
+/// drops them all in one place.
 abstract final class AppMotion {
   /// Content swaps, cards and bars appearing, and things leaving.
   static const Duration fade = Duration(milliseconds: 150);

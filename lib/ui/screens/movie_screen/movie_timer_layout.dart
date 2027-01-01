@@ -7,6 +7,7 @@ import 'package:scaredy_cat/application/playback/playback_drag_controller.dart';
 import 'package:scaredy_cat/application/playback/playback_status.dart';
 import 'package:scaredy_cat/domain/playback/skip_direction.dart';
 import 'package:scaredy_cat/domain/spoilers/timer_visibility.dart';
+import 'package:scaredy_cat/ui/components/buttons/hold_slide.dart';
 import 'package:scaredy_cat/ui/components/buttons/primary_action_button.dart';
 import 'package:scaredy_cat/ui/components/motion/fade_switcher.dart';
 import 'package:scaredy_cat/ui/components/playback/end_movie_sheet.dart';
@@ -88,7 +89,7 @@ class MovieTimerLayout extends StatelessWidget {
   /// the skip arrows.
   Widget _bottomBlock(
     BuildContext context,
-    ValueChanged<SkipDirection> changeSkip,
+    HoldSlide? Function(SkipDirection) changeSkip,
   ) {
     if (_isFinished) {
       return PrimaryActionButton(

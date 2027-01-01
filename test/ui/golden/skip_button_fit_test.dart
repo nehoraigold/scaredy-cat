@@ -15,7 +15,11 @@ void main() {
           'inside the arrow', (tester) async {
         await pumpComponent(
           tester,
-          SkipButton(offset: seconds(-number), onPressed: () {}, onHold: () {}),
+          SkipButton(
+            offset: seconds(-number),
+            onPressed: () {},
+            onHold: () => null,
+          ),
           textScale: textScale,
         );
 

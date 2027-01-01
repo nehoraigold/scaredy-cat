@@ -43,13 +43,17 @@ Part of the [design system](../DESIGN.md), which has the rules for every screen.
   Arrow and number are white (`onSurface`), or `AppTimerColors.skipDisabled` when disabled.
   `SkipHintDots`, three `skipHintDot` dots in `onSurfaceVariant`, `xs` apart, sit centered `xs` above the target's bottom edge and mark it as holdable; they never dim or animate, and don't move the arrow.
   Pressed, a `surfaceHigh` circle the size of the target fades in over `quick`, `kPressTimeout` (100 ms) into the press, because a tap and a hold share the target; a disabled one shows none.
-  A long press calls `onHold`, also while a tap is disabled.
+  A long press calls `onHold`, also while a tap is disabled, and the `HoldSlide` it returns then follows that finger until it lifts.
   Screen readers hear one button, such as "Back 5 seconds" or "Forward 5 seconds", with the long-press hint "change skip amount" and an action of the same name, because iOS ignores the hint; a disabled one keeps both.
 - `StepPicker`: chooses the seconds in one `SkipButton`, floating `sm` above it and centered on it.
   A `capsule` `RaisedSurface` with the `sheet` gradient and `AppElevation.sheet`, `xs` inside its edge, holds three round `skipOption` options: 30, 15 and 5 from top to bottom, so the smallest is nearest the thumb.
   Each option is the button's `SkipArrow` at `skipOptionGlyph` with its number in `skipOptionAmount`, and no dots; the current one is `onPrimary` on a `primary` circle, the others `onSurface`.
   Its `StepPickerSize` is compact when the height inside the safe areas is under `compactPickerHeight`, at any width or text size: `compactSkipOption` options with `compactSkipOptionGlyph` arrows, and nothing else changes.
   Pressed, a `rowPressed` circle fades in over `quick`.
+  Marked, under a sliding finger, an option also grows by `skipOptionGrowth` with a `secondary` ring, `skipOptionRing` wide before it grows, just outside its circle.
+  It's opaque (the `sheet` gradient, or `primary` for the current one), drawn over its neighbors and past the capsule's edge, and nothing else moves.
+  Growing, shrinking, the ring and the fill run together over `quick` with `standard`, continue from the current size when the finger turns back, and cut under reduce-motion.
+  The marked option stays marked while the picker leaves, and screen readers don't hear the mark.
   Screen readers hear a radio group, "Skip back by" or "Skip forward by", with "30 seconds", "15 seconds" and "5 seconds" and the current one checked; it takes focus when it opens and has a dismiss action.
 - `GlassCapsuleLabel`: one line of `capsuleLabel` in white that scales down rather than grow past its room, used by `EndMovieMenuButton`.
 - `EndMovieMenuButton`: the timer header's menu.

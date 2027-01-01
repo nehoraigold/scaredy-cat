@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/buttons/pressed_fill.dart';
 import 'package:scaredy_cat/ui/components/buttons/silent_tap_target.dart';
 import 'package:scaredy_cat/ui/components/playback/skip_arrow.dart';
+import 'package:scaredy_cat/ui/components/playback/step_option_marker.dart';
 import 'package:scaredy_cat/ui/components/playback/step_picker_size.dart';
 import 'package:scaredy_cat/ui/theme/app_radius.dart';
 import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
@@ -15,6 +16,7 @@ class StepPickerOption extends StatelessWidget {
     required this.isSelected,
     required this.size,
     required this.onTap,
+    this.isMarked = false,
     super.key,
   });
 
@@ -24,8 +26,12 @@ class StepPickerOption extends StatelessWidget {
   final StepPickerSize size;
   final VoidCallback onTap;
 
+  /// Whether a sliding finger is over it. Only drawn, never announced.
+  final bool isMarked;
+
   static final _round = BorderRadius.circular(AppRadius.capsule);
 
+  // The marker is inside the target, so the target doesn't grow.
   @override
   Widget build(BuildContext context) => Semantics(
     container: true,
@@ -38,11 +44,14 @@ class StepPickerOption extends StatelessWidget {
     child: SilentTapTarget(
       onTap: onTap,
       borderRadius: _round,
-      builder: _circle,
+      builder: (context, isPressed) => StepOptionMarker(
+        isMarked: isMarked,
+        child: _circle(context, isFilled: isPressed || isMarked),
+      ),
     ),
   );
 
-  Widget _circle(BuildContext context, bool isPressed) {
+  Widget _circle(BuildContext context, {required bool isFilled}) {
     final colors = Theme.of(context).colorScheme;
     return DecoratedBox(
       decoration: BoxDecoration(
@@ -50,7 +59,7 @@ class StepPickerOption extends StatelessWidget {
         shape: BoxShape.circle,
       ),
       child: PressedFill(
-        isPressed: isPressed,
+        isPressed: isFilled,
         color: AppSurfaceColors.rowPressed,
         shape: BoxShape.circle,
         child: SizedBox.square(

@@ -9,6 +9,7 @@ import '../fake_system_insets.dart';
 import '../screens/compact_timer_harness.dart';
 import '../screens/movie_timer_harness.dart';
 import '../screens/step_picker_harness.dart';
+import '../screens/step_picker_slide_harness.dart';
 import '../timer_harness.dart';
 import 'golden_scare_description.dart';
 import 'golden_test_case.dart';
@@ -105,4 +106,23 @@ void main() {
       await holdArrow(tester, skipForward);
     },
   );
+
+  for (final (name, arrow, step, screen) in [
+    ('back', skipBack, 15, mockupPhone),
+    ('current', skipBack, 5, mockupPhone),
+    ('forward', skipForward, 30, mockupPhone),
+    ('320x568', skipBack, 30, _smallestPhone),
+  ]) {
+    testGolden(
+      '#526 AC-33: $name, with the finger slid onto $step',
+      goldenFile: 'goldens/step_picker_slide_$name.png',
+      surface: screen,
+      subject: find.byType(MovieScreen),
+      pumpState: (tester) async {
+        await _start(tester);
+        final finger = await holdOpen(tester, arrow);
+        await finger.slideTo(tester, step);
+      },
+    );
+  }
 }

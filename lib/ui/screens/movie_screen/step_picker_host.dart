@@ -1,22 +1,19 @@
-import 'dart:async';
-
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:scaredy_cat/application/playback/skip_amount_preference.dart';
 import 'package:scaredy_cat/domain/haptics/tap_feedback.dart';
 import 'package:scaredy_cat/domain/playback/skip_amount.dart';
 import 'package:scaredy_cat/domain/playback/skip_direction.dart';
+import 'package:scaredy_cat/ui/components/buttons/hold_slide.dart';
 import 'package:scaredy_cat/ui/components/motion/fade_rise_transition.dart';
 import 'package:scaredy_cat/ui/components/playback/step_picker.dart';
 import 'package:scaredy_cat/ui/components/playback/step_picker_size.dart';
-import 'package:scaredy_cat/ui/components/screen_parts/announce_if_current.dart';
 import 'package:scaredy_cat/ui/components/screen_parts/outside_use_region.dart';
-import 'package:scaredy_cat/ui/formatting/playback/skip_amount_labels.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/beside_playback_control.dart';
+import 'package:scaredy_cat/ui/screens/movie_screen/choose_skip_and_announce.dart';
+import 'package:scaredy_cat/ui/screens/movie_screen/skip_amount_of.dart';
+import 'package:scaredy_cat/ui/screens/movie_screen/step_picker_slide.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/timer_header.dart';
-import 'package:scaredy_cat/ui/screens/movie_screen/watch_skip_amount.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
-import 'package:scaredy_cat/ui/theme/app_timer_layout.dart';
 
 /// Floats the `StepPicker` of a held skip arrow over the timer, so nothing on
 /// it moves. It isn't an `Overlay`, so the picker slides away with the screen.
@@ -34,8 +31,9 @@ class StepPickerHost extends StatefulWidget {
   /// From this widget's edges to the row the picker stands in.
   final EdgeInsets aboveArrows;
 
-  /// Builds the timer, which calls `open` for the arrow that is held.
-  final Widget Function(ValueChanged<SkipDirection> open) builder;
+  /// Builds the timer, which calls `open` for the arrow that is held. What
+  /// that returns follows the finger.
+  final Widget Function(HoldSlide? Function(SkipDirection) open) builder;
 
   @override
   State<StepPickerHost> createState() => _StepPickerHostState();
@@ -45,32 +43,49 @@ class _StepPickerHostState extends State<StepPickerHost> {
   /// The arrow whose picker is open.
   SkipDirection? _direction;
 
+  /// The finger that opened it.
+  StepPickerSlide? _slide;
+
+  // Not the picker's own: a leaving and an entering one can exist together.
+  final _pickerArea = GlobalKey();
+
   @override
   void didUpdateWidget(StepPickerHost oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (!widget.canOpen) _direction = null;
+    if (!widget.canOpen) _forgetPicker();
   }
 
   // The haptic is here, not at the arrow, so that a hold that opens nothing,
   // such as a second finger's, gives none.
-  void _open(SkipDirection direction) {
-    if (!widget.canOpen || _direction != null) return;
+  HoldSlide? _open(SkipDirection direction) {
+    if (!widget.canOpen || _direction != null) return null;
     context.read<TapFeedback>().confirmTap();
     setState(() => _direction = direction);
+    return _slide = StepPickerSlide(
+      amountAt: _amountAt,
+      onMarked: () => setState(() {}),
+      onPicked: (amount) => _pick(direction, amount),
+    );
   }
 
-  void _close() => setState(() => _direction = null);
+  SkipAmount? _amountAt(Offset globalPosition) => StepPicker.amountAt(
+    _pickerArea.currentContext!.findRenderObject()! as RenderBox,
+    globalPosition,
+  );
+
+  void _close() => setState(_forgetPicker);
+
+  void _forgetPicker() {
+    _slide?.end();
+    _slide = null;
+    _direction = null;
+  }
 
   // A second tap in the same frame reaches a picker that has closed.
-  void _pick(
-    SkipDirection direction,
-    SkipAmountPreference preference,
-    SkipAmount amount,
-  ) {
+  void _pick(SkipDirection direction, SkipAmount amount) {
     if (_direction == null) return;
     _close();
-    unawaited(preference.chooseAmount(amount));
-    announceIfCurrent(context, SkipAmountLabels.chosen(direction, amount));
+    chooseSkipAndAnnounce(context, direction, amount);
   }
 
   @override
@@ -96,6 +111,7 @@ class _StepPickerHostState extends State<StepPickerHost> {
         // Outside the switcher, which keeps a leaving picker as it was: a
         // region inside it would still take the taps around it.
         child: OutsideUseRegion(
+          key: _pickerArea,
           isOpen: _direction != null,
           groupId: TimerHeader.tapGroup,
           onOutsideUse: _close,
@@ -116,20 +132,17 @@ class _StepPickerHostState extends State<StepPickerHost> {
     );
   }
 
-  Widget _pickerRow(SkipDirection direction, StepPickerSize size) {
-    final preference = watchSkipAmount(context, direction);
-    final picker = StepPicker(
-      direction: direction,
-      selected: preference.amount,
-      size: size,
-      onPicked: (amount) => _pick(direction, preference, amount),
-      onClose: _close,
-    );
-    return BesidePlaybackControl(
-      key: ValueKey(direction),
-      back: direction == SkipDirection.back ? picker : null,
-      middle: const SizedBox(width: AppTimerLayout.playbackControl),
-      forward: direction == SkipDirection.forward ? picker : null,
-    );
-  }
+  Widget _pickerRow(SkipDirection direction, StepPickerSize size) =>
+      BesidePlaybackControl.over(
+        direction,
+        key: ValueKey(direction),
+        child: StepPicker(
+          direction: direction,
+          selected: watchSkipAmount(context, direction).amount,
+          marked: _slide?.marked,
+          size: size,
+          onPicked: (amount) => _pick(direction, amount),
+          onClose: _close,
+        ),
+      );
 }
