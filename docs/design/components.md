@@ -121,6 +121,7 @@ Part of the [design system](../DESIGN.md), which has the rules for every screen.
   A scrim tap ("Dismiss"), a swipe down or Back counts as the safe choice.
   No haptic or sound.
   It slides up while the scrim fades in, over `sheet` with `standard`, and leaves the same way with `exit` (T11 of #220); dragging and dismissing are Material's.
+  The scrim follows a change of look while the sheet is open (`SheetRoute`).
   It appears instantly with reduce-motion, and its content scrolls at large text with the buttons last.
 - **Loading, error, empty:** `StatusView`: the state's cat at `logoStatus` (peeking, frustrated or confused), `statusGap`, the title in `statusTitle` (`onSurface`), `statusDetailGap`, the detail in `statusDetail` (`onSurfaceVariant`), and for errors `statusGap` then a "Try again" `PrimaryActionButton`.
   Loading and error are centered; the Movies empty state is top-aligned with the cat `AppNoMoviesLayout.top` below the header, and has no cat while the keyboard is up (see [Movies](screens/movies.md)).

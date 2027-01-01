@@ -4,8 +4,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/buttons/pressed_fill.dart';
 import 'package:scaredy_cat/ui/theme/app_content_label_layout.dart';
 import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/app_radius.dart';
-import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
 
 /// One content label, such as "gore": a line of [text] on a faint lilac
 /// fill. Text too wide for its room scales down instead of wrapping.
@@ -50,12 +50,12 @@ class ContentLabelTag extends StatelessWidget {
   @override
   Widget build(BuildContext context) => DecoratedBox(
     decoration: BoxDecoration(
-      color: AppSurfaceColors.contentLabelFill,
+      color: AppLook.of(context).surface.contentLabelFill,
       borderRadius: borderRadius,
     ),
     child: PressedFill(
       isPressed: isPressed,
-      color: AppSurfaceColors.rowPressed,
+      color: AppLook.of(context).surface.rowPressed,
       borderRadius: borderRadius,
       child: Padding(
         padding: _padding,

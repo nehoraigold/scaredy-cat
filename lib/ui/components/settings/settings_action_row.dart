@@ -3,8 +3,8 @@ import 'package:scaredy_cat/ui/components/glyphs/app_glyph.dart';
 import 'package:scaredy_cat/ui/components/glyphs/glyph_icon.dart';
 import 'package:scaredy_cat/ui/components/settings/settings_row.dart';
 import 'package:scaredy_cat/ui/formatting/text/detail_separator.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
-import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
 
 /// A Settings row that opens something instead of changing a value: its
 /// title over optional help text, and a chevron. Screen readers hear one
@@ -31,9 +31,9 @@ class SettingsActionRow extends StatelessWidget {
       title: title,
       helpText: helpText,
       onTap: onTap,
-      trailing: const GlyphIcon(
+      trailing: GlyphIcon(
         AppGlyph.rowChevron,
-        color: AppSurfaceColors.chevron,
+        color: AppLook.of(context).surface.chevron,
         size: AppSizes.rowChevron,
       ),
     ),

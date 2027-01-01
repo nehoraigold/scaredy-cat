@@ -5,9 +5,9 @@ import 'package:scaredy_cat/ui/components/glyphs/glyph_icon.dart';
 import 'package:scaredy_cat/ui/components/glyphs/glyph_tile.dart';
 import 'package:scaredy_cat/ui/formatting/text/detail_separator.dart';
 import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
-import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
 
 /// One area on the Settings menu: its glyph on a tile, its [title] over an
 /// optional [summary], and a chevron. The whole row is the one tap target,
@@ -53,9 +53,9 @@ class SettingsAreaRow extends StatelessWidget {
           children: [
             GlyphTile(glyph),
             Expanded(child: _text(Theme.of(context).colorScheme)),
-            const GlyphIcon(
+            GlyphIcon(
               AppGlyph.rowChevron,
-              color: AppSurfaceColors.chevron,
+              color: AppLook.of(context).surface.chevron,
               size: AppSizes.rowChevron,
             ),
           ],

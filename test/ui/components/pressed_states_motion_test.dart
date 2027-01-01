@@ -13,8 +13,7 @@ import 'package:scaredy_cat/ui/components/playback/now_playing_bar.dart';
 import 'package:scaredy_cat/ui/components/playback/now_playing_toggle.dart';
 import 'package:scaredy_cat/ui/components/playback/skip_button.dart';
 import 'package:scaredy_cat/ui/components/settings/settings_row.dart';
-import 'package:scaredy_cat/ui/theme/app_glass_colors.dart';
-import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 
 import '../../fakes/movie_builder.dart';
 import '../pressed_fill_probe.dart';
@@ -74,7 +73,7 @@ void main() {
         tester,
         target: scope,
         fill: pressedFillIn(scope),
-        full: AppSurfaceColors.rowPressed,
+        full: AppLook.standard.surface.rowPressed,
       );
     });
   }
@@ -120,7 +119,7 @@ void main() {
       tester,
       target: toggle,
       fill: pressedFillIn(toggle),
-      full: AppGlassColors.ringTrack,
+      full: AppLook.standard.glass.ringTrack,
       nested: true,
     );
   });
@@ -137,7 +136,7 @@ void main() {
       tester,
       target: button,
       fill: pressedFillIn(button),
-      full: AppSurfaceColors.primaryPressed,
+      full: AppLook.standard.surface.primaryPressed,
     );
   });
 
@@ -153,7 +152,7 @@ void main() {
       tester,
       target: button,
       fill: pressedFillIn(button),
-      full: AppSurfaceColors.secondaryPressed,
+      full: AppLook.standard.surface.secondaryPressed,
     );
   });
 }

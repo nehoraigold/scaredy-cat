@@ -8,9 +8,9 @@ import 'package:scaredy_cat/ui/components/scrolling/scroll_end_clearance.dart';
 import 'package:scaredy_cat/ui/formatting/build_info/build_info_lines.dart';
 import 'package:scaredy_cat/ui/navigation/bottom_bar/now_playing_screen_frame.dart';
 import 'package:scaredy_cat/ui/theme/app_about_typography.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
-import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
 
 /// The About screen Settings opens: the header, who made the app, the happy
 /// cat, and which build is running. The build info sits at the bottom when
@@ -63,7 +63,7 @@ class AboutScreen extends StatelessWidget {
         child: Text(
           body,
           style: AppAboutTypography.body.copyWith(
-            color: AppSurfaceColors.aboutBody,
+            color: AppLook.of(context).surface.aboutBody,
           ),
         ),
       ),

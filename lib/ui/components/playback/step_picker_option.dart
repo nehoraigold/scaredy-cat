@@ -4,8 +4,8 @@ import 'package:scaredy_cat/ui/components/buttons/silent_tap_target.dart';
 import 'package:scaredy_cat/ui/components/playback/skip_arrow.dart';
 import 'package:scaredy_cat/ui/components/playback/step_option_marker.dart';
 import 'package:scaredy_cat/ui/components/playback/step_picker_size.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/app_radius.dart';
-import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
 
 /// One option of a `StepPicker`: a round [SkipArrow] for [offset], on a
 /// violet circle when selected. Screen readers hear it as one radio button.
@@ -61,7 +61,7 @@ class StepPickerOption extends StatelessWidget {
       ),
       child: PressedFill(
         isPressed: isFilled,
-        color: AppSurfaceColors.rowPressed,
+        color: AppLook.of(context).surface.rowPressed,
         shape: BoxShape.circle,
         child: SizedBox.square(
           dimension: size.option,

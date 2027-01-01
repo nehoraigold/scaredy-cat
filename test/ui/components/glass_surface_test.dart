@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/cards/top_edge_highlight_painter.dart';
 import 'package:scaredy_cat/ui/components/glass/glass_surface.dart';
 import 'package:scaredy_cat/ui/components/glass/glass_tint.dart';
-import 'package:scaredy_cat/ui/theme/app_elevation.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/app_radius.dart';
 
 import '../record_platform_messages.dart';
@@ -46,8 +46,11 @@ void main() {
         find.descendant(of: _surface, matching: find.byType(BackdropFilter)),
       );
       expect(backdrop.filter, GlassSurface.backdrop);
-      expect(_paintedGradient(tester), tint.gradient);
-      expect(_decorations(tester)[1].border, Border.fromBorderSide(tint.edge));
+      expect(_paintedGradient(tester), tint.gradientIn(AppLook.standard));
+      expect(
+        _decorations(tester)[1].border,
+        Border.fromBorderSide(tint.edgeIn(AppLook.standard)),
+      );
     });
 
     testWidgets('AC-30: $tint paints solid with no blur at high contrast', (
@@ -61,13 +64,19 @@ void main() {
       await _pump(tester, tint: tint);
 
       expect(find.byType(BackdropFilter), findsNothing);
-      expect(_paintedGradient(tester), tint.solidGradient);
+      expect(_paintedGradient(tester), tint.solidGradientIn(AppLook.standard));
     });
   }
 
   test('#200: plain and accent glass have their own edges', () {
-    expect(GlassTint.plain.edge, AppElevation.glassEdge);
-    expect(GlassTint.accent.edge, AppElevation.glassAccentEdge);
+    expect(
+      GlassTint.plain.edgeIn(AppLook.standard),
+      AppLook.standard.elevation.glassEdge,
+    );
+    expect(
+      GlassTint.accent.edgeIn(AppLook.standard),
+      AppLook.standard.elevation.glassAccentEdge,
+    );
   });
 
   testWidgets('AC-30, #200: the outer shadow, the top highlight and the '
@@ -75,7 +84,10 @@ void main() {
     await _pump(tester);
 
     final decorations = _decorations(tester);
-    expect(decorations.first.boxShadow, AppElevation.glass.shadow);
+    expect(
+      decorations.first.boxShadow,
+      AppLook.standard.elevation.glass.shadow,
+    );
     expect(
       decorations.first.boxShadow!.single.blurStyle,
       BlurStyle.outer,
@@ -94,11 +106,11 @@ void main() {
         .whereType<TopEdgeHighlightPainter>()
         .single;
     expect(highlight.borderRadius, _radius);
-    expect(highlight.inset, GlassTint.plain.edge.width);
-    expect(highlight.color, AppElevation.glass.highlight);
+    expect(highlight.inset, GlassTint.plain.edgeIn(AppLook.standard).width);
+    expect(highlight.color, AppLook.standard.elevation.glass.highlight);
     expect(
       find.descendant(of: _surface, matching: find.byType(CustomPaint)).first,
-      paints..path(color: AppElevation.glass.highlight),
+      paints..path(color: AppLook.standard.elevation.glass.highlight),
     );
   });
 

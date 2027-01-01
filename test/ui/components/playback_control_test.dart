@@ -4,8 +4,7 @@ import 'package:scaredy_cat/ui/components/cards/raised_surface.dart';
 import 'package:scaredy_cat/ui/components/glyphs/app_glyph.dart';
 import 'package:scaredy_cat/ui/components/glyphs/glyph_icon.dart';
 import 'package:scaredy_cat/ui/components/playback/playback_control.dart';
-import 'package:scaredy_cat/ui/theme/app_elevation.dart';
-import 'package:scaredy_cat/ui/theme/app_gradients.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/app_timer_layout.dart';
 
 import '../find_glyph.dart';
@@ -107,8 +106,8 @@ void main() {
     await _pumpControl(tester, isPlaying: true, onPressed: () {});
 
     final surface = tester.widget<RaisedSurface>(find.byType(RaisedSurface));
-    expect(surface.gradient, AppGradients.primaryButton);
-    expect(surface.depth, AppElevation.button);
+    expect(surface.gradient, AppLook.standard.gradients.primaryButton);
+    expect(surface.depth, AppLook.standard.elevation.button);
     final glyph = tester.widget<GlyphIcon>(_pause);
     expect(glyph.color, appTheme(tester, _control).colorScheme.onPrimary);
   });

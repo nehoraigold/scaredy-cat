@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/playback/step_option_marker.dart';
-import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 
 import '../app_harness.dart';
 import '../pressed_fill_probe.dart';
@@ -35,7 +35,7 @@ void expectMarkedLook(WidgetTester tester, int? seconds) {
     final isMarked = step == seconds;
     expect(
       paintedFillColor(tester, pressedFillIn(stepOption(step))).a,
-      closeTo(isMarked ? AppSurfaceColors.rowPressed.a : 0, 1e-6),
+      closeTo(isMarked ? AppLook.standard.surface.rowPressed.a : 0, 1e-6),
       reason: 'fill of $step',
     );
     expect(

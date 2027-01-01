@@ -4,8 +4,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/screen_parts/screen_header.dart';
 import 'package:scaredy_cat/ui/screens/about_screen.dart';
 import 'package:scaredy_cat/ui/theme/app_about_typography.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
-import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
 
 import 'about_screen_harness.dart';
 
@@ -39,7 +39,9 @@ void main() {
 
     expect(
       body.style,
-      AppAboutTypography.body.copyWith(color: AppSurfaceColors.aboutBody),
+      AppAboutTypography.body.copyWith(
+        color: AppLook.standard.surface.aboutBody,
+      ),
     );
   });
 
@@ -52,7 +54,7 @@ void main() {
     final heading = tester.renderObject<RenderParagraph>(aboutHeading);
     final body = tester.renderObject<RenderParagraph>(aboutBody);
     expect(heading.text.style?.color, colors.onSurface);
-    expect(body.text.style?.color, AppSurfaceColors.aboutBody);
+    expect(body.text.style?.color, AppLook.standard.surface.aboutBody);
     for (final text in [heading, body]) {
       expect(text.text.style?.color, isNot(colors.primary));
     }

@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/domain/jump_scares/jump_scare_type.dart';
 import 'package:scaredy_cat/ui/components/glyphs/app_glyph.dart';
 import 'package:scaredy_cat/ui/components/jump_scares/jump_scare_type_style.dart';
-import 'package:scaredy_cat/ui/theme/app_color_scheme.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 
 void main() {
   test('#104 AC-5: every type has its own label', () {
@@ -20,7 +20,7 @@ void main() {
 
   test('#108 AC-2: major has its own glyph, and only minor and major have a '
       'spoken label', () {
-    const scheme = AppColorScheme.dark;
+    final scheme = AppLook.standard.colorScheme;
     for (final (type, glyph, color, label) in [
       (
         JumpScareType.minor,
@@ -70,7 +70,7 @@ void main() {
   });
 
   test('#104 AC-6, #199 AC-11: colors come from the color scheme roles', () {
-    const scheme = AppColorScheme.dark;
+    final scheme = AppLook.standard.colorScheme;
     Color colorOf(JumpScareType type) =>
         JumpScareTypeStyle.of(type).color(scheme);
 

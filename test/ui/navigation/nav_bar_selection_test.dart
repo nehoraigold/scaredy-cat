@@ -7,7 +7,7 @@ import 'package:scaredy_cat/ui/components/glyphs/app_glyph.dart';
 import 'package:scaredy_cat/ui/navigation/tabs/app_destinations.dart';
 import 'package:scaredy_cat/ui/navigation/tabs/glass_tab_bar.dart';
 import 'package:scaredy_cat/ui/screens/settings_screen.dart';
-import 'package:scaredy_cat/ui/theme/app_glass_colors.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 
 import '../../fakes/sample_movies.dart';
 import '../app_harness.dart';
@@ -35,7 +35,10 @@ void _expectPillOn(WidgetTester tester, String label) {
   expect(_inBar(find.byType(CellPill)), findsOneWidget);
   expect(tester.getRect(_pill), _cellOf(tester, label));
   final pill = tester.widget<DecoratedBox>(_pill);
-  expect((pill.decoration as BoxDecoration).color, AppGlassColors.tabPill);
+  expect(
+    (pill.decoration as BoxDecoration).color,
+    AppLook.standard.glass.tabPill,
+  );
 }
 
 Future<void> _pumpApp(WidgetTester tester) =>
@@ -85,8 +88,8 @@ void main() {
     final unselected = _labelStyle(tester, _movies.label);
     expect(selected.fontWeight, FontWeight.w700);
     expect(unselected.fontWeight, FontWeight.w500);
-    expect(selected.color, AppGlassColors.tabSelected);
-    expect(unselected.color, AppGlassColors.tabUnselected);
+    expect(selected.color, AppLook.standard.glass.tabSelected);
+    expect(unselected.color, AppLook.standard.glass.tabUnselected);
   });
 
   testWidgets('AC-15: semantics report the selected tab and every label', (

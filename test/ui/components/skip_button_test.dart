@@ -5,7 +5,7 @@ import 'package:scaredy_cat/ui/components/glyphs/app_glyph.dart';
 import 'package:scaredy_cat/ui/components/glyphs/glyph_icon.dart';
 import 'package:scaredy_cat/ui/components/playback/skip_button.dart';
 import 'package:scaredy_cat/ui/components/playback/skip_hint_dots.dart';
-import 'package:scaredy_cat/ui/theme/app_color_scheme.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 
 import '../../fakes/platform_call_recorder.dart';
@@ -18,7 +18,9 @@ import 'component_harness.dart';
 final _button = find.byType(SkipButton);
 
 /// `textMuted` at 45%, as in the mockup.
-final _disabled = AppColorScheme.dark.onSurfaceVariant.withValues(alpha: 0.45);
+final _disabled = AppLook.standard.colorScheme.onSurfaceVariant.withValues(
+  alpha: 0.45,
+);
 
 const _phones = TargetPlatformVariant({
   TargetPlatform.android,
@@ -115,7 +117,7 @@ void main() {
       for (final dot in tester.widgetList<DecoratedBox>(dots)) {
         final decoration = dot.decoration as BoxDecoration;
         expect(decoration.shape, BoxShape.circle);
-        expect(decoration.color, AppColorScheme.dark.onSurfaceVariant);
+        expect(decoration.color, AppLook.standard.colorScheme.onSurfaceVariant);
       }
       final row = tester.getRect(find.byType(SkipHintDots));
       expect(row.size, const Size(3 * 5 + 2 * 4, 5));
@@ -173,7 +175,7 @@ void main() {
       await tester.pump(kPressTimeout);
       expect(
         paintedFillColor(tester, fill),
-        AppColorScheme.dark.surfaceContainerHighest,
+        AppLook.standard.colorScheme.surfaceContainerHighest,
       );
       await press.up();
       await tester.pump();

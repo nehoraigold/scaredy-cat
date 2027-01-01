@@ -4,7 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/formatting/movies/content_label_rows.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
-import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 
 import '../navigation/now_playing_harness.dart' show playbackOf;
 import '../pressed_fill_probe.dart';
@@ -105,7 +105,7 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
     expect(
       paintedFillColor(tester, pressedFillIn(tagOf(_more))),
-      AppSurfaceColors.rowPressed,
+      AppLook.standard.surface.rowPressed,
     );
     expect(paintedFillColor(tester, pressedFillIn(first)).a, 0);
     await press.cancel();
@@ -117,7 +117,7 @@ void main() {
       tester,
       target: first,
       fill: pressedFillIn(tagOf(_more)),
-      full: AppSurfaceColors.rowPressed,
+      full: AppLook.standard.surface.rowPressed,
       nested: true,
     );
   });

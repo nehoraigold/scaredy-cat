@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/choices/choice_selector.dart';
 import 'package:scaredy_cat/ui/components/choices/choice_selector_option.dart';
 import 'package:scaredy_cat/ui/components/choices/sliding_pill.dart';
-import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 
 import '../pressed_fill_probe.dart';
 import 'component_harness.dart';
@@ -76,11 +76,11 @@ void main() {
     final onPrimary = appTheme(tester, find.text('Two')).colorScheme.onPrimary;
 
     expect(_ink(tester, 'Two'), onPrimary);
-    expect(_ink(tester, 'One'), AppSurfaceColors.selectorLabel);
+    expect(_ink(tester, 'One'), AppLook.standard.surface.selectorLabel);
     await _pump(tester, selected: 0);
     await tester.pumpAndSettle();
     expect(_ink(tester, 'One'), onPrimary);
-    expect(_ink(tester, 'Two'), AppSurfaceColors.selectorLabel);
+    expect(_ink(tester, 'Two'), AppLook.standard.surface.selectorLabel);
   });
 
   testWidgets('AC-27: a press shows the row pressed fill', (tester) async {
@@ -90,7 +90,7 @@ void main() {
       tester,
       target: _option('Two'),
       fill: pressedFillIn(_option('Two')),
-      full: AppSurfaceColors.rowPressed,
+      full: AppLook.standard.surface.rowPressed,
     );
   });
 

@@ -9,6 +9,7 @@ import 'package:scaredy_cat/ui/components/glyphs/app_glyph.dart';
 import 'package:scaredy_cat/ui/components/playback/now_playing_progress_ring.dart';
 import 'package:scaredy_cat/ui/components/playback/now_playing_title_block.dart';
 import 'package:scaredy_cat/ui/components/playback/now_playing_toggle.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/app_now_playing_layout.dart';
 
 import '../pressed_fill_probe.dart';
@@ -86,7 +87,7 @@ void main() {
   ) async {
     await pumpBar(tester, PlaybackStatus.playing, secondsLeft(125));
     final card = tester.getRect(find.byType(GlassSurface));
-    final edge = GlassTint.accent.edge.width;
+    final edge = GlassTint.accent.edgeIn(AppLook.standard).width;
 
     final ring = tester.getRect(find.byType(NowPlayingProgressRing));
     expect(ring.center.dx - card.left, 30 + edge);

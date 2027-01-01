@@ -3,8 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/timer/ring_geometry.dart';
 import 'package:scaredy_cat/ui/components/timer/timer_ring.dart';
 import 'package:scaredy_cat/ui/components/timer/timer_ring_painter.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
-import 'package:scaredy_cat/ui/theme/app_timer_colors.dart';
 
 import 'component_harness.dart';
 
@@ -47,12 +47,12 @@ void main() {
       _painted,
       paints
         ..circle(radius: 163)
-        ..circle(x: 175, y: 12, radius: 14, color: AppTimerColors.dot)
+        ..circle(x: 175, y: 12, radius: 14, color: AppLook.standard.timer.dot)
         ..circle(
           x: 175,
           y: 12,
           radius: 14,
-          color: AppTimerColors.knobRim,
+          color: AppLook.standard.timer.knobRim,
           strokeWidth: 3,
           style: PaintingStyle.stroke,
         ),
@@ -63,13 +63,18 @@ void main() {
       'it scales with the ring', (tester) async {
     await _pumpRing(tester, isHeld: true, dimension: 175);
 
-    expect(AppTimerColors.knobHalo, const Color(0x33FFFFFF));
+    expect(AppLook.standard.timer.knobHalo, const Color(0x33FFFFFF));
     expect(
       _painted,
       paints
         ..circle(radius: 81.5)
-        ..circle(x: 87.5, y: 6, radius: 15, color: AppTimerColors.knobHalo)
-        ..circle(x: 87.5, y: 6, radius: 7, color: AppTimerColors.dot)
+        ..circle(
+          x: 87.5,
+          y: 6,
+          radius: 15,
+          color: AppLook.standard.timer.knobHalo,
+        )
+        ..circle(x: 87.5, y: 6, radius: 7, color: AppLook.standard.timer.dot)
         ..circle(x: 87.5, y: 6, radius: 7, strokeWidth: 1.5),
     );
   });
@@ -100,6 +105,7 @@ void main() {
     }) => TimerRingPainter(
       progress: 0.5,
       isImminent: false,
+      look: AppLook.standard,
       geometry: geometry,
       haloOpacity: haloOpacity,
     );

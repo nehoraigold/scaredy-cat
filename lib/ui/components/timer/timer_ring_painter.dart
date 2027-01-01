@@ -6,8 +6,7 @@ import 'package:scaredy_cat/domain/jump_scares/jump_scare_type.dart';
 import 'package:scaredy_cat/domain/playback/scare_mark.dart';
 import 'package:scaredy_cat/ui/components/timer/ring_geometry.dart';
 import 'package:scaredy_cat/ui/components/timer/ring_turns.dart';
-import 'package:scaredy_cat/ui/theme/app_gradients.dart';
-import 'package:scaredy_cat/ui/theme/app_timer_colors.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/app_timer_layout.dart';
 
 /// The timer ring: a faint track, a gradient arc clockwise from the top with
@@ -19,6 +18,7 @@ class TimerRingPainter extends CustomPainter {
   TimerRingPainter({
     required double progress,
     required this.isImminent,
+    required this.look,
     this.geometry = RingGeometry.timer,
     this.marks = const [],
     this.haloOpacity = 0,
@@ -26,6 +26,7 @@ class TimerRingPainter extends CustomPainter {
 
   final double progress;
   final bool isImminent;
+  final AppLook look;
   final RingGeometry geometry;
   final List<ScareMark> marks;
 
@@ -45,10 +46,9 @@ class TimerRingPainter extends CustomPainter {
     _paintDot(canvas, dotCenter(circle), scale);
   }
 
-  Color get track => AppTimerColors.track;
+  Color get track => look.timer.track;
 
-  Color get dotColor =>
-      isImminent ? AppTimerColors.dotImminent : AppTimerColors.dot;
+  Color get dotColor => isImminent ? look.timer.dotImminent : look.timer.dot;
 
   static Paint _stroke(double width) => Paint()
     ..style = PaintingStyle.stroke
@@ -70,7 +70,7 @@ class TimerRingPainter extends CustomPainter {
         false,
         stroke
           ..strokeCap = StrokeCap.round
-          ..shader = AppGradients.timerRing.createShader(circle),
+          ..shader = look.gradients.timerRing.createShader(circle),
       )
       ..restore();
   }
@@ -83,7 +83,7 @@ class TimerRingPainter extends CustomPainter {
       center - toOuterEnd,
       center + toOuterEnd,
       Paint()
-        ..color = AppTimerColors.mark
+        ..color = look.timer.mark
         ..strokeWidth = size.width,
     );
   }
@@ -96,13 +96,13 @@ class TimerRingPainter extends CustomPainter {
     }
     canvas.drawCircle(center, dotRadius * scale, Paint()..color = dotColor);
     if (dotRim != null) {
-      final rim = _stroke(dotRim * scale)..color = AppTimerColors.knobRim;
+      final rim = _stroke(dotRim * scale)..color = look.timer.knobRim;
       canvas.drawCircle(center, dotRadius * scale, rim);
     }
   }
 
   Color get _halo {
-    const color = AppTimerColors.knobHalo;
+    final color = look.timer.knobHalo;
     return color.withValues(alpha: color.a * haloOpacity);
   }
 
@@ -119,6 +119,7 @@ class TimerRingPainter extends CustomPainter {
   bool shouldRepaint(TimerRingPainter oldDelegate) =>
       oldDelegate.progress != progress ||
       oldDelegate.isImminent != isImminent ||
+      oldDelegate.look != look ||
       oldDelegate.geometry != geometry ||
       oldDelegate.haloOpacity != haloOpacity ||
       !listEquals(oldDelegate.marks, marks);

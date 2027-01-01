@@ -84,9 +84,12 @@ A class that only one screen or component uses, such as `AppWarningTestLayout` o
 - `AppSizes`: fixed sizes of components, named for what they size and shared where components match.
   A tap target never drops below 48 dp.
   A minimum height grows with large text instead of clipping.
-- `AppColors`: the raw palette, including the gradient stop, shadow and highlight colors.
-  Only the other token classes read it.
-- `AppColorScheme`: the dark `ColorScheme`, built role by role from `AppColors` and never seeded.
+- `AppColors`: the raw values of today's look, including the gradient stop, shadow and highlight colors.
+  Only `AppPalette` reads it.
+- `AppPalette`: every raw color of one look, with today's values as defaults, so another look lists only what differs.
+- `AppLook`: everything that changes with the look, derived from one `AppPalette` and carried by the theme.
+  Widgets reach every class below, down to `AppElevation`, through `AppLook.of(context)`.
+- `AppColorScheme`: the dark `ColorScheme`, built role by role from the palette and never seeded.
   Widgets read colors only through it, or through the three classes below when a color has no `ColorScheme` role.
   It has no surface tint, and its `shadow` stays transparent so Material widgets never cast default shadows.
 - `AppGlassColors`: the colors on the glass bars that have no `ColorScheme` role.
@@ -94,7 +97,7 @@ A class that only one screen or component uses, such as `AppWarningTestLayout` o
 - `AppSurfaceColors`: the colors on raised cards, buttons and sheets that have no `ColorScheme` role.
   Text on cards uses `onSurface` and `onSurfaceVariant`.
 - `AppTimerColors`: the colors on the timer ring that have no `ColorScheme` role.
-- `AppGradients`: every gradient, built from `AppColors`.
+- `AppGradients`: every gradient, built from the palette.
   Widgets read gradients only from here.
   Only `ScreenBackground` paints the screen backgrounds.
   Only `GlassSurface` paints the glass tints, and each tint has a `Solid` twin for when the blur is off.
@@ -126,7 +129,7 @@ A class that only one screen or component uses, such as `AppWarningTestLayout` o
 - `nameAccent`: `Cat` in the app name.
 - `error`: the warning color, used only for a real warning (an imminent scare, the major scare icon, errors).
 
-These are palette (`AppColors`) names.
+These are palette (`AppPalette`) names.
 Widgets get them through `AppColorScheme`, where role names differ: `ColorScheme.surface` is `background`, cards use `surfaceContainer`, `primary` is `accentFill`, `secondary` is `accent` and `tertiary` is `nameAccent`.
 
 Text on a violet fill (`primary` and the `primaryButton` gradient) is white (`onPrimary`), at 4.5:1 or more.

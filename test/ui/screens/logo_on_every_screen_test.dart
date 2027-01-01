@@ -7,7 +7,7 @@ import 'package:scaredy_cat/ui/components/logo/scaredy_cat_logo.dart';
 import 'package:scaredy_cat/ui/components/movies/movie_list_loading_view.dart';
 import 'package:scaredy_cat/ui/components/movies/movie_load_error_view.dart';
 import 'package:scaredy_cat/ui/components/screen_parts/app_header.dart';
-import 'package:scaredy_cat/ui/theme/app_gradients.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 
 import '../../architecture/source_file.dart';
@@ -108,7 +108,10 @@ void main() {
         expect((logo.widget as ScaredyCatLogo).size, _sizeOf(logo, name));
         expect(
           _fillBehind(logo),
-          anyOf(Theme.of(logo).colorScheme.surface, AppGradients.background),
+          anyOf(
+            Theme.of(logo).colorScheme.surface,
+            AppLook.standard.gradients.background,
+          ),
         );
       }
     });

@@ -5,8 +5,8 @@ import 'package:scaredy_cat/ui/components/buttons/primary_action_button.dart';
 import 'package:scaredy_cat/ui/components/buttons/secondary_action_button.dart';
 import 'package:scaredy_cat/ui/components/cards/card_row_ink.dart';
 import 'package:scaredy_cat/ui/components/playback/skip_button.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
-import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
 
 import '../../fakes/reduce_motion_settings.dart';
 import '../pressed_fill_probe.dart';
@@ -40,8 +40,11 @@ void main() {
     final outlined = OutlinedButton.styleFrom(
       foregroundColor: colors.onSurface,
     );
-    expect(AppSurfaceColors.primaryPressed, materialPressed(filled));
-    expect(AppSurfaceColors.secondaryPressed, materialPressed(outlined));
+    expect(AppLook.standard.surface.primaryPressed, materialPressed(filled));
+    expect(
+      AppLook.standard.surface.secondaryPressed,
+      materialPressed(outlined),
+    );
   });
 
   testWidgets('AC-2d: pressing scales nothing, and buttons and rows paint no '
@@ -84,7 +87,7 @@ void main() {
     final press = await tester.startGesture(tester.getCenter(row));
     await tester.pump(kPressTimeout);
     await tester.pump(AppMotion.quick);
-    expect(_fillAlpha(tester, row), AppSurfaceColors.rowPressed.a);
+    expect(_fillAlpha(tester, row), AppLook.standard.surface.rowPressed.a);
 
     await press.moveBy(const Offset(0, -_rowHeight));
     await tester.pump();
@@ -165,7 +168,7 @@ void main() {
 
       final press = await tester.startGesture(tester.getCenter(row));
       await tester.pump();
-      expect(_fillAlpha(tester, row), AppSurfaceColors.rowPressed.a);
+      expect(_fillAlpha(tester, row), AppLook.standard.surface.rowPressed.a);
       await press.up();
       await tester.pump();
       expect(_fillAlpha(tester, row), 0);

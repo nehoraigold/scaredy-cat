@@ -3,8 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/domain/jump_scares/jump_scare_type.dart';
 import 'package:scaredy_cat/domain/playback/scare_mark.dart';
 import 'package:scaredy_cat/ui/components/timer/timer_ring_painter.dart';
-import 'package:scaredy_cat/ui/theme/app_gradients.dart';
-import 'package:scaredy_cat/ui/theme/app_timer_colors.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/app_timer_layout.dart';
 
 import '../theme/contrast_ratio.dart';
@@ -14,7 +13,12 @@ const _major = JumpScareType.major;
 const _minor = JumpScareType.minor;
 
 TimerRingPainter _painter(List<ScareMark> marks, {double progress = 0.4}) =>
-    TimerRingPainter(progress: progress, isImminent: false, marks: marks);
+    TimerRingPainter(
+      progress: progress,
+      isImminent: false,
+      look: AppLook.standard,
+      marks: marks,
+    );
 
 DrawnRing _drawn(
   List<ScareMark> marks, {
@@ -120,14 +124,14 @@ void main() {
   });
 
   test('#405 AC-15: a mark stands out from the arc and from the track', () {
-    for (final color in AppGradients.timerRing.colors) {
+    for (final color in AppLook.standard.gradients.timerRing.colors) {
       expect(
-        contrastRatio(AppTimerColors.mark, color),
+        contrastRatio(AppLook.standard.timer.mark, color),
         greaterThanOrEqualTo(4),
       );
     }
     expect(
-      contrastRatio(AppTimerColors.mark, AppTimerColors.track),
+      contrastRatio(AppLook.standard.timer.mark, AppLook.standard.timer.track),
       greaterThanOrEqualTo(14),
     );
   });

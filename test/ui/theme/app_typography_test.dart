@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
-import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/app_theme.dart';
 import 'package:scaredy_cat/ui/theme/app_timer_layout.dart';
 import 'package:scaredy_cat/ui/theme/app_timer_typography.dart';
@@ -169,7 +169,7 @@ void main() {
     );
     expect(description.letterSpacing, 0);
     expect(description.fontFamily, isNull, reason: 'the system font');
-    expect(AppSurfaceColors.scareDescription, const Color(0xFFE6DDF0));
+    expect(AppLook.standard.surface.scareDescription, const Color(0xFFE6DDF0));
     expect(AppTimerLayout.timerScareIcon, 32);
   });
 }

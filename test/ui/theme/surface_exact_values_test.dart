@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/theme/app_colors.dart';
 import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
 import 'package:scaredy_cat/ui/theme/app_elevation.dart';
-import 'package:scaredy_cat/ui/theme/app_gradients.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/app_radius.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
@@ -34,44 +34,44 @@ void main() {
   test('#217 AC-4: the card, button and glass depths are the mockup '
       'shadows and highlights', () {
     _expectShadow(
-      AppElevation.card.shadow,
+      AppLook.standard.elevation.card.shadow,
       offset: const Offset(0, 16),
       cssBlur: 36,
       color: _css(0x000000, 0.35),
     );
-    expect(AppElevation.card.highlight, _css(0xEBDBF9, 0.10));
+    expect(AppLook.standard.elevation.card.highlight, _css(0xEBDBF9, 0.10));
     _expectShadow(
-      AppElevation.button.shadow,
+      AppLook.standard.elevation.button.shadow,
       offset: const Offset(0, 10),
       cssBlur: 24,
       color: _css(0x000000, 0.45),
     );
-    expect(AppElevation.button.highlight, _css(0xEBDBF9, 0.35));
+    expect(AppLook.standard.elevation.button.highlight, _css(0xEBDBF9, 0.35));
     _expectShadow(
-      AppElevation.glass.shadow,
+      AppLook.standard.elevation.glass.shadow,
       offset: const Offset(0, 10),
       cssBlur: 28,
       color: _css(0x000000, 0.45),
     );
-    expect(AppElevation.glass.highlight, _css(0xFFFFFF, 0.20));
+    expect(AppLook.standard.elevation.glass.highlight, _css(0xFFFFFF, 0.20));
     expect(AppElevation.highlightOffset, const Offset(0, 1));
   });
 
   test('#217 AC-4: the card and button gradients are the mockup stops', () {
-    expect((AppGradients.card as LinearGradient).colors, const [
+    expect((AppLook.standard.gradients.card as LinearGradient).colors, const [
       Color(0xFF27173C),
       Color(0xFF190F28),
     ]);
-    expect((AppGradients.primaryButton as LinearGradient).colors, const [
-      Color(0xFF9042F5),
-      Color(0xFF6F27D7),
-    ]);
+    expect(
+      (AppLook.standard.gradients.primaryButton as LinearGradient).colors,
+      const [Color(0xFF9042F5), Color(0xFF6F27D7)],
+    );
   });
 
   test('#217 AC-4: the surface colors are the mockup values', () {
-    expect(AppSurfaceColors.hairline, _css(0xEBDBF9, 0.09));
-    expect(AppSurfaceColors.secondaryFill, _css(0xD4B5F7, 0.09));
-    expect(AppSurfaceColors.secondaryEdge, _css(0xD4B5F7, 0.28));
+    expect(AppLook.standard.surface.hairline, _css(0xEBDBF9, 0.09));
+    expect(AppLook.standard.surface.secondaryFill, _css(0xD4B5F7, 0.09));
+    expect(AppLook.standard.surface.secondaryEdge, _css(0xD4B5F7, 0.28));
     expect(AppSurfaceColors.raisedButtonFill.a, 0);
     expect(AppColors.cardShadow, _css(0x000000, 0.35));
   });

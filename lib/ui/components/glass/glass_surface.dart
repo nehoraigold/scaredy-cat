@@ -7,6 +7,7 @@ import 'package:scaredy_cat/ui/components/cards/top_edge_highlight_painter.dart'
 import 'package:scaredy_cat/ui/components/glass/glass_tint.dart';
 import 'package:scaredy_cat/ui/components/glass/saturation_matrix.dart';
 import 'package:scaredy_cat/ui/theme/app_elevation.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 
 /// A glass surface floating above scrolling content: it blurs and saturates
 /// what is behind it under a translucent tint, with a thin edge, a light line
@@ -44,12 +45,13 @@ class GlassSurface extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final look = AppLook.of(context);
     final isSolid = MediaQuery.highContrastOf(context);
-    final fill = _fill(context, isSolid);
+    final fill = _fill(context, look, isSolid);
     return DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: borderRadius,
-        boxShadow: AppElevation.glass.shadow,
+        boxShadow: look.elevation.glass.shadow,
       ),
       child: ClipRRect(
         borderRadius: borderRadius,
@@ -60,21 +62,24 @@ class GlassSurface extends StatelessWidget {
     );
   }
 
-  Widget _fill(BuildContext context, bool isSolid) => DecoratedBox(
-    decoration: BoxDecoration(
-      gradient: isSolid ? tint.solidGradient : tint.gradient,
-      borderRadius: borderRadius,
-      border: Border.fromBorderSide(tint.edge),
-    ),
-    child: CustomPaint(
-      foregroundPainter: TopEdgeHighlightPainter(
+  Widget _fill(BuildContext context, AppLook look, bool isSolid) {
+    final edge = tint.edgeIn(look);
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: isSolid ? tint.solidGradientIn(look) : tint.gradientIn(look),
         borderRadius: borderRadius,
-        color: AppElevation.glass.highlight,
-        inset: tint.edge.width,
+        border: Border.fromBorderSide(edge),
       ),
-      child: onTap == null ? child : _tappable(context),
-    ),
-  );
+      child: CustomPaint(
+        foregroundPainter: TopEdgeHighlightPainter(
+          borderRadius: borderRadius,
+          color: look.elevation.glass.highlight,
+          inset: edge.width,
+        ),
+        child: onTap == null ? child : _tappable(context),
+      ),
+    );
+  }
 
   Widget _tappable(BuildContext context) => SilentTapTarget(
     onTap: onTap,

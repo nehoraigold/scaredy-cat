@@ -6,7 +6,7 @@ import 'package:scaredy_cat/ui/components/glyphs/glyph_icon.dart';
 import 'package:scaredy_cat/ui/components/motion/fade_switcher.dart';
 import 'package:scaredy_cat/ui/components/playback/now_playing_progress_ring.dart';
 import 'package:scaredy_cat/ui/components/playback/playback_control.dart';
-import 'package:scaredy_cat/ui/theme/app_glass_colors.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/app_now_playing_layout.dart';
 
 /// The now-playing bar's progress ring as a play/pause button: a 48 dp tap
@@ -55,7 +55,7 @@ class NowPlayingToggle extends StatelessWidget {
       builder: (context, isPressed) => Stack(
         alignment: Alignment.center,
         children: [
-          _pressedDisc(isPressed),
+          _pressedDisc(context, isPressed),
           NowPlayingProgressRing(progress: progress),
           _glyph(context),
         ],
@@ -63,12 +63,15 @@ class NowPlayingToggle extends StatelessWidget {
     ),
   );
 
-  static Widget _pressedDisc(bool isPressed) => PressedFill(
-    isPressed: isPressed,
-    color: AppGlassColors.ringTrack,
-    shape: BoxShape.circle,
-    child: const SizedBox.square(dimension: AppNowPlayingLayout.nowPlayingRing),
-  );
+  static Widget _pressedDisc(BuildContext context, bool isPressed) =>
+      PressedFill(
+        isPressed: isPressed,
+        color: AppLook.of(context).glass.ringTrack,
+        shape: BoxShape.circle,
+        child: const SizedBox.square(
+          dimension: AppNowPlayingLayout.nowPlayingRing,
+        ),
+      );
 
   // Keyed by the glyph, so play ⇄ pause cross-fades while the semantics
   // label switches at once.

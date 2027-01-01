@@ -4,8 +4,8 @@ import 'package:scaredy_cat/domain/movies/movie.dart';
 import 'package:scaredy_cat/ui/components/cards/divided_sliver_card.dart';
 import 'package:scaredy_cat/ui/components/movies/movie_row.dart';
 import 'package:scaredy_cat/ui/screens/movies_screen.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
-import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
 
 import '../../fakes/movie_builder.dart';
 import '../../fakes/scare_at.dart';
@@ -13,7 +13,8 @@ import '../large_text_phone.dart';
 import 'movies_screen_harness.dart';
 
 final _hairlines = find.byWidgetPredicate(
-  (widget) => widget is ColoredBox && widget.color == AppSurfaceColors.hairline,
+  (widget) =>
+      widget is ColoredBox && widget.color == AppLook.standard.surface.hairline,
   description: 'hairline',
 );
 

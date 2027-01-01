@@ -2,13 +2,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/glyphs/app_glyph.dart';
 import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
-import 'package:scaredy_cat/ui/theme/app_elevation.dart';
-import 'package:scaredy_cat/ui/theme/app_gradients.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/app_radius.dart';
 import 'package:scaredy_cat/ui/theme/app_sheet_layout.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
-import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
 import 'package:scaredy_cat/ui/theme/app_typography.dart';
 
 /// `#RRGGBB` at [opacity], rounded the way a browser stores it.
@@ -25,18 +23,18 @@ void _expectStyle(TextStyle style, double size, FontWeight weight) {
 void main() {
   test('#201: the sheet colors, gradient, depth and radius are the mockup '
       'values', () {
-    expect(AppSurfaceColors.scrim, _css(0x040208, 0.66));
-    expect(AppSurfaceColors.sheetBody, const Color(0xFFCFC3DF));
-    expect(AppGradients.sheet.colors, const [
+    expect(AppLook.standard.surface.scrim, _css(0x040208, 0.66));
+    expect(AppLook.standard.surface.sheetBody, const Color(0xFFCFC3DF));
+    expect(AppLook.standard.gradients.sheet.colors, const [
       Color(0xFF321D4D),
       Color(0xFF1D1130),
     ]);
-    final shadow = AppElevation.sheet.shadow.single;
+    final shadow = AppLook.standard.elevation.sheet.shadow.single;
     expect(shadow.offset, const Offset(0, -10));
     expect(shadow.blurRadius, 33.8);
     expect(shadow.color, _css(0x000000, 0.5));
     expect(shadow.blurStyle, BlurStyle.outer);
-    expect(AppElevation.sheet.highlight, _css(0xEBDBF9, 0.18));
+    expect(AppLook.standard.elevation.sheet.highlight, _css(0xEBDBF9, 0.18));
     expect(AppRadius.sheet, 38);
   });
 

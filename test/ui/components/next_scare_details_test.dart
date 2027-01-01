@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/timer/next_scare_details.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
-import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
 import 'package:scaredy_cat/ui/theme/app_timer_typography.dart';
 
 import 'component_harness.dart';
@@ -19,7 +19,7 @@ void main() {
     expect(
       description.style,
       AppTimerTypography.scareDescription.copyWith(
-        color: AppSurfaceColors.scareDescription,
+        color: AppLook.standard.surface.scareDescription,
       ),
     );
     final details = tester.getRect(find.byType(NextScareDetails));

@@ -3,8 +3,8 @@ import 'package:scaredy_cat/application/warnings/warning_test_controller.dart';
 import 'package:scaredy_cat/ui/components/timer/ring_geometry.dart';
 import 'package:scaredy_cat/ui/components/timer/timer_ring_painter.dart';
 import 'package:scaredy_cat/ui/theme/app_content_typography.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
-import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
 import 'package:scaredy_cat/ui/theme/app_typography.dart';
 import 'package:scaredy_cat/ui/theme/app_warning_test_layout.dart';
 import 'package:scaredy_cat/ui/theme/app_warning_test_typography.dart';
@@ -28,13 +28,14 @@ class WarningTestCountdown extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
+    final look = AppLook.of(context);
+    final colors = look.colorScheme;
     return Padding(
       padding: const EdgeInsets.only(top: AppWarningTestLayout.waitingTop),
       child: Column(
         spacing: AppWarningTestLayout.waitingGap,
         children: [
-          ExcludeSemantics(child: _ring(colors)),
+          ExcludeSemantics(child: _ring(look)),
           Column(
             spacing: AppSpacing.statusDetailGap,
             children: [
@@ -42,7 +43,7 @@ class WarningTestCountdown extends StatelessWidget {
               _centered(
                 arrivesSoon,
                 AppWarningTestTypography.detail,
-                AppSurfaceColors.testDetail,
+                look.surface.testDetail,
               ),
             ],
           ),
@@ -62,12 +63,13 @@ class WarningTestCountdown extends StatelessWidget {
   }
 
   // The digit scales down rather than spill out of the ring at large text.
-  Widget _ring(ColorScheme colors) => SizedBox.square(
+  Widget _ring(AppLook look) => SizedBox.square(
     dimension: AppWarningTestLayout.ring,
     child: CustomPaint(
       painter: TimerRingPainter(
         progress: _progress,
         isImminent: false,
+        look: look,
         geometry: RingGeometry.warningTest,
       ),
       child: Padding(
@@ -76,7 +78,9 @@ class WarningTestCountdown extends StatelessWidget {
           fit: BoxFit.scaleDown,
           child: Text(
             '$secondsLeft',
-            style: AppTypography.countdown.copyWith(color: colors.onSurface),
+            style: AppTypography.countdown.copyWith(
+              color: look.colorScheme.onSurface,
+            ),
           ),
         ),
       ),

@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/theme/app_gradients.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 
 /// The dark fade over the bottom of scrolling content. Under the floating
@@ -43,8 +43,10 @@ class BottomFade extends StatelessWidget {
       child: SizedBox(
         width: double.infinity,
         height: _fixedHeight ?? _barAreaHeight(context),
-        child: const DecoratedBox(
-          decoration: BoxDecoration(gradient: AppGradients.bottomFade),
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: AppLook.of(context).gradients.bottomFade,
+          ),
         ),
       ),
     ),

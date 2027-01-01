@@ -3,8 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/buttons/primary_action_button.dart';
 import 'package:scaredy_cat/ui/components/cards/raised_surface.dart';
 import 'package:scaredy_cat/ui/components/glyphs/app_glyph.dart';
-import 'package:scaredy_cat/ui/theme/app_elevation.dart';
-import 'package:scaredy_cat/ui/theme/app_gradients.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 
 import 'component_harness.dart';
 
@@ -21,8 +20,8 @@ void main() {
     );
 
     final surface = tester.widget<RaisedSurface>(_surface);
-    expect(surface.gradient, AppGradients.primaryButton);
-    expect(surface.depth, AppElevation.button);
+    expect(surface.gradient, AppLook.standard.gradients.primaryButton);
+    expect(surface.depth, AppLook.standard.elevation.button);
     expect(surface.borderRadius, PrimaryActionButton.borderRadius);
     expect(
       find.descendant(of: _surface, matching: _button),

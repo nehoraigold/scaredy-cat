@@ -3,8 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/glass/glass_tab.dart';
 import 'package:scaredy_cat/ui/navigation/bottom_bar/movie_search_dock.dart';
 import 'package:scaredy_cat/ui/screens/settings_screen/about_menu_card.dart';
-import 'package:scaredy_cat/ui/theme/app_glass_colors.dart';
 import 'package:scaredy_cat/ui/theme/app_glass_typography.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 
 import '../../fakes/reduce_motion_settings.dart';
@@ -51,7 +51,7 @@ void main() {
       expect(isShown('Settings'), isTrue);
       expect(isShown('Movies'), isFalse);
       final label = _labelStyle(tester, 'Settings');
-      expect(label.color, AppGlassColors.tabSelected);
+      expect(label.color, AppLook.standard.glass.tabSelected);
       expect(label.fontWeight, AppGlassTypography.tabLabelSelected.fontWeight);
       expect(await tester.pumpAndSettle(), 1, reason: 'no frames left');
     });

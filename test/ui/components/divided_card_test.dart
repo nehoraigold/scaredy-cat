@@ -2,7 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/cards/app_card.dart';
 import 'package:scaredy_cat/ui/components/cards/divided_card.dart';
-import 'package:scaredy_cat/ui/theme/app_surface_colors.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 
 import 'component_harness.dart';
 
@@ -11,7 +11,8 @@ const _cardWidth = 300.0;
 const _indent = 18.0;
 
 final _hairlines = find.byWidgetPredicate(
-  (widget) => widget is ColoredBox && widget.color == AppSurfaceColors.hairline,
+  (widget) =>
+      widget is ColoredBox && widget.color == AppLook.standard.surface.hairline,
   description: 'hairline',
 );
 

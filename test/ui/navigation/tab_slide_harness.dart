@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/theme/app_glass_colors.dart';
+import 'package:scaredy_cat/ui/theme/app_look.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 
 import 'tab_motion_harness.dart';
@@ -73,6 +73,6 @@ Offset pagesPoint(WidgetTester tester, double across, double down) {
 /// Whether [tab]'s label color is between unselected and selected.
 bool isLabelBlending(WidgetTester tester, String tab) => isBetween(
   tester.widget<Text>(inBar(find.text(tab))).style!.color!.r,
-  AppGlassColors.tabUnselected.r,
-  AppGlassColors.tabSelected.r,
+  AppLook.standard.glass.tabUnselected.r,
+  AppLook.standard.glass.tabSelected.r,
 );
