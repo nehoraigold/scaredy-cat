@@ -29,20 +29,20 @@ final class WarnedScares {
 
   /// The scare to warn about at [position] with [lead], and the state after
   /// it, with through = max(through, position + lead). A scare left to a
-  /// notification is never due.
-  ({JumpScare? due, WarnedScares next}) check(
+  /// notification is never due, and never skipped for being late.
+  ({JumpScare? due, bool hasSkipped, WarnedScares next}) check(
     JumpScareSchedule schedule, {
     required Duration position,
     required Duration lead,
   }) {
     final upTo = position + lead;
-    final due = DueJumpScare.find(
+    final (:due, :hasSkipped) = DueJumpScare.find(
       schedule.where(_isLeftToApp),
       after: through,
       upTo: upTo,
       position: position,
     );
-    return (due: due, next: _atLeast(upTo));
+    return (due: due, hasSkipped: hasSkipped, next: _atLeast(upTo));
   }
 
   /// After moving forward to [position]: through = max(through, position),

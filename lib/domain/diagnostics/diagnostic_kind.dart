@@ -5,4 +5,7 @@ enum DiagnosticKind {
 
   /// A jump scare warning that may not have reached the viewer.
   warningFailure,
+
+  /// A crash that closed an earlier run of the app.
+  crash,
 }

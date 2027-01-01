@@ -70,10 +70,8 @@ void main() {
     expect(app.createdVisibilities, hasLength(visibilities.length * 2));
     expect(app.visibility.isDisposed, isFalse);
     expect(app.createdAppUses.map((use) => use.isDisposed), [
-      true,
-      true,
-      false,
-      false,
+      ...[true, true, true],
+      ...[false, false, false],
     ]);
     expect(app.backgroundWarningScheduler.pending, isEmpty);
   });

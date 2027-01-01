@@ -138,12 +138,12 @@ void main() {
   });
 
   testWidgets('AC-34: the drag\'s own AppUse exists from launch and comes '
-      'first, so the hold is cancelled before warnings are planned', (
-    tester,
-  ) async {
+      'before the one that plans warnings, so the hold is cancelled '
+      'first', (tester) async {
     final app = AppHarness([longMovie]);
     await app.pump(tester);
-    expect(app.createdAppUses, hasLength(2));
+    // The first belongs to the check for skipped warnings (#544).
+    final [_, dragAppUse, planningAppUse] = app.createdAppUses;
     await app.openMovie(tester, longMovie.title);
     await watchMovie(tester);
     _drags(tester)
@@ -151,20 +151,18 @@ void main() {
       ..turnBy(0.4);
     final scheduler = app.backgroundWarningScheduler;
 
-    app.createdAppUses.first.leave();
+    dragAppUse.leave();
     expect(_read<PlaybackController>(tester).isHeld, isFalse);
     expect(scheduler.scheduled, isEmpty);
 
-    app.createdAppUses.last.leave();
+    planningAppUse.leave();
     expect(scheduler.scheduled, hasLength(1));
     expect(scheduler.pending, hasLength(3));
 
     await app.remount(tester);
     expect(app.createdAppUses.map((appUse) => appUse.isDisposed), [
-      true,
-      true,
-      false,
-      false,
+      ...[true, true, true],
+      ...[false, false, false],
     ]);
   });
 }

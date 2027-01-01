@@ -5,6 +5,7 @@ import 'fake_app_use.dart';
 import 'fake_app_visibility.dart';
 import 'fake_background_warning_permission.dart';
 import 'fake_error_source.dart';
+import 'fake_native_crash_source.dart';
 import 'fake_one_shot_timer.dart';
 import 'fake_playback_clock.dart';
 import 'fake_ports.dart';
@@ -63,15 +64,18 @@ void main() {
 
     test('diagnostics', () {
       FakeErrorSource createErrorSource() => FakeErrorSource();
+      FakeNativeCrashSource createCrashSource() => FakeNativeCrashSource();
       final store = InMemoryReportStore();
       final sender = RecordingReportSender();
       final ports = FakePorts.diagnostics(
         createErrorSource: createErrorSource,
+        createCrashSource: createCrashSource,
         store: store,
         sender: sender,
       );
 
       expect(ports.createErrorSource, same(createErrorSource));
+      expect(ports.createCrashSource, same(createCrashSource));
       expect(ports.store, same(store));
       expect(ports.sender, same(sender));
     });
@@ -131,6 +135,7 @@ void main() {
       final second = FakePorts.diagnostics();
 
       expect(first.createErrorSource(), isNot(same(first.createErrorSource())));
+      expect(first.createCrashSource(), isNot(same(first.createCrashSource())));
       expect(first.store, isNot(same(second.store)));
       expect(first.sender, isNot(same(second.sender)));
     });

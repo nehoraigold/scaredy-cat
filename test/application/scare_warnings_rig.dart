@@ -4,7 +4,9 @@ import 'package:scaredy_cat/domain/jump_scares/jump_scare_schedule.dart';
 import 'package:scaredy_cat/domain/warnings/scare_filter.dart';
 
 import '../fakes/recording_jump_scare_alert.dart';
+import '../fakes/recording_missed_warning_reporter.dart';
 import '../fakes/scare_at.dart';
+import '../fakes/skipped_warning_check_builder.dart';
 
 /// [PreferredScareWarnings] over one scare at each of [scareSeconds], with a
 /// recording alert, and a lead and a scare filter a test can change.
@@ -16,6 +18,7 @@ class ScareWarningsRig {
       alert: alert,
       leadTime: leadTime,
       scareFilter: scareFilter,
+      skippedWarnings: buildSkippedWarningCheck(reporter: missedWarnings),
     );
   }
 
@@ -23,6 +26,7 @@ class ScareWarningsRig {
   final scareFilter = ValueNotifier(ScareFilter.all);
   final JumpScareSchedule schedule;
   final alert = RecordingJumpScareAlert();
+  final missedWarnings = RecordingMissedWarningReporter();
   late final PreferredScareWarnings warnings;
 
   bool warnAt(Duration position) => warnings.warnDueAt(position, schedule);

@@ -105,7 +105,8 @@ void main() {
       expect(rig.preference.isOn, isOn);
       expect(rig.queue.unsent, isEmpty);
       expect(store.written.whereType<bool>().last, isOn);
-      final queueWrites = store.written.where((value) => value is! bool);
+      // The switch saves a bool, and the crash cutoff a number.
+      final queueWrites = store.written.whereType<String?>();
       expect(queueWrites.last, isNull, reason: 'the last write is a delete');
     });
   }

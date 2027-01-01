@@ -7,6 +7,7 @@ import 'package:scaredy_cat/domain/device/app_use.dart';
 import 'package:scaredy_cat/domain/device/app_visibility.dart';
 import 'package:scaredy_cat/domain/device/screen_wake_lock.dart';
 import 'package:scaredy_cat/domain/diagnostics/error_source.dart';
+import 'package:scaredy_cat/domain/diagnostics/native_crash_source.dart';
 import 'package:scaredy_cat/domain/diagnostics/report_sender.dart';
 import 'package:scaredy_cat/domain/diagnostics/report_store.dart';
 import 'package:scaredy_cat/domain/haptics/haptic_device.dart';
@@ -23,6 +24,7 @@ import 'fake_app_use.dart';
 import 'fake_app_visibility.dart';
 import 'fake_background_warning_permission.dart';
 import 'fake_error_source.dart';
+import 'fake_native_crash_source.dart';
 import 'fake_one_shot_timer.dart';
 import 'fake_playback_clock.dart';
 import 'in_memory_report_store.dart';
@@ -67,10 +69,12 @@ abstract final class FakePorts {
 
   static DiagnosticsPorts diagnostics({
     ErrorSource Function() createErrorSource = FakeErrorSource.new,
+    NativeCrashSource Function() createCrashSource = FakeNativeCrashSource.new,
     ReportStore? store,
     ReportSender? sender,
   }) => DiagnosticsPorts(
     createErrorSource: createErrorSource,
+    createCrashSource: createCrashSource,
     store: store ?? InMemoryReportStore(),
     sender: sender ?? RecordingReportSender(),
   );

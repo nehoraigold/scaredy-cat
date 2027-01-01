@@ -28,6 +28,7 @@ import '../fakes/in_memory_preference_store.dart';
 import '../fakes/recording_background_warning_scheduler.dart';
 import '../fakes/recording_haptic_device.dart';
 import '../fakes/recording_jump_scare_alert.dart';
+import '../fakes/recording_missed_warning_reporter.dart';
 import '../fakes/recording_screen_wake_lock.dart';
 import '../fakes/recording_tap_feedback.dart';
 import '../fakes/recording_warning_test_sender.dart';
@@ -56,6 +57,7 @@ class AppHarness {
   final backgroundWarningPermission = FakeBackgroundWarningPermission();
   final backgroundWarningScheduler = RecordingBackgroundWarningScheduler();
   final warningTestSender = RecordingWarningTestSender();
+  final missedWarnings = RecordingMissedWarningReporter();
 
   /// Where background warnings arrive. Set it before [pump].
   WarningDestination warningDestination = WarningDestination.phone;
@@ -126,6 +128,7 @@ class AppHarness {
     haptics: shipped?.haptics ?? _haptics(),
     device: _device(),
     backgroundWarnings: shipped?.backgroundWarnings ?? _backgroundWarnings(),
+    missedWarnings: shipped?.missedWarnings ?? missedWarnings,
     preferenceStore: preferenceStore,
     diagnostics: diagnostics ?? shipped?.diagnostics,
     buildInfo: buildInfo,

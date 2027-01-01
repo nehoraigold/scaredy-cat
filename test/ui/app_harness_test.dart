@@ -25,6 +25,7 @@ void main() {
       same(harness.backgroundWarningScheduler),
     );
     expect(app.backgroundWarnings.testSender, same(harness.warningTestSender));
+    expect(app.missedWarnings, same(harness.missedWarnings));
     expect(app.preferenceStore, same(harness.preferenceStore));
   });
 

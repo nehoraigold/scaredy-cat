@@ -12,6 +12,7 @@ import '../fakes/fake_wall_clock.dart';
 import '../fakes/recording_background_warning_scheduler.dart';
 import '../fakes/recording_jump_scare_alert.dart';
 import '../fakes/scare_at.dart';
+import '../fakes/skipped_warning_check_builder.dart';
 
 /// Scare A, whose warning is due at [warningA] with the rig's 10 s lead.
 const scareA = Duration(minutes: 1, seconds: 40);
@@ -43,6 +44,7 @@ class OneWarnerRig {
         alert: alert,
         leadTime: leadTime,
         scareFilter: scareFilter,
+        skippedWarnings: buildSkippedWarningCheck(),
       ),
     );
     warnings = BackgroundWarnings(

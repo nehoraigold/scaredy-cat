@@ -33,6 +33,7 @@ import '../fakes/movie_builder.dart';
 import '../fakes/recording_haptic_device.dart';
 import '../fakes/recording_jump_scare_alert.dart';
 import '../fakes/recording_tap_feedback.dart';
+import '../fakes/skipped_warning_check_builder.dart';
 
 final testMovie = buildMovie(
   title: 'The Haunting',
@@ -71,6 +72,7 @@ Future<PlaybackController> pumpInMaterialApp(
       alert: RecordingJumpScareAlert(),
       leadTime: const AlwaysStoppedAnimation(Duration.zero),
       scareFilter: const AlwaysStoppedAnimation(ScareFilter.all),
+      skippedWarnings: buildSkippedWarningCheck(),
     ),
   );
   addTearDown(playback.dispose);

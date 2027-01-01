@@ -3,6 +3,7 @@ import 'package:scaredy_cat/domain/movies/movie_reader.dart';
 
 import 'fake_ports.dart';
 import 'in_memory_preference_store.dart';
+import 'recording_missed_warning_reporter.dart';
 import 'test_movie_list_sources.dart';
 
 /// The app over [reader] and new fakes. It passes none of the optional
@@ -13,5 +14,6 @@ ScaredyCatApp buildApp(MovieReader reader) => ScaredyCatApp(
   haptics: FakePorts.haptics(),
   device: FakePorts.device(),
   backgroundWarnings: FakePorts.backgroundWarnings(),
+  missedWarnings: RecordingMissedWarningReporter(),
   preferenceStore: InMemoryPreferenceStore(),
 );
