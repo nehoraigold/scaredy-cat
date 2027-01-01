@@ -28,8 +28,10 @@ class CrashReportsApp {
   CrashReportsApp({
     Map<String, Object> savedPreferences = const {},
     bool isWeb = true,
+    TargetPlatform platform = TargetPlatform.android,
   }) {
     harness = StartupHarness(
+      platform: platform,
       isWeb: isWeb,
       backendUrl: backendUrl,
       savedPreferences: savedPreferences,

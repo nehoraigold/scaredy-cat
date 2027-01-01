@@ -208,6 +208,8 @@ Jump scare order is known only to JumpScareSchedule; UI lists scares through Jum
 
 Elapsed playback time comes from a monotonic clock behind PlaybackClock, plus wall-clock time the device slept or the app was suspended while running. Ticks only trigger re-evaluation, and ScareWarnings warns once for the scares crossed since its last check, but never for one more than DueJumpScare.lateLimit in the past (why: #5, #69).
 
+A warning skipped for being late is reported only through SkippedWarningCheck, which decides when that was unexpected and passes on no scare data (why: #544).
+
 A jump scare warns WarningLeadTime before it: only ScareWarnings holds WarnedScares, reads the lead at each check and calls JumpScareAlert, while PlaybackController only decides when to check, so a warned scare never warns again, a scare whose lead window has started warns at once, DueJumpScare.lateLimit counts from the scare, and the countdown still runs to the scare (why: #72, #331).
 
 Playback moves only through PlaybackMoves: adjustBy, clamped by PlaybackRange to 0..MovieEnd.timelineEnd (the movie's end when known, otherwise the last jump scare), and letting go of a hold. A move onto MovieEnd.time finishes the movie. A move also moves WarnedScares: forward to the new position, warning at once for unwarned scares within the lead after it, or back to the new position plus the lead but never before the new position, so scares at or before it never alert and scares after it alert once when reached (why: #109, #251, #72, #448).
@@ -294,7 +296,9 @@ The backend URL is build-time configuration (--dart-define=BACKEND_URL) holding 
 
 Each version of a backend endpoint has one home in lib/data/ (MovieApiV1, DiagnosticsApiV1) and nothing outside lib/data/ names it; within a version only optional fields are added, the decoder ignores unknown keys, and a saved movie list keeps the version that wrote it and is read only through that version's decoder (why: #292, #543).
 
-A diagnostic report holds only an error's type, the library and action names written in code, stack frames, the platform and the build, chosen only by ErrorReportBuilder and DiagnosticReportCodec: never an error's message or context, an ID or a time. It waits in a ReportQueue, which holds only what its switch allows, and ReportDelivery sends it only while no movie plays; a failure to save or send one is never reported (why: #543).
+A diagnostic report holds only an error's type or a crash's signal, the library and action names written in code, stack frames, the platform and the build, chosen only by ErrorReportBuilder, NativeCrashReportBuilder and DiagnosticReportCodec: never an error's message or context, an ID or a time. It waits in a ReportQueue, which holds only what its switch allows, and ReportDelivery sends it only while no movie plays; a failure to save or send one is never reported (why: #543, #544).
+
+Crashes of an earlier run come only through NativeCrashSource, which is read at every launch even while Crash reports is off, and CrashCutoff drops any from before it was last turned on; a close by the system or the viewer is never a crash (why: #544).
 
 In backend builds the movie list on screen changes only through MovieListController.load (launch, Try again), refresh (pull to refresh, Update movie list) and showLatest (reopen, via MovieListReopenRefresh); a download is saved, through MoviePayloadStore, only by StoredMovieDownloadCache after it decodes, an automatic download is held until the next reopen, a failed download reaches the user only as one MovieRefreshNotice through RefreshFailureReporter, shown once by the Movies tab, and the bundled list is never a fallback (why: #327, #266).
 

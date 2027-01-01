@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:scaredy_cat/application/warnings/scare_warnings.dart';
+import 'package:scaredy_cat/application/warnings/skipped_warning_check.dart';
 import 'package:scaredy_cat/domain/haptics/jump_scare_alert.dart';
 import 'package:scaredy_cat/domain/jump_scares/jump_scare_schedule.dart';
 import 'package:scaredy_cat/domain/warnings/scare_filter.dart';
@@ -13,11 +14,13 @@ class PreferredScareWarnings implements ScareWarnings {
     required this._alert,
     required this._leadTime,
     required this._scareFilter,
+    required this._skippedWarnings,
   });
 
   final JumpScareAlert _alert;
   final ValueListenable<Duration> _leadTime;
   final ValueListenable<ScareFilter> _scareFilter;
+  final SkippedWarningCheck _skippedWarnings;
 
   WarnedScares _warned = WarnedScares.none;
 
@@ -35,6 +38,10 @@ class PreferredScareWarnings implements ScareWarnings {
     final check = _warned.check(schedule, position: position, lead: leadTime);
     _warned = check.next;
     if (check.due case final due?) _alert.warn(due);
+    _skippedWarnings.afterCheck(
+      hasSkipped: check.hasSkipped,
+      hasNotifications: _warned.byNotification.isNotEmpty,
+    );
     return check.due != null;
   }
 

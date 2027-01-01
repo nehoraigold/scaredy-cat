@@ -12,7 +12,7 @@ Duration? _foundAt(JumpScareSchedule schedule, Duration upTo) =>
       after: Duration.zero,
       upTo: upTo,
       position: upTo,
-    )?.time;
+    ).due?.time;
 
 void main() {
   test('AC-6: a scare 5 s in the past gets no warning', () {
@@ -41,7 +41,7 @@ void main() {
         after: seconds(10),
         upTo: seconds(11),
         position: seconds(11),
-      ),
+      ).due,
       isNull,
     );
     expect(_foundAt(_scareAt10, seconds(9)), isNull);
@@ -67,7 +67,7 @@ void main() {
         after: Duration.zero,
         upTo: seconds(18),
         position: seconds(8),
-      );
+      ).due;
 
       expect(due?.time, seconds(10));
     });
@@ -78,7 +78,7 @@ void main() {
         after: Duration.zero,
         upTo: seconds(21),
         position: const Duration(milliseconds: 11001),
-      );
+      ).due;
 
       expect(due, isNull);
     });

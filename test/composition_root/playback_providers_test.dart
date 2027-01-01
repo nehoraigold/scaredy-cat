@@ -15,6 +15,7 @@ import '../fakes/fake_playback_clock.dart';
 import '../fakes/fake_ports.dart';
 import '../fakes/in_memory_preference_store.dart';
 import '../fakes/recording_jump_scare_alert.dart';
+import '../fakes/recording_missed_warning_reporter.dart';
 import '../fakes/recording_tap_feedback.dart';
 import '../ui/app_harness.dart';
 
@@ -68,6 +69,7 @@ void main() {
             alert: RecordingJumpScareAlert(),
             tapFeedback: RecordingTapFeedback(),
             createAppUse: FakeAppUse.new,
+            missedWarnings: RecordingMissedWarningReporter(),
           ),
         ],
         child: Builder(

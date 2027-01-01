@@ -7,10 +7,12 @@ import 'package:scaredy_cat/application/playback/session_auto_end.dart';
 import 'package:scaredy_cat/application/settings/scare_filter_preference.dart';
 import 'package:scaredy_cat/application/settings/warning_lead_time_preference.dart';
 import 'package:scaredy_cat/application/warnings/preferred_scare_warnings.dart';
+import 'package:scaredy_cat/application/warnings/skipped_warning_check.dart';
 import 'package:scaredy_cat/composition_root/playback_timers.dart';
 import 'package:scaredy_cat/domain/device/app_use.dart';
 import 'package:scaredy_cat/domain/haptics/jump_scare_alert.dart';
 import 'package:scaredy_cat/domain/haptics/tap_feedback.dart';
+import 'package:scaredy_cat/domain/warnings/missed_warning_reporter.dart';
 
 /// The [PlaybackController], the warnings it checks, and the
 /// [PlaybackDragController] and [SessionAutoEnd] that follow it. They go below
@@ -23,7 +25,13 @@ abstract final class PlaybackProviders {
     required JumpScareAlert alert,
     required TapFeedback tapFeedback,
     required AppUse Function() createAppUse,
+    required MissedWarningReporter missedWarnings,
   }) => [
+    Provider(
+      create: (_) =>
+          SkippedWarningCheck(appUse: createAppUse(), reporter: missedWarnings),
+      dispose: (_, SkippedWarningCheck check) => check.dispose(),
+    ),
     ChangeNotifierProvider(
       create: (context) => PlaybackController(
         selection: context.read<MovieSelection>(),
@@ -32,6 +40,7 @@ abstract final class PlaybackProviders {
           alert: alert,
           leadTime: context.read<WarningLeadTimePreference>(),
           scareFilter: context.read<ScareFilterPreference>(),
+          skippedWarnings: context.read<SkippedWarningCheck>(),
         ),
       ),
     ),

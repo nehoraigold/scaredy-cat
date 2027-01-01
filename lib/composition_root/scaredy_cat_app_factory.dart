@@ -19,6 +19,8 @@ import 'package:scaredy_cat/data/haptics/platform_haptic_device.dart';
 import 'package:scaredy_cat/data/movies/backend_uri.dart';
 import 'package:scaredy_cat/data/playback/async_one_shot_timer.dart';
 import 'package:scaredy_cat/data/storage/shared_preferences_store.dart';
+import 'package:scaredy_cat/data/warnings/no_missed_warnings.dart';
+import 'package:scaredy_cat/data/warnings/reported_missed_warnings.dart';
 import 'package:scaredy_cat/domain/build_info/build_info.dart';
 import 'package:scaredy_cat/domain/warnings/warning_destination.dart';
 import 'package:scaredy_cat/ui/settings/settings_area_builders.dart';
@@ -52,6 +54,9 @@ abstract final class ScaredyCatAppFactory {
         screenWakeLock: WakelockPlusScreenWakeLock(),
       ),
       backgroundWarnings: backgroundWarnings,
+      missedWarnings: backgroundWarnings.destination == WarningDestination.none
+          ? const NoMissedWarnings()
+          : const ReportedMissedWarnings(),
       preferenceStore: preferenceStore,
       diagnostics: DiagnosticsPortsFactory.create(
         inputs,

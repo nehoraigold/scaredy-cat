@@ -9,6 +9,7 @@ import 'package:scaredy_cat/ui/settings/settings_area_builders.dart';
 import 'package:scaredy_cat/ui/settings/settings_menu.dart';
 
 import '../../fakes/fake_error_source.dart';
+import '../../fakes/fake_native_crash_source.dart';
 import '../../fakes/fake_ports.dart';
 import '../../fakes/in_memory_preference_store.dart';
 import '../../fakes/recording_report_sender.dart';
@@ -44,6 +45,7 @@ class CrashReportsSettings {
       ..settingsMenu = backendMenu
       ..diagnostics = FakePorts.diagnostics(
         createErrorSource: () => source = FakeErrorSource(),
+        createCrashSource: () => crashes = FakeNativeCrashSource(),
         store: PreferenceReportStore(store),
         sender: sender,
       );
@@ -59,6 +61,7 @@ class CrashReportsSettings {
 
   /// The current mount's.
   late FakeErrorSource source;
+  late FakeNativeCrashSource crashes;
 
   Future<void> openGeneral(WidgetTester tester) async {
     await app.pump(tester);

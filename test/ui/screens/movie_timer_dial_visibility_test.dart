@@ -16,6 +16,7 @@ import '../../fakes/fake_playback_clock.dart';
 import '../../fakes/recording_jump_scare_alert.dart';
 import '../../fakes/recording_tap_feedback.dart';
 import '../../fakes/scare_at.dart';
+import '../../fakes/skipped_warning_check_builder.dart';
 import '../components/component_harness.dart';
 import 'next_scare_harness.dart';
 import 'timer_ring_harness.dart' show inReadout, ringPainter;
@@ -45,6 +46,7 @@ Future<FakePlaybackClock> _pumpDial(
       alert: RecordingJumpScareAlert(),
       leadTime: const AlwaysStoppedAnimation(Duration.zero),
       scareFilter: const AlwaysStoppedAnimation(ScareFilter.all),
+      skippedWarnings: buildSkippedWarningCheck(),
     ),
   );
   addTearDown(playback.dispose);

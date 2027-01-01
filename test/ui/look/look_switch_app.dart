@@ -46,11 +46,14 @@ class LookSwitchApp extends StatelessWidget {
         alert: app.haptics.jumpScareAlert,
         tapFeedback: app.haptics.tapFeedback,
         createAppUse: app.device.createAppUse,
+        missedWarnings: app.missedWarnings,
       ),
       if (app.diagnostics case final ports?)
         ...DiagnosticsProviders.build(
           ports: ports,
+          preferenceStore: app.preferenceStore,
           createAppVisibility: app.device.createAppVisibility,
+          now: app.now,
         ),
       ...KeepScreenOnProviders.build(
         preferenceStore: app.preferenceStore,
