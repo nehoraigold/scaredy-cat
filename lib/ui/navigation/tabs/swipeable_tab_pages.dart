@@ -3,8 +3,8 @@ import 'package:scaredy_cat/ui/navigation/tabs/tab_page_stack.dart';
 import 'package:scaredy_cat/ui/navigation/tabs/tab_slide_controller.dart';
 import 'package:scaredy_cat/ui/navigation/tabs/tab_swipe_detector.dart';
 
-/// The tab pages, which follow [slide]'s position and move it with a sideways
-/// swipe.
+/// The tab pages, which follow [slide]'s pages position and move it with a
+/// sideways swipe.
 class SwipeableTabPages extends StatefulWidget {
   const SwipeableTabPages({
     required this.pages,
@@ -46,9 +46,11 @@ class _SwipeableTabPagesState extends State<SwipeableTabPages> {
     onLost: widget.slide.resume,
     onSystemCancel: widget.slide.cancelDrag,
     child: AnimatedBuilder(
-      animation: widget.slide.position,
-      builder: (_, _) =>
-          TabPageStack(pages: widget.pages, shown: widget.slide.position.value),
+      animation: widget.slide.pagesPosition,
+      builder: (_, _) => TabPageStack(
+        pages: widget.pages,
+        shown: widget.slide.pagesPosition.value,
+      ),
     ),
   );
 }

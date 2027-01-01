@@ -11,7 +11,11 @@ Part of the [design system](../../DESIGN.md), which has the rules for every scre
   Under reduce motion a tap is a cut.
   The search button cuts to Movies as search opens, without a slide.
   A sideways drag on the pages (#375) moves them 1:1 with the finger, with the pill and labels following the same position; on release they settle on the next tab over `move` with `standard` if the drag passed `tabSwipeCommit` (half the width) or the release speed passed `tabSwipeFlingVelocity` (700 dp/s) toward it, and otherwise spring back.
-  No wrap, bounce or haptic at the ends; only a drag that starts mostly horizontal is taken; swiping is off while search is open; a touch during a settle grabs the page; under reduce motion a swipe cuts on release.
+  Past either end, only the tab pages' content follows the finger, by `slideOffset × d ÷ (d + slideOffset)`, where `d` is the finger's distance past the point where the pages stopped.
+  On release it returns to rest over `move` with `standard`, with no overshoot, while the pill, labels, bars and background stay still and the selected tab doesn't change.
+  Reversing unwinds the pull before the pages move.
+  No wrap or haptic at the ends, and under reduce motion nothing moves or fades there.
+  Only a drag that starts mostly horizontal is taken; swiping is off while search is open; a touch during a settle grabs the page; under reduce motion a swipe cuts on release.
   A touch that grabs a slide or a settle and strays no more than `tabSwipeSlop` (8 dp) sideways counts as a still touch: on release the pages finish where they were heading.
   The bars stay fixed, and a page fully off screen is offstage.
   Each tab is a silent tap target (no splash), and screen readers hear one selectable button per tab ("Movies, Tab 1 of 3").

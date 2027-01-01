@@ -3,6 +3,9 @@ import 'package:scaredy_cat/ui/navigation/tabs/tab_slide_controller.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 
 extension on TabSlideController {
+  /// Starts a drag over pages 400 dp wide.
+  void grab() => startDrag(pageWidth: 400);
+
   /// Drags pages 400 dp wide by [tabs] of their width.
   void dragTabs(double tabs) => dragBy(tabs * 400, pageWidth: 400);
 }
@@ -50,7 +53,7 @@ void main() {
 
   testWidgets('a swipe selects only when it settles', (tester) async {
     final slide = create(tester)
-      ..startDrag()
+      ..grab()
       ..dragTabs(0.6)
       ..release(0);
 
@@ -109,7 +112,7 @@ void main() {
 
   testWidgets('a drag never leaves the tabs', (tester) async {
     final slide = create(tester)
-      ..startDrag()
+      ..grab()
       ..dragTabs(-0.5);
     expect(slide.position.value, 0);
 
@@ -121,7 +124,7 @@ void main() {
       'cuts', (tester) async {
     slideDuration = Duration.zero;
     final slide = create(tester)
-      ..startDrag()
+      ..grab()
       ..dragTabs(0.6);
     expect(slide.position.value, 0);
 
@@ -136,7 +139,7 @@ void main() {
     tester,
   ) async {
     final slide = create(tester)
-      ..startDrag()
+      ..grab()
       ..dragTabs(0.1)
       ..release(1000);
     await run(tester, AppMotion.move ~/ 10);
@@ -144,7 +147,7 @@ void main() {
 
     slide
       ..hold()
-      ..startDrag()
+      ..grab()
       ..release(0);
     await settle(tester);
 
