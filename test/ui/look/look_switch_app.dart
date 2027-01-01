@@ -5,6 +5,7 @@ import 'package:scaredy_cat/application/movies/movie_search.dart';
 import 'package:scaredy_cat/application/movies/movie_selection.dart';
 import 'package:scaredy_cat/composition_root/app_home.dart';
 import 'package:scaredy_cat/composition_root/background_warning_providers.dart';
+import 'package:scaredy_cat/composition_root/diagnostics_providers.dart';
 import 'package:scaredy_cat/composition_root/keep_screen_on_providers.dart';
 import 'package:scaredy_cat/composition_root/movie_list_providers.dart';
 import 'package:scaredy_cat/composition_root/playback_providers.dart';
@@ -46,6 +47,11 @@ class LookSwitchApp extends StatelessWidget {
         tapFeedback: app.haptics.tapFeedback,
         createAppUse: app.device.createAppUse,
       ),
+      if (app.diagnostics case final ports?)
+        ...DiagnosticsProviders.build(
+          ports: ports,
+          createAppVisibility: app.device.createAppVisibility,
+        ),
       ...KeepScreenOnProviders.build(
         preferenceStore: app.preferenceStore,
         wakeLock: app.device.screenWakeLock,
