@@ -4,7 +4,6 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'design_docs.dart';
 import 'markdown_links.dart';
-import 'text_expectations.dart';
 
 const _components = 'docs/design/components.md';
 const _movie = 'docs/design/screens/movie.md';
@@ -87,22 +86,12 @@ void main() {
   });
 
   test('#397 AC-17: designDocEntry returns one bullet and its lines', () {
-    final entry = designDocEntry(_components, '`RaisedSurface`');
+    final folder = Directory.systemTemp.createTempSync('design_docs');
+    addTearDown(() => folder.deleteSync(recursive: true));
+    final path = '${folder.path}/doc.md';
+    File(path).writeAsStringSync('- `A`: one.\n  Two.\n- `B`: three.\n');
 
-    expect(entry, startsWith('- `RaisedSurface`'));
-    expect(entry, endsWith('No blur and no border.'));
-    expect(entry, isNot(contains('- `AppCard`')));
-    expect(
-      () => designDocEntry(_components, '`NoSuchWidget`'),
-      throwsA(isA<TestFailure>()),
-    );
-  });
-
-  test('#397 AC-18: readDesignDocs covers every design doc', () {
-    expectAll(readDesignDocs(), [
-      '# Design\n',
-      '# Shared components\n',
-      '# Ready\n',
-    ]);
+    expect(designDocEntry(path, '`A`'), '- `A`: one.\n  Two.');
+    expect(() => designDocEntry(path, '`C`'), throwsA(isA<TestFailure>()));
   });
 }

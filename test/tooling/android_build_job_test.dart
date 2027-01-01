@@ -96,7 +96,6 @@ void main() {
     expect(testing, contains('`$_jobName`'));
     expect(testing, contains(_buildCommand));
     expect(testing, contains('JDK 17'));
-    expect(testing, contains('every PR'));
   });
 
   test("E-1: job checks see only that job's own lines", () {

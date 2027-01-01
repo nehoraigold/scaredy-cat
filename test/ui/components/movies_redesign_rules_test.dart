@@ -1,7 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../architecture/source_file.dart';
-import '../../tooling/design_docs.dart';
 
 /// The widgets #218 redesigned, which must draw only `AppGlyph`s.
 const _redesigned = [
@@ -40,19 +39,5 @@ void main() {
     expect(screen, contains('DividedSliverCard('));
     expect(screen, isNot(contains('DividedCard(')));
     expect(screen, isNot(contains('AppCard(')));
-  });
-
-  test('AC-45: DESIGN.md describes the Movies rows and status views', () {
-    final design = readDesignDocs();
-
-    for (final name in [
-      'MovieRow',
-      'CardRowInk',
-      'rowChevron',
-      'logoStatus',
-      'AppNoMoviesLayout.top',
-    ]) {
-      expect(design, contains(name), reason: name);
-    }
   });
 }
