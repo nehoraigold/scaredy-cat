@@ -8,53 +8,71 @@ import 'package:scaredy_cat/domain/storage/preference_store_failure.dart';
 /// applies a choice at once and saves it after, so the UI never waits on
 /// storage.
 abstract class StoredChoice<T extends Object> extends ChangeNotifier {
-  StoredChoice(this._store, {required this._key, required this._format});
+  StoredChoice(
+    this._store, {
+    required this._key,
+    required this._format,
+    this._choiceWhenUnknown,
+  });
 
   final PreferenceStore _store;
   final String _key;
   final PreferenceFormat<T> _format;
+
+  /// The [choice] once a read or a save has failed and nothing has told what
+  /// is stored. Null counts as never chosen.
+  final T? _choiceWhenUnknown;
   T? _choice;
   Future<void>? _loading;
 
-  // Counts calls to choose and keep, so a load or a failed save that finishes late
-  // can tell that a newer choice was made and leave it alone.
+  /// What the last read or save to succeed says is stored. Null until one has.
+  ({T? value})? _saved;
+
+  /// Whether a choice made in this run applies, rather than the stored one.
+  bool _isChosen = false;
+
+  // Counts calls to choose and keep, so a failed save that finishes late can
+  // tell that a newer choice was made and leave it alone.
   int _choiceCount = 0;
 
-  /// The user's saved choice. Null when they haven't chosen, when they chose
-  /// to follow the default, or when the read failed.
+  /// The choice that applies. Null when the user hasn't chosen, when they
+  /// chose to follow the default, or until the stored choice is read. After a
+  /// failure that leaves the stored choice unknown, it is the setting's
+  /// choiceWhenUnknown.
   T? get choice => _choice;
 
   /// Reads the stored choice once: later calls complete with the first. A
-  /// [PreferenceReadFailure] or no value keeps null, and a choice made while
-  /// reading wins over the stored one.
+  /// choice made in this run wins over the stored one, unless saving it has
+  /// failed.
   Future<void> load() => _loading ??= _load();
 
   Future<void> _load() async {
-    final countAtStart = _choiceCount;
+    await _readSaved();
+    _followSaved();
+  }
+
+  Future<void> _readSaved() async {
     try {
       final stored = await _format.read(_store, _key);
-      if (_choiceCount == countAtStart) _apply(stored);
+      // A save that finished during the read is newer than what it returns.
+      _saved ??= (value: stored);
     } on PreferenceReadFailure {
-      onReadFailed();
+      return;
     }
   }
 
-  /// Called when the stored choice can't be read. A setting overrides it only
-  /// if that must not count as never chosen.
-  @protected
-  void onReadFailed() {}
-
   /// Applies and notifies, then saves: a value is written, and null removes
-  /// the key. On a [PreferenceWriteFailure] it reverts, unless a newer choice
-  /// has started, notifies and rethrows.
+  /// the key. On a [PreferenceWriteFailure] it rethrows and, unless a newer
+  /// choice has started, goes back to what is known to be stored.
   Future<void> choose({required T? value}) async {
-    final previous = _choice;
-    final count = ++_choiceCount;
-    _apply(value);
+    final count = _applyChosen(value);
     try {
       await _save(value);
     } on PreferenceWriteFailure {
-      if (_choiceCount == count) _apply(previous);
+      if (_choiceCount == count) {
+        _isChosen = false;
+        _followSaved();
+      }
       rethrow;
     }
   }
@@ -63,8 +81,7 @@ abstract class StoredChoice<T extends Object> extends ChangeNotifier {
   /// still applies until the app closes, and nothing is thrown.
   @protected
   Future<void> keep(T value) async {
-    _choiceCount++;
-    _apply(value);
+    _applyChosen(value);
     try {
       await _save(value);
     } on PreferenceWriteFailure {
@@ -72,8 +89,27 @@ abstract class StoredChoice<T extends Object> extends ChangeNotifier {
     }
   }
 
-  Future<void> _save(T? value) =>
-      value == null ? _store.remove(_key) : _format.write(_store, _key, value);
+  /// Returns the number of this choice.
+  int _applyChosen(T? value) {
+    final count = ++_choiceCount;
+    _isChosen = true;
+    _apply(value);
+    return count;
+  }
+
+  Future<void> _save(T? value) async {
+    await (value == null
+        ? _store.remove(_key)
+        : _format.write(_store, _key, value));
+    _saved = (value: value);
+    _followSaved();
+  }
+
+  void _followSaved() {
+    if (_isChosen) return;
+    final saved = _saved;
+    _apply(saved == null ? _choiceWhenUnknown : saved.value);
+  }
 
   void _apply(T? choice) {
     if (_choice == choice) return;

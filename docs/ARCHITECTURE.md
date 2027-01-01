@@ -122,11 +122,13 @@ An application class that reads another state holder takes a narrow Listenable i
 
 Widgets in lib/ui/components/ take data and callbacks through their constructors and never read providers; only screens, NowPlayingSlot, MovieSearchDock, MovieSearchButton, ReduceMotionOverride, and the setting rows, area summaries and save error card in lib/ui/settings/ read state holders (why: #51, #70, #71, #200, #225, #247, #547).
 
-Settings is a menu of SettingsAreas built once at startup by SettingsMenu.of from settingsAreaBuilders and the SettingsPlatform, and each area opens the shared SettingsAreaScreen; an area or setting never changes the menu or that screen, values persist only through the PreferenceStore built in ScaredyCatAppFactory, a failed read means the default, except for a switch that sends data from the phone, where it means off (StoredChoice.onReadFailed), and a failed write reverts the value and is reported only through SettingsSaveStatus (why: #71, #247, #543).
+Settings is a menu of SettingsAreas built once at startup by SettingsMenu.of from settingsAreaBuilders and the SettingsPlatform, and each area opens the shared SettingsAreaScreen; an area or setting never changes the menu or that screen, values persist only through the PreferenceStore built in ScaredyCatAppFactory, a failed read means the default, except for a switch that sends data from the phone, where it means off (StoredChoice's choiceWhenUnknown), and a failed write reverts the value and is reported only through SettingsSaveStatus (why: #71, #247, #543).
 
 A Settings area leaves out a background-warning row through SettingsPlatform.warningDestination, never by checking the platform (why: #356).
 
 A setting's state holder extends StoredChoice with its PreferenceFormat, the one implementation of the save contract and its load and save races; its provider is built only with SettingProvider, which starts its load (why: #250, #72, #494).
+
+A StoredChoice whose save through choose fails goes back to what storage is known to hold, never to an earlier unsaved choice; while that isn't known it uses choiceWhenUnknown, which is "never chosen" unless the setting passes another value, and a switch that sends data from the phone and is on by default passes off (why: #557).
 
 A setting's "follow the default" option (such as Auto) is stored as no value, through StoredChoice.choose(value: null) and PreferenceStore.remove, never as a third stored value, so earlier choices load unchanged (why: #305).
 

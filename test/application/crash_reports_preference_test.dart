@@ -74,4 +74,45 @@ void main() {
       });
     }
   }
+
+  for (final (:saved, :failed, :ends) in [
+    (saved: 0, failed: 1, ends: false),
+    (saved: 1, failed: 0, ends: true),
+  ]) {
+    test('#557 AC-8: of taps off then on while the read is pending, the one '
+        'that saved (${ends ? 'on' : 'off'}) wins over the old stored '
+        'value', () async {
+      final store = GatedPreferenceStore();
+      final preference = CrashReportsPreference(store);
+      final loading = preference.load();
+      preference.choose(value: false).ignore();
+      preference.choose(value: true).ignore();
+
+      store.pendingWrites[saved].complete();
+      store.failWrite(failed);
+      await pumpEventQueue();
+      store.pendingReads.single.complete(!ends);
+      await loading;
+
+      expect(preference.isOn, ends);
+    });
+  }
+
+  test('#557 AC-9: a tap to off that saves after a newer tap to on failed '
+      'ends off, as stored', () async {
+    final store = GatedPreferenceStore();
+    final preference = CrashReportsPreference(store);
+    final loading = preference.load();
+    store.pendingReads.single.complete(true);
+    await loading;
+    preference.choose(value: false).ignore();
+    preference.choose(value: true).ignore();
+
+    store.failWrite(1);
+    await pumpEventQueue();
+    store.pendingWrites[0].complete();
+    await pumpEventQueue();
+
+    expect(preference.isOn, isFalse);
+  });
 }
