@@ -7,19 +7,21 @@ import 'package:scaredy_cat/ui/screens/settings_screen.dart';
 import 'package:scaredy_cat/ui/settings/general_area.dart';
 import 'package:scaredy_cat/ui/settings/spoiler_free_row.dart';
 
+import '../../fakes/held_read_preference_store.dart';
+import '../../fakes/in_memory_preference_store.dart';
 import '../app_harness.dart';
 import '../screens/settings_screen_harness.dart';
 import 'display_motion_harness.dart';
 
-/// Pumps the app with the shipped menu and, unless [stored] is null, that
-/// Spoiler-free choice already saved, then opens the Settings tab.
+/// Pumps the app with the shipped menu and Spoiler-free saved as [stored],
+/// null for never chosen, then opens the Settings tab.
 Future<AppHarness> pumpGeneralMenu(
   WidgetTester tester, {
   bool? stored,
   List<Movie> movies = const [],
 }) async {
-  final app = AppHarness(movies)..settingsMenu = shippedMenu;
-  if (stored != null) await storeSpoilerFree(app, value: stored);
+  final app = AppHarness(movies, preferenceStore: spoilerFreeStore(stored))
+    ..settingsMenu = shippedMenu;
   await app.pump(tester);
   await tapBarTab(tester, SettingsScreen.heading);
   return app;
@@ -35,6 +37,17 @@ Future<AppHarness> pumpGeneral(
   await openArea(tester, GeneralArea.title);
   return app;
 }
+
+/// A store with only the Spoiler-free choice saved as [stored], or nothing at
+/// all when it's null, as on a fresh install.
+InMemoryPreferenceStore spoilerFreeStore(bool? stored) =>
+    InMemoryPreferenceStore({SpoilerFreePreference.key: ?stored});
+
+/// [spoilerFreeStore] that holds back the read of the choice until released.
+HeldReadPreferenceStore heldSpoilerFreeStore(bool? stored) =>
+    HeldReadPreferenceStore(SpoilerFreePreference.key, {
+      SpoilerFreePreference.key: ?stored,
+    });
 
 /// Saves the choice in [app]'s store, as an earlier run would have.
 Future<void> storeSpoilerFree(AppHarness app, {required bool value}) =>

@@ -28,8 +28,8 @@ Finder _paintIn(Type ring) =>
     find.descendant(of: find.byType(ring), matching: find.byType(CustomPaint));
 
 void main() {
-  testWidgets('#405 AC-16: with Spoiler-free never chosen, every scare is '
-      'marked and counted from the start', (tester) async {
+  testWidgets('#405 AC-16: with Spoiler-free off, every scare is marked '
+      'and counted from the start', (tester) async {
     await startWatching(tester, markedMovie);
 
     expectRing(

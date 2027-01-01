@@ -8,6 +8,7 @@ import 'package:scaredy_cat/ui/settings/general_area.dart';
 import 'package:scaredy_cat/ui/settings/keep_screen_on_row.dart';
 import 'package:scaredy_cat/ui/settings/spoiler_free_row.dart';
 
+import '../../fakes/in_memory_preference_store.dart';
 import '../app_harness.dart';
 import '../screens/settings_screen_harness.dart';
 import 'display_motion_harness.dart';
@@ -55,13 +56,13 @@ class ShippedSwitchRow {
   Finder get _switch =>
       find.descendant(of: finder, matching: find.byType(SettingsSwitch));
 
-  /// Pumps the app with the shipped menu and, unless [stored] is null, that
-  /// value already saved, then opens the row's area with the row in view.
+  /// Pumps the app with the shipped menu and only the row's value saved, as
+  /// [stored], null for never chosen, then opens the row's area with the row
+  /// in view.
   Future<AppHarness> open(WidgetTester tester, {bool? stored}) async {
-    final app = AppHarness(const [])..settingsMenu = shippedMenu;
-    if (stored != null) {
-      await app.preferenceStore.writeBool(preferenceKey, value: stored);
-    }
+    final store = InMemoryPreferenceStore({preferenceKey: ?stored});
+    final app = AppHarness(const [], preferenceStore: store)
+      ..settingsMenu = shippedMenu;
     await app.pump(tester);
     await tapBarTab(tester, SettingsScreen.heading);
     await openArea(tester, areaTitle);

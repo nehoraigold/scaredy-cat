@@ -74,16 +74,18 @@ Movie movieWithScares(String title, {required int scares, String? year}) =>
     );
 
 /// Pumps the app over [movies], or [spoilerMovies], with Spoiler-free saved
-/// as [stored] unless it's null, and settles. With [saved] it's a backend
-/// build.
+/// as [stored], null for never chosen, and settles. With [saved] it's a
+/// backend build.
 Future<AppHarness> pumpSpoilerMovies(
   WidgetTester tester, {
   required bool? stored,
   List<Movie>? movies,
   SavedMovieListReader? saved,
 }) async {
-  final app = AppHarness(movies ?? spoilerMovies)..saved = saved;
-  if (stored != null) await storeSpoilerFree(app, value: stored);
+  final app = AppHarness(
+    movies ?? spoilerMovies,
+    preferenceStore: spoilerFreeStore(stored),
+  )..saved = saved;
   await app.pump(tester);
   await tester.pumpAndSettle();
   return app;
@@ -100,6 +102,22 @@ List<String> movieRowLabels(WidgetTester tester) => [
   for (final row in tester.widgetList(find.byType(MovieRow)).toList())
     tester.getSemantics(find.byWidget(row)).label,
 ];
+
+/// Checks that [spoilerMovies]' rows show and say levels, and nothing shows a
+/// count.
+void expectRowsWithLevels(WidgetTester tester) {
+  expect(movieRowTexts(tester), rowsWithLevels);
+  expect(movieRowLabels(tester), labelsWithLevels);
+  expectNoScareCount();
+}
+
+/// Checks that [spoilerMovies]' rows show and say counts, and nothing shows a
+/// level.
+void expectRowsWithCounts(WidgetTester tester) {
+  expect(movieRowTexts(tester), rowsWithCounts);
+  expect(movieRowLabels(tester), labelsWithCounts);
+  expectNoScareLevel();
+}
 
 /// Checks that no text says a number of scares, offstage ones included.
 void expectNoScareCount() => _expectNoText(scareCount);
