@@ -14,7 +14,7 @@ People who are scared of horror movies can still watch them with friends, becaus
 ## How it works today
 
 1. Browse or search the movie list. It comes from data bundled with the app, or from the backend when a build configures one.
-2. Open a movie to see its jump scares (timestamp, major/minor, description).
+2. Open a movie to see its jump scares (major/minor and description, plus the timestamp with Spoiler-free off).
 3. Tap **Watch Movie** when the movie starts. A timer runs, and the phone vibrates at each jump scare.
 4. Pause or resume to stay in sync.
 

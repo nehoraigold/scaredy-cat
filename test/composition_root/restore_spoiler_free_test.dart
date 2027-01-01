@@ -5,7 +5,6 @@ import 'package:scaredy_cat/domain/jump_scares/jump_scare_type.dart';
 import 'package:scaredy_cat/domain/warnings/warning_lead_time.dart';
 
 import '../fakes/in_memory_preference_store.dart';
-import '../fakes/scare_at.dart';
 import '../ui/pump_each_frame.dart';
 import '../ui/screens/dot_drag_harness.dart';
 import '../ui/screens/end_movie_harness.dart' show playbackOf;
