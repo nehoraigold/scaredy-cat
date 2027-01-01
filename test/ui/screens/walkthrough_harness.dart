@@ -71,6 +71,16 @@ Future<void> goOnTo(WidgetTester tester, WalkthroughStep step) async {
   }
 }
 
+/// From step [from], taps the header Back until the first step shows.
+Future<void> goBackToStart(
+  WidgetTester tester, {
+  required WalkthroughStep from,
+}) async {
+  for (var moves = 0; moves < from.index; moves++) {
+    await tapAndSettle(tester, headerBack);
+  }
+}
+
 Future<void> tapAndSettle(WidgetTester tester, Finder finder) async {
   await tester.tap(finder);
   await tester.pumpAndSettle();

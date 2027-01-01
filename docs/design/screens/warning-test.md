@@ -3,7 +3,7 @@
 Part of the [design system](../../DESIGN.md), which has the rules for every screen. Write one sentence per line.
 
 - **Warning test** (pushed over Warnings, #356, or over a movie's page from its offer, #188): `headerTop` below the top safe area, `screenEdge` sides, then `ScreenHeader` "Test warnings".
-  The step's content scrolls behind the `BottomFade` and its buttons, which float in `FloatingBottomBar` `dockEdge` from the sides, `dockGap` apart, primary first; there is no now-playing bar.
+  The step's content scrolls behind its buttons in a `DockedActionsFrame`, `dockGap` apart, primary first; there is no now-playing bar.
   Secondary buttons are `regular` (`actionButton` high), not the mockup's 54 dp, so every button is at least 56 dp.
   A new step fades over `fade` (a cut with reduce-motion) and is heard once as a live region.
   Each visit starts at Start and reads the permission again; leaving while waiting cancels the test.
