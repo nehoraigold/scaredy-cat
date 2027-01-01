@@ -1,5 +1,3 @@
-import 'dart:ui';
-
 import 'package:flutter/gestures.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -112,25 +110,6 @@ List<Object> timerState(WidgetTester tester, AppHarness app) => [
   app.clock.isRunning,
   skipNumbers(tester),
 ];
-
-/// Sends [action] on the node [finder] matches the way the engine does, which
-/// tap regions hear, unlike `tester.semantics`.
-Future<void> activate(
-  WidgetTester tester,
-  SemanticsFinder finder,
-  SemanticsAction action, {
-  Object? arguments,
-}) async {
-  tester.platformDispatcher.onSemanticsActionEvent!(
-    SemanticsActionEvent(
-      type: action,
-      nodeId: finder.evaluate().single.id,
-      viewId: tester.view.viewId,
-      arguments: arguments,
-    ),
-  );
-  await tester.pumpAndSettle();
-}
 
 /// Checks that one picker is open, centered on [arrow] and just above it.
 void expectOpenOver(WidgetTester tester, Finder arrow) {

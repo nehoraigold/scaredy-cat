@@ -217,7 +217,7 @@ Glass and its shadow are drawn only by GlassSurface: a grouped backdrop blur the
 
 A tappable GlassSurface adds no semantics of its own: its caller wraps it in a labeled Semantics with the same onTap (why: #282).
 
-A control that closes on an outside tap uses TapRegion(consumeOutsideTaps: true), not a full-screen barrier, so the tap does nothing else; a control that must still act on that tap joins the region's groupId (why: #312).
+A control that closes when anything outside it is used is wrapped in OutsideUseRegion, not a full-screen barrier: a touch outside does nothing else, and a screen reader's action also acts, because Flutter can't consume it; a control that must still act on that touch joins the region's groupId through a TapRegion (why: #312, #514).
 
 Widgets learn about reduce motion only from AppMotion.duration and AppMotion.isReduced, which count either MediaQuery.disableAnimationsOf (Android) or MediaQuery.reduceMotionOf (iOS) and are the only readers of both (checked by test/design_token_rules_test.dart), so an in-app setting overrides them once at the root by setting both flags (why: #227).
 

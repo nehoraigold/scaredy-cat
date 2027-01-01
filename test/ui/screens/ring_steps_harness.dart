@@ -6,8 +6,7 @@ import '../../fakes/long_movies.dart';
 import '../app_harness.dart';
 import '../timer_harness.dart';
 import 'next_scare_harness.dart';
-
-final _ring = find.semantics.byLabel(TimerRing.semanticsLabel);
+import 'timer_nodes.dart';
 
 /// Starts [movie]'s timer, `longMovie` by default, moves it to [position] and
 /// forgets the taps so far.
@@ -32,10 +31,10 @@ Future<AppHarness> startAt(
 }
 
 /// What a screen reader's swipe up does, before the next frame.
-void swipeUp(WidgetTester tester) => tester.semantics.increase(_ring);
+void swipeUp(WidgetTester tester) => tester.semantics.increase(ringNode);
 
 /// What a screen reader's swipe down does, before the next frame.
-void swipeDown(WidgetTester tester) => tester.semantics.decrease(_ring);
+void swipeDown(WidgetTester tester) => tester.semantics.decrease(ringNode);
 
 Future<void> increase(WidgetTester tester) async {
   swipeUp(tester);
@@ -55,7 +54,7 @@ void expectSteps(
   required String? increased,
   required String? decreased,
 }) => expect(
-  _ring.evaluate().single,
+  ringNode.evaluate().single,
   isSemantics(
     label: TimerRing.semanticsLabel,
     value: value,

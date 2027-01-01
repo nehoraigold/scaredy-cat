@@ -1,7 +1,9 @@
+import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 
 import '../../fakes/scare_at.dart';
+import '../activate.dart';
 import '../components/skip_button_finders.dart';
 import '../find_back_button.dart';
 import '../record_platform_messages.dart';
@@ -33,18 +35,20 @@ void main() {
     });
   }
 
-  // A semantics action is no pointer, so the menu's TapRegion can neither
-  // consume it nor close on it.
   testWidgets('#505 AC-22: with the menu open a screen reader activating an '
-      'arrow still moves', (tester) async {
+      'arrow moves the timer and closes the menu', (tester) async {
     final semantics = tester.ensureSemantics();
     final app = await startSkippingAt(tester, seconds(40));
     await openEndMenu(tester);
 
-    tester.semantics.tap(find.semantics.byLabel(skipLabels.first));
-    await tester.pumpAndSettle();
+    await activate(
+      tester,
+      find.semantics.byLabel(skipLabels.first),
+      SemanticsAction.tap,
+    );
 
     expect(app.clock.elapsed, seconds(35));
+    expect(isMenuOpen(tester), isFalse);
     semantics.dispose();
   });
 

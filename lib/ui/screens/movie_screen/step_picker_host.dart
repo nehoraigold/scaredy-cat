@@ -9,6 +9,7 @@ import 'package:scaredy_cat/domain/playback/skip_direction.dart';
 import 'package:scaredy_cat/ui/components/motion/fade_rise_transition.dart';
 import 'package:scaredy_cat/ui/components/playback/step_picker.dart';
 import 'package:scaredy_cat/ui/components/screen_parts/announce_if_current.dart';
+import 'package:scaredy_cat/ui/components/screen_parts/outside_use_region.dart';
 import 'package:scaredy_cat/ui/formatting/playback/skip_amount_labels.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/beside_playback_control.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/timer_header.dart';
@@ -85,20 +86,17 @@ class _StepPickerHostState extends State<StepPickerHost> {
           left: widget.aboveArrows.left,
           right: widget.aboveArrows.right,
           bottom: widget.aboveArrows.bottom,
-          child: _tapRegion(child: _switcher(context)),
+          // Outside the switcher, which keeps a leaving picker as it was: a
+          // region inside it would still take the taps around it.
+          child: OutsideUseRegion(
+            isOpen: _direction != null,
+            groupId: TimerHeader.tapGroup,
+            onOutsideUse: _close,
+            child: _switcher(context),
+          ),
         ),
       ],
     ),
-  );
-
-  // Outside the switcher, which keeps a leaving picker as it was: a region
-  // inside it would still take the taps around it.
-  Widget _tapRegion({required Widget child}) => TapRegion(
-    groupId: TimerHeader.tapGroup,
-    enabled: _direction != null,
-    consumeOutsideTaps: true,
-    onTapOutside: (_) => _close(),
-    child: child,
   );
 
   Widget _switcher(BuildContext context) {
