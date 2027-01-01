@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:scaredy_cat/data/platform_errors/platform_failure_details.dart';
 
 /// Reports a failed platform call without rethrowing it, for side effects
 /// that must never interrupt playback.
@@ -7,11 +8,13 @@ void reportPlatformFailure(
   StackTrace stack, {
   required String library,
   required String action,
+  bool isWarningFailure = false,
 }) => FlutterError.reportError(
-  FlutterErrorDetails(
+  PlatformFailureDetails(
     exception: error,
     stack: stack,
     library: library,
-    context: ErrorDescription('while $action'),
+    action: action,
+    isWarningFailure: isWarningFailure,
   ),
 );

@@ -17,6 +17,11 @@ The menu card is left out when no area shows.
   Each flip gives one light haptic and no sound; no other setting has a haptic.
   A change applies at once, with no restart; what it hides on Movie is in [movie](movie.md).
   Until the saved choice is read at startup, or if it can't be, the app shows only what spoiler-free shows, and the switch and summary show on.
+  In a build with a backend, a second section, "Share diagnostics", has one `SettingsSwitchRow`, "Crash reports", help text "Crashes and failed warnings. No personal or movie details", on by default and kept across restarts (#543).
+  While it is off, nothing is recorded or sent, and turning it off deletes what wasn't sent yet.
+  Sending shows nothing, not even when it fails.
+  A build with no backend has neither the heading nor the row.
+  It adds nothing to the area's summary.
   The `gear` glyph is an outline with 8 teeth around a round hole.
 - **Warnings** (every platform, the `vibrate` glyph): its summary is the lead time, "At scare", "3 s before", "5 s before" or "10 s before", then " · Major only" under Major only ("3 s before · Major only").
   Its screen has an untitled section with two `SettingsSelectorRow`s.
@@ -54,7 +59,7 @@ The menu card is left out when no area shows.
   It has the now-playing bar at the bottom, placed as on Movie, and no tab bar or search button; it scrolls behind the bar over a scroll-aware `BottomFade` (`ScrollAwareBottomFade`), as on Movie, so at the end the last card ends `screenEdge` clear of the bar area.
   Back (the header button, system Back or the iOS edge swipe) returns to Settings.
   There is no Save button: a change saves at once and survives a restart.
-- **Loading:** none. A row shows its default until the stored value is read. A failed read keeps the default, with no error.
+- **Loading:** none. A row shows its default until the stored value is read. A failed read keeps the default, with no error, except that Crash reports then shows off, so a choice to opt out is never overridden.
 - **Save error:** on an area's screen, a failed save puts the row back and shows a `StatusCard` between the header and the first section, with `headingTop` above it (`scareWarning`, "Couldn't save that setting. Try again.", `error` styling), which fades out on the next successful change (instant with reduce-motion).
   Opening an area forgets an earlier failure, so an area never opens with another's error.
   Nothing moves while there is no error.

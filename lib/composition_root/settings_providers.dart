@@ -2,6 +2,7 @@ import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
 import 'package:scaredy_cat/application/playback/back_skip_preference.dart';
 import 'package:scaredy_cat/application/playback/forward_skip_preference.dart';
+import 'package:scaredy_cat/application/settings/crash_reports_preference.dart';
 import 'package:scaredy_cat/application/settings/reduce_motion_preference.dart';
 import 'package:scaredy_cat/application/settings/scare_filter_preference.dart';
 import 'package:scaredy_cat/application/settings/settings_save_status.dart';
@@ -19,6 +20,8 @@ abstract final class SettingsProviders {
     SettingProvider.of(ReduceMotionPreference.new, store: preferenceStore),
     SettingProvider.of(WarningLeadTimePreference.new, store: preferenceStore),
     SettingProvider.of(ScareFilterPreference.new, store: preferenceStore),
+    // Lazy, so a build with no backend, where nothing uses it, never reads it.
+    SettingProvider.of(CrashReportsPreference.new, store: preferenceStore),
     // Read at startup, not when the first Movie page opens, or that page
     // would flash its spoiler-free look with the setting off.
     SettingProvider.of(

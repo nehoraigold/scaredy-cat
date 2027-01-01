@@ -28,4 +28,7 @@ final class SettingsPlatform {
 
   /// Where the movie list comes from, as the composition root decided.
   final MovieDataSource dataSource;
+
+  /// Rows about what the app sends are left out through this.
+  bool get hasBackend => dataSource.backendHost != null;
 }

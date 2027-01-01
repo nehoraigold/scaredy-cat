@@ -53,6 +53,7 @@ class NotificationPluginQueue {
       stack,
       library: 'background warnings',
       action: 'using notifications',
+      isWarningFailure: true,
     );
     return onFailure;
   }
