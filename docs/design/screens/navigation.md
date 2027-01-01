@@ -2,7 +2,7 @@
 
 Part of the [design system](../../DESIGN.md), which has the rules for every screen. Write one sentence per line.
 
-- **Tab bar** (`GlassTabBar`): our own floating capsule `GlassSurface` at least `dock` high, inset by `dockEdge` on each side, with the round search button beside it after a `dockGap` on every tab, so the bar is the same size on every tab.
+- **Tab bar** (`GlassTabBar`): our own floating capsule `GlassSurface`, `dock` high, inset by `dockEdge` on each side, with the round search button beside it after a `dockGap` on every tab, so the bar is the same size on every tab.
   Inside its edge and `tabBarPadding`, the tabs (`GlassTab`) share the width equally: each is its glyph over its label with a `tabIconGap`, centered.
   The selected tab fills its whole cell with a `tabPill` pill (`tabPill` radius) and is `tabSelected` with `tabLabelSelected`; the others are `tabUnselected` with `tabLabel`, so selection shows by the pill and weight, not color alone.
   Tab labels stop growing at `tabLabelMaxTextScale`, as Material's tab bar did.
