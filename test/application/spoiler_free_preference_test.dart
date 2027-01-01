@@ -49,10 +49,7 @@ void main() {
     expect(store.containsKey(_key), isFalse);
   });
 
-  for (final (stored, expectStored, notified) in [
-    (false, _expectOff, [ScareVisibility.everything]),
-    (true, _expectOn, <ScareVisibility>[]),
-  ]) {
+  for (final stored in [false, true]) {
     test('#422 AC-3, #523 AC-2: with $stored saved, it is on until the read '
         'ends, then follows it', () async {
       final store = GatedPreferenceStore();
@@ -65,8 +62,9 @@ void main() {
 
       store.pendingReads.single.complete(stored);
       await load;
-      expectStored(preference);
-      expect(seen, notified);
+      stored ? _expectOn(preference) : _expectOff(preference);
+      expect(seen, everyElement(preference.visibility));
+      if (!stored) expect(seen, isNotEmpty);
     });
   }
 

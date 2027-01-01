@@ -33,6 +33,7 @@ Future<HeldReadPreferenceStore> _pumpHeld(
 Future<void> _pumpLevelsEachFrame(WidgetTester tester) =>
     pumpEachFrame(tester, () {
       expectNoScareCount();
+      expect(find.semantics.byLabel(scareCount), findsNothing);
       expect(find.text(_fewestScares, skipOffstage: false), findsNothing);
       if (find.byType(MovieRow).evaluate().isNotEmpty) {
         expect(movieRowTexts(tester), rowsWithLevels);
