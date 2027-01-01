@@ -62,11 +62,18 @@ check_tools() {
 }
 
 # Storyboards only compile when the simulator runtime matching the SDK is mounted, even for a device build.
-check_ios_platform() {
-  local sdk
-  sdk="$(xcrun --sdk iphoneos --show-sdk-version)"
-  [[ "$(xcrun simctl list runtimes)" == *"iOS $sdk "* ]] ||
-    fail ios-platform "Xcode's iOS $sdk platform isn't installed or isn't mounted"
+check_platform() {
+  local name="$1" sdk="$2" error_code="$3" version
+  version="$(xcrun --sdk "$sdk" --show-sdk-version)" ||
+    fail "$error_code" "can't read the version of Xcode's $name SDK"
+  [[ "$(xcrun simctl list runtimes)" == *"$name $version "* ]] ||
+    fail "$error_code" "Xcode's $name $version platform isn't installed or isn't mounted"
+}
+
+check_watch_platform() {
+  local commit="$1"
+  git cat-file -e "$commit:ios/ScaredyCatWatch" 2>/dev/null || return 0
+  check_platform watchOS watchos watch-platform
 }
 
 check_certificate() {
@@ -160,12 +167,13 @@ main() {
   parse_arguments "$@"
   check_backend_url
   check_tools
-  check_ios_platform
+  check_platform iOS iphoneos ios-platform
   check_certificate
   work_dir="$(mktemp -d)"
   trap clean_up EXIT
   udid="$(find_iphone)"
   commit="$(resolve_commit)"
+  check_watch_platform "$commit"
   log="$(mktemp -t deploy-ios)"
   git worktree add -q --detach "$work_dir/app" "$commit"
   echo "BUILDING: $(git log -1 --format='%h %s' "$commit")"

@@ -29,12 +29,13 @@ It checks the setup, builds a signed release in a temporary worktree, installs i
 
 ## 2. If it stops
 
-Each error starts with `ERROR [code]`. Fix what you can, then run it again. Never print the certificate name, the Apple ID, the phone's identifiers or the backend URL in an issue, PR or commit: this repo is public.
+Each error starts with `ERROR [code]`. Fix what you can, then run it again. Never print the certificate name, the Apple ID, the phone's or watch's identifiers or the backend URL in an issue, PR or commit: this repo is public.
 
 | Code | What to do |
 |---|---|
 | `missing-tool` | Install it with Homebrew. The formula for `pod` is `cocoapods`. |
 | `ios-platform` | Run `xcrun simctl runtime list`. **Nothing for that version:** run `xcodebuild -downloadPlatform iOS` in the background (about 8.5 GB). **Listed as Ready:** it isn't mounted, so run `xcrun simctl runtime unmount <id>`, then `xcrun simctl runtime scan-and-mount`. **Also listed as "Duplicate of ...":** first run `xcrun simctl runtime delete <duplicate id> --keep-asset`. Both entries share one file, so never leave out `--keep-asset`. |
+| `watch-platform` | The same steps as `ios-platform`, with `xcodebuild -downloadPlatform watchOS`. Only a commit with the watch app needs it. |
 | `certificate` | Ask the owner to open Xcode → Settings → Accounts, sign in, and choose their team → Manage Certificates → + → Apple Development. |
 | `no-iphone` | Ask the owner to unlock the phone and connect it by USB. Developer Mode must be on (Settings → Privacy & Security). |
 | `many-iphones` | Ask the owner to disconnect the others. |
