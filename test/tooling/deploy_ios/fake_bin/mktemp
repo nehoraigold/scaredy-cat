@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Stands in for macOS's mktemp, because GNU's rejects `-t deploy-ios`.
+set -euo pipefail
+
+folder="$(cd "${BASH_SOURCE[0]%/*}/.." && pwd)"
+
+case "$*" in
+  -d) mkdir "$folder/work" && echo "$folder/work" ;;
+  "-t "*) : > "$folder/$2.log" && echo "$folder/$2.log" ;;
+  *)
+    echo "fake mktemp: unknown options: $*" >&2
+    exit 1
+    ;;
+esac

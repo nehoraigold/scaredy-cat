@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# deploy.sh checks that xcodebuild is installed, and the fake fvm ends the run before it's used.
+exit 1

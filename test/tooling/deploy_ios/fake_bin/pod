@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# deploy.sh only checks that pod is installed.
+exit 1

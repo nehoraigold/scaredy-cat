@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Stands in for gh: knows only the PRs that the test opened.
+set -euo pipefail
+
+if [[ "${1-} ${2-} ${4-} ${6-}" != "pr view --json --jq" ]]; then
+  echo "fake gh: unknown command: $*" >&2
+  exit 1
+fi
+jq -r "$7" "${BASH_SOURCE[0]%/*}/../pr_$3.json"

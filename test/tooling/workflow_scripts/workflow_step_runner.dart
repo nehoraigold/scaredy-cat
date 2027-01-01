@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import '../fake_commands.dart';
 import 'step_result.dart';
 import 'workflow_step.dart';
 
@@ -70,7 +71,7 @@ final class _StepFolder {
     _file(
       'failing_commands',
     ).writeAsStringSync(failingCommands.map((command) => '$command\n').join());
-    _copyFakeCommands();
+    installFakeCommands(from: _fakeCommands, bin: bin);
   }
 
   StepResult resultOf(ProcessResult process) => StepResult(
@@ -91,15 +92,6 @@ final class _StepFolder {
   void _linkCheckout() =>
       Link('${root.path}/$_checkedOutFolder')
           .createSync(Directory(_checkedOutFolder).absolute.path);
-
-  void _copyFakeCommands() {
-    bin.createSync();
-    for (final fake in Directory(_fakeCommands).listSync().cast<File>()) {
-      final copy = fake.copySync('${bin.path}/${fake.uri.pathSegments.last}');
-      final chmod = Process.runSync('chmod', ['+x', copy.path]);
-      if (chmod.exitCode != 0) throw StateError('${chmod.stderr}');
-    }
-  }
 
   File _file(String name) => File('${root.path}/$name');
 }

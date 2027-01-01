@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Stands in for fvm, the first command of a build: records the call and fails, so no test builds the app.
+echo "$*" >> "${BASH_SOURCE[0]%/*}/../fvm_calls"
+exit 1

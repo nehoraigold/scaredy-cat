@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Stands in for xcrun: finds only the SDKs, simulator runtimes and devices that the test installed.
+set -euo pipefail
+
+folder="${BASH_SOURCE[0]%/*}/.."
+
+case "$*" in
+  "--sdk "*" --show-sdk-version") cat "$folder/sdks/$2" ;;
+  "simctl list runtimes") cat "$folder/runtimes" ;;
+  "devicectl list devices --json-output "*) cp "$folder/devices.json" "$5" ;;
+  *)
+    echo "fake xcrun: unknown command: $*" >&2
+    exit 1
+    ;;
+esac
