@@ -51,11 +51,13 @@ What each screen should show once built (decided in #108):
 Maintained by the PM. The order reflects priority. Open [tech-debt](https://github.com/nehoraigold/scaredy-cat/issues?q=is%3Aissue+is%3Aopen+label%3Atech-debt) issues are balanced against it.
 
 1. **iOS release:** TestFlight, then the App Store (#362).
-2. **Know the movie:** posters (#73) and a description (#365), then more details such as the age rating and cut (#407).
-3. **Staying in sync:** finer timer steps (#403).
-4. **Release checks:** automated checks on a real phone, starting with research (#454).
-5. **Later:** Apple Watch (#462, #463, #363) and local showings that auto-start the timer (#74).
+2. **Know the movie:** posters (#73).
+3. **First launch:** an optional walkthrough (#535).
+4. **Accessibility and looks:** high-contrast mode (#539), then accent colors (#538).
+5. **Know when something breaks:** crash reports and usage events (#536).
+6. **Release checks:** automated checks on a real phone, starting with research (#454).
+7. **Later:** Apple Watch (#462, #463, #363) and local showings that auto-start the timer (#74).
 
 On hold: the lock screen (#361), until the backend can push updates.
 
-Done: foundation (build, CI, tests, architecture), visual redesign (#198), a timer that persists (#69, #70), Settings (#71, #72), warnings and the running movie surviving a closed app (#419, #420, #402), spoiler-free (#422, #108, #121), content labels (#394), sorting and filtering (#364), and dragging the timer and scare marks on the ring (#404, #405).
+Done: foundation (build, CI, tests, architecture), visual redesign (#198), a timer that persists (#69, #70), Settings (#71, #72), warnings and the running movie surviving a closed app (#419, #420, #402), spoiler-free (#422, #108, #121), content labels (#394), sorting and filtering (#364), dragging the timer and scare marks on the ring (#404, #405), movie descriptions and details (#365, #407), finer timer steps (#403, #505, #526), and starting the timer straight from Watch Movie (#524).
