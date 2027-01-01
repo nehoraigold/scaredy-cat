@@ -71,7 +71,7 @@ Part of the [design system](../../DESIGN.md), which has the rules for every scre
   While it's open the timer keeps running and warnings still vibrate.
   It closes without a change on a tap on the current number or anywhere else, which does nothing else, except "<", which leaves the timer in one tap.
   System Back closes it before leaving the timer, and it goes with the arrows when the movie finishes.
-  A screen reader can still activate another control while it's open, which closes the picker and also acts, as with the End movie menu; the ring's 5-minute steps and the arrows' own action leave it open.
+  A screen reader can still activate another control while it's open, which closes the picker and also acts, as with the End movie menu; so do the ring's 5-minute steps and the arrows' own action, which then opens that arrow's picker.
   With the End movie menu open a hold only closes the menu, and while the dot is held it does nothing.
   Nothing about it makes a sound or depends on where the scares are.
 - **Dragging the dot:** while playing or paused, the viewer holds the knob for `dotHold` and drags it round the ring to move through the movie.

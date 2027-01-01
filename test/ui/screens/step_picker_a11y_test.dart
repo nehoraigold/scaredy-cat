@@ -4,12 +4,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/ui/components/playback/playback_control.dart';
 
 import '../../fakes/scare_at.dart';
+import '../activate.dart';
 import '../components/skip_button_finders.dart';
 import '../record_platform_messages.dart';
 import 'skip_arrows_harness.dart';
 import 'step_picker_harness.dart';
-
-const _change = CustomSemanticsAction(label: 'change skip amount');
+import 'timer_nodes.dart';
 
 const _phones = TargetPlatformVariant({
   TargetPlatform.android,
@@ -46,8 +46,8 @@ Matcher _arrow(String label, {required bool isEnabled}) => isSemantics(
   isEnabled: isEnabled,
   hasTapAction: isEnabled,
   hasLongPressAction: true,
-  onLongPressHint: _change.label,
-  customActions: [_change],
+  onLongPressHint: changeSkipAmount.label,
+  customActions: [changeSkipAmount],
 );
 
 void main() {
@@ -73,7 +73,7 @@ void main() {
         (SemanticsAction.longPress, null),
         (
           SemanticsAction.customAction,
-          CustomSemanticsAction.getIdentifier(_change),
+          CustomSemanticsAction.getIdentifier(changeSkipAmount),
         ),
       ]) {
         app.tapFeedback.reset();
@@ -168,13 +168,7 @@ void main() {
     final app = await startSkippingAt(tester, seconds(90));
     await holdArrow(tester, skipBack);
 
-    await activate(
-      tester,
-      find.semantics.byPredicate(
-        (node) => node.tooltip == PlaybackControl.pauseLabel,
-      ),
-      SemanticsAction.tap,
-    );
+    await activate(tester, playPauseNode, SemanticsAction.tap);
 
     expect(app.clock.isRunning, isFalse);
     expect(stepPicker, findsNothing);

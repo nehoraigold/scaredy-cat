@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/motion/end_fade_mask.dart';
 import 'package:scaredy_cat/ui/components/motion/fade_switcher.dart';
 import 'package:scaredy_cat/ui/components/playback/end_movie_menu_button.dart';
+import 'package:scaredy_cat/ui/components/screen_parts/outside_use_region.dart';
 import 'package:scaredy_cat/ui/components/screen_parts/screen_header.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
@@ -112,16 +113,14 @@ class _TimerHeaderState extends State<TimerHeader>
     ),
   );
 
-  // The outside tap is consumed, so it only closes the menu. "<" is in the
-  // group, so it isn't outside.
+  // "<" is in the group, so it isn't outside.
   Widget _menu() {
     final onEndMovie = widget.onEndMovie;
     if (onEndMovie == null) return const SizedBox.shrink();
-    return TapRegion(
+    return OutsideUseRegion(
+      isOpen: _isOpen,
       groupId: TimerHeader.tapGroup,
-      enabled: _isOpen,
-      consumeOutsideTaps: true,
-      onTapOutside: (_) => _setOpen(isOpen: false),
+      onOutsideUse: () => _setOpen(isOpen: false),
       child: EndMovieMenuButton(
         openness: _openness,
         isOpen: _isOpen,
