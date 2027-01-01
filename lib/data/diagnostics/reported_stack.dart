@@ -11,6 +11,9 @@ abstract final class ReportedStack {
   static const _codeSchemes = {'package', 'dart'};
   static final _pathSeparator = RegExp(r'[/\\]');
 
+  /// What [StackFrame] says when a line names no file.
+  static const _unknownPath = '<unknown>';
+
   static List<String> framesOf(StackTrace? stack) {
     if (stack == null) return const [];
     final lines = FlutterError.demangleStackTrace(stack).toString().split('\n');
@@ -26,16 +29,17 @@ abstract final class ReportedStack {
     if (text.isEmpty) return null;
     try {
       final frame = StackFrame.fromStackTraceLine(text);
-      return _isCode(frame) ? frame : null;
+      return frame != null && _hasFile(frame) ? frame : null;
     } on Object {
       return null;
     }
   }
 
-  static bool _isCode(StackFrame? frame) =>
-      frame != null &&
-      frame != StackFrame.asynchronousSuspension &&
-      frame != StackFrame.stackOverFlowElision;
+  // Besides markers such as an async gap, this leaves out a release web
+  // build's frames: they say nothing useful, and the parser takes any line
+  // that starts with "at", even one from the error's message, for one.
+  static bool _hasFile(StackFrame frame) =>
+      frame.packagePath.isNotEmpty && frame.packagePath != _unknownPath;
 
   static String _describe(StackFrame frame) {
     // A function has no class, and an unnamed constructor no method.
