@@ -1,17 +1,12 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:http/http.dart' as http;
-import 'package:http/testing.dart';
 import 'package:scaredy_cat/data/diagnostics/error_report_builder.dart';
-import 'package:scaredy_cat/data/diagnostics/http_report_sender.dart';
-import 'package:scaredy_cat/data/diagnostics/preference_report_store.dart';
 import 'package:scaredy_cat/data/platform_errors/platform_failure_details.dart';
 import 'package:scaredy_cat/domain/build_info/build_info.dart';
 import 'package:scaredy_cat/domain/diagnostics/diagnostic_report.dart';
 
-import '../fakes/in_memory_preference_store.dart';
-import '../fakes/mock_backend.dart';
+import '../fakes/saved_and_sent.dart';
 
 const _secrets = ['The Haunting', 'tmdb-11', '00:42:17'];
 final _secretText = _secrets.join(' ');
@@ -50,25 +45,9 @@ FlutterErrorDetails _quoting(Object error) => FlutterErrorDetails(
   informationCollector: () => [ErrorDescription(_secretText)],
 );
 
-/// Everything the phone saves and sends about [report].
-Future<String> _savedAndSent(DiagnosticReport report) async {
-  final preferences = InMemoryPreferenceStore();
-  await PreferenceReportStore(preferences).write([report]);
-  late final http.Request request;
-  await HttpReportSender(
-    client: MockClient((sent) async {
-      request = sent;
-      return http.Response('', 202);
-    }),
-    baseUri: MockBackend.baseUri,
-  ).send([report]);
-  final saved = await preferences.readString(PreferenceReportStore.key);
-  return '$saved ${request.url} ${request.headers} ${request.body}';
-}
-
 Future<void> _expectOnlyType(DiagnosticReport report, String type) async {
   expect(report.name, type);
-  final text = await _savedAndSent(report);
+  final text = await savedAndSent(report);
   expect(text, contains(type));
   for (final secret in _secrets) {
     expect(text, isNot(contains(secret)));

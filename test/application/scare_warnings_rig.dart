@@ -3,6 +3,7 @@ import 'package:scaredy_cat/application/warnings/preferred_scare_warnings.dart';
 import 'package:scaredy_cat/domain/jump_scares/jump_scare_schedule.dart';
 import 'package:scaredy_cat/domain/warnings/scare_filter.dart';
 
+import '../fakes/fake_app_use.dart';
 import '../fakes/recording_jump_scare_alert.dart';
 import '../fakes/recording_missed_warning_reporter.dart';
 import '../fakes/scare_at.dart';
@@ -18,7 +19,10 @@ class ScareWarningsRig {
       alert: alert,
       leadTime: leadTime,
       scareFilter: scareFilter,
-      skippedWarnings: buildSkippedWarningCheck(reporter: missedWarnings),
+      skippedWarnings: buildSkippedWarningCheck(
+        appUse: appUse,
+        reporter: missedWarnings,
+      ),
     );
   }
 
@@ -26,6 +30,7 @@ class ScareWarningsRig {
   final scareFilter = ValueNotifier(ScareFilter.all);
   final JumpScareSchedule schedule;
   final alert = RecordingJumpScareAlert();
+  final appUse = FakeAppUse();
   final missedWarnings = RecordingMissedWarningReporter();
   late final PreferredScareWarnings warnings;
 
