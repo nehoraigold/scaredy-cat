@@ -335,6 +335,8 @@ Shared docs and tests never list every file, class, component, screen or token: 
 
 A test never checks only that something a finished change removed is still gone, unless a tool can bring it back, and never lists which files have adopted a shared component; the PR that makes the change shows it instead (why: #495).
 
+A test never checks a doc's wording, only a value the doc shares with code, config or another file, or how the docs are organized; the PR's reviewers check that a new rule is recorded (why: #500).
+
 Tests build a Movie only through buildMovie in test/fakes/movie_builder.dart, passing just the fields they're about, so a new Movie field changes one test file; test/movie_builder_rules_test.dart rejects any other Movie(...) call under test/ (why: #291).
 
 Tests build ScaredyCatApp only through buildApp or, to watch or drive its fakes, AppHarness, and port groups only through FakePorts, so a new port changes one file of fakes (why: #494).

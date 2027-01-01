@@ -1,9 +1,6 @@
-import 'dart:io';
-
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../architecture/source_file.dart';
-import '../../tooling/design_docs.dart';
 
 /// The widgets #201 redesigned, which must draw only `AppGlyph`s and use no
 /// stock Material navigation or expansion widgets.
@@ -65,29 +62,5 @@ void main() {
     ]) {
       expect(movie, isNot(contains(chrome)), reason: chrome);
     }
-  });
-
-  test('AC-45: DESIGN.md and ARCHITECTURE.md describe Movie and the '
-      'sheet', () {
-    final design = readDesignDocs();
-    final architecture = File('docs/ARCHITECTURE.md').readAsStringSync();
-
-    for (final name in [
-      'scareWarning',
-      'JumpScareTile',
-      'ScareSummary',
-      'SwitchMovieSheet',
-      'AppElevation.sheet',
-      'scrim',
-    ]) {
-      expect(design, contains(name), reason: name);
-    }
-    expect(
-      architecture,
-      contains(
-        'Tab screens and pushed screens with no tab bar scroll behind a '
-        'floating bottom bar placed by FloatingBottomBar under BottomFade',
-      ),
-    );
   });
 }

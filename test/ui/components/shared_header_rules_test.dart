@@ -1,9 +1,6 @@
-import 'dart:io';
-
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../architecture/source_file.dart';
-import '../../tooling/design_docs.dart';
 
 /// The widgets #217 redesigned, which must draw only `AppGlyph`s.
 const _redesigned = [
@@ -55,37 +52,6 @@ void main() {
     ]) {
       expect(_sources[path], contains('glyph: AppGlyph.play'), reason: path);
       expect(_sources[path], isNot(contains('play_arrow')), reason: path);
-    }
-  });
-
-  test('#217 AC-45: the docs carry the shared surfaces, header and '
-      'buttons', () {
-    final architecture = File('docs/ARCHITECTURE.md').readAsStringSync();
-    final design = readDesignDocs();
-
-    for (final rule in [
-      'every other shadow and top-edge highlight comes from an AppElevation '
-          'SurfaceDepth drawn by RaisedSurface',
-      'The card look comes only from AppCard, and a list is one DividedCard '
-          'with hairline dividers, never a card per row (why: #201).',
-      'Movie, Ready, the timer, Settings area screens and About start with '
-          'ScreenHeader, the only back button, which pops with '
-          'Navigator.maybePop (why: #201, #247, #248).',
-      'Redesigned widgets draw icons only as AppGlyph paths copied from the '
-          'mockups, never Material icons',
-    ]) {
-      expect(architecture, contains(rule), reason: rule);
-    }
-    for (final name in [
-      'RaisedSurface',
-      'AppCard',
-      'DividedCard',
-      'ScreenHeader',
-      'AppSurfaceColors',
-      'AppContentTypography',
-      'TopEdgeHighlightPainter',
-    ]) {
-      expect(design, contains(name), reason: name);
     }
   });
 }
