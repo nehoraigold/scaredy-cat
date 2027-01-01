@@ -15,7 +15,7 @@ import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 /// label.
 ///
 /// The pill and each tab's selected look follow [position], the tab position
-/// the pages also follow, so pill and page always agree.
+/// the pages also follow, so pill and page agree everywhere but past the ends.
 class GlassTabBar extends StatelessWidget {
   const GlassTabBar({
     required this.destinations,
