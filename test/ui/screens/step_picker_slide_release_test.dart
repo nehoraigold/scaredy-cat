@@ -3,7 +3,6 @@ import 'package:scaredy_cat/ui/components/playback/playback_control.dart';
 import 'package:scaredy_cat/ui/components/timer/elapsed_line.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/movie_timer_layout.dart';
-import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
 import '../../fakes/scare_at.dart';
 import '../components/skip_button_finders.dart';
@@ -16,9 +15,7 @@ import 'step_picker_slide_harness.dart';
 /// Where letting go picks nothing.
 final _elsewhere = <String, Offset Function(WidgetTester)>{
   'the held arrow': (tester) => tester.getCenter(skipBack),
-  "the capsule's padding": (tester) =>
-      tester.getRect(stepPicker).centerLeft +
-      const Offset(AppSpacing.xs / 2, 0),
+  "the capsule's padding": capsulePadding,
   'the other arrow': (tester) => tester.getCenter(skipForward),
   'play/pause': (tester) => tester.getCenter(find.byType(PlaybackControl)),
   'the ring': (tester) => tester.getCenter(find.byType(ElapsedLine)),
