@@ -11,7 +11,6 @@ const _surfaceSize = Size(360, 280);
 
 const _states = {
   'not_asked': BackgroundWarningAccess.notRequested,
-  'allowed': BackgroundWarningAccess.allowed,
   'denied': BackgroundWarningAccess.denied,
 };
 

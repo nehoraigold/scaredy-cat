@@ -57,8 +57,8 @@ Part of the [design system](../../DESIGN.md), which has the rules for every scre
   They look the same with spoiler-free on or off, show while another movie plays or has finished too, and a movie with no scares has none.
   First, where the phone can't vibrate, a warning `StatusCard` with the `scareWarning` glyph and `HapticStatusMessage.unavailable`.
   Then at most one of these:
-  - `NotificationStatusCard`, while background warnings are not asked for or denied, on every movie's page.
-  - `WarningTestOfferCard` (#188), only through `WarningTestOffer.isDue`: where background warnings arrive, once they're allowed, while no test has been answered and "Not now" was never tapped.
+  - **Warnings off:** `NotificationStatusCard`, while background warnings are not asked for or denied, on every movie's page.
+  - **Test offer:** `WarningTestOfferCard` (#188), only through `WarningTestOffer.isDue`: where background warnings arrive, once they're allowed, while no test has been answered and "Not now" was never tapped.
     "Test warnings" opens the warning test over the page; once it's answered (felt or not), no movie offers it again.
     "Not now" hides it at once and for good; if saving that fails, it stays hidden until the app restarts, with no error.
 

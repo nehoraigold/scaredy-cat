@@ -119,7 +119,8 @@ void main() {
   // The literal keys and values an earlier version stored.
   for (final saved in [
     {'warning_test_offer_dismissed': true},
-    {'warning_test_result': 'felt'},
+    {'warning_test_result': 'feltOnPhone'},
+    {'warning_test_result': 'feltOnWatch'},
     {'warning_test_result': 'notFelt'},
   ]) {
     testWidgets('#524 AC-38: with $saved stored, no offer shows', (

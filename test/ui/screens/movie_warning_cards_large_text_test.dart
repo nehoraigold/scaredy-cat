@@ -1,6 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/domain/warnings/background_warning_access.dart';
+import 'package:scaredy_cat/ui/components/warnings/notification_status_message.dart';
+import 'package:scaredy_cat/ui/components/warnings/warning_test_offer_card.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 
 import '../large_text_phone.dart';
@@ -13,16 +15,16 @@ const _allowed = BackgroundWarningAccess.allowed;
 
 void main() {
   for (final (access, label, minHeight) in [
-    (_notAsked, turnOnButton, 48.0),
-    (_allowed, testWarningsButton, 48.0),
-    (_allowed, notNowButton, 44.0),
+    (_notAsked, NotificationStatusMessage.turnOnLabel, 48.0),
+    (_allowed, WarningTestOfferCard.testLabel, 48.0),
+    (_allowed, WarningTestOfferCard.notNowLabel, 44.0),
   ]) {
-    testWidgets('#524 AC-41: at 360×640 and 2x text $label scrolls fully into '
-        'view and is at least $minHeight high', (tester) async {
+    testWidgets('#524 AC-41: at 360×640 and 2x text "$label" scrolls fully '
+        'into view and is at least $minHeight high', (tester) async {
       useLargeTextOnPhone(tester);
       await openWarnedMovie(tester, backgroundAccess: access);
       final button = find.ancestor(
-        of: label,
+        of: find.text(label),
         matching: find.bySubtype<ButtonStyleButton>(),
       );
 

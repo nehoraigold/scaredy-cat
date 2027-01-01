@@ -56,10 +56,10 @@ Future<void> _expectPauseWaits(WidgetTester tester) async {
   await tester.pumpAndSettle();
 }
 
-/// [otherMovie]'s now-playing bar, on any screen.
+/// [otherMovie]'s now-playing bar. The one on Movies, hidden under the Movie
+/// screen, doesn't count.
 final _ownBar = find.byWidgetPredicate(
   (widget) => widget is NowPlayingBar && widget.title == otherMovie.title,
-  skipOffstage: false,
 );
 
 void main() {

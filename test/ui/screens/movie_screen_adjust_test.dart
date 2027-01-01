@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/ui/components/playback/playback_control.dart';
 import 'package:scaredy_cat/ui/components/playback/skip_button.dart';
 import 'package:scaredy_cat/ui/components/timer/elapsed_line.dart';
+import 'package:scaredy_cat/ui/screens/movie_screen/session_start.dart';
 
 import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
@@ -66,7 +67,7 @@ void main() {
     await tester.tap(skipForward);
     await tester.pump();
 
-    expect(announced, ['Moved to 0:00:23']);
+    expect(announced, [SessionStart.announcement, 'Moved to 0:00:23']);
     // The next scare's description shows since #108; the later one's never.
     final later = _movie.jumpScares.last;
     expect(find.textContaining(later.description), findsNothing);
