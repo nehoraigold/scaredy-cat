@@ -6,6 +6,7 @@ import 'package:scaredy_cat/ui/settings/settings_area.dart';
 import 'package:scaredy_cat/ui/settings/settings_platform.dart';
 import 'package:scaredy_cat/ui/settings/settings_section.dart';
 import 'package:scaredy_cat/ui/settings/spoiler_free_row.dart';
+import 'package:scaredy_cat/ui/settings/usage_data_row.dart';
 
 /// The General area of Settings. It shows on every platform.
 abstract final class GeneralArea {
@@ -21,7 +22,12 @@ abstract final class GeneralArea {
       SettingsSection(rows: [(_) => const SpoilerFreeRow()]),
       SettingsSection(
         title: diagnosticsTitle,
-        rows: [if (platform.hasBackend) (_) => const CrashReportsRow()],
+        rows: [
+          if (platform.hasBackend) ...[
+            (_) => const CrashReportsRow(),
+            (_) => const UsageDataRow(),
+          ],
+        ],
       ),
     ],
     summary: (context) =>

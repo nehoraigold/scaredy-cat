@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:scaredy_cat/application/settings/preference_format.dart';
+import 'package:scaredy_cat/application/settings/saved_setting.dart';
 import 'package:scaredy_cat/domain/storage/preference_store.dart';
 import 'package:scaredy_cat/domain/storage/preference_store_failure.dart';
 
@@ -7,7 +8,8 @@ import 'package:scaredy_cat/domain/storage/preference_store_failure.dart';
 /// [PreferenceFormat]: a value, or no choice, which is stored as no value. It
 /// applies a choice at once and saves it after, so the UI never waits on
 /// storage.
-abstract class StoredChoice<T extends Object> extends ChangeNotifier {
+abstract class StoredChoice<T extends Object> extends ChangeNotifier
+    implements SavedSetting {
   StoredChoice(
     this._store, {
     required this._key,
@@ -24,6 +26,7 @@ abstract class StoredChoice<T extends Object> extends ChangeNotifier {
   final T? _choiceWhenUnknown;
   T? _choice;
   Future<void>? _loading;
+  void Function()? _onSaved;
 
   /// What the last read or save to succeed says is stored. Null until one has.
   ({T? value})? _saved;
@@ -34,6 +37,12 @@ abstract class StoredChoice<T extends Object> extends ChangeNotifier {
   // Counts calls to choose and keep, so a failed save that finishes late can
   // tell that a newer choice was made and leave it alone.
   int _choiceCount = 0;
+
+  @override
+  String get name => _key;
+
+  @override
+  set onSaved(void Function() listener) => _onSaved = listener;
 
   /// The choice that applies. Null when the user hasn't chosen, when they
   /// chose to follow the default, or until the stored choice is read. After a
@@ -75,6 +84,7 @@ abstract class StoredChoice<T extends Object> extends ChangeNotifier {
       }
       rethrow;
     }
+    _onSaved?.call();
   }
 
   /// [choose] for a choice that isn't a setting: when saving fails, [value]

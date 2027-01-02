@@ -9,6 +9,8 @@ import 'package:scaredy_cat/domain/playback/playback_range.dart';
 /// the warnings and the movie's end.
 mixin PlaybackMoves on ChangeNotifier, PlaybackReadout
     implements HoldablePlayback {
+  int _moveCount = 0;
+
   @protected
   PlaybackClock get clock;
   @protected
@@ -19,12 +21,16 @@ mixin PlaybackMoves on ChangeNotifier, PlaybackReadout
   @override
   bool get isHeld => session.isHeld;
 
+  /// How often the viewer moved playback since the app opened.
+  int get moveCount => _moveCount;
+
   /// Moves playback by [offset] if allowed, clamped to the range, and keeps
   /// it playing or paused; landing on the movie's end finishes it. Returns
   /// whether it moved.
   bool adjustBy(Duration offset) {
     final canMove = offset.isNegative ? canMoveBack : canMoveForward;
     if (isHeld || !canMove) return false;
+    _moveCount++;
     final now = clock.elapsed;
     _move(from: now, to: range.shift(now, offset));
     return true;
@@ -44,6 +50,7 @@ mixin PlaybackMoves on ChangeNotifier, PlaybackReadout
     session.letGo();
     // Nothing changed underneath, so there is nothing to catch up on.
     if (at == null && !clock.isRunning) return notifyListeners();
+    if (at != null) _moveCount++;
     final now = clock.elapsed;
     _move(from: now, to: at ?? session.timeline.end.limit(now));
   }

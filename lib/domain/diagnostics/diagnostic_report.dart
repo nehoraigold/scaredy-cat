@@ -1,7 +1,8 @@
 import 'package:scaredy_cat/domain/build_info/build_info.dart';
 import 'package:scaredy_cat/domain/diagnostics/diagnostic_kind.dart';
 
-/// One thing that went wrong, with nothing about the viewer or the movie.
+/// One thing that went wrong or that the viewer did, with nothing about the
+/// viewer or the movie.
 final class DiagnosticReport {
   const DiagnosticReport({
     required this.kind,
@@ -15,7 +16,8 @@ final class DiagnosticReport {
 
   final DiagnosticKind kind;
 
-  /// The error's type, such as `PlatformException`. Never its message.
+  /// The error's type, such as `PlatformException`, never its message. For a
+  /// usage event, what happened to the timer or which setting changed.
   final String name;
 
   /// Such as `ios` or `web`.
@@ -31,7 +33,7 @@ final class DiagnosticReport {
   /// Where it happened, innermost call first.
   final List<String> frames;
 
-  /// The same for two reports of the same failure.
+  /// The same for two reports of the same failure or action.
   String get signature =>
       [kind.name, name, library ?? '', action ?? '', ...frames].join('\n');
 }

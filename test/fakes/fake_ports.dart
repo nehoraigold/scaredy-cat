@@ -3,6 +3,7 @@ import 'package:scaredy_cat/composition_root/device_ports.dart';
 import 'package:scaredy_cat/composition_root/diagnostics_ports.dart';
 import 'package:scaredy_cat/composition_root/haptic_ports.dart';
 import 'package:scaredy_cat/composition_root/playback_timers.dart';
+import 'package:scaredy_cat/domain/build_info/build_info.dart';
 import 'package:scaredy_cat/domain/device/app_use.dart';
 import 'package:scaredy_cat/domain/device/app_visibility.dart';
 import 'package:scaredy_cat/domain/device/phone_animation_limit.dart';
@@ -11,6 +12,7 @@ import 'package:scaredy_cat/domain/diagnostics/error_source.dart';
 import 'package:scaredy_cat/domain/diagnostics/native_crash_source.dart';
 import 'package:scaredy_cat/domain/diagnostics/report_sender.dart';
 import 'package:scaredy_cat/domain/diagnostics/report_store.dart';
+import 'package:scaredy_cat/domain/diagnostics/usage_report_builder.dart';
 import 'package:scaredy_cat/domain/haptics/haptic_device.dart';
 import 'package:scaredy_cat/domain/haptics/jump_scare_alert.dart';
 import 'package:scaredy_cat/domain/haptics/tap_feedback.dart';
@@ -75,11 +77,18 @@ abstract final class FakePorts {
     ErrorSource Function() createErrorSource = FakeErrorSource.new,
     NativeCrashSource Function() createCrashSource = FakeNativeCrashSource.new,
     ReportStore? store,
+    ReportStore? usageStore,
+    UsageReportBuilder usageReports = const UsageReportBuilder(
+      platform: 'android',
+      build: BuildInfo.unknown,
+    ),
     ReportSender? sender,
   }) => DiagnosticsPorts(
     createErrorSource: createErrorSource,
     createCrashSource: createCrashSource,
     store: store ?? InMemoryReportStore(),
+    usageStore: usageStore ?? InMemoryReportStore(),
+    usageReports: usageReports,
     sender: sender ?? RecordingReportSender(),
   );
 

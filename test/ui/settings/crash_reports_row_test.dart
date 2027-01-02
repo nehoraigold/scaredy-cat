@@ -30,7 +30,7 @@ void main() {
     ('web', SettingsPlatforms.webWithBackend),
   ]) {
     testWidgets('#543 AC-43: with a backend on $name, General ends with Share '
-        'diagnostics and its one Crash reports switch, on', (tester) async {
+        'diagnostics, whose Crash reports switch is on', (tester) async {
       await pumpSettings(
         tester,
         SettingsMenu.of(settingsAreaBuilders, platform),
@@ -39,14 +39,13 @@ void main() {
       expect(generalSummary(tester), 'Spoiler-free');
       await openArea(tester, 'General');
 
-      expect(_rowTitles(tester), ['Spoiler-free', _title]);
+      expect(_rowTitles(tester), ['Spoiler-free', _title, 'Usage data']);
       expect(
         tester.widget<SectionHeading>(find.byType(SectionHeading)).text,
         _heading,
       );
       expect(find.text(_helpText), findsOneWidget);
       expect(crashReportsValue(tester), isTrue);
-      expect(find.text('Usage data'), findsNothing);
       expect(
         tester.getTopLeft(find.text(_heading)).dy,
         greaterThan(tester.getBottomLeft(find.text('Spoiler-free')).dy),

@@ -1,5 +1,5 @@
-/// What kind of thing went wrong. The backend gets these names too, so
-/// renaming one changes the request.
+/// What a report is about. The backend gets these names too, so renaming one
+/// changes the request.
 enum DiagnosticKind {
   error,
 
@@ -8,4 +8,10 @@ enum DiagnosticKind {
 
   /// A crash that closed an earlier run of the app.
   crash,
+
+  /// Something that happened to the timer.
+  timer,
+
+  /// A setting the viewer changed.
+  setting,
 }
