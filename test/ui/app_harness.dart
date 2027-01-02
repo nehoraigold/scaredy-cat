@@ -10,6 +10,7 @@ import 'package:scaredy_cat/composition_root/scaredy_cat_app.dart';
 import 'package:scaredy_cat/data/device/lifecycle_app_use.dart';
 import 'package:scaredy_cat/data/device/lifecycle_app_visibility.dart';
 import 'package:scaredy_cat/domain/build_info/build_info.dart';
+import 'package:scaredy_cat/domain/device/phone_animation_limit.dart';
 import 'package:scaredy_cat/domain/movies/movie.dart';
 import 'package:scaredy_cat/domain/movies/saved_movie_list_reader.dart';
 import 'package:scaredy_cat/domain/warnings/warning_destination.dart';
@@ -155,7 +156,16 @@ class AppHarness {
         : _createVisibility,
     createAppUse: usesRealLifecycle ? LifecycleAppUse.new : _createAppUse,
     screenWakeLock: screenWakeLock,
+    animationLimit: _animationLimit(),
   );
+
+  /// The test binding when it's an `AnimationLimitTestBinding`, as the
+  /// shipped app passes its own. Null, for the recording fake, otherwise:
+  /// then Flutter cuts animations whenever the phone removes them.
+  PhoneAnimationLimit? _animationLimit() => switch (WidgetsBinding.instance) {
+    final PhoneAnimationLimit limit => limit,
+    _ => null,
+  };
 
   FakeOneShotTimer _createAutoEndTimer() {
     final timer = FakeOneShotTimer();

@@ -5,6 +5,7 @@ import 'package:scaredy_cat/composition_root/haptic_ports.dart';
 import 'package:scaredy_cat/composition_root/playback_timers.dart';
 import 'package:scaredy_cat/domain/device/app_use.dart';
 import 'package:scaredy_cat/domain/device/app_visibility.dart';
+import 'package:scaredy_cat/domain/device/phone_animation_limit.dart';
 import 'package:scaredy_cat/domain/device/screen_wake_lock.dart';
 import 'package:scaredy_cat/domain/diagnostics/error_source.dart';
 import 'package:scaredy_cat/domain/diagnostics/native_crash_source.dart';
@@ -31,6 +32,7 @@ import 'in_memory_report_store.dart';
 import 'recording_background_warning_scheduler.dart';
 import 'recording_haptic_device.dart';
 import 'recording_jump_scare_alert.dart';
+import 'recording_phone_animation_limit.dart';
 import 'recording_report_sender.dart';
 import 'recording_screen_wake_lock.dart';
 import 'recording_tap_feedback.dart';
@@ -61,10 +63,12 @@ abstract final class FakePorts {
     AppVisibility Function() createAppVisibility = FakeAppVisibility.new,
     AppUse Function() createAppUse = FakeAppUse.new,
     ScreenWakeLock? screenWakeLock,
+    PhoneAnimationLimit? animationLimit,
   }) => DevicePorts(
     createAppVisibility: createAppVisibility,
     createAppUse: createAppUse,
     screenWakeLock: screenWakeLock ?? RecordingScreenWakeLock(),
+    animationLimit: animationLimit ?? RecordingPhoneAnimationLimit(),
   );
 
   static DiagnosticsPorts diagnostics({

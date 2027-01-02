@@ -3,7 +3,6 @@ import 'package:provider/single_child_widget.dart';
 import 'package:scaredy_cat/application/playback/back_skip_preference.dart';
 import 'package:scaredy_cat/application/playback/forward_skip_preference.dart';
 import 'package:scaredy_cat/application/settings/crash_reports_preference.dart';
-import 'package:scaredy_cat/application/settings/reduce_motion_preference.dart';
 import 'package:scaredy_cat/application/settings/scare_filter_preference.dart';
 import 'package:scaredy_cat/application/settings/settings_save_status.dart';
 import 'package:scaredy_cat/application/settings/spoiler_free_preference.dart';
@@ -17,7 +16,6 @@ import 'package:scaredy_cat/domain/storage/preference_store.dart';
 abstract final class SettingsProviders {
   static List<SingleChildWidget> build(PreferenceStore preferenceStore) => [
     ChangeNotifierProvider(create: (_) => SettingsSaveStatus()),
-    SettingProvider.of(ReduceMotionPreference.new, store: preferenceStore),
     SettingProvider.of(WarningLeadTimePreference.new, store: preferenceStore),
     SettingProvider.of(ScareFilterPreference.new, store: preferenceStore),
     // Lazy, so a build with no backend, where nothing uses it, never reads it.
