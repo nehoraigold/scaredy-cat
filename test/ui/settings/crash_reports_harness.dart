@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/application/settings/crash_reports_preference.dart';
 import 'package:scaredy_cat/data/diagnostics/preference_report_store.dart';
+import 'package:scaredy_cat/domain/movies/movie.dart';
 import 'package:scaredy_cat/ui/components/settings/settings_switch.dart';
 import 'package:scaredy_cat/ui/screens/settings_screen.dart';
 import 'package:scaredy_cat/ui/settings/crash_reports_row.dart';
@@ -40,13 +41,17 @@ Future<void> tapCrashReports(WidgetTester tester) async {
 /// The app in a build with a backend, over [store], with the errors it meets
 /// and the reports it sends under the test's control.
 class CrashReportsSettings {
-  CrashReportsSettings(this.store) {
-    app = AppHarness(const [], preferenceStore: store)
+  CrashReportsSettings(this.store, {List<Movie> movies = const []}) {
+    app = AppHarness(movies, preferenceStore: store)
       ..settingsMenu = backendMenu
       ..diagnostics = FakePorts.diagnostics(
         createErrorSource: () => source = FakeErrorSource(),
         createCrashSource: () => crashes = FakeNativeCrashSource(),
         store: PreferenceReportStore(store),
+        usageStore: PreferenceReportStore(
+          store,
+          key: PreferenceReportStore.usageKey,
+        ),
         sender: sender,
       );
   }

@@ -19,11 +19,15 @@ The menu card is left out when no area shows.
   Each flip gives one light haptic and no sound; no other setting has a haptic.
   A change applies at once, with no restart; what it hides on Movie is in [movie](movie.md).
   Until the saved choice is read at startup, or if it can't be, the app shows only what spoiler-free shows, and the switch and summary show on.
-  In a build with a backend, a second section, "Share diagnostics", has one `SettingsSwitchRow`, "Crash reports", help text "Crashes and failed warnings. No personal or movie details", on by default and kept across restarts (#543).
-  While it is off, nothing is recorded or sent, and turning it off deletes what wasn't sent yet.
+  In a build with a backend, a second section, "Share diagnostics", has two `SettingsSwitchRow`s, each kept across restarts:
+  "Crash reports", help text "Crashes and failed warnings. No personal or movie details", on by default (#543).
+  "Usage data", help text "Timer and settings actions. No personal or movie details", off by default (#536).
+  Neither changes what the other records, sends or deletes.
+  While one is off, none of its data is recorded or sent, and turning it off deletes what wasn't sent yet.
+  Turning Usage data on or off is never recorded itself.
   Sending shows nothing, not even when it fails.
-  A build with no backend has neither the heading nor the row.
-  It adds nothing to the area's summary.
+  A build with no backend has neither the heading nor the rows.
+  They add nothing to the area's summary.
   The `gear` glyph is an outline with 8 teeth around a round hole.
 - **Warnings** (every platform, the `vibrate` glyph): its summary is the lead time, "At scare", "3 s before", "5 s before" or "10 s before", then " · Major only" under Major only ("3 s before · Major only").
   Its screen has an untitled section with two `SettingsSelectorRow`s.
@@ -63,6 +67,7 @@ The menu card is left out when no area shows.
   There is no Save button: a change saves at once and survives a restart.
 - **Loading:** none. A row shows its default until the stored value is read. A failed read keeps the default, with no error, except that Crash reports then shows off, so a choice to opt out is never overridden.
   For the same reason, if a save of Crash reports fails before its stored value is read, it shows off until it is read (#557).
+  Usage data is off by default, so it shows off in all of these cases, and nothing under Share diagnostics is sent until its stored value is read (#536).
 - **Save error:** on an area's screen, a failed save puts the row back and shows a `StatusCard` between the header and the first section, with `headingTop` above it (`scareWarning`, "Couldn't save that setting. Try again.", `error` styling), which fades out on the next successful change (instant with reduce-motion).
   Opening an area forgets an earlier failure, so an area never opens with another's error.
   Nothing moves while there is no error.

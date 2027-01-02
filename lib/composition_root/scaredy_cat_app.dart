@@ -17,6 +17,7 @@ import 'package:scaredy_cat/composition_root/playback_timers.dart';
 import 'package:scaredy_cat/composition_root/reduce_motion_providers.dart';
 import 'package:scaredy_cat/composition_root/saved_session_providers.dart';
 import 'package:scaredy_cat/composition_root/settings_providers.dart';
+import 'package:scaredy_cat/composition_root/usage_data_providers.dart';
 import 'package:scaredy_cat/domain/build_info/build_info.dart';
 import 'package:scaredy_cat/domain/haptics/haptic_device.dart';
 import 'package:scaredy_cat/domain/haptics/tap_feedback.dart';
@@ -101,6 +102,11 @@ class ScaredyCatApp extends StatelessWidget {
           wakeLock: device.screenWakeLock,
           createAppVisibility: device.createAppVisibility,
         ),
+        if (diagnostics case final ports?)
+          ...UsageDataProviders.build(
+            ports: ports,
+            createAppVisibility: device.createAppVisibility,
+          ),
         ...BackgroundWarningProviders.build(
           ports: backgroundWarnings,
           preferenceStore: preferenceStore,

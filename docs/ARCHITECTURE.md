@@ -279,7 +279,7 @@ flowchart LR
     app -- reads when BACKEND_URL is unset --> bundled
     app -- GET /v1/movies over HTTPS --> backend
     backend -- JSON: movies and jump scare times --> app
-    app -- POST /v1/diagnostics: crash reports, unless turned off --> backend
+    app -- POST /v1/diagnostics: crash reports, unless turned off; usage data, if turned on --> backend
     app -- saves each good download, shows it at launch --> saved
     app -- vibrates at each jump scare --> haptics
     app -- schedules warnings while not in use and playing --> notifications
@@ -300,9 +300,11 @@ The backend URL is build-time configuration (--dart-define=BACKEND_URL) holding 
 
 Each version of a backend endpoint has one home in lib/data/ (MovieApiV1, DiagnosticsApiV1) and nothing outside lib/data/ names it; within a version only optional fields are added, the decoder ignores unknown keys, and a saved movie list keeps the version that wrote it and is read only through that version's decoder (why: #292, #543).
 
-A diagnostic report holds only an error's type or a crash's signal, the library and action names written in code, stack frames, the platform and the build, chosen only by ErrorReportBuilder, NativeCrashReportBuilder and DiagnosticReportCodec: never an error's message or context, an ID or a time. It waits in a ReportQueue, which holds only what its switch allows, and ReportDelivery sends it only while no movie plays; a failure to save or send one is never reported (why: #543, #544).
+A crash report holds only an error's type or a crash's signal, the library and action names written in code, stack frames, the platform and the build, chosen only by ErrorReportBuilder, NativeCrashReportBuilder and DiagnosticReportCodec: never an error's message or context, an ID or a time. It waits in a ReportQueue, which holds only what its switch allows, and ReportDelivery sends it only while no movie plays; a failure to save or send one is never reported (why: #543, #544).
 
 Crashes of an earlier run come only through NativeCrashSource, which is read at every launch even while Crash reports is off, and CrashCutoff drops any from before it was last turned on; a close by the system or the viewer is never a crash (why: #544).
+
+A usage event says only that the timer was started, paused, adjusted or finished, or which setting was changed and saved, never its value, the movie or a time; it's built only by UsageReportBuilder, recorded only by UsageRecorder while Usage data is on, and waits in its own UsageQueue with its own ReportDelivery, so neither switch affects the other's reports. A new setting is added to SettingsUsage in UsageDataProviders (why: #536).
 
 In backend builds the movie list on screen changes only through MovieListController.load (launch, Try again), refresh (pull to refresh, Update movie list) and showLatest (reopen, via MovieListReopenRefresh); a download is saved, through MoviePayloadStore, only by StoredMovieDownloadCache after it decodes, an automatic download is held until the next reopen, a failed download reaches the user only as one MovieRefreshNotice through RefreshFailureReporter, shown once by the Movies tab, and the bundled list is never a fallback (why: #327, #266).
 

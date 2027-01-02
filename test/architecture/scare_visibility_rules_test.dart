@@ -6,9 +6,11 @@ import 'temp_project.dart';
 const _setting = 'SpoilerFreePreference';
 
 /// The only code that may know the setting; the rest reads ScareVisibility.
+/// Usage data only hears that the setting was changed, never its value.
 const _allowedFiles = {
   'application/settings/spoiler_free_preference.dart',
   'composition_root/settings_providers.dart',
+  'composition_root/usage_data_providers.dart',
 };
 const _allowedFolder = 'ui/settings/';
 

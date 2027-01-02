@@ -7,6 +7,7 @@ import 'package:scaredy_cat/application/playback/playback_session.dart';
 import 'package:scaredy_cat/application/playback/playback_status.dart';
 import 'package:scaredy_cat/application/playback/restorable_playback.dart';
 import 'package:scaredy_cat/application/playback/session_playback.dart';
+import 'package:scaredy_cat/application/playback/timer_activity.dart';
 import 'package:scaredy_cat/application/warnings/scare_warnings.dart';
 import 'package:scaredy_cat/application/warnings/warning_playback.dart';
 import 'package:scaredy_cat/domain/jump_scares/jump_scare_schedule.dart';
@@ -19,7 +20,11 @@ import 'package:scaredy_cat/domain/warnings/warned_scares.dart';
 /// Plays the selected movie, owns its clock, and decides when to warn.
 class PlaybackController extends ChangeNotifier
     with PlaybackReadout, PlaybackMoves
-    implements WarningPlayback, SessionPlayback, RestorablePlayback {
+    implements
+        WarningPlayback,
+        SessionPlayback,
+        RestorablePlayback,
+        TimerActivity {
   PlaybackController({
     required this._selection,
     required this._clock,
@@ -37,6 +42,7 @@ class PlaybackController extends ChangeNotifier
   late final StreamSubscription<Duration> _ticks;
 
   PlaybackSession _session = PlaybackSession.of(null);
+  int _startCount = 0;
 
   @override
   @protected
@@ -66,10 +72,13 @@ class PlaybackController extends ChangeNotifier
 
   @override
   PlaybackStatus get status => _session.statusWhile(isPlaying: isPlaying);
+  @override
+  int get startCount => _startCount;
 
   void start() {
     if (!_session.canStart || _clock.isRunning) return;
     _clock.start();
+    if (!_session.hasStarted) _startCount++;
     _session.markStarted();
     notifyListeners();
   }

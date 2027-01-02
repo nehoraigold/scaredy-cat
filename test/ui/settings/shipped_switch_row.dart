@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/application/settings/crash_reports_preference.dart';
 import 'package:scaredy_cat/application/settings/keep_screen_on_preference.dart';
 import 'package:scaredy_cat/application/settings/spoiler_free_preference.dart';
+import 'package:scaredy_cat/application/settings/usage_data_preference.dart';
 import 'package:scaredy_cat/ui/components/settings/settings_switch.dart';
 import 'package:scaredy_cat/ui/screens/settings_screen.dart';
 import 'package:scaredy_cat/ui/settings/crash_reports_row.dart';
@@ -9,6 +10,7 @@ import 'package:scaredy_cat/ui/settings/display_motion_area.dart';
 import 'package:scaredy_cat/ui/settings/general_area.dart';
 import 'package:scaredy_cat/ui/settings/keep_screen_on_row.dart';
 import 'package:scaredy_cat/ui/settings/spoiler_free_row.dart';
+import 'package:scaredy_cat/ui/settings/usage_data_row.dart';
 
 import '../../fakes/in_memory_preference_store.dart';
 import '../app_harness.dart';
@@ -46,6 +48,13 @@ class ShippedSwitchRow {
       preferenceKey: CrashReportsPreference.key,
       confirmsTap: false,
       type: CrashReportsRow,
+    ),
+    ShippedSwitchRow._(
+      title: UsageDataRow.title,
+      areaTitle: GeneralArea.title,
+      preferenceKey: UsageDataPreference.key,
+      confirmsTap: false,
+      type: UsageDataRow,
     ),
   ];
 

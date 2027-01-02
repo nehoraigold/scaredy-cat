@@ -12,6 +12,7 @@ import 'package:scaredy_cat/data/diagnostics/preference_report_store.dart';
 import 'package:scaredy_cat/data/movies/backend_uri.dart';
 import 'package:scaredy_cat/domain/build_info/build_info.dart';
 import 'package:scaredy_cat/domain/diagnostics/native_crash_source.dart';
+import 'package:scaredy_cat/domain/diagnostics/usage_report_builder.dart';
 import 'package:scaredy_cat/domain/storage/preference_store.dart';
 
 abstract final class DiagnosticsPortsFactory {
@@ -35,6 +36,14 @@ abstract final class DiagnosticsPortsFactory {
         buildInfo: buildInfo,
       ),
       store: PreferenceReportStore(preferenceStore),
+      usageStore: PreferenceReportStore(
+        preferenceStore,
+        key: PreferenceReportStore.usageKey,
+      ),
+      usageReports: UsageReportBuilder(
+        platform: _platformName(inputs),
+        build: buildInfo,
+      ),
       sender: HttpReportSender(
         client: inputs.createHttpClient(),
         baseUri: BackendUri.parse(inputs.backendUrl),

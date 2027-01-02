@@ -5,11 +5,17 @@ import 'package:scaredy_cat/domain/diagnostics/report_store.dart';
 /// The reports not sent yet, in memory and in the [ReportStore]. It holds
 /// only what may be sent, so whoever adds reports checks the setting first.
 class ReportQueue {
-  ReportQueue(this._store);
+  ReportQueue(
+    this._store, {
+    this._limit = maxReports,
+    this._keepsRepeats = false,
+  });
 
   static const maxReports = 20;
 
   final ReportStore _store;
+  final int _limit;
+  final bool _keepsRepeats;
   final _save = LatestSave();
   List<DiagnosticReport> _unsent = const [];
   void Function()? _onNewReports;
@@ -32,21 +38,24 @@ class ReportQueue {
     if (_isCurrent) return;
     _isCurrent = true;
     if (saved.isEmpty) return;
-    _unsent = saved.take(maxReports).toList();
+    _unsent = saved.take(_limit).toList();
     _onNewReports?.call();
   }
 
-  /// Ignores a failure that already waits. A full queue drops [report],
-  /// because the first errors are usually the cause of the later ones.
+  /// Ignores a repeat of a report that waits, unless the queue keeps repeats.
+  /// A full queue drops [report], because the first errors are usually the
+  /// cause of the later ones.
   void add(DiagnosticReport report) {
-    final isWaiting = _unsent.any((r) => r.signature == report.signature);
-    if (isWaiting || _unsent.length >= maxReports) return;
+    if (_unsent.length >= _limit || _isUnwantedRepeat(report)) return;
     _replaceWith([..._unsent, report]);
     _onNewReports?.call();
   }
 
-  /// Removes exactly the reports in [sent], not later ones of the same
-  /// failures.
+  bool _isUnwantedRepeat(DiagnosticReport report) =>
+      !_keepsRepeats &&
+      _unsent.any((waiting) => waiting.signature == report.signature);
+
+  /// Removes exactly the reports in [sent], not later repeats of them.
   void remove(List<DiagnosticReport> sent) {
     final rest = _unsent.where((report) => !sent.contains(report)).toList();
     if (rest.length != _unsent.length) _replaceWith(rest);

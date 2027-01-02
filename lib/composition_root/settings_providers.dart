@@ -6,6 +6,7 @@ import 'package:scaredy_cat/application/settings/crash_reports_preference.dart';
 import 'package:scaredy_cat/application/settings/scare_filter_preference.dart';
 import 'package:scaredy_cat/application/settings/settings_save_status.dart';
 import 'package:scaredy_cat/application/settings/spoiler_free_preference.dart';
+import 'package:scaredy_cat/application/settings/usage_data_preference.dart';
 import 'package:scaredy_cat/application/settings/warning_lead_time_preference.dart';
 import 'package:scaredy_cat/composition_root/setting_provider.dart';
 import 'package:scaredy_cat/domain/spoilers/scare_visibility.dart';
@@ -18,8 +19,10 @@ abstract final class SettingsProviders {
     ChangeNotifierProvider(create: (_) => SettingsSaveStatus()),
     SettingProvider.of(WarningLeadTimePreference.new, store: preferenceStore),
     SettingProvider.of(ScareFilterPreference.new, store: preferenceStore),
-    // Lazy, so a build with no backend, where nothing uses it, never reads it.
+    // Lazy, so a build with no backend, where nothing uses these two, never
+    // reads them.
     SettingProvider.of(CrashReportsPreference.new, store: preferenceStore),
+    SettingProvider.of(UsageDataPreference.new, store: preferenceStore),
     // Read at startup, not when the first Movie page opens, or that page
     // would flash its spoiler-free look with the setting off.
     SettingProvider.of(

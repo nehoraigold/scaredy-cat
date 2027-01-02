@@ -1,4 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:scaredy_cat/domain/build_info/build_info.dart';
+import 'package:scaredy_cat/domain/diagnostics/usage_report_builder.dart';
 import 'package:scaredy_cat/domain/warnings/warning_destination.dart';
 
 import 'fake_app_use.dart';
@@ -66,17 +68,26 @@ void main() {
       FakeErrorSource createErrorSource() => FakeErrorSource();
       FakeNativeCrashSource createCrashSource() => FakeNativeCrashSource();
       final store = InMemoryReportStore();
+      final usageStore = InMemoryReportStore();
+      const usageReports = UsageReportBuilder(
+        platform: 'ios',
+        build: BuildInfo.unknown,
+      );
       final sender = RecordingReportSender();
       final ports = FakePorts.diagnostics(
         createErrorSource: createErrorSource,
         createCrashSource: createCrashSource,
         store: store,
+        usageStore: usageStore,
+        usageReports: usageReports,
         sender: sender,
       );
 
       expect(ports.createErrorSource, same(createErrorSource));
       expect(ports.createCrashSource, same(createCrashSource));
       expect(ports.store, same(store));
+      expect(ports.usageStore, same(usageStore));
+      expect(ports.usageReports, same(usageReports));
       expect(ports.sender, same(sender));
     });
 
@@ -137,6 +148,8 @@ void main() {
       expect(first.createErrorSource(), isNot(same(first.createErrorSource())));
       expect(first.createCrashSource(), isNot(same(first.createCrashSource())));
       expect(first.store, isNot(same(second.store)));
+      expect(first.usageStore, isNot(same(second.usageStore)));
+      expect(first.usageStore, isNot(same(first.store)));
       expect(first.sender, isNot(same(second.sender)));
     });
 
