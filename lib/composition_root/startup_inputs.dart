@@ -7,6 +7,7 @@ import 'package:scaredy_cat/data/movies/backend_uri.dart';
 import 'package:scaredy_cat/data/movies/background_movie_list_decoder.dart';
 import 'package:scaredy_cat/data/movies/movie_list_decoder.dart';
 import 'package:scaredy_cat/data/playback/timer_playback_clock.dart';
+import 'package:scaredy_cat/domain/device/phone_animation_limit.dart';
 import 'package:scaredy_cat/domain/playback/playback_clock.dart';
 
 /// What the app is built from: the platform it runs on, the values set by
@@ -21,6 +22,7 @@ class StartupInputs {
     required this.createHttpClient,
     required this.decoder,
     required this.createPlaybackClock,
+    required this.animationLimit,
     this.backendUrl = '',
     this.buildName,
     this.buildNumber,
@@ -30,20 +32,22 @@ class StartupInputs {
   });
 
   /// The values of the running build on this device.
-  factory StartupInputs.fromPlatform() => StartupInputs(
-    platform: defaultTargetPlatform,
-    isWeb: kIsWeb,
-    bundle: rootBundle,
-    createHttpClient: http.Client.new,
-    decoder: const BackgroundMovieListDecoder(),
-    createPlaybackClock: TimerPlaybackClock.new,
-    backendUrl: const String.fromEnvironment(BackendUri.environmentKey),
-    buildName: appBuildName,
-    buildNumber: appBuildNumber,
-    commit: const String.fromEnvironment(BuildInfoDefines.commitKey),
-    builtAt: const String.fromEnvironment(BuildInfoDefines.builtAtKey),
-    buildMode: const String.fromEnvironment(BuildModeDefine.key),
-  );
+  factory StartupInputs.fromPlatform(PhoneAnimationLimit animationLimit) =>
+      StartupInputs(
+        platform: defaultTargetPlatform,
+        isWeb: kIsWeb,
+        bundle: rootBundle,
+        createHttpClient: http.Client.new,
+        decoder: const BackgroundMovieListDecoder(),
+        createPlaybackClock: TimerPlaybackClock.new,
+        animationLimit: animationLimit,
+        backendUrl: const String.fromEnvironment(BackendUri.environmentKey),
+        buildName: appBuildName,
+        buildNumber: appBuildNumber,
+        commit: const String.fromEnvironment(BuildInfoDefines.commitKey),
+        builtAt: const String.fromEnvironment(BuildInfoDefines.builtAtKey),
+        buildMode: const String.fromEnvironment(BuildModeDefine.key),
+      );
 
   final TargetPlatform platform;
   final bool isWeb;
@@ -51,6 +55,7 @@ class StartupInputs {
   final http.Client Function() createHttpClient;
   final MovieListDecoder decoder;
   final PlaybackClock Function() createPlaybackClock;
+  final PhoneAnimationLimit animationLimit;
 
   /// Blank means no backend, so the bundled movie list is used.
   final String backendUrl;

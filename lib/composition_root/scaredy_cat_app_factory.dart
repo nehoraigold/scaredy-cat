@@ -48,10 +48,11 @@ abstract final class ScaredyCatAppFactory {
         createAutoEndTimer: AsyncOneShotTimer.new,
       ),
       haptics: _haptics(inputs),
-      device: const DevicePorts(
+      device: DevicePorts(
         createAppVisibility: LifecycleAppVisibility.new,
         createAppUse: LifecycleAppUse.new,
-        screenWakeLock: WakelockPlusScreenWakeLock(),
+        screenWakeLock: const WakelockPlusScreenWakeLock(),
+        animationLimit: inputs.animationLimit,
       ),
       backgroundWarnings: backgroundWarnings,
       missedWarnings: backgroundWarnings.destination == WarningDestination.none

@@ -80,8 +80,9 @@ void main() {
     });
   }
 
-  // Only iOS: with Android's Remove animations, Flutter's AnimationController
-  // itself runs every animation at 5% of its duration, whatever the app says.
+  // Only iOS, because this file runs on the normal test binding, which cuts
+  // every animation while Android removes them. animation_limit_choice_test
+  // covers Android on the app's own animation limit.
   testWidgets('AC-14: with Reduce Motion (iOS) on, Auto to Off slides', (
     tester,
   ) async {

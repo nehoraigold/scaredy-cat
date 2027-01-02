@@ -13,6 +13,7 @@ import '../fakes/fake_notification_platform.dart';
 import '../fakes/fake_playback_clock.dart';
 import '../fakes/inline_movie_list_decoder.dart';
 import '../fakes/movie_payloads.dart';
+import '../fakes/recording_phone_animation_limit.dart';
 import '../fakes/use_shared_preferences_platform.dart';
 
 /// Builds the app the way main() does, from [StartupInputs] whose platform
@@ -50,6 +51,8 @@ class StartupHarness {
   /// The `--dart-define=BUILD_MODE` value. Set it before [start].
   String buildMode = '';
 
+  final animationLimit = RecordingPhoneAnimationLimit();
+
   /// Every request the app sent to the backend, oldest first.
   final requests = <http.BaseRequest>[];
 
@@ -72,6 +75,7 @@ class StartupHarness {
       createdClocks.add(clock);
       return clock;
     },
+    animationLimit: animationLimit,
     backendUrl: backendUrl,
     buildName: buildName,
     buildNumber: buildNumber,

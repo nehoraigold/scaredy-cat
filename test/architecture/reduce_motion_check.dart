@@ -9,6 +9,11 @@ final class ReduceMotionCheck {
 
   static const helperFile = 'ui/theme/app_motion.dart';
 
+  /// Overrides the flag Flutter itself reads, so it may ask for the phone's
+  /// own value through [_phoneValue], and nothing else.
+  static const bindingFile = 'data/device/animation_limit_binding.dart';
+  static const _phoneValue = 'super.disableAnimations';
+
   /// `MediaQuery.disableAnimationsOf(context)`, `MediaQuery.reduceMotionOf(
   /// context)` or a read of either field. Setting them, as in
   /// `copyWith(disableAnimations: true, reduceMotion: true)`, is allowed.
@@ -18,8 +23,12 @@ final class ReduceMotionCheck {
 
   List<String> problemsIn(Iterable<SourceFile> files) => [
     for (final file in files)
-      if (file.libPath != helperFile && _flagRead.hasMatch(file.source))
+      if (file.libPath != helperFile && _flagRead.hasMatch(_checkedPart(file)))
         '${file.libPath} reads reduce motion; use AppMotion.duration or '
             'AppMotion.isReduced',
   ];
+
+  static String _checkedPart(SourceFile file) => file.libPath == bindingFile
+      ? file.source.replaceAll(_phoneValue, '')
+      : file.source;
 }

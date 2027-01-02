@@ -17,6 +17,7 @@ Rules:
 - **No real time, network or platform calls in tests.** Inject a fake clock, a fake movie source and fake haptics.
 - A `testWidgets` that builds a real movie reader passes `InlineMovieListDecoder` (`test/fakes/`), because the app's `BackgroundMovieListDecoder` uses `compute`, whose isolate never completes under `testWidgets`' fake async. Plain `test()` cases may run the background decoder for real (why: #326).
 - While the Movies loading view shows, its dots tick, so `pumpAndSettle` times out: pump a fixed duration instead, and never turn on reduce motion just to settle (why: #326).
+- While a test sets `disableAnimations`, the normal test binding cuts every animation to a twentieth, even with the app's Reduce motion Off. To test real durations there, create `AnimationLimitTestBinding` (`test/fakes/`) before the file's first `testWidgets`; `AppHarness` then passes it to the app (why: #555).
 - Test names state the behavior: `'vibrates when playback reaches a jump scare'`.
 - Every bug fix comes with a test that fails without the fix.
 - CI splits test files across shards, so every test file must pass when run on its own (why: #232).

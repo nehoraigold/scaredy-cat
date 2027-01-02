@@ -14,6 +14,7 @@ import 'package:scaredy_cat/composition_root/movie_list_providers.dart';
 import 'package:scaredy_cat/composition_root/movie_list_sources.dart';
 import 'package:scaredy_cat/composition_root/playback_providers.dart';
 import 'package:scaredy_cat/composition_root/playback_timers.dart';
+import 'package:scaredy_cat/composition_root/reduce_motion_providers.dart';
 import 'package:scaredy_cat/composition_root/saved_session_providers.dart';
 import 'package:scaredy_cat/composition_root/settings_providers.dart';
 import 'package:scaredy_cat/domain/build_info/build_info.dart';
@@ -76,6 +77,10 @@ class ScaredyCatApp extends StatelessWidget {
         Provider<TapFeedback>.value(value: haptics.tapFeedback),
         ChangeNotifierProvider(create: (_) => MovieSelection()),
         ...SettingsProviders.build(preferenceStore),
+        ...ReduceMotionProviders.build(
+          preferenceStore: preferenceStore,
+          animationLimit: device.animationLimit,
+        ),
         ChangeNotifierProvider(create: (_) => MovieSearch()),
         ...PlaybackProviders.build(
           timers: playbackTimers,

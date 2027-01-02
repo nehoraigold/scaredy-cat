@@ -10,6 +10,7 @@ import 'package:scaredy_cat/composition_root/scaredy_cat_app.dart';
 import 'package:scaredy_cat/data/device/lifecycle_app_use.dart';
 import 'package:scaredy_cat/data/device/lifecycle_app_visibility.dart';
 import 'package:scaredy_cat/domain/build_info/build_info.dart';
+import 'package:scaredy_cat/domain/device/phone_animation_limit.dart';
 import 'package:scaredy_cat/domain/movies/movie.dart';
 import 'package:scaredy_cat/domain/movies/saved_movie_list_reader.dart';
 import 'package:scaredy_cat/domain/warnings/warning_destination.dart';
@@ -29,6 +30,7 @@ import '../fakes/recording_background_warning_scheduler.dart';
 import '../fakes/recording_haptic_device.dart';
 import '../fakes/recording_jump_scare_alert.dart';
 import '../fakes/recording_missed_warning_reporter.dart';
+import '../fakes/recording_phone_animation_limit.dart';
 import '../fakes/recording_screen_wake_lock.dart';
 import '../fakes/recording_tap_feedback.dart';
 import '../fakes/recording_warning_test_sender.dart';
@@ -64,6 +66,11 @@ class AppHarness {
 
   final InMemoryPreferenceStore preferenceStore;
   final screenWakeLock = RecordingScreenWakeLock();
+
+  /// Unused when the test binding is an `AnimationLimitTestBinding`, which the
+  /// app then gets instead, as it gets its own binding when shipped. With this
+  /// fake, Flutter cuts every animation while the phone removes them.
+  final animationLimit = RecordingPhoneAnimationLimit();
 
   /// Shown on About. Set it before [pump].
   BuildInfo buildInfo = BuildInfo.unknown;
@@ -155,7 +162,13 @@ class AppHarness {
         : _createVisibility,
     createAppUse: usesRealLifecycle ? LifecycleAppUse.new : _createAppUse,
     screenWakeLock: screenWakeLock,
+    animationLimit: _animationLimit(),
   );
+
+  PhoneAnimationLimit _animationLimit() => switch (WidgetsBinding.instance) {
+    final PhoneAnimationLimit binding => binding,
+    _ => animationLimit,
+  };
 
   FakeOneShotTimer _createAutoEndTimer() {
     final timer = FakeOneShotTimer();

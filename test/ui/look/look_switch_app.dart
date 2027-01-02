@@ -9,6 +9,7 @@ import 'package:scaredy_cat/composition_root/diagnostics_providers.dart';
 import 'package:scaredy_cat/composition_root/keep_screen_on_providers.dart';
 import 'package:scaredy_cat/composition_root/movie_list_providers.dart';
 import 'package:scaredy_cat/composition_root/playback_providers.dart';
+import 'package:scaredy_cat/composition_root/reduce_motion_providers.dart';
 import 'package:scaredy_cat/composition_root/saved_session_providers.dart';
 import 'package:scaredy_cat/composition_root/scaredy_cat_app.dart';
 import 'package:scaredy_cat/composition_root/settings_providers.dart';
@@ -40,6 +41,10 @@ class LookSwitchApp extends StatelessWidget {
       Provider<TapFeedback>.value(value: app.haptics.tapFeedback),
       ChangeNotifierProvider(create: (_) => MovieSelection()),
       ...SettingsProviders.build(app.preferenceStore),
+      ...ReduceMotionProviders.build(
+        preferenceStore: app.preferenceStore,
+        animationLimit: app.device.animationLimit,
+      ),
       ChangeNotifierProvider(create: (_) => MovieSearch()),
       ...PlaybackProviders.build(
         timers: app.playbackTimers,
