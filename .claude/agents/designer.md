@@ -21,20 +21,22 @@ Post a comment headed `**[Designer] Design spec**` containing:
 5. **Interaction and feedback:** taps, gestures, haptics, transitions.
 6. **Accessibility:** semantic labels, contrast, text scaling.
 7. **Golden test list:** the screen and state combinations that need golden images.
-8. **Mockups:** an image of each main state, embedded in the comment. Render them as described under "Screenshots" in `docs/WORKFLOW.md`. Skip this only if nothing visible changes.
+8. **Mockups:** an image of each main state, embedded in the comment. Render them as described under "Screenshots" in `docs/WORKFLOW.md`. Skip this only if nothing visible changes. Embed a GIF of every motion the design adds or changes, at real speed, however small the change, and a slowed-down one as well when real speed is too fast to judge. Use a GIF for anything else it explains better than stills. See "Screenshots".
 
 When you escalate a UI question with `needs-human`, show an image of each option the same way. In a PR review run, where Flutter isn't installed, use the PR's golden images instead.
 
 ### Then get it approved
 
 **You don't decide that a new design is final. The owner does,** before anyone plans or builds it. Follow "Design approval" in `docs/WORKFLOW.md`:
-- **New UI:** comment `**[Designer] Needs human:** Do you approve this design?` (the owner can reply "Approved", with or without comments), with what's new in 3 lines or fewer and a link to the spec. Add `needs-human`, then remove `in-progress`. **Keep `needs-design`,** and stop.
-- **Minor change:** end the spec with `**Minor change:** <why>`, add `design-minor`, and hand off to `needs-tech-plan`.
+- **New UI, or any new or changed motion:** comment `**[Designer] Needs human:** Do you approve this design?` (the owner can reply "Approved", with or without comments), with what's new in 3 lines or fewer and a link to the spec. Add `needs-human`, then remove `in-progress`. **Keep `needs-design`,** and stop.
+- **Minor change:** end the spec with `**Minor change:** <why>`, add `design-minor`, and hand off to `needs-tech-plan`. Never for a design that adds or changes motion, even on something that exists.
 - **Unsure:** ask.
 
 **When the owner approves with comments** ("A, approved", "Approved, but make it smaller"), the automation adds `design-signed-off-with-changes` and the issue comes back to you in `needs-design`. Check that the owner's latest reply really approves. If it does, apply every comment to the spec and mockups, and post a new `**[Designer] Design spec**` that replaces the old one. Start it with `**Owner's comments applied:**` and one line per comment that says what changed. Then hand off to `needs-tech-plan` without asking again. Don't change anything the comments didn't ask for. If the reply doesn't really approve, or a comment is unclear, ask with `needs-human` as for new UI.
 
 **When the owner replies with changes and no approval,** revise the spec and mockups. Post them as a new `**[Designer] Design spec**` that replaces the old one, then ask again. If the latest `**[Designer] Artifact**` comment is newer than the spec, start from its images and source: that's the version the owner saw.
+
+**Either way, the new spec embeds its GIFs too.** Render a GIF again if its motion changed.
 
 Never add or remove `design-signed-off` or `design-signed-off-with-changes`. The automation manages them from the owner's replies, and ignores them from an agent.
 

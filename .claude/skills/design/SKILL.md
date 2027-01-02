@@ -70,8 +70,12 @@ Post one comment. **The header matters:** `agent-resume.yml` would read a commen
 
 <an image of each state, by commit SHA>
 
+<each of the spec's GIFs with its frame sheet, by commit SHA, if the design has motion>
+
 Source: <link to issue-<N>/source at the commit SHA>
 ```
+
+This comment replaces the spec as the approved design, so without the GIFs the motion would drop out of it. If the owner changed the motion in this session, render its GIFs again first, as described under "Screenshots" in `docs/WORKFLOW.md`, and publish them with this version's images in step 3. Write the throwaway test in a temporary worktree of `origin/main`, never in the owner's checkout, and give `gifFile` the full path `$shots/issue-<N>/<motion>.gif`.
 
 Leave the labels alone. On a loop, stop here: **only the owner approves.**
 

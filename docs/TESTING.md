@@ -38,6 +38,7 @@ Every golden is declared with `testGolden` (`test/ui/golden/golden_test_case.dar
 - It hides the debug banner, parses every logo SVG first (`precache_logos.dart`) so goldens show the cat instead of an empty box, drives the UI to its state with `pumpState`, and compares the whole app (or the given `subject`) with `goldenFile`, relative to `test/ui/golden/`.
 - Components are hosted in `GoldenFrame`, which gives them the real `AppTheme`, a `Scaffold` and an optional text scale. Screens are pumped through `AppHarness`, so they get the real app over fakes.
 - Golden files are named `goldens/<screen-or-component>_<state>.png`. Pump to a settled frame before capturing, except for an infinite spinner, which gets a fixed pump.
+- `testMotion` (`test/ui/golden/motion/motion_case.dart`) uses the same setup to record motion as a GIF for a design spec (see "Screenshots" in `docs/WORKFLOW.md`). It compares nothing and runs on every platform, so never use it for a committed baseline (why: #574).
 
 `test/architecture/golden_location_test.dart` fails if `matchesGoldenFile` appears anywhere under `test/` except that helper, or if `testGolden` is called in a test outside `test/ui/golden/`.
 

@@ -17,7 +17,7 @@ The goal is code that is modular, encapsulated, easy to change, readable and tes
 
 ## Stage: `needs-tech-plan`
 
-If the issue needs new UI (see "Design approval" in `docs/WORKFLOW.md`) that no approved design covers, or its approved design no longer fits the code, don't plan around it. Comment why, and send it back to `needs-design`. If an earlier tech plan still fits the approved design, say so in one line and hand off instead of rewriting it.
+If the issue needs new UI or motion (see "Design approval" in `docs/WORKFLOW.md`) that no approved design covers, or its approved design no longer fits the code, don't plan around it. Comment why, and send it back to `needs-design`. If an earlier tech plan still fits the approved design, say so in one line and hand off instead of rewriting it.
 
 Read the issue, the design spec (if there is one) and the relevant code. Then post a comment headed `**[Architect] Tech plan**` containing:
 1. **Interfaces first:** the exact Dart signatures of any new or changed abstract interfaces, and the layer each belongs to.

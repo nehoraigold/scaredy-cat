@@ -7,14 +7,15 @@ Owner: **coordinator**. Agents coordinate only through GitHub issues, PRs and la
 ```
 needs-triage ─▶ needs-design ─▶ needs-tech-plan ─▶ needs-test-plan ─▶ ready-for-dev ─▶ PR
 (owner's rough   (skip if no UI;
- issues)          new UI waits for
-                  the owner's approval)
+ issues)          new UI or motion
+                  waits for the owner's
+                  approval)
 ```
 
 | Label | Who acts | Output (as an issue comment) | Then |
 |---|---|---|---|
 | `needs-triage` | product-manager | The issue rewritten as a spec, with a priority; the owner's original text kept | → first stage that applies |
-| `needs-design` | designer | UX flow, states (loading/empty/error), layout, tokens used | → `needs-tech-plan`, once the owner approves new UI (see "Design approval") |
+| `needs-design` | designer | UX flow, states (loading/empty/error), layout, tokens used | → `needs-tech-plan`, once the owner approves new UI or motion (see "Design approval") |
 | `needs-tech-plan` | architect | Interfaces to add or change, files touched, layer placement, risks | → `needs-test-plan` |
 | `needs-test-plan` | qa-engineer | Numbered acceptance test cases (Given/When/Then) | → `ready-for-dev` |
 | `ready-for-dev` | developer | A PR that says `Closes #N` | label removed when the PR opens |
@@ -41,16 +42,19 @@ Bugs: QA or the PM files them with `bug` and a priority. A small, obvious fix go
 
 ### Design approval
 
-**The owner approves every new design before anyone plans or builds it.**
+**The owner approves every new design, and every new or changed motion, before anyone plans or builds it.**
 
 | Needs approval | Doesn't (`design-minor`) |
 |---|---|
-| A new, moved or removed control, screen, sheet, flow or navigation | A change of color, shadow, spacing, size or motion to something that exists |
+| A new, moved or removed control, screen, sheet, flow or navigation | A change of color, shadow, spacing or size to something that exists |
 | A different type of control (a switch becomes a list) | A small copy change |
+| Any new or changed motion, however small, including on something that exists | |
+
+**Motion** is anything that moves, resizes, fades or changes over time instead of at once. The owner can't judge it from stills, so a design that adds or changes it is never `design-minor` (why: #574).
 
 When unsure, ask. A mockup approved as part of other work doesn't count as approval for this issue: use it, and still ask.
 
-1. **The designer asks.** It posts the spec with mockups, then `**[Designer] Needs human:** Do you approve this design?`, and adds `needs-human`. The issue **stays in `needs-design`**.
+1. **The designer asks.** It posts the spec with mockups and a GIF of each new or changed motion (see "Screenshots"), then `**[Designer] Needs human:** Do you approve this design?`, and adds `needs-human`. The issue **stays in `needs-design`**.
 2. **The owner can run `/design`,** which turns the design into a Claude Artifact and links it on the issue in a `**[Designer] Artifact**` comment, with the same version's images and source. The Artifact is private to the owner, so agents use the images and source. CI can't publish Artifacts, so this runs on the owner's Mac.
 3. **The owner replies.**
    - **"Approved" alone:** `agent-resume.yml` adds `design-signed-off` and moves the issue to `needs-tech-plan`.
@@ -61,7 +65,7 @@ When unsure, ask. A mockup approved as part of other work doesn't count as appro
 
 **The approved design** is the latest `**[Designer] Artifact**` comment, or the latest spec if that's newer. Where an Artifact comment differs from the spec, the Artifact comment wins.
 
-**Minor changes** don't wait: the designer gives the reason in the spec, adds `design-minor` and hands off.
+**Minor changes** don't wait: the designer gives the reason in the spec, adds `design-minor` and hands off. If any part of the design adds or changes motion, the whole design waits.
 
 **The automation enforces this.** `agent.yml` won't start a later stage on an issue that went through `needs-design` unless `design-signed-off`, `design-signed-off-with-changes` or `design-minor` was added since. It accepts the two sign-off labels only from the owner or `agent-resume.yml`, and any later owner reply replaces an approval with changes, and sends anything else back to `needs-design` with `needs-human`. An issue that returns to `needs-design` needs a new approval.
 
@@ -186,6 +190,7 @@ The owner reviews UI work from images, without running the app. Work with no vis
 |---|---|---|
 | A PR changes how the UI looks | developer | Before and after images in the PR description, updated whenever the UI changes again |
 | A design spec is posted | designer | A mockup of each main state, in the spec comment |
+| A design adds or changes motion | designer | A GIF of it at real speed, in the spec comment, plus a slowed-down one when real speed is too fast to judge (usually under half a second) |
 | A design waits for approval | the owner, with `/design` | A Claude Artifact, plus its images and source on the `screenshots` branch |
 | A UI question goes to `needs-human` | whoever asks | An image of each option, next to the question |
 
@@ -193,19 +198,41 @@ The owner reviews UI work from images, without running the app. Work with no vis
 
 **PR images** are the PR's golden images. "After" uses the pushed commit that last changed them. "Before" uses the same path at the commit the branch started from (`git merge-base origin/main HEAD`), and new goldens have no "before". If no golden shows the change, add one.
 
-**Mockups** (design specs and options) are rendered from throwaway Flutter code. Only the PNGs are pushed, to the `screenshots` branch, which never merges:
+**Mockups** (design specs and options) are rendered from throwaway Flutter code. Only the images are pushed, to the `screenshots` branch, which never merges:
 1. Check that branch out under `build/`, which git ignores: `git worktree add build/screenshots screenshots`. If the branch doesn't exist yet: `git worktree add --orphan -b screenshots build/screenshots`.
 2. Write `test/ui/golden/mockup_test.dart`. It has to be in that folder to get the real fonts. Declare each state with `testGolden('<state>', goldenFile: '../../../build/screenshots/issue-<N>/<state>.png', pumpState: ...)`, which renders at phone size (360×640) and pixel ratio 1. Pump a component inside `GoldenFrame`, or a screen through `AppHarness`, so it gets the app's theme. `testGolden` skips off Linux, so render mockups on Linux.
 3. Run `flutter test --update-goldens test/ui/golden/mockup_test.dart`, always with that path so no real golden changes. Then look at each PNG.
 4. Publish: `git -C build/screenshots add issue-<N>`, then commit and `git -C build/screenshots push -u origin screenshots`. If the push is rejected, run `git -C build/screenshots pull --no-rebase origin screenshots` and push again. Get the SHA for the URLs with `git -C build/screenshots rev-parse HEAD`.
 5. Delete the throwaway test: `git clean -f test/ui/golden/mockup_test.dart`. Never commit it.
 
+**GIFs** (motion, and anything else a GIF explains better than stills) follow the same steps, but declare each one with `testMotion` from `motion/motion_case.dart`:
+
+```dart
+testMotion(
+  'opening search',
+  gifFile: '../../../build/screenshots/issue-<N>/open_search.gif',
+  pumpState: (tester) => ...,
+  act: (motion) async {
+    await motion.hold(const Duration(milliseconds: 600));
+    await motion.tester.tap(...);
+    await motion.record(const Duration(milliseconds: 400));
+    await motion.hold(const Duration(milliseconds: 600));
+  },
+);
+```
+
+- **Slow version:** repeat it with `slowdown: 5` and a `_slow.gif` name. It goes next to the real-speed GIF, never instead of it.
+- **Start the motion with a plain `tap`.** A helper that calls `pumpAndSettle` skips the whole animation.
+- **Check `<name>_frames.png`,** the sheet of frames written beside the GIF, and embed it below the GIF, because agents can't watch a GIF.
+- **Keep each GIF to one motion** of a second or two. Every frame is stored in full, about 40 KB at phone size.
+- **A spec that replaces another embeds its GIFs too,** rendered again if the motion changed.
+
 ## Who decides
 
 | Topic | Decides | Can veto |
 |---|---|---|
 | What to build, priority, scope | product-manager | human |
-| New UI | human (see "Design approval") | |
+| New UI or motion | human (see "Design approval") | |
 | Other UX and visual design | designer | human |
 | Code structure, tech choices, security | architect | human |
 | Whether quality is good enough to ship | qa-engineer | human |
