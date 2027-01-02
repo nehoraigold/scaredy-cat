@@ -3,7 +3,6 @@ import 'package:scaredy_cat/ui/components/playback/switch_movie_sheet.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 
 import '../../fakes/animation_limit_test_binding.dart';
-import '../app_harness.dart';
 import '../find_back_button.dart';
 import '../navigation/now_playing_harness.dart';
 import '../navigation/switch_movie_harness.dart';
@@ -19,8 +18,8 @@ import 'animation_length_harness.dart';
 double? _sheetTop(WidgetTester tester) =>
     switchSheet.evaluate().isEmpty ? null : tester.getTopLeft(switchSheet).dy;
 
-/// Plays one movie, opens another's screen and returns the harness.
-Future<AppHarness> _browseOther(WidgetTester tester) async {
+/// Plays one movie, then opens another's screen.
+Future<void> _browseOther(WidgetTester tester) async {
   final app = await pumpChoosing(
     tester,
     choice: false,
@@ -30,7 +29,6 @@ Future<AppHarness> _browseOther(WidgetTester tester) async {
   await watchMovie(tester);
   await app.systemBack(tester);
   await app.openMovie(tester, otherMovie.title);
-  return app;
 }
 
 /// Taps [target] and samples the sheet over its designed time.
