@@ -1,6 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/ui/components/playback/switch_movie_sheet.dart';
-import 'package:scaredy_cat/ui/screens/about_screen.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 
 import '../../fakes/animation_limit_test_binding.dart';
@@ -16,8 +15,6 @@ import '../screens/about_screen_harness.dart';
 import '../screens/settings_screen_harness.dart';
 import '../watch_movie.dart';
 import 'animation_length_harness.dart';
-
-final _about = find.byType(AboutScreen);
 
 double? _sheetTop(WidgetTester tester) =>
     switchSheet.evaluate().isEmpty ? null : tester.getTopLeft(switchSheet).dy;
@@ -37,10 +34,7 @@ Future<AppHarness> _browseOther(WidgetTester tester) async {
 }
 
 /// Taps [target] and samples the sheet over its designed time.
-Future<MotionSamples> _sheetAfterTap(
-  WidgetTester tester,
-  Finder target,
-) async {
+Future<MotionSamples> _sheetAfterTap(WidgetTester tester, Finder target) async {
   await tester.tap(target);
   await tester.pump();
   return sampleMotion(tester, AppMotion.sheet, () => _sheetTop(tester));
@@ -114,7 +108,7 @@ void main() {
   ) async {
     await pumpChoosing(tester, choice: false);
     await tapBarTab(tester, 'Settings');
-    double left() => tester.getTopLeft(_about).dx;
+    double left() => tester.getTopLeft(aboutScreen).dx;
 
     await tester.tap(aboutMenuRow);
     await tester.pump();
@@ -128,7 +122,7 @@ void main() {
       'pop': await sampleMotion(
         tester,
         AppMotion.screenExit,
-        () => _about.evaluate().isEmpty ? null : left(),
+        () => aboutScreen.evaluate().isEmpty ? null : left(),
       ),
     };
   });
@@ -139,7 +133,10 @@ void main() {
 
     return {
       'entry': await _sheetAfterTap(tester, watchButton),
-      'exit': await _sheetAfterTap(tester, find.text(SwitchMovieSheet.keepLabel)),
+      'exit': await _sheetAfterTap(
+        tester,
+        find.text(SwitchMovieSheet.keepLabel),
+      ),
     };
   });
 

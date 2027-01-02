@@ -2,14 +2,18 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/application/settings/reduce_motion_preference.dart';
 import 'package:scaredy_cat/domain/movies/movie.dart';
+import 'package:scaredy_cat/ui/screens/about_screen.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 
 import '../../fakes/reduce_motion_settings.dart';
 import '../../fakes/sample_movies.dart';
 import '../app_harness.dart';
+import '../find_back_button.dart';
+import '../navigation/screen_slide_harness.dart' show slideOpacity;
 import '../navigation/tab_motion_harness.dart';
 import '../navigation/tab_slide_harness.dart';
 import '../navigation/tab_swipe_harness.dart';
+import '../screens/about_screen_harness.dart';
 import 'display_motion_harness.dart';
 
 /// Where a moving part was at each quarter of its designed time, from the
@@ -92,6 +96,8 @@ void testFullLength(
   }
 });
 
+final aboutScreen = find.byType(AboutScreen);
+
 double _positionOf(String tab) => tabScreens.keys.toList().indexOf(tab) * 1.0;
 
 /// Taps [tab], the one not shown: the pages and the pill slide there over the
@@ -115,5 +121,19 @@ Future<void> expectTabSlides(WidgetTester tester, String tab) async {
 Future<void> expectTabCuts(WidgetTester tester, String tab) async {
   await startSwitchTo(tester, tab);
   expectAtRestOn(tester, tab);
+  await tester.pumpAndSettle();
+}
+
+/// From Settings, opens and closes About: each is done in the first frame.
+Future<void> expectAboutCuts(WidgetTester tester) async {
+  await tester.tap(aboutMenuRow);
+  await tester.pump();
+  expect(tester.getTopLeft(aboutScreen).dx, 0);
+  expect(slideOpacity(tester, aboutScreen), 1);
+  await tester.pumpAndSettle();
+
+  await tester.tap(screenBackButton);
+  await tester.pump();
+  expect(aboutScreen, findsNothing);
   await tester.pumpAndSettle();
 }
