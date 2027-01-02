@@ -4,12 +4,12 @@ import 'package:scaredy_cat/application/diagnostics/crash_report_recorder.dart';
 import 'package:scaredy_cat/application/diagnostics/report_delivery.dart';
 import 'package:scaredy_cat/application/diagnostics/report_queue.dart';
 import 'package:scaredy_cat/application/settings/crash_reports_preference.dart';
-import 'package:scaredy_cat/data/diagnostics/diagnostic_report_codec.dart';
 import 'package:scaredy_cat/data/diagnostics/preference_report_store.dart';
 import 'package:scaredy_cat/domain/diagnostics/diagnostic_report.dart';
 import 'package:scaredy_cat/domain/diagnostics/native_crash_source.dart';
 import 'package:scaredy_cat/domain/storage/preference_store.dart';
 
+import '../fakes/earlier_run.dart';
 import '../fakes/fake_app_visibility.dart';
 import '../fakes/fake_error_source.dart';
 import '../fakes/fake_native_crash_source.dart';
@@ -19,16 +19,11 @@ import '../fakes/in_memory_preference_store.dart';
 import '../fakes/recording_report_sender.dart';
 import '../fakes/report_builder.dart';
 
-/// What an earlier run leaves in the preferences: [reports] not sent, and the
-/// switch as [isOn], null for never chosen.
+/// A store holding [leftByEarlierRun].
 InMemoryPreferenceStore savedReports(
   List<DiagnosticReport> reports, {
   bool? isOn,
-}) => InMemoryPreferenceStore({
-  CrashReportsPreference.key: ?isOn,
-  if (reports.isNotEmpty)
-    PreferenceReportStore.key: const DiagnosticReportCodec().encode(reports),
-});
+}) => InMemoryPreferenceStore(leftByEarlierRun(reports, isOn: isOn));
 
 /// One run of the app's crash reporting over [store], with everything real
 /// but the errors, the backend and the phone.

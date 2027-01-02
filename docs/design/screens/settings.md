@@ -62,6 +62,7 @@ The menu card is left out when no area shows.
   Back (the header button, system Back or the iOS edge swipe) returns to Settings.
   There is no Save button: a change saves at once and survives a restart.
 - **Loading:** none. A row shows its default until the stored value is read. A failed read keeps the default, with no error, except that Crash reports then shows off, so a choice to opt out is never overridden.
+  For the same reason, if a save of Crash reports fails before its stored value is read, it shows off until it is read (#557).
 - **Save error:** on an area's screen, a failed save puts the row back and shows a `StatusCard` between the header and the first section, with `headingTop` above it (`scareWarning`, "Couldn't save that setting. Try again.", `error` styling), which fades out on the next successful change (instant with reduce-motion).
   Opening an area forgets an earlier failure, so an area never opens with another's error.
   Nothing moves while there is no error.

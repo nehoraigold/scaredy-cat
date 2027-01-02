@@ -1,11 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/application/settings/crash_reports_preference.dart';
 import 'package:scaredy_cat/application/settings/spoiler_free_preference.dart';
-import 'package:scaredy_cat/data/diagnostics/diagnostic_report_codec.dart';
-import 'package:scaredy_cat/data/diagnostics/preference_report_store.dart';
 import 'package:scaredy_cat/ui/screens/settings_screen.dart';
 import 'package:scaredy_cat/ui/settings/general_area.dart';
 
+import '../fakes/earlier_run.dart';
 import '../fakes/held_read_preference_store.dart';
 import '../fakes/in_memory_preference_store.dart';
 import '../fakes/read_recording_preference_store.dart';
@@ -16,12 +15,8 @@ import '../ui/settings/crash_reports_harness.dart';
 import '../ui/settings/display_motion_harness.dart';
 
 /// What an earlier run left: one report not sent, and the switch as [isOn].
-Map<String, Object> _left({bool? isOn}) => {
-  PreferenceReportStore.key: const DiagnosticReportCodec().encode([
-    buildReport(name: 'Earlier'),
-  ]),
-  CrashReportsPreference.key: ?isOn,
-};
+Map<String, Object> _left({bool? isOn}) =>
+    leftByEarlierRun([buildReport(name: 'Earlier')], isOn: isOn);
 
 void main() {
   for (final (stored, sent) in [

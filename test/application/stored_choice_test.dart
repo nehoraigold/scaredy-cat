@@ -11,6 +11,8 @@ const _key = 'sample_choice';
 
 final class _SampleChoice extends StoredChoice<bool> {
   _SampleChoice(super.store) : super(key: _key, format: PreferenceFormat.onOff);
+
+  Future<void> keepValue({required bool value}) => keep(value);
 }
 
 _SampleChoice _choice(PreferenceStore store) {
@@ -18,6 +20,11 @@ _SampleChoice _choice(PreferenceStore store) {
   addTearDown(choice.dispose);
   return choice;
 }
+
+/// Ends the only read, with true stored unless it [fails].
+void _endRead(GatedPreferenceStore store, {required bool fails}) => fails
+    ? store.pendingReads.single.completeError(const PreferenceReadFailure())
+    : store.pendingReads.single.complete(true);
 
 void main() {
   test('a choice applies and notifies before the write finishes', () async {
@@ -158,4 +165,42 @@ void main() {
     expect(choice.choice, isTrue);
     expect(notified, 0);
   });
+
+  for (final readFails in [false, true]) {
+    final outcome = readFails ? 'fails' : 'returns a value';
+
+    test('#557 AC-10: after a failed save, a read that then $outcome '
+        '${readFails ? 'changes nothing' : 'applies it'}', () async {
+      final gated = GatedPreferenceStore();
+      final choice = _choice(gated);
+      final loading = choice.load();
+      choice.choose(value: false).ignore();
+      gated.failWrite(0);
+      await pumpEventQueue();
+      expect(choice.choice, isNull);
+      final seen = <bool?>[];
+      choice.addListener(() => seen.add(choice.choice));
+
+      _endRead(gated, fails: readFails);
+      await loading;
+
+      expect(choice.choice, readFails ? isNull : isTrue);
+      expect(seen, readFails ? isEmpty : [true]);
+    });
+
+    test('#557 AC-11: a kept value that failed to save still applies when the '
+        'read then $outcome', () async {
+      final gated = GatedPreferenceStore();
+      final choice = _choice(gated);
+      final loading = choice.load();
+      final keeping = choice.keepValue(value: false);
+      gated.failWrite(0);
+      await keeping;
+
+      _endRead(gated, fails: readFails);
+      await loading;
+
+      expect(choice.choice, isFalse);
+    });
+  }
 }
