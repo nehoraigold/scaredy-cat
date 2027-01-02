@@ -86,7 +86,7 @@ Rules left out on purpose:
 
 ```
 lib/
-  main.dart              # entry point: runs the app ScaredyCatAppFactory builds from StartupInputs.fromPlatform()
+  main.dart              # entry point: runs the app ScaredyCatAppFactory builds from StartupInputs.fromPlatform(binding)
   composition_root/      # builds the object graph (ScaredyCatAppFactory); may import every layer
   domain/                # pure Dart: models, interfaces (ports), business rules. No Flutter, no http. One folder per topic.
   data/                  # implements domain interfaces: HTTP, JSON mapping, storage. One folder per topic.
@@ -180,7 +180,7 @@ The logo is drawn only by ScaredyCatLogo, the only file that imports flutter_svg
 
 The launch splash is native only, generated from tool/splash/ with flutter_native_splash (never a runtime dependency, never edited by hand), and its colour is checked against AppColors.background by a test (why: #374).
 
-main() only runs ScaredyCatAppFactory.create(StartupInputs.fromPlatform()): the platform, the --dart-define values and the resources tests can't use for real reach the object graph only through StartupInputs, so tests build the same app main() runs (why: #358).
+main() only creates ScaredyCatBinding, loads the date formats and runs ScaredyCatAppFactory.create(StartupInputs.fromPlatform(binding)): the platform, the --dart-define values and the resources tests can't use for real reach the object graph only through StartupInputs, so tests build the same app main() runs (why: #358, #555).
 
 The composition root injects a factory for each collaborator a state holder owns and disposes, so a remounted provider never receives a disposed instance (why: #18).
 
@@ -235,6 +235,8 @@ Widgets learn about reduce motion only from AppMotion.duration and AppMotion.isR
 Only ReducibleAnimatedSize builds an AnimatedSize, because AnimatedSize asserts with a zero duration and reduce motion must skip it (why: #243).
 
 The in-app Reduce motion choice lives only in ReduceMotionPreference (null means Auto: follow the phone) and reaches widgets only through ReduceMotionOverride in MaterialApp.builder, which always wraps the app in one MediaQuery, either setting both flags to the choice or passing the platform's values through, so a change never remounts the Navigator (why: #225).
+
+While the phone removes animations, Flutter cuts every animation to a twentieth of its length; only AnimationLimitBinding stops that, app-wide, and AnimationLimitKeeper does so exactly while the Reduce motion choice is Off, so no AnimationController sets its own animationBehavior (why: #555).
 
 A selection pill (SlidingPill) moves under the reduce-motion value in force after its selection changed, so a choice that changes reduce motion moves the pill under the setting being chosen (why: #305).
 

@@ -92,8 +92,9 @@ void main() {
   }
 
   for (final end in TabEnd.values) {
-    // Only iOS: while Android removes animations, Flutter itself cuts every
-    // AnimationController's time to a twentieth, whatever the app's setting.
+    // Only iOS, because this file runs on the normal test binding, which cuts
+    // every animation while Android removes them. full_length_navigation_test
+    // covers Android on the app's own animation limit.
     testWidgets('AC-17: with Reduce motion off in the app, the return on '
         '${end.tab} takes the move despite Reduce Motion (iOS)', (
       tester,
