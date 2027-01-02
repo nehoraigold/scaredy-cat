@@ -80,6 +80,26 @@ void main() {
     expect(next.sender.requests, isEmpty);
   });
 
+  test('#563 AC-1: a launch while off rules out earlier crashes in later runs, '
+      'even when turning it on saved no cutoff', () async {
+    final wallClock = FakeWallClock();
+    final store = savedReports([], isOn: false);
+    final crashedAt = wallClock.current;
+    wallClock.advance(_minute);
+    (await CrashReportsRig.started(store, wallClock)).close();
+    // Saved without the recorder, as when the cutoff's own save is lost.
+    await store.writeBool(CrashReportsPreference.key, value: true);
+    wallClock.advance(_minute);
+    final next = await CrashReportsRig.started(store, wallClock);
+
+    await next.crash('signal 6', notBefore: crashedAt);
+    await next.crash('signal 11');
+
+    expect(next.sender.sentNames, [
+      ['signal 11'],
+    ]);
+  });
+
   test('#544 AC-7: after turning it off and on, only crashes from after that '
       'are sent', () async {
     final rig = await CrashReportsRig.started();
