@@ -6,6 +6,7 @@ import 'package:scaredy_cat/ui/settings/settings_save_error_card.dart';
 import 'package:scaredy_cat/ui/settings/usage_data_row.dart';
 
 import '../fakes/earlier_run.dart';
+import '../fakes/held_read_preference_store.dart';
 import '../fakes/held_write_preference_store.dart';
 import '../fakes/in_memory_preference_store.dart';
 import '../ui/screens/end_movie_harness.dart' show playbackOf;
@@ -17,6 +18,31 @@ const _crashReports = CrashReportsPreference.key;
 final _saveError = find.text(SettingsSaveErrorCard.message.text);
 
 void main() {
+  for (final (stored, sent) in [
+    (null, <String>[]),
+    (true, ['earlier']),
+    (false, <String>[]),
+  ]) {
+    testWidgets('#573 AC-6: nothing is sent or deleted until the saved choice '
+        'is read; with $stored saved, $sent are then sent', (tester) async {
+      final store = HeldReadPreferenceStore(
+        UsageDataPreference.key,
+        usageLeftByEarlierRun(['earlier'], isOn: stored),
+      );
+      final usage = UsageDataApp(store);
+      await usage.app.pump(tester);
+      await tester.pumpAndSettle();
+      expect(usage.sender.requests, isEmpty);
+      expect(await usage.savedEvents(), ['earlier']);
+
+      store.release();
+      await tester.pumpAndSettle();
+
+      expect(usage.sentEvents, sent);
+      expect(store.containsKey(PreferenceReportStore.usageKey), isFalse);
+    });
+  }
+
   testWidgets('#536 AC-20: turned on while a movie plays, only what follows is '
       'sent', (tester) async {
     final usage = UsageDataApp.left(isOn: false);

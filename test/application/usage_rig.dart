@@ -38,7 +38,8 @@ class UsageRig {
         TimerUsage(playback),
         SettingsUsage([_setting]),
       ],
-      preference: preference,
+      isOn: preference,
+      choiceLoaded: preference.load(),
       reports: const UsageReportBuilder(
         platform: 'android',
         build: BuildInfo.unknown,

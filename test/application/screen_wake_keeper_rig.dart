@@ -24,7 +24,7 @@ class ScreenWakeKeeperRig {
   ScreenWakeKeeper start() {
     final keeper = ScreenWakeKeeper(
       playback: playback,
-      preference: preference,
+      keepScreenOn: preference,
       wakeLock: wakeLock,
       visibility: visibility,
     );

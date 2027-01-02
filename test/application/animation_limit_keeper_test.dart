@@ -21,7 +21,10 @@ void main() {
       await preference.choose(value: choice);
       final limit = RecordingPhoneAnimationLimit();
 
-      final keeper = AnimationLimitKeeper(preference: preference, limit: limit);
+      final keeper = AnimationLimitKeeper(
+        reduceMotion: preference,
+        limit: limit,
+      );
       addTearDown(keeper.dispose);
 
       expect(limit.calls, [expected]);
@@ -33,7 +36,7 @@ void main() {
     final preference = ReduceMotionPreference(InMemoryPreferenceStore());
     addTearDown(preference.dispose);
     final limit = RecordingPhoneAnimationLimit();
-    final keeper = AnimationLimitKeeper(preference: preference, limit: limit);
+    final keeper = AnimationLimitKeeper(reduceMotion: preference, limit: limit);
     limit.calls.clear();
 
     for (final choice in [false, true, false, null]) {

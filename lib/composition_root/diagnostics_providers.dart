@@ -27,7 +27,8 @@ abstract final class DiagnosticsProviders {
       create: (context) => CrashReportRecorder(
         source: ports.createErrorSource(),
         crashes: ports.createCrashSource(),
-        preference: context.read<CrashReportsPreference>(),
+        isOn: context.read<CrashReportsPreference>(),
+        choiceLoaded: context.read<CrashReportsPreference>().load(),
         cutoff: CrashCutoff(preferenceStore, now: now),
         queue: context.read<ReportQueue>(),
       ),

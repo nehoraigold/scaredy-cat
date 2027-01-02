@@ -17,7 +17,7 @@ abstract final class ReduceMotionProviders {
     Provider(
       lazy: false,
       create: (context) => AnimationLimitKeeper(
-        preference: context.read<ReduceMotionPreference>(),
+        reduceMotion: context.read<ReduceMotionPreference>(),
         limit: animationLimit,
       ),
       dispose: (_, AnimationLimitKeeper keeper) => keeper.dispose(),
