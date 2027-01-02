@@ -366,6 +366,8 @@ Tests build a Movie only through buildMovie in test/fakes/movie_builder.dart, pa
 
 Tests build ScaredyCatApp only through buildApp or, to watch or drive its fakes, AppHarness, and port groups only through FakePorts, so a new port changes one file of fakes (why: #494).
 
+Motion previews are recorded only through testMotion, and package:image is a dev dependency imported only under test/ui/golden/motion/, never in lib/ (why: #574).
+
 The `pubspec.yaml` SDK lower bounds (Dart `^3.13.0`, Flutter `>=3.47.0`) match the oldest SDK the dependency graph needs, and they rise only in a dedicated PR because the language version drives formatting and lints (why: #11).
 
 UI code and widget tests import package:material_ui/material_ui.dart, never package:flutter/material.dart. domain/ imports no Flutter, application/ at most package:flutter/foundation.dart, and data/ adapters only the Flutter library they wrap (services, widgets binding), never material_ui (why: #9, #141).
