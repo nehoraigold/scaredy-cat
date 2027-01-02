@@ -1,8 +1,8 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:scaredy_cat/application/diagnostics/usage_queue.dart';
 import 'package:scaredy_cat/application/diagnostics/usage_source.dart';
-import 'package:scaredy_cat/application/settings/usage_data_preference.dart';
 import 'package:scaredy_cat/domain/diagnostics/usage_event.dart';
 import 'package:scaredy_cat/domain/diagnostics/usage_report_builder.dart';
 
@@ -12,11 +12,12 @@ import 'package:scaredy_cat/domain/diagnostics/usage_report_builder.dart';
 class UsageRecorder {
   UsageRecorder({
     required this._sources,
-    required this._preference,
+    required this._isOn,
+    required this._choiceLoaded,
     required this._reports,
     required this._queue,
   }) {
-    _preference.addListener(_clearWhenOff);
+    _isOn.addListener(_clearWhenOff);
     for (final source in _sources) {
       source.onEvent = _record;
     }
@@ -24,29 +25,32 @@ class UsageRecorder {
   }
 
   final List<UsageSource> _sources;
-  final UsageDataPreference _preference;
+  final ValueListenable<bool> _isOn;
+
+  /// Until it completes, [_isOn] may not be what the user chose.
+  final Future<void> _choiceLoaded;
   final UsageReportBuilder _reports;
   final UsageQueue _queue;
   bool _isReady = false;
   bool _isDisposed = false;
 
   Future<void> _start() async {
-    await _preference.load();
+    await _choiceLoaded;
     if (_isDisposed) return;
     // Clearing at every launch while off also finishes a delete that failed
     // in an earlier run.
-    _preference.isOn ? await _queue.load() : _queue.clear();
+    _isOn.value ? await _queue.load() : _queue.clear();
     _isReady = true;
   }
 
   void _record(UsageEvent event) {
-    if (_isReady && _preference.isOn) _queue.add(_reports.of(event));
+    if (_isReady && _isOn.value) _queue.add(_reports.of(event));
   }
 
   // Turning it on clears nothing: reading a saved "on" looks the same, and
   // clearing then would delete what the last run didn't send.
   void _clearWhenOff() {
-    if (!_preference.isOn) _queue.clear();
+    if (!_isOn.value) _queue.clear();
   }
 
   void dispose() {
@@ -54,6 +58,6 @@ class UsageRecorder {
     for (final source in _sources) {
       source.dispose();
     }
-    _preference.removeListener(_clearWhenOff);
+    _isOn.removeListener(_clearWhenOff);
   }
 }

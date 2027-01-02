@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:scaredy_cat/application/settings/settings_save_status.dart';
 import 'package:scaredy_cat/application/warnings/warning_test_clock.dart';
-import 'package:scaredy_cat/application/warnings/warning_test_result_preference.dart';
+import 'package:scaredy_cat/application/warnings/warning_test_result_recorder.dart';
 import 'package:scaredy_cat/application/warnings/warning_test_step.dart';
 import 'package:scaredy_cat/domain/device/app_visibility.dart';
 import 'package:scaredy_cat/domain/warnings/warning_test_deadline.dart';
@@ -38,7 +38,7 @@ class WarningTestController extends ChangeNotifier {
 
   final WarningTestSender _sender;
   final AppVisibility _visibility;
-  final WarningTestResultPreference _result;
+  final WarningTestResultRecorder _result;
   final SettingsSaveStatus _saveStatus;
   final DateTime Function() _now;
   late final _clock = WarningTestClock(now: _now, onTick: _onTick);

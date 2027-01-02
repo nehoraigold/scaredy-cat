@@ -38,7 +38,8 @@ class CrashReportsRig {
     _recorder = CrashReportRecorder(
       source: source,
       crashes: crashSource ?? crashes,
-      preference: preference,
+      isOn: preference,
+      choiceLoaded: preference.load(),
       cutoff: CrashCutoff(store, now: this.wallClock.call),
       queue: queue,
     );

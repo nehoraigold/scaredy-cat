@@ -73,6 +73,7 @@ The lint baseline is `flutter_lints` 6 (`lints` 6.x `recommended` plus the Flutt
 | No InkWell or ink highlight outside `SilentTapTarget` | `test/ui/components/pressed_state_rules_test.dart` |
 | Tests build movies only through `buildMovie` | `test/movie_builder_rules_test.dart` |
 | Only `lib/composition_root/` and `lib/ui/settings/` use `SpoilerFreePreference` | `test/architecture/scare_visibility_rules_test.dart` |
+| No application class imports a setting's concrete class | `test/architecture/setting_rules_test.dart` |
 | **Review only** | SOLID, function size, naming quality, *why*-not-*what* comments, no magic values, thin widgets |
 
 Rules left out on purpose:
@@ -119,6 +120,8 @@ Past either end of the tabs only the pages move, by TabEdgePull and through TabS
 State holders in `application/` are `ChangeNotifier`s exposed with `provider`, and get their dependencies through constructors (why: #2).
 
 An application class that reads another state holder takes a narrow Listenable interface that lives beside it in application/, never the concrete class; when the concrete class can't implement it, an adapter in lib/composition_root/ does (why: #338).
+
+No application class takes a setting (a StoredChoice) as its concrete class: one that reads it takes a ValueListenable of its value, one that must wait for the saved choice also takes the Future from its load(), and one that saves it takes an interface with only that method (why: #573).
 
 Widgets in lib/ui/components/ take data and callbacks through their constructors and never read providers; only screens, NowPlayingSlot, MovieSearchDock, MovieSearchButton, ReduceMotionOverride, and the setting rows, area summaries and save error card in lib/ui/settings/ read state holders (why: #51, #70, #71, #200, #225, #247, #547).
 

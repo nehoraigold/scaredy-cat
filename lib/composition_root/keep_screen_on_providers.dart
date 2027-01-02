@@ -22,7 +22,7 @@ abstract final class KeepScreenOnProviders {
       lazy: false,
       create: (context) => ScreenWakeKeeper(
         playback: context.read<PlaybackController>(),
-        preference: context.read<KeepScreenOnPreference>(),
+        keepScreenOn: context.read<KeepScreenOnPreference>(),
         wakeLock: wakeLock,
         visibility: createAppVisibility(),
       ),

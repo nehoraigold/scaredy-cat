@@ -1,6 +1,6 @@
+import 'package:flutter/foundation.dart';
 import 'package:scaredy_cat/application/playback/playback_status.dart';
 import 'package:scaredy_cat/application/playback/playback_status_source.dart';
-import 'package:scaredy_cat/application/settings/keep_screen_on_preference.dart';
 import 'package:scaredy_cat/domain/device/app_visibility.dart';
 import 'package:scaredy_cat/domain/device/screen_wake_lock.dart';
 
@@ -9,18 +9,18 @@ import 'package:scaredy_cat/domain/device/screen_wake_lock.dart';
 class ScreenWakeKeeper {
   ScreenWakeKeeper({
     required this._playback,
-    required this._preference,
+    required this._keepScreenOn,
     required this._wakeLock,
     required this._visibility,
   }) {
     _playback.addListener(_update);
-    _preference.addListener(_update);
+    _keepScreenOn.addListener(_update);
     _visibility.onChanged = _update;
     _update();
   }
 
   final PlaybackStatusSource _playback;
-  final KeepScreenOnPreference _preference;
+  final ValueListenable<bool> _keepScreenOn;
   final ScreenWakeLock _wakeLock;
   final AppVisibility _visibility;
 
@@ -28,7 +28,7 @@ class ScreenWakeKeeper {
   bool _isDisposed = false;
 
   bool get _shouldHold =>
-      _preference.isOn &&
+      _keepScreenOn.value &&
       _visibility.isVisible &&
       _playback.status == PlaybackStatus.playing;
 
@@ -44,7 +44,7 @@ class ScreenWakeKeeper {
     if (_isDisposed) return;
     _isDisposed = true;
     _playback.removeListener(_update);
-    _preference.removeListener(_update);
+    _keepScreenOn.removeListener(_update);
     _visibility.dispose();
     if (_isHeld) _wakeLock.allowScreenSleep();
     _isHeld = false;
