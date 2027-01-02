@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:scaredy_cat/application/movies/movie_list_controller.dart';
+import 'package:scaredy_cat/application/movies/reopenable_movie_list.dart';
 import 'package:scaredy_cat/domain/device/app_visibility.dart';
 
 /// Each time the app comes back on screen, shows the list an automatic
@@ -17,7 +17,7 @@ class MovieListReopenRefresh {
 
   static const interval = Duration(hours: 1);
 
-  final MovieListController _movies;
+  final ReopenableMovieList _movies;
   final AppVisibility _visibility;
   final DateTime Function() _now;
   bool _wasVisible;

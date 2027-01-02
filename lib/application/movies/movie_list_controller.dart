@@ -3,6 +3,7 @@ import 'package:scaredy_cat/application/movies/movie_list_download.dart';
 import 'package:scaredy_cat/application/movies/movie_list_state.dart';
 import 'package:scaredy_cat/application/movies/movie_refresh_notice.dart';
 import 'package:scaredy_cat/application/movies/refresh_failure_reporter.dart';
+import 'package:scaredy_cat/application/movies/reopenable_movie_list.dart';
 import 'package:scaredy_cat/application/movies/shared_movie_refresh.dart';
 import 'package:scaredy_cat/domain/movies/movie.dart';
 import 'package:scaredy_cat/domain/movies/movie_list_age.dart';
@@ -13,7 +14,8 @@ import 'package:scaredy_cat/domain/movies/saved_movie_list_reader.dart';
 /// Owns the movie list on screen. It changes only through [load], [refresh]
 /// and [showLatest], so an automatic download never swaps the list while the
 /// user is looking at it.
-class MovieListController extends ChangeNotifier {
+class MovieListController extends ChangeNotifier
+    implements ReopenableMovieList {
   MovieListController(
     MovieReader reader, {
     required this._saved,
@@ -41,15 +43,14 @@ class MovieListController extends ChangeNotifier {
 
   MovieListState get state => _state;
   DateTime? get lastGoodDownloadAt => _download.lastGoodAt;
+  @override
   DateTime? get lastDownloadAttemptAt => _download.lastAttemptAt;
 
   /// Shows the saved list at once when there is one, then downloads.
   /// Joins a load or download already running. Never throws.
   Future<void> load() => _running ??= _settle(_load());
 
-  /// Downloads and holds the result for [showLatest]. With no list on screen
-  /// it [load]s instead. Joins a load or download already running. Never
-  /// throws.
+  @override
   Future<void> refreshAutomatically() {
     final running = _running;
     if (running != null) return running;
@@ -66,7 +67,7 @@ class MovieListController extends ChangeNotifier {
       _state is MovieListLoaded &&
       await _refreshes.join(isPull: true);
 
-  /// Shows the list an automatic download is holding, if any.
+  @override
   void showLatest() {
     final latest = _latest;
     if (latest != null) _show(latest);
