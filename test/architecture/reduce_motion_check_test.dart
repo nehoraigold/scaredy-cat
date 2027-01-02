@@ -44,6 +44,20 @@ void main() {
       expect(_check.problemsIn([file]), isEmpty);
     });
 
+    test('#555: allows only the override\'s super read, and only in the '
+        'animation limit binding', () {
+      const phoneValue = 'super.disableAnimations';
+      const binding = ReduceMotionCheck.bindingFile;
+
+      expect(_check.problemsIn([plant(binding, phoneValue)]), isEmpty);
+      for (final (path, read) in [
+        (binding, '$phoneValue || MediaQuery.of(context).disableAnimations'),
+        ('data/device/other_binding.dart', phoneValue),
+      ]) {
+        expect(_check.problemsIn([plant(path, read)]), [contains(path)]);
+      }
+    });
+
     for (final write in [
       'data.copyWith(disableAnimations: true)',
       'data.copyWith(reduceMotion: true)',
