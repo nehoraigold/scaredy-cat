@@ -119,7 +119,7 @@ Past either end of the tabs only the pages move, by TabEdgePull and through TabS
 
 State holders in `application/` are `ChangeNotifier`s exposed with `provider`, and get their dependencies through constructors (why: #2).
 
-An application class that reads another state holder takes a narrow Listenable interface that lives beside it in application/, never the concrete class; when the concrete class can't implement it, an adapter in lib/composition_root/ does (why: #338).
+An application class that reads another state holder takes a narrow interface that lives beside it in application/, never the concrete class, and the interface needs to be a Listenable only if the class listens to it; when the concrete class can't implement it, an adapter in lib/composition_root/ does (why: #338, #575).
 
 No application class takes a setting (a StoredChoice) as its concrete class: one that reads it takes a ValueListenable of its value, one that must wait for the saved choice also takes the Future from its load(), and one that saves it takes an interface with only that method (why: #573).
 
